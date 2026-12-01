@@ -1,0 +1,782 @@
+/* Shared search, filters, hash, shards, guides, and dialogs for Warframe Loadouts v2. */
+(function (root) {
+  "use strict";
+  const TAB_IDS = ["activities", "quick-builds", "all-round", "builder", "weekly"];
+  const filtersByTab = {};
+  let shardData = null;
+  let guides = { builds: {} };
+  let issues = { items: [] };
+  const esc = (t) => String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+  async function load() {
+    const get = async (url) => {
+      const res = await fetch(url, { cache: "no-store" });
+      if (!res.ok) throw new Error("Could not load " + url);
+      return res.json();
+    };
+    try { shardData = await get("data/shards.json"); } catch (e) { shardData = { colors: ["Crimson", "Amber", "Azure", "Violet", "Topaz", "Emerald"], bonuses: {} }; }
+    try { guides = await get("data/guides.json"); } catch (e) { guides = { builds: {} }; }
+    try { issues = await get("data/issues.json"); } catch (e) { issues = { items: [] }; }
+  }
+
+  function parseHash() {
+    const raw = (location.hash || "#activities").replace(/^#/, "");
+    const qAt = raw.indexOf("?");
+    const path = (qAt >= 0 ? raw.slice(0, qAt) : raw);
+    const query = qAt >= 0 ? raw.slice(qAt + 1) : "";
+    const parts = path.split("/").filter(Boolean);
+    let tab = parts[0] || "activities";
+    const incoming = tab;
+    if (tab === "bot-builds") tab = "quick-builds";
+    if (tab === "mods") tab = "builder";
+    if (!TAB_IDS.includes(tab)) tab = "activities";
+    const filters = {};
+    new URLSearchParams(query).forEach((v, k) => { if (v) filters[k] = v; });
+    filtersByTab[tab] = filters;
+    const parsed = { tab, activityId: parts[1] || null, subId: parts[2] || null, filters };
+    if (incoming === "mods" || incoming === "bot-builds") {
+      writeHash(tab, incoming === "mods" ? null : parsed.activityId, incoming === "mods" ? null : parsed.subId);
+    }
+    return parsed;
+  }
+
+  function writeHash(tab, activityId, subId) {
+    let path = tab;
+    if (tab === "activities" && activityId) {
+      path += "/" + activityId;
+      if (subId) path += "/" + subId;
+    }
+    const f = filtersByTab[tab] || {};
+    const qs = new URLSearchParams();
+    Object.keys(f).sort().forEach((k) => { if (f[k]) qs.set(k, f[k]); });
+    const q = qs.toString();
+    const next = "#" + path + (q ? "?" + q : "");
+    if (location.hash !== next) history.replaceState(null, "", next);
+  }
+
+  function getFilters(tab) { return Object.assign({}, filtersByTab[tab] || {}); }
+  function setFilters(tab, next) { filtersByTab[tab] = next; }
+  function setFilter(tab, key, value) {
+    const f = getFilters(tab);
+    if (value == null || value === "") delete f[key];
+    else f[key] = String(value);
+    filtersByTab[tab] = f;
+    return f;
+  }
+  function clearFilters(tab) { filtersByTab[tab] = {}; return {}; }
+  function hasFilters(tab) { return Object.keys(getFilters(tab)).length > 0; }
+
+  const STATUS_PENDING = "Not yet team-reviewed";
+  const STATUS_AGREED = "Team-reviewed";
+  function statusLabel(b) {
+    const s = String((b && b.status) || "").trim();
+    if (/^team-reviewed$/i.test(s)) return STATUS_AGREED;
+    return STATUS_PENDING;
+  }
+  function modeTags(activity) {
+    const tags = new Set();
+    String(activity || "").split(/\s*\/\s*/).forEach((p) => { if (p) tags.add(p.trim()); });
+    return expandTags(tags);
+  }
+  function expandTags(tags) {
+    const out = new Set(tags);
+    const joined = [...out].join(" ");
+    if (/Archon/i.test(joined)) out.add("Archon Hunt");
+    if (/Circuit/i.test(joined)) out.add("Circuit");
+    if (/Steel Path/i.test(joined)) out.add("Steel Path");
+    if (/Lua|Conjunction Survival/i.test(joined)) out.add("Conjunction Survival");
+    if (/Netracell/i.test(joined)) out.add("Netracells");
+    if (/Deep Archimedea|Temporal Archimedea|Elite Archimedea|\bArchimedea\b/i.test(joined)) {
+      out.add("Archimedea");
+    }
+    if (/The Descendia/i.test(joined)) out.add("Descendia");
+    return out;
+  }
+  function exactTags(b) { return expandTags(modeTags(b && b.activity)); }
+  function alsoTagSet(b) {
+    const raw = new Set();
+    ((b && b.alsoFits) || []).forEach((t) => { if (t) raw.add(t); });
+    return expandTags(raw);
+  }
+  function allModeTags(b) {
+    const tags = exactTags(b);
+    alsoTagSet(b).forEach((t) => tags.add(t));
+    return tags;
+  }
+
+  function hay(parts) { return parts.filter(Boolean).join(" ").toLowerCase(); }
+
+  function matchBuild(b, f, itemsByKey) {
+    f = Object.assign({}, f);
+    if (f.weapon && !f.kind) f.kind = f.weapon;
+    if (f.q) {
+      const h = hay([b.title, b.item, b.activity, ...(b.alsoFits || []), b.helminth, b.exilus, b.top, b.claimed, ...(b.mods || []), ...(b.arcanes || [])]);
+      if (!h.includes(f.q.toLowerCase())) return false;
+    }
+    if (f.cat === "frame" && b.kind !== "warframe") return false;
+    if (f.cat === "weapon" && b.kind === "warframe") return false;
+    if (f.kind && b.kind !== f.kind) return false;
+    if (f.frame) {
+      const want = f.frame.toLowerCase();
+      const item = (b.item || "").toLowerCase();
+      const title = (b.title || "").toLowerCase();
+      const base = want.replace(/ prime$/, "");
+      const isFrame = b.kind === "warframe" && (item === want || item === base || item.startsWith(base + " "));
+      const mentioned = title.includes(want) || title.includes(base);
+      if (!isFrame && !mentioned) return false;
+    }
+    if (f.type) {
+      const it = itemsByKey && itemsByKey[b.kind + ":" + b.item];
+      if (!it || it.c !== f.type) return false;
+    }
+    if (f.mode && !allModeTags(b).has(f.mode) && !(b.alsoFits || []).includes(f.mode)) return false;
+    if (f.status && statusLabel(b) !== f.status) return false;
+    if (f.formaMax && !(b.forma && b.forma.total <= Number(f.formaMax))) return false;
+    if (f.formaMin && !(b.forma && b.forma.total >= Number(f.formaMin))) return false;
+    if (f.helminth) {
+      const h = (b.helminth || "").toLowerCase();
+      if (!h || !h.includes(f.helminth.toLowerCase())) return false;
+    }
+    if (f.incarnon === "1" && !/incarnon/i.test((b.title || "") + " " + (b.item || ""))) return false;
+    if (f.incarnon === "0" && /incarnon/i.test((b.title || "") + " " + (b.item || ""))) return false;
+    if (f.arcane && !(b.arcanes || []).includes(f.arcane)) return false;
+    if (f.shard) {
+      const shards = b.shards || [];
+      if (!shards.some((s) => s.color === f.shard)) return false;
+    }
+    return true;
+  }
+
+  function matchActivity(item, f) {
+    if (f.group && f.group !== "All" && item.group !== f.group) return false;
+    if (f.q) {
+      const h = hay([item.name, item.group, item.faction, item.summary, item.level, ...(item.flags || []), ...(item.subActivities || []).map((s) => s.name)]);
+      if (!h.includes(f.q.toLowerCase())) return false;
+    }
+    if (f.mode) {
+      const tags = modeTags(item.name + " / " + (item.group || ""));
+      if (item.name.toLowerCase() !== f.mode.toLowerCase() && !tags.has(f.mode) && !(item.name || "").toLowerCase().includes(f.mode.toLowerCase())) return false;
+    }
+    return true;
+  }
+
+  function matchText(obj, q, keys) {
+    if (!q) return true;
+    const h = hay(keys.map((k) => obj && obj[k]));
+    return h.includes(q.toLowerCase());
+  }
+
+  function select(name, value, options, label, extra) {
+    const opts = [`<option value="">${esc(label || "Any")}</option>`]
+      .concat(options.map((o) => {
+        const v = typeof o === "string" ? o : o.value;
+        const t = typeof o === "string" ? o : o.label;
+        return `<option value="${esc(v)}"${value === v ? " selected" : ""}>${esc(t)}</option>`;
+      }));
+    return `<label class="filter-field">${esc(extra || label || name)}<select class="select" data-filter="${esc(name)}" aria-label="${esc(extra || label || name)}">${opts.join("")}</select></label>`;
+  }
+
+  function chip(name, value, current, label) {
+    return `<button type="button" class="chip" data-filter-chip="${esc(name)}" data-value="${esc(value)}" aria-pressed="${current === value ? "true" : "false"}">${esc(label)}</button>`;
+  }
+
+  function filterBar(opts) {
+    const f = opts.filters || {};
+    const total = opts.total || 0;
+    const shown = opts.shown || 0;
+    const controls = opts.controls || "";
+    return `<div class="filter-bar" role="search" aria-label="${esc(opts.label || "Search and filters")}">
+      <div class="toolbar">
+        <label class="hidden" for="${esc(opts.searchId)}">${esc(opts.placeholder || "Search")}</label>
+        <input class="search" id="${esc(opts.searchId)}" type="search" placeholder="${esc(opts.placeholder || "Search")}" value="${esc(f.q || "")}" data-filter="q" autocomplete="off">
+      </div>
+      <details class="filter-details">
+        <summary class="filter-summary">${hasAny(f) ? "Filters (applied)" : "Filters"}</summary>
+        <div class="filter-controls">${controls}</div>
+      </details>
+      <div class="filter-meta">
+        <span class="filter-count" aria-live="polite">Showing ${shown} of ${total}</span>
+        <button type="button" class="act" data-clear-filters ${hasAny(f) ? "" : "disabled"}>Clear filters</button>
+      </div>
+    </div>`;
+  }
+
+  function hasAny(f) { return Object.keys(f || {}).some((k) => f[k]); }
+
+  function bindFilterBar(root, tab, onChange) {
+    if (!root) return;
+    const emit = (src) => onChange(getFilters(tab), src);
+    root.addEventListener("input", (ev) => {
+      const el = ev.target.closest("[data-filter]");
+      if (!el || el.tagName === "SELECT") return;
+      setFilter(tab, el.getAttribute("data-filter"), el.value);
+      emit("input");
+    });
+    root.addEventListener("change", (ev) => {
+      const el = ev.target.closest("[data-filter]");
+      if (!el) return;
+      const key = el.getAttribute("data-filter");
+      let val = el.value;
+      if (key === "forma") {
+        const f = getFilters(tab);
+        delete f.forma; delete f.formaMin; delete f.formaMax;
+        if (val === "le2") f.formaMax = "2";
+        else if (val === "3-4") { f.formaMin = "3"; f.formaMax = "4"; }
+        else if (val === "ge5") f.formaMin = "5";
+        setFilters(tab, f);
+      } else {
+        setFilter(tab, key, val);
+      }
+      emit("change");
+    });
+    root.addEventListener("click", (ev) => {
+      const clear = ev.target.closest("[data-clear-filters]");
+      if (clear) { clearFilters(tab); emit("clear"); return; }
+      const chipEl = ev.target.closest("[data-filter-chip]");
+      if (chipEl) {
+        const key = chipEl.getAttribute("data-filter-chip");
+        const val = chipEl.getAttribute("data-value");
+        const cur = getFilters(tab)[key];
+        setFilter(tab, key, cur === val ? "" : val);
+        emit("chip");
+      }
+    });
+  }
+
+  function syncFilterMeta(root, shown, total, filters) {
+    if (!root) return;
+    const c = root.querySelector(".filter-count");
+    if (c) c.textContent = "Showing " + shown + " of " + total;
+    const b = root.querySelector("[data-clear-filters]");
+    if (b) b.disabled = !hasAny(filters);
+  }
+
+  function formaValue(f) {
+    if (f.formaMax === "2" && !f.formaMin) return "le2";
+    if (f.formaMin === "3" && f.formaMax === "4") return "3-4";
+    if (f.formaMin === "5" && !f.formaMax) return "ge5";
+    return "";
+  }
+
+  /* ---------- shards ---------- */
+  function bonusList(color) { return (shardData && shardData.bonuses && shardData.bonuses[color]) || []; }
+  function shardIneligible(frameName, color, bonusId) {
+    const base = String(frameName || "").replace(/ Prime$/, "");
+    if (color === "Azure" && bonusId === "energy_max" && (base === "Hildryn" || base === "Lavos")) {
+      return "The Archon Shard wiki marks Energy Max as not eligible on " + base + ".";
+    }
+    if (color === "Azure" && bonusId === "shield_capacity" && (base === "Inaros" || base === "Kullervo" || base === "Nidus")) {
+      return "The Archon Shard wiki marks Shield Capacity as not eligible on " + base + ".";
+    }
+    return "";
+  }
+  function bonusById(color, id) { return bonusList(color).find((b) => b.id === id); }
+  function emptyShards() { return [0, 1, 2, 3, 4].map(() => ({ color: "", tau: false, bonus: "" })); }
+  function shardValue(b, tau) { return tau ? b.tau : b.regular; }
+  function formatShard(s) {
+    if (!s || !s.color) return "";
+    const b = bonusById(s.color, s.bonus);
+    const tau = s.tau ? "Tauforged " : "";
+    if (!b) return tau + s.color;
+    return tau + s.color + ": " + b.label + " " + shardValue(b, s.tau);
+  }
+  function shardTotals(shards) {
+    const map = new Map();
+    const list = shards || [];
+    const colorCount = {};
+    list.forEach((s) => { if (s && s.color) colorCount[s.color] = (colorCount[s.color] || 0) + 1; });
+    list.forEach((s) => {
+      if (!s || !s.color || !s.bonus) return;
+      const b = bonusById(s.color, s.bonus);
+      if (!b) return;
+      const key = s.color + ":" + s.bonus;
+      const rec = map.get(key) || { color: s.color, bonus: b, count: 0, tau: 0, regular: 0 };
+      rec.count += 1;
+      if (s.tau) rec.tau += 1; else rec.regular += 1;
+      map.set(key, rec);
+    });
+    const lines = [];
+    map.forEach((rec) => {
+      const nReg = parseFloat(String(rec.bonus.regular).replace(/[^\d.]/g, "")) || 0;
+      const nTau = parseFloat(String(rec.bonus.tau).replace(/[^\d.]/g, "")) || 0;
+      const sum = rec.regular * nReg + rec.tau * nTau;
+      let extra = "";
+      if (rec.bonus.id === "primary_electricity") {
+        const extraShards = (colorCount.Crimson || 0) + (colorCount.Azure || 0) + (colorCount.Violet || 0);
+        extra = ` (plus +10% per regular and +15% per Tauforged Crimson, Azure, or Violet shard equipped; you have ${extraShards})`;
+      }
+      const unit = rec.bonus.stack === "percent" ? "%" : "";
+      const pretty = Number.isInteger(sum) ? String(sum) : String(Math.round(sum * 10) / 10);
+      lines.push({ label: rec.bonus.label, text: `${rec.bonus.label}: +${pretty}${unit} from ${rec.count} ${rec.color} shard${rec.count > 1 ? "s" : ""}${extra}` });
+    });
+    return lines;
+  }
+
+  /* ---------- guides ---------- */
+  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function formatDate(iso) {
+    const m = String(iso).match(/^(20\d{2})-(\d{2})-(\d{2})$/);
+    if (!m) return iso;
+    return MONTHS[Number(m[2]) - 1] + " " + Number(m[3]) + " " + m[1];
+  }
+  function looksLikePath(text) {
+    const s = String(text || "");
+    if (!s) return false;
+    if (/wfbotd|\.md\b|digest-|\/workspace\/|(?:^|[\s(])(?:[\w.-]+\/)+[\w.-]+|[\\]/.test(s)) return true;
+    return false;
+  }
+  function formatSource(raw, label) {
+    const text = String(raw || "").trim();
+    const named = String(label || "").trim();
+    const dates = [...(text || named).matchAll(/20\d{2}-\d{2}-\d{2}/g)].map((m) => formatDate(m[0]));
+    const uniq = [...new Set(dates)];
+    const from = text || named;
+    if (!from) return "";
+    let out = "";
+    if (/acceltra/i.test(from) && uniq.length) out = "Acceltra study, " + uniq[0];
+    else if (/caliban/i.test(from) && !/botd-20/i.test(from)) out = "Caliban Prime write-up";
+    else if ((/botd/i.test(from) || /BOTD/.test(from)) && uniq.length) out = "Build of the Day, " + uniq.join(" and ");
+    else if (/all BOTD/i.test(from)) out = "Build of the Day notes";
+    else if (looksLikePath(from) || looksLikePath(named)) out = uniq.length ? "Build of the Day, " + uniq.join(" and ") : "Build of the Day notes";
+    else if (named && !looksLikePath(named)) out = named;
+    else out = from;
+    if (looksLikePath(out)) out = uniq.length ? "Build of the Day, " + uniq.join(" and ") : "Build of the Day notes";
+    return out;
+  }
+  function citationLinks(list) {
+    return (list || []).map((c) => {
+      const url = c.url || c;
+      const title = c.title || c.url || "Wiki";
+      if (!/^https?:\/\//i.test(String(url))) return "";
+      return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(title)}</a>`;
+    }).filter(Boolean);
+  }
+  function getGuide(id) { return (guides.builds || {})[id] || null; }
+  function renderGuideBody(build, forma, kindLabel) {
+    const g = build && build.id ? getGuide(build.id) : null;
+    const sourced = g && g.kind === "sourced";
+    const heading = sourced ? "How to use this build" : "General guide";
+    const links = citationLinks(g && (g.citations || g.urls));
+    const srcLabel = g ? formatSource(g.source, g.sourceLabel) : "";
+    const src = srcLabel
+      ? `<p class="muted small">Source: ${esc(srcLabel)}${links.length ? `. Game rules: ${links.join(", ")}` : ""}</p>`
+      : (links.length
+        ? `<p class="muted small">Game rules: ${links.join(", ")}</p>`
+        : `<p class="muted small">No usage notes were found in the original source file, so this is a short general guide.</p>`);
+    const steps = (forma && forma.steps && forma.steps.length)
+      ? `<ol class="forma-steps">${forma.steps.map((s) => s.spare || s.slot === "spare"
+        ? `<li>${esc(s.count || 1)} Forma on any remaining slot, to raise rank</li>`
+        : `<li>${s.slot === "top" ? "Aura or stance" : s.slot === "exilus" ? "Exilus" : "Slot with " + esc(s.mod)}: ${esc(s.pol === "U" ? "Umbra" : s.pol === "V" ? "Madurai" : s.pol === "D" ? "Vazarin" : s.pol === "-" ? "Naramon" : s.pol || "")}</li>`).join("")}</ol>`
+      : "<p>No Forma needed on the computed plan.</p>";
+    const play = (g && g.playstyle) || (build ? `This is a ${esc(kindLabel || build.kind || "build")} setup for ${esc(build.item || build.title || "this item")}. Open the card for the full mod list.` : "This loadout is not filled in yet.");
+    const combo = (g && g.combo) || "The source file does not give a cast order. Use the abilities as described on the wiki for this Warframe or weapon.";
+    const mods = (g && g.mods) || "Follow the imported mod list on the card. Do not invent substitutes.";
+    const swaps = (g && g.swaps) || "The source file does not list a substitute if a named mod is missing.";
+    const modes = (g && g.modes) || "See the activity name on the card for the modes this write-up had in mind.";
+    const st = build ? statusLabel(build) : STATUS_PENDING;
+    const statusLine = `<p class="muted small"><span class="pill pending">${esc(st)}</span> Team-reviewed means the review team agreed on the build. Builds that have not reached that agreement are marked Not yet team-reviewed.</p>`;
+    return `<h3 id="guide-title">${esc(heading)}</h3>
+      ${build ? `<p class="muted">${esc(build.title || "")}</p>` : ""}
+      ${src}
+      ${statusLine}
+      <h4>Playstyle</h4><p>${esc(play)}</p>
+      <h4>Ability and combo use</h4><p>${esc(combo)}</p>
+      <h4>Key mods</h4><p>${esc(mods)}</p>
+      <h4>Forma steps, in order</h4>${steps}
+      <h4>If you are missing a mod</h4><p>${esc(swaps)}</p>
+      <h4>Mode tips</h4><p>${esc(modes)}</p>`;
+  }
+
+  function renderActivityGuide(activity, found) {
+    const name = (found && found.title) || (activity && activity.name) || "Activity";
+    const summary = (found && found.summary) || (activity && activity.summary) || "";
+    const flags = ((found && found.flags) || (activity && activity.flags) || []).join(", ");
+    const pending = !(found && found.build && (found.build.warframe && found.build.warframe.name));
+    return `<h3 id="guide-title">General guide</h3>
+      <p class="muted">${esc(name)}</p>
+      <p class="muted small">This activity card does not have a team-reviewed loadout yet. The notes below come from the activity card and are not a finished build guide. Team-reviewed means the review team agreed on the build.</p>
+      <h4>Playstyle</h4><p>${esc(summary || "Open the activity card for the mode summary.")}</p>
+      <h4>Ability and combo use</h4><p>No official loadout is filled in on this card yet, so there is no cast order to show. Use a Quick Build that fits this mode, or wait until a loadout is team-reviewed.</p>
+      <h4>Key mods</h4><p>This card has no official mod list yet. Use a fitting Quick Build, or wait until a loadout is team-reviewed.</p>
+      <h4>Forma steps, in order</h4><p>Official Forma totals appear once a loadout is team-reviewed.</p>
+      <h4>If you are missing a mod</h4><p>There is no imported mod list on this card yet.</p>
+      <h4>Mode tips</h4><p>${esc(flags ? "Flags: " + flags + ". " : "")}${esc(summary)}</p>`;
+  }
+
+  function renderHelp() {
+    return `<h3 id="help-title">How to use this app</h3>
+      <h4>Tabs</h4>
+      <p>Activities holds one card per game mode. Quick Builds are past setups with a computed Forma total. Each one is marked Not yet team-reviewed until it is Team-reviewed. Team-reviewed means the review team agreed on the build. Build Your Own is where you pick a mission and a Warframe, see the riven-free Quick Builds that fit, and edit any slot in the in-game style arsenal on the same tab. Best All-Round stays a placeholder for a team-reviewed general Steel Path frame; until then it shows the Quick Builds that fit Steel Path. This Week lists the current weekly reset notes and the Quick Builds that fit each item.</p>
+      <h4>Build Your Own arsenal</h4>
+      <p>The suggested loadout on Build Your Own loads into the arsenal below the picker. Use the slot buttons to edit the Warframe, primary, secondary, or melee, then tap a slot to place a mod, set a polarity, or load a recommended Quick Build. Capacity is the bar at the top. Warframes also have two arcane slots and five Archon Shard slots. Guns and melee have a weapon arcane slot (a weapon Arcane Adapter is required in game). Your setup is saved in this browser only.</p>
+      <h4>Forma warning</h4>
+      <p>If the build is over capacity, a warning tells you how many Forma you need and where they go. Each Forma resets the item to rank 0, so you re-level it. On Kuva, Tenet, Coda and Paracesis weapons, each Forma also adds 2 ranks, up to 40 at 5 Forma, and those Forma count in the total.</p>
+      <h4>Apply Forma</h4>
+      <p>Apply these Forma, or Auto Forma, places the fewest-Forma plan on the slots. Remove all Forma returns the built-in polarities. After the first Forma you can swap polarities between slots for free.</p>
+      <h4>Search and filters</h4>
+      <p>Every browse tab has a search box and filters. You can filter Quick Builds by Warframe, item category, weapon type, subtype, game mode, review status (Not yet team-reviewed or Team-reviewed), Forma count, Helminth, Incarnon, arcane, and shard color. The current filters are stored in the page link, so you can share or bookmark them. Clear filters removes them.</p>
+      <h4>Saving</h4>
+      <p>The arsenal on Build Your Own writes to local storage in this browser (key wf-modscreen-v2). Nothing is uploaded. Clearing site data, or another browser, starts a fresh setup.</p>`;
+  }
+
+  function hasIssues() {
+    return !!(issues.items && issues.items.length);
+  }
+  function renderIssues() {
+    const items = issues.items || [];
+    const rows = items.map((it) => {
+      const plan = it.status === "Fix planned" && it.plan ? `<p class="issue-plan">${esc(it.plan)}</p>` : "";
+      return `<article class="issue-card">
+        <div class="issue-head"><h4>${esc(it.title)}</h4><span class="pill status-${esc(it.status).toLowerCase().replace(/\s+/g, "-")}">${esc(it.status)}</span></div>
+        <p>${esc(it.detail)}</p>${plan}</article>`;
+    }).join("");
+    return `<h3 id="issues-title">${esc(issues.title || "Known Issues")}</h3>
+      <p>${esc(issues.intro || "")}</p>
+      <div class="issue-list">${rows}</div>`;
+  }
+
+  /* ---------- dialogs ---------- */
+  function openModal(id, html, labelId) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const body = el.querySelector(".modal-body");
+    if (body && html) body.innerHTML = html;
+    if (labelId) el.setAttribute("aria-labelledby", labelId);
+    el.hidden = false;
+    el.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+    const focusables = () => [...el.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')].filter((n) => !n.disabled && n.offsetParent !== null);
+    const prev = document.activeElement;
+    el._prevFocus = prev;
+    const closeBtn = el.querySelector("[data-close-modal]");
+    (closeBtn || focusables()[0] || el).focus();
+    function onKey(e) {
+      if (e.key === "Escape") { e.preventDefault(); closeModal(id); return; }
+      if (e.key !== "Tab") return;
+      const list = focusables();
+      if (!list.length) return;
+      const first = list[0], last = list[list.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+    el._onKey = onKey;
+    document.addEventListener("keydown", onKey);
+  }
+  function closeModal(id) {
+    const el = document.getElementById(id);
+    if (!el || el.hidden) return;
+    el.hidden = true;
+    el.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("modal-open");
+    if (el._onKey) document.removeEventListener("keydown", el._onKey);
+    const prev = el._prevFocus;
+    if (prev && prev.focus) prev.focus();
+  }
+  function bindModals() {
+    document.addEventListener("click", (ev) => {
+      const closer = ev.target.closest("[data-close-modal]");
+      if (closer) { closeModal(closer.closest(".modal-overlay").id); return; }
+      if (ev.target.classList && ev.target.classList.contains("modal-overlay")) closeModal(ev.target.id);
+    });
+  }
+
+
+  function dateValue(b) {
+    const m = String((b && (b.date || b.source)) || "").match(/20\d{2}-\d{2}-\d{2}/);
+    return m ? m[0] : "";
+  }
+  function shareWriteup(a, b) {
+    if (!a || !b) return false;
+    if (a.date && b.date && a.date === b.date) return true;
+    const da = dateValue(a), db = dateValue(b);
+    return !!(da && db && da === db);
+  }
+  const SPECIAL_EMPTY = {
+    "railjack": "railjack",
+    "eidolon-hunts": "eidolon",
+    "void-cascade": "cascade",
+    "the-guilty": "boss",
+    "lephantis": "boss",
+    "profit-taker": "boss",
+    "exploiter-orb": "boss",
+    "ropalolyst": "boss",
+    "hunhullus": "boss",
+    "bosses": "bosses-parent"
+  };
+  function capArchon(s) { return s ? s[0].toUpperCase() + s.slice(1).toLowerCase() : null; }
+  function contextFor(activity, weeklyItem, sub) {
+    const name = (sub && sub.name) || (weeklyItem && weeklyItem.title) || (activity && activity.name) || "";
+    const detail = [(weeklyItem && weeklyItem.detail) || "", (sub && sub.summary) || "", (activity && activity.summary) || ""].join(" ");
+    const flags = (sub && sub.flags) || (activity && activity.flags) || [];
+    const id = (sub && sub.id) || (activity && activity.id) || (weeklyItem && weeklyItem.activityId) || "";
+    const blob = name + " " + detail + " " + id;
+    const archonM = blob.match(/Archon\s+(Amar|Nira|Boreal)/i);
+    let kind = "combat";
+    if (!id && weeklyItem && !weeklyItem.activityId) kind = "noncombat";
+    if (/prime resurgence|teshin|baro/i.test(name)) kind = "noncombat";
+    let mode = null;
+    const needles = [];
+    if (/circuit/i.test(blob)) { mode = "Circuit"; needles.push("Circuit", "Steel Path Circuit"); }
+    else if (id === "archon-nira-boss" || /^Archon Nira$/i.test(name)) { mode = "Archon Hunt"; needles.push("Archon Nira", "Archon Hunt"); }
+    else if (id === "archon-boreal-boss" || /^Archon Boreal$/i.test(name)) { mode = "Archon Hunt"; needles.push("Archon Boreal", "Archon Hunt"); }
+    else if (id === "archon-amar" || /^Archon Amar$/i.test(name)) { mode = "Archon Hunt"; needles.push("Archon Amar", "Archon Hunt"); }
+    else if (/archon hunt/i.test(blob) || id === "archon-hunt") { mode = "Archon Hunt"; needles.push("Archon Hunt"); }
+    else if (/netracell/i.test(blob)) { mode = "Netracells"; needles.push("Netracells"); }
+    else if (/deep.?archimedea|temporal.?archimedea|elite.?archimedea/i.test(blob)) { mode = "Archimedea"; needles.push("Netracells", "Deep Archimedea", "Temporal Archimedea"); }
+    else if (/sortie/i.test(blob)) { mode = "Sortie"; needles.push("Sortie"); }
+    else if (/descendia/i.test(blob)) { mode = "Descendia"; needles.push("The Descendia"); }
+    else if (/steel path/i.test(blob) || id === "steel-path") { mode = "Steel Path"; needles.push("Steel Path"); }
+    else if (id) { mode = name || id; needles.push(name); }
+    let archon = archonM ? capArchon(archonM[1]) : null;
+    if (id === "archon-nira" || id === "archon-nira-boss") archon = "Nira";
+    if (id === "archon-boreal" || id === "archon-boreal-boss") archon = "Boreal";
+    if (id === "archon-amar") archon = "Amar";
+    const emptyKind = (kind !== "noncombat" && SPECIAL_EMPTY[id]) ? SPECIAL_EMPTY[id] : null;
+    if (emptyKind) kind = "special";
+    return { name, id, detail, flags, kind, mode, archon, needles, emptyKind, subName: sub && sub.name };
+  }
+  function tagMatchesMode(tags, ctx) {
+    if (!ctx || !tags) return false;
+    const name = ctx.name || "";
+    const mode = ctx.mode || "";
+    if (ctx.archon && tags.has("Archon " + ctx.archon)) return true;
+    if (mode && tags.has(mode)) return true;
+    if (name && tags.has(name)) return true;
+    if (mode === "Archimedea" && (tags.has("Deep Archimedea") || tags.has("Temporal Archimedea") || tags.has("Archimedea"))) return true;
+    if (mode === "Descendia" && (tags.has("The Descendia") || tags.has("Descendia"))) return true;
+    if (mode === "Circuit" && (tags.has("Circuit") || tags.has("Steel Path Circuit"))) return true;
+    if (mode === "Steel Path" && tags.has("Steel Path")) return true;
+    return false;
+  }
+  function fitReason(b, ctx) {
+    if (!b || !ctx || ctx.kind === "noncombat" || ctx.emptyKind) return "none";
+    const exact = exactTags(b);
+    const also = alsoTagSet(b);
+    if (ctx.archon && (exact.has("Archon " + ctx.archon) || new RegExp("Archon\\s+" + ctx.archon, "i").test(b.activity || ""))) return "exact";
+    if (ctx.mode === "Archon Hunt" && ctx.archon) {
+      if (also.has("Archon " + ctx.archon) || also.has("Archon Hunt")) return "also";
+      if (exact.has("Archon Hunt") || /Archon/i.test(b.activity || "")) return "also";
+      return "none";
+    }
+    if (tagMatchesMode(exact, ctx)) return "exact";
+    if (tagMatchesMode(also, ctx)) return "also";
+    return "none";
+  }
+  function scoreBuild(b, ctx) {
+    if (!b) return -1;
+    const reason = fitReason(b, ctx);
+    let s = 0;
+    if (reason === "exact") s += 100;
+    else if (reason === "also") s += 60;
+    else if (reason === "related") s += 40;
+    if (b.kind === "warframe") s += 25;
+    if (b.shards && b.shards.length) s += 8;
+    const d = dateValue(b);
+    if (d) s += Number(d.replace(/-/g, "")) / 1e6;
+    return s;
+  }
+  function weaponCount(head, builds) {
+    const pool = (builds || []).filter((b) => b === head || shareWriteup(b, head));
+    return ["primary", "secondary", "melee"].filter((k) => pool.some((b) => b.kind === k)).length;
+  }
+  function kitReason(kit, ctx) {
+    if (!kit || !kit.head || !ctx) return "none";
+    return fitReason(kit.head, ctx);
+  }
+  function assembleKit(list, ctx) {
+    const builds = list || [];
+    if (!builds.length) return null;
+    const ranked = builds.slice().sort((a, b) => {
+      const sa = scoreBuild(a, ctx) + weaponCount(a, builds) * 6;
+      const sb = scoreBuild(b, ctx) + weaponCount(b, builds) * 6;
+      return sb - sa;
+    });
+    const frame = ranked.find((b) => b.kind === "warframe") || null;
+    const head = frame || ranked[0];
+    if (!head) return null;
+    const pool = builds.filter((b) => b === head || shareWriteup(b, head));
+    const pick = (kind) => {
+      const opts = pool.filter((b) => b.kind === kind).sort((a, b) => scoreBuild(b, ctx) - scoreBuild(a, ctx));
+      return opts[0] || null;
+    };
+    const kit = {
+      frame,
+      primary: pick("primary"),
+      secondary: pick("secondary"),
+      melee: pick("melee"),
+      head,
+      score: scoreBuild(head, ctx) + weaponCount(head, builds) * 6
+    };
+    const reason = kitReason(kit, ctx);
+    kit.exact = reason === "exact";
+    kit.related = reason === "related";
+    kit.fallback = reason === "fallback";
+    kit.reason = reason;
+    return kit;
+  }
+  function vehicleSlotNames(ctx) {
+    if (!ctx) return [];
+    if (ctx.emptyKind === "railjack" || ctx.id === "railjack" || /railjack/i.test(ctx.name || "") || ctx.mode === "Railjack") {
+      return ["Railjack", "Archwing", "Arch-gun", "Arch-melee"];
+    }
+    if (ctx.emptyKind === "eidolon" || ctx.id === "eidolon-hunts" || /eidolon/i.test(ctx.name || "")) {
+      return ["Archwing", "K-Drive", "Amp", "Operator"];
+    }
+    return [];
+  }
+  function assembleLoadout(frame, builds, ctx) {
+    const list = builds || [];
+    const same = list.filter((b) => b === frame || shareWriteup(b, frame));
+    const pickKind = (kind, pool) => {
+      const opts = pool.filter((b) => b.kind === kind).sort((a, b) => scoreBuild(b, ctx) - scoreBuild(a, ctx));
+      return opts[0] || null;
+    };
+    const used = new Set(same.map((b) => b.id));
+    function slot(kind) {
+      const fromWriteup = pickKind(kind, same);
+      if (fromWriteup) return { build: fromWriteup, origin: "writeup" };
+      const candidates = list.filter((b) => b.kind === kind && !used.has(b.id) && fitReason(b, ctx) && fitReason(b, ctx) !== "none");
+      const order = { exact: 0, also: 1, related: 2 };
+      candidates.sort((a, b) => {
+        const d = (order[fitReason(a, ctx)] - order[fitReason(b, ctx)]);
+        return d || (scoreBuild(b, ctx) - scoreBuild(a, ctx));
+      });
+      if (candidates[0]) {
+        used.add(candidates[0].id);
+        return { build: candidates[0], origin: "mode-fit" };
+      }
+      return { build: null, origin: null };
+    }
+    const primary = frame ? slot("primary") : { build: null, origin: null };
+    const secondary = frame ? slot("secondary") : { build: null, origin: null };
+    const melee = frame ? slot("melee") : { build: null, origin: null };
+    return {
+      frame: frame || null,
+      head: frame || null,
+      primary: primary.build,
+      secondary: secondary.build,
+      melee: melee.build,
+      primarySlot: primary,
+      secondarySlot: secondary,
+      meleeSlot: melee,
+      companionSlot: { build: null, origin: null },
+      companionWeaponSlot: { build: null, origin: null },
+      vehicleSlots: vehicleSlotNames(ctx).map((name) => ({ name, build: null, origin: null })),
+      score: frame ? scoreBuild(frame, ctx) + weaponCount(frame, list) * 6 : 0
+    };
+  }
+  function emptyLoadout(ctx) {
+    return {
+      frame: null,
+      head: null,
+      primary: null,
+      secondary: null,
+      melee: null,
+      primarySlot: { build: null, origin: null },
+      secondarySlot: { build: null, origin: null },
+      meleeSlot: { build: null, origin: null },
+      companionSlot: { build: null, origin: null },
+      companionWeaponSlot: { build: null, origin: null },
+      vehicleSlots: vehicleSlotNames(ctx).map((name) => ({ name, build: null, origin: null })),
+      reason: (ctx && (ctx.emptyKind || ctx.kind)) || "none",
+      exact: false,
+      also: false,
+      related: false,
+      fallback: false,
+      score: 0
+    };
+  }
+
+  function listFittingKits(builds, activity, weeklyItem, sub) {
+    const ctx = contextFor(activity, weeklyItem, sub);
+    const empty = { ctx, kits: [], groups: { exact: [], also: [], related: [] } };
+    if (ctx.kind === "noncombat") return Object.assign(empty, { reason: "noncombat" });
+    if (ctx.emptyKind) return Object.assign(empty, { reason: ctx.emptyKind });
+    const list = builds || [];
+    const kits = [];
+    list.filter((b) => b.kind === "warframe").forEach((frame) => {
+      const reason = fitReason(frame, ctx);
+      if (!reason || reason === "none") return;
+      const kit = assembleLoadout(frame, list, ctx);
+      if (!kit) return;
+      kit.reason = reason;
+      kit.exact = reason === "exact";
+      kit.also = reason === "also";
+      kit.related = reason === "related";
+      kit.fallback = false;
+      kit.score = scoreBuild(frame, ctx) + weaponCount(frame, list) * 6;
+      kits.push(kit);
+    });
+    const order = { exact: 0, also: 1, related: 2 };
+    kits.sort((a, b) => (order[a.reason] - order[b.reason]) || (b.score - a.score));
+    return {
+      ctx,
+      kits,
+      reason: kits.length ? kits[0].reason : "none",
+      groups: {
+        exact: kits.filter((k) => k.reason === "exact"),
+        also: kits.filter((k) => k.reason === "also"),
+        related: kits.filter((k) => k.reason === "related")
+      }
+    };
+  }
+  function pickBestKit(builds, activity, weeklyItem, sub) {
+    const listed = listFittingKits(builds, activity, weeklyItem, sub);
+    if (!listed.kits.length) return { ctx: listed.ctx, kit: null, reason: listed.reason, kits: [], groups: listed.groups };
+    return { ctx: listed.ctx, kit: listed.kits[0], reason: listed.kits[0].reason, kits: listed.kits, groups: listed.groups };
+  }
+  function emptyModeReason(ctx) {
+    if (!ctx) return "There are no riven-free Quick Builds in the app yet for this selection. Nothing is hidden — the library just does not have a matching loadout yet.";
+    if (ctx.kind === "noncombat") {
+      const title = ctx.name || "This item";
+      return title + " is a vendor or event listing, not a combat mission, so the app does not offer a loadout for it.";
+    }
+    if (ctx.emptyKind === "railjack") return "There is no Railjack or Archwing Quick Build in the library yet. Ground loadouts do not cover the Plexus, Archwing, Arch-gun, or Arch-melee this mode uses.";
+    if (ctx.emptyKind === "eidolon") return "Eidolon shields fall to Operator and Amp Void damage, then the limbs are broken with weapons. There is no Amp or Operator Quick Build in the library yet, so the app does not offer a full Eidolon loadout.";
+    if (ctx.emptyKind === "cascade") return "Void Cascade Exolizers and Thrax spectral forms need Operator or Amp Void damage. There is no Amp or Operator Quick Build in the library yet, so the app does not offer a full Cascade loadout.";
+    if (ctx.emptyKind === "boss" || ctx.emptyKind === "bosses-parent") return "Named bosses usually need their own loadout. There is no dedicated Quick Build for this fight in the library yet. Archon Nira and Archon Boreal have their own sub-cards when those builds exist.";
+    return "There are no riven-free Quick Builds in the app yet for this selection. Nothing is hidden — the library just does not have a matching loadout yet.";
+  }
+  function emptyModeCite(ctx) {
+    if (!ctx) return null;
+    if (ctx.emptyKind === "railjack") return { url: "https://wiki.warframe.com/w/Empyrean", title: "Empyrean" };
+    if (ctx.emptyKind === "eidolon") return { url: "https://wiki.warframe.com/w/Eidolon", title: "Eidolon" };
+    if (ctx.emptyKind === "cascade") return { url: "https://wiki.warframe.com/w/Void_Cascade", title: "Void Cascade" };
+    if (ctx.emptyKind === "boss" || ctx.emptyKind === "bosses-parent") return { url: "https://wiki.warframe.com/w/Bosses", title: "Bosses" };
+    return null;
+  }
+  const MODE_NOTES = {
+    Circuit: {
+      text: "In The Circuit the game gives you a random set of Warframes and weapons in Teshin's Cave, and that list changes with each Duviri spiral. Companions and gear items stay behind. No single loadout fits everyone. The builds below are Circuit options the app has found. Use one if it appears in your offers, or adapt it to whatever you're given.",
+      url: "https://wiki.warframe.com/w/The_Circuit",
+      title: "The Circuit"
+    },
+    Archimedea: {
+      text: "Deep and Temporal Archimedea lock one loadout for all three missions: you can't switch mid-run. Each week the game also lists a personal set of Warframes and weapons to study for extra research points. That list is different for each player, and it can include items you don't own. The builds below are options the app has found. Take one if it fits what you can bring, or adjust to the gear you're working with.",
+      url: "https://wiki.warframe.com/w/Archimedea_(Mission)",
+      title: "Archimedea"
+    },
+    Sortie: {
+      text: "Sorties can add daily conditions, including limits such as assault rifle, shotgun, bow, sniper, secondary, or melee only. Those change every day, so no single weapon loadout always fits. The Warframes below can be used in a Sortie; adjust weapons to today's modifiers.",
+      url: "https://wiki.warframe.com/w/Sortie",
+      title: "Sortie"
+    }
+  };
+  function modeNote(ctx) {
+    if (!ctx) return null;
+    if (ctx.mode === "Circuit") return MODE_NOTES.Circuit;
+    if (ctx.mode === "Archimedea") return MODE_NOTES.Archimedea;
+    if (ctx.mode === "Sortie") return MODE_NOTES.Sortie;
+    return null;
+  }
+
+  const api = {
+    TAB_IDS, load, parseHash, writeHash, getFilters, setFilters, setFilter, clearFilters, hasFilters,
+    modeTags, matchBuild, matchActivity, matchText, select, chip, filterBar, bindFilterBar, syncFilterMeta, formaValue, hasAny,
+    bonusList, bonusById, emptyShards, formatShard, shardTotals, shardIneligible, formatSource, shardColors: () => (shardData && shardData.colors) || [],
+    shardSource: () => (shardData && shardData.source) || "https://wiki.warframe.com/w/Archon_Shard",
+    getGuide, renderGuideBody, renderActivityGuide, renderHelp, renderIssues, hasIssues,
+    openModal, closeModal, bindModals, esc, contextFor, scoreBuild, assembleKit, assembleLoadout, emptyLoadout, vehicleSlotNames, pickBestKit, listFittingKits, fitReason, exactTags, alsoTagSet, allModeTags, statusLabel, STATUS_PENDING, STATUS_AGREED, modeNote, emptyModeReason, emptyModeCite, dateValue, shareWriteup, formatSource, looksLikePath
+  };
+  root.WFUI = api;
+})(typeof window !== "undefined" ? window : globalThis);

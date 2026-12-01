@@ -1,0 +1,731 @@
+/* Warframe Loadouts v2: in-game style mod screen and Quick Builds list. Needs engine.js. */
+(function () {
+  "use strict";
+  const E = window.WFEngine;
+  const STATUS = "Not yet team-reviewed";
+  const KIND_LABEL = { warframe: "Warframe", primary: "Primary", secondary: "Secondary", melee: "Melee" };
+  const SLOT_KINDS = Object.keys(KIND_LABEL);
+  const S = {
+    game: null, builds: null, mods: {}, items: {}, pools: {},
+    cfg: null, innate: null, item: null, selected: "s0", panel: "mods", search: "", polFilter: "", showAll: false,
+    loadedBuild: null, ready: false, arcaneNote: "", loadout: { warframe: null, primary: null, secondary: null, melee: null }, quietSave: false
+  };
+  const $ = (id) => document.getElementById(id);
+  const esc = (t) => String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const polName = (p) => (E.POL[p] || E.POL[""]).name;
+  const glyph = (p) => (p ? `<span class="pol pol-${polClass(p)}" title="${esc(polName(p))}" aria-label="${esc(polName(p))} polarity">${esc(E.POL[p].glyph)}</span>` : "");
+  function polClass(p) { return { V: "madurai", D: "vazarin", "-": "naramon", "=": "zenurik", R: "unairu", Y: "penjaga", U: "umbra", "*": "universal" }[p] || "none"; }
+  const slotLabel = (key, kind) => key === "top" ? (kind === "warframe" ? "Aura" : "Stance") : key === "exilus" ? "Exilus" : key[0] === "a" ? "Arcane " + (Number(key.slice(1)) + 1) : key[0] === "h" ? "Archon Shard " + (Number(key.slice(1)) + 1) : "Slot " + (Number(key.slice(1)) + 1);
+
+  async function load() {
+    const res = await fetch("data/game.json", { cache: "no-store" });
+    if (!res.ok) throw new Error("Could not load data/game.json (" + res.status + ")");
+    S.game = await res.json();
+    S.game.mods.forEach((m) => (S.mods[m.n] = m));
+    S.game.items.forEach((i) => (S.items[i.k + ":" + i.n] = i));
+  }
+
+  function innateOf(item) {
+    const sl = (item.pl || []).slice(0, 8); while (sl.length < 8) sl.push("");
+    return { top: item.k === "warframe" ? item.a || "" : item.k === "melee" ? item.st || "" : "", exilus: item.ex || "", slots: sl };
+  }
+  function maxRankOf() { return (S.item && S.item.rk) || 30; }
+  function isOver() { return maxRankOf() > 30; }
+  function syncRank(raiseToMax) {
+    if (!S.cfg || !S.item) return;
+    if (!isOver()) { S.cfg.rank = Math.max(0, Math.min(S.cfg.rank || 30, S.item.rk || 30)); return; }
+    const used = E.formaUsed(S.cfg, S.innate).total;
+    const reach = E.rankForForma(used, maxRankOf());
+    if (raiseToMax || S.cfg.rank > reach || S.cfg.rank == null) S.cfg.rank = reach;
+    else S.cfg.rank = Math.max(0, Math.min(S.cfg.rank, reach));
+  }
+  function optOpts() { return { exalted: isExalted(), maxRank: maxRankOf() }; }
+  function evOpts() { return { maxRank: maxRankOf(), formaCount: E.formaUsed(S.cfg, S.innate).total }; }
+  function newCfg(item) {
+    const inn = innateOf(item);
+    const over = (item.rk || 30) > 30;
+    return {
+      kind: item.k, item: item.n, rank: over ? 30 : (item.rk || 30), reactor: true,
+      top: item.k === "warframe" || item.k === "melee" ? { mod: "", pol: inn.top } : null,
+      exilus: { mod: "", pol: inn.exilus },
+      slots: inn.slots.map((p) => ({ mod: "", pol: p })),
+      arcanes: item.k === "warframe" ? ["", ""] : [""],
+      shards: item.k === "warframe" ? (window.WFUI ? window.WFUI.emptyShards() : [{ color: "", tau: false, bonus: "" }, { color: "", tau: false, bonus: "" }, { color: "", tau: false, bonus: "" }, { color: "", tau: false, bonus: "" }, { color: "", tau: false, bonus: "" }]) : []
+    };
+  }
+  function setItem(kind, name, keepMods) {
+    const item = S.items[kind + ":" + name];
+    if (!item) return false;
+    const old = S.cfg;
+    S.item = item; S.innate = innateOf(item); S.cfg = newCfg(item); S.loadedBuild = null;
+    if (keepMods && old && old.kind === kind) {
+      S.cfg.slots.forEach((s, i) => (s.mod = old.slots[i].mod));
+      if (S.cfg.top && old.top) S.cfg.top.mod = old.top.mod;
+      S.cfg.exilus.mod = old.exilus.mod;
+      if (old.arcanes) S.cfg.arcanes = S.cfg.arcanes.map((_, i) => old.arcanes[i] || "");
+      if (kind === "warframe" && old.shards) S.cfg.shards = old.shards.map((s) => ({ color: s.color || "", tau: !!s.tau, bonus: s.bonus || "" }));
+    }
+    S.pools[item.k + ":" + item.n] = E.modPool(item, S.game.mods);
+    save();
+    return true;
+  }
+  function entry(key) {
+    if (key === "top") return S.cfg.top; if (key === "exilus") return S.cfg.exilus;
+    if (key[0] === "s") return S.cfg.slots[Number(key.slice(1))];
+    return null;
+  }
+  function innatePol(key) {
+    if (key === "top") return S.innate.top; if (key === "exilus") return S.innate.exilus;
+    if (key[0] === "s") return S.innate.slots[Number(key.slice(1))]; return "";
+  }
+  function isExalted() { return S.item && S.item.c === "Exalted Weapon"; }
+
+  function loadBuild(id) {
+    const b = (S.builds.botBuilds || []).find((x) => x.id === id);
+    if (!b) return false;
+    setItem(b.kind, b.item, false);
+    if (S.cfg.top) S.cfg.top.mod = b.top || "";
+    S.cfg.exilus.mod = b.exilus || "";
+    b.mods.forEach((m, i) => (S.cfg.slots[i].mod = m || ""));
+    S.cfg.arcanes = S.cfg.arcanes.map((_, i) => (b.arcanes || [])[i] || "");
+    if (S.cfg.kind === "warframe") {
+      const src = b.shards && b.shards.length ? b.shards : [];
+      S.cfg.shards = (window.WFUI ? window.WFUI.emptyShards() : []).map((empty, i) => {
+        const s = src[i];
+        return s ? { color: s.color || "", tau: !!s.tau, bonus: s.bonus || "" } : (empty || { color: "", tau: false, bonus: "" });
+      });
+    } else {
+      S.cfg.shards = [];
+    }
+    S.loadedBuild = b;
+    applyPlan(); // show the build already polarized with the fewest Forma
+    S.selected = "s0";
+    save();
+    return true;
+  }
+
+  function evaluateAll() {
+    const used = E.formaUsed(S.cfg, S.innate);
+    const ev = E.evaluate(S.cfg, S.mods, evOpts());
+    const opt = E.optimize(S.cfg, S.innate, S.mods, optOpts());
+    const problems = E.validate(S.cfg, S.item, S.mods);
+    return { ev, used, opt, problems };
+  }
+  function applyPlan() {
+    const opt = E.optimize(S.cfg, S.innate, S.mods, optOpts());
+    if (!opt.fits) return false;
+    opt.plan.forEach((p) => { const e = entry(p.key); if (e) e.pol = p.pol; });
+    if (S.cfg.kind === "melee" && S.cfg.top && opt.stancePol != null) S.cfg.top.pol = opt.stancePol;
+    let spare = opt.spareForma || 0;
+    const keys = ["exilus"].concat((S.cfg.slots || []).map((_, i) => "s" + i));
+    for (const key of keys) {
+      if (!spare) break;
+      const e = entry(key);
+      if (!e || e.pol) continue;
+      e.pol = (e.mod && S.mods[e.mod] && S.mods[e.mod].p) || "V";
+      spare--;
+    }
+    S.cfg.extraForma = spare || 0;
+    syncRank(true);
+    save();
+    return true;
+  }
+  function resetForma() {
+    if (S.cfg.top) S.cfg.top.pol = S.innate.top;
+    S.cfg.exilus.pol = S.innate.exilus;
+    S.cfg.slots.forEach((s, i) => (s.pol = S.innate.slots[i]));
+    S.cfg.extraForma = 0;
+    syncRank(false);
+    save();
+  }
+  function stashCurrent() {
+    if (!S.cfg) return;
+    S.loadout[S.cfg.kind] = { cfg: S.cfg, item: S.item, innate: S.innate, build: S.loadedBuild };
+  }
+  function normalizeShards(cfg) {
+    if (!cfg) return cfg;
+    if (cfg.kind === "warframe") {
+      const empty = window.WFUI ? window.WFUI.emptyShards() : [{ color: "", tau: false, bonus: "" }, { color: "", tau: false, bonus: "" }, { color: "", tau: false, bonus: "" }, { color: "", tau: false, bonus: "" }, { color: "", tau: false, bonus: "" }];
+      const src = cfg.shards || [];
+      cfg.shards = empty.map((e, i) => {
+        const s = src[i];
+        return s ? { color: s.color || "", tau: !!s.tau, bonus: s.bonus || "" } : e;
+      });
+    } else if (!cfg.shards) {
+      cfg.shards = [];
+    }
+    return cfg;
+  }
+  function applySavedCfg(cfg, buildId) {
+    if (!cfg || !S.items[cfg.kind + ":" + cfg.item]) return false;
+    const prev = S.quietSave;
+    S.quietSave = true;
+    setItem(cfg.kind, cfg.item, false);
+    S.quietSave = prev;
+    S.cfg = normalizeShards(cfg);
+    S.loadedBuild = buildId ? (S.builds.botBuilds || []).find((b) => b.id === buildId) || null : null;
+    if (S.item) S.pools[S.item.k + ":" + S.item.n] = E.modPool(S.item, S.game.mods);
+    syncRank(false);
+    stashCurrent();
+    return true;
+  }
+  function activateSlot(kind) {
+    if (!KIND_LABEL[kind]) return false;
+    stashCurrent();
+    const slot = S.loadout[kind];
+    if (slot && slot.cfg && S.items[slot.cfg.kind + ":" + slot.cfg.item]) {
+      S.cfg = slot.cfg;
+      S.item = slot.item;
+      S.innate = slot.innate;
+      S.loadedBuild = slot.build;
+      if (S.item) S.pools[S.item.k + ":" + S.item.n] = E.modPool(S.item, S.game.mods);
+      if (!S.item || !S.innate) {
+        const item = S.items[slot.cfg.kind + ":" + slot.cfg.item];
+        S.item = item;
+        S.innate = innateOf(item);
+      }
+    } else {
+      const defaults = { warframe: "Baruuk", primary: "Phenmor", secondary: "Kunai", melee: "Nikana Prime" };
+      const first = S.game.items.find((i) => i.k === kind && i.n === defaults[kind]) || S.game.items.find((i) => i.k === kind);
+      if (!first) return false;
+      setItem(kind, first.n, false);
+      S.loadedBuild = null;
+    }
+    S.selected = "s0";
+    S.panel = "mods";
+    save();
+    return true;
+  }
+  function loadLoadout(kit) {
+    if (!kit) return false;
+    const pieces = {
+      warframe: kit.frame,
+      primary: (kit.primarySlot && kit.primarySlot.build) || kit.primary,
+      secondary: (kit.secondarySlot && kit.secondarySlot.build) || kit.secondary,
+      melee: (kit.meleeSlot && kit.meleeSlot.build) || kit.melee
+    };
+    S.loadout = { warframe: null, primary: null, secondary: null, melee: null };
+    let firstKind = null;
+    S.quietSave = true;
+    for (const kind of SLOT_KINDS) {
+      const b = pieces[kind];
+      if (!b || !b.id) continue;
+      loadBuild(b.id);
+      stashCurrent();
+      if (!firstKind) firstKind = kind;
+    }
+    S.quietSave = false;
+    if (!firstKind) { save(); return false; }
+    activateSlot(firstKind);
+    renderModScreen();
+    return true;
+  }
+  function slotBar() {
+    return `<div class="loadout-slot-bar" role="tablist" aria-label="Loadout slots to edit">${SLOT_KINDS.map((kind) => {
+      const slot = S.loadout[kind];
+      const current = S.cfg && S.cfg.kind === kind;
+      const name = current ? S.cfg.item : (slot && slot.cfg && slot.cfg.item);
+      const label = name || "No build for this slot yet";
+      return `<button type="button" class="loadout-slot-btn${current ? " is-active" : ""}${name ? "" : " is-empty"}" data-edit-slot="${kind}" role="tab" aria-selected="${current ? "true" : "false"}">
+        <span class="kicker">${esc(KIND_LABEL[kind])}</span>
+        <span>${esc(label)}</span>
+      </button>`;
+    }).join("")}</div>`;
+  }
+  function save() {
+    if (S.quietSave) return;
+    try {
+      stashCurrent();
+      const loadout = {};
+      for (const kind of SLOT_KINDS) {
+        const s = S.loadout[kind];
+        if (s && s.cfg) loadout[kind] = { cfg: s.cfg, build: s.build && s.build.id };
+      }
+      localStorage.setItem("wf-modscreen-v2", JSON.stringify({ cfg: S.cfg, build: S.loadedBuild && S.loadedBuild.id, loadout, activeKind: S.cfg && S.cfg.kind }));
+    } catch (e) { /* private mode */ }
+  }
+  function restore() {
+    try {
+      const raw = JSON.parse(localStorage.getItem("wf-modscreen-v2") || "null");
+      if (!raw || !raw.cfg || !S.items[raw.cfg.kind + ":" + raw.cfg.item]) return false;
+      S.quietSave = true;
+      S.loadout = { warframe: null, primary: null, secondary: null, melee: null };
+      if (raw.loadout) {
+        for (const kind of SLOT_KINDS) {
+          const piece = raw.loadout[kind];
+          if (piece && piece.cfg) applySavedCfg(piece.cfg, piece.build);
+        }
+      }
+      const ok = applySavedCfg(raw.cfg, raw.build);
+      S.quietSave = false;
+      if (ok) { save(); return true; }
+    } catch (e) { /* ignore */ }
+    S.quietSave = false;
+    return false;
+  }
+
+  /* ---------- rendering ---------- */
+  function costLine(key, modName) {
+    const e = entry(key); const m = S.mods[modName];
+    if (!e || !m) return "";
+    const isTop = key === "top";
+    const v = E.evaluate({ ...S.cfg, top: isTop ? { ...e, mod: modName, rank: null } : S.cfg.top && { ...S.cfg.top, mod: "" }, exilus: key === "exilus" ? { ...e, mod: modName, rank: null } : { ...S.cfg.exilus, mod: "" }, slots: S.cfg.slots.map((s, i) => ("s" + i === key ? { ...s, mod: modName, rank: null } : { ...s, mod: "" })) }, S.mods);
+    const part = isTop ? v.top : key === "exilus" ? v.exilus : v.slots[Number(key.slice(1))];
+    const rel = part.rel;
+    const word = rel === "match" ? "matches" : rel === "mismatch" ? "wrong polarity" : "no polarity";
+    if (isTop && m.b < 0) return `<span class="cost ${rel}">+${part.value}</span> <span class="muted">${word}</span>`;
+    return `<span class="cost ${rel}">${part.drain}</span> <span class="muted">${word}</span>`;
+  }
+
+  function modCard(key, e, part) {
+    const m = e && e.mod ? S.mods[e.mod] : null;
+    const kind = S.cfg.kind;
+    const label = slotLabel(key, kind);
+    const formad = (e && e.pol || "") !== (innatePol(key) || "");
+    const sel = S.selected === key;
+    const slotPol = e ? e.pol : "";
+    const cls = ["mslot", key === "top" ? "mslot-top" : key === "exilus" ? "mslot-ex" : "", sel ? "selected" : "", m ? "filled rar-" + (m.n.startsWith("Primed ") ? "P" : (m.q || "C")) : "empty"].join(" ");
+    let inner;
+    if (m) {
+      const rank = e.rank == null ? m.r : e.rank;
+      const pips = m.r ? `<span class="pips" aria-label="Rank ${rank} of ${m.r}">${"\u25CF".repeat(Math.min(rank, 10))}${"\u25CB".repeat(Math.max(0, Math.min(m.r, 10) - Math.min(rank, 10)))}</span>` : "";
+      const num = key === "top" && m.b < 0 ? "+" + part.value : part.drain;
+      inner = `<span class="mc-top"><span class="mc-drain ${part.rel}">${num}</span>${glyph(m.p)}</span>
+        <span class="mc-name">${esc(m.n)}</span>${pips}`;
+    } else {
+      inner = `<span class="mc-empty">${key === "exilus" ? "[ Exilus ]" : key === "top" ? (kind === "warframe" ? "Aura" : "Stance") : "+"}</span>`;
+    }
+    return `<button type="button" class="${cls}" data-slot="${key}" aria-pressed="${sel}" aria-label="${esc(label)}${m ? ": " + esc(m.n) : ": empty"}${slotPol ? ", " + esc(polName(slotPol)) + " slot" : ""}">
+      <span class="slot-pol">${glyph(slotPol)}${formad ? `<span class="forma-dot" title="Forma applied here">F</span>` : ""}</span>
+      ${inner}
+      <span class="slot-name">${esc(label)}</span>
+    </button>`;
+  }
+  function arcaneCard(i) {
+    const a = S.cfg.arcanes[i]; const key = "a" + i; const sel = S.selected === key;
+    return `<button type="button" class="aslot ${a ? "filled" : "empty"} ${sel ? "selected" : ""}" data-slot="${key}" aria-pressed="${sel}" aria-label="Arcane ${i + 1}: ${esc(a || "empty")}">
+      <span class="a-gem" aria-hidden="true">\u25C6</span><span class="a-name">${esc(a || "Arcane")}</span></button>`;
+  }
+  function shardCard(i) {
+    const sh = (S.cfg.shards || [])[i] || { color: "", tau: false, bonus: "" };
+    const key = "h" + i; const sel = S.selected === key;
+    const UI = window.WFUI;
+    const label = UI && sh.color ? UI.formatShard(sh) : "Archon Shard " + (i + 1);
+    const colorCls = sh.color ? " shard-" + sh.color.toLowerCase() : "";
+    return `<button type="button" class="sslot ${sh.color ? "filled" : "empty"}${colorCls} ${sel ? "selected" : ""}" data-slot="${key}" aria-pressed="${sel}" aria-label="${esc(label)}">
+      <span class="s-gem" aria-hidden="true"></span>
+      <span class="s-name">${esc(sh.color ? ((sh.tau ? "Tauforged " : "") + sh.color) : "Shard")}</span>
+      <span class="s-bonus muted">${esc(sh.color && UI && UI.bonusById(sh.color, sh.bonus) ? UI.bonusById(sh.color, sh.bonus).label + " " + (sh.tau ? UI.bonusById(sh.color, sh.bonus).tau : UI.bonusById(sh.color, sh.bonus).regular) : "empty")}</span>
+    </button>`;
+  }
+
+  function formaPanel(r) {
+    const { ev, used, opt } = r;
+    const k = S.cfg.kind;
+    const sup = k === "warframe" ? "Orokin Reactor" : "Orokin Catalyst";
+    const reqs = [];
+    if (S.cfg.reactor) reqs.push(sup);
+    if (S.cfg.exilus.mod) reqs.push(k === "warframe" ? "Exilus Warframe Adapter" : "Exilus Weapon Adapter");
+    if (k !== "warframe" && S.cfg.arcanes.some(Boolean)) reqs.push((KIND_LABEL[k]) + " Arcane Adapter");
+    const shortBy = ev.remaining < 0 ? -ev.remaining : 0;
+    let advice = "";
+    if (shortBy) {
+      if (opt.fits) {
+        const steps = opt.steps.map((s) => `<li>${s.stance ? "Stance slot" : esc(s.mod)}: Forma to <b>${esc(polName(s.pol))}</b> ${glyph(s.pol)}${s.umbra ? " (needs an Umbra Forma)" : ""}</li>`).join("");
+        advice = `<div class="short-warn" role="alert"><b>${shortBy} capacity short.</b> You need more capacity. Fewest Forma that fits this build: <b>${opt.total}</b>${opt.umbra ? ` (${opt.regular} Forma + ${opt.umbra} Umbra Forma)` : ""}.
+          <ol class="forma-steps">${steps}</ol>
+          <button type="button" class="act primary" data-act="apply">Apply these Forma</button></div>`;
+      } else {
+        advice = `<div class="short-warn" role="alert"><b>${shortBy} capacity short.</b> This set cannot fit even with every slot matched. Swap a mod for a cheaper one or lower a mod's rank.</div>`;
+      }
+    }
+    const minTxt = opt.fits ? `${opt.total}${opt.umbra ? ` (${opt.regular} Forma + ${opt.umbra} Umbra)` : ""}${opt.stanceForma ? " incl. stance slot" : ""}` : "no fit";
+    const usedTxt = `${used.total}${used.umbra ? ` (${used.regular} + ${used.umbra} Umbra)` : ""}${used.omni ? ` + ${used.omni} Omni` : ""}`;
+    const pct = ev.capacity > 0 ? Math.min(100, Math.round((ev.used / ev.capacity) * 100)) : 100;
+    return `<div class="cap-wrap ${shortBy ? "over" : ""}">
+        <div class="cap-head"><span class="cap-label">Capacity</span><span class="cap-num" aria-live="polite">${ev.capacity - ev.used} <small>/ ${ev.capacity}</small></span></div>
+        <div class="cap-bar" role="meter" aria-valuemin="0" aria-valuemax="${ev.capacity}" aria-valuenow="${ev.used}" aria-label="Capacity used"><span style="width:${pct}%"></span></div>
+        <div class="cap-sub muted">${ev.used} used. Base ${ev.base}${S.cfg.reactor ? ` (${sup} doubles it)` : ""}${ev.bonus ? `, ${k === "warframe" ? "aura" : "stance"} adds +${ev.bonus}` : ""}${isOver() ? `. This weapon gains 2 ranks per Forma, up to ${maxRankOf()} at 5 Forma, so ${used.total} Forma reaches rank ${E.rankForForma(used.total, maxRankOf())}` : ""}.</div>
+      </div>
+      <div class="forma-box">
+        <div class="forma-big"><span class="fb-num">${usedTxt}</span><span class="fb-label">Forma on this setup</span></div>
+        <div class="forma-big alt"><span class="fb-num">${minTxt}</span><span class="fb-label">Fewest Forma that fits</span></div>
+      </div>
+      <p class="reqs"><b>Also needs:</b> ${reqs.length ? reqs.map(esc).join(", ") : "nothing extra"}. Each Forma resets the item to rank 0, so you re-level it.${isOver() ? " Forma used to raise rank counts in the Forma total." : ""}</p>
+      ${advice}`;
+  }
+
+  function sidePanel(r) {
+    const key = S.selected; const k = S.cfg.kind;
+    const tabs = `<div class="ptabs" role="tablist" aria-label="Slot options">
+      ${[["mods", key[0] === "a" ? "Arcanes" : key[0] === "h" ? "Shards" : "Mods"], ["polarity", "Forma / Polarity"], ["builds", "Recommended builds"]].map(([id, l]) => `<button type="button" role="tab" class="ptab" aria-selected="${S.panel === id}" data-ptab="${id}">${l}</button>`).join("")}
+    </div>`;
+    let body = "";
+    const e = entry(key);
+    if (S.panel === "mods") {
+      if (key[0] === "h") {
+        const UI = window.WFUI;
+        const i = Number(key.slice(1));
+        const sh = (S.cfg.shards || [])[i] || { color: "", tau: false, bonus: "" };
+        const colors = UI ? UI.shardColors() : ["Crimson", "Amber", "Azure", "Violet", "Topaz", "Emerald"];
+        const bonuses = (UI && sh.color) ? UI.bonusList(sh.color) : [];
+        body = `<p class="muted small">Values from the Archon Shard wiki page. Regular first, Tauforged in parentheses. Source: ${esc(UI && UI.shardSource ? UI.shardSource() : "https://wiki.warframe.com/w/Archon_Shard")}</p>
+          <p class="muted">Color</p>
+          <div class="chips shard-colors">${colors.map((c) => `<button type="button" class="chip shard-${c.toLowerCase()}" data-shard-color="${esc(c)}" aria-pressed="${sh.color === c}">${esc(c)}</button>`).join("")}</div>
+          <label class="toggle"><input type="checkbox" data-shard-tau ${sh.tau ? "checked" : ""} ${sh.color ? "" : "disabled"}> Tauforged</label>
+          <p class="muted">Bonus</p>
+          <ul class="modpick">${bonuses.map((b) => `<li><button type="button" class="pick ${sh.bonus === b.id ? "on" : ""}" data-shard-bonus="${esc(b.id)}" aria-pressed="${sh.bonus === b.id}">
+            <span class="pk-name">${esc(b.label)}</span>
+            <span class="pk-desc muted">${esc(b.regular)} (${esc(b.tau)} Tauforged)</span></button></li>`).join("") || `<li class="muted">Pick a color first.</li>`}</ul>
+          ${(() => { const warn = UI && sh.bonus ? UI.shardIneligible(S.cfg.item, sh.color, sh.bonus) : ""; return warn ? `<p class="warn-list" role="status">${esc(warn)}</p>` : ""; })()}
+          ${sh.color ? `<button type="button" class="act sm danger" data-act="clear-shard">Clear this shard</button>` : ""}`;
+      } else if (key[0] === "a") {
+        const want = k === "warframe" ? ["Warframe"] : k === "primary" ? ["Primary", "Bow", "Shotgun"] : k === "secondary" ? ["Secondary"] : ["Melee"];
+        const q = S.search.toLowerCase();
+        const list = S.game.arcanes.filter((a) => want.includes(a.t) && (!q || a.n.toLowerCase().includes(q)));
+        body = `<input class="search" type="search" placeholder="Search arcanes" value="${esc(S.search)}" data-input="search" aria-label="Search arcanes">
+          ${S.arcaneNote ? `<p class="warn-list" role="status">${esc(S.arcaneNote)}</p>` : ""}
+          <ul class="modpick">${list.map((a) => `<li><button type="button" class="pick" data-arcane="${esc(a.n)}"><span class="pk-name">${esc(a.n)}</span><span class="pk-desc muted">${esc(a.d)}</span></button></li>`).join("")}</ul>`;
+      } else {
+        const pool = S.showAll ? S.game.mods : (S.pools[S.item.k + ":" + S.item.n] || []);
+        const q = S.search.toLowerCase();
+        const want = (m) => {
+          const stance = (m.ct || []).some((t) => /_STANCE$/.test(t));
+          if (key === "top") return k === "warframe" ? m.t === "Aura" : stance;
+          if (m.t === "Aura" || stance) return false;
+          if (key === "exilus") return !!m.x;
+          return true;
+        };
+        const inUse = new Set([S.cfg.top && S.cfg.top.mod, S.cfg.exilus.mod, ...S.cfg.slots.map((s) => s.mod)].filter(Boolean));
+        const list = pool.filter((m) => want(m) && (!q || m.n.toLowerCase().includes(q) || (m.d || "").toLowerCase().includes(q)) && (!S.polFilter || m.p === S.polFilter)).slice(0, 250);
+        body = `<input class="search" type="search" placeholder="Search ${esc(slotLabel(key, k).toLowerCase().startsWith("slot") ? "mods" : slotLabel(key, k) + " mods")}" value="${esc(S.search)}" data-input="search" aria-label="Search mods">
+          <div class="chips polchips" aria-label="Filter by polarity">${["", "V", "D", "-", "=", "R", "Y", "U"].map((p) => `<button type="button" class="chip" aria-pressed="${S.polFilter === p}" data-polfilter="${p}">${p ? glyph(p) + " " + polName(p) : "All"}</button>`).join("")}</div>
+          <label class="toggle small"><input type="checkbox" data-input="showall" ${S.showAll ? "checked" : ""}> Show every mod (skip weapon type filter)</label>
+          ${e && e.mod ? `<div class="cur-mod">In this slot: <b>${esc(e.mod)}</b>
+              <span class="rank-ctl">Rank <button type="button" class="act sm" data-act="rank-">\u2212</button> <b>${e.rank == null ? S.mods[e.mod].r : e.rank}</b>/${S.mods[e.mod].r} <button type="button" class="act sm" data-act="rank+">+</button></span>
+              <button type="button" class="act sm danger" data-act="remove">Remove</button></div>` : ""}
+          <ul class="modpick">${list.map((m) => `<li><button type="button" class="pick ${inUse.has(m.n) ? "inuse" : ""}" data-mod="${esc(m.n)}" draggable="true">
+              <span class="pk-top">${glyph(m.p)}<span class="pk-name">${esc(m.n)}</span><span class="pk-cost">${costLine(key, m.n)}</span></span>
+              <span class="pk-desc muted">${esc((m.d || "").replace(/\n/g, " "))}${inUse.has(m.n) ? " (already equipped)" : ""}</span></button></li>`).join("") || `<li class="muted">No mods match.</li>`}</ul>`;
+      }
+    } else if (S.panel === "polarity") {
+      if (key[0] === "a") body = `<p class="muted">Arcane slots have no polarity and use no capacity.</p>`;
+      else if (key[0] === "h") body = `<p class="muted">Archon Shard slots have no polarity and use no capacity.</p>`;
+      else {
+        const isTop = key === "top"; const isEx = key === "exilus";
+        const umbraOk = (k === "warframe" || k === "melee") && !isTop && !isEx;
+        const stanceLocked = isTop && k === "melee" && isExalted();
+        const opts = ["V", "D", "-", "=", "R", "Y"].concat(umbraOk ? ["U"] : []).concat(["*"]);
+        const inn = innatePol(key);
+        body = stanceLocked ? `<p class="muted">An exalted weapon's stance slot cannot take Forma (wiki Forma page).</p>` :
+          `<p class="muted">Pick the polarity for <b>${esc(slotLabel(key, k))}</b>. Its built-in polarity is <b>${esc(polName(inn))}</b>. Each change from the built-in polarity costs one Forma${isTop && k === "melee" ? " (Universal on a stance slot needs a Stance Forma)" : ""}. Universal needs an ${isTop && k === "warframe" ? "Aura Forma or Omni Forma" : "Omni Forma"}.${umbraOk ? " Umbra needs an Umbra Forma." : ""}</p>
+          <div class="polgrid">${[inn].concat(opts.filter((p) => p !== inn)).map((p) => `<button type="button" class="polbtn ${e && e.pol === p ? "on" : ""}" data-setpol="${p}" aria-pressed="${e && e.pol === p}">${p ? glyph(p) : '<span class="pol pol-none">\u2205</span>'}<span>${esc(polName(p))}${p === inn ? " (built in)" : ""}</span>${e && e.mod ? `<span class="pb-cost">${costWith(key, p)}</span>` : ""}</button>`).join("")}</div>
+          <p class="muted small">After the first Forma you can swap polarities between slots for free (Arsenal, Swap Polarity), so the counter treats built-in polarities as movable.</p>
+          <p class="muted small">A matching polarity costs half the drain, rounded up. A mismatched polarity costs drain × 1.25, rounded to the nearest number, per the wiki Mods table. A mismatched aura or stance gives 80% of its bonus, rounded down.</p>`;
+      }
+    } else {
+      const list = (S.builds.botBuilds || []).filter((b) => b.kind === k);
+      list.sort((a, b) => (b.item === S.cfg.item) - (a.item === S.cfg.item) || a.title.localeCompare(b.title));
+      body = `<p class="muted">Loads the whole build into the screen with its Forma already placed. Status: ${esc(STATUS)}. Team-reviewed means the review team agreed on the build.</p>
+        <ul class="buildpick">${list.map((b) => `<li><button type="button" class="pick" data-loadbuild="${esc(b.id)}">
+          <span class="pk-top"><span class="pk-name">${esc(b.title)}</span><span class="forma-badge">${b.forma.total} Forma</span></span>
+          <span class="pk-desc muted">${esc(b.date)} \u00B7 ${esc(b.activity)}</span></button></li>`).join("") || `<li class="muted">No recommended builds for this slot yet.</li>`}</ul>
+        <p class="muted small">Team-reviewed builds will be added here once the review team agrees on them.</p>`;
+    }
+    return `<div class="side-head"><span class="kicker">Selected</span><h3>${esc(slotLabel(key, k))}</h3></div>${tabs}<div class="pbody">${body}</div>`;
+  }
+  function costWith(key, pol) {
+    const e = entry(key); const m = S.mods[e.mod]; if (!m) return "";
+    const rel = E.relation(m.p, pol);
+    const raw = E.drainAt(m, e.rank);
+    if (key === "top" && m.b < 0) { const r = e.rank == null ? m.r : e.rank; return "+" + E.bonusValue(-m.b + r, rel); }
+    return E.slotCost(raw, rel);
+  }
+
+  function shardTotalsHtml() {
+    const UI = window.WFUI;
+    if (!UI || S.cfg.kind !== "warframe") return "";
+    const lines = UI.shardTotals(S.cfg.shards || []);
+    if (!lines.length) return `<p class="muted small shard-totals">No shard bonuses yet. Pick a color and a bonus for each slot. Values are from the wiki Archon Shard page.</p>`;
+    return `<ul class="shard-totals" aria-label="Shard bonus totals">${lines.map((l) => `<li>${esc(l.text)}</li>`).join("")}</ul>`;
+  }
+  function renderModScreen() {
+    const root = $("mods-root");
+    if (!root || !S.ready) return;
+    if (!S.cfg) { root.innerHTML = `<p class="muted">Loading…</p>`; return; }
+    syncRank(false);
+    const r = evaluateAll();
+    const k = S.cfg.kind;
+    const itemsOfKind = S.game.items.filter((i) => i.k === k);
+    const sup = k === "warframe" ? "Orokin Reactor" : "Orokin Catalyst";
+    const grid = `
+      <div class="mod-top-row">
+        ${S.cfg.top ? modCard("top", S.cfg.top, r.ev.top) : `<div class="mslot-spacer"></div>`}
+        ${modCard("exilus", S.cfg.exilus, r.ev.exilus)}
+      </div>
+      <div class="mod-grid">${S.cfg.slots.map((s, i) => modCard("s" + i, s, r.ev.slots[i])).join("")}</div>`;
+    const problems = r.problems.length ? `<ul class="warn-list probs">${r.problems.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : "";
+    const srcLabel = (S.loadedBuild && window.WFUI && window.WFUI.formatSource) ? window.WFUI.formatSource(S.loadedBuild.source) : "";
+    const lb = S.loadedBuild ? `<div class="loaded">Loaded: <b>${esc(S.loadedBuild.title)}</b> <span class="pill pending">${esc(window.WFUI && window.WFUI.statusLabel ? window.WFUI.statusLabel(S.loadedBuild) : STATUS)}</span> <span class="muted">${esc(S.loadedBuild.date)}${srcLabel ? " \u00B7 " + esc(srcLabel) : ""}</span> <button type="button" class="act" data-guide-build="${esc(S.loadedBuild.id)}">How to use this build</button></div>` : "";
+    root.innerHTML = `
+      <div class="arsenal">
+        ${slotBar()}
+        <div class="ars-bar">
+          <div class="field inline"><label for="ms-kind">Slot</label>
+            <select id="ms-kind" class="select">${Object.keys(KIND_LABEL).map((x) => `<option value="${x}" ${x === k ? "selected" : ""}>${KIND_LABEL[x]}</option>`).join("")}</select></div>
+          <div class="field inline grow"><label for="ms-item">${KIND_LABEL[k]}</label>
+            <input id="ms-item" class="search" list="ms-items" value="${esc(S.cfg.item)}" autocomplete="off" spellcheck="false">
+            <datalist id="ms-items">${itemsOfKind.map((i) => `<option value="${esc(i.n)}"></option>`).join("")}</datalist></div>
+          <div class="field inline"><label for="ms-rank">Rank</label>
+            <input id="ms-rank" type="number" min="0" max="${isOver() ? E.rankForForma(r.used.total, maxRankOf()) : (S.item.rk || 30)}" value="${S.cfg.rank}" class="search num"></div>
+          <label class="toggle"><input type="checkbox" id="ms-reactor" ${S.cfg.reactor ? "checked" : ""}> ${sup}</label>
+        </div>
+        ${lb}
+        <div class="ars-main">
+          <div class="ars-left">
+            <div class="ars-title"><h2>${esc(S.cfg.item)}</h2><span class="muted">${esc(S.item.c || KIND_LABEL[k])} \u00B7 built-in polarities: ${[S.innate.top && (k === "warframe" ? "aura " : "stance ") + polName(S.innate.top), S.innate.exilus && "exilus " + polName(S.innate.exilus), ...S.innate.slots.filter(Boolean).map(polName)].filter(Boolean).join(", ") || "none"}</span></div>
+            ${formaPanel(r)}
+            <div class="board">
+              <div class="board-mods">${grid}</div>
+              <div class="board-arc"><span class="kicker">Arcanes</span>${S.cfg.arcanes.map((_, i) => arcaneCard(i)).join("")}</div>
+              ${k === "warframe" ? `<div class="board-shards"><span class="kicker">Archon Shards</span><div class="shard-row">${(S.cfg.shards || [0,1,2,3,4]).map((_, i) => shardCard(i)).join("")}</div>${shardTotalsHtml()}</div>` : ""}
+            </div>
+            ${problems}
+            <div class="ars-actions">
+              <button type="button" class="act primary" data-act="apply" ${r.opt.fits ? "" : "disabled"}>Auto Forma (fewest to fit)</button>
+              <button type="button" class="act" data-act="reset">Remove all Forma</button>
+              <button type="button" class="act" data-act="clear">Clear mods</button>
+            </div>
+            <p class="muted small">Tap a slot, then pick a mod, a polarity or a recommended build on the right. On a computer you can also drag a mod from the list onto a slot. Costs are at max rank unless you change the rank. Mismatch cost is rounded to the nearest number, per the wiki Mods table.</p>
+          </div>
+          <aside class="ars-side" aria-label="Slot options">${sidePanel(r)}</aside>
+        </div>
+      </div>`;
+  }
+
+  function shardRowForBuild(b) {
+    const UI = window.WFUI;
+    const list = b.shards || [];
+    const filled = list.filter((s) => s && s.color && s.bonus);
+    if (!filled.length) return `<p class="shard-none">Shards: not specified</p>`;
+    const gems = filled.map((s) => `<li class="shard-chip shard-${esc((s.color || "").toLowerCase())}">${esc(UI ? UI.formatShard(s) : ((s.tau ? "Tauforged " : "") + s.color))}</li>`).join("");
+    return `<p class="muted" style="margin:4px 0">Archon Shards</p><ul class="shard-chips">${gems}</ul>`;
+  }
+  function buildCard(b) {
+    const f = b.forma;
+    const sup = b.kind === "warframe" ? "Orokin Reactor" : "Orokin Catalyst";
+    const steps = f.steps.length ? f.steps.map((s) => s.spare || s.slot === "spare" ? `<li>${esc(s.count || 1)} Forma on any remaining slot, to raise rank (these weapons gain 2 ranks per Forma, up to 40 at 5 Forma)</li>` : `<li>${s.slot === "top" ? (b.kind === "melee" ? "Stance slot" : "Aura slot") : s.slot === "exilus" ? "Exilus slot" : "Slot with " + esc(s.mod)}${s.slot === "top" || s.slot === "exilus" ? " (" + esc(s.mod) + ")" : ""}: <b>${esc(polName(s.pol))}</b> ${glyph(s.pol)}${s.pol === "U" ? " Umbra Forma" : ""}</li>`).join("") : "<li>No Forma needed</li>";
+    const mods = b.mods.map((m, i) => `<li>${i + 1}. ${esc(m)}</li>`).join("");
+    const needs = [sup, b.kind === "warframe" ? "Exilus Warframe Adapter" : "Exilus Weapon Adapter"].concat(b.kind !== "warframe" ? [KIND_LABEL[b.kind] + " Arcane Adapter"] : []);
+    return `<article class="bcard">
+      <div class="bc-head">
+        <div><span class="group-tag">${esc(KIND_LABEL[b.kind])} \u00B7 ${esc(b.date)}</span><h3>${esc(b.title)}</h3><p class="muted">${esc(b.activity)}</p></div>
+        <div class="forma-total" aria-label="Total Forma ${f.total}"><span class="ft-num">${f.total}</span><span class="ft-lab">Forma total</span>${f.umbra ? `<span class="ft-sub">${f.regular} Forma + ${f.umbra} Umbra</span>` : ""}</div>
+      </div>
+      <span class="pill pending">${esc(window.WFUI && window.WFUI.statusLabel ? window.WFUI.statusLabel(b) : (b.status || STATUS))}</span>
+      <dl class="kv">
+        <dt>${esc(b.kind === "warframe" ? "Frame" : "Weapon")}</dt><dd>${esc(b.item)}</dd>
+        ${b.top ? `<dt>${b.kind === "warframe" ? "Aura" : "Stance"}</dt><dd>${esc(b.top)}</dd>` : ""}
+        <dt>Exilus</dt><dd>${esc(b.exilus)}</dd>
+        <dt>Arcane${b.arcanes.length > 1 ? "s" : ""}</dt><dd class="arcane-line">${esc((b.arcanes || []).filter(Boolean).join(", ") || "none listed")}</dd>
+        ${b.helminth ? `<dt>Helminth</dt><dd>${esc(b.helminth)}</dd>` : ""}
+        <dt>Capacity</dt><dd>${f.remaining} spare after Forma${f.capacity ? ` (${f.capacity} capacity${f.rank ? ` at rank ${f.rank}` : ""})` : ""}</dd>
+        <dt>Needs</dt><dd>${esc(needs.join(", "))}</dd>
+      </dl>
+      <div class="shard-block">${shardRowForBuild(b)}</div>
+      <p class="muted" style="margin:8px 0 4px">Mods</p><ul class="modlist">${mods}</ul>
+      <p class="muted" style="margin:10px 0 4px">Where the Forma go</p><ol class="forma-steps">${steps}</ol>
+      <p class="muted small">Claimed count: ${esc(b.claimed || "not stated")}. Source: ${esc(window.WFUI && window.WFUI.formatSource ? window.WFUI.formatSource(b.source) : "")}</p>
+      <div class="card-acts">
+        <button type="button" class="act primary" data-openbuild="${esc(b.id)}">Open in Build Your Own</button>
+        <button type="button" class="act" data-guide-build="${esc(b.id)}">How to use this build</button>
+      </div>
+    </article>`;
+  }
+  function uniqueSorted(arr) { return [...new Set(arr.filter(Boolean))].sort((a, b) => a.localeCompare(b)); }
+  function renderBotBuilds(opts) {
+    const root = $("quick-builds-root");
+    if (!root || !S.ready) return;
+    const UI = window.WFUI;
+    const list = S.builds.botBuilds || [];
+    const f = UI ? UI.getFilters("quick-builds") : {};
+    const matched = UI ? list.filter((b) => UI.matchBuild(b, f, S.items)) : list;
+    const frames = uniqueSorted(list.filter((b) => b.kind === "warframe").map((b) => b.item));
+    if (f.frame && !frames.includes(f.frame)) frames.unshift(f.frame);
+    const types = uniqueSorted(S.game.items.map((i) => i.c).filter(Boolean));
+    const modes = uniqueSorted(["Steel Path", "Circuit", "Archon Hunt", "Netracells", "Disruption", "Survival", "Defense"].concat(list.flatMap((b) => [...(UI ? UI.allModeTags(b) : [b.activity])])));
+    const helms = uniqueSorted(list.map((b) => (b.helminth || "").split(/\s+over\s+/)[0].trim()));
+    const arcanes = uniqueSorted(list.flatMap((b) => b.arcanes || []));
+    const shardColors = (UI && UI.shardColors()) || ["Crimson", "Amber", "Azure", "Violet", "Topaz", "Emerald"];
+    const controls = [
+      UI.select("frame", f.frame || "", frames, "Any Warframe", "Warframe"),
+      UI.select("cat", f.cat || "", [{ value: "frame", label: "Warframe" }, { value: "weapon", label: "Weapon" }], "Any category", "Item category"),
+      UI.select("kind", f.kind || f.weapon || "", [{ value: "primary", label: "Primary" }, { value: "secondary", label: "Secondary" }, { value: "melee", label: "Melee" }], "Any slot", "Weapon type"),
+      UI.select("type", f.type || "", types, "Any subtype", "Subtype"),
+      UI.select("mode", f.mode || "", modes, "Any mode", "Game mode"),
+      UI.select("forma", UI.formaValue(f), [{ value: "le2", label: "2 or fewer" }, { value: "3-4", label: "3 to 4" }, { value: "ge5", label: "5 or more" }], "Any Forma count", "Forma"),
+      UI.select("helminth", f.helminth || "", helms, "Any Helminth", "Helminth"),
+      UI.select("incarnon", f.incarnon || "", [{ value: "1", label: "Incarnon only" }, { value: "0", label: "No Incarnon" }], "Any", "Incarnon"),
+      UI.select("arcane", f.arcane || "", arcanes, "Any arcane", "Arcane"),
+      UI.select("shard", f.shard || "", shardColors, "Any shard color", "Shard color"),
+      UI.select("status", f.status || "", [{ value: "Not yet team-reviewed", label: "Not yet team-reviewed" }, { value: "Team-reviewed", label: "Team-reviewed" }], "Any review status", "Review status")
+    ].join("");
+    const bar = UI.filterBar({
+      label: "Search Quick Builds",
+      searchId: "quick-builds-search",
+      placeholder: "Search Quick Builds",
+      filters: f,
+      shown: matched.length,
+      total: list.length,
+      controls
+    });
+    const groups = Object.keys(KIND_LABEL).map((k) => {
+      const items = matched.filter((b) => b.kind === k);
+      return items.length ? `<h2 class="section-title" style="margin:22px 0 10px">${KIND_LABEL[k]} (${items.length})</h2><div class="bgrid">${items.map(buildCard).join("")}</div>` : "";
+    }).join("");
+    const ex = S.builds.botBuildsExcluded || [];
+    const empty = matched.length ? "" : `<p class="muted" data-no-results>No Quick Builds match that filter.</p>`;
+    const body = `<p class="lead">${list.length} past Quick Builds that fit the rules. Each shows its total Forma and where it goes, worked out by this app from wiki mod data. Not yet team-reviewed.</p>
+      ${bar}
+      ${empty}${groups}
+      <details class="excluded"><summary>Not imported and why (${ex.length})</summary>
+        <table class="extable"><thead><tr><th>Date</th><th>Build</th><th>Why not</th></tr></thead><tbody>
+        ${ex.map((x) => `<tr><td>${esc(x.date)}</td><td>${esc(x.title)}<br><span class="muted small">${esc(window.WFUI && window.WFUI.formatSource ? window.WFUI.formatSource(x.source) : "")}</span></td><td>${esc((x.reasons || []).join("; "))}</td></tr>`).join("")}
+        </tbody></table></details>`;
+    if (opts && opts.keepBar && root.dataset.ready) {
+      const gridHost = root.querySelector("[data-qb-body]");
+      if (gridHost) {
+        gridHost.innerHTML = empty + groups;
+        UI.syncFilterMeta(root, matched.length, list.length, f);
+        return;
+      }
+    }
+    root.innerHTML = body.replace(empty + groups, `<div data-qb-body>${empty}${groups}</div>`);
+    if (!root.dataset.bound) {
+      UI.bindFilterBar(root, "quick-builds", (nf, src) => {
+        UI.writeHash("quick-builds");
+        renderBotBuilds({ keepBar: src === "input" });
+      });
+      root.dataset.bound = "1";
+    }
+    root.dataset.ready = "1";
+  }
+
+  /* ---------- events ---------- */
+  function placeMod(key, name) {
+    const e = entry(key); if (!e) return;
+    e.mod = name; e.rank = null; save();
+  }
+  function onClick(ev) {
+    const t = ev.target;
+    const slot = t.closest("[data-slot]");
+    if (slot && slot.closest("#mods-root")) { S.selected = slot.dataset.slot; S.search = ""; S.arcaneNote = ""; if ((S.selected[0] === "a" || S.selected[0] === "h") && S.panel === "polarity") S.panel = "mods"; renderModScreen(); return; }
+    const pt = t.closest("[data-ptab]"); if (pt) { S.panel = pt.dataset.ptab; renderModScreen(); return; }
+    const pm = t.closest("[data-mod]"); if (pm) { placeMod(S.selected, pm.dataset.mod); S.loadedBuild = S.loadedBuild && { ...S.loadedBuild, title: S.loadedBuild.title.replace(/ \(edited\)$/, "") + " (edited)" }; renderModScreen(); return; }
+    const pa = t.closest("[data-arcane]"); if (pa) {
+      const i = Number(S.selected.slice(1));
+      const name = pa.dataset.arcane;
+      if (S.cfg.arcanes.includes(name) && S.cfg.arcanes[i] !== name) {
+        S.arcaneNote = "That arcane is already in the other slot";
+      } else {
+        S.cfg.arcanes[i] = name;
+        S.arcaneNote = "";
+        save();
+      }
+      renderModScreen(); return;
+    }
+    const sc = t.closest("[data-shard-color]");
+    if (sc && S.selected[0] === "h") {
+      const i = Number(S.selected.slice(1)); const sh = S.cfg.shards[i];
+      const next = sc.dataset.shardColor;
+      if (sh.color !== next) { sh.color = next; sh.bonus = ""; }
+      save(); renderModScreen(); return;
+    }
+    const sb = t.closest("[data-shard-bonus]");
+    if (sb && S.selected[0] === "h") { S.cfg.shards[Number(S.selected.slice(1))].bonus = sb.dataset.shardBonus; save(); renderModScreen(); return; }
+    const pf = t.closest("[data-polfilter]"); if (pf) { S.polFilter = pf.dataset.polfilter; renderModScreen(); return; }
+    const sp = t.closest("[data-setpol]"); if (sp) { const e = entry(S.selected); if (e) { e.pol = sp.dataset.setpol; save(); } renderModScreen(); return; }
+    const lb = t.closest("[data-loadbuild]"); if (lb) { loadBuild(lb.dataset.loadbuild); S.panel = "mods"; renderModScreen(); return; }
+    const es = t.closest("[data-edit-slot]");
+    if (es) { activateSlot(es.dataset.editSlot); renderModScreen(); return; }
+    const ob = t.closest("[data-openbuild]");
+    if (ob) {
+      loadBuild(ob.dataset.openbuild);
+      S.panel = "mods";
+      renderModScreen();
+      const tab = (location.hash || "").replace(/^#/, "").split(/[/?]/)[0];
+      if (tab !== "builder") location.hash = "#builder";
+      else {
+        const ed = $("mods-root");
+        if (ed) ed.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      return;
+    }
+    const act = t.closest("[data-act]");
+    if (act && act.closest("#mods-root")) {
+      const a = act.dataset.act; const e = entry(S.selected);
+      if (a === "apply") applyPlan();
+      if (a === "reset") resetForma();
+      if (a === "clear") { S.cfg.slots.forEach((s) => (s.mod = "")); S.cfg.exilus.mod = ""; if (S.cfg.top) S.cfg.top.mod = ""; S.cfg.arcanes = S.cfg.arcanes.map(() => ""); if (S.cfg.shards) S.cfg.shards = S.cfg.kind === "warframe" && window.WFUI ? window.WFUI.emptyShards() : []; S.loadedBuild = null; save(); }
+      if (a === "clear-shard" && S.selected[0] === "h") { S.cfg.shards[Number(S.selected.slice(1))] = { color: "", tau: false, bonus: "" }; save(); }
+      if (a === "remove") { if (e) e.mod = ""; else if (S.selected[0] === "a") S.cfg.arcanes[Number(S.selected.slice(1))] = ""; else if (S.selected[0] === "h") S.cfg.shards[Number(S.selected.slice(1))] = { color: "", tau: false, bonus: "" }; save(); }
+      if ((a === "rank-" || a === "rank+") && e && e.mod) { const m = S.mods[e.mod]; const cur = e.rank == null ? m.r : e.rank; e.rank = Math.max(0, Math.min(m.r, cur + (a === "rank+" ? 1 : -1))); save(); }
+      renderModScreen();
+    }
+  }
+  function onInput(ev) {
+    const t = ev.target;
+    if (!t.closest || !t.closest("#mods-root")) return;
+    if (t.dataset.input === "search") {
+      S.search = t.value; const pos = t.selectionStart; renderModScreen();
+      const n = document.querySelector('#mods-root [data-input="search"]'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) { /* */ } }
+      return;
+    }
+  }
+  function onChange(ev) {
+    const t = ev.target;
+    if (!t.closest || !t.closest("#mods-root")) return;
+    if (t.dataset.input === "showall") { S.showAll = t.checked; renderModScreen(); return; }
+    if (t.hasAttribute("data-shard-tau") && S.selected[0] === "h") { S.cfg.shards[Number(S.selected.slice(1))].tau = t.checked; save(); renderModScreen(); return; }
+    if (t.id === "ms-kind") { activateSlot(t.value); renderModScreen(); return; }
+    if (t.id === "ms-item") { if (setItem(S.cfg.kind, t.value, true)) { renderModScreen(); } else { t.classList.add("bad"); } return; }
+    if (t.id === "ms-rank") {
+      const cap = isOver() ? E.rankForForma(E.formaUsed(S.cfg, S.innate).total, maxRankOf()) : (S.item.rk || 30);
+      S.cfg.rank = Math.max(0, Math.min(cap, Number(t.value) || 0));
+      save(); renderModScreen(); return;
+    }
+    if (t.id === "ms-reactor") { S.cfg.reactor = t.checked; save(); renderModScreen(); return; }
+  }
+  function onDragStart(ev) { const p = ev.target.closest && ev.target.closest("[data-mod]"); if (p) ev.dataTransfer.setData("text/plain", p.dataset.mod); }
+  function onDragOver(ev) { const s = ev.target.closest && ev.target.closest("#mods-root [data-slot]"); if (s && s.dataset.slot[0] !== "a" && s.dataset.slot[0] !== "h") ev.preventDefault(); }
+  function onDrop(ev) {
+    const s = ev.target.closest && ev.target.closest("#mods-root [data-slot]"); if (!s) return;
+    ev.preventDefault(); const name = ev.dataTransfer.getData("text/plain");
+    if (S.mods[name]) { S.selected = s.dataset.slot; placeMod(s.dataset.slot, name); renderModScreen(); }
+  }
+
+  async function init(buildsData) {
+    S.builds = buildsData;
+    try { await load(); } catch (e) {
+      const root = $("mods-root"); if (root) root.innerHTML = `<p class="error">${esc(e.message)}</p>`; return;
+    }
+    S.ready = true;
+    if (!restore()) { setItem("warframe", "Baruuk", false); const first = (S.builds.botBuilds || []).find((b) => b.kind === "warframe"); if (first) loadBuild(first.id); }
+    document.addEventListener("click", onClick);
+    document.addEventListener("input", onInput);
+    document.addEventListener("change", onChange);
+    document.addEventListener("dragstart", onDragStart);
+    document.addEventListener("dragover", onDragOver);
+    document.addEventListener("drop", onDrop);
+    render();
+  }
+  function render(opts) {
+    renderModScreen();
+    if (opts && opts.rebuild) {
+      const root = $("quick-builds-root");
+      if (root) delete root.dataset.ready;
+    }
+    renderBotBuilds(opts);
+  }
+  window.WFMods = { init, render, loadBuild, loadLoadout, activateSlot, state: S };
+})();

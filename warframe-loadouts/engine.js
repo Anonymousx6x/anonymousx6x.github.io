@@ -1,0 +1,307 @@
+/* Warframe Loadouts v2: mod capacity and Forma engine.
+   Rules verified against wiki.warframe.com on 2026-12-01 (see V2-NOTES.md):
+   - Matching polarity halves drain, rounded up (Mod page, Mod Capacity section; Polarity page).
+   - Mismatched polarity adds a quarter of the drain, rounded to nearest, per the wiki Mods table
+     (2-5 +1, 6-9 +2, 10-13 +3, 14-16 +4). Settled by the Mods table and a 2019 forum example of 9 to 11.
+     The Polarity page still says "rounded up".
+   - Aura and stance bonus: matching doubles it; mismatched gives 80% rounded down (Aura page); no polarity gives it as listed.
+   - Universal (Omni / Aura Forma) slot matches every polarity except Umbra; an Umbra mod there is neutral (Omni Forma page).
+   - Umbra polarity comes only from Umbra Forma, on Warframes and melee only, and not straight onto aura or exilus (Umbra Forma page).
+   - Capacity is the item rank, doubled by an Orokin Reactor or Catalyst (Orokin Reactor page). Max frame capacity 78 (60 + Steel Charge 9 x 2).
+   - Kuva, Tenet, Coda and Paracesis: each Forma adds 2 ranks, up to 40 at 5 Forma. Capacity with a Catalyst is
+     2 x min(40, 30 + 2 x Forma). Those Forma count in the total (Mastery Rank and Weapons wiki, Overleveling).
+*/
+(function (root) {
+  "use strict";
+  const POL = {
+    V: { name: "Madurai", glyph: "V" }, D: { name: "Vazarin", glyph: "D" }, "-": { name: "Naramon", glyph: "\u2013" },
+    "=": { name: "Zenurik", glyph: "=" }, R: { name: "Unairu", glyph: "R" }, Y: { name: "Penjaga", glyph: "Y" },
+    U: { name: "Umbra", glyph: "U" }, "*": { name: "Universal", glyph: "\u2726" }, "": { name: "None", glyph: "" }
+  };
+  const FORMA_POLS = ["V", "D", "-", "=", "R", "Y", "U"];
+
+  function relation(modPol, slotPol) {
+    if (!slotPol || !modPol) return "none";
+    if (slotPol === "*") return modPol === "U" ? "none" : "match";
+    return slotPol === modPol ? "match" : "mismatch";
+  }
+  function roundHalfUp(x) { return Math.floor(x + 0.5); }
+  function drainAt(mod, rank) {
+    const r = rank == null ? mod.r : Math.max(0, Math.min(rank, mod.r));
+    return mod.b + r;
+  }
+  function slotCost(drain, rel) {
+    if (rel === "match") return Math.ceil(drain / 2);
+    if (rel === "mismatch") return drain + roundHalfUp(drain / 4);
+    return drain;
+  }
+  function bonusValue(bonus, rel) {
+    if (rel === "match") return bonus * 2;
+    if (rel === "mismatch") return Math.floor(bonus * 0.8);
+    return bonus;
+  }
+  function isBonusMod(mod) { return mod && mod.b < 0; }
+
+  // A config: { kind, item, rank, reactor, top: {mod, rank, pol}, exilus: {mod, rank, pol}, slots: [8 x {mod, rank, pol}], arcanes: [] }
+  // "top" is the aura slot on a Warframe and the stance slot on melee. Primary and secondary have no top slot.
+  function slotValue(entry, modsByName, isTop) {
+    if (!entry || !entry.mod) return { value: 0, rel: "none", drain: 0 };
+    const mod = modsByName[entry.mod];
+    if (!mod) return { value: 0, rel: "none", drain: 0, missing: true };
+    const raw = drainAt(mod, entry.rank);
+    if (isTop && isBonusMod(mod)) {
+      const rel = relation(mod.p, entry.pol);
+      const r = entry.rank == null ? mod.r : Math.max(0, Math.min(entry.rank, mod.r));
+      const bonus = bonusValue(-mod.b + r, rel); // aura/stance: |base| + rank, e.g. Steel Charge 4 + 5 = 9
+      return { value: bonus, rel, drain: -bonus, raw };
+    }
+    const rel = relation(mod.p, entry.pol);
+    const cost = slotCost(Math.max(raw, 0), rel);
+    return { value: -cost, rel, drain: cost, raw };
+  }
+
+  function overlevelMaxRank(itemOrCfg) {
+    if (!itemOrCfg) return 30;
+    if (itemOrCfg.rk > 30) return itemOrCfg.rk;
+    if (itemOrCfg.maxRank > 30) return itemOrCfg.maxRank;
+    return 30;
+  }
+  function isOverlevel(itemOrCfg, opts) {
+    const max = (opts && opts.maxRank) || overlevelMaxRank(itemOrCfg);
+    return max > 30;
+  }
+  // Each Forma raises max rank by 2, capped at 40 (5 Forma). Wiki: Mastery Rank, Weapons (Overleveling).
+  function rankForForma(formaCount, maxRank) {
+    const cap = maxRank || 40;
+    return Math.min(cap, 30 + 2 * Math.max(0, formaCount || 0));
+  }
+  function baseCapacity(cfg, opts) {
+    opts = opts || {};
+    const maxRank = opts.maxRank || cfg.maxRank || 30;
+    let rank = cfg.rank || 30;
+    if (maxRank > 30) {
+      const f = opts.formaCount != null ? opts.formaCount : cfg.formaCount;
+      if (f != null) rank = Math.min(rank, rankForForma(f, maxRank));
+    }
+    return Math.max(0, rank) * (cfg.reactor ? 2 : 1);
+  }
+
+  function evaluate(cfg, modsByName, opts) {
+    const base = baseCapacity(cfg, opts);
+    const top = cfg.top ? slotValue(cfg.top, modsByName, true) : { value: 0, drain: 0, rel: "none" };
+    const ex = cfg.exilus ? slotValue(cfg.exilus, modsByName, false) : { value: 0, drain: 0, rel: "none" };
+    const slots = (cfg.slots || []).map((s) => slotValue(s, modsByName, false));
+    const bonus = top.value > 0 ? top.value : 0;
+    const used = ex.drain + slots.reduce((a, s) => a + s.drain, 0) + (top.value < 0 ? -top.value : 0);
+    const capacity = base + bonus;
+    return { base, bonus, capacity, used, remaining: capacity - used, top, exilus: ex, slots };
+  }
+
+  // Forma counting for a user config, treating innate polarities as a pool you can swap after the first Forma.
+  function formaUsed(cfg, innate) {
+    const pools = {}; const finals = {};
+    const add = (o, p) => { if (p) o[p] = (o[p] || 0) + 1; };
+    const swappable = [innate.top && cfg.kind === "warframe" ? innate.top : null, innate.exilus, ...(innate.slots || [])];
+    swappable.forEach((p) => add(pools, p));
+    const cur = [cfg.kind === "warframe" && cfg.top ? cfg.top.pol : null, cfg.exilus ? cfg.exilus.pol : null, ...(cfg.slots || []).map((s) => s.pol)];
+    cur.forEach((p) => add(finals, p));
+    let regular = 0, umbra = 0, omni = 0;
+    Object.keys(finals).forEach((p) => {
+      const extra = Math.max(0, finals[p] - (pools[p] || 0));
+      if (p === "U") umbra += extra; else if (p === "*") omni += extra; else regular += extra;
+    });
+    let stance = 0;
+    if (cfg.kind === "melee" && cfg.top && cfg.top.pol !== innate.top) {
+      if (cfg.top.pol === "*") stance += 1; else regular += 1;
+    }
+    const extra = cfg.extraForma || 0;
+    return { regular: regular + extra, umbra, omni, stance, extraForma: extra, total: regular + umbra + omni + stance + extra };
+  }
+
+  // Minimum Forma so the build fits. Mods can be moved between the 8 normal slots, and polarities can be swapped
+  // between aura, exilus and normal slots once the item has been polarized at least once (Arsenal page, Swap Polarity).
+  function optimize(cfg, innate, modsByName, opts) {
+    opts = opts || {};
+    const allowUmbra = cfg.kind === "warframe" || cfg.kind === "melee";
+    const maxRank = opts.maxRank || cfg.maxRank || 30;
+    const over = maxRank > 30;
+    const capAt = (formaCount) => {
+      if (over) return rankForForma(formaCount, maxRank) * (cfg.reactor ? 2 : 1);
+      return (cfg.rank || 30) * (cfg.reactor ? 2 : 1);
+    };
+    const positions = [];
+    if (cfg.kind === "warframe") positions.push({ key: "top", entry: cfg.top, isTop: true, innate: innate.top || "" });
+    positions.push({ key: "exilus", entry: cfg.exilus, isTop: false, innate: innate.exilus || "", isEx: true });
+    for (let i = 0; i < 8; i++) positions.push({ key: "s" + i, entry: (cfg.slots || [])[i], isTop: false, innate: (innate.slots || [])[i] || "" });
+
+    const innateCount = {};
+    positions.forEach((p) => { const k = p.innate || "_"; innateCount[k] = (innateCount[k] || 0) + 1; });
+    const innateTypes = Object.keys(innateCount).map((k) => (k === "_" ? "" : k));
+
+    // Stance slot for melee: separate, cannot be swapped.
+    let stancePlan = null, stanceValue = 0;
+    if (cfg.kind === "melee" && cfg.top && cfg.top.mod && modsByName[cfg.top.mod]) {
+      const keep = slotValue({ ...cfg.top, pol: innate.top || "" }, modsByName, true).value;
+      const mod = modsByName[cfg.top.mod];
+      const matched = slotValue({ ...cfg.top, pol: mod.p }, modsByName, true).value;
+      const exalted = opts.exalted;
+      stancePlan = { keep, matched, pol: mod.p, innate: innate.top || "", exalted };
+      stanceValue = keep;
+    }
+
+    function choicesFor(pos) {
+      const set = new Set(innateTypes);
+      const mod = pos.entry && pos.entry.mod ? modsByName[pos.entry.mod] : null;
+      if (mod && mod.p) set.add(mod.p);
+      const out = [];
+      set.forEach((p) => {
+        if (p === "U" && (!allowUmbra || pos.isTop || pos.isEx) && innateCount["U"] == null) return;
+        out.push(p);
+      });
+      return out;
+    }
+    function valueAt(pos, pol) {
+      if (!pos.entry || !pos.entry.mod) return 0;
+      return slotValue({ ...pos.entry, pol }, modsByName, pos.isTop).value;
+    }
+
+    // DP over positions; state = counts per final polarity
+    const types = Array.from(new Set([...innateTypes, ...FORMA_POLS, "*"]));
+    const idx = {}; types.forEach((t, i) => (idx[t] = i));
+    let states = new Map();
+    states.set(types.map(() => 0).join(","), { v: 0, path: [] });
+    positions.forEach((pos) => {
+      const next = new Map();
+      const choices = choicesFor(pos);
+      states.forEach((st, key) => {
+        const counts = key.split(",").map(Number);
+        choices.forEach((p) => {
+          const c = counts.slice(); c[idx[p]] += 1;
+          const k = c.join(",");
+          const v = st.v + valueAt(pos, p);
+          const prev = next.get(k);
+          if (!prev || v > prev.v) next.set(k, { v, path: st.path.concat(p) });
+        });
+      });
+      states = next;
+    });
+    let best = null;
+    states.forEach((st, key) => {
+      const counts = key.split(",").map(Number);
+      let regular = 0, umbra = 0, ok = true;
+      types.forEach((t, i) => {
+        const have = innateCount[t === "" ? "_" : t] || 0;
+        const extra = counts[i] - have;
+        if (t === "") { if (extra > 0) ok = false; return; }
+        if (extra > 0) { if (t === "U") umbra += extra; else if (t === "*") ok = false; else regular += extra; }
+      });
+      if (!ok) return;
+      const total = regular + umbra;
+      // With zero Forma, nothing can be swapped: aura and exilus keep their innate polarity.
+      if (total === 0) {
+        const fixedOk = positions.every((pos, i) => !(pos.isTop || pos.isEx) || st.path[i] === pos.innate);
+        if (!fixedOk) return;
+      }
+      for (const stanceForma of stancePlan && !stancePlan.exalted && stancePlan.matched > stancePlan.keep ? [0, 1] : [0]) {
+        const sv = stancePlan ? (stanceForma ? stancePlan.matched : stancePlan.keep) : 0;
+        const polarityTotal = total + stanceForma;
+        const maxK = over ? Math.max(polarityTotal, 5) : polarityTotal;
+        for (let k = polarityTotal; k <= maxK; k++) {
+          const base = capAt(k);
+          const remaining = base + st.v + sv;
+          if (remaining < 0) continue;
+          const cand = {
+            total: k, regular: regular + stanceForma + (k - polarityTotal), umbra, stanceForma,
+            spareForma: k - polarityTotal, remaining, path: st.path, base, stanceBonus: sv
+          };
+          if (!best || cand.total < best.total || (cand.total === best.total && cand.remaining > best.remaining)) best = cand;
+        }
+      }
+    });
+    if (!best) {
+      // Even every slot matched does not fit: report best possible
+      return { fits: false, reason: "Does not fit even with every slot matched. Drop or swap a mod." };
+    }
+    // Describe the plan
+    const used = {}; const steps = [];
+    const plan = positions.map((pos, i) => {
+      const p = best.path[i];
+      const k = p || "_";
+      used[k] = (used[k] || 0) + 1;
+      const innateLeft = (innateCount[k] || 0) - used[k] >= 0;
+      const isForma = p !== "" && !innateLeft;
+      const mod = pos.entry && pos.entry.mod;
+      if (isForma) steps.push({ key: pos.key, mod: mod || "(empty slot)", pol: p, umbra: p === "U" });
+      return { key: pos.key, mod: mod || "", pol: p, forma: isForma, rel: mod && modsByName[mod] ? relation(modsByName[mod].p, p) : "none" };
+    });
+    if (best.stanceForma) steps.push({ key: "top", mod: cfg.top.mod, pol: stancePlan.pol, stance: true });
+    if (best.spareForma) {
+      steps.push({
+        key: "spare", mod: "(any remaining slot)", pol: "", spare: true, count: best.spareForma,
+        note: "Needed to raise rank. Kuva, Tenet and Coda weapons gain 2 ranks per Forma, up to 40 at 5 Forma."
+      });
+    }
+    const stanceBonus = best.stanceBonus > 0 ? best.stanceBonus : 0;
+    return {
+      fits: true, total: best.total, regular: best.regular, umbra: best.umbra, stanceForma: best.stanceForma,
+      spareForma: best.spareForma || 0,
+      remaining: best.remaining, capacity: best.base + stanceBonus, rank: over ? rankForForma(best.total, maxRank) : (cfg.rank || 30), plan, steps,
+      stancePol: best.stanceForma ? stancePlan.pol : (stancePlan ? stancePlan.innate : null)
+    };
+  }
+
+  // Validation of a loadout against wiki rules
+  function validate(cfg, item, modsByName) {
+    const problems = [];
+    const names = [];
+    const check = (entry, where) => {
+      if (!entry || !entry.mod) return;
+      const m = modsByName[entry.mod];
+      if (!m) { problems.push(`${entry.mod}: not found in wiki mod data`); return; }
+      names.push(m.n);
+      if (where === "exilus" && !m.x) problems.push(`${m.n} is not an Exilus mod, so it cannot go in the Exilus slot`);
+      if (where === "top" && cfg.kind === "warframe" && m.t !== "Aura") problems.push(`${m.n} is not an Aura mod`);
+      if (where === "top" && cfg.kind === "melee" && !(m.ct || []).some((t) => /_STANCE$/.test(t))) problems.push(`${m.n} is not a stance`);
+      if (where === "top" && cfg.kind === "melee" && item && item.ct && m.ct && !m.ct.some((t) => item.ct.includes(t))) problems.push(`${m.n} does not fit ${item.n}'s weapon class`);
+      if (where === "slot" && (m.t === "Aura" || isBonusMod(m))) problems.push(`${m.n} cannot go in a normal slot`);
+      if (item && m.it && item.ct && m.it.some((t) => item.ct.includes(t))) problems.push(`${m.n} cannot be equipped on ${item.n}`);
+    };
+    check(cfg.top, "top"); check(cfg.exilus, "exilus"); (cfg.slots || []).forEach((s) => check(s, "slot"));
+    names.forEach((a, i) => {
+      if (names.indexOf(a) !== i) problems.push(`${a} is equipped twice`);
+      const ma = modsByName[a];
+      names.slice(i + 1).forEach((b) => {
+        const mb = modsByName[b];
+        if ((ma.i || []).includes(b) || (mb.i || []).includes(a)) problems.push(`${a} and ${b} cannot be equipped together`);
+      });
+    });
+    return Array.from(new Set(problems));
+  }
+
+  function modPool(item, mods) {
+    if (!item) return [];
+    const k = item.k;
+    const famNames = new Set([item.n, item.f, item.n.replace(/ Prime$| Umbra$| Vandal$| Wraith$/, "")].filter(Boolean));
+    const allowed = new Set();
+    if (k === "warframe") { allowed.add("Warframe"); allowed.add("Aura"); }
+    if (k === "primary") {
+      allowed.add("Primary");
+      if (item.c === "Shotgun") allowed.add("Shotgun");
+      else { allowed.add("Rifle"); if (item.c === "Rifle") allowed.add("Assault Rifle"); if (item.c === "Sniper Rifle") allowed.add("Sniper"); if (item.c === "Bow" || item.c === "Crossbow") allowed.add("Bow"); if (item.c === "Exalted Weapon") { allowed.add("Bow"); } }
+    }
+    if (k === "secondary") { allowed.add("Pistol"); if (item.c === "Tome") allowed.add("Tome"); }
+    if (k === "melee") { allowed.add("Melee"); if (item.c === "Glaive") allowed.add("Thrown Melee"); }
+    const tags = item.ct || [];
+    return mods.filter((m) => {
+      const stance = (m.ct || []).some((t) => /_STANCE$/.test(t));
+      if (stance) return k === "melee" && tags.some((t) => m.ct.includes(t));
+      if (!(allowed.has(m.t) || famNames.has(m.t))) return false;
+      if (m.ct && m.ct.length && tags.length && !m.ct.some((t) => tags.includes(t))) return false;
+      if (m.it && tags.some((t) => m.it.includes(t))) return false;
+      return true;
+    });
+  }
+
+  const api = { POL, FORMA_POLS, relation, slotCost, bonusValue, drainAt, evaluate, formaUsed, optimize, validate, modPool, baseCapacity, isOverlevel, overlevelMaxRank, rankForForma };
+  if (typeof module !== "undefined" && module.exports) module.exports = api; else root.WFEngine = api;
+})(typeof window !== "undefined" ? window : globalThis);

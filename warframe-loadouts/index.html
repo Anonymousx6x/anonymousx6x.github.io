@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Fan-made Warframe loadout reference, not affiliated with or endorsed by Digital Extremes Ltd. Warframe is a registered trademark of Digital Extremes Ltd. All related names, characters, and game content are copyright Digital Extremes Ltd.">
+  <title>Warframe Loadouts</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="shell">
+    <header class="masthead">
+      <div class="brand">
+        <div class="kicker">Arsenal reference</div>
+        <h1>Warframe Loadouts</h1>
+      </div>
+      <div class="meta-row">
+        <span class="pill" id="patch-pill">Patch</span>
+        <span class="pill pending" id="status-pill">Not yet team-reviewed</span>
+        <button type="button" class="act" data-open-help>How to use this app</button>
+        <button type="button" class="act" data-open-issues>Known Issues</button>
+      </div>
+    </header>
+
+    <div role="tablist" aria-label="App sections" class="tabs">
+      <button class="tab" role="tab" id="tab-activities" data-tab="activities" aria-controls="panel-activities" aria-selected="true">Activities</button>
+      <button class="tab" role="tab" id="tab-quick-builds" data-tab="quick-builds" aria-controls="panel-quick-builds" aria-selected="false">Quick Builds</button>
+      <button class="tab" role="tab" id="tab-all-round" data-tab="all-round" aria-controls="panel-all-round" aria-selected="false">Best All-Round</button>
+      <button class="tab" role="tab" id="tab-builder" data-tab="builder" aria-controls="panel-builder" aria-selected="false">Build Your Own</button>
+      <button class="tab" role="tab" id="tab-weekly" data-tab="weekly" aria-controls="panel-weekly" aria-selected="false">This Week</button>
+    </div>
+
+    <p class="error hidden" id="boot-error"></p>
+
+    <main id="main" tabindex="-1">
+      <section class="panel active" role="tabpanel" id="panel-activities" aria-labelledby="tab-activities">
+        <div id="activity-browse">
+          <p class="lead">One card per activity. Open a card to see the riven-free Quick Builds that fit, each marked Not yet team-reviewed or Team-reviewed.</p>
+          <div id="activity-filters"></div>
+          <div class="grid" id="activity-grid" style="margin-top:16px"></div>
+        </div>
+        <div id="activity-detail" class="hidden"></div>
+      </section>
+
+      <section class="panel" role="tabpanel" id="panel-quick-builds" aria-labelledby="tab-quick-builds">
+        <div id="quick-builds-root"><p class="muted">Loading…</p></div>
+      </section>
+
+      <section class="panel" role="tabpanel" id="panel-all-round" aria-labelledby="tab-all-round">
+        <p class="lead">The single general Steel Path frame is not settled yet. This card is ready to fill once a loadout is team-reviewed. Until then, the Quick Builds that fit Steel Path are shown on the card.</p>
+        <div id="all-round-filters"></div>
+        <div id="all-round-root"></div>
+      </section>
+
+      <section class="panel" role="tabpanel" id="panel-builder" aria-labelledby="tab-builder">
+        <p class="lead">Pick a mission type and a Warframe to see the riven-free Quick Builds that fit, then edit any slot in the arsenal below. Each build is marked Not yet team-reviewed or Team-reviewed.</p>
+        <div id="builder-filters"></div>
+        <div class="builder">
+          <form class="form-card" id="builder-form" onsubmit="return false;">
+            <div class="field">
+              <label for="builder-mission">Mission type</label>
+              <select id="builder-mission"></select>
+            </div>
+            <div class="field">
+              <label for="builder-frame">Warframe</label>
+              <input id="builder-frame" type="text" placeholder="Type any Warframe name" autocomplete="off" spellcheck="false">
+            </div>
+          </form>
+          <div class="reco">
+            <h2 class="section-title">Suggested loadout</h2>
+            <div id="builder-reco" style="margin-top:12px"></div>
+          </div>
+        </div>
+        <div class="builder-editor">
+          <h2 class="section-title">Edit this loadout</h2>
+          <p class="muted">The picked or suggested loadout loads into this in-game style arsenal. Switch slots to edit the Warframe and each weapon. Watch capacity, and see how many Forma you need when you run out.</p>
+          <div id="mods-root"><p class="muted">Loading mod data…</p></div>
+        </div>
+        <div id="builder-matches" style="margin-top:18px"></div>
+      </section>
+
+      <section class="panel" role="tabpanel" id="panel-weekly" aria-labelledby="tab-weekly">
+        <div id="weekly-filters"></div>
+        <div id="weekly-root"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div id="footer-disclaimer">Fan-made, not affiliated with or endorsed by Digital Extremes Ltd. Warframe is a registered trademark of Digital Extremes Ltd. All related names, characters, and game content are copyright Digital Extremes Ltd.</div>
+      <div>Static app. Edit builds.json to add a loadout. Mod data from the Warframe Wiki (wiki.warframe.com, CC BY-SA), fetched Dec 1, 2026.</div>
+    </footer>
+  </div>
+
+  <div class="modal-overlay" id="app-modal" hidden role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal" role="document">
+      <button type="button" class="modal-close act" data-close-modal aria-label="Close">Close</button>
+      <div class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="engine.js" defer></script>
+  <script src="extras.js" defer></script>
+  <script src="modscreen.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
