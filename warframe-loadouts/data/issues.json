@@ -1,0 +1,13 @@
+{
+  "title": "Known Issues",
+  "intro": "Things this app does not yet cover.",
+  "items": [
+    {
+      "id": "companions",
+      "title": "No companion editor in Build Your Own",
+      "detail": "The arsenal on Build Your Own covers Warframes and the three weapon slots only. Companion loadouts were not imported, and no companion Quick Build is in the library.",
+      "status": "No fix planned yet",
+      "plan": ""
+    }
+  ]
+}

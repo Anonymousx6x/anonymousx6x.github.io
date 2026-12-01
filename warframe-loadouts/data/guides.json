@@ -1,0 +1,305 @@
+{
+  "meta": {
+    "note": "Usage text is taken from the original write-ups, rewritten as app how-to where a game rule is not cited. Game-mechanic sentences that remain include a public wiki.warframe.com URL in citations, verified Dec 1, 2026. Forma steps are the app's computed plan, not a new claim. No numbers were invented."
+  },
+  "builds": {
+    "botd-1004-saryn-prime": {
+      "kind": "sourced",
+      "source": "Build of the Day, Oct 4 2026",
+      "sourceLabel": "Build of the Day, Oct 4 2026",
+      "playstyle": "The write-up uses Saryn Prime with Roar listed as the Helminth (over Molt).",
+      "combo": "The write-up's loop is Spores, then Roar, then Toxic Lash, then shoot or melee, then Miasma on packs. Toxic Lash can burst Spores on striking afflicted targets. The write-up notes there is no Primed Flow, so watch energy on expensive casts.",
+      "mods": "The card lists Growing Power as the aura, Power Drift in Exilus, the three Umbral mods, Blind Rage, and the rest of the listed Strength and survival suite, with Molt Augmented and Arcane Energize as the two arcanes. Growing Power increases Ability Strength after a weapon status effect, and companion weapons that inflict a status effect also trigger it.",
+      "swaps": "The write-up allows regular Saryn in place of Saryn Prime. It does not list a replacement if a named frame mod is missing.",
+      "modes": "The write-up was written for a Circuit week when Saryn was free in Normal Circuit, and it flags Archon Nira as that week's Amber shard drop. Treat those week-specific notes as historical, not current.",
+      "citations": [
+        {
+          "title": "Saryn",
+          "url": "https://wiki.warframe.com/w/Saryn"
+        },
+        {
+          "title": "Growing Power",
+          "url": "https://wiki.warframe.com/w/Growing_Power"
+        }
+      ]
+    },
+    "botd-1007-nova": {
+      "kind": "sourced",
+      "source": "Build of the Day, Oct 7 2026",
+      "sourceLabel": "Build of the Day, Oct 7 2026",
+      "playstyle": "The write-up uses Nova with Xata's Whisper listed as the Helminth (over Antimatter Drop).",
+      "combo": "The write-up's loop is Null Star, then Xata's Whisper, then tap Molecular Prime for Archon and Netracell defense, or hold it for Circuit spawns. Follow that listed order on the card.",
+      "mods": "The card lists Intensify, Transient Fortitude, Augur Secrets, Primed Continuity, Streamline, Adaptation, and Molecular Fission, with Molt Efficiency and Arcane Energize as the arcanes.",
+      "swaps": "The write-up discusses Nova Prime energy as a larger pool, not as a required swap.",
+      "modes": "The write-up names Archon and Netracell defense for the tap prime, and Circuit for the hold prime."
+    },
+    "botd-1014-valkyr": {
+      "kind": "sourced",
+      "source": "Build of the Day, Oct 14 2026",
+      "sourceLabel": "Build of the Day, Oct 14 2026",
+      "playstyle": "The write-up uses Valkyr as a melee front-liner, with Roar listed as the Helminth (over Rip Line) and Hate as the main melee.",
+      "combo": "The write-up's loop is Roar, then Warcry, then Paralysis, then Hate. It keeps Hysteria for emergencies, binds that stop you treating wounds, or when status procs are the threat.",
+      "mods": "The card lists Steel Charge as the aura. The write-up names Arcane Fury and Arcane Reaper, and says you can swap Fury for Arcane Energize if you are energy-starved.",
+      "swaps": "If energy is tight, the write-up swaps Arcane Fury for Arcane Energize. It lists Valkyr Prime as needing fewer Forma than regular Valkyr.",
+      "modes": "The write-up was written in a week when Valkyr was in Normal Circuit and Hate was an SP Circuit adapter. Treat those week-specific notes as historical, not current."
+    },
+    "botd-1016-nekros": {
+      "kind": "sourced",
+      "source": "Build of the Day, Oct 16 2026",
+      "sourceLabel": "Build of the Day, Oct 16 2026",
+      "playstyle": "The write-up uses Nekros with Nourish listed as the Helminth (over Soul Punch).",
+      "combo": "The write-up's loop is Shadows, then Terrify, then Nourish, then toggle Desecrate, then weapons. It recasts Shadows when they thin to about 5.",
+      "mods": "The card lists Growing Power as the aura, Power Drift, Shield of Shadows, Despoil, and a Strength and Duration suite with Primed Flow and Streamline, with Arcane Blessing and Arcane Energize as the arcanes. Growing Power increases Ability Strength after a weapon status effect, and companion weapons that inflict a status effect also trigger it.",
+      "swaps": "The write-up lists alternative shards but keeps Azure health, Crimson melee crit, and Crimson Strength as the default set on the card. It also contrasts Prime (fewer Forma) with base Nekros.",
+      "modes": "The write-up argues for Nekros as a free-frame pick. It does not give a separate per-mode grade.",
+      "citations": [
+        {
+          "title": "Growing Power",
+          "url": "https://wiki.warframe.com/w/Growing_Power"
+        }
+      ]
+    },
+    "botd-1017-protea-prime": {
+      "kind": "sourced",
+      "source": "Build of the Day, Oct 17 2026",
+      "sourceLabel": "Build of the Day, Oct 17 2026",
+      "playstyle": "The write-up uses Protea Prime with Roar listed as the Helminth (over Blaze Artillery).",
+      "combo": "The write-up's rotation is Anchor, then tap Grenade Fan three times on the pack, then Roar as the fourth cast, then shoot or melee inside the anchor. It holds Grenade Fan for satellites before big Archon phases.",
+      "mods": "Follow the imported mod list on the card for the exact eight mods. The write-up also mentions the Dispensary and Amber shard energy-orb interaction as listed on that card.",
+      "swaps": "The write-up does not name a replacement if a listed frame mod is missing.",
+      "modes": "The write-up itself calls out holding Grenade Fan satellites before big Archon phases."
+    },
+    "botd-1019-mirage-prime": {
+      "kind": "sourced",
+      "source": "Build of the Day, Oct 19 2026",
+      "sourceLabel": "Build of the Day, Oct 19 2026",
+      "playstyle": "The write-up uses Mirage Prime with Gloom listed as the Helminth (over Prism), plus Hall of Mirrors and Solar Eclipse (Total Eclipse).",
+      "combo": "The write-up's rotation is Hall of Mirrors, then hold Eclipse (Solar), then turn Gloom on, then fight inside the ring. It recasts Hall of Mirrors and Eclipse together, and it says to roll often because of the listed Melee Careen and Ice Storm notes.",
+      "mods": "Follow the imported mod list on the card.",
+      "swaps": "The write-up does not name a replacement if a listed frame mod is missing.",
+      "modes": "The write-up was written in an Archon Amar (Crimson shard) week. Treat the weekly drop as historical."
+    },
+    "botd-1020-citrine-prime": {
+      "kind": "sourced",
+      "source": "Build of the Day, Oct 20 2026",
+      "sourceLabel": "Build of the Day, Oct 20 2026",
+      "playstyle": "The write-up uses Citrine Prime with Pillage listed as the Helminth (over Fractured Blast), around a gem window with Preserving Shell and Crystallize.",
+      "combo": "The write-up's rotation is: place the Gem at your feet, then the Sculptor window, then Shell, then Pillage, then Crystallize (it says look straight up or down for a 360 degree cone), then shoot the growths. Recast the Gem to keep Sculptor up, and recast Crystallize when new enemies arrive.",
+      "mods": "Follow the imported mod list on the card.",
+      "swaps": "The write-up's companion weapon section is about orbs, not a frame-mod substitute.",
+      "modes": "The write-up discusses Rubico as the Archon and Overguard deleter once Crystallize is up."
+    },
+    "botd-1027-chroma-prime": {
+      "kind": "sourced",
+      "source": "Build of the Day, Oct 27 2026",
+      "sourceLabel": "Build of the Day, Oct 27 2026",
+      "playstyle": "The write-up uses Chroma Prime with Nourish listed as the Helminth (over Effigy). It is theorycraft only and was not play-tested.",
+      "combo": "The write-up keeps Vex Armor and Cold Ward up, then recasts to refresh, then casts Nourish. It describes an energy loop of Vex, Ward, and Nourish over the ability duration, paid with orbs and Arcane Energize.",
+      "mods": "The card lists Umbral Intensify, Transient Fortitude, Blind Rage, Power Drift, Primed Continuity, Streamline, Vitality, and Growing Power as the aura, with Molt Augmented and Arcane Energize as the arcanes. Ownership of those pieces is marked unknown in the write-up. Growing Power increases Ability Strength after a weapon status effect, and companion weapons that inflict a status effect also trigger it.",
+      "swaps": "Regular Chroma is the listed fallback (it was free in that week's Normal Circuit). If you lack Umbral Intensify, the write-up uses Intensify instead. If you lack Nourish, it says to keep Effigy, or subsume Roar if you already have it.",
+      "modes": "The write-up marks the math as paper-only, and ownership of mods, arcanes, shards, and Helminth as unknown.",
+      "citations": [
+        {
+          "title": "Growing Power",
+          "url": "https://wiki.warframe.com/w/Growing_Power"
+        }
+      ]
+    },
+    "botd-1028-mesa-prime": {
+      "kind": "sourced",
+      "source": "Build of the Day, Oct 28 2026",
+      "sourceLabel": "Build of the Day, Oct 28 2026",
+      "playstyle": "The write-up uses Mesa Prime with Roar listed as the Helminth (over Ballistic Battery), and Peacemaker with Regulators Prime as the main damage. It calls energy the weak point.",
+      "combo": "The write-up does not give a full cast-order loop for Mesa. It uses Shatter Shield and Shooting Gallery as usual, then Peacemaker for the main damage, with Roar up. Helminth Roar castability during Peacemaker is listed as unproven.",
+      "mods": "Follow the imported mod list on the card. The write-up compares a Crimson Secondary Critical Chance shard to a Strength shard for Regulators, but it does not lock in a full five-shard set, so the card does not invent one.",
+      "swaps": "The write-up does not name a replacement if a listed frame mod is missing. Arcane Energize ownership is flagged as a weak point.",
+      "modes": "The write-up is a Circuit-week Mesa piece. Unproven items include Helminth Roar during Peacemaker and ownership of the listed pieces."
+    },
+    "botd-1029-nidus-prime": {
+      "kind": "sourced",
+      "source": "Build of the Day, Oct 29 2026",
+      "sourceLabel": "Build of the Day, Oct 29 2026",
+      "playstyle": "The write-up uses Nidus Prime with Roar listed as the Helminth (over Ravenous).",
+      "combo": "The short write-up and digest do not spell out a full loop. They use Virulence and Larva to build and spend stacks, keep Parasitic Link on a tough target, and keep Roar up. Ravenous was replaced by Roar in this revision.",
+      "mods": "The digest names Arcane Persistence and Molt Augmented. Follow the imported mod list on the card.",
+      "swaps": "The digest does not name a frame-mod substitute. Strun Incarnon ownership is unknown in the write-up, and is not part of this imported frame card.",
+      "modes": "Paper DPS versus armored Steel Path is listed as unproven. Persistence notes in the write-up depend on the listed Azure armor shards."
+    },
+    "botd-1102-inaros-prime": {
+      "kind": "sourced",
+      "source": "Build of the Day, Nov 2 2026",
+      "sourceLabel": "Build of the Day, Nov 2 2026",
+      "playstyle": "The write-up uses Inaros Prime as a health tank, with Roar listed as the Helminth (over Desiccation).",
+      "combo": "The write-up's loop is Scarab Shell, Roar, Scarab Swarm on the pack, Sandstorm to knock down and heal, then ground finishers.",
+      "mods": "The card lists Arcane Persistence and Molt Augmented. The write-up says Persistence only holds with Shell active. Follow the imported mod list on the card.",
+      "swaps": "The write-up does not name a replacement if a listed frame mod is missing.",
+      "modes": "Written for Steel Path, Archon Boreal, and Steel Path Circuit. The write-up marks it unproven without play."
+    },
+    "botd-1103-titania-prime": {
+      "kind": "sourced",
+      "source": "Build of the Day, Nov 3 2026",
+      "sourceLabel": "Build of the Day, Nov 3 2026",
+      "playstyle": "The write-up uses Titania Prime mainly in Razorwing with Dex Pixia as the damage weapon, and Roar listed as the Helminth (over Lantern).",
+      "combo": "The write-up does not give a short numbered loop. It enters Razorwing for the main damage, keeps Roar up, and uses Dex Pixia. Tribute and Lantern are not the Helminth slot (Roar replaced Lantern). Energy drain in Razorwing is called out as a real budget item.",
+      "mods": "The card lists Molt Augmented and either Arcane Pistoleer or Arcane Energize as the arcanes. Follow the imported frame mod list on the card. The write-up notes Hunter Adrenaline is Warframe-only.",
+      "swaps": "Arcane Pistoleer or Arcane Energize, per the write-up. The melee section offers Praedos or Hespar for the loadout's melee slot, which is a separate imported card when it exists.",
+      "modes": "Written for Steel Path, Archon Boreal, and Steel Path Circuit. A later revision notes some weapons are for use outside Razorwing only."
+    },
+    "g041-caliban-prime": {
+      "kind": "sourced",
+      "source": "Caliban Prime write-up",
+      "sourceLabel": "Caliban Prime write-up",
+      "playstyle": "The write-up uses Caliban Prime with Lethal Progeny, Razor Gyre with the Razor Mortar augment, and Nourish listed as the Helminth (over Fusion Strike). It names Caustic Strike (an Operator Unairu ability) as the strip when Nourish is subsumed, or Fusion Strike if you keep it.",
+      "combo": "The write-up's rotation is Lethal Progeny (Ortholysts), let them attack to stack Arcane Camisado, recast Lethal Progeny, Nourish next to them, Razor Gyre with Razor Mortar into the pack, then Caustic Strike or Fusion Strike for strip, then Sentient Wrath.",
+      "mods": "The card lists Arcane Camisado and Molt Augmented. Follow the imported mod list on the card. The digest says to put each Forma polarity on the slot where its mod sits in the listed order.",
+      "swaps": "The digest lists Acceltra Prime as a substitute primary, and Nikana Prime if Praedos Incarnon is not up. Those are other slots, not frame-mod substitutes. Ownership of mods, arcanes, shards, and Helminth is unconfirmed in the digest.",
+      "modes": "The write-up marks it unproven without play, including Nourish radius on the Helminth version, Camisado holding for the whole summon life, and Ortholyst damage models."
+    },
+    "botd-1106-ivara-prime": {
+      "kind": "sourced",
+      "source": "Build of the Day, Nov 6 2026",
+      "sourceLabel": "Build of the Day, Nov 6 2026",
+      "playstyle": "The write-up uses Ivara Prime with Roar listed as the Helminth (over Navigator), plus Prowl and Artemis Bow. It treats energy under Prowl as a real limit and lists passive regen, Energy Siphon, Wellspring, and squad restores as not working during Prowl.",
+      "combo": "The write-up does not give a one-line loop. It stays in Prowl, keeps Roar up, and fires Artemis Bow. It notes Update 42 fixed a Prowl-then-Artemis cast order bug, and it selects Spectral Serration on Artemis and Braton in the comparison table. Sleep and Cloak arrows are for control; the write-up says those do nothing to Archon Boreal.",
+      "mods": "The card lists Molt Augmented and Arcane Energize. The write-up calls Seismic Bond a conditional Efficiency tool that does not apply in the Circuit (no companions). Follow the imported frame list on the card.",
+      "swaps": "Empowered Quiver is a static variant only, not the default, because the loop moves. Longbow Sharpshot is selected on Artemis if the Arsenal allows it. Deathtrap Trigger is not the default.",
+      "modes": "The write-up's own grades, not endorsements: Steel Path normal missions A minus on paper; Archon Boreal B, attenuation aware; Steel Path Circuit C, cave dependent, no companions; Netracells B, unproven."
+    },
+    "botd-1109-harrow": {
+      "kind": "sourced",
+      "source": "Build of the Day, Nov 9 2026",
+      "sourceLabel": "Build of the Day, Nov 9 2026",
+      "playstyle": "The write-up uses Harrow with Roar listed as the Helminth (over Penance), option B in that write-up, and Lasting Covenant as the Covenant uptime tool.",
+      "combo": "The write-up's cast order is Thurible (channel 25, or 50 when safe), then Roar, then Condemn into the group, then Covenant while they shoot you, then weak point kills on chained enemies, then Condemn again whenever your shields break or a new group arrives.",
+      "mods": "Follow the imported mod list on the card. The write-up uses Corrosive Projection as the aura for Steel Path and Netracells, and says it does nothing against Archon Amar (his armor cannot be removed). On Amar runs the write-up keeps it only for the capacity bonus.",
+      "swaps": "The write-up compares Helminth options and arcanes (Avenger versus Molt Augmented) in the comparison section. Regular Boar works if Boar Prime is missing, and regular Gammacor works if Synoid Gammacor is missing, on the weapon cards.",
+      "modes": "The write-up's own ratings: Steel Path recommended on paper; Archon Hunt (Amar) usable, not optimal; Netracells usable, below its Steel Path rating; Steel Path Circuit not rated on purpose."
+    },
+    "botd-1125-baruuk": {
+      "kind": "sourced",
+      "source": "Build of the Day, Nov 25 2026",
+      "sourceLabel": "Build of the Day, Nov 25 2026",
+      "playstyle": "The write-up uses Baruuk with Roar listed as the Helminth (over Elude) and Desert Wind as the exalted. Nothing in the write-up is play-tested.",
+      "combo": "The write-up models a sustain loop: Serene Storm, Lull, and Desolate Hands as listed, then Desert Wind as the exalted. Keep the listed sustain conditions (Seismic Bond stacks, Lull connecting) in mind.",
+      "mods": "The card lists Arcane Energize and Arcane Fury. The write-up compares Molt Augmented instead of Fury, and says Growing Power would be slightly higher but is conditional, so Steel Charge stays. Follow the imported frame list on the card.",
+      "swaps": "Molt Augmented is the listed alternative to Arcane Fury. Desert Wind Exilus alternatives are discussed in the write-up, but Desert Wind itself is not an imported Quick Build (it stays not imported).",
+      "modes": "The write-up's own ratings: Steel Path recommended, conditional on the sustain table; Archon Boreal usable; Netracells has element notes for Murmur; Steel Path Circuit not rated."
+    },
+    "botd-1020-rubico-prime": {
+      "kind": "sourced",
+      "source": "Build of the Day, Oct 20 2026",
+      "sourceLabel": "Build of the Day, Oct 20 2026",
+      "playstyle": "The write-up uses Rubico Prime as the hitscan sniper for Citrine's Crystallize window. It calls crit-chance mods dead slots in that window, and uses the rifle as the Archon and Overguard deleter while growths still take the other guns.",
+      "combo": "Use it after Crystallize is up, as in the Citrine rotation. This card is the weapon only.",
+      "mods": "Follow the imported mod list on the card. Primary Frostbite is named in the write-up heading.",
+      "swaps": "If Rubico Prime was sold, the write-up says base Rubico is a credit blueprint in the Market.",
+      "modes": "Called out in the write-up for Archon and Overguard work under Crystallize."
+    },
+    "botd-1029-nikana-prime": {
+      "kind": "sourced",
+      "source": "Build of the Day, Oct 29 2026",
+      "sourceLabel": "Build of the Day, Oct 29 2026",
+      "playstyle": "The write-up uses Nikana Prime as the melee for the Nidus day, with Blind Justice and Mentor's Legacy in Exilus. It is also listed later as a substitute when Praedos Incarnon is not available.",
+      "combo": "Use it as a standard crit melee with the imported stance and mods. The write-up does not give a separate weapon-only loop.",
+      "mods": "Follow the imported list on the card, including Mentor's Legacy in Exilus (a Rev 2 fix).",
+      "swaps": "Praedos Incarnon is the later preferred melee in the Caliban digest, with Nikana Prime as the substitute.",
+      "modes": "No separate mode grade for the weapon alone."
+    },
+    "botd-1102-skana-prime": {
+      "kind": "sourced",
+      "source": "Build of the Day, Nov 2 2026",
+      "sourceLabel": "Build of the Day, Nov 2 2026",
+      "playstyle": "The write-up uses Skana Prime Incarnon as the Steel Path Circuit melee on the Inaros day, with Crimson Dervish.",
+      "combo": "The frame loop on that day is the Inaros card. This card is the weapon only. The write-up does not give a separate weapon loop.",
+      "mods": "Follow the imported list on the card.",
+      "swaps": "The write-up does not name a substitute for this imported list.",
+      "modes": "Written as an SP Circuit pick for that week."
+    },
+    "botd-1103-kunai": {
+      "kind": "sourced",
+      "source": "Build of the Day, Nov 3 2026 and Nov 6 2026",
+      "sourceLabel": "Build of the Day, Nov 3 2026 and Nov 6 2026",
+      "playstyle": "The write-ups use Kunai Incarnon as a silent secondary, on the Titania day (SP Circuit) and again on the Ivara day as the silent sidearm.",
+      "combo": "The Ivara write-up discusses a Braton-to-Kunai swap only if you take Deathtrap Trigger, which is not the default. Otherwise throw Kunai as a silent secondary.",
+      "mods": "Follow the imported list on the card.",
+      "swaps": "The Ivara write-up marks Deathtrap Trigger as not default.",
+      "modes": "Silent play on the Ivara write-up. SP Circuit pick on the Titania write-up."
+    },
+    "botd-1106-praedos": {
+      "kind": "sourced",
+      "source": "Build of the Day, Nov 6 2026",
+      "sourceLabel": "Build of the Day, Nov 6 2026",
+      "playstyle": "The write-up uses Praedos Incarnon with Gemini Cross as the Zariman gap-fill melee on the Ivara day.",
+      "combo": "The write-up does not give a weapon-only loop. Use it as the melee when not in a frame exalted.",
+      "mods": "Follow the imported list on the card.",
+      "swaps": "The Titania write-up offers Hespar as the other melee option that day. The Caliban digest uses Nikana Prime as the substitute if Praedos Incarnon is not up.",
+      "modes": "No separate mode grade for the weapon alone."
+    },
+    "botd-1109-boar-prime": {
+      "kind": "sourced",
+      "source": "Build of the Day, Nov 9 2026",
+      "sourceLabel": "Build of the Day, Nov 9 2026",
+      "playstyle": "The write-up uses Boar Prime Incarnon as Harrow's primary. It uses Heat procs plus Corrosive Projection as the Steel Path armor strip, and says they do nothing to Archon Amar.",
+      "combo": "Use it in the Harrow cast order while Covenant and Condemn are up. Regular Boar works, per the write-up.",
+      "mods": "Follow the imported list on the card.",
+      "swaps": "Regular Boar works if Boar Prime is missing. The write-up notes Boar Prime is vaulted, and regular Boar's blueprint drops from Drekar Troopers.",
+      "modes": "See the Harrow write-up's mode ratings: strong on Steel Path paper, weaker on Amar, Viral-resisted in Netracells."
+    },
+    "botd-1109-synoid-gammacor": {
+      "kind": "sourced",
+      "source": "Build of the Day, Nov 9 2026",
+      "sourceLabel": "Build of the Day, Nov 9 2026",
+      "playstyle": "The write-up uses Synoid Gammacor Incarnon as Harrow's secondary. It flags that Archon Amar resists Magnetic for this gun.",
+      "combo": "Use it as the secondary in the Harrow kit. Regular Gammacor also works, per the write-up.",
+      "mods": "Follow the imported list on the card.",
+      "swaps": "The write-up lists regular Gammacor from the Market, or Synoid Gammacor from Cephalon Suda.",
+      "modes": "The write-up's Amar rating is weaker in part because he resists Magnetic."
+    },
+    "botd-1109-anku": {
+      "kind": "sourced",
+      "source": "Build of the Day, Nov 9 2026",
+      "sourceLabel": "Build of the Day, Nov 9 2026",
+      "playstyle": "The write-up uses Anku Incarnon with Reaping Spiral as Harrow's melee.",
+      "combo": "The write-up does not give a weapon-only loop. Use it as the melee in the Harrow kit.",
+      "mods": "Follow the imported list on the card, including the stance.",
+      "swaps": "The write-up does not name a substitute for this imported list.",
+      "modes": "No separate mode grade for the weapon alone."
+    },
+    "g041-phenmor": {
+      "kind": "sourced",
+      "source": "Caliban Prime write-up",
+      "sourceLabel": "Caliban Prime write-up",
+      "playstyle": "The write-up uses Phenmor Incarnon as Caliban's primary. It sets Primed Cryo Rounds before Malignant Force so the listed element is Viral. Phenmor's Incarnon form adds bonus Radiation damage.",
+      "combo": "Use it during the Caliban rotation once Nourish and the summons are up.",
+      "mods": "Follow the imported list on the card. Put Forma on the slots where those mods sit, per the digest tip.",
+      "swaps": "The digest lists Acceltra Prime with the then-current build as a substitute primary.",
+      "modes": "No separate mode grade for the weapon alone.",
+      "citations": [
+        {
+          "title": "Phenmor",
+          "url": "https://wiki.warframe.com/w/Phenmor"
+        }
+      ]
+    },
+    "g041-kuva-nukor": {
+      "kind": "sourced",
+      "source": "Caliban Prime write-up",
+      "sourceLabel": "Caliban Prime write-up",
+      "playstyle": "The write-up uses Kuva Nukor as a primer, not a guaranteed strip. The named strip for the Nourish Caliban variant is Caustic Strike.",
+      "combo": "Use it to prime targets in the Caliban rotation, then let the frame and primary do the strip and damage.",
+      "mods": "Follow the imported list on the card. Secondary Merciless is the named arcane, with ownership unknown in the write-up.",
+      "swaps": "The write-up does not name a substitute for this imported list.",
+      "modes": "No separate mode grade for the weapon alone."
+    },
+    "g041-praedos": {
+      "kind": "sourced",
+      "source": "Caliban Prime write-up",
+      "sourceLabel": "Caliban Prime write-up",
+      "playstyle": "The write-up uses Praedos Incarnon as the Caliban melee pick only while its Incarnon form is up. Stance is Gemini Cross.",
+      "combo": "Use it as the melee in the Caliban kit while Incarnon is available.",
+      "mods": "Follow the imported list on the card.",
+      "swaps": "The digest lists Nikana Prime (mastered, check the Arsenal) as the substitute.",
+      "modes": "No separate mode grade for the weapon alone."
+    }
+  }
+}

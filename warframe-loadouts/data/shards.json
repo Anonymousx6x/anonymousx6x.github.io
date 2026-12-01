@@ -1,0 +1,47 @@
+{
+  "source": "https://wiki.warframe.com/w/Archon_Shard",
+  "fetched": "2026-12-01",
+  "note": "Regular values first, Tauforged in parentheses. Tauforged shards give 1.5x the regular bonus. Each Warframe has 5 shard slots. One bonus is chosen per shard. Values from the Shard Buffs table on the Archon Shard wiki page.",
+  "colors": ["Crimson", "Amber", "Azure", "Violet", "Topaz", "Emerald"],
+  "bonuses": {
+    "Crimson": [
+      { "id": "melee_crit_damage", "label": "Melee Critical Damage", "regular": "+25%", "tau": "+37.5%", "stack": "percent" },
+      { "id": "primary_status_chance", "label": "Primary Status Chance", "regular": "+25%", "tau": "+37.5%", "stack": "percent" },
+      { "id": "secondary_crit_chance", "label": "Secondary Critical Chance", "regular": "+25%", "tau": "+37.5%", "stack": "percent" },
+      { "id": "ability_strength", "label": "Ability Strength", "regular": "+10%", "tau": "+15%", "stack": "percent" },
+      { "id": "ability_duration", "label": "Ability Duration", "regular": "+10%", "tau": "+15%", "stack": "percent" }
+    ],
+    "Amber": [
+      { "id": "spawn_energy", "label": "Maximum Energy filled on Spawn", "regular": "+30%", "tau": "+45%", "stack": "percent" },
+      { "id": "health_orb_effectiveness", "label": "Effectiveness on Health Orbs", "regular": "+100%", "tau": "+150%", "stack": "percent" },
+      { "id": "energy_orb_effectiveness", "label": "Effectiveness on Energy Orbs", "regular": "+50%", "tau": "+75%", "stack": "percent" },
+      { "id": "casting_speed", "label": "Casting Speed", "regular": "+25%", "tau": "+37.5%", "stack": "percent" },
+      { "id": "parkour_velocity", "label": "Parkour Velocity", "regular": "+15%", "tau": "+22.5%", "stack": "percent" }
+    ],
+    "Azure": [
+      { "id": "max_health", "label": "Max Health", "regular": "+150", "tau": "+225", "stack": "flat" },
+      { "id": "shield_capacity", "label": "Shield Capacity", "regular": "+150", "tau": "+225", "stack": "flat" },
+      { "id": "energy_max", "label": "Energy Max", "regular": "+50", "tau": "+75", "stack": "flat" },
+      { "id": "armor", "label": "Armor", "regular": "+150", "tau": "+225", "stack": "flat" },
+      { "id": "health_regen", "label": "Health regenerated per second", "regular": "+5", "tau": "+7.5", "stack": "flat" }
+    ],
+    "Emerald": [
+      { "id": "toxin_status_damage", "label": "Toxin Status Effects deal more damage", "regular": "+30%", "tau": "+45%", "stack": "percent" },
+      { "id": "toxin_status_heal", "label": "Health recovered when a Toxin Status Effect damages an enemy", "regular": "+2", "tau": "+3", "stack": "flat" },
+      { "id": "ability_damage_corrosive", "label": "Ability Damage on enemies affected by Corrosion Status", "regular": "+10%", "tau": "+15%", "stack": "percent" },
+      { "id": "corrosive_max_stacks", "label": "Increase max stacks of Corrosion Status", "regular": "+2", "tau": "+3", "stack": "flat" }
+    ],
+    "Topaz": [
+      { "id": "blast_kill_health", "label": "Max Health per enemy killed with Blast Damage (caps at 300, or 450 Tauforged)", "regular": "+1", "tau": "+2", "stack": "flat" },
+      { "id": "blast_kill_shield", "label": "Shield regenerated when you kill an enemy with Blast Damage", "regular": "+5", "tau": "+7.5", "stack": "flat" },
+      { "id": "heat_kill_secondary_crit", "label": "Secondary Critical Chance per kill on an enemy affected by Heat Status (caps at 50%, or 75% Tauforged)", "regular": "+1%", "tau": "+1.5%", "stack": "percent" },
+      { "id": "ability_damage_radiation", "label": "Ability Damage on enemies affected by Radiation Status", "regular": "+10%", "tau": "+15%", "stack": "percent" }
+    ],
+    "Violet": [
+      { "id": "ability_damage_electricity", "label": "Ability Damage on enemies affected by Electricity Status", "regular": "+10%", "tau": "+15%", "stack": "percent" },
+      { "id": "primary_electricity", "label": "Primary Electricity Damage (plus +10% or +15% Tauforged per Crimson, Azure, or Violet shard equipped)", "regular": "+30%", "tau": "+45%", "stack": "percent" },
+      { "id": "melee_crit_damage_violet", "label": "Melee Critical Damage (doubles when Max Energy is 501 or more)", "regular": "+25%", "tau": "+37.5%", "stack": "percent" },
+      { "id": "equilibrium", "label": "Health pickups give Energy, Energy pickups give Health", "regular": "+20%", "tau": "+30%", "stack": "percent" }
+    ]
+  }
+}
