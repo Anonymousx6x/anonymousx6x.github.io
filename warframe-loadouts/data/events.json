@@ -1,0 +1,523 @@
+{
+  "title": "Events",
+  "asOf": "Dec 1, 2026",
+  "lead": "Recurring and returning events only, checked against the Warframe Wiki on Dec 1, 2026. Pick an event for how it works, what is worth farming, and a loadout. Every loadout here is marked Not yet team-reviewed.",
+  "oneOffNote": "Operations that ran once and have not returned (Scarlet Spear, Orphix Venom, Gargoyle's Cry, Eight Claw, Blood of Perita, Atramentum and Taubound) are not listed.",
+  "loadoutNote": "Quick Builds are tagged by game mode, so the loadouts below are the riven-free builds whose tags match the event. Companion, companion weapon and vehicle slots read No build for this slot yet because the app has no Quick Builds for them.",
+  "groups": [
+    "Mission events",
+    "Seasonal and shop events",
+    "Charity events"
+  ],
+  "events": [
+    {
+      "status": "Not yet team-reviewed",
+      "id": "plague-star",
+      "name": "Operation: Plague Star",
+      "group": "Mission events",
+      "kind": "Operation",
+      "months": [],
+      "whenText": "No set month. The wiki says it has appeared nearly every year since 2017, and the Infested boil regrows every several months, so it can run twice in one year. Latest run listed: Sep 9 to Sep 23, 2026 (all platforms). Earlier runs include Nov 7 to Nov 21, 2023 and Sep 10 to Sep 24, 2025.",
+      "summary": "An Infested boil grows on the Plains of Eidolon and Konzu hands out special Plague Star bounties to poison it.",
+      "what": "A recurring operation. An Infested meteorite crashes outside Cetus and the boil spreads. Konzu has Plague Star bounties for the length of the event, and Nakak at the Operational Supply Syndicate trades the Standing you earn for event rewards.",
+      "how": [
+        "Phase 1: raid the Grineer Thrax Toxin storage in one of the caves on the Plains.",
+        "Phase 2: put the Toxin in a mixer in a Grineer outpost and defend it for 3 minutes.",
+        "Phase 3: escort a downed Grineer Drone to the boil, as in Drone Hijack, defending it from Grineer and Infested.",
+        "Phase 4: thin out the Infested horde while the Toxin poisons the boil. Tier 2 adds a Hemocyte at each 25% (4 in total, levels 117, 127, 137, 147). Tier 3 (Steel Path) uses higher levels, 198 to 228.",
+        "Tier 1 needs nothing to start. Tier 2 and Tier 3 each need an Eidolon Phylaxis and an Infested Catalyst. The boil deals 200 Toxin damage per second to Tenno standing on or flying close to it."
+      ],
+      "rewards": [
+        "Operational Supply Standing per bounty: 1,025 (Plague Star), 3,200 (Advanced), 3,800 (Steel Path), plus a bonus for keeping the drone above 80% health.",
+        "Shop items the wiki lists: Snipetron blueprint, Ether Daggers blueprint, Ghoulsaw parts, Plague Akwin, Keewar, Bokwin and Kripath blueprints, Fulmination and Sacrifice mods, Exodia Contagion and Exodia Epidemic arcanes, Forma, Omni Forma, Umbra Forma, Aspirus ephemeras, Cryptanaut Necramech Helmet.",
+        "Hemocytes can drop one of six Hunter set mods."
+      ],
+      "tips": [
+        "The drone stage and the mixer stage are defense objectives, so build for holding a spot against waves rather than for speed."
+      ],
+      "loadout": {
+        "kind": "library",
+        "fitModes": [
+          "Defense",
+          "Exterminate"
+        ],
+        "vehicles": [],
+        "why": "Plague Star is a 3-minute mixer defense, a drone escort, and an Infested horde to clear. Quick Builds are tagged by game mode, so the ones that list Defense and Exterminate are shown."
+      }
+    },
+    {
+      "status": "Not yet team-reviewed",
+      "id": "dog-days",
+      "name": "Dog Days",
+      "group": "Mission events",
+      "kind": "Tactical Alert",
+      "months": [
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep"
+      ],
+      "whenText": "Annual, in summer in the northern hemisphere. Past runs include Aug 2 to Aug 12, 2019; Jul 15 to Jul 27, 2020; Jun 7 to Jun 25, 2021; Jun 9 to Jun 29, 2022; Aug 26, 2023, ending in September; Jul 22 to Sep 3, 2024; Aug 6 to Sep 3, 2025; Aug 4 to Sep 8, 2026.",
+      "summary": "The summer water gun event: Kela De Thaym turns Rathuum into a beach fight with Soaktron water guns.",
+      "what": "An annual Tactical Alert. Kela De Thaym is hit by a gas leak and swaps the acid throwers for water guns. It is a Rathuum arena match on a single beach map that follows the Plains of Eidolon day and night cycle.",
+      "how": [
+        "Everyone is locked to the same gear: the Soaktron water gun and the Noodletron Hammer. Lob Blobs (water balloons) can be picked up from some water vents.",
+        "Warframe abilities and passives, equipped mods, arcanes, Archon Shards and Helminth Invigorations are disabled. Health is set to 100 with no shields and slow regeneration. Companions are disabled.",
+        "Official 2026 wording and the current wiki paragraph say mods are disabled. An older wiki paragraph still says auras (Rifle Amp) and set-mod bonuses may stay active; that has not been checked in-game this year.",
+        "Matches are 5 minutes, and the team with the most kills when time runs out wins. There are 3 Executioners as the enemy team, plus 2 more per extra squad member.",
+        "There are 4 arena missions, and each pays 50,000 Credits plus Nakak Pearls.",
+        "In 2026 there were also five weekend 'Floaty of Fury' alerts (one per weekend) that lock you to melee only, with the Noodletron at increased attack speed. Each paid 50,000 Credits and 175 Nakak Pearls."
+      ],
+      "rewards": [
+        "Nakak Pearls, spent with Nakak in Cetus. 2026 first-time payouts: 25, 50, 75 and 100 Pearls for missions 1 to 4, then 10, 20, 30 and 30 (plus 2 per kill or 1 per assist on mission 4).",
+        "Shop items the wiki lists: Soaker Ephemera (permanent), Soaktron Rifle Skin, Noodletron Hammer Skin, Redeemer Abysso and Pyrus skins, Dax Daybreak and Samia Towsun syandanas, Daybreak weapon skins, Roller and Kavat/Kubrow Floofs, Liset Athari Skin, glyphs, sigils and emblems.",
+        "Furax Wraith and the Executioner mods are the only non-exclusive items in the shop."
+      ],
+      "tips": [
+        "Jump kicks knock Executioners down, which makes them easier to hit.",
+        "A Lob Blob kills any Executioner inside its blast radius at any range. Mark the vents where they respawn with waypoints (they return 20 seconds after pickup).",
+        "The night map has campfires that hurt on contact. Character Highlighting in Accessibility settings can outline the Executioners."
+      ],
+      "loadout": {
+        "kind": "forced",
+        "intro": "Dog Days gives everyone the same gear, so there is nothing to build. This is the loadout the event forces.",
+        "slots": {
+          "warframe": {
+            "item": "Any Warframe",
+            "note": "Cosmetic only. Abilities, passives, mods, arcanes, Archon Shards and Helminth Invigorations are disabled. Health 100, no shields, slow regeneration. Everyone wears a floating inner tube."
+          },
+          "primary": {
+            "item": "Soaktron",
+            "note": "Forced by the event. Automatic water gun, 20 shots per magazine and 200 reserve. 60 Impact damage, 15% critical chance, 2.0x critical multiplier, 5% status chance, 7 attacks per second, 50 m/s projectile. Pressing reload inside the white brackets speeds up the reload. No mods.",
+            "mods": "No mods (the event disables them)."
+          },
+          "secondary": {
+            "item": "Lob Blobs",
+            "note": "Thrown water balloons, picked up 3 at a time from vents with floating red balloons. Large explosion with no damage falloff. You lose any you hold when you die."
+          },
+          "melee": {
+            "item": "Noodletron Hammer",
+            "note": "Forced by the event. Uses the Crushing Ruin stance. Hold melee to throw it forward, like the Wolf Sledge."
+          },
+          "companion": {
+            "locked": "Locked by the event: Companions are disabled in Dog Days."
+          },
+          "companionWeapon": {
+            "locked": "Locked by the event: Companions are disabled in Dog Days."
+          }
+        },
+        "vehicles": []
+      }
+    },
+    {
+      "status": "Not yet team-reviewed",
+      "id": "belly-of-the-beast",
+      "name": "Operation: Belly of the Beast",
+      "group": "Mission events",
+      "kind": "Operation",
+      "months": [],
+      "whenText": "No set month. Runs so far: Jun 18 to Jul 18, 2024; Feb 6 to Mar 3, 2025; May 4 to Jun 1, 2026 (all platforms). The latest run ended Jun 1, 2026.",
+      "summary": "The Jade event: Parvos Granum harvests the remains of Jade, and Ordis has you stop him with Ascension runs and Jade Light alerts.",
+      "what": "A recurring operation that follows Jade Shadows, so you need to have finished that quest first. Parvos Granum is harvesting Volatile Motes from Jade's remains for his Jade Light Eximus project. Ordis trades event rewards for Volatile Motes and drops them into the sun.",
+      "how": [
+        "A special Ascension node, Brutus on Uranus, pays Volatile Motes with the usual Vestigial Motes. Every Eximus in event missions is a Jade Light Eximus: it puts a beam of light on its target that deals increasing Heat damage the longer you stand in it.",
+        "Summoning a Sister of Parvos in Brutus adds 1 to 3 extra Volatile Motes (2 to 4 on Steel Path).",
+        "Up to three timed Operation Alerts appear across the Star Chart. They run for two hours and each pays 10 Volatile Motes (15 on Steel Path). Open worlds, Empyrean regions and the Zariman are not used, and Assassination is not in the pool.",
+        "Alerts can pick Archwing missions. On alerts with Defense, Mobile Defense or Excavation, stay away from the defense objects when a Jade Light Eximus targets you, because its satellite deals 100 damage per tick to them.",
+        "Visit Ordis at Larunda Relay on Mercury to spend Motes, or to play as Protector Stalker in another squad's Brutus mission."
+      ],
+      "rewards": [
+        "Aspirus, Aspirus Emergent and Aspirus Apex ephemeras (40 Motes each, unlocked at 30%, 60% and 90% Community Progress).",
+        "Stalker Specter blueprint (40), Ceti Lacera and Basmu blueprints (15 each), Stance Forma blueprint (15), Lacera Scorn Skin (30), Fluctus Rahk Skin (30), Krios Signa (10).",
+        "Amber, Azure and Crimson Archon Shards (100 Motes each).",
+        "Arcanes from 2 to 6 Motes per rank, up to 42 copies each. Clan members can also buy Arcane Energize, Arcane Grace and Arcane Barrier and the Enlightened Hate Skin."
+      ],
+      "loadout": {
+        "kind": "library",
+        "fitModes": [
+          "Ascension",
+          "Defense",
+          "Excavation",
+          "Survival"
+        ],
+        "vehicles": [
+          "Archwing",
+          "Arch-gun",
+          "Arch-melee"
+        ],
+        "why": "The Brutus node is an Ascension mission, and the alerts can be most mission types, including Defense, Excavation and endless Survival. Quick Builds that list those modes are shown. Archwing slots are included because alerts can pick Archwing missions."
+      }
+    },
+    {
+      "status": "Not yet team-reviewed",
+      "id": "thermia-fractures",
+      "name": "Thermia Fractures",
+      "group": "Mission events",
+      "kind": "World-state event",
+      "months": [],
+      "whenText": "No set month. The wiki calls it a recurring world state event that occurs once every few weeks at Orb Vallis on Venus.",
+      "summary": "Fractures erupt across Orb Vallis. Seal them with Coolant Canisters to earn event points and Diluted Thermia.",
+      "what": "A recurring world-state event on Orb Vallis. Too much coolant pumped into the ground makes Thermia erupt, and Nef Anyo has the Exploiter Orb harvest it. Eudico helps Tenno seal the fractures.",
+      "how": [
+        "Get a Coolant Canister by killing a Coolant Raknoid, which usually follows the Exploiter Orb around the Temple of Profit.",
+        "Interact with a fracture with the canister to start a Mobile Defense-style objective: defend the canister from Corpus troops for 3 minutes.",
+        "Feed up to three more canisters in the first 30 seconds to speed it up. Each extra canister adds 50 seconds and also adds harder 'burps': level increases, extra Eximus, a Nullifier bubble, a Radiation burst, +25% enemy damage, or Thermic Raknoids.",
+        "A filled canister gives 1 Diluted Thermia, which you can use to summon the Exploiter Orb at the Thermic Condenser on Deck 12."
+      ],
+      "rewards": [
+        "Event points: 1 per canister fed, plus 3 when a full canister is made (7 points for a full canister fed four times). Points carry across runs.",
+        "Point rewards (once each): 25 points Amalgam Shotgun Barrage and Amalgam Serration; 50 points Amalgam Barrel Diffusion and Amalgam Organ Shatter; 100 points Opticor Vandal with a slot and Orokin Catalyst.",
+        "When the fracture status is at 35% or higher, credits from Orb Vallis missions are doubled. The wiki notes Profit-Taker Orb runs benefit."
+      ],
+      "tips": [
+        "Wiki tips: Amesha's Benevolent Decoy keeps the Archwing safe, and Vauban's Bastille gathers enemies at the canister."
+      ],
+      "loadout": {
+        "kind": "library",
+        "fitModes": [
+          "Mobile Defense",
+          "Defense"
+        ],
+        "vehicles": [
+          "Archwing"
+        ],
+        "why": "Sealing a fracture is a 3-minute Mobile Defense-style hold, so Quick Builds that list Mobile Defense or Defense are shown. An Archwing slot is included because the wiki tip uses Amesha."
+      }
+    },
+    {
+      "status": "Not yet team-reviewed",
+      "id": "ghoul-purge",
+      "name": "Ghoul Purge",
+      "group": "Mission events",
+      "kind": "World-state event",
+      "months": [],
+      "whenText": "No set month. The wiki calls it a recurring world state event that occurs once every few weeks on the Plains of Eidolon.",
+      "summary": "Grineer Ghouls overrun the Plains of Eidolon, and Konzu adds two Ghoul bounty tiers.",
+      "what": "A recurring world-state event on the Plains of Eidolon, Earth. The plains fill with extra Ghouls until their numbers are brought down. Konzu adds two Ghoul-themed bounty tiers. The low tier needs Mastery Rank 1 and the high tier Mastery Rank 3.",
+      "how": [
+        "Ghoul bounties are Ghoul-themed versions of normal bounties.",
+        "Ghoul Alpha Assassinate: kill 20 Ghouls in the area to draw out a Ghoul Alpha, then kill it. You have 5 minutes.",
+        "Ghoul Exterminate: clear at least 20 Ghouls from each of two Burial Grounds (40 in total).",
+        "Ghoul Alpha Capture, Ghoul Cache Recovery (find three Supply Caches) and Ghoul Defector Rescue also appear. Most Ghoul bounties have no bonus objective."
+      ],
+      "rewards": [
+        "Bounty rewards listed on the wiki include Encrypted Journal Fragments, Endo, Hunter set mods (Adrenaline, Munitions, Recovery, Synergy, Track), Cetus Wisp, Breath of the Eidolon, Aya, Nitain Extract, and Stubba and Quartakk blueprints.",
+        "Ghouls in the event are also a drop source for weapon blueprints and components the wiki lists on the Ghoul Purge page."
+      ],
+      "loadout": {
+        "kind": "library",
+        "fitModes": [
+          "Exterminate",
+          "Assassination (general)",
+          "Capture",
+          "Rescue"
+        ],
+        "vehicles": [],
+        "why": "Ghoul bounties are Exterminate, Assassinate, Capture and Rescue variants, so Quick Builds that list those modes are shown."
+      }
+    },
+    {
+      "status": "Not yet team-reviewed",
+      "id": "razorback-armada",
+      "name": "Razorback Armada",
+      "group": "Mission events",
+      "kind": "Invasion event",
+      "months": [],
+      "whenText": "No set month. It appears after the Corpus side of the Invasion construction fills, as a node next to a Relay. Dates listed on the wiki since Sep 2022 include Oct 25, 2022; Jun 13, 2023; Mar 1, 2024; Sep 4, 2025 and Nov 21, 2025; May 7, 2026; Jul 30, 2026; and Sep 21, Sep 28 and Oct 5, 2026 (the latest listed).",
+      "summary": "A Corpus Razorback boss attacks a Relay. You need a Razorback Cipher to enter, and Bursas are the way to hurt it.",
+      "what": "A recurring limited-time event that appears when Invasion construction is completed by supporting the Corpus. A node appears beside an active Relay (the wiki lists Strata, Kronia and Orcus). The Razorback is a bigger Jackal that is immune to your damage until Bursas are turned against it.",
+      "how": [
+        "Every player gets a reusable Razorback Cipher blueprint in the inbox, and you need a Cipher to enter. It needs Cryptographic ALU, which only drops during this event from Archwing enemies over Jupiter and Neptune, or from Empyrean missions in the Venus Proxima, Neptune Proxima and Veil Proxima zones.",
+        "Fight through a Corpus ship full of Bursas, Hyenas and Eximus units (good Affinity), then use the Cipher on the arena terminal.",
+        "In the arena, hack a terminal on either upper balcony to spawn a Bursa. Knock the Bursa down, then hack it to turn it on the Razorback. Hacked Bursas die after 10 seconds, so keep repeating until the Razorback is down."
+      ],
+      "rewards": [
+        "Completing the mission three times in one event pays 200,000 Credits and a built Orokin Catalyst.",
+        "Per run, one of: Gorgon Wraith parts (about 19% each), or the mods Auger Strike, Bore, Breach Loader and Piercing Caliber (5.5% each), Magma Chamber or Searing Steel (1% each)."
+      ],
+      "loadout": {
+        "kind": "library",
+        "fitModes": [
+          "Exterminate",
+          "Assassination (general)"
+        ],
+        "vehicles": [
+          "Archwing",
+          "Arch-gun",
+          "Arch-melee"
+        ],
+        "why": "The ship run is a kill-everything route to a boss, so Quick Builds that list Exterminate or Assassination are shown. Archwing slots are included because the Cipher's Cryptographic ALU drops from Archwing enemies."
+      }
+    },
+    {
+      "status": "Not yet team-reviewed",
+      "id": "fomorian-sabotage",
+      "name": "Fomorian Sabotage",
+      "group": "Mission events",
+      "kind": "Invasion event",
+      "months": [],
+      "whenText": "No set month. It appears after the Grineer side of the Invasion construction fills. Dates listed on the wiki since Sep 2022 include Sep 1, 2022; Apr 14, 2023; Jul 19, 2024; Sep 29, 2025; Jan 14, 2026; May 21, 2026; and Oct 12, 2026 on Orcus (the latest listed).",
+      "summary": "An Archwing mission into a Balor Fomorian to wreck its Power Core before it reaches a Relay.",
+      "what": "A recurring Sabotage alert variant that began in Operation: Eyes of Blight and is now a regular result of Grineer wins in Invasions. A mission node appears next to the Relay, with a timer and a health counter for the Fomorian.",
+      "how": [
+        "You need a Fomorian Disruptor, a reusable gear item whose blueprint arrives in the inbox. It needs Omega Isotopes, which drop from non-Archwing enemies on the planet where the Fomorian is.",
+        "Fly your Archwing into the Fomorian, past Zeplens and the ship's weapons. Destroy the two shield generators on the top sides to open the entrances.",
+        "Inside, use the Fomorian Disruptor to drop the Power Core shield for 30 to 40 seconds and do as much damage as you can. There are 16 large power nodes that add damage when destroyed.",
+        "When the shield returns you have 30 seconds to fly 350 m (1,400 Archwing meters) away. Archwing abilities are nullified inside that radius.",
+        "The damage everyone does is added up. When this was first introduced, the timer was the deadline before the Fomorian destroyed the Relay. The wiki Notes say that since it became a recurring event, the timer only shows how much time is left before the event ends."
+      ],
+      "rewards": [
+        "Dealing 1,000,000 damage to the Power Core in total pays 200,000 Credits and an Orokin Catalyst once per event.",
+        "Per mission, one of: Endo x400 (40%), Imperator Vandal parts (10% each), or mods Charged Bullets, Contamination Casing, Cryo Coating, Hypothermic Shell, Infectious Injection and Ion Infusion (5% each)."
+      ],
+      "loadout": {
+        "kind": "vehicle",
+        "vehicles": [
+          "Archwing",
+          "Arch-gun",
+          "Arch-melee"
+        ],
+        "groundNote": "Not used: the whole mission is flown in an Archwing, so the Warframe, weapons and Companion are not part of it. Only the Archwing slots below apply."
+      }
+    },
+    {
+      "status": "Not yet team-reviewed",
+      "id": "star-days",
+      "name": "Star Days",
+      "group": "Seasonal and shop events",
+      "kind": "Annual shop event",
+      "months": [
+        "Feb",
+        "Mar"
+      ],
+      "whenText": "Annual, Valentine's Day themed. 2026: Feb 4 to Mar 2. Earlier runs: Feb 6 to Mar 5, 2025; Feb 1 to Feb 29, 2024; Feb 1 to Feb 15, 2023; Feb 9 to Feb 23, 2022; Feb 11 to Feb 24, 2021.",
+      "summary": "Ticker dresses up in Fortuna and sells Star Days items for Debt-Bonds.",
+      "what": "A yearly event in Fortuna on Venus. Ticker sells themed glyphs, ephemeras, skins and decorations in exchange for Debt-Bonds. All previous Star Days rewards stay available in each new run.",
+      "how": [
+        "Debt-Bonds come from bounties in Orb Vallis, or you can buy them from Ticker. The event shop takes Training, Shelter and Medical Debt-Bonds.",
+        "In 2026, extra glyphs and a heart-shaped display came from weekend events (Feb 6 to 9, Feb 13 to 16, Feb 20 to 23 and Feb 27 to Mar 2)."
+      ],
+      "rewards": [
+        "Eros Wings Ephemera (30 Training Debt-Bonds), Eros Arrow Skin (1 Training Debt-Bond).",
+        "Acceltra Solstice Skin, Skiajati Solstice Skin, Kuva Solstice Cloak, Frostfall Ephemera and the Arca Solstice armor pieces (4 Medical Debt-Bonds each).",
+        "Themed glyphs for 5 Debt-Bonds each."
+      ],
+      "loadout": {
+        "kind": "library",
+        "fitModes": [
+          "Exterminate",
+          "Defense",
+          "Capture"
+        ],
+        "vehicles": [],
+        "why": "Star Days has no mission of its own. The Debt-Bonds come from Orb Vallis bounties, which are mostly kill, defend and capture jobs, so Quick Builds that list those modes are shown. You can also buy Debt-Bonds from Ticker."
+      }
+    },
+    {
+      "status": "Not yet team-reviewed",
+      "id": "nights-of-naberus",
+      "name": "Nights of Naberus",
+      "group": "Seasonal and shop events",
+      "kind": "Annual shop event",
+      "months": [
+        "Oct",
+        "Nov"
+      ],
+      "whenText": "Annual, Halloween themed. 2026: Oct 1 to Nov 2. Earlier runs: Oct 1 to Nov 3, 2025; Oct 2 to Nov 1, 2024; Oct 4 to Nov 1, 2023; Oct 5 to Nov 2, 2022; Oct 6 to Nov 3, 2021; Oct 15 to Nov 10, 2020.",
+      "summary": "Daughter celebrates the Orokin festival of death and sells themed goods for Mother Tokens.",
+      "what": "A yearly event hosted by Daughter in the Necralisk on Deimos. She sells Naberus Treats in exchange for Mother Tokens.",
+      "how": [
+        "Mother Tokens come from Mother's bounties and from finding them in the Cambion Drift, or by trading Cambion Drift resources to Grandmother under Mend the Family."
+      ],
+      "rewards": [
+        "Naberus Ephemera (45 Tokens), Spinneret Ephemera (150) and Nyctalus Ephemera (200).",
+        "Basmu and Ceti Lacera blueprints (125 each), Sheev blueprint (125) and its parts (25 each), Lacera Scorn Skin and Day of the Dead skins (90 each, Necramech 100).",
+        "Weapon mods Vile Discharge (Embolist) and Sentient Surge (Ocucor), 50 Tokens each. Also glyphs, sigils, noggles and decorations."
+      ],
+      "loadout": {
+        "kind": "library",
+        "fitModes": [
+          "Exterminate",
+          "Defense",
+          "Capture"
+        ],
+        "vehicles": [],
+        "why": "Naberus has no mission of its own. Mother Tokens come from Cambion Drift bounties, which are mostly kill, defend and capture jobs, so Quick Builds that list those modes are shown."
+      }
+    },
+    {
+      "status": "Not yet team-reviewed",
+      "id": "tennobaum",
+      "name": "Tennobaum",
+      "group": "Charity events",
+      "kind": "Charity event",
+      "months": [
+        "Dec",
+        "Jan"
+      ],
+      "whenText": "Annual since 2016 (December). 2026 started Dec 1, 2026 and lasts through January 6, 2027.",
+      "summary": "The winter gifting event. Digital Extremes pledges a donation if players gift 100,000 items.",
+      "what": "WARFRAME's annual winter event. Players send gifts through the Market to other Tenno, and each year a charity pledge ties in-game rewards to the number of gifts given. In 2026 the pledge is $60,000 CAD to Humane Society London & Middlesex if 100,000 items are gifted.",
+      "how": [
+        "Gift items to other players using the Market. Rewards unlock for everyone as milestones are hit."
+      ],
+      "rewards": [
+        "2026 milestones: Thornbak Solstice Skin (20,000 gifts), Kompressa Solstice Skin (40,000), Furax Solstice Skin (60,000), Sigma Solstice Armor Set (80,000), Mistelsprigg Signa (100,000).",
+        "Tennobaum glyphs are also listed for the year."
+      ],
+      "loadout": {
+        "kind": "none",
+        "reason": "Tennobaum is a gifting event, so the app does not offer a combat loadout for it."
+      }
+    },
+    {
+      "status": "Not yet team-reviewed",
+      "id": "lunar-renewal",
+      "name": "Lunar Renewal (Lunar New Year)",
+      "group": "Seasonal and shop events",
+      "kind": "Annual shop event",
+      "months": [
+        "Jan",
+        "Feb",
+        "Mar"
+      ],
+      "whenText": "Annual, around the Lunar New Year. Runs listed on the wiki: Jan 24 to Feb 25, 2024; Feb 2 to Mar 3, 2025; Feb 11 to Mar 11, 2026.",
+      "summary": "Themed skins and bundles in the Market for the Lunar New Year.",
+      "what": "A yearly celebration around the Lunar New Year. Recent years are sold through the in-game Market. In 2021 there were also three 24-hour alerts that rewarded themed items.",
+      "how": [
+        "Check the Market during the run. Baro Ki'Teer also brought the year's Lunar Renewal emblem in 2025.",
+        "The theme changes each year, so some items are exclusive to that year."
+      ],
+      "rewards": [
+        "2026 (Year of the Horse): a new skin for Dagath and a new skin for the Kaithe.",
+        "2025 (Year of the Snake): a new skin for Mirage, skins for Hespar and Ogris, and a Kavat armor set."
+      ],
+      "loadout": {
+        "kind": "none",
+        "reason": "Recent Lunar Renewal runs are Market bundles, so the app does not offer a combat loadout for it."
+      }
+    },
+    {
+      "status": "Not yet team-reviewed",
+      "id": "leap-of-the-lotus",
+      "name": "Leap of the Lotus (Easter)",
+      "group": "Seasonal and shop events",
+      "kind": "Annual shop event",
+      "months": [
+        "Mar",
+        "Apr"
+      ],
+      "whenText": "The wiki says that every March or April the game offers Easter-themed items. The last year described on the wiki page is 2021, so check the in-game Market for the current year.",
+      "summary": "Easter accessories and limited-time cosmetics through the Market.",
+      "what": "Easter in WARFRAME. Since 2015 it has been limited to the Market. The event is also called Leap of the Lotus.",
+      "how": [
+        "Check the Market in March and April."
+      ],
+      "rewards": [
+        "Lepus Headgear, Easter Color Picker and Spring Step Ephemera were offered in the years the wiki documents. The headgear and ephemera are removed from inventories when the event ends."
+      ],
+      "loadout": {
+        "kind": "none",
+        "reason": "Leap of the Lotus is a Market event, so the app does not offer a combat loadout for it."
+      }
+    },
+    {
+      "status": "Not yet team-reviewed",
+      "id": "st-patricks-day",
+      "name": "St. Patrick's Day",
+      "group": "Seasonal and shop events",
+      "kind": "Annual shop event",
+      "months": [
+        "Mar"
+      ],
+      "whenText": "Held on March 17 each year, with the item in the Market until March 20.",
+      "summary": "The Shamrock Color Palette is in the Market for a few days.",
+      "what": "A yearly one-item holiday. The Shamrock Color Palette goes on the Market for 1 Credit.",
+      "how": [
+        "Buy the palette from the Market between March 17 and March 20."
+      ],
+      "rewards": [
+        "Shamrock Color Palette."
+      ],
+      "loadout": {
+        "kind": "none",
+        "reason": "St. Patrick's Day is a Market item, so the app does not offer a combat loadout for it."
+      }
+    },
+    {
+      "status": "Not yet team-reviewed",
+      "id": "anniversary",
+      "name": "Anniversary",
+      "group": "Seasonal and shop events",
+      "kind": "Annual shop event",
+      "months": [
+        "Mar",
+        "Apr"
+      ],
+      "whenText": "Annual. Most Dex releases are in March (13th Anniversary: Mar 13, 2026). The 8th Anniversary was Apr 19, 2021.",
+      "summary": "Dex series weapons, skins, accessories and glyphs for the game's birthday.",
+      "what": "WARFRAME celebrates its anniversary every year on all platforms. Some years used multiple weeks of alerts across several months that rewarded Dex weapons or skins, and some years tied Dex rewards to logging in.",
+      "how": [
+        "Check the in-game news and the Market in March. The wiki does not list a fixed mission for recent years."
+      ],
+      "rewards": [
+        "13th Anniversary (Mar 13, 2026): Dex Signa and the Year Thirteen Anniversary Glyph.",
+        "12th Anniversary (Mar 7, 2025): Dex Laurus Ephemera and the Year Twelve Anniversary Glyph.",
+        "11th Anniversary (Mar 2024): Dex Nikana, Dex Color Picker and the Year Eleven Anniversary Glyph."
+      ],
+      "loadout": {
+        "kind": "none",
+        "reason": "Recent Anniversary rewards are cosmetic Dex items, and the wiki lists no fixed mission for them, so the app does not offer a combat loadout for it."
+      }
+    },
+    {
+      "status": "Not yet team-reviewed",
+      "id": "conquera",
+      "name": "Conquera (Princess Margaret Cancer Foundation Quest)",
+      "group": "Charity events",
+      "kind": "Charity event",
+      "months": [
+        "Oct"
+      ],
+      "whenText": "Annual since 2020, held in October for Breast Cancer Awareness. 2026 was the first year with the new name; before that it was called Quest to Conquer Cancer.",
+      "summary": "A month-long charity drive with Twitch drops and donation-goal rewards.",
+      "what": "WARFRAME's annual fundraiser with The Princess Margaret Cancer Foundation. Partnered Twitch streams award Conquera-themed Twitch drops, and each donation goal unlocks in-game rewards and concept art reveals.",
+      "how": [
+        "Watch partnered streams for Twitch drops. Donation-goal rewards unlock for players when the community hits each goal."
+      ],
+      "rewards": [
+        "Past rewards the wiki lists include Conquera Syandana, Glyphs, Sigils, Ephemeras, shoulder ribbons and a community display.",
+        "2022 added a Crimson, Amber and Azure Archon Shard for all players at the final goal.",
+        "2026 raised $381,445.62 CAD in total, including merchandise sales."
+      ],
+      "loadout": {
+        "kind": "none",
+        "reason": "Conquera is a charity event with Twitch drops and donation goals, so the app does not offer a combat loadout for it."
+      }
+    },
+    {
+      "status": "Not yet team-reviewed",
+      "id": "moframe",
+      "name": "Moframe (Movember)",
+      "group": "Charity events",
+      "kind": "Charity event",
+      "months": [
+        "Nov"
+      ],
+      "whenText": "Annual, in November, though the wiki says it runs in select years. Years listed: 2014, 2015, 2019, 2020, 2021, 2022 and 2026.",
+      "summary": "Moustache cosmetics for 1 Credit in the Market for the whole of November.",
+      "what": "An annual event for men's health awareness with The Movember Foundation. Moustache cosmetics are in the Market for 1 Credit each from Nov 1 to Nov 30, and they leave inventories on Dec 1. There is also a Captura contest each year.",
+      "how": [
+        "Buy the moustaches from the Market in November and equip them in the auxiliary cosmetic slot."
+      ],
+      "rewards": [
+        "Moustache cosmetics (they can only be worn during November).",
+        "2026 contest prizes: a Citrine Prime or Styanax Prime Access Pack for first place."
+      ],
+      "loadout": {
+        "kind": "none",
+        "reason": "Moframe is a cosmetic event, so the app does not offer a combat loadout for it."
+      }
+    }
+  ]
+}
