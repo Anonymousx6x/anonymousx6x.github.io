@@ -5708,9 +5708,9 @@
     }
   ],
   "allRound": {
-    "status": "pending",
-    "pendingMessage": "Not yet team-reviewed",
-    "summary": "A Uriel loadout is listed here. It is not yet team-reviewed, so it is not the settled all-round Steel Path frame. The kit has not been play-tested. Open the card for the full loadout, including the primary swap, vehicles, and Operator.",
+    "status": "Team-reviewed",
+    "pendingMessage": "Team-reviewed",
+    "summary": "A Uriel loadout is listed here. It is Team-reviewed. The kit has not been play-tested. Open the card for the full loadout, including the primary swap, vehicles, and Operator.",
     "coversWell": [
       "Steel Path",
       "Survival",
@@ -5720,10 +5720,10 @@
     ],
     "needsDedicated": [],
     "build": {
-      "status": "Not yet team-reviewed",
-      "pendingMessage": "Not yet team-reviewed",
+      "status": "Team-reviewed",
+      "pendingMessage": "Team-reviewed",
       "held": false,
-      "role": "One Uriel setup for general Steel Path and similar content. Phenmor is the default primary; Acceltra Prime is the boss, Archon, and large-pack swap. Not yet team-reviewed, and not play-tested.",
+      "role": "One Uriel setup for general Steel Path and similar content. Phenmor is the default primary; Acceltra Prime is the boss, Archon, and large-pack swap. Team-reviewed, and not play-tested.",
       "alsoFits": [
         "Steel Path",
         "Survival",
@@ -6606,10 +6606,11 @@
         "For Netracells, leave demons unsummoned and use Phenmor.",
         "Keep Laetum untransformed as the default at the cap.",
         "Shards are three Tauforged Crimson Ability Strength, one Tauforged Azure Health, and one Tauforged Azure Armor.",
-        "This kit is not yet team-reviewed and has not been play-tested."
+        "This kit is Team-reviewed and has not been play-tested."
       ],
       "confidence": "Checked against the wiki and published patch notes. This loadout has not been play-tested.",
-      "test": "In the Arsenal, confirm capacity on each item after polarizing, including the companion, Archwing, Necramech, and K-Drive. Try a Steel Path mission at the cap and watch energy at 292% Ability Strength before Growing Power; it can run short. Any damage comfort bands for this kit are theoretical estimates only and have not been play-tested, so treat them as rough theory until you try the kit in-game."
+      "test": "In the Arsenal, confirm capacity on each item after polarizing, including the companion, Archwing, Necramech, and K-Drive. Try a Steel Path mission at the cap and watch energy at 292% Ability Strength before Growing Power; it can run short. Any damage comfort bands for this kit are theoretical estimates only and have not been play-tested, so treat them as rough theory until you try the kit in-game.",
+      "whyLastBullet": "This kit is Team-reviewed and has not been play-tested."
     }
   },
   "weekly": {
@@ -8889,7 +8890,7 @@
       "helminth": "Nourish over Infernalis. Catenach remains on default, unmodded values.",
       "claimed": "73/74, 5 Forma (2 regular + 3 Umbra)",
       "source": "Uriel loadout, Dec 2 2026",
-      "status": "Not yet team-reviewed",
+      "status": "Team-reviewed",
       "forma": {
         "total": 5,
         "regular": 2,
@@ -10284,7 +10285,7 @@
       "helminth": null,
       "claimed": "58/60, 4 Forma",
       "source": "Uriel loadout, Dec 2 2026",
-      "status": "Not yet team-reviewed",
+      "status": "Team-reviewed",
       "forma": {
         "total": 4,
         "regular": 4,
@@ -10442,7 +10443,7 @@
       "helminth": null,
       "claimed": "57/60, 4 Forma",
       "source": "Uriel loadout, Dec 2 2026",
-      "status": "Not yet team-reviewed",
+      "status": "Team-reviewed",
       "forma": {
         "total": 4,
         "regular": 4,
@@ -10599,7 +10600,7 @@
       "helminth": null,
       "claimed": "58/60, 5 Forma",
       "source": "Uriel loadout, Dec 2 2026",
-      "status": "Not yet team-reviewed",
+      "status": "Team-reviewed",
       "forma": {
         "total": 5,
         "regular": 5,
@@ -10763,7 +10764,7 @@
       "helminth": null,
       "claimed": "66/70, 5 Forma (1 Umbra)",
       "source": "Uriel loadout, Dec 2 2026",
-      "status": "Not yet team-reviewed",
+      "status": "Team-reviewed",
       "forma": {
         "total": 5,
         "regular": 4,
