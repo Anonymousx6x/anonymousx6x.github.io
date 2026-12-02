@@ -31,6 +31,7 @@
       <button class="tab" role="tab" id="tab-all-round" data-tab="all-round" aria-controls="panel-all-round" aria-selected="false">Best All-Round</button>
       <button class="tab" role="tab" id="tab-builder" data-tab="builder" aria-controls="panel-builder" aria-selected="false">Build Your Own</button>
       <button class="tab" role="tab" id="tab-weekly" data-tab="weekly" aria-controls="panel-weekly" aria-selected="false">This Week</button>
+      <button class="tab" role="tab" id="tab-events" data-tab="events" aria-controls="panel-events" aria-selected="false">Events</button>
     </div>
 
     <p class="error hidden" id="boot-error"></p>
@@ -50,7 +51,7 @@
       </section>
 
       <section class="panel" role="tabpanel" id="panel-all-round" aria-labelledby="tab-all-round">
-        <p class="lead">The single general Steel Path frame is not settled yet. This card is ready to fill once a loadout is team-reviewed. Until then, the Quick Builds that fit Steel Path are shown on the card.</p>
+        <p class="lead">A Uriel loadout is listed on this card. It is not yet team-reviewed, so it is not the settled all-round Steel Path frame, and it has not been play-tested. Open the card for the full kit, including the primary swap, vehicles, and Operator.</p>
         <div id="all-round-filters"></div>
         <div id="all-round-root"></div>
       </section>
@@ -86,6 +87,11 @@
         <div id="weekly-filters"></div>
         <div id="weekly-root"></div>
       </section>
+
+      <section class="panel" role="tabpanel" id="panel-events" aria-labelledby="tab-events">
+        <div id="events-filters"></div>
+        <div id="events-root"><p class="muted">Loading…</p></div>
+      </section>
     </main>
 
     <footer class="site-footer">
@@ -103,6 +109,7 @@
 
   <script src="engine.js" defer></script>
   <script src="extras.js" defer></script>
+  <script src="events.js" defer></script>
   <script src="modscreen.js" defer></script>
   <script src="app.js" defer></script>
 </body>

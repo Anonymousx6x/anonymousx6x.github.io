@@ -1,9 +1,12 @@
 /* Warframe Loadouts v2: mod capacity and Forma engine.
    Rules verified against wiki.warframe.com on 2026-12-01 (see V2-NOTES.md):
    - Matching polarity halves drain, rounded up (Mod page, Mod Capacity section; Polarity page).
-   - Mismatched polarity adds a quarter of the drain, rounded to nearest, per the wiki Mods table
-     (2-5 +1, 6-9 +2, 10-13 +3, 14-16 +4). Settled by the Mods table and a 2019 forum example of 9 to 11.
-     The Polarity page still says "rounded up".
+   - Mismatched polarity adds a quarter of the drain, rounded to the nearest integer (half up).
+     Per the wiki Mods table (2-5 +1, 6-9 +2, 10-13 +3, 14-16 +4), a 9-drain mod costs 11, not 12.
+     Confirmed by player examples of a 9-drain mismatch costing 11, and by the Polarity page's
+     own pre-2026-09-30 wording ("rounded to the closest integer"). The current Polarity line
+     "25%, rounded up" was introduced in a 2026-09-30 page merge and is a shorthand error, not a
+     ceil rule. Official mods guide only says "rounded up" for the 50% match discount.
    - Aura and stance bonus: matching doubles it; mismatched gives 80% rounded down (Aura page); no polarity gives it as listed.
    - Universal (Omni / Aura Forma) slot matches every polarity except Umbra; an Umbra mod there is neutral (Omni Forma page).
    - Umbra polarity comes only from Umbra Forma, on Warframes and melee only, and not straight onto aura or exilus (Umbra Forma page).

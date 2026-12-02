@@ -1,0 +1,255 @@
+/* Events tab for Warframe Loadouts v2. Data: data/events.json. Loadouts reuse the riven-free Quick Builds. */
+(function (root) {
+  "use strict";
+  const esc = (t) => String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const LOADOUT_LABELS = {
+    library: "Quick Build loadout",
+    forced: "Forced event weapons",
+    vehicle: "Archwing only",
+    none: "No combat loadout"
+  };
+  const MAX_KITS = 3;
+  const EMPTY_TEXT = "No build for this slot yet";
+  let data = null;
+
+  function slug(text) { return String(text || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+
+  function setData(next) { data = next; }
+
+  function hay(ev) {
+    const forced = ev.loadout && ev.loadout.slots
+      ? Object.values(ev.loadout.slots).map((s) => [s.item, s.note, s.locked].join(" ")).join(" ")
+      : "";
+    return [ev.name, ev.kind, ev.group, ev.summary, ev.what, (ev.how || []).join(" "), (ev.rewards || []).join(" "),
+      (ev.tips || []).join(" "), ev.whenText, (ev.months || []).join(" "), forced,
+      (ev.loadout && ev.loadout.fitModes || []).join(" "), LOADOUT_LABELS[ev.loadout && ev.loadout.kind] || ""].join(" ").toLowerCase();
+  }
+
+  function matches(ev, f) {
+    if (f.q && !hay(ev).includes(f.q.toLowerCase())) return false;
+    if (f.group && ev.group !== f.group) return false;
+    if (f.kind && ev.kind !== f.kind) return false;
+    if (f.month) {
+      if (f.month === "none") { if ((ev.months || []).length) return false; }
+      else if (!(ev.months || []).includes(f.month)) return false;
+    }
+    if (f.loadout && (ev.loadout && ev.loadout.kind) !== f.loadout) return false;
+    return true;
+  }
+
+  function monthOptions() {
+    return MONTHS.map((m) => ({ value: m, label: m })).concat([{ value: "none", label: "No set month" }]);
+  }
+  function kindOptions() {
+    const out = [];
+    (data.events || []).forEach((e) => { if (!out.includes(e.kind)) out.push(e.kind); });
+    return out;
+  }
+  function loadoutOptions() {
+    return Object.keys(LOADOUT_LABELS).map((k) => ({ value: k, label: LOADOUT_LABELS[k] }));
+  }
+
+  /* ---------- kits from the Quick Build library ---------- */
+  function pickKits(ev, h) {
+    const lo = ev.loadout || {};
+    const builds = h.state.data.quickBuilds || [];
+    const order = { exact: 0, also: 1, related: 2 };
+    const byFrame = new Map();
+    (lo.fitModes || []).forEach((mode, i) => {
+      const listed = h.UI().listFittingKits(builds, { id: slug(mode), name: mode, summary: "", flags: [] }, null, null);
+      listed.kits.forEach((kit) => {
+        const key = kit.frame && kit.frame.id;
+        if (!key) return;
+        const rec = byFrame.get(key) || { kit, hits: [], best: 9, score: 0 };
+        rec.hits.push(mode);
+        rec.best = Math.min(rec.best, order[kit.reason] == null ? 9 : order[kit.reason]);
+        rec.score = Math.max(rec.score, kit.score || 0);
+        byFrame.set(key, rec);
+      });
+    });
+    const ranked = [...byFrame.values()].sort((a, b) =>
+      (b.hits.length - a.hits.length) || (a.best - b.best) || (b.score - a.score));
+    const total = ranked.length;
+    const picked = ranked.slice(0, MAX_KITS).map((rec) => {
+      const kit = Object.assign({}, rec.kit);
+      kit.vehicleSlots = (lo.vehicles || []).map((name) => ({ name, build: null, origin: null }));
+      kit.eventModes = rec.hits;
+      return kit;
+    });
+    return { kits: picked, total, ranked };
+  }
+
+  /* ---------- slot builders ---------- */
+  function forcedSlot(label, kind, spec) {
+    const mods = spec.mods ? `<p class="muted">${esc(spec.mods)}</p>` : "";
+    return `<article class="loadout-slot is-forced" data-slot="${esc(kind)}" data-forced="${esc(spec.item)}">
+      <h4>${esc(label)}: ${esc(spec.item)}</h4>
+      <p class="muted small">Forced by the event</p>
+      <p>${esc(spec.note || "")}</p>${mods}
+    </article>`;
+  }
+  function lockedSlot(label, kind, text) {
+    return `<article class="loadout-slot is-locked" data-slot="${esc(kind)}" data-locked="1">
+      <h4>${esc(label)}</h4>
+      <p class="muted">${esc(text)}</p>
+    </article>`;
+  }
+
+  function shell(h, title, tag, status, summary, sections, open) {
+    const bodyId = h.nextLoadoutId("loadout");
+    return `<article class="loadout-card" data-loadout data-event-loadout>
+      <div class="loadout-card-head">
+        <button type="button" class="loadout-toggle" id="${bodyId}-btn" data-loadout-toggle aria-expanded="${open ? "true" : "false"}" aria-controls="${bodyId}">
+          <span class="loadout-title">${esc(title)}</span>
+          <span class="loadout-state">${open ? "Collapse" : "Expand"}</span>
+        </button>
+        ${tag ? `<span class="tag-source">${esc(tag)}</span>` : ""}
+        ${status}
+      </div>
+      ${summary ? `<p class="muted loadout-summary">${esc(summary)}</p>` : ""}
+      <div id="${bodyId}" class="loadout-body"${open ? "" : " hidden"}>${sections}</div>
+    </article>`;
+  }
+
+  function vehicleHtml(h, names, open) {
+    if (!names || !names.length) return "";
+    const slots = names.map((name) => h.renderSlot(name, { build: null }, name)).join("");
+    return h.renderSection("Vehicles", `<div class="kit-grid">${slots}</div>`, { expanded: open, key: "vehicles" });
+  }
+
+  function renderForced(ev, h) {
+    const lo = ev.loadout;
+    const s = lo.slots;
+    const weapons = forcedSlot("Primary", "primary", s.primary) + forcedSlot("Secondary", "secondary", s.secondary) + forcedSlot("Melee", "melee", s.melee);
+    const companions = lockedSlot("Companion", "companion", s.companion.locked) + lockedSlot("Companion weapon", "companion-weapon", s.companionWeapon.locked);
+    const sections =
+      h.renderSection("Warframe", forcedSlot("Warframe", "warframe", s.warframe), { expanded: true, key: "warframe" }) +
+      h.renderSection("Weapons", `<div class="kit-grid">${weapons}</div>`, { expanded: true, key: "weapons" }) +
+      h.renderSection("Companion", `<div class="kit-grid">${companions}</div>`, { expanded: true, key: "companion" }) +
+      vehicleHtml(h, lo.vehicles, true);
+    const summary = "Primary: " + s.primary.item + " · Secondary: " + s.secondary.item + " · Melee: " + s.melee.item;
+    return `<p class="kit-intro">${esc(lo.intro || "")}</p>` + shell(h, ev.name + " forced loadout", "Forced by the event", h.statusPill({ status: ev.status }), summary, sections, true);
+  }
+
+  function renderVehicleOnly(ev, h) {
+    const lo = ev.loadout;
+    const note = lo.groundNote || "";
+    const one = (label, kind) => lockedSlot(label, kind, note);
+    const sections =
+      h.renderSection("Warframe", one("Warframe", "warframe"), { expanded: true, key: "warframe" }) +
+      h.renderSection("Weapons", `<div class="kit-grid">${one("Primary", "primary")}${one("Secondary", "secondary")}${one("Melee", "melee")}</div>`, { expanded: true, key: "weapons" }) +
+      h.renderSection("Companion", `<div class="kit-grid">${one("Companion", "companion")}${one("Companion weapon", "companion-weapon")}</div>`, { expanded: true, key: "companion" }) +
+      vehicleHtml(h, lo.vehicles, true);
+    return shell(h, ev.name + " loadout", "Archwing mission", h.statusPill({ status: ev.status }), "Vehicles: " + (lo.vehicles || []).join(", "), sections, true);
+  }
+
+  function renderLibrary(ev, h) {
+    const lo = ev.loadout;
+    const picked = pickKits(ev, h);
+    const modesText = (lo.fitModes || []).join(", ");
+    if (!picked.kits.length) {
+      const empty = h.UI().emptyLoadout({ id: slug(ev.id), name: ev.name, kind: "combat" });
+      empty.vehicleSlots = (lo.vehicles || []).map((name) => ({ name, build: null, origin: null }));
+      return `<p class="kit-intro">${esc(lo.why || "")}</p><p class="muted">No riven-free Quick Build lists ${esc(modesText)} yet.</p>` + h.renderLoadoutCard(empty, { expanded: true, ctx: { id: ev.id, name: ev.name } });
+    }
+    const shownText = picked.total > picked.kits.length
+      ? `${picked.total} riven-free Quick Builds fit. Showing the ${picked.kits.length} that match the most modes (${modesText}), newest first when tied.`
+      : `${picked.total} riven-free Quick Build${picked.total === 1 ? "" : "s"} fit (${modesText}).`;
+    const cards = picked.kits.map((kit, i) => {
+      const card = h.renderLoadoutCard(kit, { expanded: i === 0, ctx: { id: ev.id, name: ev.name } });
+      const fit = kit.eventModes && kit.eventModes.length ? `<p class="muted small event-fit">Matches: ${esc(kit.eventModes.join(", "))}</p>` : "";
+      return card + fit;
+    }).join("");
+    return `<section class="suggested-kit event-kits" data-kit="event" data-count="${picked.total}">
+      <p class="kit-intro">${esc(lo.why || "")}</p>
+      <p class="kit-intro">${esc(shownText)}</p>
+      ${cards}
+    </section>`;
+  }
+
+  function renderNone(ev) {
+    return `<p class="kit-intro" data-no-loadout>${esc(ev.loadout.reason || "")}</p>`;
+  }
+
+  function loadoutHtml(ev, h) {
+    const kind = ev.loadout && ev.loadout.kind;
+    if (kind === "forced") return renderForced(ev, h);
+    if (kind === "vehicle") return renderVehicleOnly(ev, h);
+    if (kind === "library") return renderLibrary(ev, h);
+    return renderNone(ev);
+  }
+
+  function list(items, cls) {
+    return items && items.length ? `<ul class="${cls || "event-list-items"}">${items.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : "";
+  }
+
+  function renderCard(ev, h, open) {
+    const bodyId = "event-body-" + ev.id;
+    const monthsText = (ev.months || []).length ? ev.months.join(", ") : "No set month";
+    const how = `<p>${esc(ev.what)}</p>${list(ev.how)}`;
+    const tips = ev.tips && ev.tips.length ? h.renderSection("Wiki tips", list(ev.tips), { expanded: true, key: "tips" }) : "";
+    const sections =
+      h.renderSection("When it runs", `<p>${esc(ev.whenText)}</p>`, { expanded: true, key: "when" }) +
+      h.renderSection("What it is and how it works", how, { expanded: true, key: "how" }) +
+      h.renderSection("Rewards worth farming", list(ev.rewards), { expanded: true, key: "rewards" }) +
+      tips +
+      h.renderSection("Loadout", loadoutHtml(ev, h), { expanded: true, key: "loadout" });
+    return `<article class="event-card" data-event="${esc(ev.id)}" data-event-kind="${esc(ev.kind)}" data-loadout-kind="${esc(ev.loadout && ev.loadout.kind)}">
+      <div class="event-head">
+        <span class="group-tag">${esc(ev.group)} · ${esc(ev.kind)}</span>
+        <button type="button" class="loadout-toggle event-toggle" id="${bodyId}-btn" data-loadout-toggle aria-expanded="${open ? "true" : "false"}" aria-controls="${bodyId}">
+          <span class="loadout-title">${esc(ev.name)}</span>
+          <span class="loadout-state">${open ? "Collapse" : "Expand"}</span>
+        </button>
+        ${h.statusPill({ status: ev.status })}
+      </div>
+      <p class="event-summary">${esc(ev.summary)}</p>
+      <p class="muted small event-months">Typical months: ${esc(monthsText)} · ${esc(LOADOUT_LABELS[ev.loadout && ev.loadout.kind] || "")}</p>
+      <div id="${bodyId}" class="event-body"${open ? "" : " hidden"}>${sections}</div>
+    </article>`;
+  }
+
+  function render(opts, h) {
+    const rootEl = h.$("events-root");
+    const wrap = h.$("events-filters");
+    if (!rootEl) return;
+    if (!data) {
+      rootEl.innerHTML = `<p class="error">Could not load the events list. Serve this folder over http and reload.</p>`;
+      return;
+    }
+    const f = h.UI().getFilters("events");
+    const all = data.events || [];
+    const items = all.filter((ev) => matches(ev, f));
+    if (wrap && ((opts && opts.rebuild) || !wrap.dataset.ready)) {
+      const chips = `<div class="chips" id="event-group-chips" aria-label="Filter by group">${["All"].concat(data.groups || []).map((g) => h.UI().chip("group", g === "All" ? "" : g, f.group || "", g)).join("")}</div>`;
+      wrap.innerHTML = h.UI().filterBar({
+        label: "Search events",
+        searchId: "events-search",
+        placeholder: "Search events",
+        filters: f,
+        shown: items.length,
+        total: all.length,
+        controls: chips +
+          h.UI().select("kind", f.kind || "", kindOptions(), "Any type", "Event type") +
+          h.UI().select("month", f.month || "", monthOptions(), "Any month", "Typical month") +
+          h.UI().select("loadout", f.loadout || "", loadoutOptions(), "Any loadout", "Loadout kind")
+      });
+      wrap.dataset.ready = "1";
+    } else if (wrap) {
+      h.UI().syncFilterMeta(wrap, items.length, all.length, f);
+    }
+    const open = items.length > 0 && items.length <= 2;
+    const cards = items.map((ev) => renderCard(ev, h, open)).join("");
+    const bar = items.length ? `<div class="loadout-all-bar">
+        <button type="button" class="act loadout-all" data-expand-all>Expand all</button>
+        <button type="button" class="act loadout-all" data-collapse-all>Collapse all</button>
+      </div>` : "";
+    rootEl.innerHTML = `<p class="lead">${esc(data.lead || "")}</p>
+      <p class="muted event-note">${esc(data.oneOffNote || "")}</p>
+      <p class="muted event-note">${esc(data.loadoutNote || "")}</p>
+      <div class="event-list loadout-root">${bar}${cards || h.noResults("No events match that filter. Try Clear filters, or search a different name, reward, or weapon.")}</div>`;
+  }
+
+  root.WFEvents = { setData, render, matches, pickKits, MAX_KITS, EMPTY_TEXT, LOADOUT_LABELS };
+})(typeof window !== "undefined" ? window : globalThis);

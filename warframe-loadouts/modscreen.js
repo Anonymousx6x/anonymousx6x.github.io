@@ -81,7 +81,7 @@
   function isExalted() { return S.item && S.item.c === "Exalted Weapon"; }
 
   function loadBuild(id) {
-    const b = (S.builds.botBuilds || []).find((x) => x.id === id);
+    const b = (S.builds.quickBuilds || []).find((x) => x.id === id);
     if (!b) return false;
     setItem(b.kind, b.item, false);
     if (S.cfg.top) S.cfg.top.mod = b.top || "";
@@ -163,7 +163,7 @@
     setItem(cfg.kind, cfg.item, false);
     S.quietSave = prev;
     S.cfg = normalizeShards(cfg);
-    S.loadedBuild = buildId ? (S.builds.botBuilds || []).find((b) => b.id === buildId) || null : null;
+    S.loadedBuild = buildId ? (S.builds.quickBuilds || []).find((b) => b.id === buildId) || null : null;
     if (S.item) S.pools[S.item.k + ":" + S.item.n] = E.modPool(S.item, S.game.mods);
     syncRank(false);
     stashCurrent();
@@ -424,7 +424,7 @@
           <p class="muted small">A matching polarity costs half the drain, rounded up. A mismatched polarity costs drain × 1.25, rounded to the nearest number, per the wiki Mods table. A mismatched aura or stance gives 80% of its bonus, rounded down.</p>`;
       }
     } else {
-      const list = (S.builds.botBuilds || []).filter((b) => b.kind === k);
+      const list = (S.builds.quickBuilds || []).filter((b) => b.kind === k);
       list.sort((a, b) => (b.item === S.cfg.item) - (a.item === S.cfg.item) || a.title.localeCompare(b.title));
       body = `<p class="muted">Loads the whole build into the screen with its Forma already placed. Status: ${esc(STATUS)}. Team-reviewed means the review team agreed on the build.</p>
         <ul class="buildpick">${list.map((b) => `<li><button type="button" class="pick" data-loadbuild="${esc(b.id)}">
@@ -534,6 +534,7 @@
       </dl>
       <div class="shard-block">${shardRowForBuild(b)}</div>
       <p class="muted" style="margin:8px 0 4px">Mods</p><ul class="modlist">${mods}</ul>
+      ${b.kind !== "warframe" && b.bestRiven && window.WFUI && window.WFUI.formatBestRiven ? `<p class="muted small">${esc(window.WFUI.formatBestRiven(b.bestRiven))}</p>` : ""}
       <p class="muted" style="margin:10px 0 4px">Where the Forma go</p><ol class="forma-steps">${steps}</ol>
       <p class="muted small">Claimed count: ${esc(b.claimed || "not stated")}. Source: ${esc(window.WFUI && window.WFUI.formatSource ? window.WFUI.formatSource(b.source) : "")}</p>
       <div class="card-acts">
@@ -547,7 +548,7 @@
     const root = $("quick-builds-root");
     if (!root || !S.ready) return;
     const UI = window.WFUI;
-    const list = S.builds.botBuilds || [];
+    const list = S.builds.quickBuilds || [];
     const f = UI ? UI.getFilters("quick-builds") : {};
     const matched = UI ? list.filter((b) => UI.matchBuild(b, f, S.items)) : list;
     const frames = uniqueSorted(list.filter((b) => b.kind === "warframe").map((b) => b.item));
@@ -583,7 +584,7 @@
       const items = matched.filter((b) => b.kind === k);
       return items.length ? `<h2 class="section-title" style="margin:22px 0 10px">${KIND_LABEL[k]} (${items.length})</h2><div class="bgrid">${items.map(buildCard).join("")}</div>` : "";
     }).join("");
-    const ex = S.builds.botBuildsExcluded || [];
+    const ex = S.builds.quickBuildsExcluded || [];
     const empty = matched.length ? "" : `<p class="muted" data-no-results>No Quick Builds match that filter.</p>`;
     const body = `<p class="lead">${list.length} past Quick Builds that fit the rules. Each shows its total Forma and where it goes, worked out by this app from wiki mod data. Not yet team-reviewed.</p>
       ${bar}
@@ -710,7 +711,7 @@
       const root = $("mods-root"); if (root) root.innerHTML = `<p class="error">${esc(e.message)}</p>`; return;
     }
     S.ready = true;
-    if (!restore()) { setItem("warframe", "Baruuk", false); const first = (S.builds.botBuilds || []).find((b) => b.kind === "warframe"); if (first) loadBuild(first.id); }
+    if (!restore()) { setItem("warframe", "Baruuk", false); const first = (S.builds.quickBuilds || []).find((b) => b.kind === "warframe"); if (first) loadBuild(first.id); }
     document.addEventListener("click", onClick);
     document.addEventListener("input", onInput);
     document.addEventListener("change", onChange);

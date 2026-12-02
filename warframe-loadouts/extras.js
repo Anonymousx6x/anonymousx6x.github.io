@@ -1,7 +1,7 @@
 /* Shared search, filters, hash, shards, guides, and dialogs for Warframe Loadouts v2. */
 (function (root) {
   "use strict";
-  const TAB_IDS = ["activities", "quick-builds", "all-round", "builder", "weekly"];
+  const TAB_IDS = ["activities", "quick-builds", "all-round", "builder", "weekly", "events"];
   const filtersByTab = {};
   let shardData = null;
   let guides = { builds: {} };
@@ -180,6 +180,29 @@
     return `<button type="button" class="chip" data-filter-chip="${esc(name)}" data-value="${esc(value)}" aria-pressed="${current === value ? "true" : "false"}">${esc(label)}</button>`;
   }
 
+
+  /* Keep filter chips/selects visible on wide viewports, including after a phone rotates to landscape.
+     Newer Chromium hides the contents of a closed <details> even when CSS sets display:flex.
+     ::details-content is not in Safari 15 or older Firefox, so the open attribute is the real fix. */
+  const WIDE_FILTERS = "(min-width: 641px)";
+  function isWideFilters() {
+    return typeof matchMedia === "function" && matchMedia(WIDE_FILTERS).matches;
+  }
+  function applyWideFiltersOpen() {
+    if (!isWideFilters()) return;
+    document.querySelectorAll("details.filter-details").forEach((el) => { el.open = true; });
+  }
+  function ensureWideFiltersOpen() {
+    applyWideFiltersOpen();
+    if (ensureWideFiltersOpen.bound) return;
+    ensureWideFiltersOpen.bound = true;
+    if (typeof matchMedia !== "function") return;
+    const mq = matchMedia(WIDE_FILTERS);
+    if (mq.addEventListener) mq.addEventListener("change", applyWideFiltersOpen);
+    else if (mq.addListener) mq.addListener(applyWideFiltersOpen);
+    window.addEventListener("resize", applyWideFiltersOpen);
+  }
+
   function filterBar(opts) {
     const f = opts.filters || {};
     const total = opts.total || 0;
@@ -190,7 +213,7 @@
         <label class="hidden" for="${esc(opts.searchId)}">${esc(opts.placeholder || "Search")}</label>
         <input class="search" id="${esc(opts.searchId)}" type="search" placeholder="${esc(opts.placeholder || "Search")}" value="${esc(f.q || "")}" data-filter="q" autocomplete="off">
       </div>
-      <details class="filter-details">
+      <details class="filter-details"${isWideFilters() ? " open" : ""}>
         <summary class="filter-summary">${hasAny(f) ? "Filters (applied)" : "Filters"}</summary>
         <div class="filter-controls">${controls}</div>
       </details>
@@ -205,6 +228,7 @@
 
   function bindFilterBar(root, tab, onChange) {
     if (!root) return;
+    ensureWideFiltersOpen();
     const emit = (src) => onChange(getFilters(tab), src);
     root.addEventListener("input", (ev) => {
       const el = ev.target.closest("[data-filter]");
@@ -214,7 +238,8 @@
     });
     root.addEventListener("change", (ev) => {
       const el = ev.target.closest("[data-filter]");
-      if (!el) return;
+      /* Text boxes are already handled by the input listener. Handling their blur-time change event too rebuilt the bar mid-click and swallowed the first tap on Clear filters. */
+      if (!el || el.tagName !== "SELECT") return;
       const key = el.getAttribute("data-filter");
       let val = el.value;
       if (key === "forma") {
@@ -325,6 +350,19 @@
     if (/wfbotd|\.md\b|digest-|\/workspace\/|(?:^|[\s(])(?:[\w.-]+\/)+[\w.-]+|[\\]/.test(s)) return true;
     return false;
   }
+  function formatBestRiven(info) {
+    if (!info) return "";
+    if (typeof info === "string") return info;
+    const pos = (info.positives || []).map((x) => String(x || "").trim()).filter(Boolean);
+    if (!pos.length) return "";
+    const posText = pos.length === 1 ? pos[0]
+      : pos.length === 2 ? pos[0] + " and " + pos[1]
+      : pos.slice(0, -1).join(", ") + ", and " + pos[pos.length - 1];
+    const neg = info.negative ? ", with a harmless negative such as " + info.negative : "";
+    const opt = info.community ? "optional, community-recommended" : "optional";
+    return "Best riven roll to look for (" + opt + "): " + posText + neg + ". All rivens use the same value range since Hotfix 44.1.3.";
+  }
+
   function formatSource(raw, label) {
     const text = String(raw || "").trim();
     const named = String(label || "").trim();
@@ -387,12 +425,43 @@
       <h4>Mode tips</h4><p>${esc(modes)}</p>`;
   }
 
+
+  function isHeldLoadout(b) { return !!(b && b.held); }
+  function isFilledLoadout(b) {
+    return !!(b && !isHeldLoadout(b) && b.warframe && String(b.warframe.name || "").trim());
+  }
+  function listTeamReviewedFits(activities, ctx) {
+    const out = [];
+    if (!ctx || ctx.kind === "noncombat") return out;
+    const needles = [ctx.name, ctx.id, ctx.mode, ctx.subName].filter(Boolean).map((n) => String(n).toLowerCase());
+    (activities || []).forEach((a) => {
+      const entries = [{ activity: a, sub: null, build: a.build, name: a.name, id: a.id }];
+      (a.subActivities || []).forEach((s) => entries.push({ activity: a, sub: s, build: s.build, name: s.name, id: s.id }));
+      entries.forEach((entry) => {
+        const b = entry.build;
+        if (!b || isHeldLoadout(b) || statusLabel(b) !== STATUS_AGREED) return;
+        if (!isFilledLoadout(b)) return;
+        const self = (ctx.id && (ctx.id === entry.id || ctx.id === a.id) && !ctx.subName) ||
+          (ctx.subName && ctx.subName === entry.name) ||
+          (ctx.id && ctx.id === entry.id);
+        // The source card already shows this loadout as its own team-reviewed kit.
+        if (ctx.id === entry.id || (ctx.name && ctx.name === entry.name)) return;
+        const tags = [entry.name, a.name].concat(b.alsoFits || []).map((t) => String(t || "").toLowerCase()).filter(Boolean);
+        const hit = needles.some((n) => tags.includes(n));
+        if (hit) out.push(entry);
+      });
+    });
+    return out;
+  }
+
   function renderActivityGuide(activity, found) {
     const name = (found && found.title) || (activity && activity.name) || "Activity";
     const summary = (found && found.summary) || (activity && activity.summary) || "";
     const flags = ((found && found.flags) || (activity && activity.flags) || []).join(", ");
-    const pending = !(found && found.build && (found.build.warframe && found.build.warframe.name));
-    return `<h3 id="guide-title">General guide</h3>
+    const b = found && found.build;
+    const filled = isFilledLoadout(b);
+    if (!filled) {
+      return `<h3 id="guide-title">General guide</h3>
       <p class="muted">${esc(name)}</p>
       <p class="muted small">This activity card does not have a team-reviewed loadout yet. The notes below come from the activity card and are not a finished build guide. Team-reviewed means the review team agreed on the build.</p>
       <h4>Playstyle</h4><p>${esc(summary || "Open the activity card for the mode summary.")}</p>
@@ -401,12 +470,82 @@
       <h4>Forma steps, in order</h4><p>Official Forma totals appear once a loadout is team-reviewed.</p>
       <h4>If you are missing a mod</h4><p>There is no imported mod list on this card yet.</p>
       <h4>Mode tips</h4><p>${esc(flags ? "Flags: " + flags + ". " : "")}${esc(summary)}</p>`;
+    }
+    const wf = b.warframe || {};
+    const line = (label, piece) => {
+      if (!piece) return "";
+      const bits = [];
+      if (piece.name) bits.push(piece.name);
+      if (piece.aura) bits.push("Aura: " + piece.aura);
+      if (piece.stance) bits.push("Stance: " + piece.stance);
+      if (piece.exilus) bits.push("Exilus: " + piece.exilus);
+      const arcs = Array.isArray(piece.arcanes) ? piece.arcanes.filter(Boolean) : (piece.arcane ? [piece.arcane] : []);
+      if (arcs.length) bits.push("Arcanes: " + arcs.join(", "));
+      if (piece.helminth) bits.push("Helminth: " + piece.helminth);
+      if (piece.incarnon) bits.push("Incarnon: " + piece.incarnon);
+      const mods = Array.isArray(piece.mods) ? piece.mods.filter(Boolean) : [];
+      if (mods.length) bits.push("Mods: " + mods.join(", "));
+      if (piece.forma) bits.push(typeof piece.forma === "string" ? piece.forma : (piece.forma.total + " Forma"));
+      if (piece.capacity) bits.push(piece.capacity);
+      if (piece.rivenNote) bits.push(piece.rivenNote);
+      if (piece.bestRiven) bits.push(formatBestRiven(piece.bestRiven));
+      return bits.length ? `<p><strong>${esc(label)}.</strong> ${esc(bits.join(". "))}.</p>` : "";
+    };
+    const formaBlock = [];
+    const addForma = (label, piece) => {
+      if (!piece) return;
+      const plan = piece.formaPlan || (piece.forma && typeof piece.forma === "object" ? piece.forma : null);
+      const title = (piece.forma ? (typeof piece.forma === "string" ? piece.forma : plan && (plan.total + " Forma")) : "Forma not listed");
+      const cap = piece.capacity ? ", " + piece.capacity : "";
+      formaBlock.push(`<p><strong>${esc(label)}.</strong> ${esc(title)}${esc(cap)}.</p>`);
+      const steps = (plan && plan.steps) || [];
+      if (steps.length) {
+        formaBlock.push("<ul>" + steps.map((s) => {
+          if (s.spare) return `<li>${esc((s.note || "Extra Forma to raise rank") + (s.count ? " (" + s.count + ")" : ""))}</li>`;
+          const parts = [s.key || s.slot, s.mod, s.pol ? ("polarity " + s.pol) : ""].filter(Boolean);
+          return `<li>${esc(parts.join(" · "))}</li>`;
+        }).join("") + "</ul>");
+      }
+    };
+    addForma("Warframe", wf);
+    addForma("Primary", b.primary);
+    addForma("Secondary", b.secondary);
+    addForma("Melee", b.melee);
+    const missing = [];
+    if (b.primary && b.primary.rivenNote) missing.push(b.primary.rivenNote);
+    if (b.melee && b.melee.rivenNote) missing.push(b.melee.rivenNote);
+    const why = (b.why && b.why.length) ? "<ul>" + b.why.map((w) => `<li>${esc(w)}</li>`).join("") + "</ul>" : `<p>${esc(b.role || summary)}</p>`;
+    const tek = (b.operator && b.operator.tektolyst) || {};
+    const op = b.operator || {};
+    const opLine = [op.school, op.amp, op.magus, op.ampArcanes, tek.artifact && ("Tektolyst " + tek.artifact), (tek.mods || []).length && ("mods: " + tek.mods.join(", ")), tek.arcane && ("arcane " + tek.arcane)].filter(Boolean).join(". ");
+    const ve = b.vehicles || {};
+    const veh = [ve.archwing && ve.archwing.name, ve.archgun && ve.archgun.name, ve.archmelee && ve.archmelee.name].filter(Boolean).join(", ");
+    return `<h3 id="guide-title">How to use this build</h3>
+      <p class="muted">${esc(name)}</p>
+      <p class="muted small">This is a Team-reviewed loadout. Team-reviewed means the review team agreed on the build.</p>
+      <h4>Playstyle</h4>${why}
+      ${b.test ? `<p>${esc(b.test)}</p>` : ""}
+      <h4>Ability and combo use</h4><p>${esc(b.role || summary)}</p>
+      ${opLine ? `<p>${esc(opLine)}.</p>` : ""}
+      ${veh ? `<p>Vehicles: ${esc(veh)}.</p>` : ""}
+      <h4>Key mods</h4>
+      ${line("Warframe", wf)}
+      ${line("Primary", b.primary)}
+      ${line("Secondary", b.secondary)}
+      ${line("Melee", b.melee)}
+      ${b.companion && b.companion.name ? `<p><strong>Companion.</strong> ${esc([b.companion.name, b.companion.weapon, b.companion.posture, (b.companion.mods || []).join(", ")].filter(Boolean).join(". "))}.</p>` : ""}
+      <h4>Forma steps, in order</h4>
+      ${formaBlock.join("") || "<p>Forma totals are listed on the loadout card.</p>"}
+      <p class="muted small">After the first Forma you can swap polarities between slots for free. The listed steps are the fewest-Forma plan that still fits.</p>
+      <h4>If you are missing a mod</h4>
+      ${missing.length ? missing.map((m) => `<p>${esc(m)}</p>`).join("") : "<p>Use a close substitute with the same polarity if you can, and check the capacity bar in Build Your Own.</p>"}
+      <h4>Mode tips</h4><p>${esc(flags ? "Flags: " + flags + ". " : "")}${esc(summary)}</p>`;
   }
 
   function renderHelp() {
     return `<h3 id="help-title">How to use this app</h3>
       <h4>Tabs</h4>
-      <p>Activities holds one card per game mode. Quick Builds are past setups with a computed Forma total. Each one is marked Not yet team-reviewed until it is Team-reviewed. Team-reviewed means the review team agreed on the build. Build Your Own is where you pick a mission and a Warframe, see the riven-free Quick Builds that fit, and edit any slot in the in-game style arsenal on the same tab. Best All-Round stays a placeholder for a team-reviewed general Steel Path frame; until then it shows the Quick Builds that fit Steel Path. This Week lists the current weekly reset notes and the Quick Builds that fit each item.</p>
+      <p>Activities holds one card per game mode. Quick Builds are past setups with a computed Forma total. Each one is marked Not yet team-reviewed until it is Team-reviewed. Team-reviewed means the review team agreed on the build. Build Your Own is where you pick a mission and a Warframe, see the riven-free Quick Builds that fit, and edit any slot in the in-game style arsenal on the same tab. Best All-Round lists a Uriel loadout that is not yet team-reviewed, so it is not the settled general Steel Path frame. This Week lists the current weekly reset notes and the Quick Builds that fit each item. Events lists recurring and returning events (Plague Star, Dog Days, Belly of the Beast, Thermia Fractures, Star Days, Nights of Naberus and more), with what each one is, how it works, what is worth farming, and a loadout. Dog Days shows the forced Soaktron and Noodletron gear instead of a build.</p>
       <h4>Build Your Own arsenal</h4>
       <p>The suggested loadout on Build Your Own loads into the arsenal below the picker. Use the slot buttons to edit the Warframe, primary, secondary, or melee, then tap a slot to place a mod, set a polarity, or load a recommended Quick Build. Capacity is the bar at the top. Warframes also have two arcane slots and five Archon Shard slots. Guns and melee have a weapon arcane slot (a weapon Arcane Adapter is required in game). Your setup is saved in this browser only.</p>
       <h4>Forma warning</h4>
@@ -414,7 +553,7 @@
       <h4>Apply Forma</h4>
       <p>Apply these Forma, or Auto Forma, places the fewest-Forma plan on the slots. Remove all Forma returns the built-in polarities. After the first Forma you can swap polarities between slots for free.</p>
       <h4>Search and filters</h4>
-      <p>Every browse tab has a search box and filters. You can filter Quick Builds by Warframe, item category, weapon type, subtype, game mode, review status (Not yet team-reviewed or Team-reviewed), Forma count, Helminth, Incarnon, arcane, and shard color. The current filters are stored in the page link, so you can share or bookmark them. Clear filters removes them.</p>
+      <p>Every browse tab, including Events, has a search box and filters. On Events you can filter by group, event type, typical month and loadout kind. You can filter Quick Builds by Warframe, item category, weapon type, subtype, game mode, review status (Not yet team-reviewed or Team-reviewed), Forma count, Helminth, Incarnon, arcane, and shard color. The current filters are stored in the page link, so you can share or bookmark them. Clear filters removes them.</p>
       <h4>Saving</h4>
       <p>The arsenal on Build Your Own writes to local storage in this browser (key wf-modscreen-v2). Nothing is uploaded. Clearing site data, or another browser, starts a fresh setup.</p>`;
   }
@@ -473,6 +612,7 @@
     if (prev && prev.focus) prev.focus();
   }
   function bindModals() {
+    ensureWideFiltersOpen();
     document.addEventListener("click", (ev) => {
       const closer = ev.target.closest("[data-close-modal]");
       if (closer) { closeModal(closer.closest(".modal-overlay").id); return; }
@@ -775,8 +915,8 @@
     modeTags, matchBuild, matchActivity, matchText, select, chip, filterBar, bindFilterBar, syncFilterMeta, formaValue, hasAny,
     bonusList, bonusById, emptyShards, formatShard, shardTotals, shardIneligible, formatSource, shardColors: () => (shardData && shardData.colors) || [],
     shardSource: () => (shardData && shardData.source) || "https://wiki.warframe.com/w/Archon_Shard",
-    getGuide, renderGuideBody, renderActivityGuide, renderHelp, renderIssues, hasIssues,
-    openModal, closeModal, bindModals, esc, contextFor, scoreBuild, assembleKit, assembleLoadout, emptyLoadout, vehicleSlotNames, pickBestKit, listFittingKits, fitReason, exactTags, alsoTagSet, allModeTags, statusLabel, STATUS_PENDING, STATUS_AGREED, modeNote, emptyModeReason, emptyModeCite, dateValue, shareWriteup, formatSource, looksLikePath
+    getGuide, renderGuideBody, renderActivityGuide, renderHelp, renderIssues, hasIssues, isHeldLoadout, isFilledLoadout,
+    openModal, closeModal, bindModals, esc, ensureWideFiltersOpen, isWideFilters, contextFor, scoreBuild, assembleKit, assembleLoadout, emptyLoadout, vehicleSlotNames, pickBestKit, listFittingKits, listTeamReviewedFits, fitReason, exactTags, alsoTagSet, allModeTags, statusLabel, STATUS_PENDING, STATUS_AGREED, modeNote, emptyModeReason, emptyModeCite, dateValue, shareWriteup, formatSource, formatBestRiven, looksLikePath
   };
   root.WFUI = api;
 })(typeof window !== "undefined" ? window : globalThis);
