@@ -576,6 +576,9 @@ function renderFilledLoadout(title, found, opts) {
       ${renderSection("Companion", `<div class="kit-grid">${renderActivityPiece("Companion", b.companion, "companion")}${renderActivityPiece("Companion weapon", companionWeapon, "companion-weapon")}</div>`, { expanded: true, key: "companion" })}
       ${vehicleSection}
       ${renderSection("Operator", renderOperatorSection(b.operator), { expanded: open, key: "operator" })}
+      ${b.parazon && (dash(b.parazon.name) || (Array.isArray(b.parazon.mods) && b.parazon.mods.some((m) => dash(m))) || dash(b.parazon.notes))
+        ? renderSection("Parazon", renderActivityPiece("Parazon", b.parazon, "parazon"), { expanded: open, key: "parazon" })
+        : ""}
       ${renderSection("Notes", notesBody, { expanded: open, key: "notes" })}
     </div>
   </article>`;

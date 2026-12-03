@@ -2,7 +2,7 @@
   "meta": {
     "title": "Warframe Loadouts",
     "patch": "Hotfix 44.1.4.1",
-    "updated": "2026-12-01",
+    "updated": "2026-12-02",
     "status": "Not yet team-reviewed",
     "disclaimer": "Fan-made, not affiliated with or endorsed by Digital Extremes Ltd. Warframe is a registered trademark of Digital Extremes Ltd. All related names, characters, and game content are copyright Digital Extremes Ltd.",
     "notes": "Edit this file to fill builds. Leave status as pending until a loadout is agreed. Do not add personal account data or unique weapon rolls.",
@@ -5598,112 +5598,765 @@
         "Steel Path"
       ],
       "build": {
-        "status": "pending",
-        "pendingMessage": "Not yet team-reviewed",
-        "role": "General Steel Path star-chart loadout.",
+        "status": "Team-reviewed",
+        "pendingMessage": "Team-reviewed",
+        "held": false,
+        "role": "One Vauban Prime setup for general Steel Path and similar content. The overall rating is AT RISK. Team-reviewed, and not play-tested.",
+        "alsoFits": [
+          "Steel Path",
+          "Survival",
+          "Exterminate",
+          "Defense",
+          "Disruption",
+          "Alchemy",
+          "Capture",
+          "Sabotage",
+          "Star Chart Modes",
+          "Arbitrations",
+          "The Descendia",
+          "Sortie",
+          "Netracells",
+          "Deep Archimedea",
+          "Temporal Archimedea",
+          "Archon Hunt",
+          "Conjunction Survival",
+          "Void Flood",
+          "Void Armageddon",
+          "Mirror Defense",
+          "Railjack"
+        ],
         "warframe": {
-          "name": "",
-          "aura": "",
+          "name": "Vauban Prime",
+          "aura": "Growing Power",
           "mods": [
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            ""
+            "Umbral Intensify",
+            "Umbral Vitality",
+            "Umbral Fiber",
+            "Hunter Adrenaline",
+            "Rolling Guard",
+            "Primed Continuity",
+            "Streamline",
+            "Photon Repeater"
           ],
-          "exilus": "",
+          "exilus": "Power Drift",
           "arcanes": [
-            "",
-            ""
+            "Arcane Persistence",
+            "Arcane Nullifier"
           ],
-          "helminth": "",
+          "helminth": "Gloom in place of Tesla Nervos",
           "shards": [
-            "",
-            "",
-            "",
-            "",
-            ""
+            {
+              "color": "Crimson",
+              "tau": true,
+              "bonus": "ability_strength"
+            },
+            {
+              "color": "Azure",
+              "tau": true,
+              "bonus": "armor"
+            },
+            {
+              "color": "Azure",
+              "tau": true,
+              "bonus": "armor"
+            },
+            {
+              "color": "Azure",
+              "tau": true,
+              "bonus": "armor"
+            },
+            {
+              "color": "Azure",
+              "tau": true,
+              "bonus": "armor"
+            }
           ],
-          "forma": "",
-          "capacity": ""
+          "forma": "4 Forma (3 Umbra)",
+          "capacity": "71 of 74",
+          "formaPlan": {
+            "total": 4,
+            "regular": 1,
+            "umbra": 3,
+            "stance": 0,
+            "remaining": 3,
+            "used": 71,
+            "capacity": 74,
+            "rank": 30,
+            "steps": [
+              {
+                "key": "s0",
+                "mod": "Umbral Intensify",
+                "pol": "U",
+                "umbra": true
+              },
+              {
+                "key": "s1",
+                "mod": "Umbral Vitality",
+                "pol": "U",
+                "umbra": true
+              },
+              {
+                "key": "s2",
+                "mod": "Umbral Fiber",
+                "pol": "U",
+                "umbra": true
+              },
+              {
+                "key": "s5",
+                "mod": "Primed Continuity",
+                "pol": "V",
+                "umbra": false
+              }
+            ],
+            "plan": [
+              {
+                "key": "top",
+                "mod": "Growing Power",
+                "pol": "V",
+                "forma": false,
+                "rel": "match"
+              },
+              {
+                "key": "exilus",
+                "mod": "Power Drift",
+                "pol": "",
+                "forma": false,
+                "rel": "none"
+              },
+              {
+                "key": "s0",
+                "mod": "Umbral Intensify",
+                "pol": "U",
+                "forma": true,
+                "rel": "match"
+              },
+              {
+                "key": "s1",
+                "mod": "Umbral Vitality",
+                "pol": "U",
+                "forma": true,
+                "rel": "match"
+              },
+              {
+                "key": "s2",
+                "mod": "Umbral Fiber",
+                "pol": "U",
+                "forma": true,
+                "rel": "match"
+              },
+              {
+                "key": "s3",
+                "mod": "Hunter Adrenaline",
+                "pol": "",
+                "forma": false,
+                "rel": "none"
+              },
+              {
+                "key": "s4",
+                "mod": "Rolling Guard",
+                "pol": "D",
+                "forma": false,
+                "rel": "match"
+              },
+              {
+                "key": "s5",
+                "mod": "Primed Continuity",
+                "pol": "V",
+                "forma": true,
+                "rel": "match"
+              },
+              {
+                "key": "s6",
+                "mod": "Streamline",
+                "pol": "-",
+                "forma": false,
+                "rel": "match"
+              },
+              {
+                "key": "s7",
+                "mod": "Photon Repeater",
+                "pol": "",
+                "forma": false,
+                "rel": "none"
+              }
+            ]
+          }
         },
         "primary": {
-          "name": "",
+          "name": "Phenmor Incarnon",
           "mods": [
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            ""
+            "Serration",
+            "Speed Trigger",
+            "Galvanized Chamber",
+            "Galvanized Aptitude",
+            "Primed Cryo Rounds",
+            "Malignant Force",
+            "Hellfire",
+            "Vile Acceleration"
           ],
-          "exilus": "",
-          "arcane": "",
-          "incarnon": "",
+          "exilus": "Terminal Velocity",
+          "arcane": "Primary Bulwark",
+          "incarnon": "II Rapid Wrath, III Retribution's Vessel, IV Elemental Excess, V Devouring Attrition",
           "stance": "",
-          "forma": "",
-          "capacity": ""
+          "forma": "4 Forma",
+          "capacity": "59 of 60",
+          "formaPlan": {
+            "total": 4,
+            "regular": 4,
+            "umbra": 0,
+            "stance": 0,
+            "remaining": 1,
+            "used": 59,
+            "capacity": 60,
+            "rank": 30,
+            "steps": [
+              {
+                "key": "s2",
+                "mod": "Galvanized Chamber",
+                "pol": "V",
+                "umbra": false
+              },
+              {
+                "key": "s3",
+                "mod": "Galvanized Aptitude",
+                "pol": "D",
+                "umbra": false
+              },
+              {
+                "key": "s4",
+                "mod": "Primed Cryo Rounds",
+                "pol": "D",
+                "umbra": false
+              },
+              {
+                "key": "s7",
+                "mod": "Vile Acceleration",
+                "pol": "-",
+                "umbra": false
+              }
+            ],
+            "plan": [
+              {
+                "key": "exilus",
+                "mod": "Terminal Velocity",
+                "pol": "",
+                "forma": false,
+                "rel": "none"
+              },
+              {
+                "key": "s0",
+                "mod": "Serration",
+                "pol": "V",
+                "forma": false,
+                "rel": "match"
+              },
+              {
+                "key": "s1",
+                "mod": "Speed Trigger",
+                "pol": "V",
+                "forma": false,
+                "rel": "match"
+              },
+              {
+                "key": "s2",
+                "mod": "Galvanized Chamber",
+                "pol": "V",
+                "forma": true,
+                "rel": "match"
+              },
+              {
+                "key": "s3",
+                "mod": "Galvanized Aptitude",
+                "pol": "D",
+                "forma": true,
+                "rel": "match"
+              },
+              {
+                "key": "s4",
+                "mod": "Primed Cryo Rounds",
+                "pol": "D",
+                "forma": true,
+                "rel": "match"
+              },
+              {
+                "key": "s5",
+                "mod": "Malignant Force",
+                "pol": "",
+                "forma": false,
+                "rel": "none"
+              },
+              {
+                "key": "s6",
+                "mod": "Hellfire",
+                "pol": "-",
+                "forma": false,
+                "rel": "match"
+              },
+              {
+                "key": "s7",
+                "mod": "Vile Acceleration",
+                "pol": "-",
+                "forma": true,
+                "rel": "match"
+              }
+            ]
+          },
+          "notes": "Default primary. Viral from Primed Cryo Rounds and Malignant Force, then Heat from Hellfire. If a riven replaces Malignant Force and its drain is higher, this gun needs one more Forma.",
+          "bestRiven": {
+            "positives": [
+              "Damage",
+              "Multishot",
+              "Toxin"
+            ],
+            "negative": "Critical Chance",
+            "community": true
+          }
         },
         "secondary": {
-          "name": "",
+          "name": "Laetum Incarnon",
           "mods": [
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            ""
+            "Hornet Strike",
+            "Anemic Agility",
+            "Galvanized Diffusion",
+            "Lethal Torrent",
+            "Galvanized Shot",
+            "Deep Freeze",
+            "Pathogen Rounds",
+            "Primed Heated Charge"
           ],
-          "exilus": "",
-          "arcane": "",
-          "incarnon": "",
+          "exilus": "Primed Pistol Ammo Mutation",
+          "arcane": "Secondary Fortifier",
+          "incarnon": "II Rapid Wrath, III Lethal Rearmament, IV Elemental Excess, V Devouring Attrition",
           "stance": "",
-          "forma": "",
-          "capacity": ""
+          "forma": "6 Forma",
+          "capacity": "57 of 60",
+          "formaPlan": {
+            "total": 6,
+            "regular": 6,
+            "umbra": 0,
+            "stance": 0,
+            "remaining": 3,
+            "used": 57,
+            "capacity": 60,
+            "rank": 30,
+            "steps": [
+              {
+                "key": "s1",
+                "mod": "Anemic Agility",
+                "pol": "-",
+                "umbra": false
+              },
+              {
+                "key": "s2",
+                "mod": "Galvanized Diffusion",
+                "pol": "V",
+                "umbra": false
+              },
+              {
+                "key": "s3",
+                "mod": "Lethal Torrent",
+                "pol": "V",
+                "umbra": false
+              },
+              {
+                "key": "s4",
+                "mod": "Galvanized Shot",
+                "pol": "D",
+                "umbra": false
+              },
+              {
+                "key": "s6",
+                "mod": "Pathogen Rounds",
+                "pol": "-",
+                "umbra": false
+              },
+              {
+                "key": "s7",
+                "mod": "Primed Heated Charge",
+                "pol": "-",
+                "umbra": false
+              }
+            ],
+            "plan": [
+              {
+                "key": "exilus",
+                "mod": "Primed Pistol Ammo Mutation",
+                "pol": "-",
+                "forma": false,
+                "rel": "match"
+              },
+              {
+                "key": "s0",
+                "mod": "Hornet Strike",
+                "pol": "V",
+                "forma": false,
+                "rel": "match"
+              },
+              {
+                "key": "s1",
+                "mod": "Anemic Agility",
+                "pol": "-",
+                "forma": true,
+                "rel": "match"
+              },
+              {
+                "key": "s2",
+                "mod": "Galvanized Diffusion",
+                "pol": "V",
+                "forma": true,
+                "rel": "match"
+              },
+              {
+                "key": "s3",
+                "mod": "Lethal Torrent",
+                "pol": "V",
+                "forma": true,
+                "rel": "match"
+              },
+              {
+                "key": "s4",
+                "mod": "Galvanized Shot",
+                "pol": "D",
+                "forma": true,
+                "rel": "match"
+              },
+              {
+                "key": "s5",
+                "mod": "Deep Freeze",
+                "pol": "",
+                "forma": false,
+                "rel": "none"
+              },
+              {
+                "key": "s6",
+                "mod": "Pathogen Rounds",
+                "pol": "-",
+                "forma": true,
+                "rel": "match"
+              },
+              {
+                "key": "s7",
+                "mod": "Primed Heated Charge",
+                "pol": "-",
+                "forma": true,
+                "rel": "match"
+              }
+            ]
+          },
+          "notes": "Viral from Deep Freeze and Pathogen Rounds, then Heat from Primed Heated Charge.",
+          "bestRiven": {
+            "positives": [
+              "Damage",
+              "Multishot",
+              "Toxin"
+            ],
+            "negative": "Critical Chance",
+            "community": true
+          }
         },
         "melee": {
-          "name": "",
+          "name": "Coda Pathocyst",
           "mods": [
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            ""
+            "Primed Pressure Point",
+            "Condition Overload",
+            "Sacrificial Steel",
+            "Organ Shatter",
+            "Primed Fever Strike",
+            "Virulent Scourge",
+            "Killing Blow",
+            "Corrupt Charge"
           ],
-          "exilus": "",
-          "arcane": "",
+          "exilus": "Whirlwind",
+          "arcane": "Melee Exposure",
           "incarnon": "",
-          "stance": "",
-          "forma": "",
-          "capacity": ""
+          "stance": "Gleaming Talon",
+          "forma": "3 Forma (1 Umbra)",
+          "capacity": "74 of 82",
+          "formaPlan": {
+            "total": 3,
+            "regular": 2,
+            "umbra": 1,
+            "stance": 0,
+            "remaining": 8,
+            "used": 74,
+            "capacity": 82,
+            "rank": 36,
+            "steps": [
+              {
+                "key": "s1",
+                "mod": "Condition Overload",
+                "pol": "V",
+                "umbra": false
+              },
+              {
+                "key": "s2",
+                "mod": "Sacrificial Steel",
+                "pol": "U",
+                "umbra": true
+              },
+              {
+                "key": "s4",
+                "mod": "Primed Fever Strike",
+                "pol": "-",
+                "umbra": false
+              }
+            ],
+            "plan": [
+              {
+                "key": "exilus",
+                "mod": "Whirlwind",
+                "pol": "",
+                "forma": false,
+                "rel": "none"
+              },
+              {
+                "key": "s0",
+                "mod": "Primed Pressure Point",
+                "pol": "V",
+                "forma": false,
+                "rel": "match"
+              },
+              {
+                "key": "s1",
+                "mod": "Condition Overload",
+                "pol": "V",
+                "forma": true,
+                "rel": "match"
+              },
+              {
+                "key": "s2",
+                "mod": "Sacrificial Steel",
+                "pol": "U",
+                "forma": true,
+                "rel": "match"
+              },
+              {
+                "key": "s3",
+                "mod": "Organ Shatter",
+                "pol": "",
+                "forma": false,
+                "rel": "none"
+              },
+              {
+                "key": "s4",
+                "mod": "Primed Fever Strike",
+                "pol": "-",
+                "forma": true,
+                "rel": "match"
+              },
+              {
+                "key": "s5",
+                "mod": "Virulent Scourge",
+                "pol": "",
+                "forma": false,
+                "rel": "none"
+              },
+              {
+                "key": "s6",
+                "mod": "Killing Blow",
+                "pol": "",
+                "forma": false,
+                "rel": "none"
+              },
+              {
+                "key": "s7",
+                "mod": "Corrupt Charge",
+                "pol": "",
+                "forma": false,
+                "rel": "none"
+              }
+            ]
+          },
+          "notes": "Throw, then heavy attack to detonate.",
+          "bestRiven": {
+            "positives": [
+              "Melee Damage",
+              "Critical Damage",
+              "Toxin"
+            ],
+            "negative": "Finisher Damage",
+            "community": true
+          }
         },
         "companion": {
-          "name": "",
-          "weapon": "",
-          "mods": "",
-          "notes": ""
+          "name": "Nautilus Prime",
+          "weapon": "Verglas Prime",
+          "mods": [
+            "Cordon",
+            "Vacuum",
+            "Primed Regen",
+            "Medi-Ray",
+            "Link Vitality",
+            "Link Fiber",
+            "Duplex Bond",
+            "Mystic Bond",
+            "Manifold Bond",
+            "Synth Deconstruct"
+          ],
+          "weaponMods": [
+            "Serration",
+            "Split Chamber",
+            "Primed Cryo Rounds",
+            "Rime Rounds",
+            "Rifle Aptitude",
+            "Point Strike",
+            "Vital Sense",
+            "Hammer Shot"
+          ],
+          "forma": "3 Forma",
+          "capacity": "59 of 60",
+          "weaponForma": "3 Forma",
+          "weaponCapacity": "57 of 60",
+          "weaponBestRiven": {
+            "positives": [
+              "Damage",
+              "Critical Chance",
+              "Multishot"
+            ],
+            "negative": "Zoom",
+            "community": true
+          },
+          "notes": "Nautilus Prime and Verglas Prime are not in the app catalog, so these Forma totals come from the Vauban write-up. Read the Arsenal bar."
+        },
+        "vehicles": {
+          "archwing": {
+            "name": "Itzal",
+            "mods": [
+              "Primed Morphic Transformer",
+              "System Reroute",
+              "Energy Amplifier",
+              "Efficient Transferral",
+              "Enhanced Durability",
+              "Argon Plating",
+              "Auxiliary Power",
+              "Hyperion Thrusters"
+            ],
+            "forma": "6 Forma",
+            "capacity": "59 of 60",
+            "notes": "Assumes an Orokin Catalyst and Reactor. Read the Arsenal bar."
+          },
+          "archgun": {
+            "name": "Mausolon",
+            "mods": [
+              "Primed Rubedo-Lined Barrel",
+              "Primed Dual Rounds",
+              "Parallax Scope",
+              "Hollowed Bullets",
+              "Critical Focus",
+              "Primed Polar Magazine",
+              "Primed Venomous Clip",
+              "Automatic Trigger"
+            ],
+            "arcanes": [
+              "Primary Bulwark",
+              "Secondary Merciless"
+            ],
+            "forma": "5 Forma",
+            "capacity": "58 of 60",
+            "notes": "Needs two Archgun Arcane Adapters, one per slot. Assumes an Orokin Catalyst, so read the Arsenal bar. In Archwing missions use Primary Merciless in place of Primary Bulwark.",
+            "bestRiven": {
+              "positives": [
+                "Damage",
+                "Critical Damage",
+                "Toxin"
+              ],
+              "negative": "Zoom",
+              "community": true
+            }
+          },
+          "archmelee": {
+            "name": "Prisma Veritux",
+            "mods": [
+              "Cutting Edge",
+              "Tempered Blade",
+              "Bleeding Edge",
+              "Critical Meltdown",
+              "Glacial Edge",
+              "Poisonous Sting",
+              "Furor",
+              "Extend"
+            ],
+            "forma": "3 Forma",
+            "capacity": "57 of 60",
+            "notes": "Cannot take a riven."
+          },
+          "necramech": {
+            "name": "Voidrig",
+            "mods": [
+              "Necramech Intensify",
+              "Necramech Streamline",
+              "Necramech Continuity",
+              "Necramech Flow",
+              "Necramech Stretch",
+              "Necramech Vitality",
+              "Necramech Steel Fiber",
+              "Necramech Redirection",
+              "Necramech Augur",
+              "Necramech Repair",
+              "Necramech Rage",
+              "Necramech Thrusters"
+            ],
+            "forma": "9 Forma",
+            "capacity": "80 of 80",
+            "notes": "Rank 40. Assumes an Orokin Reactor, so read the Arsenal bar. Uses the same Mausolon build and arcanes as the Archgun slot."
+          },
+          "kdrive": {
+            "name": "K-Drive",
+            "mods": [
+              "Vapor Trail",
+              "Nitro Boost",
+              "Extreme Velocity",
+              "Perfect Balance",
+              "Quick Escape",
+              "Rail Guards",
+              "Mag Locks",
+              "Pop Top"
+            ],
+            "forma": "4 Forma",
+            "capacity": "58 of 60",
+            "notes": "Board Flatbelly, nose Beaky, reactor Arc Twelve, jets Step Tens. Not part of Vauban's damage or survival. Forma assumes no innate polarities, which is not sourced, so read the Arsenal bar."
+          }
         },
         "operator": {
-          "school": "",
-          "nodes": "",
-          "amp": "",
-          "magus": "",
-          "ampArcanes": ""
+          "school": "Zenurik, all ten Way-Bound nodes",
+          "nodes": "Void Siphon, Void Flow, Inner Gaze, Eternal Gaze, Enduring Tides, Rejuvenating Tides, Last Gasp, Vengeance, Mind Step, Far Sling. Wellspring is the Zenurik ability.",
+          "amp": "Klamora Prism, Propa Scaffold, Certus Brace",
+          "magus": "Magus Elevate and Magus Lockdown",
+          "ampArcanes": "Virtuos Trojan and Virtuos Strike",
+          "tektolyst": {
+            "artifact": "Lorak",
+            "mods": [
+              "Empazu-Shol",
+              "Talsek-An",
+              "Metem-Hakh",
+              "Omn-Evi",
+              "Ubri-Kaneph"
+            ],
+            "arcane": "Zid-An Asheir"
+          }
         },
-        "extra": "",
-        "why": [],
-        "confidence": "",
-        "test": ""
+        "parazon": {
+          "name": "Parazon",
+          "mods": [
+            "Blood For Energy",
+            "Blood For Life",
+            "Out Of Sight"
+          ],
+          "notes": "Requiem slots are set by a Lich or Sister hunt, not by this loadout."
+        },
+        "extra": "Vauban Prime is 4 Forma, 71 of 74, with 207% Ability Strength before Growing Power (232% while the aura is up). Keep Gloom on only while you are taking Health damage. With Gloom on, the 225 energy pool lasts about 51 seconds, and Hunter Adrenaline breaks even at 9.8 Health damage taken per second. The Acceltra Prime boss swap is on hold until an in game test shows whether Devouring Attrition works on bosses and Archons. Corpus and Void Steel Path with Nullifiers are AT RISK. Deep Archimedea is AT RISK for Powerless and Vampyric Liminus. Temporal Archimedea is AT RISK for Vamp Rock and Vampyric Liminus. Archon hunts and other bosses have survival on paper, with damage AT RISK until that test. Companion, Archwing, Necramech, and K-Drive Forma totals are from the write-up because those items are not in the app catalog, so read the Arsenal bar. This kit has not been play-tested, and the overall rating is AT RISK.",
+        "why": [
+          "Arcane Persistence and Arcane Nullifier are the survival pair. Ability Strength is 207% before Growing Power (232% while the aura is up).",
+          "Helminth is Gloom in place of Tesla Nervos. Keep Gloom on only while you are taking Health damage.",
+          "Phenmor Incarnon is the primary, built Viral then Heat, with Primary Bulwark. Laetum Incarnon is the secondary, built Viral then Heat, with Secondary Fortifier.",
+          "Coda Pathocyst is the melee. Throw it, then heavy attack to detonate.",
+          "Shards are one Tauforged Crimson Ability Strength and four Tauforged Azure Armor.",
+          "The Acceltra Prime boss swap is on hold until an in game test shows whether Devouring Attrition works on bosses and Archons.",
+          "This kit is Team-reviewed and has not been play-tested. The overall rating is AT RISK."
+        ],
+        "confidence": "Checked against the wiki and published patch notes. This loadout has not been play-tested.",
+        "test": "In the Arsenal, confirm capacity on each item after polarizing, including the companion, Archwing, Necramech, and K-Drive. Try a Steel Path mission and watch energy with Gloom on only while you are taking fire. To unlock or drop the Acceltra Prime boss swap, shoot an Archon with Phenmor in Incarnon Form and look for the large Devouring Attrition numbers. Any damage comfort bands for this kit are theoretical estimates only and have not been play-tested, so treat them as rough theory until you try the kit in-game.",
+        "whyLastBullet": "This kit is Team-reviewed and has not been play-tested. The overall rating is AT RISK."
       }
     }
   ],
@@ -9054,6 +9707,190 @@
       ]
     },
     {
+      "id": "vauban-1202-vauban-prime",
+      "date": "2026-12-02",
+      "title": "Vauban Prime (Gloom over Tesla Nervos)",
+      "activity": "Steel Path",
+      "kind": "warframe",
+      "item": "Vauban Prime",
+      "top": "Growing Power",
+      "exilus": "Power Drift",
+      "mods": [
+        "Umbral Intensify",
+        "Umbral Vitality",
+        "Umbral Fiber",
+        "Hunter Adrenaline",
+        "Rolling Guard",
+        "Primed Continuity",
+        "Streamline",
+        "Photon Repeater"
+      ],
+      "arcanes": [
+        "Arcane Persistence",
+        "Arcane Nullifier"
+      ],
+      "helminth": "Gloom in place of Tesla Nervos",
+      "claimed": "71/74, 4 Forma (1 regular + 3 Umbra)",
+      "source": "Vauban loadout, Dec 2 2026",
+      "writeup": "vauban-1202",
+      "status": "Team-reviewed",
+      "forma": {
+        "total": 4,
+        "regular": 1,
+        "umbra": 3,
+        "stance": 0,
+        "remaining": 3,
+        "capacity": 60,
+        "steps": [
+          {
+            "key": "s0",
+            "mod": "Umbral Intensify",
+            "pol": "U",
+            "umbra": true
+          },
+          {
+            "key": "s1",
+            "mod": "Umbral Vitality",
+            "pol": "U",
+            "umbra": true
+          },
+          {
+            "key": "s2",
+            "mod": "Umbral Fiber",
+            "pol": "U",
+            "umbra": true
+          },
+          {
+            "key": "s5",
+            "mod": "Primed Continuity",
+            "pol": "V",
+            "umbra": false
+          }
+        ],
+        "plan": [
+          {
+            "key": "top",
+            "mod": "Growing Power",
+            "pol": "V",
+            "forma": false,
+            "rel": "match"
+          },
+          {
+            "key": "exilus",
+            "mod": "Power Drift",
+            "pol": "",
+            "forma": false,
+            "rel": "none"
+          },
+          {
+            "key": "s0",
+            "mod": "Umbral Intensify",
+            "pol": "U",
+            "forma": true,
+            "rel": "match"
+          },
+          {
+            "key": "s1",
+            "mod": "Umbral Vitality",
+            "pol": "U",
+            "forma": true,
+            "rel": "match"
+          },
+          {
+            "key": "s2",
+            "mod": "Umbral Fiber",
+            "pol": "U",
+            "forma": true,
+            "rel": "match"
+          },
+          {
+            "key": "s3",
+            "mod": "Hunter Adrenaline",
+            "pol": "",
+            "forma": false,
+            "rel": "none"
+          },
+          {
+            "key": "s4",
+            "mod": "Rolling Guard",
+            "pol": "D",
+            "forma": false,
+            "rel": "match"
+          },
+          {
+            "key": "s5",
+            "mod": "Primed Continuity",
+            "pol": "V",
+            "forma": true,
+            "rel": "match"
+          },
+          {
+            "key": "s6",
+            "mod": "Streamline",
+            "pol": "-",
+            "forma": false,
+            "rel": "match"
+          },
+          {
+            "key": "s7",
+            "mod": "Photon Repeater",
+            "pol": "",
+            "forma": false,
+            "rel": "none"
+          }
+        ]
+      },
+      "alsoFits": [
+        "Steel Path",
+        "Survival",
+        "Exterminate",
+        "Defense",
+        "Disruption",
+        "Alchemy",
+        "Capture",
+        "Sabotage",
+        "Star Chart Modes",
+        "Arbitrations",
+        "The Descendia",
+        "Sortie",
+        "Netracells",
+        "Deep Archimedea",
+        "Temporal Archimedea",
+        "Archon Hunt",
+        "Conjunction Survival",
+        "Void Flood",
+        "Void Armageddon",
+        "Mirror Defense"
+      ],
+      "shards": [
+        {
+          "color": "Crimson",
+          "tau": true,
+          "bonus": "ability_strength"
+        },
+        {
+          "color": "Azure",
+          "tau": true,
+          "bonus": "armor"
+        },
+        {
+          "color": "Azure",
+          "tau": true,
+          "bonus": "armor"
+        },
+        {
+          "color": "Azure",
+          "tau": true,
+          "bonus": "armor"
+        },
+        {
+          "color": "Azure",
+          "tau": true,
+          "bonus": "armor"
+        }
+      ]
+    },
+    {
       "id": "botd-1020-rubico-prime",
       "date": "2026-10-20",
       "title": "Rubico Prime (Citrine loadout)",
@@ -10897,6 +11734,488 @@
           "Melee Damage",
           "Critical Damage",
           "Critical Chance"
+        ],
+        "negative": "Finisher Damage",
+        "community": true
+      }
+    },
+    {
+      "id": "vauban-1202-phenmor",
+      "date": "2026-12-02",
+      "title": "Phenmor Incarnon (Vauban loadout)",
+      "activity": "Steel Path",
+      "kind": "primary",
+      "item": "Phenmor",
+      "top": null,
+      "exilus": "Terminal Velocity",
+      "mods": [
+        "Serration",
+        "Speed Trigger",
+        "Galvanized Chamber",
+        "Galvanized Aptitude",
+        "Primed Cryo Rounds",
+        "Malignant Force",
+        "Hellfire",
+        "Vile Acceleration"
+      ],
+      "arcanes": [
+        "Primary Bulwark"
+      ],
+      "helminth": null,
+      "claimed": "59/60, 4 Forma",
+      "source": "Vauban loadout, Dec 2 2026",
+      "writeup": "vauban-1202",
+      "status": "Team-reviewed",
+      "forma": {
+        "total": 4,
+        "regular": 4,
+        "umbra": 0,
+        "stance": 0,
+        "remaining": 1,
+        "capacity": 60,
+        "steps": [
+          {
+            "key": "s2",
+            "mod": "Galvanized Chamber",
+            "pol": "V",
+            "umbra": false
+          },
+          {
+            "key": "s3",
+            "mod": "Galvanized Aptitude",
+            "pol": "D",
+            "umbra": false
+          },
+          {
+            "key": "s4",
+            "mod": "Primed Cryo Rounds",
+            "pol": "D",
+            "umbra": false
+          },
+          {
+            "key": "s7",
+            "mod": "Vile Acceleration",
+            "pol": "-",
+            "umbra": false
+          }
+        ],
+        "plan": [
+          {
+            "key": "exilus",
+            "mod": "Terminal Velocity",
+            "pol": "",
+            "forma": false,
+            "rel": "none"
+          },
+          {
+            "key": "s0",
+            "mod": "Serration",
+            "pol": "V",
+            "forma": false,
+            "rel": "match"
+          },
+          {
+            "key": "s1",
+            "mod": "Speed Trigger",
+            "pol": "V",
+            "forma": false,
+            "rel": "match"
+          },
+          {
+            "key": "s2",
+            "mod": "Galvanized Chamber",
+            "pol": "V",
+            "forma": true,
+            "rel": "match"
+          },
+          {
+            "key": "s3",
+            "mod": "Galvanized Aptitude",
+            "pol": "D",
+            "forma": true,
+            "rel": "match"
+          },
+          {
+            "key": "s4",
+            "mod": "Primed Cryo Rounds",
+            "pol": "D",
+            "forma": true,
+            "rel": "match"
+          },
+          {
+            "key": "s5",
+            "mod": "Malignant Force",
+            "pol": "",
+            "forma": false,
+            "rel": "none"
+          },
+          {
+            "key": "s6",
+            "mod": "Hellfire",
+            "pol": "-",
+            "forma": false,
+            "rel": "match"
+          },
+          {
+            "key": "s7",
+            "mod": "Vile Acceleration",
+            "pol": "-",
+            "forma": true,
+            "rel": "match"
+          }
+        ]
+      },
+      "alsoFits": [
+        "Steel Path",
+        "Survival",
+        "Exterminate",
+        "Defense",
+        "Disruption",
+        "Alchemy",
+        "Capture",
+        "Sabotage",
+        "Star Chart Modes",
+        "Arbitrations",
+        "The Descendia",
+        "Sortie",
+        "Netracells",
+        "Deep Archimedea",
+        "Temporal Archimedea",
+        "Archon Hunt",
+        "Conjunction Survival",
+        "Void Flood",
+        "Void Armageddon",
+        "Mirror Defense"
+      ],
+      "bestRiven": {
+        "positives": [
+          "Damage",
+          "Multishot",
+          "Toxin"
+        ],
+        "negative": "Critical Chance",
+        "community": true
+      },
+      "incarnon": "II Rapid Wrath, III Retribution's Vessel, IV Elemental Excess, V Devouring Attrition"
+    },
+    {
+      "id": "vauban-1202-laetum",
+      "date": "2026-12-02",
+      "title": "Laetum Incarnon (Vauban loadout)",
+      "activity": "Steel Path",
+      "kind": "secondary",
+      "item": "Laetum",
+      "top": null,
+      "exilus": "Primed Pistol Ammo Mutation",
+      "mods": [
+        "Hornet Strike",
+        "Anemic Agility",
+        "Galvanized Diffusion",
+        "Lethal Torrent",
+        "Galvanized Shot",
+        "Deep Freeze",
+        "Pathogen Rounds",
+        "Primed Heated Charge"
+      ],
+      "arcanes": [
+        "Secondary Fortifier"
+      ],
+      "helminth": null,
+      "claimed": "57/60, 6 Forma",
+      "source": "Vauban loadout, Dec 2 2026",
+      "writeup": "vauban-1202",
+      "status": "Team-reviewed",
+      "forma": {
+        "total": 6,
+        "regular": 6,
+        "umbra": 0,
+        "stance": 0,
+        "remaining": 3,
+        "capacity": 60,
+        "steps": [
+          {
+            "key": "s1",
+            "mod": "Anemic Agility",
+            "pol": "-",
+            "umbra": false
+          },
+          {
+            "key": "s2",
+            "mod": "Galvanized Diffusion",
+            "pol": "V",
+            "umbra": false
+          },
+          {
+            "key": "s3",
+            "mod": "Lethal Torrent",
+            "pol": "V",
+            "umbra": false
+          },
+          {
+            "key": "s4",
+            "mod": "Galvanized Shot",
+            "pol": "D",
+            "umbra": false
+          },
+          {
+            "key": "s6",
+            "mod": "Pathogen Rounds",
+            "pol": "-",
+            "umbra": false
+          },
+          {
+            "key": "s7",
+            "mod": "Primed Heated Charge",
+            "pol": "-",
+            "umbra": false
+          }
+        ],
+        "plan": [
+          {
+            "key": "exilus",
+            "mod": "Primed Pistol Ammo Mutation",
+            "pol": "-",
+            "forma": false,
+            "rel": "match"
+          },
+          {
+            "key": "s0",
+            "mod": "Hornet Strike",
+            "pol": "V",
+            "forma": false,
+            "rel": "match"
+          },
+          {
+            "key": "s1",
+            "mod": "Anemic Agility",
+            "pol": "-",
+            "forma": true,
+            "rel": "match"
+          },
+          {
+            "key": "s2",
+            "mod": "Galvanized Diffusion",
+            "pol": "V",
+            "forma": true,
+            "rel": "match"
+          },
+          {
+            "key": "s3",
+            "mod": "Lethal Torrent",
+            "pol": "V",
+            "forma": true,
+            "rel": "match"
+          },
+          {
+            "key": "s4",
+            "mod": "Galvanized Shot",
+            "pol": "D",
+            "forma": true,
+            "rel": "match"
+          },
+          {
+            "key": "s5",
+            "mod": "Deep Freeze",
+            "pol": "",
+            "forma": false,
+            "rel": "none"
+          },
+          {
+            "key": "s6",
+            "mod": "Pathogen Rounds",
+            "pol": "-",
+            "forma": true,
+            "rel": "match"
+          },
+          {
+            "key": "s7",
+            "mod": "Primed Heated Charge",
+            "pol": "-",
+            "forma": true,
+            "rel": "match"
+          }
+        ]
+      },
+      "alsoFits": [
+        "Steel Path",
+        "Survival",
+        "Exterminate",
+        "Defense",
+        "Disruption",
+        "Alchemy",
+        "Capture",
+        "Sabotage",
+        "Star Chart Modes",
+        "Arbitrations",
+        "The Descendia",
+        "Sortie",
+        "Netracells",
+        "Deep Archimedea",
+        "Temporal Archimedea",
+        "Archon Hunt",
+        "Conjunction Survival",
+        "Void Flood",
+        "Void Armageddon",
+        "Mirror Defense"
+      ],
+      "bestRiven": {
+        "positives": [
+          "Damage",
+          "Multishot",
+          "Toxin"
+        ],
+        "negative": "Critical Chance",
+        "community": true
+      },
+      "incarnon": "II Rapid Wrath, III Lethal Rearmament, IV Elemental Excess, V Devouring Attrition"
+    },
+    {
+      "id": "vauban-1202-coda-pathocyst",
+      "date": "2026-12-02",
+      "title": "Coda Pathocyst (Vauban loadout)",
+      "activity": "Steel Path",
+      "kind": "melee",
+      "item": "Coda Pathocyst",
+      "top": "Gleaming Talon",
+      "exilus": "Whirlwind",
+      "mods": [
+        "Primed Pressure Point",
+        "Condition Overload",
+        "Sacrificial Steel",
+        "Organ Shatter",
+        "Primed Fever Strike",
+        "Virulent Scourge",
+        "Killing Blow",
+        "Corrupt Charge"
+      ],
+      "arcanes": [
+        "Melee Exposure"
+      ],
+      "helminth": null,
+      "claimed": "74/82, 3 Forma (1 Umbra)",
+      "source": "Vauban loadout, Dec 2 2026",
+      "writeup": "vauban-1202",
+      "status": "Team-reviewed",
+      "forma": {
+        "total": 3,
+        "regular": 2,
+        "umbra": 1,
+        "stance": 0,
+        "remaining": 8,
+        "capacity": 82,
+        "steps": [
+          {
+            "key": "s1",
+            "mod": "Condition Overload",
+            "pol": "V",
+            "umbra": false
+          },
+          {
+            "key": "s2",
+            "mod": "Sacrificial Steel",
+            "pol": "U",
+            "umbra": true
+          },
+          {
+            "key": "s4",
+            "mod": "Primed Fever Strike",
+            "pol": "-",
+            "umbra": false
+          }
+        ],
+        "plan": [
+          {
+            "key": "exilus",
+            "mod": "Whirlwind",
+            "pol": "",
+            "forma": false,
+            "rel": "none"
+          },
+          {
+            "key": "s0",
+            "mod": "Primed Pressure Point",
+            "pol": "V",
+            "forma": false,
+            "rel": "match"
+          },
+          {
+            "key": "s1",
+            "mod": "Condition Overload",
+            "pol": "V",
+            "forma": true,
+            "rel": "match"
+          },
+          {
+            "key": "s2",
+            "mod": "Sacrificial Steel",
+            "pol": "U",
+            "forma": true,
+            "rel": "match"
+          },
+          {
+            "key": "s3",
+            "mod": "Organ Shatter",
+            "pol": "",
+            "forma": false,
+            "rel": "none"
+          },
+          {
+            "key": "s4",
+            "mod": "Primed Fever Strike",
+            "pol": "-",
+            "forma": true,
+            "rel": "match"
+          },
+          {
+            "key": "s5",
+            "mod": "Virulent Scourge",
+            "pol": "",
+            "forma": false,
+            "rel": "none"
+          },
+          {
+            "key": "s6",
+            "mod": "Killing Blow",
+            "pol": "",
+            "forma": false,
+            "rel": "none"
+          },
+          {
+            "key": "s7",
+            "mod": "Corrupt Charge",
+            "pol": "",
+            "forma": false,
+            "rel": "none"
+          }
+        ]
+      },
+      "alsoFits": [
+        "Steel Path",
+        "Survival",
+        "Exterminate",
+        "Defense",
+        "Disruption",
+        "Alchemy",
+        "Capture",
+        "Sabotage",
+        "Star Chart Modes",
+        "Arbitrations",
+        "The Descendia",
+        "Sortie",
+        "Netracells",
+        "Deep Archimedea",
+        "Temporal Archimedea",
+        "Archon Hunt",
+        "Conjunction Survival",
+        "Void Flood",
+        "Void Armageddon",
+        "Mirror Defense"
+      ],
+      "bestRiven": {
+        "positives": [
+          "Melee Damage",
+          "Critical Damage",
+          "Toxin"
         ],
         "negative": "Finisher Damage",
         "community": true

@@ -545,7 +545,7 @@
   function renderHelp() {
     return `<h3 id="help-title">How to use this app</h3>
       <h4>Tabs</h4>
-      <p>Activities holds one card per game mode. Quick Builds are past setups with a computed Forma total. Each one is marked Not yet team-reviewed until it is Team-reviewed. Team-reviewed means the review team agreed on the build. Build Your Own is where you pick a mission and a Warframe, see the riven-free Quick Builds that fit, and edit any slot in the in-game style arsenal on the same tab. Best All-Round lists a Team-reviewed Uriel loadout for general Steel Path. The kit has not been play-tested. This Week lists the current weekly reset notes and the Quick Builds that fit each item. Events lists recurring and returning events (Plague Star, Dog Days, Belly of the Beast, Thermia Fractures, Star Days, Nights of Naberus and more), with what each one is, how it works, what is worth farming, and a loadout. Dog Days shows the forced Soaktron and Noodletron gear instead of a build.</p>
+      <p>Activities holds one card per game mode. Quick Builds are past setups with a computed Forma total. Each one is marked Not yet team-reviewed until it is Team-reviewed. Team-reviewed means the review team agreed on the build. Build Your Own is where you pick a mission and a Warframe, see the riven-free Quick Builds that fit, and edit any slot in the in-game style arsenal on the same tab. Best All-Round lists a Team-reviewed Uriel loadout for general Steel Path. The kit has not been play-tested. Steel Path (General) lists a Team-reviewed Vauban Prime loadout. That kit has not been play-tested, and the overall rating is AT RISK. This Week lists the current weekly reset notes and the Quick Builds that fit each item. Events lists recurring and returning events (Plague Star, Dog Days, Belly of the Beast, Thermia Fractures, Star Days, Nights of Naberus and more), with what each one is, how it works, what is worth farming, and a loadout. Dog Days shows the forced Soaktron and Noodletron gear instead of a build.</p>
       <h4>Build Your Own arsenal</h4>
       <p>The suggested loadout on Build Your Own loads into the arsenal below the picker. Use the slot buttons to edit the Warframe, primary, secondary, or melee, then tap a slot to place a mod, set a polarity, or load a recommended Quick Build. Capacity is the bar at the top. Warframes also have two arcane slots and five Archon Shard slots. Guns and melee have a weapon arcane slot (a weapon Arcane Adapter is required in game). Your setup is saved in this browser only.</p>
       <h4>Forma warning</h4>
@@ -627,6 +627,8 @@
   }
   function shareWriteup(a, b) {
     if (!a || !b) return false;
+    // A writeup family keeps two kits that share a calendar date from mixing.
+    if (a.writeup || b.writeup) return a.writeup === b.writeup;
     if (a.date && b.date && a.date === b.date) return true;
     const da = dateValue(a), db = dateValue(b);
     return !!(da && db && da === db);
