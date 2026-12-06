@@ -2799,7 +2799,7 @@
      ],
      "notes": "",
      "weaponForma": "1 Forma",
-     "weaponCapacity": "0 of 60"
+     "weaponCapacity": "67 of 70"
     },
     "operator": {
      "school": "Zenurik",
@@ -3547,7 +3547,7 @@
      ],
      "notes": "",
      "weaponForma": "1 Forma",
-     "weaponCapacity": "0 of 60"
+     "weaponCapacity": "67 of 70"
     },
     "operator": {
      "school": "Vazarin",
@@ -3764,7 +3764,7 @@
      "school": "Madurai",
      "nodes": "Void Strike is the burst window (up to +1000% damage for 8s, Warframe included) for Demolysts and Tomb Guardians, and Power Transfer adds +100% Amp Critical Damage on switching to Operator. Way-Bounds: Unairu's Last Gasp and Vengeance are the emergency pair \u2014 Last Gasp is the only self-save in a mode with no self-revive, and each use cuts the bleedout timer by 2s, so it is spent once, with the 3 kills already in reach. Vazarin's Enduring Tides and Rejuvenating Tides are the survival pair. Operator build not yet team-reviewed.",
      "amp": "747 (Klamora Prism, Phahd Scaffold, Certus Brace)",
-     "magus": "Magus Elevate and Magus Repair \u2014 Repair pays back the health the Tombstone channel costs while it runs",
+     "magus": "Magus Elevate and Magus Repair. Repair heals current Health in Void Mode; whether it interacts with the Tombstone sacrifice is not published by DE, and no repayment is claimed.",
      "ampArcanes": "Eternal Eradicate and Eternal Onslaught \u2014 Void Strike's full energy drain triggers Onslaught, so both windows stack on one press"
     },
     "vehicles": {
@@ -3809,7 +3809,7 @@
     },
     "extra": "Archwing and K-Drive do not deploy in these tileset missions, and Necramech deployment in The Icebind is not verified, so no Necramech map is carried. The Mausolon is the Heavy Warfare answer: under that Tactical Bind, enemies take 90% less damage from non-heavy weapons. Squad note, since no frame may repeat: this build is the insurance slot. The other five should bring a room-clear damage frame, a point defender for Excavation and Mobile Defense bells, a second support, an unkillable Cryothermia holder, and a scaling flex.",
     "why": [
-     "Open every fight with Light Verse, Light Verse, Final Verse. Triumph's Overguard regen on kills is the squad's real health bar at level 999+: it absorbs the Cryothermia holder's escalating damage, the Entropy Orb's pulses, and the health the Tombstone revive takes from its three channelers.",
+     "Open every fight with Light Verse, Light Verse, Final Verse. Triumph's Overguard regen on kills is the squad's real health bar at level 999+: it absorbs the Cryothermia holder's escalating damage and the Entropy Orb's pulses before they reach Health. The Tombstone revive is a separate cost: DE's text says only that at least 3 Tenno sacrifice part of their own health temporarily, and the sacrifice's exact form is not published, so no claim is made here that Overguard or healing repays it.",
      "Dark Verse paints Slash, the Torid feeds Toxin, and Tragedy detonates the accumulated damage over time at 10.74 times its remaining value. That detonation is the kill mechanism: it scales with damage already dealt instead of flattening against level-cap health pools.",
      "Noctua and two Incarnon weapons mean the ammo binds cannot starve the build: Noctua consumes no pickups, and the Torid and Laetum charge their transformed forms on hits. The Laetum is the Disruption tool, charged before each conduit, with the Void Strike window as its backup for Demolysts.",
      "Start a Squad Side Objective only on a squad call: a failed one fails the whole mission, and the mission will not extract while one is active. The Panzer is the companion pick because doubled recovery time makes ordinary companions a liability, and the Panzer respawns itself."
@@ -3971,8 +3971,8 @@
     },
     "operator": {
      "school": "Madurai, all nodes",
-     "nodes": "Waybound Last Gasp and Vengeance (Unairu) and Enduring Tides (Vazarin), unbound and active. Void Strike is the shield-phase tool: it consumes all Operator energy to add up to +1000% damage for 8s (40s cooldown), and the same window buffs the Warframe's limb shots. Power Transfer adds +100% Amp Critical Damage for 20s after switching to Operator. You live in Operator form for every shield phase \u2014 Void Mode through the Energy Spikes, Void Strike, fire the amp, straight back to the frame for the limb. A squadmate on Unairu adds Unairu Wisp (+100% Operator damage for 20s after Caustic Strike). Operator build not yet team-reviewed.",
-     "amp": "727 (Klamora Prism, Shraksun Scaffold, Certus Brace)",
+     "nodes": "Waybound Last Gasp and Vengeance (Unairu) and Enduring Tides (Vazarin), unbound and active. Void Strike is the shield-phase tool: it consumes all Operator energy to add up to +1000% damage for 8s (40s cooldown), and the same window buffs the Warframe's limb shots. Power Transfer adds +100% Amp Critical Damage for 20s after switching to Operator. You live in Operator form for every shield phase \u2014 Void Mode through the Energy Spikes, Void Strike, fire the amp, straight back to the frame for the limb. A squadmate on Unairu adds Unairu Wisp (+100% Operator damage for 20s after Caustic Strike). Operator build not yet team-reviewed. Shield math follows the settled pre-Update 40.0 form (Amp damage x 0.04 plus a flat 108/fire-rate term, effective critical multiplier doubled); whether that formula still operates after Update 40.0\u2019s attenuation standardization is not verified, and Klamora\u2019s ticks land at effectively half its listed damage on most ticks in the capture record, with Shraksun\u2019s crit damage at 2.0x.",
+     "amp": "727 (Klamora Prism, Shraksun Scaffold, Certus Brace) for consistency and Vomvalyst work; 177 (Raplak Prism, Propa Scaffold, Certus Brace) for organised Madurai burst windows",
      "magus": "Magus Elevate and Magus Repair",
      "ampArcanes": "Eternal Onslaught and Eternal Eradicate \u2014 Void Strike's full energy drain is the energy-depleted trigger for Onslaught's +180% Critical Chance, and the cast itself triggers Eradicate's +60% Amp damage. Virtuos Shadow is the classic alternative."
     },
@@ -4041,7 +4041,7 @@
     "extra": "",
     "why": [
      "Volt Prime is the squad's damage role: Electric Shield doubles the critical multiplier of shots fired through it and is one of the few abilities that also enhances Operator Amp damage, so one placement serves both the shield phase and the limb phase.",
-     "Rubico Prime answers the Eidolon's damage reduction, which scales with fire rate and multishot: one slow, heavy critical hit per Synovia beats a stream of small ones. Radiation plus Cold is the element pair the wiki names for Sentient health.",
+     "Rubico Prime is the limb gun: one slow, heavy critical hit per Synovia. That profile was built for the pre-Update 40.0 Eidolon damage reduction, which scaled with fire rate and multishot; Update 40.0 replaced that system with per-player damage caps proportional to the target's Max Health, Eidolons included, and DE has not published the cap percentages, so no current per-shot figure is printed against the Eidolon itself. Radiation plus Cold is the element pair the wiki names for Sentient health.",
      "Roar over Discharge and the Shock Trooper augment stack squad damage on every limb shot. Discharge is the sacrifice because the Eidolons are immune to Warframe debuffs and the Vomvalysts are an Operator job.",
      "The Sarpa strips armor through the shield with Shattering Impact at the start of each boss (21 hits fully strips the Teralyst), and charged Lures stay tethered within 50m so a broken Synovia costs the Eidolon half its shield recovery instead of three quarters.",
      "Survival is shield gating on 555 Shields, Rolling Guard, and Operator Void Mode through the Magnetic Energy Spikes, with Arcane Nullifier covering the procs the frame still takes."
@@ -4351,7 +4351,7 @@
      ],
      "notes": "",
      "weaponForma": "1 Forma",
-     "weaponCapacity": "0 of 60"
+     "weaponCapacity": "67 of 70"
     },
     "operator": {
      "school": "Madurai, all nodes",
@@ -4541,7 +4541,7 @@
      ],
      "notes": "",
      "weaponForma": "1 Forma",
-     "weaponCapacity": "0 of 60"
+     "weaponCapacity": "67 of 70"
     },
     "operator": {
      "school": "Zenurik",
@@ -4731,7 +4731,7 @@
      ],
      "notes": "",
      "weaponForma": "1 Forma",
-     "weaponCapacity": "0 of 60"
+     "weaponCapacity": "67 of 70"
     },
     "operator": {
      "school": "Vazarin",
@@ -4921,7 +4921,7 @@
      ],
      "notes": "",
      "weaponForma": "1 Forma",
-     "weaponCapacity": "0 of 60"
+     "weaponCapacity": "67 of 70"
     },
     "operator": {
      "school": "Madurai",
@@ -5110,7 +5110,7 @@
      ],
      "notes": "",
      "weaponForma": "1 Forma",
-     "weaponCapacity": "0 of 60"
+     "weaponCapacity": "67 of 70"
     },
     "operator": {
      "school": "Zenurik",
@@ -5298,7 +5298,7 @@
      ],
      "notes": "",
      "weaponForma": "1 Forma",
-     "weaponCapacity": "0 of 60"
+     "weaponCapacity": "67 of 70"
     },
     "operator": {
      "school": "Zenurik",
@@ -6514,7 +6514,7 @@
       "",
       ""
      ],
-     "helminth": "Roar over Spectral Scream",
+     "helminth": "Nourish over Spectral Scream",
      "shards": [
       "",
       "",
@@ -6610,7 +6610,7 @@
      ],
      "notes": "",
      "weaponForma": "1 Forma",
-     "weaponCapacity": "0 of 60"
+     "weaponCapacity": "67 of 70"
     },
     "operator": {
      "school": "Madurai",
@@ -6661,7 +6661,7 @@
     },
     "extra": "",
     "why": [
-     "Vex Armor converts damage taken into the Fury weapon damage buff and the Scorn armor buff, which is the damage engine for short boss damage phases; Roar over Spectral Scream multiplies weapon damage on top of it.",
+     "Vex Armor converts damage taken into the Fury weapon damage buff and the Scorn armor buff, which is the damage engine for short boss damage phases; The Helminth slot carries Nourish over Spectral Scream (corrected 2026-12-06: on Chroma a damage-buff subsume such as Roar may only replace Vex Armor, so Roar cannot sit in this slot; Nourish is unrestricted and adds Viral weapon damage and an energy multiplier on top of the Fury engine).",
      "Rubico Prime answers the weak-point pattern named bosses share, from Lephantis heads (which Peacemaker-style auto-aim cannot damage, so a hand-aimed rifle is the right tool here) to exposed hull spots, with high critical damage per shot.",
      "Adaptation and Rolling Guard carry Chroma through telegraphed arena hits while Vex Armor is rebuilt, and Rolling Guard also clears status effects after fights that nullify abilities, such as the Ropalolyst's screams, force a recast.",
      "Laetum and Xoris give a second and third damage type in hand for bosses that cycle or resist, including Profit-Taker's rotating shield display and Exploiter's level 50 heat-gauge phase, though those two fights keep their own dedicated cards for their full mechanics."
@@ -7490,7 +7490,7 @@
       "",
       ""
      ],
-     "helminth": "Roar over Spectral Scream",
+     "helminth": "Nourish over Spectral Scream",
      "shards": [
       "",
       "",
@@ -7586,7 +7586,7 @@
      ],
      "notes": "",
      "weaponForma": "1 Forma",
-     "weaponCapacity": "0 of 60"
+     "weaponCapacity": "67 of 70"
     },
     "operator": {
      "school": "Zenurik",
@@ -7646,7 +7646,7 @@
     },
     "extra": "",
     "why": [
-     "Exploiter is a mechanics fight with short, hard damage windows, and Chroma Prime is the frame that multiplies exactly those windows. The fight's three damage jobs are: (1) Phase 1 vents, which have Object Health and are **immune to Critical Hits**, so they pay for raw damage and multipliers, not crit; (2) Phase 2 weak spots, where a third of a 12,000 Health bar must come off per overheat cycle; and (3) Coolant Raknoid interception, which is a pure damage race repeated for the whole of Phase 2. Vex Armor answers all three: Scorn builds Armor from incoming shield damage (or melee kills) and Fury builds weapon damage from incoming health damage (or ranged weapon kills) \u2014 the Chroma page's own description of the ability \u2014 and the belly turret and Raknoid swarms supply a steady stream of both. Elemental Ward on Cold adds Armor and reflects damage (Chroma page), stacking the frame's survival against the Main Laser's burst and the Ice Vent Cold procs. Subsumed Roar multiplies every weapon on top of Fury, including the Mausolon in Archwing overwatch. The page notes she is immune to Corrosive Projection, so this build does not waste its aura on it: Growing Power feeds Strength instead. Her armor type is not published, so no element in this loadout is justified by an armor matchup claim; the Rubico's Radiation is justified by the wiki's own Raknoid tip, and the rest by role."
+     "Exploiter is a mechanics fight with short, hard damage windows, and Chroma Prime is the frame that multiplies exactly those windows. The fight's three damage jobs are: (1) Phase 1 vents, which have Object Health and are **immune to Critical Hits**, so they pay for raw damage and multipliers, not crit; (2) Phase 2 weak spots, where a third of a 12,000 Health bar must come off per overheat cycle; and (3) Coolant Raknoid interception, which is a pure damage race repeated for the whole of Phase 2. Vex Armor answers all three: Scorn builds Armor from incoming shield damage (or melee kills) and Fury builds weapon damage from incoming health damage (or ranged weapon kills) \u2014 the Chroma page's own description of the ability \u2014 and the belly turret and Raknoid swarms supply a steady stream of both. Elemental Ward on Cold adds Armor and reflects damage (Chroma page), stacking the frame's survival against the Main Laser's burst and the Ice Vent Cold procs. The Helminth slot carries Nourish over Spectral Scream (corrected 2026-12-06: Roar may only replace Vex Armor on Chroma, so it cannot sit in this slot; Nourish is unrestricted, and its Viral weapon damage and energy multiplier apply on top of Fury, the Viral damage to the Mausolon in Archwing overwatch as to any weapon). The page notes she is immune to Corrosive Projection, so this build does not waste its aura on it: Growing Power feeds Strength instead. Her armor type is not published, so no element in this loadout is justified by an armor matchup claim; the Rubico's Radiation is justified by the wiki's own Raknoid tip, and the rest by role."
     ],
     "confidence": "Checked against the game data export and the wiki.",
     "test": ""
@@ -7687,7 +7687,7 @@
       "",
       ""
      ],
-     "helminth": "Roar over Spectral Scream",
+     "helminth": "Nourish over Spectral Scream",
      "shards": [
       "",
       "",
@@ -7783,7 +7783,7 @@
      ],
      "notes": "",
      "weaponForma": "1 Forma",
-     "weaponCapacity": "0 of 60"
+     "weaponCapacity": "67 of 70"
     },
     "operator": {
      "school": "Zenurik",
@@ -7854,7 +7854,7 @@
     },
     "extra": "",
     "why": [
-     "Three mode facts pick the frame. First, the body phases are Archgun-only against a flat 50% Archgun damage resistance, so the fight is a buff-delivery problem: Vex Armor's Fury is the largest weapon base-damage buff a frame carries (275% base cap, scaling with Strength, additive with base-damage mods per the Vex Armor page), and it applies to the deployed Archgun exactly as to any weapon, which a Necramech's unbuffable Archgun cannot match. Second, the wiki's Profit-Taker notes state outright that Chroma's Effigy credit aura can double the Credits reward at the kill, which no other frame replicates; this mode is the game's credit farm and the Effigy is kept for that alone. Third, Scorn turns the add pressure and the Orb's own turret fire into armor: at this build's Strength the Scorn cap is a 1,249.5% armor bonus, which is how a 370-Health frame tanks a fight the wiki says demands a tank build. Roar subsumed over Spectral Scream adds a second, multiplicative damage layer on every weapon including the Mausolon, and Spectral Scream is the one kit slot that does nothing the loadout needs: its four elements are covered by the weapons below with room to spare."
+     "Three mode facts pick the frame. First, the body phases are Archgun-only against a flat 50% Archgun damage resistance, so the fight is a buff-delivery problem: Vex Armor's Fury is the largest weapon base-damage buff a frame carries (275% base cap, scaling with Strength, additive with base-damage mods per the Vex Armor page), and it applies to the deployed Archgun exactly as to any weapon, which a Necramech's unbuffable Archgun cannot match. Second, the wiki's Profit-Taker notes state outright that Chroma's Effigy credit aura can double the Credits reward at the kill, which no other frame replicates; this mode is the game's credit farm and the Effigy is kept for that alone. Third, Scorn turns the add pressure and the Orb's own turret fire into armor: at this build's Strength the Scorn cap is a 1,249.5% armor bonus, which is how a 370-Health frame tanks a fight the wiki says demands a tank build. The Helminth slot carries Nourish over Spectral Scream (corrected 2026-12-06: Roar in that slot is not a legal placement on Chroma \u2014 a damage-buff subsume may only replace Vex Armor \u2014 so the slot takes the unrestricted buff instead, an energy multiplier and Viral weapon damage on every weapon including the Mausolon), and Spectral Scream is the one kit slot that does nothing the loadout needs: its four elements are covered by the weapons below with room to spare."
     ],
     "confidence": "Checked against the game data export and the wiki.",
     "test": ""
@@ -8242,7 +8242,7 @@
      ],
      "notes": "",
      "weaponForma": "1 Forma",
-     "weaponCapacity": "0 of 60"
+     "weaponCapacity": "67 of 70"
     },
     "operator": {
      "school": "Zenurik",
@@ -8431,7 +8431,7 @@
      ],
      "notes": "",
      "weaponForma": "1 Forma",
-     "weaponCapacity": "0 of 60"
+     "weaponCapacity": "67 of 70"
     },
     "operator": {
      "school": "Zenurik",
@@ -8620,7 +8620,7 @@
      ],
      "notes": "",
      "weaponForma": "1 Forma",
-     "weaponCapacity": "0 of 60"
+     "weaponCapacity": "67 of 70"
     },
     "operator": {
      "school": "Vazarin",
@@ -8809,7 +8809,7 @@
      ],
      "notes": "",
      "weaponForma": "1 Forma",
-     "weaponCapacity": "0 of 60"
+     "weaponCapacity": "67 of 70"
     },
     "operator": {
      "school": "Zenurik",
@@ -8999,7 +8999,7 @@
      ],
      "notes": "",
      "weaponForma": "1 Forma",
-     "weaponCapacity": "0 of 60"
+     "weaponCapacity": "67 of 70"
     },
     "operator": {
      "school": "Vazarin",
@@ -9189,7 +9189,7 @@
      ],
      "notes": "",
      "weaponForma": "1 Forma",
-     "weaponCapacity": "0 of 60"
+     "weaponCapacity": "67 of 70"
     },
     "operator": {
      "school": "Vazarin",
@@ -9415,7 +9415,7 @@
      ],
      "notes": "",
      "weaponForma": "1 Forma",
-     "weaponCapacity": "0 of 60"
+     "weaponCapacity": "67 of 70"
     },
     "operator": {
      "school": "Zenurik",
@@ -19301,7 +19301,7 @@
   {
    "id": "roster-chroma-god",
    "date": "2026-12-06",
-   "title": "Chroma God Build (Roar over Spectral Scream)",
+   "title": "Chroma God Build (Nourish over Spectral Scream)",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Chroma",
@@ -19321,7 +19321,7 @@
     "Molt Augmented",
     "Arcane Guardian"
    ],
-   "helminth": "Roar over Spectral Scream.",
+   "helminth": "Nourish over Spectral Scream.",
    "claimed": "63/74, 6 Forma (5 regular + 1 Umbra)",
    "source": "Roster build, Dec 2026",
    "status": "Team-reviewed",
@@ -19624,7 +19624,7 @@
   {
    "id": "roster-chroma-prime-god",
    "date": "2026-12-06",
-   "title": "Chroma Prime God Build (Roar over Spectral Scream)",
+   "title": "Chroma Prime God Build (Nourish over Spectral Scream)",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Chroma Prime",
@@ -19644,7 +19644,7 @@
     "Molt Augmented",
     "Arcane Guardian"
    ],
-   "helminth": "Roar over Spectral Scream.",
+   "helminth": "Nourish over Spectral Scream.",
    "claimed": "63/74, 4 Forma (3 regular + 1 Umbra)",
    "source": "Roster build, Dec 2026",
    "status": "Team-reviewed",
@@ -34265,7 +34265,7 @@
    ],
    "arcanes": [],
    "helminth": null,
-   "claimed": "60/67, 2 Forma",
+   "claimed": "66/67, 2 Forma",
    "source": "Roster build, Dec 2026",
    "status": "Not yet team-reviewed",
    "forma": {
@@ -34273,7 +34273,7 @@
     "regular": 2,
     "umbra": 0,
     "stance": 0,
-    "remaining": 7,
+    "remaining": 1,
     "capacity": 60,
     "steps": [
      {
@@ -34340,9 +34340,9 @@
      {
       "key": "s5",
       "mod": "Rolling Guard",
-      "pol": "D",
+      "pol": "",
       "forma": false,
-      "rel": "match"
+      "rel": "none"
      },
      {
       "key": "s6",
@@ -50090,7 +50090,7 @@
    "mods": [
     "Intensify",
     "Continuity",
-    "",
+    "Resonance",
     "Redirection",
     "Flow",
     "Stretch",
@@ -50099,7 +50099,7 @@
    ],
    "arcanes": [],
    "helminth": null,
-   "claimed": "65/74, 0 Forma",
+   "claimed": "74/74, 0 Forma",
    "source": "Forma ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
    "ladder": 0,
@@ -50108,7 +50108,7 @@
     "regular": 0,
     "umbra": 0,
     "stance": 0,
-    "remaining": 9,
+    "remaining": 0,
     "capacity": 60,
     "steps": [],
     "plan": [
@@ -50142,7 +50142,7 @@
      },
      {
       "key": "s2",
-      "mod": "",
+      "mod": "Resonance",
       "pol": "",
       "forma": false,
       "rel": "none"
@@ -52096,7 +52096,7 @@
     "Molt Augmented",
     "Arcane Guardian"
    ],
-   "helminth": "Roar over Spectral Scream.",
+   "helminth": "Nourish over Spectral Scream.",
    "claimed": "66/74, 3 Forma (2 regular + 1 Umbra)",
    "source": "Forma ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
@@ -52249,7 +52249,7 @@
     "Molt Augmented",
     "Arcane Guardian"
    ],
-   "helminth": "Roar over Spectral Scream.",
+   "helminth": "Nourish over Spectral Scream.",
    "claimed": "72/74, 4 Forma (3 regular + 1 Umbra)",
    "source": "Forma ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
@@ -52407,7 +52407,7 @@
     "Molt Augmented",
     "Arcane Guardian"
    ],
-   "helminth": "Roar over Spectral Scream.",
+   "helminth": "Nourish over Spectral Scream.",
    "claimed": "66/74, 5 Forma (4 regular + 1 Umbra)",
    "source": "Forma ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
@@ -52796,7 +52796,7 @@
     "Molt Augmented",
     "Arcane Guardian"
    ],
-   "helminth": "Roar over Spectral Scream.",
+   "helminth": "Nourish over Spectral Scream.",
    "claimed": "69/74, 3 Forma (2 regular + 1 Umbra)",
    "source": "Forma ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
@@ -74353,12 +74353,12 @@
     "Despoil",
     "Shield Of Shadows",
     "Rolling Guard",
-    "",
+    "Augur Message",
     "Augur Reach"
    ],
    "arcanes": [],
    "helminth": null,
-   "claimed": "59/67, 0 Forma",
+   "claimed": "66/67, 0 Forma",
    "source": "Forma ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
    "ladder": 0,
@@ -74367,7 +74367,7 @@
     "regular": 0,
     "umbra": 0,
     "stance": 0,
-    "remaining": 8,
+    "remaining": 1,
     "capacity": 60,
     "steps": [],
     "plan": [
@@ -74429,7 +74429,7 @@
      },
      {
       "key": "s6",
-      "mod": "",
+      "mod": "Augur Message",
       "pol": "",
       "forma": false,
       "rel": "none"
@@ -76678,11 +76678,11 @@
     "Redirection",
     "Stretch",
     "Augur Secrets",
-    ""
+    "Augur Message"
    ],
    "arcanes": [],
    "helminth": null,
-   "claimed": "67/74, 2 Forma",
+   "claimed": "74/74, 2 Forma",
    "source": "Forma ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
    "ladder": 2,
@@ -76691,7 +76691,7 @@
     "regular": 2,
     "umbra": 0,
     "stance": 0,
-    "remaining": 7,
+    "remaining": 0,
     "capacity": 60,
     "steps": [
      {
@@ -76771,7 +76771,7 @@
      },
      {
       "key": "s7",
-      "mod": "",
+      "mod": "Augur Message",
       "pol": "",
       "forma": false,
       "rel": "none"
@@ -78491,11 +78491,11 @@
     "Streamline",
     "Flow",
     "Phoenix Renewal",
-    ""
+    "Rolling Guard"
    ],
    "arcanes": [],
    "helminth": null,
-   "claimed": "61/74, 0 Forma",
+   "claimed": "73/74, 0 Forma",
    "source": "Forma ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
    "ladder": 0,
@@ -78504,7 +78504,7 @@
     "regular": 0,
     "umbra": 0,
     "stance": 0,
-    "remaining": 13,
+    "remaining": 1,
     "capacity": 60,
     "steps": [],
     "plan": [
@@ -78573,7 +78573,7 @@
      },
      {
       "key": "s7",
-      "mod": "",
+      "mod": "Rolling Guard",
       "pol": "",
       "forma": false,
       "rel": "none"
@@ -81275,7 +81275,7 @@
    "mods": [
     "Augur Secrets",
     "Continuity",
-    "",
+    "Fused Crucible",
     "Augur Reach",
     "Streamline",
     "Flow",
@@ -81284,7 +81284,7 @@
    ],
    "arcanes": [],
    "helminth": null,
-   "claimed": "55/65, 0 Forma",
+   "claimed": "64/65, 0 Forma",
    "source": "Forma ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
    "ladder": 0,
@@ -81293,7 +81293,7 @@
     "regular": 0,
     "umbra": 0,
     "stance": 0,
-    "remaining": 10,
+    "remaining": 1,
     "capacity": 60,
     "steps": [],
     "plan": [
@@ -81327,7 +81327,7 @@
      },
      {
       "key": "s2",
-      "mod": "",
+      "mod": "Fused Crucible",
       "pol": "",
       "forma": false,
       "rel": "none"
@@ -84274,11 +84274,11 @@
     "Streamline",
     "Dark Propagation",
     "Shadow Haze",
-    ""
+    "Amar's Hatred"
    ],
    "arcanes": [],
    "helminth": null,
-   "claimed": "66/67, 2 Forma",
+   "claimed": "67/67, 2 Forma",
    "source": "Forma ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
    "ladder": 2,
@@ -84287,7 +84287,7 @@
     "regular": 2,
     "umbra": 0,
     "stance": 0,
-    "remaining": 1,
+    "remaining": 0,
     "capacity": 60,
     "steps": [
      {
@@ -84333,9 +84333,9 @@
      {
       "key": "s2",
       "mod": "Umbral Vitality",
-      "pol": "D",
+      "pol": "",
       "forma": false,
-      "rel": "mismatch"
+      "rel": "none"
      },
      {
       "key": "s3",
@@ -84367,10 +84367,10 @@
      },
      {
       "key": "s7",
-      "mod": "",
-      "pol": "",
+      "mod": "Amar's Hatred",
+      "pol": "D",
       "forma": false,
-      "rel": "none"
+      "rel": "match"
      }
     ]
    }
@@ -85369,11 +85369,11 @@
     "Streamline",
     "Continuity",
     "Augur Secrets",
-    ""
+    "Augur Message"
    ],
    "arcanes": [],
    "helminth": null,
-   "claimed": "52/60, 1 Forma",
+   "claimed": "59/60, 1 Forma",
    "source": "Forma ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
    "ladder": 1,
@@ -85382,7 +85382,7 @@
     "regular": 1,
     "umbra": 0,
     "stance": 0,
-    "remaining": 8,
+    "remaining": 1,
     "capacity": 60,
     "steps": [
      {
@@ -85457,7 +85457,7 @@
      },
      {
       "key": "s7",
-      "mod": "",
+      "mod": "Augur Message",
       "pol": "",
       "forma": false,
       "rel": "none"
@@ -88743,11 +88743,11 @@
     "Adaptation",
     "Primed Flow",
     "Streamline",
-    ""
+    "Nira's Hatred"
    ],
    "arcanes": [],
    "helminth": null,
-   "claimed": "60/65, 1 Forma",
+   "claimed": "65/65, 1 Forma",
    "source": "Forma ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
    "ladder": 1,
@@ -88756,7 +88756,7 @@
     "regular": 1,
     "umbra": 0,
     "stance": 0,
-    "remaining": 5,
+    "remaining": 0,
     "capacity": 60,
     "steps": [
      {
@@ -88831,10 +88831,10 @@
      },
      {
       "key": "s7",
-      "mod": "",
-      "pol": "",
+      "mod": "Nira's Hatred",
+      "pol": "D",
       "forma": false,
-      "rel": "none"
+      "rel": "match"
      }
     ]
    }
@@ -90213,11 +90213,11 @@
     "Augur Secrets",
     "Carnis Carapace",
     "Adaptation",
-    ""
+    "Augur Message"
    ],
    "arcanes": [],
    "helminth": null,
-   "claimed": "70/78, 0 Forma",
+   "claimed": "77/78, 0 Forma",
    "source": "Forma ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
    "ladder": 0,
@@ -90226,7 +90226,7 @@
     "regular": 0,
     "umbra": 0,
     "stance": 0,
-    "remaining": 8,
+    "remaining": 1,
     "capacity": 60,
     "steps": [],
     "plan": [
@@ -90295,7 +90295,7 @@
      },
      {
       "key": "s7",
-      "mod": "",
+      "mod": "Augur Message",
       "pol": "",
       "forma": false,
       "rel": "none"
@@ -90320,11 +90320,11 @@
     "Augur Secrets",
     "Carnis Carapace",
     "Adaptation",
-    ""
+    "Enraged"
    ],
    "arcanes": [],
    "helminth": null,
-   "claimed": "66/78, 1 Forma",
+   "claimed": "75/78, 1 Forma",
    "source": "Forma ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
    "ladder": 1,
@@ -90333,7 +90333,7 @@
     "regular": 1,
     "umbra": 0,
     "stance": 0,
-    "remaining": 12,
+    "remaining": 3,
     "capacity": 60,
     "steps": [
      {
@@ -90408,7 +90408,7 @@
      },
      {
       "key": "s7",
-      "mod": "",
+      "mod": "Enraged",
       "pol": "",
       "forma": false,
       "rel": "none"
@@ -92566,11 +92566,11 @@
     "Ulfrun's Endurance",
     "Adaptation",
     "Streamline",
-    ""
+    "Augur Message"
    ],
    "arcanes": [],
    "helminth": null,
-   "claimed": "60/67, 0 Forma",
+   "claimed": "67/67, 0 Forma",
    "source": "Forma ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
    "ladder": 0,
@@ -92579,7 +92579,7 @@
     "regular": 0,
     "umbra": 0,
     "stance": 0,
-    "remaining": 7,
+    "remaining": 0,
     "capacity": 60,
     "steps": [],
     "plan": [
@@ -92648,7 +92648,7 @@
      },
      {
       "key": "s7",
-      "mod": "",
+      "mod": "Augur Message",
       "pol": "",
       "forma": false,
       "rel": "none"
@@ -93656,11 +93656,11 @@
     "Stretch",
     "Streamline",
     "Adaptation",
-    ""
+    "Augur Message"
    ],
    "arcanes": [],
    "helminth": null,
-   "claimed": "67/74, 0 Forma",
+   "claimed": "74/74, 0 Forma",
    "source": "Forma ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
    "ladder": 0,
@@ -93669,7 +93669,7 @@
     "regular": 0,
     "umbra": 0,
     "stance": 0,
-    "remaining": 7,
+    "remaining": 0,
     "capacity": 60,
     "steps": [],
     "plan": [
@@ -93738,7 +93738,7 @@
      },
      {
       "key": "s7",
-      "mod": "",
+      "mod": "Augur Message",
       "pol": "",
       "forma": false,
       "rel": "none"
