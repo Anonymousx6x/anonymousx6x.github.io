@@ -2435,7 +2435,7 @@
      "Phase 3, Security level: Torid handles clustered enemies, Dark Verse paints Slash, Tragedy detonates. Refresh Triumph before it expires. Wordwarden goes up when allied weapon damage matters more than the next Triumph refresh."
     ],
     "confidence": "Checked against the game data export and the wiki.",
-    "test": "Not play-tested yet."
+    "test": ""
    }
   },
   {
@@ -5610,7 +5610,7 @@
      "Exploiter is a mechanics fight with short, hard damage windows, and Chroma Prime is the frame that multiplies exactly those windows. The fight's three damage jobs are: (1) Phase 1 vents, which have Object Health and are **immune to Critical Hits**, so they pay for raw damage and multipliers, not crit; (2) Phase 2 weak spots, where a third of a 12,000 Health bar must come off per overheat cycle; and (3) Coolant Raknoid interception, which is a pure damage race repeated for the whole of Phase 2. Vex Armor answers all three: Scorn builds Armor from incoming shield damage (or melee kills) and Fury builds weapon damage from incoming health damage (or ranged weapon kills) — the Chroma page's own description of the ability — and the belly turret and Raknoid swarms supply a steady stream of both. Elemental Ward on Cold adds Armor and reflects damage (Chroma page), stacking the frame's survival against the Main Laser's burst and the Ice Vent Cold procs. Subsumed Roar multiplies every weapon on top of Fury, including the Mausolon in Archwing overwatch. The page notes she is immune to Corrosive Projection, so this build does not waste its aura on it: Growing Power feeds Strength instead. Her armor type is not published, so no element in this loadout is justified by an armor matchup claim; the Rubico's Radiation is justified by the wiki's own Raknoid tip, and the rest by role."
     ],
     "confidence": "Checked against the game data export and the wiki.",
-    "test": "Not play-tested yet."
+    "test": ""
    }
   },
   {
@@ -5818,7 +5818,7 @@
      "Three mode facts pick the frame. First, the body phases are Archgun-only against a flat 50% Archgun damage resistance, so the fight is a buff-delivery problem: Vex Armor's Fury is the largest weapon base-damage buff a frame carries (275% base cap, scaling with Strength, additive with base-damage mods per the Vex Armor page), and it applies to the deployed Archgun exactly as to any weapon, which a Necramech's unbuffable Archgun cannot match. Second, the wiki's Profit-Taker notes state outright that Chroma's Effigy credit aura can double the Credits reward at the kill, which no other frame replicates; this mode is the game's credit farm and the Effigy is kept for that alone. Third, Scorn turns the add pressure and the Orb's own turret fire into armor: at this build's Strength the Scorn cap is a 1,249.5% armor bonus, which is how a 370-Health frame tanks a fight the wiki says demands a tank build. Roar subsumed over Spectral Scream adds a second, multiplicative damage layer on every weapon including the Mausolon, and Spectral Scream is the one kit slot that does nothing the loadout needs: its four elements are covered by the weapons below with room to spare."
     ],
     "confidence": "Checked against the game data export and the wiki.",
-    "test": "Not play-tested yet."
+    "test": ""
    }
   },
   {
@@ -6741,7 +6741,7 @@
      "The Descendia's defining rule is NO SELF REVIVE across 21 floors in one locked loadout. Mesmer Skin is the strongest death insurance in the game: while it holds charges, Revenant's Health cannot be lowered below 2, every consumed charge grants 1 second of invulnerability, and the ability lasts indefinitely until its charges are spent and can be recast at will. Nothing else in the frame's kit depends on armor strip or on stacking status past 4, so Roathe's two immunities (no armor strip, 4-stack status cap) cost this build nothing it was counting on. Enthrall turns up to 7 enemies into aggro-drawing thralls for the objective floors (Defense, Excavation, Mobile Interception), and Reave is a percent-based heal, cleanse, and invulnerable dash that also restores Mesmer charges when it passes through thralls. The frame's one structural weakness is Total Nullification: a Scrambus or Nullifier field can strip Mesmer Skin. The mitigation is printed in the playbook section: thralls and the Torid kill bubble carriers at range, Rolling Guard covers the recast window, and Reave's invulnerability covers the dash out."
     ],
     "confidence": "Checked against the game data export and the wiki.",
-    "test": "Not play-tested yet."
+    "test": ""
    }
   },
   {
@@ -7029,7 +7029,7 @@
      "Roar is used as a damage multiplier rather than as a repeatedly spammed ability. Its Helminth base bonus is 30%, scaling with Ability Strength."
     ],
     "confidence": "Checked against the game data export and the wiki.",
-    "test": "Not play-tested yet."
+    "test": ""
    }
   },
   {
@@ -7046,7 +7046,7 @@
     "status": "Team-reviewed",
     "pendingMessage": "Team-reviewed",
     "held": false,
-    "role": "One Vauban Prime setup for general Steel Path and similar content. The overall rating is AT RISK. Team-reviewed, and not play-tested.",
+    "role": "One Vauban Prime setup for general Steel Path and similar content. The overall rating is AT RISK. Team-reviewed.",
     "alsoFits": [
      "Steel Path",
      "Survival",
@@ -7789,7 +7789,7 @@
      ],
      "notes": "Requiem slots are set by a Lich or Sister hunt, not by this loadout."
     },
-    "extra": "Vauban Prime is 4 Forma, 71 of 74, with 207% Ability Strength before Growing Power (232% while the aura is up). Keep Gloom on only while you are taking Health damage. With Gloom on, the 225 energy pool lasts about 51 seconds, and Hunter Adrenaline breaks even at 9.8 Health damage taken per second. The Acceltra Prime boss swap is on hold until an in game test shows whether Devouring Attrition works on bosses and Archons. Corpus and Void Steel Path with Nullifiers are AT RISK. Deep Archimedea is AT RISK for Powerless and Vampyric Liminus. Temporal Archimedea is AT RISK for Vamp Rock and Vampyric Liminus. Archon hunts and other bosses have survival on paper, with damage AT RISK until that test. Companion, Archwing, Necramech, and K-Drive Forma totals are from the write-up because those items are not in the app catalog, so read the Arsenal bar. This kit has not been play-tested, and the overall rating is AT RISK.",
+    "extra": "Vauban Prime is 4 Forma, 71 of 74, with 207% Ability Strength before Growing Power (232% while the aura is up). Keep Gloom on only while you are taking Health damage. With Gloom on, the 225 energy pool lasts about 51 seconds, and Hunter Adrenaline breaks even at 9.8 Health damage taken per second. The Acceltra Prime boss swap is on hold until an in game test shows whether Devouring Attrition works on bosses and Archons. Corpus and Void Steel Path with Nullifiers are AT RISK. Deep Archimedea is AT RISK for Powerless and Vampyric Liminus. Temporal Archimedea is AT RISK for Vamp Rock and Vampyric Liminus. Archon hunts and other bosses have survival on paper, with damage AT RISK until that test. Companion, Archwing, Necramech, and K-Drive Forma totals are from the write-up because those items are not in the app catalog, so read the Arsenal bar. The overall rating is AT RISK.",
     "why": [
      "Arcane Persistence and Arcane Nullifier are the survival pair. Ability Strength is 207% before Growing Power (232% while the aura is up).",
      "Helminth is Gloom in place of Tesla Nervos. Keep Gloom on only while you are taking Health damage.",
@@ -7797,18 +7797,18 @@
      "Coda Pathocyst is the melee. Throw it, then heavy attack to detonate.",
      "Shards are one Tauforged Crimson Ability Strength and four Tauforged Azure Armor.",
      "The Acceltra Prime boss swap is on hold until an in game test shows whether Devouring Attrition works on bosses and Archons.",
-     "This kit is Team-reviewed and has not been play-tested. The overall rating is AT RISK."
+     "This kit is Team-reviewed. The overall rating is AT RISK."
     ],
-    "confidence": "Checked against the wiki and published patch notes. This loadout has not been play-tested.",
-    "test": "In the Arsenal, confirm capacity on each item after polarizing, including the companion, Archwing, Necramech, and K-Drive. Try a Steel Path mission and watch energy with Gloom on only while you are taking fire. To unlock or drop the Acceltra Prime boss swap, shoot an Archon with Phenmor in Incarnon Form and look for the large Devouring Attrition numbers. Any damage comfort bands for this kit are theoretical estimates only and have not been play-tested, so treat them as rough theory until you try the kit in-game.",
-    "whyLastBullet": "This kit is Team-reviewed and has not been play-tested. The overall rating is AT RISK."
+    "confidence": "Checked against the wiki and published patch notes.",
+    "test": "In the Arsenal, confirm capacity on each item after polarizing, including the companion, Archwing, Necramech, and K-Drive. Try a Steel Path mission and watch energy with Gloom on only while you are taking fire. To unlock or drop the Acceltra Prime boss swap, shoot an Archon with Phenmor in Incarnon Form and look for the large Devouring Attrition numbers. Any damage comfort bands for this kit are theoretical estimates only, so treat them as rough theory until you try the kit in-game.",
+    "whyLastBullet": "This kit is Team-reviewed. The overall rating is AT RISK."
    }
   }
  ],
  "allRound": {
   "status": "Team-reviewed",
   "pendingMessage": "Team-reviewed",
-  "summary": "A Uriel loadout is listed here. It is Team-reviewed. The kit has not been play-tested. Open the card for the full loadout, including the primary swap, vehicles, and Operator.",
+  "summary": "A Uriel loadout is listed here. It is Team-reviewed. Open the card for the full loadout, including the primary swap, vehicles, and Operator.",
   "coversWell": [
    "Steel Path",
    "Survival",
@@ -7821,7 +7821,7 @@
    "status": "Team-reviewed",
    "pendingMessage": "Team-reviewed",
    "held": false,
-   "role": "One Uriel setup for general Steel Path and similar content. Phenmor is the default primary; Acceltra Prime is the boss, Archon, and large-pack swap. Team-reviewed, and not play-tested.",
+   "role": "One Uriel setup for general Steel Path and similar content. Phenmor is the default primary; Acceltra Prime is the boss, Archon, and large-pack swap. Team-reviewed.",
    "alsoFits": [
     "Steel Path",
     "Survival",
@@ -8704,11 +8704,11 @@
     "For Netracells, leave demons unsummoned and use Phenmor.",
     "Keep Laetum untransformed as the default at the cap.",
     "Shards are three Tauforged Crimson Ability Strength, one Tauforged Azure Health, and one Tauforged Azure Armor.",
-    "This kit is Team-reviewed and has not been play-tested."
+    "This kit is Team-reviewed."
    ],
-   "confidence": "Checked against the wiki and published patch notes. This loadout has not been play-tested.",
-   "test": "In the Arsenal, confirm capacity on each item after polarizing, including the companion, Archwing, Necramech, and K-Drive. Try a Steel Path mission at the cap and watch energy at 292% Ability Strength before Growing Power; it can run short. Any damage comfort bands for this kit are theoretical estimates only and have not been play-tested, so treat them as rough theory until you try the kit in-game.",
-   "whyLastBullet": "This kit is Team-reviewed and has not been play-tested."
+   "confidence": "Checked against the wiki and published patch notes.",
+   "test": "In the Arsenal, confirm capacity on each item after polarizing, including the companion, Archwing, Necramech, and K-Drive. Try a Steel Path mission at the cap and watch energy at 292% Ability Strength before Growing Power; it can run short. Any damage comfort bands for this kit are theoretical estimates only, so treat them as rough theory until you try the kit in-game.",
+   "whyLastBullet": "This kit is Team-reviewed."
   }
  },
  "weekly": {
