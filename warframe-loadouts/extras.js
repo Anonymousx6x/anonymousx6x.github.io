@@ -553,7 +553,7 @@
   function renderHelp() {
     return `<h3 id="help-title">How to use this app</h3>
       <h4>Finding a build</h4>
-      <p>The home page is a search box and three doors. Search finds Warframes, activities, events, and builds by name. Warframes opens the library A to Z: every Warframe has its own page with its God build and its Best build, each with a computed Forma total and where every Forma goes. Activities holds one card per game mode, with its filled loadout and the riven-free Quick Builds that fit. Events lists recurring and returning events (Plague Star, Dog Days, Belly of the Beast, Thermia Fractures, Star Days, Nights of Naberus and more), with what each one is, how it works, what is worth farming, and a loadout. Dog Days shows the forced Soaktron and Noodletron gear instead of a build. Best All-Round and This Week sit quietly under the three doors on the home page. Each build is marked Not yet team-reviewed until it is Team-reviewed. Team-reviewed means the review team agreed on the build. Best All-Round lists a Team-reviewed Uriel loadout for general Steel Path. Steel Path (General) lists a Team-reviewed Vauban Prime loadout. The overall rating is AT RISK.</p>
+      <p>The home page is a search box and three doors. Search finds Warframes, activities, events, and builds by name. Warframes opens the library A to Z: every Warframe has its own page with a Forma ladder, a build at every Forma count from 0 up to its God build, with the Budget build anchoring the low steps, each with a computed Forma total and where every Forma goes. Activities holds one card per game mode, with its filled loadout and the riven-free Quick Builds that fit. Events lists recurring and returning events (Plague Star, Dog Days, Belly of the Beast, Thermia Fractures, Star Days, Nights of Naberus and more), with what each one is, how it works, what is worth farming, and a loadout. Dog Days shows the forced Soaktron and Noodletron gear instead of a build. Best All-Round and This Week sit quietly under the three doors on the home page. Each build is marked Not yet team-reviewed until it is Team-reviewed. Team-reviewed means the review team agreed on the build. Best All-Round lists a Team-reviewed Uriel loadout for general Steel Path. Steel Path (General) lists a Team-reviewed Vauban Prime loadout. The overall rating is AT RISK.</p>
       <h4>Build Your Own arsenal</h4>
       <p>Every build has an Open in Build Your Own button. It opens the arsenal editor loaded with that build. Use the slot buttons to edit the Warframe, primary, secondary, or melee, then tap a slot to place a mod, set a polarity, or load a recommended Quick Build. Capacity is the bar at the top. Warframes also have two arcane slots and five Archon Shard slots. Guns and melee have a weapon arcane slot (a weapon Arcane Adapter is required in game). Your setup is saved in this browser only.</p>
       <h4>Forma warning</h4>
@@ -844,7 +844,7 @@
     if (ctx.emptyKind) return Object.assign(empty, { reason: ctx.emptyKind });
     const list = builds || [];
     const kits = [];
-    list.filter((b) => b.kind === "warframe").forEach((frame) => {
+    list.filter((b) => b.kind === "warframe" && !b.ladder).forEach((frame) => {
       const reason = fitReason(frame, ctx);
       if (!reason || reason === "none") return;
       const kit = assembleLoadout(frame, list, ctx);

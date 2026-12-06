@@ -1,6 +1,7 @@
 /* Warframe Loadouts v2. Builds come from builds.json, mod data from data/game.json.
    Calm front door: home search + Warframes / Activities / Events categories.
-   Frame pages carry each frame's God and Best builds. The arsenal editor
+   Frame pages carry each frame's Forma ladder, from 0 Forma up to its God
+   build, with the Budget build anchoring the low steps. The arsenal editor
    opens from a build, preloaded with it. */
 
 const PENDING = "Not yet team-reviewed";
@@ -13,6 +14,7 @@ const state = {
   subId: null,
   frameSlug: null,
   frameStatus: "",
+  frameStep: {},
   homeQ: ""
 };
 
@@ -252,7 +254,7 @@ function renderSuggestedKit(activity, weeklyItem, opts) {
   let list = builds;
   if (opts.frameName) {
     const q = opts.frameName.toLowerCase().trim();
-    const frameHits = builds.filter((b) => b.kind === "warframe" && b.item.toLowerCase().includes(q));
+    const frameHits = builds.filter((b) => b.kind === "warframe" && !b.ladder && b.item.toLowerCase().includes(q));
     if (frameHits.length) {
       list = builds.filter((b) => frameHits.some((f) => f === b || UI().shareWriteup(b, f)));
       if (!list.length) list = frameHits;
@@ -618,7 +620,7 @@ function homeMatches(q) {
     .filter((e) => [e.name, e.summary, e.kind, e.group].join(" ").toLowerCase().includes(needle))
     .slice(0, 8);
   const builds = (state.data.quickBuilds || [])
-    .filter((b) => [b.title, b.item, b.activity].join(" ").toLowerCase().includes(needle))
+    .filter((b) => !b.ladder && [b.title, b.item, b.activity].join(" ").toLowerCase().includes(needle))
     .slice(0, 8);
   return { frames, activities, events, builds };
 }
@@ -669,7 +671,7 @@ function renderWarframes() {
     lastLetter = letter;
     return `${head}<a class="frame-row" href="#warframe/${slugify(f.name)}">
       <span class="frame-name">${escapeHtml(f.name)}</span>
-      <span class="frame-tiers muted">God · Best</span>
+      <span class="frame-tiers muted">God · Budget</span>
       ${statusPill({ status: f.status })}
     </a>`;
   }).join("");
@@ -678,7 +680,7 @@ function renderWarframes() {
     <table class="extable"><thead><tr><th>Date</th><th>Build</th><th>Why not</th></tr></thead><tbody>
     ${ex.map((x) => `<tr><td>${escapeHtml(x.date)}</td><td>${escapeHtml(x.title)}<br><span class="muted small">${escapeHtml(UI().formatSource ? UI().formatSource(x.source) : "")}</span></td><td>${escapeHtml((x.reasons || []).join("; "))}</td></tr>`).join("")}
     </tbody></table></details>` : "";
-  root.innerHTML = `<p class="lead">Every Warframe, A to Z. Open one for its God build and Best build.</p>
+  root.innerHTML = `<p class="lead">Every Warframe, A to Z. Open one for its Forma ladder, from 0 Forma up to its God build.</p>
     ${chips}
     <div class="frame-list">${rows || noResults("No Warframes carry that review status yet.")}</div>
     ${excluded}`;
@@ -701,8 +703,19 @@ function renderFramePage() {
   const god = buildById(rec.god);
   const best = buildById(rec.best);
   const card = window.WFMods.buildCard;
-  const tier = (b, label) => b ? `<section class="frame-tier"><h3 class="section-title">${label}</h3>${card(b)}</section>` : "";
-  const shownIds = new Set([rec.god, rec.best]);
+  const ladderIds = (rec.ladder && rec.ladder.length) ? rec.ladder : [rec.best, rec.god].filter(Boolean);
+  const topStep = ladderIds.length - 1;
+  let sel = state.frameStep[slugify(rec.name)];
+  if (sel == null || sel > topStep) sel = topStep;
+  const selId = ladderIds[sel];
+  const selBuild = buildById(selId);
+  const stepLabel = sel === topStep ? "God build"
+    : (selId === rec.best ? `${sel} Forma · Budget build` : `${sel} Forma build`);
+  const chips = ladderIds.map((id, k) => {
+    const label = k === topStep ? "God" : (id === rec.best ? `${k} · Budget` : String(k));
+    return `<button type="button" class="chip" data-ladder-step="${k}" aria-pressed="${k === sel ? "true" : "false"}">${label}</button>`;
+  }).join("");
+  const shownIds = new Set(ladderIds);
   const all = state.data.quickBuilds || [];
   const wfExtras = all.filter((b) => !shownIds.has(b.id) && b.kind === "warframe" && b.item === rec.name);
   const family = [god, best, ...wfExtras].filter(Boolean);
@@ -724,9 +737,13 @@ function renderFramePage() {
       <h2>${escapeHtml(rec.name)}</h2>
       ${statusPill({ status: rec.status })}
     </div>
-    <p class="lead">Two riven-free builds for ${escapeHtml(rec.name)}: the God build, and the Best build inside a tight Forma budget. Open either in Build Your Own to edit it in the arsenal.</p>
-    ${tier(god, "God build")}
-    ${tier(best, "Best build")}
+    <p class="lead">Riven-free builds for ${escapeHtml(rec.name)} at every Forma step, from 0 Forma up to the God build. The Budget build anchors the low steps. Open any step in Build Your Own to edit it in the arsenal.</p>
+    <section class="frame-tier">
+      <h3 class="section-title">Forma ladder</h3>
+      <div class="chips ladder-bar" role="group" aria-label="Forma steps for ${escapeHtml(rec.name)}">${chips}</div>
+      <h4 class="ladder-step-title">${escapeHtml(stepLabel)}</h4>
+      ${selBuild ? card(selBuild) : ""}
+    </section>
     ${extrasHtml}`;
 }
 
@@ -932,6 +949,12 @@ async function init() {
       const next = "#warframes" + (state.frameStatus ? "?status=" + encodeURIComponent(state.frameStatus) : "");
       history.replaceState(null, "", next);
       renderWarframes();
+      return;
+    }
+    const ls = event.target.closest("[data-ladder-step]");
+    if (ls && state.frameSlug) {
+      state.frameStep[state.frameSlug] = parseInt(ls.dataset.ladderStep, 10) || 0;
+      renderFramePage();
       return;
     }
     const eq = event.target.closest("[data-event-q]");

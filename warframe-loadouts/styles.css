@@ -1054,6 +1054,8 @@ a.card { text-decoration: none; }
 .frame-head h2 { margin: 0; font-size: 1.7rem; }
 .frame-tier { margin-top: 26px; }
 .frame-tier .section-title, .frame-extras .section-title { margin-bottom: 12px; }
+.ladder-bar { margin: 4px 0 14px; }
+.ladder-step-title { margin: 0 0 12px; font-size: 1.05rem; color: var(--ink); }
 .frame-extras { margin-top: 34px; }
 .act-group-title { margin: 26px 0 12px; }
 .act-group-title:first-child { margin-top: 6px; }
