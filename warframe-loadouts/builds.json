@@ -304,7 +304,6 @@
     "roster-excalibur-umbra-forma-0",
     "roster-excalibur-umbra-forma-1",
     "roster-excalibur-umbra-best",
-    "roster-excalibur-umbra-forma-3",
     "roster-excalibur-umbra-god"
    ]
   },
@@ -416,7 +415,6 @@
     "roster-gauss-forma-3",
     "roster-gauss-forma-4",
     "roster-gauss-forma-5",
-    "roster-gauss-forma-6",
     "roster-gauss-god"
    ]
   },
@@ -1577,7 +1575,7 @@
    "group": "Endgame",
    "faction": "Scaldra / Techrot",
    "level": "350\u2013375",
-   "summary": "Three missions in a row with a locked loadout. Companions are disabled. No self-revive.",
+   "summary": "Three missions in a row with a locked loadout. Companions are allowed, unless the opt-in No Pets Allowed modifier is taken. No self-revive.",
    "flags": [
     "Loadout lock",
     "No companions",
@@ -1780,7 +1778,7 @@
    "group": "Endgame",
    "faction": "Murmur",
    "level": "250\u2013275",
-   "summary": "Three missions in a row in Albrecht's Labs with a locked loadout. Companions are disabled. Void Angels block self-revive. Deviations can include Sealed Armor, Fissure Cascade, and Necramech Influx.",
+   "summary": "Three missions in a row in Albrecht's Labs with a locked loadout. Companions are allowed, unless the opt-in No Pets Allowed modifier is taken. Void Angels block self-revive. Deviations can include Sealed Armor, Fissure Cascade, and Necramech Influx.",
    "flags": [
     "Loadout lock",
     "No companions",
@@ -1971,7 +1969,8 @@
      "The sustain is health-based on purpose: the passive's regeneration and Fractured Blast's orb economy (50% Health Orb and 20% Energy Orb chances per afflicted enemy) keep working under Exposure Curse, Exposed, and Lethargic Shields, which punish shield- and energy-based plans.",
      "Prismatic Gem primes the squad: +100% weapon Status Chance and +100% Status Duration for allies inside the aurora, with free Electricity beams \u2014 one of the two elements the Murmur are weak to.",
      "Crystallize immobilizes in a 43.5m cone at build Range and sets weapon Critical Chance to 300% absolute on the growths, the control and crit tool for the assassination and capture targets. The growths are not weak points, so they do not answer Sealed Armor \u2014 the Nataruk swap in the notes does.",
-     "Citrine is also the Mirror Defense frame by design, and Mirror Defense is one of Deep Archimedea's six mission types. No Helminth subsume: each of her four abilities is a load-bearing part of the loop the other three depend on."
+     "Citrine is also the Mirror Defense frame by design, and Mirror Defense is one of Deep Archimedea's six mission types. No Helminth subsume: each of her four abilities is a load-bearing part of the loop the other three depend on.",
+     "The Xoris is the Melee Influence engine for a mode whose faction is weak to Electricity: Melee Influence spreads the Xoris's Electricity status through crowds on non-lethal hits only \u2014 a spread whose hit kills its target does not occur \u2014 so this engine pays into crowds it does not one-shot, and its paper spread rate overstates the high-damage case; detonations are priced on crowds the hit does not one-shot, not on stragglers."
     ],
     "confidence": "Checked against the game data export and the wiki.",
     "test": ""
@@ -4043,7 +4042,7 @@
      "Volt Prime is the squad's damage role: Electric Shield doubles the critical multiplier of shots fired through it and is one of the few abilities that also enhances Operator Amp damage, so one placement serves both the shield phase and the limb phase.",
      "Rubico Prime is the limb gun: one slow, heavy critical hit per Synovia. That profile was built for the pre-Update 40.0 Eidolon damage reduction, which scaled with fire rate and multishot; Update 40.0 replaced that system with per-player damage caps proportional to the target's Max Health, Eidolons included, and DE has not published the cap percentages, so no current per-shot figure is printed against the Eidolon itself. Radiation plus Cold is the element pair the wiki names for Sentient health.",
      "Roar over Discharge and the Shock Trooper augment stack squad damage on every limb shot. Discharge is the sacrifice because the Eidolons are immune to Warframe debuffs and the Vomvalysts are an Operator job.",
-     "The Sarpa strips armor through the shield with Shattering Impact at the start of each boss (21 hits fully strips the Teralyst), and charged Lures stay tethered within 50m so a broken Synovia costs the Eidolon half its shield recovery instead of three quarters.",
+     "The Sarpa strips armor through the shield with Shattering Impact at the start of each boss (21 hits fully strips the Teralyst), and charged Lures stay tethered within 50m so a broken Synovia costs the Eidolon half its shield recovery instead of three quarters. Melee Influence is not claimed here; no melee arcane magnitude is asserted in this entry.",
      "Survival is shield gating on 555 Shields, Rolling Guard, and Operator Void Mode through the Magnetic Energy Spikes, with Arcane Nullifier covering the procs the frame still takes."
     ],
     "confidence": "Checked against the game data export and the wiki.",
@@ -7487,16 +7486,36 @@
      ],
      "exilus": "Power Drift",
      "arcanes": [
-      "",
-      ""
+      "Molt Augmented",
+      "Arcane Energize"
      ],
      "helminth": "Nourish over Spectral Scream",
      "shards": [
-      "",
-      "",
-      "",
-      "",
-      ""
+      {
+       "color": "Crimson",
+       "tau": true,
+       "bonus": "ability_strength"
+      },
+      {
+       "color": "Crimson",
+       "tau": true,
+       "bonus": "ability_strength"
+      },
+      {
+       "color": "Crimson",
+       "tau": true,
+       "bonus": "ability_strength"
+      },
+      {
+       "color": "Crimson",
+       "tau": true,
+       "bonus": "ability_strength"
+      },
+      {
+       "color": "Crimson",
+       "tau": true,
+       "bonus": "ability_strength"
+      }
      ],
      "forma": "4 Forma (1 Umbra)",
      "capacity": "63 of 74"
@@ -7534,7 +7553,7 @@
      ],
      "exilus": "Lethal Momentum",
      "arcane": "Secondary Deadhead",
-     "incarnon": "",
+     "incarnon": "Rapid Wrath, Lethal Rearmament, Elemental Excess, Devouring Attrition",
      "stance": "",
      "forma": "4 Forma",
      "capacity": "60 of 60"
@@ -7646,7 +7665,9 @@
     },
     "extra": "",
     "why": [
-     "Exploiter is a mechanics fight with short, hard damage windows, and Chroma Prime is the frame that multiplies exactly those windows. The fight's three damage jobs are: (1) Phase 1 vents, which have Object Health and are **immune to Critical Hits**, so they pay for raw damage and multipliers, not crit; (2) Phase 2 weak spots, where a third of a 12,000 Health bar must come off per overheat cycle; and (3) Coolant Raknoid interception, which is a pure damage race repeated for the whole of Phase 2. Vex Armor answers all three: Scorn builds Armor from incoming shield damage (or melee kills) and Fury builds weapon damage from incoming health damage (or ranged weapon kills) \u2014 the Chroma page's own description of the ability \u2014 and the belly turret and Raknoid swarms supply a steady stream of both. Elemental Ward on Cold adds Armor and reflects damage (Chroma page), stacking the frame's survival against the Main Laser's burst and the Ice Vent Cold procs. The Helminth slot carries Nourish over Spectral Scream (corrected 2026-12-06: Roar may only replace Vex Armor on Chroma, so it cannot sit in this slot; Nourish is unrestricted, and its Viral weapon damage and energy multiplier apply on top of Fury, the Viral damage to the Mausolon in Archwing overwatch as to any weapon). The page notes she is immune to Corrosive Projection, so this build does not waste its aura on it: Growing Power feeds Strength instead. Her armor type is not published, so no element in this loadout is justified by an armor matchup claim; the Rubico's Radiation is justified by the wiki's own Raknoid tip, and the rest by role."
+     "Exploiter is a mechanics fight with short, hard damage windows, and Chroma Prime is the frame that multiplies exactly those windows. The fight's three damage jobs are: (1) Phase 1 vents, which have Object Health and are **immune to Critical Hits**, so they pay for raw damage and multipliers, not crit; (2) Phase 2 weak spots, where a third of a 12,000 Health bar must come off per overheat cycle; and (3) Coolant Raknoid interception, which is a pure damage race repeated for the whole of Phase 2. Vex Armor answers all three: Scorn builds Armor from incoming shield damage (or melee kills) and Fury builds weapon damage from incoming health damage (or ranged weapon kills) \u2014 the Chroma page's own description of the ability \u2014 and the belly turret and Raknoid swarms supply a steady stream of both. Elemental Ward on Cold adds Armor and reflects damage (Chroma page), stacking the frame's survival against the Main Laser's burst and the Ice Vent Cold procs. The Helminth slot carries Nourish over Spectral Scream (corrected 2026-12-06: Roar may only replace Vex Armor on Chroma, so it cannot sit in this slot; Nourish is unrestricted, and its Viral weapon damage and energy multiplier apply on top of Fury, the Viral damage to the Mausolon in Archwing overwatch as to any weapon). The page notes she is immune to Corrosive Projection, so this build does not waste its aura on it: Growing Power feeds Strength instead. Her armor type is not published, so no element in this loadout is justified by an armor matchup claim; the Rubico's Radiation is justified by the wiki's own Raknoid tip, and the rest by role.",
+     "Phase 1 vents are crit-immune and this build's vent damage is Serration, Galvanized Chamber, Radiation, the combo counter, and Fury, with Nourish's Viral weapon damage on top, none of which need a crit. (Corrected 2026-12-06, activity builds confirmation round: the earlier form of this list named Roar as a current contributor; Roar is not slotted in this build \u2014 the Helminth slot carries Nourish over Spectral Scream, and the Roar placement is illegal on Chroma, see section 1.)",
+     "Vent damage is Serration + Galvanized Chamber + Radiation + the Rubico's combo counter (1.5x from the first shot), multiplied by Fury, with Nourish's Viral weapon damage on top. (Corrected 2026-12-06: the earlier form multiplied by Fury and Roar, with no Nourish term; the Roar placement is illegal on Chroma \u2014 see section 1.) If a vent burn must be finished while carrying a canister, the Laetum's Devouring Attrition is the fallback, since it does not ride on crits either."
     ],
     "confidence": "Checked against the game data export and the wiki.",
     "test": ""
@@ -7684,16 +7705,36 @@
      ],
      "exilus": "Primed Sure Footed",
      "arcanes": [
-      "",
-      ""
+      "Molt Augmented",
+      "Arcane Guardian"
      ],
      "helminth": "Nourish over Spectral Scream",
      "shards": [
-      "",
-      "",
-      "",
-      "",
-      ""
+      {
+       "color": "Crimson",
+       "tau": true,
+       "bonus": "ability_strength"
+      },
+      {
+       "color": "Crimson",
+       "tau": true,
+       "bonus": "ability_strength"
+      },
+      {
+       "color": "Crimson",
+       "tau": true,
+       "bonus": "ability_strength"
+      },
+      {
+       "color": "Crimson",
+       "tau": true,
+       "bonus": "ability_strength"
+      },
+      {
+       "color": "Crimson",
+       "tau": true,
+       "bonus": "ability_strength"
+      }
      ],
      "forma": "4 Forma (1 Umbra)",
      "capacity": "70 of 74"
@@ -7844,7 +7885,9 @@
        "Necramech Continuity",
        "Necramech Streamline",
        "Necramech Deflection",
-       "Necramech Aviator"
+       "Necramech Aviator",
+       "Necramech Augur",
+       "Necramech Enemy Sense"
       ]
      },
      "kdrive": {
@@ -13971,21 +14014,31 @@
     "Primary Frostbite"
    ],
    "helminth": null,
-   "claimed": "59/60, 4 Forma",
+   "claimed": "57/60, 6 Forma",
    "source": "Build of the Day, Oct 20 2026",
    "status": "Not yet team-reviewed",
    "forma": {
-    "total": 4,
-    "regular": 4,
+    "total": 6,
+    "regular": 6,
     "umbra": 0,
     "stance": 0,
-    "remaining": 1,
+    "remaining": 3,
     "capacity": 60,
     "steps": [
      {
       "slot": "s2",
       "mod": "Vigilante Armaments",
       "pol": "-"
+     },
+     {
+      "slot": "s3",
+      "mod": "Vital Sense",
+      "pol": "V"
+     },
+     {
+      "slot": "s4",
+      "mod": "Hammer Shot",
+      "pol": "D"
      },
      {
       "slot": "s5",
@@ -14022,11 +14075,11 @@
      },
      {
       "slot": "s3",
-      "pol": ""
+      "pol": "V"
      },
      {
       "slot": "s4",
-      "pol": ""
+      "pol": "D"
      },
      {
       "slot": "s5",
@@ -14869,12 +14922,12 @@
     "Primary Merciless"
    ],
    "helminth": null,
-   "claimed": "60/60, 5 Forma",
+   "claimed": "60/60, 4 Forma",
    "source": "Caliban Prime write-up",
    "status": "Not yet team-reviewed",
    "forma": {
-    "total": 3,
-    "regular": 3,
+    "total": 4,
+    "regular": 4,
     "umbra": 0,
     "stance": 0,
     "remaining": 0,
@@ -14884,6 +14937,11 @@
       "slot": "s2",
       "mod": "Primed Cryo Rounds",
       "pol": "D"
+     },
+     {
+      "slot": "s4",
+      "mod": "Vital Sense",
+      "pol": "V"
      },
      {
       "slot": "s5",
@@ -14919,7 +14977,7 @@
      },
      {
       "slot": "s4",
-      "pol": ""
+      "pol": "V"
      },
      {
       "slot": "s5",
@@ -14977,7 +15035,7 @@
     "Secondary Merciless"
    ],
    "helminth": null,
-   "claimed": "59/60, 7 Forma",
+   "claimed": "67/76, 4 Forma",
    "source": "Caliban Prime write-up",
    "status": "Not yet team-reviewed",
    "forma": {
@@ -14985,7 +15043,7 @@
     "regular": 4,
     "umbra": 0,
     "stance": 0,
-    "remaining": 7,
+    "remaining": 9,
     "capacity": 76,
     "rank": 38,
     "steps": [
@@ -16003,16 +16061,16 @@
     "Secondary Fortifier"
    ],
    "helminth": null,
-   "claimed": "57/60, 6 Forma",
+   "claimed": "56/60, 7 Forma",
    "source": "Vauban loadout, Dec 2 2026",
    "writeup": "vauban-1202",
    "status": "Team-reviewed",
    "forma": {
-    "total": 6,
-    "regular": 6,
+    "total": 7,
+    "regular": 7,
     "umbra": 0,
     "stance": 0,
-    "remaining": 3,
+    "remaining": 4,
     "capacity": 60,
     "steps": [
      {
@@ -16036,6 +16094,12 @@
      {
       "key": "s4",
       "mod": "Galvanized Shot",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s5",
+      "mod": "Deep Freeze",
       "pol": "D",
       "umbra": false
      },
@@ -16098,9 +16162,9 @@
      {
       "key": "s5",
       "mod": "Deep Freeze",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
      },
      {
       "key": "s6",
@@ -20231,7 +20295,7 @@
   {
    "id": "roster-cyte-09-god",
    "date": "2026-12-06",
-   "title": "Cyte-09 God Build (Roar over Evade)",
+   "title": "Cyte-09 God Build (Roar over Resupply)",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Cyte-09",
@@ -20251,7 +20315,7 @@
     "Molt Augmented",
     "Arcane Avenger"
    ],
-   "helminth": "Roar over Evade.",
+   "helminth": "Roar over Resupply.",
    "claimed": "60/74, 6 Forma (5 regular + 1 Umbra)",
    "source": "Roster build, Dec 2026",
    "status": "Team-reviewed",
@@ -22623,7 +22687,7 @@
   {
    "id": "roster-excalibur-umbra-god",
    "date": "2026-12-06",
-   "title": "Excalibur Umbra God Build",
+   "title": "Excalibur Umbra God Build (Roar over Radial Javelin)",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Excalibur Umbra",
@@ -22632,44 +22696,42 @@
    "mods": [
     "Umbral Intensify",
     "Umbral Vitality",
-    "Umbral Fiber",
     "Blind Rage",
-    "Transient Fortitude",
     "Primed Continuity",
-    "Stretch",
-    "Adaptation"
+    "Primed Flow",
+    "Chromatic Blade",
+    "Adaptation",
+    "Rolling Guard"
    ],
-   "arcanes": [],
-   "helminth": null,
-   "claimed": "67/78, 4 Forma",
+   "arcanes": [
+    "Molt Augmented",
+    "Arcane Fury"
+   ],
+   "helminth": "Roar over Radial Javelin.",
+   "claimed": "77/78, 3 Forma",
    "source": "Roster build, Dec 2026",
    "status": "Team-reviewed",
    "forma": {
-    "total": 4,
-    "regular": 4,
+    "total": 3,
+    "regular": 3,
     "umbra": 0,
     "stance": 0,
-    "remaining": 11,
+    "remaining": 1,
     "capacity": 60,
     "steps": [
      {
-      "slot": "s4",
-      "mod": "Transient Fortitude",
-      "pol": "V"
-     },
-     {
-      "slot": "s5",
+      "slot": "s3",
       "mod": "Primed Continuity",
       "pol": "V"
      },
      {
-      "slot": "s6",
-      "mod": "Stretch",
+      "slot": "s4",
+      "mod": "Primed Flow",
       "pol": "-"
      },
      {
       "slot": "s7",
-      "mod": "Adaptation",
+      "mod": "Rolling Guard",
       "pol": "D"
      }
     ],
@@ -22704,42 +22766,42 @@
      },
      {
       "key": "s2",
-      "mod": "Umbral Fiber",
-      "pol": "U",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "s3",
       "mod": "Blind Rage",
       "pol": "V",
       "forma": false,
       "rel": "match"
      },
      {
-      "key": "s4",
-      "mod": "Transient Fortitude",
-      "pol": "V",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s5",
+      "key": "s3",
       "mod": "Primed Continuity",
       "pol": "V",
       "forma": true,
       "rel": "match"
      },
      {
-      "key": "s6",
-      "mod": "Stretch",
+      "key": "s4",
+      "mod": "Primed Flow",
       "pol": "-",
       "forma": true,
       "rel": "match"
      },
      {
-      "key": "s7",
+      "key": "s5",
+      "mod": "Chromatic Blade",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
       "mod": "Adaptation",
+      "pol": "U",
+      "forma": false,
+      "rel": "mismatch"
+     },
+     {
+      "key": "s7",
+      "mod": "Rolling Guard",
       "pol": "D",
       "forma": true,
       "rel": "match"
@@ -22767,6 +22829,33 @@
     "Void Flood",
     "Void Armageddon",
     "Mirror Defense"
+   ],
+   "shards": [
+    {
+     "color": "Amber",
+     "tau": true,
+     "bonus": "casting_speed"
+    },
+    {
+     "color": "Amber",
+     "tau": true,
+     "bonus": "casting_speed"
+    },
+    {
+     "color": "Violet",
+     "tau": true,
+     "bonus": "equilibrium"
+    },
+    {
+     "color": "Violet",
+     "tau": true,
+     "bonus": "equilibrium"
+    },
+    {
+     "color": "Crimson",
+     "tau": true,
+     "bonus": "ability_duration"
+    }
    ]
   },
   {
@@ -22782,15 +22871,15 @@
     "Umbral Intensify",
     "Umbral Vitality",
     "Blind Rage",
-    "Intensify",
     "Primed Continuity",
-    "Stretch",
+    "Primed Flow",
+    "Chromatic Blade",
     "Streamline",
-    "Rolling Guard"
+    "Augur Secrets"
    ],
    "arcanes": [],
    "helminth": null,
-   "claimed": "75/78, 2 Forma",
+   "claimed": "72/78, 2 Forma",
    "source": "Roster build, Dec 2026",
    "status": "Team-reviewed",
    "forma": {
@@ -22798,18 +22887,18 @@
     "regular": 2,
     "umbra": 0,
     "stance": 0,
-    "remaining": 3,
+    "remaining": 6,
     "capacity": 60,
     "steps": [
      {
-      "slot": "s4",
+      "slot": "s3",
       "mod": "Primed Continuity",
       "pol": "V"
      },
      {
-      "slot": "s7",
-      "mod": "Rolling Guard",
-      "pol": "D"
+      "slot": "s4",
+      "mod": "Primed Flow",
+      "pol": "-"
      }
     ],
     "plan": [
@@ -22850,21 +22939,21 @@
      },
      {
       "key": "s3",
-      "mod": "Intensify",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s4",
       "mod": "Primed Continuity",
       "pol": "V",
       "forma": true,
       "rel": "match"
      },
      {
+      "key": "s4",
+      "mod": "Primed Flow",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
       "key": "s5",
-      "mod": "Stretch",
+      "mod": "Chromatic Blade",
       "pol": "",
       "forma": false,
       "rel": "none"
@@ -22878,10 +22967,10 @@
      },
      {
       "key": "s7",
-      "mod": "Rolling Guard",
-      "pol": "D",
-      "forma": true,
-      "rel": "match"
+      "mod": "Augur Secrets",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
      }
     ]
    },
@@ -24925,36 +25014,34 @@
    "exilus": "Cunning Drift",
    "mods": [
     "Blind Rage",
-    "Overextended",
+    "Transient Fortitude",
     "Primed Continuity",
-    "Augur Secrets",
+    "Primed Flow",
     "Stretch",
+    "Overextended",
     "Adaptation",
-    "Rolling Guard",
-    "Streamline"
+    "Rolling Guard"
    ],
-   "arcanes": [],
+   "arcanes": [
+    "Molt Augmented",
+    "Arcane Energize"
+   ],
    "helminth": null,
-   "claimed": "58/74, 7 Forma",
+   "claimed": "64/74, 6 Forma",
    "source": "Roster build, Dec 2026",
    "status": "Team-reviewed",
    "forma": {
-    "total": 7,
-    "regular": 7,
+    "total": 6,
+    "regular": 6,
     "umbra": 0,
     "stance": 0,
-    "remaining": 16,
+    "remaining": 10,
     "capacity": 60,
     "steps": [
      {
-      "slot": "s0",
-      "mod": "Blind Rage",
-      "pol": "V"
-     },
-     {
       "slot": "s1",
-      "mod": "Overextended",
-      "pol": "D"
+      "mod": "Transient Fortitude",
+      "pol": "V"
      },
      {
       "slot": "s2",
@@ -24963,7 +25050,7 @@
      },
      {
       "slot": "s3",
-      "mod": "Augur Secrets",
+      "mod": "Primed Flow",
       "pol": "-"
      },
      {
@@ -24973,13 +25060,13 @@
      },
      {
       "slot": "s6",
-      "mod": "Rolling Guard",
+      "mod": "Adaptation",
       "pol": "D"
      },
      {
       "slot": "s7",
-      "mod": "Streamline",
-      "pol": "-"
+      "mod": "Rolling Guard",
+      "pol": "D"
      }
     ],
     "plan": [
@@ -25001,13 +25088,13 @@
       "key": "s0",
       "mod": "Blind Rage",
       "pol": "V",
-      "forma": true,
+      "forma": false,
       "rel": "match"
      },
      {
       "key": "s1",
-      "mod": "Overextended",
-      "pol": "D",
+      "mod": "Transient Fortitude",
+      "pol": "V",
       "forma": true,
       "rel": "match"
      },
@@ -25020,7 +25107,7 @@
      },
      {
       "key": "s3",
-      "mod": "Augur Secrets",
+      "mod": "Primed Flow",
       "pol": "-",
       "forma": true,
       "rel": "match"
@@ -25034,22 +25121,22 @@
      },
      {
       "key": "s5",
-      "mod": "Adaptation",
+      "mod": "Overextended",
       "pol": "D",
       "forma": false,
       "rel": "match"
      },
      {
       "key": "s6",
-      "mod": "Rolling Guard",
+      "mod": "Adaptation",
       "pol": "D",
       "forma": true,
       "rel": "match"
      },
      {
       "key": "s7",
-      "mod": "Streamline",
-      "pol": "-",
+      "mod": "Rolling Guard",
+      "pol": "D",
       "forma": true,
       "rel": "match"
      }
@@ -47324,7 +47411,7 @@
   {
    "id": "roster-wisp-prime-god",
    "date": "2026-12-06",
-   "title": "Wisp Prime God Build (Helminth over Sol Gate)",
+   "title": "Wisp Prime God Build (Roar over Sol Gate)",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Wisp Prime",
@@ -47344,7 +47431,7 @@
     "Arcane Energize",
     "Molt Augmented"
    ],
-   "helminth": "Helminth over Sol Gate.",
+   "helminth": "Roar over Sol Gate.",
    "claimed": "69/74, 3 Forma (1 regular + 2 Umbra)",
    "source": "Roster build, Dec 2026",
    "status": "Not yet team-reviewed",
@@ -53646,7 +53733,7 @@
     "Molt Augmented",
     "Arcane Avenger"
    ],
-   "helminth": "Roar over Evade.",
+   "helminth": "Roar over Resupply.",
    "claimed": "70/74, 3 Forma",
    "source": "Forma ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
@@ -53799,7 +53886,7 @@
     "Molt Augmented",
     "Arcane Avenger"
    ],
-   "helminth": "Roar over Evade.",
+   "helminth": "Roar over Resupply.",
    "claimed": "67/74, 4 Forma (3 regular + 1 Umbra)",
    "source": "Forma ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
@@ -53957,7 +54044,7 @@
     "Molt Augmented",
     "Arcane Avenger"
    ],
-   "helminth": "Roar over Evade.",
+   "helminth": "Roar over Resupply.",
    "claimed": "63/74, 5 Forma (4 regular + 1 Umbra)",
    "source": "Forma ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
@@ -57826,16 +57913,16 @@
    "mods": [
     "Umbral Intensify",
     "Umbral Vitality",
-    "Augur Secrets",
-    "Intensify",
+    "Blind Rage",
     "Continuity",
-    "Stretch",
+    "Flow",
+    "Chromatic Blade",
     "Streamline",
-    "Rolling Guard"
+    "Augur Secrets"
    ],
    "arcanes": [],
    "helminth": null,
-   "claimed": "75/78, 0 Forma",
+   "claimed": "74/78, 0 Forma",
    "source": "Forma ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
    "ladder": 0,
@@ -57844,7 +57931,7 @@
     "regular": 0,
     "umbra": 0,
     "stance": 0,
-    "remaining": 3,
+    "remaining": 4,
     "capacity": 60,
     "steps": [],
     "plan": [
@@ -57878,28 +57965,28 @@
      },
      {
       "key": "s2",
-      "mod": "Augur Secrets",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s3",
-      "mod": "Intensify",
+      "mod": "Blind Rage",
       "pol": "V",
       "forma": false,
       "rel": "match"
      },
      {
-      "key": "s4",
+      "key": "s3",
       "mod": "Continuity",
       "pol": "",
       "forma": false,
       "rel": "none"
      },
      {
+      "key": "s4",
+      "mod": "Flow",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
       "key": "s5",
-      "mod": "Stretch",
+      "mod": "Chromatic Blade",
       "pol": "",
       "forma": false,
       "rel": "none"
@@ -57913,7 +58000,7 @@
      },
      {
       "key": "s7",
-      "mod": "Rolling Guard",
+      "mod": "Augur Secrets",
       "pol": "",
       "forma": false,
       "rel": "none"
@@ -57934,15 +58021,15 @@
     "Umbral Intensify",
     "Umbral Vitality",
     "Blind Rage",
-    "Intensify",
     "Continuity",
-    "Stretch",
+    "Primed Flow",
+    "Chromatic Blade",
     "Streamline",
-    "Rolling Guard"
+    "Augur Secrets"
    ],
    "arcanes": [],
    "helminth": null,
-   "claimed": "75/78, 1 Forma",
+   "claimed": "72/78, 1 Forma",
    "source": "Forma ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
    "ladder": 1,
@@ -57951,13 +58038,13 @@
     "regular": 1,
     "umbra": 0,
     "stance": 0,
-    "remaining": 3,
+    "remaining": 6,
     "capacity": 60,
     "steps": [
      {
-      "slot": "s7",
-      "mod": "Rolling Guard",
-      "pol": "D"
+      "slot": "s4",
+      "mod": "Primed Flow",
+      "pol": "-"
      }
     ],
     "plan": [
@@ -57998,21 +58085,21 @@
      },
      {
       "key": "s3",
-      "mod": "Intensify",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s4",
       "mod": "Continuity",
       "pol": "",
       "forma": false,
       "rel": "none"
      },
      {
+      "key": "s4",
+      "mod": "Primed Flow",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
       "key": "s5",
-      "mod": "Stretch",
+      "mod": "Chromatic Blade",
       "pol": "",
       "forma": false,
       "rel": "none"
@@ -58026,133 +58113,10 @@
      },
      {
       "key": "s7",
-      "mod": "Rolling Guard",
-      "pol": "D",
-      "forma": true,
-      "rel": "match"
-     }
-    ]
-   }
-  },
-  {
-   "id": "roster-excalibur-umbra-forma-3",
-   "date": "2026-12-06",
-   "title": "Excalibur Umbra 3 Forma Build",
-   "activity": "Steel Path",
-   "kind": "warframe",
-   "item": "Excalibur Umbra",
-   "top": "Steel Charge",
-   "exilus": "Power Drift",
-   "mods": [
-    "Umbral Intensify",
-    "Umbral Vitality",
-    "Umbral Fiber",
-    "Blind Rage",
-    "Transient Fortitude",
-    "Primed Continuity",
-    "Stretch",
-    "Adaptation"
-   ],
-   "arcanes": [],
-   "helminth": null,
-   "claimed": "71/78, 3 Forma",
-   "source": "Forma ladder step, Dec 2026",
-   "status": "Not yet team-reviewed",
-   "ladder": 3,
-   "forma": {
-    "total": 3,
-    "regular": 3,
-    "umbra": 0,
-    "stance": 0,
-    "remaining": 7,
-    "capacity": 60,
-    "steps": [
-     {
-      "slot": "s4",
-      "mod": "Transient Fortitude",
-      "pol": "V"
-     },
-     {
-      "slot": "s5",
-      "mod": "Primed Continuity",
-      "pol": "V"
-     },
-     {
-      "slot": "s7",
-      "mod": "Adaptation",
-      "pol": "D"
-     }
-    ],
-    "plan": [
-     {
-      "key": "top",
-      "mod": "Steel Charge",
-      "pol": "V",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "exilus",
-      "mod": "Power Drift",
+      "mod": "Augur Secrets",
       "pol": "",
       "forma": false,
       "rel": "none"
-     },
-     {
-      "key": "s0",
-      "mod": "Umbral Intensify",
-      "pol": "U",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "s1",
-      "mod": "Umbral Vitality",
-      "pol": "U",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "s2",
-      "mod": "Umbral Fiber",
-      "pol": "U",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "s3",
-      "mod": "Blind Rage",
-      "pol": "V",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "s4",
-      "mod": "Transient Fortitude",
-      "pol": "V",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s5",
-      "mod": "Primed Continuity",
-      "pol": "V",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s6",
-      "mod": "Stretch",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s7",
-      "mod": "Adaptation",
-      "pol": "D",
-      "forma": true,
-      "rel": "match"
      }
     ]
    }
@@ -61502,17 +61466,20 @@
    "exilus": "Cunning Drift",
    "mods": [
     "Blind Rage",
-    "Overextended",
-    "Primed Continuity",
-    "Augur Secrets",
+    "Transient Fortitude",
+    "Continuity",
+    "Flow",
     "Stretch",
+    "Overextended",
     "Adaptation",
-    "Rolling Guard",
-    "Streamline"
+    "Rolling Guard"
    ],
-   "arcanes": [],
+   "arcanes": [
+    "Molt Augmented",
+    "Arcane Energize"
+   ],
    "helminth": null,
-   "claimed": "69/74, 3 Forma",
+   "claimed": "70/74, 3 Forma",
    "source": "Forma ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
    "ladder": 3,
@@ -61521,21 +61488,21 @@
     "regular": 3,
     "umbra": 0,
     "stance": 0,
-    "remaining": 5,
+    "remaining": 4,
     "capacity": 60,
     "steps": [
      {
       "slot": "s1",
-      "mod": "Overextended",
-      "pol": "D"
-     },
-     {
-      "slot": "s2",
-      "mod": "Primed Continuity",
+      "mod": "Transient Fortitude",
       "pol": "V"
      },
      {
       "slot": "s6",
+      "mod": "Adaptation",
+      "pol": "D"
+     },
+     {
+      "slot": "s7",
       "mod": "Rolling Guard",
       "pol": "D"
      }
@@ -61564,21 +61531,21 @@
      },
      {
       "key": "s1",
-      "mod": "Overextended",
-      "pol": "D",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s2",
-      "mod": "Primed Continuity",
+      "mod": "Transient Fortitude",
       "pol": "V",
       "forma": true,
       "rel": "match"
      },
      {
+      "key": "s2",
+      "mod": "Continuity",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
       "key": "s3",
-      "mod": "Augur Secrets",
+      "mod": "Flow",
       "pol": "",
       "forma": false,
       "rel": "none"
@@ -61592,24 +61559,24 @@
      },
      {
       "key": "s5",
-      "mod": "Adaptation",
+      "mod": "Overextended",
       "pol": "D",
       "forma": false,
       "rel": "match"
      },
      {
       "key": "s6",
-      "mod": "Rolling Guard",
+      "mod": "Adaptation",
       "pol": "D",
       "forma": true,
       "rel": "match"
      },
      {
       "key": "s7",
-      "mod": "Streamline",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
+      "mod": "Rolling Guard",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
      }
     ]
    }
@@ -61625,17 +61592,20 @@
    "exilus": "Cunning Drift",
    "mods": [
     "Blind Rage",
-    "Overextended",
-    "Primed Continuity",
-    "Augur Secrets",
+    "Transient Fortitude",
+    "Continuity",
+    "Primed Flow",
     "Stretch",
+    "Overextended",
     "Adaptation",
-    "Rolling Guard",
-    "Streamline"
+    "Rolling Guard"
    ],
-   "arcanes": [],
+   "arcanes": [
+    "Molt Augmented",
+    "Arcane Energize"
+   ],
    "helminth": null,
-   "claimed": "65/74, 4 Forma",
+   "claimed": "68/74, 4 Forma",
    "source": "Forma ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
    "ladder": 4,
@@ -61644,28 +61614,28 @@
     "regular": 4,
     "umbra": 0,
     "stance": 0,
-    "remaining": 9,
+    "remaining": 6,
     "capacity": 60,
     "steps": [
      {
       "slot": "s1",
-      "mod": "Overextended",
-      "pol": "D"
-     },
-     {
-      "slot": "s2",
-      "mod": "Primed Continuity",
+      "mod": "Transient Fortitude",
       "pol": "V"
      },
      {
+      "slot": "s3",
+      "mod": "Primed Flow",
+      "pol": "-"
+     },
+     {
       "slot": "s6",
-      "mod": "Rolling Guard",
+      "mod": "Adaptation",
       "pol": "D"
      },
      {
       "slot": "s7",
-      "mod": "Streamline",
-      "pol": "-"
+      "mod": "Rolling Guard",
+      "pol": "D"
      }
     ],
     "plan": [
@@ -61692,24 +61662,24 @@
      },
      {
       "key": "s1",
-      "mod": "Overextended",
-      "pol": "D",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s2",
-      "mod": "Primed Continuity",
+      "mod": "Transient Fortitude",
       "pol": "V",
       "forma": true,
       "rel": "match"
      },
      {
-      "key": "s3",
-      "mod": "Augur Secrets",
+      "key": "s2",
+      "mod": "Continuity",
       "pol": "",
       "forma": false,
       "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Flow",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
      },
      {
       "key": "s4",
@@ -61720,22 +61690,22 @@
      },
      {
       "key": "s5",
-      "mod": "Adaptation",
+      "mod": "Overextended",
       "pol": "D",
       "forma": false,
       "rel": "match"
      },
      {
       "key": "s6",
-      "mod": "Rolling Guard",
+      "mod": "Adaptation",
       "pol": "D",
       "forma": true,
       "rel": "match"
      },
      {
       "key": "s7",
-      "mod": "Streamline",
-      "pol": "-",
+      "mod": "Rolling Guard",
+      "pol": "D",
       "forma": true,
       "rel": "match"
      }
@@ -61753,17 +61723,20 @@
    "exilus": "Cunning Drift",
    "mods": [
     "Blind Rage",
-    "Overextended",
+    "Transient Fortitude",
     "Primed Continuity",
-    "Augur Secrets",
+    "Primed Flow",
     "Stretch",
+    "Overextended",
     "Adaptation",
-    "Rolling Guard",
-    "Streamline"
+    "Rolling Guard"
    ],
-   "arcanes": [],
+   "arcanes": [
+    "Molt Augmented",
+    "Arcane Energize"
+   ],
    "helminth": null,
-   "claimed": "61/74, 5 Forma",
+   "claimed": "68/74, 5 Forma",
    "source": "Forma ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
    "ladder": 5,
@@ -61772,146 +61745,13 @@
     "regular": 5,
     "umbra": 0,
     "stance": 0,
-    "remaining": 13,
+    "remaining": 6,
     "capacity": 60,
     "steps": [
      {
       "slot": "s1",
-      "mod": "Overextended",
-      "pol": "D"
-     },
-     {
-      "slot": "s2",
-      "mod": "Primed Continuity",
+      "mod": "Transient Fortitude",
       "pol": "V"
-     },
-     {
-      "slot": "s4",
-      "mod": "Stretch",
-      "pol": "-"
-     },
-     {
-      "slot": "s6",
-      "mod": "Rolling Guard",
-      "pol": "D"
-     },
-     {
-      "slot": "s7",
-      "mod": "Streamline",
-      "pol": "-"
-     }
-    ],
-    "plan": [
-     {
-      "key": "top",
-      "mod": "Corrosive Projection",
-      "pol": "-",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "exilus",
-      "mod": "Cunning Drift",
-      "pol": "-",
-      "forma": false,
-      "rel": "mismatch"
-     },
-     {
-      "key": "s0",
-      "mod": "Blind Rage",
-      "pol": "V",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "s1",
-      "mod": "Overextended",
-      "pol": "D",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s2",
-      "mod": "Primed Continuity",
-      "pol": "V",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s3",
-      "mod": "Augur Secrets",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s4",
-      "mod": "Stretch",
-      "pol": "-",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s5",
-      "mod": "Adaptation",
-      "pol": "D",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "s6",
-      "mod": "Rolling Guard",
-      "pol": "D",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s7",
-      "mod": "Streamline",
-      "pol": "-",
-      "forma": true,
-      "rel": "match"
-     }
-    ]
-   }
-  },
-  {
-   "id": "roster-gauss-forma-6",
-   "date": "2026-12-06",
-   "title": "Gauss 6 Forma Build",
-   "activity": "Steel Path",
-   "kind": "warframe",
-   "item": "Gauss",
-   "top": "Corrosive Projection",
-   "exilus": "Cunning Drift",
-   "mods": [
-    "Blind Rage",
-    "Overextended",
-    "Primed Continuity",
-    "Augur Secrets",
-    "Stretch",
-    "Adaptation",
-    "Rolling Guard",
-    "Streamline"
-   ],
-   "arcanes": [],
-   "helminth": null,
-   "claimed": "58/74, 6 Forma",
-   "source": "Forma ladder step, Dec 2026",
-   "status": "Not yet team-reviewed",
-   "ladder": 6,
-   "forma": {
-    "total": 6,
-    "regular": 6,
-    "umbra": 0,
-    "stance": 0,
-    "remaining": 16,
-    "capacity": 60,
-    "steps": [
-     {
-      "slot": "s1",
-      "mod": "Overextended",
-      "pol": "D"
      },
      {
       "slot": "s2",
@@ -61920,23 +61760,18 @@
      },
      {
       "slot": "s3",
-      "mod": "Augur Secrets",
-      "pol": "-"
-     },
-     {
-      "slot": "s4",
-      "mod": "Stretch",
+      "mod": "Primed Flow",
       "pol": "-"
      },
      {
       "slot": "s6",
-      "mod": "Rolling Guard",
+      "mod": "Adaptation",
       "pol": "D"
      },
      {
       "slot": "s7",
-      "mod": "Streamline",
-      "pol": "-"
+      "mod": "Rolling Guard",
+      "pol": "D"
      }
     ],
     "plan": [
@@ -61963,8 +61798,8 @@
      },
      {
       "key": "s1",
-      "mod": "Overextended",
-      "pol": "D",
+      "mod": "Transient Fortitude",
+      "pol": "V",
       "forma": true,
       "rel": "match"
      },
@@ -61977,7 +61812,7 @@
      },
      {
       "key": "s3",
-      "mod": "Augur Secrets",
+      "mod": "Primed Flow",
       "pol": "-",
       "forma": true,
       "rel": "match"
@@ -61985,28 +61820,28 @@
      {
       "key": "s4",
       "mod": "Stretch",
-      "pol": "-",
-      "forma": true,
-      "rel": "match"
+      "pol": "",
+      "forma": false,
+      "rel": "none"
      },
      {
       "key": "s5",
-      "mod": "Adaptation",
+      "mod": "Overextended",
       "pol": "D",
       "forma": false,
       "rel": "match"
      },
      {
       "key": "s6",
-      "mod": "Rolling Guard",
+      "mod": "Adaptation",
       "pol": "D",
       "forma": true,
       "rel": "match"
      },
      {
       "key": "s7",
-      "mod": "Streamline",
-      "pol": "-",
+      "mod": "Rolling Guard",
+      "pol": "D",
       "forma": true,
       "rel": "match"
      }
