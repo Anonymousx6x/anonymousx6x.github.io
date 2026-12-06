@@ -983,7 +983,7 @@
       "Umbral Fiber",
       "Fast Deflection",
       "Vigilante Vigor",
-      "Umbral Intensify"
+      "Boreal's Hatred"
      ],
      "exilus": "Primed Sure Footed",
      "arcanes": [
@@ -1005,7 +1005,7 @@
       {
        "color": "Azure",
        "tau": true,
-       "bonus": "armor"
+       "bonus": "max_health"
       },
       {
        "color": "Azure",
@@ -1018,15 +1018,15 @@
        "bonus": "energy_max"
       }
      ],
-     "forma": "6 Forma (3 Umbra)",
-     "capacity": "74 of 74",
+     "forma": "6 Forma (2 Umbra)",
+     "capacity": "69 of 74",
      "formaPlan": {
       "total": 6,
-      "regular": 3,
-      "umbra": 3,
+      "regular": 4,
+      "umbra": 2,
       "stance": 0,
-      "remaining": 0,
-      "used": 74,
+      "remaining": 5,
+      "used": 69,
       "capacity": 74,
       "rank": 30,
       "steps": [
@@ -1062,9 +1062,9 @@
        },
        {
         "key": "s7",
-        "mod": "Umbral Intensify",
-        "pol": "U",
-        "umbra": true
+        "mod": "Boreal's Hatred",
+        "pol": "D",
+        "umbra": false
        }
       ],
       "plan": [
@@ -1120,21 +1120,21 @@
        {
         "key": "s5",
         "mod": "Fast Deflection",
-        "pol": "",
+        "pol": "-",
         "forma": false,
-        "rel": "none"
+        "rel": "mismatch"
        },
        {
         "key": "s6",
         "mod": "Vigilante Vigor",
-        "pol": "",
+        "pol": "D",
         "forma": false,
-        "rel": "none"
+        "rel": "match"
        },
        {
         "key": "s7",
-        "mod": "Umbral Intensify",
-        "pol": "U",
+        "mod": "Boreal's Hatred",
+        "pol": "D",
         "forma": true,
         "rel": "match"
        }
@@ -1144,33 +1144,33 @@
     "primary": {
      "name": "Burston Prime Incarnon",
      "mods": [
-      "",
       "Primary Acuity",
       "Serration",
-      "Vile Acceleration",
       "Vital Sense",
+      "",
       "Hammer Shot",
+      "High Voltage",
       "Stormbringer",
-      "High Voltage"
+      "Vile Acceleration"
      ],
-     "exilus": "Vigilante Supplies",
-     "arcane": "Primary Bulwark",
-     "incarnon": "Incarnon Form, Forceful Finality, Ready Retaliation, Absolute Valor",
+     "exilus": "Agile Aim",
+     "arcane": "Primary Deadhead",
+     "incarnon": "Incarnon Form, Forceful Finality, Kinetic Battle, Absolute Valor",
      "stance": "",
-     "forma": "2 Forma",
-     "capacity": "58 of 60",
+     "forma": "3 Forma",
+     "capacity": "57 of 60",
      "formaPlan": {
-      "total": 2,
-      "regular": 2,
+      "total": 3,
+      "regular": 3,
       "umbra": 0,
       "stance": 0,
-      "remaining": 2,
-      "used": 58,
+      "remaining": 3,
+      "used": 57,
       "capacity": 60,
       "rank": 30,
       "steps": [
        {
-        "key": "s1",
+        "key": "s0",
         "mod": "Primary Acuity",
         "pol": "-",
         "umbra": false
@@ -1180,54 +1180,60 @@
         "mod": "Stormbringer",
         "pol": "-",
         "umbra": false
+       },
+       {
+        "key": "s7",
+        "mod": "Vile Acceleration",
+        "pol": "-",
+        "umbra": false
        }
       ],
       "plan": [
        {
         "key": "exilus",
-        "mod": "Vigilante Supplies",
+        "mod": "Agile Aim",
         "pol": "-",
         "forma": false,
-        "rel": "match"
+        "rel": "mismatch"
        },
        {
         "key": "s0",
-        "mod": "",
-        "pol": "",
-        "forma": false,
-        "rel": "none"
-       },
-       {
-        "key": "s1",
         "mod": "Primary Acuity",
         "pol": "-",
         "forma": true,
         "rel": "match"
        },
        {
-        "key": "s2",
+        "key": "s1",
         "mod": "Serration",
         "pol": "V",
         "forma": false,
         "rel": "match"
        },
        {
-        "key": "s3",
-        "mod": "Vile Acceleration",
-        "pol": "",
-        "forma": false,
-        "rel": "none"
-       },
-       {
-        "key": "s4",
+        "key": "s2",
         "mod": "Vital Sense",
         "pol": "",
         "forma": false,
         "rel": "none"
        },
        {
-        "key": "s5",
+        "key": "s3",
+        "mod": "",
+        "pol": "",
+        "forma": false,
+        "rel": "none"
+       },
+       {
+        "key": "s4",
         "mod": "Hammer Shot",
+        "pol": "",
+        "forma": false,
+        "rel": "none"
+       },
+       {
+        "key": "s5",
+        "mod": "High Voltage",
         "pol": "",
         "forma": false,
         "rel": "none"
@@ -1241,10 +1247,10 @@
        },
        {
         "key": "s7",
-        "mod": "High Voltage",
-        "pol": "",
-        "forma": false,
-        "rel": "none"
+        "mod": "Vile Acceleration",
+        "pol": "-",
+        "forma": true,
+        "rel": "match"
        }
       ]
      },
@@ -1404,21 +1410,21 @@
       "Killing Blow",
       "Galvanized Reflex",
       "Primed Fever Strike",
-      "Seismic Wave"
+      "Toxic Blight"
      ],
      "exilus": "Dispatch Overdrive",
-     "arcane": "Melee Duplicate",
+     "arcane": "Melee Retaliation",
      "incarnon": "",
      "stance": "Swooping Falcon",
      "forma": "4 Forma (1 Umbra)",
-     "capacity": "80 of 86",
+     "capacity": "78 of 86",
      "formaPlan": {
       "total": 4,
       "regular": 3,
       "umbra": 1,
       "stance": 0,
-      "remaining": 6,
-      "used": 80,
+      "remaining": 8,
+      "used": 78,
       "capacity": 86,
       "rank": 38,
       "steps": [
@@ -1506,7 +1512,7 @@
        },
        {
         "key": "s7",
-        "mod": "Seismic Wave",
+        "mod": "Toxic Blight",
         "pol": "",
         "forma": false,
         "rel": "none"
@@ -1528,18 +1534,18 @@
     "companion": {
      "name": "Vasca Kavat",
      "weapon": "Vasca Claws",
-     "posture": "Protector Posture",
+     "posture": "Assassin Posture",
      "mods": [
       "Transfusion",
-      "Draining Bite",
-      "Fear Sense",
-      "Reinforced Bond",
       "Tenacious Bond",
       "Link Redirection",
       "Link Vitality",
-      "Link Fiber",
       "Primed Pack Leader",
-      "Tek Assault"
+      "Tek Assault",
+      "Link Fiber",
+      "Reinforced Bond",
+      "",
+      ""
      ],
      "weaponMods": [
       "Bite",
@@ -1557,8 +1563,8 @@
      "school": "Madurai, all nodes",
      "nodes": "Waybound Last Gasp and Vengeance (Unairu) and Enduring Tides (Vazarin), all unbound and active. In The Guilty, Last Gasp starts draining 2 seconds earlier with each use.",
      "amp": "177 (Raplak Prism, Propa Scaffold, Certus Brace)",
-     "magus": "Magus Repair and Magus Elevate",
-     "ampArcanes": "Eternal Eradicate and Eternal Onslaught. Eternal Logistics is the fallback.",
+     "magus": "Magus Nourish and Magus Elevate",
+     "ampArcanes": "Eternal Eradicate and Eternal Onslaught.",
      "tektolyst": {
       "artifact": "Thara",
       "mods": [
@@ -1594,7 +1600,7 @@
        "Critical Focus",
        "Hollowed Bullets",
        "Parallax Scope",
-       "Primed Electrified Barrel",
+       "Electrified Barrel",
        "Charged Bullets",
        "Automatic Trigger"
       ],
@@ -1619,26 +1625,25 @@
        "Cutting Edge",
        "Tempered Blade",
        "Bleeding Edge",
-       "Critical Meltdown",
+       "Magnetized Core",
+       "Ion Infusion",
        "Conductive Blade",
-       "Blazing Steel",
-       "Glacial Edge",
-       "Cryo Coating"
+       "Extend",
+       "Furor"
       ]
      }
     },
-    "extra": "Health 1,779, armor 1,559.5, shields 1,246, health EHP 11,027, energy 270, Ability Strength 177%. Companion and Archwing Forma totals are not listed because those items are not in the app's current catalog.",
+    "extra": "Health 1,726.5, armor 1,189.5 (79.9% damage reduction), shields 1,535, health EHP 8,572, energy 270. Companion and vehicle Forma totals are not listed because those items are not in the app's current catalog.",
     "why": [
-     "Wukong Prime's passive gives three fatal-damage saves. Those stay up when Magnetic turns off abilities and buffs.",
-     "Three Tauforged Azure Armor shards, plus the three Umbral mods and Stand United, put armor at 1,559.5, which caps Primary Bulwark at +500% with no Defy cast.",
-     "Shields sit at 1,246, which is over the 1,150 cap for a full 2.5 second shield gate. Fast Deflection and Vigilante Vigor recover that gate. Arcane Nullifier helps resist Magnetic.",
-     "Vasca Kavat Transfusion revives you from bleedout with a short invulnerability window. The Guilty bans self-revive but still allows bleedout.",
-     "Dual Toxocyst Incarnon covers airborne targets the slam cannot reach. Carnage Reign needs 200 energy, and the Energy Max shard brings the frame to 270.",
-     "Coda Mire heavy slams handle grounded bosses. Melee Duplicate is kept for The Guilty because Magnetic strips Xata's Whisper and drains shields at the same time, which is when Melee Retaliation would fall off. For content without Magnetic, Melee Retaliation can be the better swap while Xata stays up.",
-     "Amesha, Mausolon, and Prisma Veritux cover the Hunhullus Archwing stage. The operator amp and Tektolyst kit cover Void-only Choralysts."
+     "Wukong Prime's passive gives three fatal-damage saves per mission. They cannot be dispelled, even by Nullifier bubbles or falling out of bounds.",
+     "The shield build is load-bearing twice over: 1,535 shields feed the shield gate, and Link Redirection gives the Vasca Kavat 2,189 shields, over Reinforced Bond's 1,200 requirement.",
+     "Melee Retaliation pays +210% melee damage at full shields, in 200-shield steps. Melee Duplicate is the fallback if shields keep dropping.",
+     "Transfusion might revive you from bleedout, but whether it works under this mode's no-revive rule is untested. It is the run's biggest open question.",
+     "The Dual Toxocyst runs pure Toxin, which ignores shields. Whether that bypass works on these bosses is untested.",
+     "Amesha, the Mausolon, and the Prisma Veritux cover the Hunhullus Archwing stage. The 177 Amp covers the Void-only Choralysts."
     ],
     "confidence": "Checked against the wiki and community sources.",
-    "test": "In the Arsenal, confirm Burston Incarnon form stats. After a Defy, check that Primary Bulwark still reads +500%, since it should already be capped without Defy. If Galvanized Reflex stacks fade in a long boss-only stretch, Weeping Wounds is the fallback."
+    "test": "Test first: whether Transfusion revives under the no-revive rule, and whether Toxin bypasses the bosses' shields. In the Arsenal, confirm the Burston's Incarnon form shows standalone Electricity with the current riven."
    }
   },
   {
@@ -8935,7 +8940,7 @@
     "Arcane Energize"
    ],
    "helminth": "Xata's Whisper over Antimatter Drop",
-   "claimed": "74/74, 2 Forma",
+   "claimed": "73/74, 2 Forma",
    "source": "Build of the Day, Oct 7 2026",
    "status": "Not yet team-reviewed",
    "forma": {
@@ -9071,7 +9076,7 @@
     "Arcane Reaper"
    ],
    "helminth": "Roar over Rip Line",
-   "claimed": "74/78, 2 Forma",
+   "claimed": "73/78, 2 Forma",
    "source": "Build of the Day, Oct 14 2026",
    "status": "Not yet team-reviewed",
    "forma": {
@@ -9895,7 +9900,7 @@
     "Molt Augmented"
    ],
    "helminth": "Roar over Ballistic Battery",
-   "claimed": "73/74, 2 Forma",
+   "claimed": "71/74, 2 Forma",
    "source": "Build of the Day, Oct 28 2026",
    "status": "Not yet team-reviewed",
    "forma": {
@@ -10418,7 +10423,7 @@
     "Molt Augmented"
    ],
    "helminth": "Nourish over Fusion Strike",
-   "claimed": "68/74, 5 Forma (1 Umbra), aura Forma'd Madurai",
+   "claimed": "70/74, 5 Forma (1 Umbra), aura Forma'd Madurai",
    "source": "Caliban Prime write-up",
    "status": "Not yet team-reviewed",
    "forma": {
@@ -10691,7 +10696,7 @@
     "Arcane Avenger"
    ],
    "helminth": "Roar over Penance",
-   "claimed": "71/74, 3 Forma + 1 Umbra",
+   "claimed": "69/74, 3 Forma + 1 Umbra",
    "source": "Build of the Day, Nov 9 2026",
    "status": "Not yet team-reviewed",
    "forma": {
@@ -11489,6 +11494,10 @@
     ],
     "plan": [
      {
+      "slot": "top",
+      "pol": "V"
+     },
+     {
       "slot": "exilus",
       "pol": ""
      },
@@ -11593,6 +11602,10 @@
     ],
     "plan": [
      {
+      "slot": "top",
+      "pol": "V"
+     },
+     {
       "slot": "exilus",
       "pol": ""
      },
@@ -11680,7 +11693,7 @@
     "regular": 4,
     "umbra": 0,
     "stance": 0,
-    "remaining": 1,
+    "remaining": 2,
     "capacity": 60,
     "steps": [
      {
@@ -11784,7 +11797,7 @@
     "Melee Crescendo"
    ],
    "helminth": null,
-   "claimed": "69/70, 2 Forma",
+   "claimed": "64/70, 2 Forma",
    "source": "Build of the Day, Nov 6 2026",
    "status": "Not yet team-reviewed",
    "forma": {
@@ -11807,6 +11820,10 @@
      }
     ],
     "plan": [
+     {
+      "slot": "top",
+      "pol": "V"
+     },
      {
       "slot": "exilus",
       "pol": ""
@@ -11885,7 +11902,7 @@
     "Primary Deadhead"
    ],
    "helminth": null,
-   "claimed": "58/60, 6 Forma",
+   "claimed": "59/60, 6 Forma",
    "source": "Build of the Day, Nov 9 2026",
    "status": "Not yet team-reviewed",
    "forma": {
@@ -11893,7 +11910,7 @@
     "regular": 6,
     "umbra": 0,
     "stance": 0,
-    "remaining": 2,
+    "remaining": 1,
     "capacity": 60,
     "steps": [
      {
@@ -12018,7 +12035,7 @@
     "regular": 3,
     "umbra": 0,
     "stance": 0,
-    "remaining": 2,
+    "remaining": 0,
     "capacity": 60,
     "steps": [
      {
@@ -12153,6 +12170,10 @@
      }
     ],
     "plan": [
+     {
+      "slot": "top",
+      "pol": "-"
+     },
      {
       "slot": "exilus",
       "pol": ""
@@ -12481,6 +12502,10 @@
     ],
     "plan": [
      {
+      "slot": "top",
+      "pol": "V"
+     },
+     {
       "slot": "exilus",
       "pol": ""
      },
@@ -12718,7 +12743,7 @@
     "Primary Merciless"
    ],
    "helminth": null,
-   "claimed": "57/60, 4 Forma",
+   "claimed": "59/60, 4 Forma",
    "source": "Uriel loadout, Dec 2 2026",
    "status": "Team-reviewed",
    "forma": {
@@ -12726,7 +12751,7 @@
     "regular": 4,
     "umbra": 0,
     "stance": 0,
-    "remaining": 3,
+    "remaining": 1,
     "capacity": 60,
     "steps": [
      {
@@ -13082,6 +13107,10 @@
      }
     ],
     "plan": [
+     {
+      "key": "top",
+      "pol": "-"
+     },
      {
       "key": "exilus",
       "mod": "Whirlwind",
