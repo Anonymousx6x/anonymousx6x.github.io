@@ -1576,7 +1576,7 @@
    "name": "Temporal Archimedea",
    "group": "Endgame",
    "faction": "Scaldra / Techrot",
-   "level": "350–375",
+   "level": "350\u2013375",
    "summary": "Three missions in a row with a locked loadout. Companions are disabled. No self-revive.",
    "flags": [
     "Loadout lock",
@@ -1584,111 +1584,193 @@
     "No self-revive"
    ],
    "build": {
-    "status": "pending",
-    "pendingMessage": "Not yet team-reviewed",
-    "role": "Endurance loadout for Hollvania at level 350–375.",
+    "status": "Not yet team-reviewed",
+    "held": false,
+    "role": "The same Citrine anchor carried into H\u00f6llvania 1999: health-based sustain the era's modifiers cannot switch off.",
+    "alsoFits": [],
     "warframe": {
-     "name": "",
-     "aura": "",
+     "name": "Citrine",
+     "aura": "Corrosive Projection",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Umbral Vitality",
+      "Umbral Intensify",
+      "Blind Rage",
+      "Primed Continuity",
+      "Primed Flow",
+      "Adaptation",
+      "Rolling Guard",
+      "Stretch"
      ],
-     "exilus": "",
+     "exilus": "Power Drift",
      "arcanes": [
-      "",
-      ""
+      "Molt Augmented",
+      "Arcane Energize"
      ],
      "helminth": "",
      "shards": [
-      "",
-      "",
-      "",
-      "",
-      ""
+      {
+       "color": "Crimson",
+       "tau": true,
+       "bonus": "ability_strength"
+      },
+      {
+       "color": "Crimson",
+       "tau": true,
+       "bonus": "ability_strength"
+      },
+      {
+       "color": "Crimson",
+       "tau": true,
+       "bonus": "ability_duration"
+      },
+      {
+       "color": "Violet",
+       "tau": true,
+       "bonus": "equilibrium"
+      },
+      {
+       "color": "Amber",
+       "tau": true,
+       "bonus": "casting_speed"
+      }
      ],
-     "forma": "",
-     "capacity": ""
+     "forma": "5 Forma (1 Umbra)",
+     "capacity": "72 of 74"
     },
     "primary": {
-     "name": "",
+     "name": "Torid",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Galvanized Chamber",
+      "Galvanized Aptitude",
+      "Critical Delay",
+      "Vital Sense",
+      "Primed Shred",
+      "Stormbringer",
+      "Thermite Rounds",
+      "Malignant Force"
      ],
-     "exilus": "",
-     "arcane": "",
-     "incarnon": "",
+     "exilus": "Vigilante Supplies",
+     "arcane": "Primary Merciless",
+     "incarnon": "Final Fusillade, Swift Deliverance, Survivor's Edge",
      "stance": "",
-     "forma": "",
-     "capacity": ""
+     "forma": "6 Forma",
+     "capacity": "57 of 60"
     },
     "secondary": {
-     "name": "",
+     "name": "Laetum",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Hornet Strike",
+      "Galvanized Diffusion",
+      "Galvanized Shot",
+      "Lethal Torrent",
+      "Frostbite",
+      "Pistol Pestilence",
+      "Scorch",
+      "Pistol Elementalist"
      ],
-     "exilus": "",
-     "arcane": "",
-     "incarnon": "",
+     "exilus": "Lethal Momentum",
+     "arcane": "Secondary Deadhead",
+     "incarnon": "Rapid Wrath, Lethal Rearmament, Elemental Excess, Devouring Attrition",
      "stance": "",
-     "forma": "",
-     "capacity": ""
+     "forma": "4 Forma",
+     "capacity": "60 of 60"
     },
     "melee": {
-     "name": "",
+     "name": "Xoris",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Condition Overload",
+      "Blood Rush",
+      "Weeping Wounds",
+      "Organ Shatter",
+      "Voltaic Strike",
+      "Killing Blow",
+      "Primed Fury",
+      "Volatile Rebound"
      ],
-     "exilus": "",
-     "arcane": "",
+     "exilus": "Whirlwind",
+     "arcane": "Melee Influence",
      "incarnon": "",
-     "stance": "",
-     "forma": "",
-     "capacity": ""
+     "stance": "Astral Twilight",
+     "forma": "7 Forma",
+     "capacity": "64 of 70"
     },
     "companion": {
-     "name": "",
-     "weapon": "",
-     "mods": "",
-     "notes": ""
+     "name": "Panzer Vulpaphyla",
+     "weapon": "Panzer Claws",
+     "posture": "Assassin Posture",
+     "mods": [
+      "Viral Quills",
+      "Panzer Devolution",
+      "Fetch",
+      "Link Vitality",
+      "Link Fiber",
+      "Tenacious Bond",
+      "Loyal Companion",
+      "Medi-Pet Kit",
+      "Duplex Bond",
+      "Synth Deconstruct"
+     ],
+     "weaponMods": [
+      "Bite",
+      "Precision Conditioning",
+      "Shocking Claws",
+      "Cull the Weak",
+      "Bloodthirst",
+      "Flame Gland",
+      "Shock Collar",
+      ""
+     ],
+     "notes": "",
+     "weaponForma": "1 Forma",
+     "weaponCapacity": "67 of 70"
     },
     "operator": {
-     "school": "",
-     "nodes": "",
-     "amp": "",
-     "magus": "",
-     "ampArcanes": ""
+     "school": "Madurai",
+     "nodes": "The Operator's job here is killing Void Angels fast (Deep Archimedea) and general amp damage. Under the Powerless modifier Transference still works but Operator abilities wait for the squad's 50 kills; under Transference Distortion there is no Operator at all, the one modifier this entry recommends declining unless the points are needed. Operator build not yet team-reviewed.",
+     "amp": "777 (Klamora Prism, Propa Scaffold, Certus Brace)",
+     "magus": "None named in the panel entry for this mode",
+     "ampArcanes": "None named in the panel entry for this mode"
     },
-    "extra": "",
-    "why": [],
-    "confidence": "",
+    "vehicles": {
+     "archwing": {
+      "name": "",
+      "mods": []
+     },
+     "archgun": {
+      "name": "Mausolon",
+      "mods": [
+       "Automatic Trigger",
+       "Dual Rounds",
+       "Rubedo-Lined Barrel",
+       "Venomous Clip",
+       "Polar Magazine",
+       "Ammo Chain",
+       "Critical Focus",
+       "Sabot Rounds"
+      ]
+     },
+     "archmelee": {
+      "name": "",
+      "mods": []
+     },
+     "necramech": {
+      "name": "",
+      "mods": []
+     },
+     "kdrive": {
+      "name": "",
+      "mods": []
+     }
+    },
+    "extra": "Deviation swap: on a Sealed Armor week the Torid comes out and the Nataruk goes into the primary slot \u2014 its Perfect Shot is a single heavy weakpoint hit that takes none of the 90% non-weakpoint cut, and deviations are listed before the loadout locks, so the swap is a pre-run decision. The Mausolon in the Archgun slot is the Heavy Warfare answer in Temporal Archimedea: under that variable Heavy Weapons deal 1.25x damage while other sources deal 95% less, and Gear Embargo expressly still allows Heavy Weapons, Atomicycles, and Necramechs.",
+    "why": [
+     "The Citrine loop carries over unchanged from Deep Archimedea: Preserving Shell at its cap on cast, Fractured Blast's orb economy, Prismatic Gem priming, and Crystallize control \u2014 none of her sustain runs on shields, so the Personal Modifiers that punish shield and energy plans slide off it.",
+     "Under Constricted (-75% max Energy) the pool falls to about 128, which still covers Fractured Blast and Preserving Shell; Crystallize becomes an orb-first cast on those weeks.",
+     "Under Heavy Warfare, ordinary weapons deal 95% less damage and Heavy Weapons deal 1.25x: the Mausolon in the Archgun slot is the plan, deployed through the Archgun Deployer, and Gear Embargo expressly still allows Heavy Weapons, Atomicycles, and Necramechs.",
+     "Under Thermian Plating, only Thermian RPGs can damage the H-09 Efervon Tank \u2014 no loadout slot answers it, the Mausolon included. The routes to an RPG are the Wakeup Call Peely Pix or the RPGs the mission itself provides, and as Heavy Weapons they keep the 1.25x under Heavy Warfare.",
+     "The Laetum is the attenuated-target tool for the Legacyte and the era's armored targets: Devouring Attrition's damage does not ride on crits, so it keeps working where crit builds flatten out."
+    ],
+    "confidence": "Checked against the game data export and the wiki.",
     "test": ""
    }
   },
@@ -1697,7 +1779,7 @@
    "name": "Deep Archimedea",
    "group": "Endgame",
    "faction": "Murmur",
-   "level": "250–275",
+   "level": "250\u2013275",
    "summary": "Three missions in a row in Albrecht's Labs with a locked loadout. Companions are disabled. Void Angels block self-revive. Deviations can include Sealed Armor, Fissure Cascade, and Necramech Influx.",
    "flags": [
     "Loadout lock",
@@ -1705,111 +1787,193 @@
     "No self-revive"
    ],
    "build": {
-    "status": "pending",
-    "pendingMessage": "Not yet team-reviewed",
-    "role": "Murmur endgame loadout under weekly deviations.",
+    "status": "Not yet team-reviewed",
+    "held": false,
+    "role": "Citrine squad anchor: damage reduction at cap on cast, orb economy, and a status primer for level 300+ Murmur.",
+    "alsoFits": [],
     "warframe": {
-     "name": "",
-     "aura": "",
+     "name": "Citrine",
+     "aura": "Corrosive Projection",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Umbral Vitality",
+      "Umbral Intensify",
+      "Blind Rage",
+      "Primed Continuity",
+      "Primed Flow",
+      "Adaptation",
+      "Rolling Guard",
+      "Stretch"
      ],
-     "exilus": "",
+     "exilus": "Power Drift",
      "arcanes": [
-      "",
-      ""
+      "Molt Augmented",
+      "Arcane Energize"
      ],
      "helminth": "",
      "shards": [
-      "",
-      "",
-      "",
-      "",
-      ""
+      {
+       "color": "Crimson",
+       "tau": true,
+       "bonus": "ability_strength"
+      },
+      {
+       "color": "Crimson",
+       "tau": true,
+       "bonus": "ability_strength"
+      },
+      {
+       "color": "Crimson",
+       "tau": true,
+       "bonus": "ability_duration"
+      },
+      {
+       "color": "Violet",
+       "tau": true,
+       "bonus": "equilibrium"
+      },
+      {
+       "color": "Amber",
+       "tau": true,
+       "bonus": "casting_speed"
+      }
      ],
-     "forma": "",
-     "capacity": ""
+     "forma": "5 Forma (1 Umbra)",
+     "capacity": "72 of 74"
     },
     "primary": {
-     "name": "",
+     "name": "Torid",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Galvanized Chamber",
+      "Galvanized Aptitude",
+      "Critical Delay",
+      "Vital Sense",
+      "Primed Shred",
+      "Stormbringer",
+      "Thermite Rounds",
+      "Malignant Force"
      ],
-     "exilus": "",
-     "arcane": "",
-     "incarnon": "",
+     "exilus": "Vigilante Supplies",
+     "arcane": "Primary Merciless",
+     "incarnon": "Final Fusillade, Swift Deliverance, Survivor's Edge",
      "stance": "",
-     "forma": "",
-     "capacity": ""
+     "forma": "6 Forma",
+     "capacity": "57 of 60"
     },
     "secondary": {
-     "name": "",
+     "name": "Laetum",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Hornet Strike",
+      "Galvanized Diffusion",
+      "Galvanized Shot",
+      "Lethal Torrent",
+      "Frostbite",
+      "Pistol Pestilence",
+      "Scorch",
+      "Pistol Elementalist"
      ],
-     "exilus": "",
-     "arcane": "",
-     "incarnon": "",
+     "exilus": "Lethal Momentum",
+     "arcane": "Secondary Deadhead",
+     "incarnon": "Rapid Wrath, Lethal Rearmament, Elemental Excess, Devouring Attrition",
      "stance": "",
-     "forma": "",
-     "capacity": ""
+     "forma": "4 Forma",
+     "capacity": "60 of 60"
     },
     "melee": {
-     "name": "",
+     "name": "Xoris",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Condition Overload",
+      "Blood Rush",
+      "Weeping Wounds",
+      "Organ Shatter",
+      "Voltaic Strike",
+      "Killing Blow",
+      "Primed Fury",
+      "Volatile Rebound"
      ],
-     "exilus": "",
-     "arcane": "",
+     "exilus": "Whirlwind",
+     "arcane": "Melee Influence",
      "incarnon": "",
-     "stance": "",
-     "forma": "",
-     "capacity": ""
+     "stance": "Astral Twilight",
+     "forma": "7 Forma",
+     "capacity": "64 of 70"
     },
     "companion": {
-     "name": "",
-     "weapon": "",
-     "mods": "",
-     "notes": ""
+     "name": "Panzer Vulpaphyla",
+     "weapon": "Panzer Claws",
+     "posture": "Assassin Posture",
+     "mods": [
+      "Viral Quills",
+      "Panzer Devolution",
+      "Fetch",
+      "Link Vitality",
+      "Link Fiber",
+      "Tenacious Bond",
+      "Loyal Companion",
+      "Medi-Pet Kit",
+      "Duplex Bond",
+      "Synth Deconstruct"
+     ],
+     "weaponMods": [
+      "Bite",
+      "Precision Conditioning",
+      "Shocking Claws",
+      "Cull the Weak",
+      "Bloodthirst",
+      "Flame Gland",
+      "Shock Collar",
+      ""
+     ],
+     "notes": "",
+     "weaponForma": "1 Forma",
+     "weaponCapacity": "67 of 70"
     },
     "operator": {
-     "school": "",
-     "nodes": "",
-     "amp": "",
-     "magus": "",
-     "ampArcanes": ""
+     "school": "Madurai",
+     "nodes": "The Operator's job here is killing Void Angels fast (Deep Archimedea) and general amp damage. Under the Powerless modifier Transference still works but Operator abilities wait for the squad's 50 kills; under Transference Distortion there is no Operator at all, the one modifier this entry recommends declining unless the points are needed. Operator build not yet team-reviewed.",
+     "amp": "777 (Klamora Prism, Propa Scaffold, Certus Brace)",
+     "magus": "None named in the panel entry for this mode",
+     "ampArcanes": "None named in the panel entry for this mode"
     },
-    "extra": "",
-    "why": [],
-    "confidence": "",
+    "vehicles": {
+     "archwing": {
+      "name": "",
+      "mods": []
+     },
+     "archgun": {
+      "name": "Mausolon",
+      "mods": [
+       "Automatic Trigger",
+       "Dual Rounds",
+       "Rubedo-Lined Barrel",
+       "Venomous Clip",
+       "Polar Magazine",
+       "Ammo Chain",
+       "Critical Focus",
+       "Sabot Rounds"
+      ]
+     },
+     "archmelee": {
+      "name": "",
+      "mods": []
+     },
+     "necramech": {
+      "name": "",
+      "mods": []
+     },
+     "kdrive": {
+      "name": "",
+      "mods": []
+     }
+    },
+    "extra": "Deviation swap: on a Sealed Armor week the Torid comes out and the Nataruk goes into the primary slot \u2014 its Perfect Shot is a single heavy weakpoint hit that takes none of the 90% non-weakpoint cut, and deviations are listed before the loadout locks, so the swap is a pre-run decision. The Mausolon in the Archgun slot is the Heavy Warfare answer in Temporal Archimedea: under that variable Heavy Weapons deal 1.25x damage while other sources deal 95% less, and Gear Embargo expressly still allows Heavy Weapons, Atomicycles, and Necramechs.",
+    "why": [
+     "Preserving Shell starts at its 90% cap on cast at this build's 299% Strength \u2014 no ramp-up kills are needed \u2014 and since Update 44 it also covers the Panzer while it is inside Citrine's Affinity Range.",
+     "The sustain is health-based on purpose: the passive's regeneration and Fractured Blast's orb economy (50% Health Orb and 20% Energy Orb chances per afflicted enemy) keep working under Exposure Curse, Exposed, and Lethargic Shields, which punish shield- and energy-based plans.",
+     "Prismatic Gem primes the squad: +100% weapon Status Chance and +100% Status Duration for allies inside the aurora, with free Electricity beams \u2014 one of the two elements the Murmur are weak to.",
+     "Crystallize immobilizes in a 43.5m cone at build Range and sets weapon Critical Chance to 300% absolute on the growths, the control and crit tool for the assassination and capture targets. The growths are not weak points, so they do not answer Sealed Armor \u2014 the Nataruk swap in the notes does.",
+     "Citrine is also the Mirror Defense frame by design, and Mirror Defense is one of Deep Archimedea's six mission types. No Helminth subsume: each of her four abilities is a load-bearing part of the loop the other three depend on."
+    ],
+    "confidence": "Checked against the game data export and the wiki.",
     "test": ""
    }
   },
@@ -2517,26 +2681,27 @@
     "Long travel"
    ],
    "build": {
-    "status": "pending",
-    "pendingMessage": "Not yet team-reviewed",
+    "status": "Not yet team-reviewed",
+    "held": false,
     "role": "Normal Perita Rebellion clear and objective travel.",
+    "alsoFits": [],
     "warframe": {
-     "name": "",
-     "aura": "",
+     "name": "Uriel",
+     "aura": "Growing Power",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Blind Rage",
+      "Transient Fortitude",
+      "Archon Vitality",
+      "Primed Continuity",
+      "Primed Flow",
+      "Infernum",
+      "Equilibrium",
+      "Stretch"
      ],
-     "exilus": "",
+     "exilus": "Power Drift",
      "arcanes": [
-      "",
-      ""
+      "Arcane Camisado",
+      "Arcane Hot Shot"
      ],
      "helminth": "",
      "shards": [
@@ -2546,82 +2711,152 @@
       "",
       ""
      ],
-     "forma": "",
-     "capacity": ""
+     "forma": "5 Forma",
+     "capacity": "68 of 74"
     },
     "primary": {
-     "name": "",
+     "name": "Torid",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Galvanized Chamber",
+      "Galvanized Aptitude",
+      "Critical Delay",
+      "Vital Sense",
+      "Primed Shred",
+      "Stormbringer",
+      "Thermite Rounds",
+      "Malignant Force"
      ],
-     "exilus": "",
-     "arcane": "",
+     "exilus": "Vigilante Supplies",
+     "arcane": "Primary Merciless",
      "incarnon": "",
      "stance": "",
-     "forma": "",
-     "capacity": ""
+     "forma": "6 Forma",
+     "capacity": "57 of 60"
     },
     "secondary": {
-     "name": "",
+     "name": "Laetum",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Hornet Strike",
+      "Galvanized Diffusion",
+      "Galvanized Shot",
+      "Lethal Torrent",
+      "Scorch",
+      "Jolt",
+      "Frostbite",
+      "Pistol Elementalist"
      ],
-     "exilus": "",
-     "arcane": "",
+     "exilus": "Lethal Momentum",
+     "arcane": "Secondary Deadhead",
      "incarnon": "",
      "stance": "",
-     "forma": "",
-     "capacity": ""
+     "forma": "4 Forma",
+     "capacity": "60 of 60"
     },
     "melee": {
-     "name": "",
+     "name": "Xoris",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Condition Overload",
+      "Blood Rush",
+      "Weeping Wounds",
+      "Organ Shatter",
+      "Voltaic Strike",
+      "Killing Blow",
+      "Primed Fury",
+      "Volatile Rebound"
      ],
-     "exilus": "",
-     "arcane": "",
+     "exilus": "Whirlwind",
+     "arcane": "Melee Influence",
      "incarnon": "",
-     "stance": "",
-     "forma": "",
-     "capacity": ""
+     "stance": "Astral Twilight",
+     "forma": "5 Forma",
+     "capacity": "69 of 70"
     },
     "companion": {
-     "name": "",
-     "weapon": "",
-     "mods": "",
-     "notes": ""
+     "name": "Panzer Vulpaphyla",
+     "weapon": "Panzer Claws",
+     "posture": "Assassin Posture",
+     "mods": [
+      "Viral Quills",
+      "Panzer Devolution",
+      "Fetch",
+      "Link Vitality",
+      "Link Fiber",
+      "Tenacious Bond",
+      "Loyal Companion",
+      "Medi-Pet Kit",
+      "Duplex Bond",
+      "Synth Deconstruct"
+     ],
+     "weaponMods": [
+      "Bite",
+      "Precision Conditioning",
+      "Shocking Claws",
+      "Cull the Weak",
+      "Bloodthirst",
+      "Flame Gland",
+      "Shock Collar",
+      ""
+     ],
+     "notes": "",
+     "weaponForma": "1 Forma",
+     "weaponCapacity": "0 of 60"
     },
     "operator": {
-     "school": "",
-     "nodes": "",
-     "amp": "",
-     "magus": "",
-     "ampArcanes": ""
+     "school": "Zenurik",
+     "nodes": "Wellspring and Hardened Wellspring (Zenurik) to keep the ability rotation funded across the long runs between battlefield tiles, with Waybound Enduring Tides (Vazarin) and Last Gasp (Unairu) unbound and active. Operator build not yet team-reviewed.",
+     "amp": "747 (Klamora Prism, Phahd Scaffold, Certus Brace)",
+     "magus": "Magus Elevate and Magus Lockdown",
+     "ampArcanes": "Eternal Eradicate and Eternal Onslaught \u2014 general amp damage for armored targets and any Void-weak enemy the mixed faction fields throw up."
+    },
+    "vehicles": {
+     "archwing": {
+      "name": "Amesha",
+      "mods": [
+       "Hyperion Thrusters",
+       "Primed Morphic Transformer",
+       "Efficient Transferral",
+       "Energy Amplifier",
+       "System Reroute",
+       "Auxiliary Power",
+       "Argon Plating",
+       "Superior Defenses"
+      ]
+     },
+     "archgun": {
+      "name": "Mausolon",
+      "mods": [
+       "Automatic Trigger",
+       "Dual Rounds",
+       "Rubedo-Lined Barrel",
+       "Venomous Clip",
+       "Polar Magazine",
+       "Ammo Chain",
+       "Critical Focus",
+       "Sabot Rounds"
+      ]
+     },
+     "archmelee": {
+      "name": "",
+      "mods": []
+     },
+     "necramech": {
+      "name": "",
+      "mods": []
+     },
+     "kdrive": {
+      "name": "",
+      "mods": []
+     }
     },
     "extra": "",
-    "why": [],
-    "confidence": "",
+    "why": [
+     "Orders spawn across four battlefield tiles in a 1-2-3-4-3-2-1 pattern, so the run is mostly travel between fights: Uriel's summoned demons from Demonium move with him and are already on target when each order starts, instead of a stationary defense kit being left behind on the previous tile.",
+     "The faction is Mixed and the level is Normal, so no single elemental answer covers every tile: this build leans on Heat, with Archon Vitality doubling Heat status damage, the Infernum augment in the mod list, and Arcane Hot Shot converting Heat procs into weapon critical chance, a package that works into every faction the pattern rotates through.",
+     "Arcane Camisado rewards the summon rotation directly: it raises the damage of summoned minions and returns Ability Strength from their kills, so arriving at a new tile, summoning, and fighting is one continuous loop rather than a setup cost at each stop.",
+     "Long objective distances punish an empty energy pool at the wrong moment: Primed Flow, Equilibrium, and Growing Power keep the rotation funded tile after tile, and Primed Continuity plus Stretch keep the demons and area effects up for the whole fight at each order instead of expiring mid-clear.",
+     "Torid chains clear the clustered spawns at each order site, Laetum is the single-target answer for the toughest unit on a tile, and Xoris throws cover the run between tiles, so the same loadout handles the travel legs and the stand-and-fight orders without a swap."
+    ],
+    "confidence": "Checked against the game data export and the wiki.",
     "test": ""
    }
   },
@@ -2630,118 +2865,191 @@
    "name": "Archon Hunt",
    "group": "Endgame",
    "faction": "Rotates weekly",
-   "level": "130–150",
+   "level": "130\u2013150",
    "summary": "Three stages, rank 30 frames only, no Ciphers. Amar, Nira, and Boreal rotate weekly.",
    "flags": [
     "Rank 30",
     "No Ciphers"
    ],
    "build": {
-    "status": "pending",
-    "pendingMessage": "Not yet team-reviewed",
-    "role": "Weapon-first hunt loadout for the weekly Archon.",
+    "status": "Not yet team-reviewed",
+    "held": false,
+    "role": "Mesmer Skin tank for the two Narmer missions and the Archon assassination.",
+    "alsoFits": [],
     "warframe": {
-     "name": "",
-     "aura": "",
+     "name": "Revenant Prime",
+     "aura": "Corrosive Projection",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Blind Rage",
+      "Transient Fortitude",
+      "Umbral Intensify",
+      "Primed Continuity",
+      "Primed Flow",
+      "Augur Secrets",
+      "Rolling Guard",
+      "Mesmer Shield"
      ],
-     "exilus": "",
+     "exilus": "Power Drift",
      "arcanes": [
-      "",
-      ""
+      "Molt Augmented",
+      "Arcane Energize"
      ],
-     "helminth": "",
+     "helminth": "Roar over Danse Macabre",
      "shards": [
-      "",
-      "",
-      "",
-      "",
-      ""
+      {
+       "color": "Crimson",
+       "tau": true,
+       "bonus": "ability_strength"
+      },
+      {
+       "color": "Crimson",
+       "tau": true,
+       "bonus": "ability_strength"
+      },
+      {
+       "color": "Crimson",
+       "tau": true,
+       "bonus": "ability_strength"
+      },
+      {
+       "color": "Crimson",
+       "tau": true,
+       "bonus": "ability_strength"
+      },
+      {
+       "color": "Crimson",
+       "tau": true,
+       "bonus": "ability_strength"
+      }
      ],
-     "forma": "",
-     "capacity": ""
+     "forma": "4 Forma",
+     "capacity": "70 of 74"
     },
     "primary": {
-     "name": "",
+     "name": "Phenmor",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Galvanized Chamber",
+      "Galvanized Aptitude",
+      "Serration",
+      "Primed Cryo Rounds",
+      "Malignant Force",
+      "Hellfire",
+      "Vigilante Armaments",
+      "Speed Trigger"
      ],
-     "exilus": "",
-     "arcane": "",
-     "incarnon": "",
+     "exilus": "Vigilante Supplies",
+     "arcane": "Primary Merciless",
+     "incarnon": "Rapid Wrath, Void's Guidance, Elemental Excess, Devouring Attrition",
      "stance": "",
-     "forma": "",
-     "capacity": ""
+     "forma": "7 Forma",
+     "capacity": "54 of 60"
     },
     "secondary": {
-     "name": "",
+     "name": "Laetum",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Hornet Strike",
+      "Galvanized Diffusion",
+      "Galvanized Shot",
+      "Lethal Torrent",
+      "Frostbite",
+      "Pistol Pestilence",
+      "Scorch",
+      "Pistol Elementalist"
      ],
-     "exilus": "",
-     "arcane": "",
-     "incarnon": "",
+     "exilus": "Lethal Momentum",
+     "arcane": "Secondary Deadhead",
+     "incarnon": "Rapid Wrath, Lethal Rearmament, Elemental Excess, Devouring Attrition",
      "stance": "",
-     "forma": "",
-     "capacity": ""
+     "forma": "4 Forma",
+     "capacity": "60 of 60"
     },
     "melee": {
-     "name": "",
+     "name": "Xoris",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Condition Overload",
+      "Blood Rush",
+      "Weeping Wounds",
+      "Organ Shatter",
+      "Voltaic Strike",
+      "Killing Blow",
+      "Primed Fury",
+      "Volatile Rebound"
      ],
-     "exilus": "",
-     "arcane": "",
+     "exilus": "Whirlwind",
+     "arcane": "Melee Influence",
      "incarnon": "",
-     "stance": "",
-     "forma": "",
-     "capacity": ""
+     "stance": "Astral Twilight",
+     "forma": "5 Forma",
+     "capacity": "69 of 70"
     },
     "companion": {
-     "name": "",
-     "weapon": "",
-     "mods": "",
-     "notes": ""
+     "name": "Panzer Vulpaphyla",
+     "weapon": "Panzer Claws",
+     "posture": "Assassin Posture",
+     "mods": [
+      "Viral Quills",
+      "Panzer Devolution",
+      "Fetch",
+      "Link Vitality",
+      "Link Fiber",
+      "Tenacious Bond",
+      "Loyal Companion",
+      "Medi-Pet Kit",
+      "Duplex Bond",
+      "Synth Deconstruct"
+     ],
+     "weaponMods": [
+      "Bite",
+      "Precision Conditioning",
+      "Shocking Claws",
+      "Cull the Weak",
+      "Bloodthirst",
+      "Flame Gland",
+      "Shock Collar",
+      ""
+     ],
+     "notes": "",
+     "weaponForma": "1 Forma",
+     "weaponCapacity": "67 of 70"
     },
     "operator": {
-     "school": "",
-     "nodes": "",
-     "amp": "",
-     "magus": "",
-     "ampArcanes": ""
+     "school": "Madurai",
+     "nodes": "Void Strike for burst windows against Deacon veils and the Archon's summons. The Unairu and Vazarin waybounds (Last Gasp and Enduring Tides) are unbound and active: in a mode with no self revive, Last Gasp is the only second chance there is. Operator build not yet team-reviewed.",
+     "amp": "747 (Klamora Prism, Phahd Scaffold, Certus Brace)",
+     "magus": "Magus Elevate and Magus Repair",
+     "ampArcanes": "Eternal Onslaught and Eternal Eradicate"
+    },
+    "vehicles": {
+     "archwing": {
+      "name": "",
+      "mods": []
+     },
+     "archgun": {
+      "name": "",
+      "mods": []
+     },
+     "archmelee": {
+      "name": "",
+      "mods": []
+     },
+     "necramech": {
+      "name": "",
+      "mods": []
+     },
+     "kdrive": {
+      "name": "",
+      "mods": []
+     }
     },
     "extra": "",
-    "why": [],
-    "confidence": "",
+    "why": [
+     "Archon Hunts are three missions, not one boss: two level 130 to 140 Narmer missions and then a level 150 Archon whose armor cannot be stripped, who is immune to most Warframe abilities, who accepts at most 4 status effects, and whose damage attenuation soft-caps a single trigger pull near 460,000 theoretical damage.",
+     "Revenant Prime's Mesmer Skin is the survival answer in a mode with no self revive: 31 charges at build Strength with the Mesmer Shield augment (38 with the shard line), a Health floor of 2 while charges remain, and no duration to expire.",
+     "Roar counts as faction damage and applies before attenuation, so it raises every pellet, shot, and attrition proc toward the per-trigger cap instead of being flattened after it. Danse Macabre is the sacrifice: its energy drain fights the 45% Efficiency line and the boss largely ignores it.",
+     "The Phenmor and Laetum Incarnon forms are the instance answer: high per-shot damage with Devouring Attrition's 50% chance of +2000% damage on non-critical hits, delivered shot by shot rather than in one capped spike.",
+     "Nothing in the loadout depends on armor strip or on status volume past the 4-effect cap: one Viral source per gun, Heat as the second element, Corrosive Projection and the Xoris carried for the first two missions and the escort."
+    ],
+    "confidence": "Checked against the game data export and the wiki.",
     "test": ""
    },
    "subActivities": [
@@ -3244,9 +3552,9 @@
     "operator": {
      "school": "Vazarin",
      "nodes": "Mending Soul and Protective Sling (Vazarin)",
-     "amp": "Owner's choice — the team-reviewed build states the amp is the owner's choice and no number in the build depends on it",
+     "amp": "Owner's choice \u2014 the team-reviewed build states the amp is the owner's choice and no number in the build depends on it",
      "magus": "Magus Elevate and Magus Repair",
-     "ampArcanes": "None named in the team-reviewed build — its operator arcanes are the Magus pair"
+     "ampArcanes": "None named in the team-reviewed build \u2014 its operator arcanes are the Magus pair"
     },
     "vehicles": {
      "archwing": {
@@ -3303,7 +3611,7 @@
    "name": "The Icebind",
    "group": "Endgame",
    "faction": "Random: Grineer, Corpus, Infested, Murmur, or Orokin",
-   "level": "Level 999+ · Yuvan Peak",
+   "level": "Level 999+ \u00b7 Yuvan Peak",
    "summary": "Six Tenno, six different Warframes, one Cryobell. A randomized Survival, Mobile Defense, Excavation, or Disruption at level 999+ with enemy health, shields, and armor up to +800%. No self-revive: the fallen leave a Tombstone that three Tenno must channel, paying health to do it. Up to three Squad Side Objectives each pay a Frozen Key, and a started objective that fails fails the mission. A clear pays a guaranteed Riven Splicer and a Crested Frozen Key. Three clears a week, and a Cryobell is spent only on a clear.",
    "flags": [
     "No self-revive",
@@ -3454,10 +3762,10 @@
     },
     "operator": {
      "school": "Madurai",
-     "nodes": "Void Strike is the burst window (up to +1000% damage for 8s, Warframe included) for Demolysts and Tomb Guardians, and Power Transfer adds +100% Amp Critical Damage on switching to Operator. Way-Bounds: Unairu's Last Gasp and Vengeance are the emergency pair — Last Gasp is the only self-save in a mode with no self-revive, and each use cuts the bleedout timer by 2s, so it is spent once, with the 3 kills already in reach. Vazarin's Enduring Tides and Rejuvenating Tides are the survival pair. Operator build not yet team-reviewed.",
+     "nodes": "Void Strike is the burst window (up to +1000% damage for 8s, Warframe included) for Demolysts and Tomb Guardians, and Power Transfer adds +100% Amp Critical Damage on switching to Operator. Way-Bounds: Unairu's Last Gasp and Vengeance are the emergency pair \u2014 Last Gasp is the only self-save in a mode with no self-revive, and each use cuts the bleedout timer by 2s, so it is spent once, with the 3 kills already in reach. Vazarin's Enduring Tides and Rejuvenating Tides are the survival pair. Operator build not yet team-reviewed.",
      "amp": "747 (Klamora Prism, Phahd Scaffold, Certus Brace)",
-     "magus": "Magus Elevate and Magus Repair — Repair pays back the health the Tombstone channel costs while it runs",
-     "ampArcanes": "Eternal Eradicate and Eternal Onslaught — Void Strike's full energy drain triggers Onslaught, so both windows stack on one press"
+     "magus": "Magus Elevate and Magus Repair \u2014 Repair pays back the health the Tombstone channel costs while it runs",
+     "ampArcanes": "Eternal Eradicate and Eternal Onslaught \u2014 Void Strike's full energy drain triggers Onslaught, so both windows stack on one press"
     },
     "vehicles": {
      "archwing": {
@@ -3521,111 +3829,224 @@
     "Operator first"
    ],
    "build": {
-    "status": "pending",
-    "pendingMessage": "Not yet team-reviewed",
+    "status": "Not yet team-reviewed",
+    "held": false,
     "role": "Amp for shields, weapons for limbs.",
+    "alsoFits": [],
     "warframe": {
-     "name": "",
-     "aura": "",
+     "name": "Volt Prime",
+     "aura": "Dead Eye",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Blind Rage",
+      "Transient Fortitude",
+      "Primed Flow",
+      "Umbral Intensify",
+      "Shock Trooper",
+      "Primed Continuity",
+      "Narrow Minded",
+      "Rolling Guard"
      ],
-     "exilus": "",
+     "exilus": "Power Drift",
      "arcanes": [
-      "",
-      ""
+      "Arcane Nullifier",
+      "Arcane Energize"
      ],
-     "helminth": "",
+     "helminth": "Roar over Discharge",
      "shards": [
-      "",
-      "",
-      "",
-      "",
-      ""
+      {
+       "color": "Crimson",
+       "tau": true,
+       "bonus": "ability_strength"
+      },
+      {
+       "color": "Crimson",
+       "tau": true,
+       "bonus": "ability_strength"
+      },
+      {
+       "color": "Crimson",
+       "tau": true,
+       "bonus": "ability_strength"
+      },
+      {
+       "color": "Crimson",
+       "tau": true,
+       "bonus": "ability_strength"
+      },
+      {
+       "color": "Crimson",
+       "tau": true,
+       "bonus": "ability_strength"
+      }
      ],
-     "forma": "",
-     "capacity": ""
+     "forma": "4 Forma",
+     "capacity": "74 of 74"
     },
     "primary": {
-     "name": "",
+     "name": "Rubico Prime",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Galvanized Chamber",
+      "Serration",
+      "Point Strike",
+      "Vital Sense",
+      "Hellfire",
+      "Stormbringer",
+      "Primed Cryo Rounds",
+      "Hammer Shot"
      ],
-     "exilus": "",
-     "arcane": "",
+     "exilus": "Vigilante Supplies",
+     "arcane": "Primary Deadhead",
      "incarnon": "",
      "stance": "",
-     "forma": "",
-     "capacity": ""
+     "forma": "9 Forma",
+     "capacity": "55 of 60"
     },
     "secondary": {
-     "name": "",
+     "name": "Laetum",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Hornet Strike",
+      "Galvanized Diffusion",
+      "Galvanized Shot",
+      "Lethal Torrent",
+      "Frostbite",
+      "Pistol Pestilence",
+      "Scorch",
+      "Pistol Elementalist"
      ],
-     "exilus": "",
-     "arcane": "",
-     "incarnon": "",
+     "exilus": "Lethal Momentum",
+     "arcane": "Secondary Deadhead",
+     "incarnon": "Rapid Wrath, Lethal Rearmament, Elemental Excess, Devouring Attrition",
      "stance": "",
-     "forma": "",
-     "capacity": ""
+     "forma": "4 Forma",
+     "capacity": "60 of 60"
     },
     "melee": {
-     "name": "",
+     "name": "Sarpa",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Primed Pressure Point",
+      "Shattering Impact",
+      "Primed Fury",
+      "Amalgam Organ Shatter",
+      "Blood Rush",
+      "Weeping Wounds",
+      "Voltaic Strike",
+      "Volcanic Edge"
      ],
-     "exilus": "",
-     "arcane": "",
+     "exilus": "Dispatch Overdrive",
+     "arcane": "Melee Influence",
      "incarnon": "",
-     "stance": "",
-     "forma": "",
-     "capacity": ""
+     "stance": "Bullet Dance",
+     "forma": "6 Forma",
+     "capacity": "60 of 60"
     },
     "companion": {
-     "name": "",
-     "weapon": "",
-     "mods": "",
-     "notes": ""
+     "name": "Panzer Vulpaphyla",
+     "weapon": "Panzer Claws",
+     "posture": "Assassin Posture",
+     "mods": [
+      "Viral Quills",
+      "Panzer Devolution",
+      "Fetch",
+      "Link Vitality",
+      "Link Fiber",
+      "Tenacious Bond",
+      "Loyal Companion",
+      "Medi-Pet Kit",
+      "Duplex Bond",
+      "Synth Deconstruct"
+     ],
+     "weaponMods": [
+      "Bite",
+      "Precision Conditioning",
+      "Shocking Claws",
+      "Cull the Weak",
+      "Bloodthirst",
+      "Flame Gland",
+      "Shock Collar",
+      ""
+     ],
+     "notes": "",
+     "weaponForma": "1 Forma",
+     "weaponCapacity": "67 of 70"
     },
     "operator": {
      "school": "Madurai, all nodes",
-     "nodes": "Waybound Last Gasp and Vengeance (Unairu) and Enduring Tides (Vazarin), unbound and active. Void Strike is the shield-phase tool: it consumes all Operator energy to add up to +1000% damage for 8s (40s cooldown), and the same window buffs the Warframe's limb shots. Power Transfer adds +100% Amp Critical Damage for 20s after switching to Operator. You live in Operator form for every shield phase — Void Mode through the Energy Spikes, Void Strike, fire the amp, straight back to the frame for the limb. A squadmate on Unairu adds Unairu Wisp (+100% Operator damage for 20s after Caustic Strike). Operator build not yet team-reviewed.",
+     "nodes": "Waybound Last Gasp and Vengeance (Unairu) and Enduring Tides (Vazarin), unbound and active. Void Strike is the shield-phase tool: it consumes all Operator energy to add up to +1000% damage for 8s (40s cooldown), and the same window buffs the Warframe's limb shots. Power Transfer adds +100% Amp Critical Damage for 20s after switching to Operator. You live in Operator form for every shield phase \u2014 Void Mode through the Energy Spikes, Void Strike, fire the amp, straight back to the frame for the limb. A squadmate on Unairu adds Unairu Wisp (+100% Operator damage for 20s after Caustic Strike). Operator build not yet team-reviewed.",
      "amp": "727 (Klamora Prism, Shraksun Scaffold, Certus Brace)",
      "magus": "Magus Elevate and Magus Repair",
-     "ampArcanes": "Eternal Onslaught and Eternal Eradicate — Void Strike's full energy drain is the energy-depleted trigger for Onslaught's +180% Critical Chance, and the cast itself triggers Eradicate's +60% Amp damage. Virtuos Shadow is the classic alternative."
+     "ampArcanes": "Eternal Onslaught and Eternal Eradicate \u2014 Void Strike's full energy drain is the energy-depleted trigger for Onslaught's +180% Critical Chance, and the cast itself triggers Eradicate's +60% Amp damage. Virtuos Shadow is the classic alternative."
+    },
+    "vehicles": {
+     "archwing": {
+      "name": "Amesha",
+      "mods": [
+       "Hyperion Thrusters",
+       "Primed Morphic Transformer",
+       "Efficient Transferral",
+       "Energy Amplifier",
+       "System Reroute",
+       "Auxiliary Power",
+       "Argon Plating",
+       "Superior Defenses"
+      ]
+     },
+     "archgun": {
+      "name": "Mausolon",
+      "mods": [
+       "Automatic Trigger",
+       "Dual Rounds",
+       "Rubedo-Lined Barrel",
+       "Venomous Clip",
+       "Polar Magazine",
+       "Ammo Chain",
+       "Critical Focus",
+       "Sabot Rounds"
+      ]
+     },
+     "archmelee": {
+      "name": "Centaur",
+      "mods": [
+       "Cutting Edge",
+       "Conductive Blade",
+       "Critical Meltdown",
+       "Cryo Coating",
+       "Searing Steel",
+       "Sudden Impact",
+       "Glacial Edge",
+       "Furor"
+      ]
+     },
+     "necramech": {
+      "name": "Voidrig",
+      "mods": [
+       "Necramech Intensify",
+       "Necramech Redirection",
+       "Necramech Flow",
+       "Necramech Repair",
+       "Necramech Vitality",
+       "Necramech Steel Fiber",
+       "Necramech Continuity",
+       "Necramech Streamline",
+       "Necramech Deflection",
+       "Necramech Aviator",
+       "Necramech Augur",
+       "Necramech Enemy Sense"
+      ]
+     },
+     "kdrive": {
+      "name": "",
+      "mods": []
+     }
     },
     "extra": "",
-    "why": [],
-    "confidence": "",
+    "why": [
+     "Volt Prime is the squad's damage role: Electric Shield doubles the critical multiplier of shots fired through it and is one of the few abilities that also enhances Operator Amp damage, so one placement serves both the shield phase and the limb phase.",
+     "Rubico Prime answers the Eidolon's damage reduction, which scales with fire rate and multishot: one slow, heavy critical hit per Synovia beats a stream of small ones. Radiation plus Cold is the element pair the wiki names for Sentient health.",
+     "Roar over Discharge and the Shock Trooper augment stack squad damage on every limb shot. Discharge is the sacrifice because the Eidolons are immune to Warframe debuffs and the Vomvalysts are an Operator job.",
+     "The Sarpa strips armor through the shield with Shattering Impact at the start of each boss (21 hits fully strips the Teralyst), and charged Lures stay tethered within 50m so a broken Synovia costs the Eidolon half its shield recovery instead of three quarters.",
+     "Survival is shield gating on 555 Shields, Rolling Guard, and Operator Void Mode through the Magnetic Energy Spikes, with Arcane Nullifier covering the procs the frame still takes."
+    ],
+    "confidence": "Checked against the game data export and the wiki.",
     "test": ""
    }
   },
@@ -3642,111 +4063,162 @@
     "Offers only"
    ],
    "build": {
-    "status": "pending",
-    "pendingMessage": "Not yet team-reviewed",
-    "role": "Plan for offers, Decrees, and Intrinsics only. No fixed loadout.",
+    "status": "Not yet team-reviewed",
+    "held": false,
+    "role": "Take Wisp Prime whenever the Cave offers her; Decrees are the scaling engine.",
+    "alsoFits": [],
     "warframe": {
-     "name": "",
-     "aura": "",
+     "name": "Wisp Prime",
+     "aura": "Corrosive Projection",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Blind Rage",
+      "Transient Fortitude",
+      "Umbral Intensify",
+      "Primed Continuity",
+      "Primed Flow",
+      "Adaptation",
+      "Augur Secrets",
+      "Streamline"
      ],
-     "exilus": "",
+     "exilus": "Power Drift",
      "arcanes": [
-      "",
-      ""
+      "Molt Augmented",
+      "Arcane Energize"
      ],
-     "helminth": "",
+     "helminth": "Roar over Sol Gate",
      "shards": [
-      "",
-      "",
-      "",
-      "",
-      ""
+      {
+       "color": "Crimson",
+       "tau": true,
+       "bonus": "ability_strength"
+      },
+      {
+       "color": "Crimson",
+       "tau": true,
+       "bonus": "ability_strength"
+      },
+      {
+       "color": "Crimson",
+       "tau": true,
+       "bonus": "ability_strength"
+      },
+      {
+       "color": "Crimson",
+       "tau": true,
+       "bonus": "ability_strength"
+      },
+      {
+       "color": "Crimson",
+       "tau": true,
+       "bonus": "ability_strength"
+      }
      ],
-     "forma": "",
-     "capacity": ""
+     "forma": "4 Forma",
+     "capacity": "69 of 74"
     },
     "primary": {
-     "name": "",
+     "name": "Torid",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Galvanized Chamber",
+      "Galvanized Aptitude",
+      "Critical Delay",
+      "Vital Sense",
+      "Primed Shred",
+      "Stormbringer",
+      "Thermite Rounds",
+      "Malignant Force"
      ],
-     "exilus": "",
-     "arcane": "",
-     "incarnon": "",
+     "exilus": "Vigilante Supplies",
+     "arcane": "Primary Merciless",
+     "incarnon": "Final Fusillade, Swift Deliverance, Survivor's Edge",
      "stance": "",
-     "forma": "",
-     "capacity": ""
+     "forma": "6 Forma",
+     "capacity": "57 of 60"
     },
     "secondary": {
-     "name": "",
+     "name": "Laetum",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Hornet Strike",
+      "Galvanized Diffusion",
+      "Galvanized Shot",
+      "Lethal Torrent",
+      "Frostbite",
+      "Pistol Pestilence",
+      "Scorch",
+      "Pistol Elementalist"
      ],
-     "exilus": "",
-     "arcane": "",
-     "incarnon": "",
+     "exilus": "Lethal Momentum",
+     "arcane": "Secondary Deadhead",
+     "incarnon": "Rapid Wrath, Lethal Rearmament, Elemental Excess, Devouring Attrition",
      "stance": "",
-     "forma": "",
-     "capacity": ""
+     "forma": "4 Forma",
+     "capacity": "60 of 60"
     },
     "melee": {
-     "name": "",
+     "name": "Xoris",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Condition Overload",
+      "Blood Rush",
+      "Weeping Wounds",
+      "Organ Shatter",
+      "Voltaic Strike",
+      "Killing Blow",
+      "Primed Fury",
+      "Volatile Rebound"
      ],
-     "exilus": "",
-     "arcane": "",
+     "exilus": "Whirlwind",
+     "arcane": "Melee Influence",
      "incarnon": "",
-     "stance": "",
-     "forma": "",
-     "capacity": ""
+     "stance": "Astral Twilight",
+     "forma": "5 Forma",
+     "capacity": "69 of 70"
     },
     "companion": {
      "name": "",
      "weapon": "",
-     "mods": "",
-     "notes": ""
+     "posture": "",
+     "mods": [],
+     "weaponMods": [],
+     "notes": "Companions and gear do not enter the Circuit; the offered frame and weapons carry the run."
     },
     "operator": {
-     "school": "",
-     "nodes": "",
-     "amp": "",
-     "magus": "",
-     "ampArcanes": ""
+     "school": "Drifter",
+     "nodes": "No Focus school, amp, or Operator ability functions inside the Circuit: the Drifter hands each stage to the offered Warframe, and Decrees replace the Focus layer as the run's scaling system. Operator build not yet team-reviewed.",
+     "amp": "Not used in this mode",
+     "magus": "Not used in this mode",
+     "ampArcanes": "Not used in this mode"
     },
-    "extra": "",
-    "why": [],
-    "confidence": "",
+    "vehicles": {
+     "archwing": {
+      "name": "",
+      "mods": []
+     },
+     "archgun": {
+      "name": "",
+      "mods": []
+     },
+     "archmelee": {
+      "name": "",
+      "mods": []
+     },
+     "necramech": {
+      "name": "",
+      "mods": []
+     },
+     "kdrive": {
+      "name": "",
+      "mods": []
+     }
+    },
+    "extra": "Decree priorities. Take on sight: Vicious Barb (critical damage doubled), Majestic Strike (melee attacks hit twice), Twofold Torment (status damage doubled), Close Contagion (status spreads to nearby enemies). Next tier: Proficient Fighter, Fearsome Bonanza, Nourishing Terror, Greedy Heal, Envious Economy and Bounce Back, Critical Frost. Sweep the 3 Decree Fragments inside every stage: the extra Decree per stage is the difference between a run that stalls at stage 8 and one that reaches tier 10. When the squad's kill time visibly doubles between stages, extract at the stage vote and reroll the Cave offerings rather than feeding a failing run.",
+    "why": [
+     "The Circuit does not let you bring a loadout: Teshin's Cave offers a randomized selection of frames and weapons each Spiral, owned items use your own saved configurations, and unowned items arrive with default loaner builds. The maps below are the owned configuration to take whenever it is offered.",
+     "Reservoirs answer every stage type at once: Vitality Motes sustain the squad and can be plucked by Defense targets that enter their range, Haste Motes multiply the fire rate of whatever weapon the Cave provided, and Shock Motes stun-lock the approach lanes.",
+     "Breach Surge is the level-scaling answer: its sparks deal a Strength-scaled multiple of the damage that triggered them (6.74x derived at build Strength, 8.24x with shards), so the loop multiplies incoming damage instead of adding flat damage that enemy Health outgrows.",
+     "Wil-O-Wisp's teleport grants 3 seconds of total invulnerability at any enemy level, and Roar over Sol Gate turns the kit into a squad weapon buff, because Sol Gate's flat beam damage is the one part of the kit level scaling kills.",
+     "Pick ladder when Wisp Prime is not offered: Octavia Prime (scaling Mallet damage and team invisibility), Saryn Prime, Revenant Prime, Khora Prime for Defense and Excavation cycles, then Mesa Prime. A strong frame with a loaner weapon outranks a weak frame with a strong weapon, because Decrees multiply the frame's kit all run."
+    ],
+    "confidence": "Checked against the game data export and the wiki.",
     "test": ""
    }
   },
@@ -3761,28 +4233,29 @@
     "Operator required"
    ],
    "build": {
-    "status": "pending",
-    "pendingMessage": "Not yet team-reviewed",
+    "status": "Not yet team-reviewed",
+    "held": false,
     "role": "Exolizer purge and Thrax clear.",
+    "alsoFits": [],
     "warframe": {
-     "name": "",
-     "aura": "",
+     "name": "Revenant",
+     "aura": "Corrosive Projection",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Blind Rage",
+      "Umbral Intensify",
+      "Umbral Vitality",
+      "Transient Fortitude",
+      "Primed Continuity",
+      "Flow",
+      "Augur Secrets",
+      "Mesmer Shield"
      ],
-     "exilus": "",
+     "exilus": "Power Drift",
      "arcanes": [
-      "",
-      ""
+      "Molt Augmented",
+      "Arcane Energize"
      ],
-     "helminth": "",
+     "helminth": "Roar over Danse Macabre",
      "shards": [
       "",
       "",
@@ -3790,82 +4263,152 @@
       "",
       ""
      ],
-     "forma": "",
-     "capacity": ""
+     "forma": "4 Forma (2 Umbra)",
+     "capacity": "73 of 74"
     },
     "primary": {
-     "name": "",
+     "name": "Torid",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Galvanized Chamber",
+      "Galvanized Aptitude",
+      "Critical Delay",
+      "Vital Sense",
+      "Primed Shred",
+      "Stormbringer",
+      "Thermite Rounds",
+      "Malignant Force"
      ],
-     "exilus": "",
-     "arcane": "",
+     "exilus": "Vigilante Supplies",
+     "arcane": "Primary Merciless",
      "incarnon": "",
      "stance": "",
-     "forma": "",
-     "capacity": ""
+     "forma": "6 Forma",
+     "capacity": "57 of 60"
     },
     "secondary": {
-     "name": "",
+     "name": "Laetum",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Hornet Strike",
+      "Galvanized Diffusion",
+      "Galvanized Shot",
+      "Lethal Torrent",
+      "Scorch",
+      "Jolt",
+      "Frostbite",
+      "Pistol Elementalist"
      ],
-     "exilus": "",
-     "arcane": "",
+     "exilus": "Lethal Momentum",
+     "arcane": "Secondary Deadhead",
      "incarnon": "",
      "stance": "",
-     "forma": "",
-     "capacity": ""
+     "forma": "4 Forma",
+     "capacity": "60 of 60"
     },
     "melee": {
-     "name": "",
+     "name": "Xoris",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Condition Overload",
+      "Blood Rush",
+      "Weeping Wounds",
+      "Organ Shatter",
+      "Voltaic Strike",
+      "Killing Blow",
+      "Primed Fury",
+      "Volatile Rebound"
      ],
-     "exilus": "",
-     "arcane": "",
+     "exilus": "Whirlwind",
+     "arcane": "Melee Influence",
      "incarnon": "",
-     "stance": "",
-     "forma": "",
-     "capacity": ""
+     "stance": "Astral Twilight",
+     "forma": "5 Forma",
+     "capacity": "69 of 70"
     },
     "companion": {
-     "name": "",
-     "weapon": "",
-     "mods": "",
-     "notes": ""
+     "name": "Panzer Vulpaphyla",
+     "weapon": "Panzer Claws",
+     "posture": "Assassin Posture",
+     "mods": [
+      "Viral Quills",
+      "Panzer Devolution",
+      "Fetch",
+      "Link Vitality",
+      "Link Fiber",
+      "Tenacious Bond",
+      "Loyal Companion",
+      "Medi-Pet Kit",
+      "Duplex Bond",
+      "Synth Deconstruct"
+     ],
+     "weaponMods": [
+      "Bite",
+      "Precision Conditioning",
+      "Shocking Claws",
+      "Cull the Weak",
+      "Bloodthirst",
+      "Flame Gland",
+      "Shock Collar",
+      ""
+     ],
+     "notes": "",
+     "weaponForma": "1 Forma",
+     "weaponCapacity": "0 of 60"
     },
     "operator": {
      "school": "Madurai, all nodes",
      "nodes": "Waybound Last Gasp and Vengeance (Unairu) and Enduring Tides (Vazarin), unbound and active. Thrax turn spectral when their bodies fall and only Void damage finishes them, so the Operator is a damage role here, not a utility: Void Strike (up to +1000% damage for 8s, 40s cooldown) is the burst window for spectral Thrax and for holding an Exolizer under pressure. Operator build not yet team-reviewed.",
      "amp": "747 (Klamora Prism, Phahd Scaffold, Certus Brace)",
      "magus": "Magus Elevate and Magus Lockdown",
-     "ampArcanes": "Eternal Eradicate and Eternal Onslaught — Void Strike triggers both at once, and both drop from the Thrax and Void Angels in this mode family."
+     "ampArcanes": "Eternal Eradicate and Eternal Onslaught \u2014 Void Strike triggers both at once, and both drop from the Thrax and Void Angels in this mode family."
+    },
+    "vehicles": {
+     "archwing": {
+      "name": "Amesha",
+      "mods": [
+       "Hyperion Thrusters",
+       "Primed Morphic Transformer",
+       "Efficient Transferral",
+       "Energy Amplifier",
+       "System Reroute",
+       "Auxiliary Power",
+       "Argon Plating",
+       "Superior Defenses"
+      ]
+     },
+     "archgun": {
+      "name": "Mausolon",
+      "mods": [
+       "Automatic Trigger",
+       "Dual Rounds",
+       "Rubedo-Lined Barrel",
+       "Venomous Clip",
+       "Polar Magazine",
+       "Ammo Chain",
+       "Critical Focus",
+       "Sabot Rounds"
+      ]
+     },
+     "archmelee": {
+      "name": "",
+      "mods": []
+     },
+     "necramech": {
+      "name": "",
+      "mods": []
+     },
+     "kdrive": {
+      "name": "",
+      "mods": []
+     }
     },
     "extra": "",
-    "why": [],
-    "confidence": "",
+    "why": [
+     "Mesmer Skin is the core of the mode: its charges block hits outright while Revenant stands at an Exolizer purging it, and Mesmer Shield in this build shares charges with allies and raises their count, so the purge is not interrupted by the Orokin and Thrax fire converging on the console.",
+     "Ability Strength is stacked (Blind Rage, Umbral Intensify, Transient Fortitude, Augur Secrets, Molt Augmented) because Mesmer Skin charges and Roar both scale with it: more charges per cast means fewer recasts mid-purge, and Roar, subsumed over Danse Macabre, multiplies the weapon damage used to strip Thrax Centurion Overguard between purges.",
+     "Thrax Centurions turn spectral when their bodies fall and only Void damage finishes them, so the frame's job is to break Overguard fast and hand over to the Operator: Enthrall and Reave keep the area around an Exolizer occupied and off the Operator while the spectral form is burned down.",
+     "Primed Continuity stretches both Mesmer Skin uptime per cast cycle and Roar's duration, which matters as the cascade scales and Exolizers spread further apart; Flow and Arcane Energize keep the pool deep enough that repeated transfers between frame and Operator never stall on an empty reserve.",
+     "Torid and Laetum handle the possessed crowds pressing each Exolizer, and Xoris throws clear a lane when moving between Exolizers, while the Panzer Vulpaphyla spreads Viral with Viral Quills so the Thrax and Orokin at the next console die faster on arrival."
+    ],
+    "confidence": "Checked against the game data export and the wiki.",
     "test": ""
    }
   },
@@ -3880,26 +4423,27 @@
     "Operator useful"
    ],
    "build": {
-    "status": "pending",
-    "pendingMessage": "Not yet team-reviewed",
+    "status": "Not yet team-reviewed",
+    "held": false,
     "role": "Vitoplast collection and Thrax clear.",
+    "alsoFits": [],
     "warframe": {
-     "name": "",
-     "aura": "",
+     "name": "Titania Prime",
+     "aura": "Growing Power",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Blind Rage",
+      "Umbral Intensify",
+      "Primed Continuity",
+      "Narrow Minded",
+      "Fleeting Expertise",
+      "Razorwing Blitz",
+      "Primed Flow",
+      "Equilibrium"
      ],
-     "exilus": "",
+     "exilus": "Power Drift",
      "arcanes": [
-      "",
-      ""
+      "Arcane Energize",
+      "Molt Augmented"
      ],
      "helminth": "",
      "shards": [
@@ -3909,82 +4453,152 @@
       "",
       ""
      ],
-     "forma": "",
-     "capacity": ""
+     "forma": "3 Forma (1 Umbra)",
+     "capacity": "69 of 74"
     },
     "primary": {
-     "name": "",
+     "name": "Torid",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Galvanized Chamber",
+      "Galvanized Aptitude",
+      "Critical Delay",
+      "Vital Sense",
+      "Primed Shred",
+      "Stormbringer",
+      "Thermite Rounds",
+      "Malignant Force"
      ],
-     "exilus": "",
-     "arcane": "",
+     "exilus": "Vigilante Supplies",
+     "arcane": "Primary Merciless",
      "incarnon": "",
      "stance": "",
-     "forma": "",
-     "capacity": ""
+     "forma": "6 Forma",
+     "capacity": "57 of 60"
     },
     "secondary": {
-     "name": "",
+     "name": "Laetum",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Hornet Strike",
+      "Galvanized Diffusion",
+      "Galvanized Shot",
+      "Lethal Torrent",
+      "Scorch",
+      "Jolt",
+      "Frostbite",
+      "Pistol Elementalist"
      ],
-     "exilus": "",
-     "arcane": "",
+     "exilus": "Lethal Momentum",
+     "arcane": "Secondary Deadhead",
      "incarnon": "",
      "stance": "",
-     "forma": "",
-     "capacity": ""
+     "forma": "4 Forma",
+     "capacity": "60 of 60"
     },
     "melee": {
-     "name": "",
+     "name": "Xoris",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Condition Overload",
+      "Blood Rush",
+      "Weeping Wounds",
+      "Organ Shatter",
+      "Voltaic Strike",
+      "Killing Blow",
+      "Primed Fury",
+      "Volatile Rebound"
      ],
-     "exilus": "",
-     "arcane": "",
+     "exilus": "Whirlwind",
+     "arcane": "Melee Influence",
      "incarnon": "",
-     "stance": "",
-     "forma": "",
-     "capacity": ""
+     "stance": "Astral Twilight",
+     "forma": "5 Forma",
+     "capacity": "69 of 70"
     },
     "companion": {
-     "name": "",
-     "weapon": "",
-     "mods": "",
-     "notes": ""
+     "name": "Panzer Vulpaphyla",
+     "weapon": "Panzer Claws",
+     "posture": "Assassin Posture",
+     "mods": [
+      "Viral Quills",
+      "Panzer Devolution",
+      "Fetch",
+      "Link Vitality",
+      "Link Fiber",
+      "Tenacious Bond",
+      "Loyal Companion",
+      "Medi-Pet Kit",
+      "Duplex Bond",
+      "Synth Deconstruct"
+     ],
+     "weaponMods": [
+      "Bite",
+      "Precision Conditioning",
+      "Shocking Claws",
+      "Cull the Weak",
+      "Bloodthirst",
+      "Flame Gland",
+      "Shock Collar",
+      ""
+     ],
+     "notes": "",
+     "weaponForma": "1 Forma",
+     "weaponCapacity": "0 of 60"
     },
     "operator": {
-     "school": "",
-     "nodes": "",
-     "amp": "",
-     "magus": "",
-     "ampArcanes": ""
+     "school": "Zenurik",
+     "nodes": "Wellspring and Hardened Wellspring (Zenurik) for energy recovery the Skittergirl cannot fully deny, with Waybound Enduring Tides (Vazarin) and Last Gasp (Unairu) unbound and active for the Thrax phases. Operator build not yet team-reviewed.",
+     "amp": "747 (Klamora Prism, Phahd Scaffold, Certus Brace)",
+     "magus": "Magus Elevate and Magus Lockdown",
+     "ampArcanes": "Eternal Eradicate and Eternal Onslaught \u2014 sustained amp fire for the spectral Thrax that spawn after every third Rupture is sealed."
+    },
+    "vehicles": {
+     "archwing": {
+      "name": "Amesha",
+      "mods": [
+       "Hyperion Thrusters",
+       "Primed Morphic Transformer",
+       "Efficient Transferral",
+       "Energy Amplifier",
+       "System Reroute",
+       "Auxiliary Power",
+       "Argon Plating",
+       "Superior Defenses"
+      ]
+     },
+     "archgun": {
+      "name": "Mausolon",
+      "mods": [
+       "Automatic Trigger",
+       "Dual Rounds",
+       "Rubedo-Lined Barrel",
+       "Venomous Clip",
+       "Polar Magazine",
+       "Ammo Chain",
+       "Critical Focus",
+       "Sabot Rounds"
+      ]
+     },
+     "archmelee": {
+      "name": "",
+      "mods": []
+     },
+     "necramech": {
+      "name": "",
+      "mods": []
+     },
+     "kdrive": {
+      "name": "",
+      "mods": []
+     }
     },
     "extra": "",
-    "why": [],
-    "confidence": "",
+    "why": [
+     "Razorwing is the collection engine: Titania flies the Vitoplast route directly, ignoring the tile's floor pathing and vertical gaps, and Razorwing Blitz in this build stacks flight and fire-rate speed with each ability cast, so each Rupture round is filled and sealed faster than a ground frame can run it.",
+     "The drone collects Vitoplast into the Ruptures, so the frame does not need to stand on the objective: Lantern draws the Orokin and Thrax that gather at a Rupture onto one tethered target, and Spellbind holds groups in place and strips status effects, keeping the drone's collection area clear while Titania keeps moving.",
+     "Thrax spawn after 3 Ruptures are sealed: Dex Pixia, fed by this build's high Ability Strength and Growing Power, plus the Torid for clustered spawns, clear them before the next collection round, and the Operator amp is ready for any spectral form that outlives its body.",
+     "Skittergirl can steal energy, and this build is priced for it: Fleeting Expertise cuts Razorwing and cast costs, Equilibrium converts health orbs into energy, Primed Flow holds a deep reserve, and Arcane Energize tops it up, so one steal does not ground the Razorwing loop.",
+     "Narrow Minded and Primed Continuity keep Razorwing and Tribute buffs running across long collection legs, while the Panzer Vulpaphyla's Fetch draws nearby pickups and energy orbs in without breaking flight lines."
+    ],
+    "confidence": "Checked against the game data export and the wiki.",
     "test": ""
    }
   },
@@ -3999,26 +4613,27 @@
     "Objective defense"
    ],
    "build": {
-    "status": "pending",
-    "pendingMessage": "Not yet team-reviewed",
+    "status": "Not yet team-reviewed",
+    "held": false,
     "role": "Exodamper and Relic defense.",
+    "alsoFits": [],
     "warframe": {
-     "name": "",
-     "aura": "",
+     "name": "Gara Prime",
+     "aura": "Corrosive Projection",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Blind Rage",
+      "Transient Fortitude",
+      "Primed Continuity",
+      "Primed Flow",
+      "Stretch",
+      "Adaptation",
+      "Rolling Guard",
+      "Augur Secrets"
      ],
-     "exilus": "",
+     "exilus": "Power Drift",
      "arcanes": [
-      "",
-      ""
+      "Molt Augmented",
+      "Arcane Energize"
      ],
      "helminth": "",
      "shards": [
@@ -4028,82 +4643,152 @@
       "",
       ""
      ],
-     "forma": "",
-     "capacity": ""
+     "forma": "5 Forma",
+     "capacity": "60 of 65"
     },
     "primary": {
-     "name": "",
+     "name": "Torid",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Galvanized Chamber",
+      "Galvanized Aptitude",
+      "Critical Delay",
+      "Vital Sense",
+      "Primed Shred",
+      "Stormbringer",
+      "Thermite Rounds",
+      "Malignant Force"
      ],
-     "exilus": "",
-     "arcane": "",
+     "exilus": "Vigilante Supplies",
+     "arcane": "Primary Merciless",
      "incarnon": "",
      "stance": "",
-     "forma": "",
-     "capacity": ""
+     "forma": "6 Forma",
+     "capacity": "57 of 60"
     },
     "secondary": {
-     "name": "",
+     "name": "Laetum",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Hornet Strike",
+      "Galvanized Diffusion",
+      "Galvanized Shot",
+      "Lethal Torrent",
+      "Scorch",
+      "Jolt",
+      "Frostbite",
+      "Pistol Elementalist"
      ],
-     "exilus": "",
-     "arcane": "",
+     "exilus": "Lethal Momentum",
+     "arcane": "Secondary Deadhead",
      "incarnon": "",
      "stance": "",
-     "forma": "",
-     "capacity": ""
+     "forma": "4 Forma",
+     "capacity": "60 of 60"
     },
     "melee": {
-     "name": "",
+     "name": "Xoris",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Condition Overload",
+      "Blood Rush",
+      "Weeping Wounds",
+      "Organ Shatter",
+      "Voltaic Strike",
+      "Killing Blow",
+      "Primed Fury",
+      "Volatile Rebound"
      ],
-     "exilus": "",
-     "arcane": "",
+     "exilus": "Whirlwind",
+     "arcane": "Melee Influence",
      "incarnon": "",
-     "stance": "",
-     "forma": "",
-     "capacity": ""
+     "stance": "Astral Twilight",
+     "forma": "5 Forma",
+     "capacity": "69 of 70"
     },
     "companion": {
-     "name": "",
-     "weapon": "",
-     "mods": "",
-     "notes": ""
+     "name": "Panzer Vulpaphyla",
+     "weapon": "Panzer Claws",
+     "posture": "Assassin Posture",
+     "mods": [
+      "Viral Quills",
+      "Panzer Devolution",
+      "Fetch",
+      "Link Vitality",
+      "Link Fiber",
+      "Tenacious Bond",
+      "Loyal Companion",
+      "Medi-Pet Kit",
+      "Duplex Bond",
+      "Synth Deconstruct"
+     ],
+     "weaponMods": [
+      "Bite",
+      "Precision Conditioning",
+      "Shocking Claws",
+      "Cull the Weak",
+      "Bloodthirst",
+      "Flame Gland",
+      "Shock Collar",
+      ""
+     ],
+     "notes": "",
+     "weaponForma": "1 Forma",
+     "weaponCapacity": "0 of 60"
     },
     "operator": {
-     "school": "",
-     "nodes": "",
-     "amp": "",
-     "magus": "",
-     "ampArcanes": ""
+     "school": "Vazarin",
+     "nodes": "Protective Sling and Mending Soul (Vazarin) to restore the Exodampers and the Eternal Relic and to revive without leaving a post, with Waybound Last Gasp (Unairu) and Enduring Tides (Vazarin) unbound and active for the Void Angel phase. Operator build not yet team-reviewed.",
+     "amp": "747 (Klamora Prism, Phahd Scaffold, Certus Brace)",
+     "magus": "Magus Elevate and Magus Repair",
+     "ampArcanes": "Eternal Eradicate and Eternal Onslaught \u2014 amp burst for the Void Angel that attacks the Eternal Relic at the end of each round."
+    },
+    "vehicles": {
+     "archwing": {
+      "name": "Amesha",
+      "mods": [
+       "Hyperion Thrusters",
+       "Primed Morphic Transformer",
+       "Efficient Transferral",
+       "Energy Amplifier",
+       "System Reroute",
+       "Auxiliary Power",
+       "Argon Plating",
+       "Superior Defenses"
+      ]
+     },
+     "archgun": {
+      "name": "Mausolon",
+      "mods": [
+       "Automatic Trigger",
+       "Dual Rounds",
+       "Rubedo-Lined Barrel",
+       "Venomous Clip",
+       "Polar Magazine",
+       "Ammo Chain",
+       "Critical Focus",
+       "Sabot Rounds"
+      ]
+     },
+     "archmelee": {
+      "name": "",
+      "mods": []
+     },
+     "necramech": {
+      "name": "",
+      "mods": []
+     },
+     "kdrive": {
+      "name": "",
+      "mods": []
+     }
     },
     "extra": "",
-    "why": [],
-    "confidence": "",
+    "why": [
+     "Mass Vitrify is a physical wall around an Exodamper: enemies cannot shoot or walk through the glass, and refreshing Splinter Storm by shattering the wall with Shattered Lash turns every rebuild of the wall into a damage stack, so the post defends itself harder the longer a round runs.",
+     "Splinter Storm gives 90% damage reduction at this build's Ability Strength and can be kept on Gara while she moves between the two Exodampers of a round; Adaptation and Rolling Guard cover the gaps when a Thrax or an Exodamper swap forces her out of position.",
+     "Argozene drops from kills around the posts and buys the Armament turrets: Splinter Storm's aura kills enemies as they close on a walled Exodamper, which funds turrets without Gara leaving the post to farm, and the turrets then hold one post while she covers the other.",
+     "When the Void Angel comes for the Eternal Relic, the glass wall and a fresh Splinter Storm stay up on the Relic while the Operator and the Laetum and Torid maps work the Angel down, so the defense does not drop during the one fight that pulls everyone off the objective.",
+     "Corrosive Projection strips part of the Orokin and Thrax armor at every post, and Stretch widens both Mass Vitrify and Splinter Storm so one wall covers an Exodamper and its approach lane instead of only the console itself."
+    ],
+    "confidence": "Checked against the game data export and the wiki.",
     "test": ""
    }
   },
@@ -4118,28 +4803,29 @@
     "Endless"
    ],
    "build": {
-    "status": "pending",
-    "pendingMessage": "Not yet team-reviewed",
+    "status": "Not yet team-reviewed",
+    "held": false,
     "role": "Demolyst burst and conduit defense.",
+    "alsoFits": [],
     "warframe": {
-     "name": "",
-     "aura": "",
+     "name": "Mesa Prime",
+     "aura": "Growing Power",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Blind Rage",
+      "Transient Fortitude",
+      "Primed Continuity",
+      "Primed Flow",
+      "Fleeting Expertise",
+      "Umbral Intensify",
+      "Narrow Minded",
+      "Augur Secrets"
      ],
-     "exilus": "",
+     "exilus": "Mesa's Waltz",
      "arcanes": [
-      "",
-      ""
+      "Molt Augmented",
+      "Arcane Energize"
      ],
-     "helminth": "",
+     "helminth": "Roar over Ballistic Battery",
      "shards": [
       "",
       "",
@@ -4147,82 +4833,151 @@
       "",
       ""
      ],
-     "forma": "",
-     "capacity": ""
+     "forma": "3 Forma",
+     "capacity": "73 of 74"
     },
     "primary": {
-     "name": "",
+     "name": "Rubico Prime",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Serration",
+      "Galvanized Chamber",
+      "Critical Delay",
+      "Vital Sense",
+      "Hammer Shot",
+      "Stormbringer",
+      "Hellfire",
+      "Primed Shred"
      ],
-     "exilus": "",
-     "arcane": "",
+     "exilus": "Vigilante Supplies",
+     "arcane": "Primary Deadhead",
      "incarnon": "",
      "stance": "",
-     "forma": "",
-     "capacity": ""
+     "forma": "8 Forma",
+     "capacity": "60 of 60"
     },
     "secondary": {
-     "name": "",
+     "name": "Laetum",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Hornet Strike",
+      "Galvanized Diffusion",
+      "Galvanized Shot",
+      "Lethal Torrent",
+      "Scorch",
+      "Jolt",
+      "Frostbite",
+      "Pistol Elementalist"
      ],
-     "exilus": "",
-     "arcane": "",
+     "exilus": "Lethal Momentum",
+     "arcane": "Secondary Deadhead",
      "incarnon": "",
      "stance": "",
-     "forma": "",
-     "capacity": ""
+     "forma": "4 Forma",
+     "capacity": "60 of 60"
     },
     "melee": {
-     "name": "",
+     "name": "Xoris",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Condition Overload",
+      "Blood Rush",
+      "Weeping Wounds",
+      "Organ Shatter",
+      "Voltaic Strike",
+      "Killing Blow",
+      "Primed Fury",
+      "Volatile Rebound"
      ],
-     "exilus": "",
-     "arcane": "",
+     "exilus": "Whirlwind",
+     "arcane": "Melee Influence",
      "incarnon": "",
-     "stance": "",
-     "forma": "",
-     "capacity": ""
+     "stance": "Astral Twilight",
+     "forma": "5 Forma",
+     "capacity": "69 of 70"
     },
     "companion": {
-     "name": "",
-     "weapon": "",
-     "mods": "",
-     "notes": ""
+     "name": "Panzer Vulpaphyla",
+     "weapon": "Panzer Claws",
+     "posture": "Assassin Posture",
+     "mods": [
+      "Viral Quills",
+      "Panzer Devolution",
+      "Fetch",
+      "Link Vitality",
+      "Link Fiber",
+      "Tenacious Bond",
+      "Loyal Companion",
+      "Medi-Pet Kit",
+      "Duplex Bond",
+      "Synth Deconstruct"
+     ],
+     "weaponMods": [
+      "Bite",
+      "Precision Conditioning",
+      "Shocking Claws",
+      "Cull the Weak",
+      "Bloodthirst",
+      "Flame Gland",
+      "Shock Collar",
+      ""
+     ],
+     "notes": "",
+     "weaponForma": "1 Forma",
+     "weaponCapacity": "0 of 60"
     },
     "operator": {
-     "school": "",
-     "nodes": "",
-     "amp": "",
-     "magus": "",
-     "ampArcanes": ""
+     "school": "Madurai",
+     "nodes": "Void Strike (Madurai) is held for the Demolyst burst window, with Waybound Last Gasp (Unairu) as the self-revive and Enduring Tides (Vazarin) for Operator health through endless rounds. Operator build not yet team-reviewed.",
+     "amp": "747 (Klamora Prism, Phahd Scaffold, Certus Brace)",
+     "magus": "Magus Elevate and Magus Repair",
+     "ampArcanes": "Virtuos Shadow and Eternal Eradicate"
+    },
+    "vehicles": {
+     "archwing": {
+      "name": "Amesha",
+      "mods": [
+       "Hyperion Thrusters",
+       "Primed Morphic Transformer",
+       "Efficient Transferral",
+       "Energy Amplifier",
+       "System Reroute",
+       "Auxiliary Power",
+       "Argon Plating",
+       "Superior Defenses"
+      ]
+     },
+     "archgun": {
+      "name": "Mausolon",
+      "mods": [
+       "Automatic Trigger",
+       "Dual Rounds",
+       "Rubedo-Lined Barrel",
+       "Venomous Clip",
+       "Polar Magazine",
+       "Ammo Chain",
+       "Critical Focus",
+       "Sabot Rounds"
+      ]
+     },
+     "archmelee": {
+      "name": "",
+      "mods": []
+     },
+     "necramech": {
+      "name": "",
+      "mods": []
+     },
+     "kdrive": {
+      "name": "",
+      "mods": []
+     }
     },
     "extra": "",
-    "why": [],
-    "confidence": "",
+    "why": [
+     "Rubico Prime is the Demolyst gun: a high-critical precision rifle that puts burst into the Demolyst in the short run between its spawn cue and the Conduit, without depending on an ability staying up.",
+     "Peacemaker with Mesa's Waltz clears the escort groups crowding a Conduit while Mesa stays mobile, and Roar over Ballistic Battery raises both Regulator and Rubico damage in the same burst window.",
+     "Shatter Shield turns aside ranged fire while Mesa is exposed at a Conduit, and Shooting Gallery jams nearby weapons and blinds enemies that close in during a defense.",
+     "The strength and efficiency mix in this config (Blind Rage, Transient Fortitude, Fleeting Expertise, Arcane Energize) keeps Peacemaker affordable across endless rounds, where conduit keys and Demolysts keep coming at rising levels."
+    ],
+    "confidence": "Checked against the game data export and the wiki.",
     "test": ""
    }
   },
@@ -4237,28 +4992,29 @@
     "Endless"
    ],
    "build": {
-    "status": "pending",
-    "pendingMessage": "Not yet team-reviewed",
+    "status": "Not yet team-reviewed",
+    "held": false,
     "role": "Life-support endurance, including Conjunction Survival.",
+    "alsoFits": [],
     "warframe": {
-     "name": "",
-     "aura": "",
+     "name": "Nekros Prime",
+     "aura": "Corrosive Projection",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Blind Rage",
+      "Umbral Intensify",
+      "Umbral Vitality",
+      "Primed Continuity",
+      "Primed Flow",
+      "Shield Of Shadows",
+      "Despoil",
+      "Stretch"
      ],
-     "exilus": "",
+     "exilus": "Power Drift",
      "arcanes": [
-      "",
-      ""
+      "Molt Augmented",
+      "Arcane Guardian"
      ],
-     "helminth": "",
+     "helminth": "Roar over Soul Punch",
      "shards": [
       "",
       "",
@@ -4266,82 +5022,152 @@
       "",
       ""
      ],
-     "forma": "",
-     "capacity": ""
+     "forma": "5 Forma (2 Umbra)",
+     "capacity": "66 of 67"
     },
     "primary": {
-     "name": "",
+     "name": "Torid",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Galvanized Chamber",
+      "Galvanized Aptitude",
+      "Critical Delay",
+      "Vital Sense",
+      "Primed Shred",
+      "Stormbringer",
+      "Thermite Rounds",
+      "Malignant Force"
      ],
-     "exilus": "",
-     "arcane": "",
+     "exilus": "Vigilante Supplies",
+     "arcane": "Primary Merciless",
      "incarnon": "",
      "stance": "",
-     "forma": "",
-     "capacity": ""
+     "forma": "6 Forma",
+     "capacity": "57 of 60"
     },
     "secondary": {
-     "name": "",
+     "name": "Laetum",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Hornet Strike",
+      "Galvanized Diffusion",
+      "Galvanized Shot",
+      "Lethal Torrent",
+      "Scorch",
+      "Jolt",
+      "Frostbite",
+      "Pistol Elementalist"
      ],
-     "exilus": "",
-     "arcane": "",
+     "exilus": "Lethal Momentum",
+     "arcane": "Secondary Deadhead",
      "incarnon": "",
      "stance": "",
-     "forma": "",
-     "capacity": ""
+     "forma": "4 Forma",
+     "capacity": "60 of 60"
     },
     "melee": {
-     "name": "",
+     "name": "Xoris",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Condition Overload",
+      "Blood Rush",
+      "Weeping Wounds",
+      "Organ Shatter",
+      "Voltaic Strike",
+      "Killing Blow",
+      "Primed Fury",
+      "Volatile Rebound"
      ],
-     "exilus": "",
-     "arcane": "",
+     "exilus": "Whirlwind",
+     "arcane": "Melee Influence",
      "incarnon": "",
-     "stance": "",
-     "forma": "",
-     "capacity": ""
+     "stance": "Astral Twilight",
+     "forma": "5 Forma",
+     "capacity": "69 of 70"
     },
     "companion": {
-     "name": "",
-     "weapon": "",
-     "mods": "",
-     "notes": ""
+     "name": "Panzer Vulpaphyla",
+     "weapon": "Panzer Claws",
+     "posture": "Assassin Posture",
+     "mods": [
+      "Viral Quills",
+      "Panzer Devolution",
+      "Fetch",
+      "Link Vitality",
+      "Link Fiber",
+      "Tenacious Bond",
+      "Loyal Companion",
+      "Medi-Pet Kit",
+      "Duplex Bond",
+      "Synth Deconstruct"
+     ],
+     "weaponMods": [
+      "Bite",
+      "Precision Conditioning",
+      "Shocking Claws",
+      "Cull the Weak",
+      "Bloodthirst",
+      "Flame Gland",
+      "Shock Collar",
+      ""
+     ],
+     "notes": "",
+     "weaponForma": "1 Forma",
+     "weaponCapacity": "0 of 60"
     },
     "operator": {
-     "school": "",
-     "nodes": "",
-     "amp": "",
-     "magus": "",
-     "ampArcanes": ""
+     "school": "Zenurik",
+     "nodes": "Wellspring and Inner Might (Zenurik) support the energy side while Despoil pays health for Desecrate, with Waybound Last Gasp (Unairu) as the self-revive and Enduring Tides (Vazarin) for Operator health on long runs. Operator build not yet team-reviewed.",
+     "amp": "747 (Klamora Prism, Phahd Scaffold, Certus Brace)",
+     "magus": "Magus Elevate and Magus Repair",
+     "ampArcanes": "Virtuos Shadow and Eternal Eradicate"
+    },
+    "vehicles": {
+     "archwing": {
+      "name": "Amesha",
+      "mods": [
+       "Hyperion Thrusters",
+       "Primed Morphic Transformer",
+       "Efficient Transferral",
+       "Energy Amplifier",
+       "System Reroute",
+       "Auxiliary Power",
+       "Argon Plating",
+       "Superior Defenses"
+      ]
+     },
+     "archgun": {
+      "name": "Mausolon",
+      "mods": [
+       "Automatic Trigger",
+       "Dual Rounds",
+       "Rubedo-Lined Barrel",
+       "Venomous Clip",
+       "Polar Magazine",
+       "Ammo Chain",
+       "Critical Focus",
+       "Sabot Rounds"
+      ]
+     },
+     "archmelee": {
+      "name": "",
+      "mods": []
+     },
+     "necramech": {
+      "name": "",
+      "mods": []
+     },
+     "kdrive": {
+      "name": "",
+      "mods": []
+     }
     },
     "extra": "",
-    "why": [],
-    "confidence": "",
+    "why": [
+     "Desecrate with Despoil rerolls enemy corpses for extra drops, including the life support modules Survival runs on, and pays for it in health that the extra health orbs and Umbral Vitality help cover.",
+     "Shadows of the Dead raises a raised army from kills that draws fire away from the squad, and Shield Of Shadows links those shadows to Nekros for damage reduction that grows with the number of shadows standing.",
+     "Terrify strips armor and drives enemies back when a position is overrun, buying the seconds needed to reach a life support capsule or revive a teammate.",
+     "Conjunction Survival on Lua adds the Lone Guardian field (+100% Ability Strength and +50% Casting Speed), which strengthens Desecrate's army and Terrify at Yuvarium and Circulus with no change to this loadout.",
+     "Torid and Xoris clear dense spawns fast enough to keep the kill pace, and therefore the life support drop rate, ahead of the draining timer in long endless runs."
+    ],
+    "confidence": "Checked against the game data export and the wiki.",
     "test": ""
    }
   },
@@ -4354,28 +5180,29 @@
    "summary": "Standard mission types. Several can share a general loadout. Spy, objective defense, and some assassinations may still need their own cards once they are team-reviewed.",
    "flags": [],
    "build": {
-    "status": "pending",
-    "pendingMessage": "Not yet team-reviewed",
+    "status": "Not yet team-reviewed",
+    "held": false,
     "role": "Shared fast or general star-chart loadout.",
+    "alsoFits": [],
     "warframe": {
-     "name": "",
-     "aura": "",
+     "name": "Wisp Prime",
+     "aura": "Corrosive Projection",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Blind Rage",
+      "Umbral Intensify",
+      "Umbral Vitality",
+      "Primed Continuity",
+      "Primed Flow",
+      "Stretch",
+      "Rolling Guard",
+      "Augur Secrets"
      ],
-     "exilus": "",
+     "exilus": "Fused Reservoir",
      "arcanes": [
-      "",
-      ""
+      "Arcane Energize",
+      "Molt Augmented"
      ],
-     "helminth": "",
+     "helminth": "Helminth over Sol Gate",
      "shards": [
       "",
       "",
@@ -4383,82 +5210,152 @@
       "",
       ""
      ],
-     "forma": "",
-     "capacity": ""
+     "forma": "3 Forma (2 Umbra)",
+     "capacity": "69 of 74"
     },
     "primary": {
-     "name": "",
+     "name": "Torid",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Galvanized Chamber",
+      "Galvanized Aptitude",
+      "Critical Delay",
+      "Vital Sense",
+      "Primed Shred",
+      "Stormbringer",
+      "Thermite Rounds",
+      "Malignant Force"
      ],
-     "exilus": "",
-     "arcane": "",
+     "exilus": "Vigilante Supplies",
+     "arcane": "Primary Merciless",
      "incarnon": "",
      "stance": "",
-     "forma": "",
-     "capacity": ""
+     "forma": "6 Forma",
+     "capacity": "57 of 60"
     },
     "secondary": {
-     "name": "",
+     "name": "Laetum",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Hornet Strike",
+      "Galvanized Diffusion",
+      "Galvanized Shot",
+      "Lethal Torrent",
+      "Scorch",
+      "Jolt",
+      "Frostbite",
+      "Pistol Elementalist"
      ],
-     "exilus": "",
-     "arcane": "",
+     "exilus": "Lethal Momentum",
+     "arcane": "Secondary Deadhead",
      "incarnon": "",
      "stance": "",
-     "forma": "",
-     "capacity": ""
+     "forma": "4 Forma",
+     "capacity": "60 of 60"
     },
     "melee": {
-     "name": "",
+     "name": "Xoris",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Condition Overload",
+      "Blood Rush",
+      "Weeping Wounds",
+      "Organ Shatter",
+      "Voltaic Strike",
+      "Killing Blow",
+      "Primed Fury",
+      "Volatile Rebound"
      ],
-     "exilus": "",
-     "arcane": "",
+     "exilus": "Whirlwind",
+     "arcane": "Melee Influence",
      "incarnon": "",
-     "stance": "",
-     "forma": "",
-     "capacity": ""
+     "stance": "Astral Twilight",
+     "forma": "5 Forma",
+     "capacity": "69 of 70"
     },
     "companion": {
-     "name": "",
-     "weapon": "",
-     "mods": "",
-     "notes": ""
+     "name": "Panzer Vulpaphyla",
+     "weapon": "Panzer Claws",
+     "posture": "Assassin Posture",
+     "mods": [
+      "Viral Quills",
+      "Panzer Devolution",
+      "Fetch",
+      "Link Vitality",
+      "Link Fiber",
+      "Tenacious Bond",
+      "Loyal Companion",
+      "Medi-Pet Kit",
+      "Duplex Bond",
+      "Synth Deconstruct"
+     ],
+     "weaponMods": [
+      "Bite",
+      "Precision Conditioning",
+      "Shocking Claws",
+      "Cull the Weak",
+      "Bloodthirst",
+      "Flame Gland",
+      "Shock Collar",
+      ""
+     ],
+     "notes": "",
+     "weaponForma": "1 Forma",
+     "weaponCapacity": "0 of 60"
     },
     "operator": {
-     "school": "",
-     "nodes": "",
-     "amp": "",
-     "magus": "",
-     "ampArcanes": ""
+     "school": "Zenurik",
+     "nodes": "Wellspring and Inner Might (Zenurik) keep Reservoirs and Breach Surge casting across short varied nodes, with Waybound Last Gasp (Unairu) as the self-revive and Mind Step (Naramon) for faster Operator movement between objectives. Operator build not yet team-reviewed.",
+     "amp": "747 (Klamora Prism, Phahd Scaffold, Certus Brace)",
+     "magus": "Magus Elevate and Magus Repair",
+     "ampArcanes": "Virtuos Shadow and Eternal Eradicate"
+    },
+    "vehicles": {
+     "archwing": {
+      "name": "Amesha",
+      "mods": [
+       "Hyperion Thrusters",
+       "Primed Morphic Transformer",
+       "Efficient Transferral",
+       "Energy Amplifier",
+       "System Reroute",
+       "Auxiliary Power",
+       "Argon Plating",
+       "Superior Defenses"
+      ]
+     },
+     "archgun": {
+      "name": "Mausolon",
+      "mods": [
+       "Automatic Trigger",
+       "Dual Rounds",
+       "Rubedo-Lined Barrel",
+       "Venomous Clip",
+       "Polar Magazine",
+       "Ammo Chain",
+       "Critical Focus",
+       "Sabot Rounds"
+      ]
+     },
+     "archmelee": {
+      "name": "",
+      "mods": []
+     },
+     "necramech": {
+      "name": "",
+      "mods": []
+     },
+     "kdrive": {
+      "name": "",
+      "mods": []
+     }
     },
     "extra": "",
-    "why": [],
-    "confidence": "",
+    "why": [
+     "Fused Reservoir drops Vitality, Haste, and Shock motes in one cast at the start of any ordinary node, covering health, speed and fire rate, and a small crowd-control shock for every standard mission type that shares this card.",
+     "Breach Surge blinds enemies and multiplies damage dealt to them, and it works the same way against every faction found across ordinary nodes, so no element or frame swap is needed node to node.",
+     "Wisp is invisible while airborne and Wil-O-Wisp draws fire as a decoy, giving this all-rounder a survival tool for Spy-adjacent and objective runs even though dedicated Spy and assassination cards may still replace it.",
+     "Sol Gate is the slot given up to the Helminth ability in this config, keeping the loadout centred on Reservoirs and Breach Surge rather than a slow channeled beam ordinary nodes rarely need.",
+     "Torid handles room clear for Exterminate and Defense style nodes while Laetum and Xoris cover single targets and melee-only pockets, so one loadout finishes short nodes without returning to the Arsenal."
+    ],
+    "confidence": "Checked against the game data export and the wiki.",
     "test": ""
    },
    "subActivities": [
@@ -5595,28 +6492,29 @@
     "Dedicated fights"
    ],
    "build": {
-    "status": "pending",
-    "pendingMessage": "Not yet team-reviewed",
-    "role": "Parent card only. Use a fight below.",
+    "status": "Not yet team-reviewed",
+    "held": false,
+    "role": "General boss loadout for named fights that do not have a dedicated card.",
+    "alsoFits": [],
     "warframe": {
-     "name": "",
-     "aura": "",
+     "name": "Chroma Prime",
+     "aura": "Growing Power",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Blind Rage",
+      "Umbral Intensify",
+      "Primed Continuity",
+      "Narrow Minded",
+      "Primed Flow",
+      "Adaptation",
+      "Rolling Guard",
+      "Augur Secrets"
      ],
-     "exilus": "",
+     "exilus": "Primed Sure Footed",
      "arcanes": [
       "",
       ""
      ],
-     "helminth": "",
+     "helminth": "Roar over Spectral Scream",
      "shards": [
       "",
       "",
@@ -5624,82 +6522,151 @@
       "",
       ""
      ],
-     "forma": "",
-     "capacity": ""
+     "forma": "4 Forma (1 Umbra)",
+     "capacity": "70 of 74"
     },
     "primary": {
-     "name": "",
+     "name": "Rubico Prime",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Serration",
+      "Galvanized Chamber",
+      "Critical Delay",
+      "Vital Sense",
+      "Hammer Shot",
+      "Stormbringer",
+      "Hellfire",
+      "Primed Shred"
      ],
-     "exilus": "",
-     "arcane": "",
+     "exilus": "Vigilante Supplies",
+     "arcane": "Primary Deadhead",
      "incarnon": "",
      "stance": "",
-     "forma": "",
-     "capacity": ""
+     "forma": "8 Forma",
+     "capacity": "60 of 60"
     },
     "secondary": {
-     "name": "",
+     "name": "Laetum",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Hornet Strike",
+      "Galvanized Diffusion",
+      "Galvanized Shot",
+      "Lethal Torrent",
+      "Scorch",
+      "Jolt",
+      "Frostbite",
+      "Pistol Elementalist"
      ],
-     "exilus": "",
-     "arcane": "",
+     "exilus": "Lethal Momentum",
+     "arcane": "Secondary Deadhead",
      "incarnon": "",
      "stance": "",
-     "forma": "",
-     "capacity": ""
+     "forma": "4 Forma",
+     "capacity": "60 of 60"
     },
     "melee": {
-     "name": "",
+     "name": "Xoris",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Condition Overload",
+      "Blood Rush",
+      "Weeping Wounds",
+      "Organ Shatter",
+      "Voltaic Strike",
+      "Killing Blow",
+      "Primed Fury",
+      "Volatile Rebound"
      ],
-     "exilus": "",
-     "arcane": "",
+     "exilus": "Whirlwind",
+     "arcane": "Melee Influence",
      "incarnon": "",
-     "stance": "",
-     "forma": "",
-     "capacity": ""
+     "stance": "Astral Twilight",
+     "forma": "5 Forma",
+     "capacity": "69 of 70"
     },
     "companion": {
-     "name": "",
-     "weapon": "",
-     "mods": "",
-     "notes": ""
+     "name": "Panzer Vulpaphyla",
+     "weapon": "Panzer Claws",
+     "posture": "Assassin Posture",
+     "mods": [
+      "Viral Quills",
+      "Panzer Devolution",
+      "Fetch",
+      "Link Vitality",
+      "Link Fiber",
+      "Tenacious Bond",
+      "Loyal Companion",
+      "Medi-Pet Kit",
+      "Duplex Bond",
+      "Synth Deconstruct"
+     ],
+     "weaponMods": [
+      "Bite",
+      "Precision Conditioning",
+      "Shocking Claws",
+      "Cull the Weak",
+      "Bloodthirst",
+      "Flame Gland",
+      "Shock Collar",
+      ""
+     ],
+     "notes": "",
+     "weaponForma": "1 Forma",
+     "weaponCapacity": "0 of 60"
     },
     "operator": {
-     "school": "",
-     "nodes": "",
-     "amp": "",
-     "magus": "",
-     "ampArcanes": ""
+     "school": "Madurai",
+     "nodes": "Void Strike (Madurai) is saved for exposed weak-point and damage phases, with Waybound Last Gasp (Unairu) as the self-revive and Enduring Tides (Vazarin) for Operator health during long arena fights. Operator build not yet team-reviewed.",
+     "amp": "747 (Klamora Prism, Phahd Scaffold, Certus Brace)",
+     "magus": "Magus Elevate and Magus Repair",
+     "ampArcanes": "Virtuos Shadow and Eternal Eradicate"
+    },
+    "vehicles": {
+     "archwing": {
+      "name": "Amesha",
+      "mods": [
+       "Hyperion Thrusters",
+       "Primed Morphic Transformer",
+       "Efficient Transferral",
+       "Energy Amplifier",
+       "System Reroute",
+       "Auxiliary Power",
+       "Argon Plating",
+       "Superior Defenses"
+      ]
+     },
+     "archgun": {
+      "name": "Mausolon",
+      "mods": [
+       "Automatic Trigger",
+       "Dual Rounds",
+       "Rubedo-Lined Barrel",
+       "Venomous Clip",
+       "Polar Magazine",
+       "Ammo Chain",
+       "Critical Focus",
+       "Sabot Rounds"
+      ]
+     },
+     "archmelee": {
+      "name": "",
+      "mods": []
+     },
+     "necramech": {
+      "name": "",
+      "mods": []
+     },
+     "kdrive": {
+      "name": "",
+      "mods": []
+     }
     },
     "extra": "",
-    "why": [],
-    "confidence": "",
+    "why": [
+     "Vex Armor converts damage taken into the Fury weapon damage buff and the Scorn armor buff, which is the damage engine for short boss damage phases; Roar over Spectral Scream multiplies weapon damage on top of it.",
+     "Rubico Prime answers the weak-point pattern named bosses share, from Lephantis heads (which Peacemaker-style auto-aim cannot damage, so a hand-aimed rifle is the right tool here) to exposed hull spots, with high critical damage per shot.",
+     "Adaptation and Rolling Guard carry Chroma through telegraphed arena hits while Vex Armor is rebuilt, and Rolling Guard also clears status effects after fights that nullify abilities, such as the Ropalolyst's screams, force a recast.",
+     "Laetum and Xoris give a second and third damage type in hand for bosses that cycle or resist, including Profit-Taker's rotating shield display and Exploiter's level 50 heat-gauge phase, though those two fights keep their own dedicated cards for their full mechanics."
+    ],
+    "confidence": "Checked against the game data export and the wiki.",
     "test": ""
    },
    "subActivities": [
@@ -6623,10 +7590,10 @@
     },
     "operator": {
      "school": "Zenurik",
-     "nodes": "Wellspring (5 Energy/s for 30s) feeds the frame's upkeep between phases, and Inner Might gives one free cast per 60s. Waybound Last Gasp (Unairu) is the self-revive safety net, and Enduring Tides (Vazarin) keeps the Operator alive through the firestorm phases. The Operator is utility here — Void Sling repositioning and healing, never the damage plan. Operator build not yet team-reviewed.",
-     "amp": "747 (Klamora Prism, Phahd Scaffold, Certus Brace) — the standing all-round amp; nothing in this fight gates on amp damage",
+     "nodes": "Wellspring (5 Energy/s for 30s) feeds the frame's upkeep between phases, and Inner Might gives one free cast per 60s. Waybound Last Gasp (Unairu) is the self-revive safety net, and Enduring Tides (Vazarin) keeps the Operator alive through the firestorm phases. The Operator is utility here \u2014 Void Sling repositioning and healing, never the damage plan. Operator build not yet team-reviewed.",
+     "amp": "747 (Klamora Prism, Phahd Scaffold, Certus Brace) \u2014 the standing all-round amp; nothing in this fight gates on amp damage",
      "magus": "Magus Elevate and Magus Repair",
-     "ampArcanes": "Virtuos Shadow and Eternal Eradicate — the standing all-round pair; no Exploiter mechanic depends on them"
+     "ampArcanes": "Virtuos Shadow and Eternal Eradicate \u2014 the standing all-round pair; no Exploiter mechanic depends on them"
     },
     "vehicles": {
      "archwing": {
@@ -6679,7 +7646,7 @@
     },
     "extra": "",
     "why": [
-     "Exploiter is a mechanics fight with short, hard damage windows, and Chroma Prime is the frame that multiplies exactly those windows. The fight's three damage jobs are: (1) Phase 1 vents, which have Object Health and are **immune to Critical Hits**, so they pay for raw damage and multipliers, not crit; (2) Phase 2 weak spots, where a third of a 12,000 Health bar must come off per overheat cycle; and (3) Coolant Raknoid interception, which is a pure damage race repeated for the whole of Phase 2. Vex Armor answers all three: Scorn builds Armor from incoming shield damage (or melee kills) and Fury builds weapon damage from incoming health damage (or ranged weapon kills) — the Chroma page's own description of the ability — and the belly turret and Raknoid swarms supply a steady stream of both. Elemental Ward on Cold adds Armor and reflects damage (Chroma page), stacking the frame's survival against the Main Laser's burst and the Ice Vent Cold procs. Subsumed Roar multiplies every weapon on top of Fury, including the Mausolon in Archwing overwatch. The page notes she is immune to Corrosive Projection, so this build does not waste its aura on it: Growing Power feeds Strength instead. Her armor type is not published, so no element in this loadout is justified by an armor matchup claim; the Rubico's Radiation is justified by the wiki's own Raknoid tip, and the rest by role."
+     "Exploiter is a mechanics fight with short, hard damage windows, and Chroma Prime is the frame that multiplies exactly those windows. The fight's three damage jobs are: (1) Phase 1 vents, which have Object Health and are **immune to Critical Hits**, so they pay for raw damage and multipliers, not crit; (2) Phase 2 weak spots, where a third of a 12,000 Health bar must come off per overheat cycle; and (3) Coolant Raknoid interception, which is a pure damage race repeated for the whole of Phase 2. Vex Armor answers all three: Scorn builds Armor from incoming shield damage (or melee kills) and Fury builds weapon damage from incoming health damage (or ranged weapon kills) \u2014 the Chroma page's own description of the ability \u2014 and the belly turret and Raknoid swarms supply a steady stream of both. Elemental Ward on Cold adds Armor and reflects damage (Chroma page), stacking the frame's survival against the Main Laser's burst and the Ice Vent Cold procs. Subsumed Roar multiplies every weapon on top of Fury, including the Mausolon in Archwing overwatch. The page notes she is immune to Corrosive Projection, so this build does not waste its aura on it: Growing Power feeds Strength instead. Her armor type is not published, so no element in this loadout is justified by an armor matchup claim; the Rubico's Radiation is justified by the wiki's own Raknoid tip, and the rest by role."
     ],
     "confidence": "Checked against the game data export and the wiki.",
     "test": ""
@@ -6820,8 +7787,8 @@
     },
     "operator": {
      "school": "Zenurik",
-     "nodes": "The team-reviewed build names no focus school; Zenurik is the operator pass pick for the energy economy (Wellspring, 5 Energy/s for 30s) behind the Archgun and ability upkeep, with Waybound Last Gasp (Unairu) as the self-revive. Do not bring Unairu expecting a shield skip — Magnetic Flare's full shield strip on this boss was removed by hotfix, so the school pick is Zenurik. Operator school pick not yet team-reviewed.",
-     "amp": "Any amp — in the team-reviewed build the Void beam is a shield-cycle skip tool (a 5-second lockout per skip), never the damage plan. The all-round 747 (Klamora Prism, Phahd Scaffold, Certus Brace) covers it.",
+     "nodes": "The team-reviewed build names no focus school; Zenurik is the operator pass pick for the energy economy (Wellspring, 5 Energy/s for 30s) behind the Archgun and ability upkeep, with Waybound Last Gasp (Unairu) as the self-revive. Do not bring Unairu expecting a shield skip \u2014 Magnetic Flare's full shield strip on this boss was removed by hotfix, so the school pick is Zenurik. Operator school pick not yet team-reviewed.",
+     "amp": "Any amp \u2014 in the team-reviewed build the Void beam is a shield-cycle skip tool (a 5-second lockout per skip), never the damage plan. The all-round 747 (Klamora Prism, Phahd Scaffold, Certus Brace) covers it.",
      "magus": "Magus Elevate and Magus Repair",
      "ampArcanes": "None named in the team-reviewed build"
     },
@@ -6905,111 +7872,224 @@
     "Plexus"
    ],
    "build": {
-    "status": "pending",
-    "pendingMessage": "Not yet team-reviewed",
-    "role": "Ship, Archwing, and boarding loadout.",
+    "status": "Not yet team-reviewed",
+    "held": false,
+    "role": "Lavos Prime pilots: Battle Mods on flat cooldowns, no energy economy anywhere in the loadout.",
+    "alsoFits": [],
     "warframe": {
-     "name": "",
-     "aura": "",
+     "name": "Lavos Prime",
+     "aura": "Corrosive Projection",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Umbral Vitality",
+      "Umbral Intensify",
+      "Adaptation",
+      "Rolling Guard",
+      "Primed Continuity",
+      "Blind Rage",
+      "Valence Formation",
+      "Augur Secrets"
      ],
-     "exilus": "",
+     "exilus": "Power Drift",
      "arcanes": [
-      "",
-      ""
+      "Molt Augmented",
+      "Arcane Energize"
      ],
-     "helminth": "",
+     "helminth": "Roar over Ophidian Bite",
      "shards": [
-      "",
-      "",
-      "",
-      "",
-      ""
+      {
+       "color": "Crimson",
+       "tau": true,
+       "bonus": "ability_strength"
+      },
+      {
+       "color": "Crimson",
+       "tau": true,
+       "bonus": "ability_strength"
+      },
+      {
+       "color": "Crimson",
+       "tau": true,
+       "bonus": "ability_strength"
+      },
+      {
+       "color": "Crimson",
+       "tau": true,
+       "bonus": "ability_strength"
+      },
+      {
+       "color": "Crimson",
+       "tau": true,
+       "bonus": "ability_strength"
+      }
      ],
-     "forma": "",
-     "capacity": ""
+     "forma": "5 Forma (1 Umbra)",
+     "capacity": "69 of 74"
     },
     "primary": {
-     "name": "",
+     "name": "Torid",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Galvanized Chamber",
+      "Galvanized Aptitude",
+      "Critical Delay",
+      "Vital Sense",
+      "Primed Shred",
+      "Stormbringer",
+      "Thermite Rounds",
+      "Malignant Force"
      ],
-     "exilus": "",
-     "arcane": "",
-     "incarnon": "",
+     "exilus": "Vigilante Supplies",
+     "arcane": "Primary Merciless",
+     "incarnon": "Final Fusillade, Swift Deliverance, Survivor's Edge",
      "stance": "",
-     "forma": "",
-     "capacity": ""
+     "forma": "6 Forma",
+     "capacity": "57 of 60"
     },
     "secondary": {
-     "name": "",
+     "name": "Laetum",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Hornet Strike",
+      "Galvanized Diffusion",
+      "Galvanized Shot",
+      "Lethal Torrent",
+      "Frostbite",
+      "Pistol Pestilence",
+      "Scorch",
+      "Pistol Elementalist"
      ],
-     "exilus": "",
-     "arcane": "",
-     "incarnon": "",
+     "exilus": "Lethal Momentum",
+     "arcane": "Secondary Deadhead",
+     "incarnon": "Rapid Wrath, Lethal Rearmament, Elemental Excess, Devouring Attrition",
      "stance": "",
-     "forma": "",
-     "capacity": ""
+     "forma": "4 Forma",
+     "capacity": "60 of 60"
     },
     "melee": {
-     "name": "",
+     "name": "Xoris",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Condition Overload",
+      "Blood Rush",
+      "Weeping Wounds",
+      "Organ Shatter",
+      "Voltaic Strike",
+      "Killing Blow",
+      "Primed Fury",
+      "Volatile Rebound"
      ],
-     "exilus": "",
-     "arcane": "",
+     "exilus": "Whirlwind",
+     "arcane": "Melee Influence",
      "incarnon": "",
-     "stance": "",
-     "forma": "",
-     "capacity": ""
+     "stance": "Astral Twilight",
+     "forma": "5 Forma",
+     "capacity": "69 of 70"
     },
     "companion": {
-     "name": "",
-     "weapon": "",
-     "mods": "",
-     "notes": ""
+     "name": "Panzer Vulpaphyla",
+     "weapon": "Panzer Claws",
+     "posture": "Assassin Posture",
+     "mods": [
+      "Viral Quills",
+      "Panzer Devolution",
+      "Fetch",
+      "Link Vitality",
+      "Link Fiber",
+      "Tenacious Bond",
+      "Loyal Companion",
+      "Medi-Pet Kit",
+      "Duplex Bond",
+      "Synth Deconstruct"
+     ],
+     "weaponMods": [
+      "Bite",
+      "Precision Conditioning",
+      "Shocking Claws",
+      "Cull the Weak",
+      "Bloodthirst",
+      "Flame Gland",
+      "Shock Collar",
+      ""
+     ],
+     "notes": "",
+     "weaponForma": "1 Forma",
+     "weaponCapacity": "67 of 70"
     },
     "operator": {
-     "school": "",
-     "nodes": "",
-     "amp": "",
-     "magus": "",
-     "ampArcanes": ""
+     "school": "Zenurik",
+     "nodes": "Wellspring supports the away team on ground tiles and at points of interest; the Unairu and Vazarin waybounds are unbound and active as Last Gasp insurance on boarding actions. Lavos himself never needs the energy \u2014 the school is a squad pick here. Operator build not yet team-reviewed.",
+     "amp": "747 (Klamora Prism, Phahd Scaffold, Certus Brace)",
+     "magus": "Magus Elevate and Magus Repair",
+     "ampArcanes": "Eternal Onslaught and Eternal Eradicate"
     },
-    "extra": "",
-    "why": [],
-    "confidence": "",
+    "vehicles": {
+     "archwing": {
+      "name": "Amesha",
+      "mods": [
+       "Hyperion Thrusters",
+       "Primed Morphic Transformer",
+       "Efficient Transferral",
+       "Energy Amplifier",
+       "System Reroute",
+       "Auxiliary Power",
+       "Argon Plating",
+       "Superior Defenses"
+      ]
+     },
+     "archgun": {
+      "name": "Mausolon",
+      "mods": [
+       "Automatic Trigger",
+       "Dual Rounds",
+       "Rubedo-Lined Barrel",
+       "Venomous Clip",
+       "Polar Magazine",
+       "Ammo Chain",
+       "Critical Focus",
+       "Sabot Rounds"
+      ]
+     },
+     "archmelee": {
+      "name": "Centaur",
+      "mods": [
+       "Cutting Edge",
+       "Conductive Blade",
+       "Critical Meltdown",
+       "Cryo Coating",
+       "Searing Steel",
+       "Sudden Impact",
+       "Glacial Edge",
+       "Furor"
+      ]
+     },
+     "necramech": {
+      "name": "Voidrig",
+      "mods": [
+       "Necramech Intensify",
+       "Necramech Redirection",
+       "Necramech Flow",
+       "Necramech Repair",
+       "Necramech Vitality",
+       "Necramech Steel Fiber",
+       "Necramech Continuity",
+       "Necramech Streamline",
+       "Necramech Deflection",
+       "Necramech Aviator",
+       "Necramech Augur",
+       "Necramech Enemy Sense"
+      ]
+     },
+     "kdrive": {
+      "name": "",
+      "mods": []
+     }
+    },
+    "extra": "Plexus Integrated map (57 of 60, 6 Forma): Ironclad Matrix aura, with Hyperstrike, Turret Velocity, Section Density, Predator, Forward Artillery, Warhead, and Conic Nozzle among the Integrated slots; the full Plexus map, crew competency targets, and Intrinsics priorities are printed in the panel entry for this mode. NPC crew copy the host's Plexus exactly, Aura included, though they never fire Battle or Tactical Mods.",
+    "why": [
+     "Battle Mods cost every other frame its own energy (50 Defensive, 100 Offensive, 200 Super, doubling on a repeat cast inside 5 seconds), and Efficiency cannot discount them. Lavos pays nothing: his Battle Mods run on flat 10-second cooldowns that cannot be reduced, so Seeker Volley, Tether, and Munitions Vortex fire on rotation all mission, piloting, gunning, or standing in a capital ship.",
+     "His own kit runs on cooldowns too, so the whole loadout has no energy economy to manage and no buff or pool exists for a dispel to strip. On the ground he brings 1,840 Health over 675 Armor with Adaptation and Rolling Guard.",
+     "Valence Formation turns every imbued cast into +200% elemental weapon damage with guaranteed status for 20 seconds, and Roar over Ophidian Bite multiplies the Torid, the Laetum, the Xoris, and every crew-served weapon on the away missions.",
+     "The ship: Ironclad Matrix Plexus (57 of 60, 6 Forma) with Battle Mods Munitions Vortex, Tether, and Seeker Volley, and Tactical Mods Squad Renew, Battle Stations, and Battle Forge. Components are all Mk III: Lavan Plating, Lavan Shield Array, Vidar Engines, Zetki Reactor; Zetki Photor nose turret, Zetki Talyn swivel turrets, Tycho Seeker ordnance. Crew: an Engineer, two Gunners, and a Defender on call.",
+     "The Voidrig is not an appendix: Orphix fields disable the Warframe outright, and Tactical rank 5 makes Necramechs deployable in every Railjack mission, so the mech and its Arquebex are carried at full panel maps."
+    ],
+    "confidence": "Checked against the game data export and the wiki.",
     "test": ""
    }
   },
@@ -7018,117 +8098,207 @@
    "name": "Conjunction Survival",
    "group": "Star Chart",
    "faction": "Orokin / Thrax",
-   "level": "80–100, plus Steel Path",
+   "level": "80\u2013100, plus Steel Path",
    "summary": "Lua star chart, including Conjunction Survival on Yuvarium and Circulus. The Lone Guardian field gives +100% Ability Strength and +50% Casting Speed.",
    "flags": [
     "Conjunction field"
    ],
    "build": {
-    "status": "pending",
-    "pendingMessage": "Not yet team-reviewed",
-    "role": "Lua star chart and Conjunction Survival.",
+    "status": "Not yet team-reviewed",
+    "held": false,
+    "role": "Sentient endurance in Conjunction Survival under the Lone Guardian field.",
+    "alsoFits": [],
     "warframe": {
-     "name": "",
-     "aura": "",
+     "name": "Caliban Prime",
+     "aura": "Corrosive Projection",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Blind Rage",
+      "Umbral Intensify",
+      "Umbral Vitality",
+      "Primed Continuity",
+      "Primed Flow",
+      "Stretch",
+      "Adaptation",
+      "Augur Secrets"
      ],
-     "exilus": "",
+     "exilus": "Power Drift",
      "arcanes": [
-      "",
-      ""
+      "Arcane Energize",
+      "Molt Augmented"
      ],
-     "helminth": "",
+     "helminth": "Roar over Razor Gyre",
      "shards": [
-      "",
-      "",
-      "",
-      "",
-      ""
+      {
+       "color": "Crimson",
+       "tau": true,
+       "bonus": "ability_strength"
+      },
+      {
+       "color": "Crimson",
+       "tau": true,
+       "bonus": "ability_strength"
+      },
+      {
+       "color": "Crimson",
+       "tau": true,
+       "bonus": "ability_strength"
+      },
+      {
+       "color": "Crimson",
+       "tau": true,
+       "bonus": "ability_strength"
+      },
+      {
+       "color": "Crimson",
+       "tau": true,
+       "bonus": "ability_strength"
+      }
      ],
-     "forma": "",
-     "capacity": ""
+     "forma": "3 Forma (2 Umbra)",
+     "capacity": "69 of 74"
     },
     "primary": {
-     "name": "",
+     "name": "Torid",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Galvanized Chamber",
+      "Galvanized Aptitude",
+      "Critical Delay",
+      "Vital Sense",
+      "Primed Shred",
+      "Stormbringer",
+      "Thermite Rounds",
+      "Malignant Force"
      ],
-     "exilus": "",
-     "arcane": "",
+     "exilus": "Vigilante Supplies",
+     "arcane": "Primary Merciless",
      "incarnon": "",
      "stance": "",
-     "forma": "",
-     "capacity": ""
+     "forma": "6 Forma",
+     "capacity": "57 of 60"
     },
     "secondary": {
-     "name": "",
+     "name": "Laetum",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Hornet Strike",
+      "Galvanized Diffusion",
+      "Galvanized Shot",
+      "Lethal Torrent",
+      "Scorch",
+      "Jolt",
+      "Frostbite",
+      "Pistol Elementalist"
      ],
-     "exilus": "",
-     "arcane": "",
+     "exilus": "Lethal Momentum",
+     "arcane": "Secondary Deadhead",
      "incarnon": "",
      "stance": "",
-     "forma": "",
-     "capacity": ""
+     "forma": "4 Forma",
+     "capacity": "60 of 60"
     },
     "melee": {
-     "name": "",
+     "name": "Xoris",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Condition Overload",
+      "Blood Rush",
+      "Weeping Wounds",
+      "Organ Shatter",
+      "Voltaic Strike",
+      "Killing Blow",
+      "Primed Fury",
+      "Volatile Rebound"
      ],
-     "exilus": "",
-     "arcane": "",
+     "exilus": "Whirlwind",
+     "arcane": "Melee Influence",
      "incarnon": "",
-     "stance": "",
-     "forma": "",
-     "capacity": ""
+     "stance": "Astral Twilight",
+     "forma": "5 Forma",
+     "capacity": "69 of 70"
     },
     "companion": {
-     "name": "",
-     "weapon": "",
-     "mods": "",
-     "notes": ""
+     "name": "Panzer Vulpaphyla",
+     "weapon": "Panzer Claws",
+     "posture": "Assassin Posture",
+     "mods": [
+      "Viral Quills",
+      "Panzer Devolution",
+      "Fetch",
+      "Link Vitality",
+      "Link Fiber",
+      "Tenacious Bond",
+      "Loyal Companion",
+      "Medi-Pet Kit",
+      "Duplex Bond",
+      "Synth Deconstruct"
+     ],
+     "weaponMods": [
+      "Bite",
+      "Precision Conditioning",
+      "Shocking Claws",
+      "Cull the Weak",
+      "Bloodthirst",
+      "Flame Gland",
+      "Shock Collar",
+      ""
+     ],
+     "notes": "",
+     "weaponForma": "1 Forma",
+     "weaponCapacity": "0 of 60"
     },
     "operator": {
-     "school": "",
-     "nodes": "",
-     "amp": "",
-     "magus": "",
-     "ampArcanes": ""
+     "school": "Zenurik",
+     "nodes": "Wellspring and Hardened Wellspring (Zenurik) keep Fusion Strike and Lethal Progeny funded over a long survival, and Waybound Last Gasp (Unairu) and Enduring Tides (Vazarin) cover a down and Operator exposure to Thrax attacks. Operator build not yet team-reviewed.",
+     "amp": "747 (Klamora Prism, Phahd Scaffold, Certus Brace)",
+     "magus": "Magus Elevate and Magus Repair",
+     "ampArcanes": "Eternal Eradicate and Eternal Onslaught"
+    },
+    "vehicles": {
+     "archwing": {
+      "name": "Amesha",
+      "mods": [
+       "Hyperion Thrusters",
+       "Primed Morphic Transformer",
+       "Efficient Transferral",
+       "Energy Amplifier",
+       "System Reroute",
+       "Auxiliary Power",
+       "Argon Plating",
+       "Superior Defenses"
+      ]
+     },
+     "archgun": {
+      "name": "Mausolon",
+      "mods": [
+       "Automatic Trigger",
+       "Dual Rounds",
+       "Rubedo-Lined Barrel",
+       "Venomous Clip",
+       "Polar Magazine",
+       "Ammo Chain",
+       "Critical Focus",
+       "Sabot Rounds"
+      ]
+     },
+     "archmelee": {
+      "name": "",
+      "mods": []
+     },
+     "necramech": {
+      "name": "",
+      "mods": []
+     },
+     "kdrive": {
+      "name": "",
+      "mods": []
+     }
     },
     "extra": "",
-    "why": [],
-    "confidence": "",
+    "why": [
+     "The Lone Guardian field on Yuvarium and Circulus gives +100% Ability Strength and +50% Casting Speed, which lands directly on this build: Fusion Strike strips more armor and shields per cast, Sentient Wrath applies its damage vulnerability faster, and Roar, subsumed over Razor Gyre, refreshes at field-boosted strength for the whole rotation.",
+     "Caliban is a Sentient frame fighting Sentient and Thrax enemies at level 80 to 100 and on Steel Path: Lethal Progeny summons Sentient allies that draw fire off the life support line and add damage the towers do not have to supply, while his passive adaptation stacks with the Adaptation mod already in this map.",
+     "Survival is a kill-rate and life support problem, so the clear chain is area first: Sentient Wrath lifts and marks a group, Fusion Strike strips it, and the Torid and Xoris finish clustered targets, with the Laetum held for Thrax and other armored single targets that survive the area pass.",
+     "Umbral Vitality, Umbral Intensify, and Adaptation give the health and resistance base for endurance scaling, and Arcane Energize plus Primed Flow keep the cast rotation running between life support capsules without leaving the kill area to hunt energy."
+    ],
+    "confidence": "Checked against the game data export and the wiki.",
     "test": ""
    }
   },
@@ -7143,28 +8313,29 @@
     "Parkour"
    ],
    "build": {
-    "status": "pending",
-    "pendingMessage": "Not yet team-reviewed",
-    "role": "Collector defense and elevator charge.",
+    "status": "Not yet team-reviewed",
+    "held": false,
+    "role": "Collector defense and elevator charge in the rising shaft.",
+    "alsoFits": [],
     "warframe": {
-     "name": "",
-     "aura": "",
+     "name": "Zephyr Prime",
+     "aura": "Corrosive Projection",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Primed Continuity",
+      "Primed Flow",
+      "Overextended",
+      "Stretch",
+      "Augur Reach",
+      "Umbral Vitality",
+      "Umbral Intensify",
+      "Jet Stream"
      ],
-     "exilus": "",
+     "exilus": "Cunning Drift",
      "arcanes": [
-      "",
-      ""
+      "Arcane Energize",
+      "Arcane Avenger"
      ],
-     "helminth": "",
+     "helminth": "Roar over Airburst",
      "shards": [
       "",
       "",
@@ -7172,82 +8343,151 @@
       "",
       ""
      ],
-     "forma": "",
-     "capacity": ""
+     "forma": "5 Forma (2 Umbra)",
+     "capacity": "59 of 65"
     },
     "primary": {
-     "name": "",
+     "name": "Torid",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Galvanized Chamber",
+      "Galvanized Aptitude",
+      "Critical Delay",
+      "Vital Sense",
+      "Primed Shred",
+      "Stormbringer",
+      "Thermite Rounds",
+      "Malignant Force"
      ],
-     "exilus": "",
-     "arcane": "",
+     "exilus": "Vigilante Supplies",
+     "arcane": "Primary Merciless",
      "incarnon": "",
      "stance": "",
-     "forma": "",
-     "capacity": ""
+     "forma": "6 Forma",
+     "capacity": "57 of 60"
     },
     "secondary": {
-     "name": "",
+     "name": "Laetum",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Hornet Strike",
+      "Galvanized Diffusion",
+      "Galvanized Shot",
+      "Lethal Torrent",
+      "Scorch",
+      "Jolt",
+      "Frostbite",
+      "Pistol Elementalist"
      ],
-     "exilus": "",
-     "arcane": "",
+     "exilus": "Lethal Momentum",
+     "arcane": "Secondary Deadhead",
      "incarnon": "",
      "stance": "",
-     "forma": "",
-     "capacity": ""
+     "forma": "4 Forma",
+     "capacity": "60 of 60"
     },
     "melee": {
-     "name": "",
+     "name": "Xoris",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Condition Overload",
+      "Blood Rush",
+      "Weeping Wounds",
+      "Organ Shatter",
+      "Voltaic Strike",
+      "Killing Blow",
+      "Primed Fury",
+      "Volatile Rebound"
      ],
-     "exilus": "",
-     "arcane": "",
+     "exilus": "Whirlwind",
+     "arcane": "Melee Influence",
      "incarnon": "",
-     "stance": "",
-     "forma": "",
-     "capacity": ""
+     "stance": "Astral Twilight",
+     "forma": "5 Forma",
+     "capacity": "69 of 70"
     },
     "companion": {
-     "name": "",
-     "weapon": "",
-     "mods": "",
-     "notes": ""
+     "name": "Panzer Vulpaphyla",
+     "weapon": "Panzer Claws",
+     "posture": "Assassin Posture",
+     "mods": [
+      "Viral Quills",
+      "Panzer Devolution",
+      "Fetch",
+      "Link Vitality",
+      "Link Fiber",
+      "Tenacious Bond",
+      "Loyal Companion",
+      "Medi-Pet Kit",
+      "Duplex Bond",
+      "Synth Deconstruct"
+     ],
+     "weaponMods": [
+      "Bite",
+      "Precision Conditioning",
+      "Shocking Claws",
+      "Cull the Weak",
+      "Bloodthirst",
+      "Flame Gland",
+      "Shock Collar",
+      ""
+     ],
+     "notes": "",
+     "weaponForma": "1 Forma",
+     "weaponCapacity": "0 of 60"
     },
     "operator": {
-     "school": "",
-     "nodes": "",
-     "amp": "",
-     "magus": "",
-     "ampArcanes": ""
+     "school": "Zenurik",
+     "nodes": "Wellspring and Hardened Wellspring (Zenurik) keep Turbulence and Tornado up through the collector minute and the elevator ride, and Waybound Last Gasp (Unairu) and Enduring Tides (Vazarin) cover a fall or a down in the shaft. Operator build not yet team-reviewed.",
+     "amp": "747 (Klamora Prism, Phahd Scaffold, Certus Brace)",
+     "magus": "Magus Elevate and Magus Repair",
+     "ampArcanes": "Eternal Eradicate and Eternal Onslaught"
+    },
+    "vehicles": {
+     "archwing": {
+      "name": "Amesha",
+      "mods": [
+       "Hyperion Thrusters",
+       "Primed Morphic Transformer",
+       "Efficient Transferral",
+       "Energy Amplifier",
+       "System Reroute",
+       "Auxiliary Power",
+       "Argon Plating",
+       "Superior Defenses"
+      ]
+     },
+     "archgun": {
+      "name": "Mausolon",
+      "mods": [
+       "Automatic Trigger",
+       "Dual Rounds",
+       "Rubedo-Lined Barrel",
+       "Venomous Clip",
+       "Polar Magazine",
+       "Ammo Chain",
+       "Critical Focus",
+       "Sabot Rounds"
+      ]
+     },
+     "archmelee": {
+      "name": "",
+      "mods": []
+     },
+     "necramech": {
+      "name": "",
+      "mods": []
+     },
+     "kdrive": {
+      "name": "",
+      "mods": []
+     }
     },
     "extra": "",
-    "why": [],
-    "confidence": "",
+    "why": [
+     "Ascension is a vertical mode: defend the Mote Collector for one minute, then ride and charge the elevator with Ionic Charges. Zephyr's reduced-gravity passive and Tail Wind cover the rising shaft directly, and the mode's Uplift bonus of +75% Parkour Velocity stacks on top of that mobility instead of replacing it.",
+     "Jet Stream, the augment in this map, raises movement speed and projectile speed while Turbulence is up, so Ionic Charge pickups and trips up the shaft are faster and the Torid and Laetum projectiles reach targets across the elevator well sooner.",
+     "Turbulence deflects Corpus projectiles, which is the defense the Mote Collector phase needs against Corpus fire, and Tornado holds enemies that close on the collector or the elevator platform in one place for the Torid and Xoris to clear.",
+     "Roar, subsumed over Airburst, multiplies weapon damage during the elevator charge phases, when enemies arrive in waves at the platform and the charge rate depends on clearing them before they stall the ride."
+    ],
+    "confidence": "Checked against the game data export and the wiki.",
     "test": ""
    }
   },
@@ -7262,28 +8502,29 @@
     "Crystals cannot be ability-healed"
    ],
    "build": {
-    "status": "pending",
-    "pendingMessage": "Not yet team-reviewed",
-    "role": "Crystal defense on Tyana Pass.",
+    "status": "Not yet team-reviewed",
+    "held": false,
+    "role": "Crystal defense on Tyana Pass, covering each crystal while Remnants are collected.",
+    "alsoFits": [],
     "warframe": {
-     "name": "",
-     "aura": "",
+     "name": "Frost Prime",
+     "aura": "Corrosive Projection",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Blind Rage",
+      "Primed Continuity",
+      "Primed Flow",
+      "Stretch",
+      "Biting Frost",
+      "Icy Avalanche",
+      "Adaptation",
+      "Rolling Guard"
      ],
-     "exilus": "",
+     "exilus": "Power Drift",
      "arcanes": [
-      "",
-      ""
+      "Molt Augmented",
+      "Arcane Energize"
      ],
-     "helminth": "",
+     "helminth": "Roar over Ice Wave",
      "shards": [
       "",
       "",
@@ -7291,82 +8532,151 @@
       "",
       ""
      ],
-     "forma": "",
-     "capacity": ""
+     "forma": "4 Forma",
+     "capacity": "62 of 65"
     },
     "primary": {
-     "name": "",
+     "name": "Torid",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Galvanized Chamber",
+      "Galvanized Aptitude",
+      "Critical Delay",
+      "Vital Sense",
+      "Primed Shred",
+      "Stormbringer",
+      "Thermite Rounds",
+      "Malignant Force"
      ],
-     "exilus": "",
-     "arcane": "",
+     "exilus": "Vigilante Supplies",
+     "arcane": "Primary Merciless",
      "incarnon": "",
      "stance": "",
-     "forma": "",
-     "capacity": ""
+     "forma": "6 Forma",
+     "capacity": "57 of 60"
     },
     "secondary": {
-     "name": "",
+     "name": "Laetum",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Hornet Strike",
+      "Galvanized Diffusion",
+      "Galvanized Shot",
+      "Lethal Torrent",
+      "Scorch",
+      "Jolt",
+      "Frostbite",
+      "Pistol Elementalist"
      ],
-     "exilus": "",
-     "arcane": "",
+     "exilus": "Lethal Momentum",
+     "arcane": "Secondary Deadhead",
      "incarnon": "",
      "stance": "",
-     "forma": "",
-     "capacity": ""
+     "forma": "4 Forma",
+     "capacity": "60 of 60"
     },
     "melee": {
-     "name": "",
+     "name": "Xoris",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Condition Overload",
+      "Blood Rush",
+      "Weeping Wounds",
+      "Organ Shatter",
+      "Voltaic Strike",
+      "Killing Blow",
+      "Primed Fury",
+      "Volatile Rebound"
      ],
-     "exilus": "",
-     "arcane": "",
+     "exilus": "Whirlwind",
+     "arcane": "Melee Influence",
      "incarnon": "",
-     "stance": "",
-     "forma": "",
-     "capacity": ""
+     "stance": "Astral Twilight",
+     "forma": "5 Forma",
+     "capacity": "69 of 70"
     },
     "companion": {
-     "name": "",
-     "weapon": "",
-     "mods": "",
-     "notes": ""
+     "name": "Panzer Vulpaphyla",
+     "weapon": "Panzer Claws",
+     "posture": "Assassin Posture",
+     "mods": [
+      "Viral Quills",
+      "Panzer Devolution",
+      "Fetch",
+      "Link Vitality",
+      "Link Fiber",
+      "Tenacious Bond",
+      "Loyal Companion",
+      "Medi-Pet Kit",
+      "Duplex Bond",
+      "Synth Deconstruct"
+     ],
+     "weaponMods": [
+      "Bite",
+      "Precision Conditioning",
+      "Shocking Claws",
+      "Cull the Weak",
+      "Bloodthirst",
+      "Flame Gland",
+      "Shock Collar",
+      ""
+     ],
+     "notes": "",
+     "weaponForma": "1 Forma",
+     "weaponCapacity": "0 of 60"
     },
     "operator": {
-     "school": "",
-     "nodes": "",
-     "amp": "",
-     "magus": "",
-     "ampArcanes": ""
+     "school": "Vazarin",
+     "nodes": "Protective Sling and Mending Soul (Vazarin) heal and shield the defenders and Remnant carriers moving between crystals; the crystals themselves cannot be healed by abilities, so the Sling is for the squad, never a substitute for a Globe on the crystal. Waybound Last Gasp (Unairu) covers a down away from the defended crystal. Operator build not yet team-reviewed.",
+     "amp": "747 (Klamora Prism, Phahd Scaffold, Certus Brace)",
+     "magus": "Magus Elevate and Magus Repair",
+     "ampArcanes": "Eternal Eradicate and Eternal Onslaught"
+    },
+    "vehicles": {
+     "archwing": {
+      "name": "Amesha",
+      "mods": [
+       "Hyperion Thrusters",
+       "Primed Morphic Transformer",
+       "Efficient Transferral",
+       "Energy Amplifier",
+       "System Reroute",
+       "Auxiliary Power",
+       "Argon Plating",
+       "Superior Defenses"
+      ]
+     },
+     "archgun": {
+      "name": "Mausolon",
+      "mods": [
+       "Automatic Trigger",
+       "Dual Rounds",
+       "Rubedo-Lined Barrel",
+       "Venomous Clip",
+       "Polar Magazine",
+       "Ammo Chain",
+       "Critical Focus",
+       "Sabot Rounds"
+      ]
+     },
+     "archmelee": {
+      "name": "",
+      "mods": []
+     },
+     "necramech": {
+      "name": "",
+      "mods": []
+     },
+     "kdrive": {
+      "name": "",
+      "mods": []
+     }
     },
     "extra": "",
-    "why": [],
-    "confidence": "",
+    "why": [
+     "The stub rule decides the frame: crystals cannot be healed by abilities, so defense has to prevent damage rather than repair it. Snow Globe does exactly that, placed over Rania's crystal on one side and Belric's crystal on the other, blocking incoming fire for the full 2.5-minute timer while the squad is elsewhere.",
+     "The mode swaps the squad between the two crystals through a Void tunnel, so one defended side is always unattended: a Globe left on the far crystal keeps blocking while the squad collects on the near side, and a fresh Globe is the first cast on arrival after each tunnel swap.",
+     "Citrine's Remnants heal the crystals and are not vacuumable, so carriers have to walk them in on foot. Icy Avalanche grants Overguard to the squad for those exposed collection runs, and Avalanche itself strips armor and freezes the enemies threatening the carrier.",
+     "Biting Frost in this map pays critical chance and critical damage against frozen enemies, so Freeze and Avalanche set up the Torid, Laetum, and Xoris to clear the waves pressing the crystal before they get inside the Globe."
+    ],
+    "confidence": "Checked against the game data export and the wiki.",
     "test": ""
    }
   },
@@ -7381,28 +8691,29 @@
     "Amphors"
    ],
    "build": {
-    "status": "pending",
-    "pendingMessage": "Not yet team-reviewed",
-    "role": "Crucible mixing and add clear.",
+    "status": "Not yet team-reviewed",
+    "held": false,
+    "role": "Crucible mixing and add clear with on-demand element imbue.",
+    "alsoFits": [],
     "warframe": {
-     "name": "",
-     "aura": "",
+     "name": "Lavos Prime",
+     "aura": "Corrosive Projection",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Blind Rage",
+      "Transient Fortitude",
+      "Umbral Vitality",
+      "Primed Continuity",
+      "Stretch",
+      "Overextended",
+      "Adaptation",
+      "Valence Formation"
      ],
-     "exilus": "",
+     "exilus": "Power Drift",
      "arcanes": [
-      "",
-      ""
+      "Molt Augmented",
+      "Arcane Grace"
      ],
-     "helminth": "",
+     "helminth": "Roar over Vial Rush",
      "shards": [
       "",
       "",
@@ -7410,82 +8721,151 @@
       "",
       ""
      ],
-     "forma": "",
-     "capacity": ""
+     "forma": "4 Forma",
+     "capacity": "74 of 74"
     },
     "primary": {
-     "name": "",
+     "name": "Torid",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Galvanized Chamber",
+      "Galvanized Aptitude",
+      "Critical Delay",
+      "Vital Sense",
+      "Primed Shred",
+      "Stormbringer",
+      "Thermite Rounds",
+      "Malignant Force"
      ],
-     "exilus": "",
-     "arcane": "",
+     "exilus": "Vigilante Supplies",
+     "arcane": "Primary Merciless",
      "incarnon": "",
      "stance": "",
-     "forma": "",
-     "capacity": ""
+     "forma": "6 Forma",
+     "capacity": "57 of 60"
     },
     "secondary": {
-     "name": "",
+     "name": "Laetum",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Hornet Strike",
+      "Galvanized Diffusion",
+      "Galvanized Shot",
+      "Lethal Torrent",
+      "Scorch",
+      "Jolt",
+      "Frostbite",
+      "Pistol Elementalist"
      ],
-     "exilus": "",
-     "arcane": "",
+     "exilus": "Lethal Momentum",
+     "arcane": "Secondary Deadhead",
      "incarnon": "",
      "stance": "",
-     "forma": "",
-     "capacity": ""
+     "forma": "4 Forma",
+     "capacity": "60 of 60"
     },
     "melee": {
-     "name": "",
+     "name": "Xoris",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Condition Overload",
+      "Blood Rush",
+      "Weeping Wounds",
+      "Organ Shatter",
+      "Voltaic Strike",
+      "Killing Blow",
+      "Primed Fury",
+      "Volatile Rebound"
      ],
-     "exilus": "",
-     "arcane": "",
+     "exilus": "Whirlwind",
+     "arcane": "Melee Influence",
      "incarnon": "",
-     "stance": "",
-     "forma": "",
-     "capacity": ""
+     "stance": "Astral Twilight",
+     "forma": "5 Forma",
+     "capacity": "69 of 70"
     },
     "companion": {
-     "name": "",
-     "weapon": "",
-     "mods": "",
-     "notes": ""
+     "name": "Panzer Vulpaphyla",
+     "weapon": "Panzer Claws",
+     "posture": "Assassin Posture",
+     "mods": [
+      "Viral Quills",
+      "Panzer Devolution",
+      "Fetch",
+      "Link Vitality",
+      "Link Fiber",
+      "Tenacious Bond",
+      "Loyal Companion",
+      "Medi-Pet Kit",
+      "Duplex Bond",
+      "Synth Deconstruct"
+     ],
+     "weaponMods": [
+      "Bite",
+      "Precision Conditioning",
+      "Shocking Claws",
+      "Cull the Weak",
+      "Bloodthirst",
+      "Flame Gland",
+      "Shock Collar",
+      ""
+     ],
+     "notes": "",
+     "weaponForma": "1 Forma",
+     "weaponCapacity": "0 of 60"
     },
     "operator": {
-     "school": "",
-     "nodes": "",
-     "amp": "",
-     "magus": "",
-     "ampArcanes": ""
+     "school": "Zenurik",
+     "nodes": "Wellspring and Hardened Wellspring (Zenurik) support the squad's energy economy around the Crucible; Lavos himself runs on cooldowns rather than energy, so the well is for allies and for Operator utility. Waybound Last Gasp (Unairu) and Enduring Tides (Vazarin) cover a down while carrying an Amphor. Operator build not yet team-reviewed.",
+     "amp": "747 (Klamora Prism, Phahd Scaffold, Certus Brace)",
+     "magus": "Magus Elevate and Magus Repair",
+     "ampArcanes": "Eternal Eradicate and Eternal Onslaught"
+    },
+    "vehicles": {
+     "archwing": {
+      "name": "Amesha",
+      "mods": [
+       "Hyperion Thrusters",
+       "Primed Morphic Transformer",
+       "Efficient Transferral",
+       "Energy Amplifier",
+       "System Reroute",
+       "Auxiliary Power",
+       "Argon Plating",
+       "Superior Defenses"
+      ]
+     },
+     "archgun": {
+      "name": "Mausolon",
+      "mods": [
+       "Automatic Trigger",
+       "Dual Rounds",
+       "Rubedo-Lined Barrel",
+       "Venomous Clip",
+       "Polar Magazine",
+       "Ammo Chain",
+       "Critical Focus",
+       "Sabot Rounds"
+      ]
+     },
+     "archmelee": {
+      "name": "",
+      "mods": []
+     },
+     "necramech": {
+      "name": "",
+      "mods": []
+     },
+     "kdrive": {
+      "name": "",
+      "mods": []
+     }
     },
     "extra": "",
-    "why": [],
-    "confidence": "",
+    "why": [
+     "Alchemy asks for a secondary element mixed in the Crucible from Amphors of Heat, Cold, Electric, and Toxin dropped by enemies. Lavos imbues any of those four elements on demand by holding the matching ability, so the element the Crucible currently wants is always available from his own kit instead of depending on which Amphor dropped last.",
+     "Valence Formation, the augment in this map, applies his imbued element to his weapons, so the Torid, Laetum, and Xoris all carry the called element into the add clear that produces the next Amphors, and combined imbues cover the secondary elements the Crucible mixes toward.",
+     "Lavos runs on cooldowns with no energy pool, so the mixing rotation never stalls on energy in the Labs or on Steel Path: Ophidian Bite, Transmutation Probe, and Catalyze cycle continuously, Roar, subsumed over Vial Rush, stays up as the damage layer, and Transmutation Probe transmutes health and energy pickups into universal pickups and cuts his cooldowns for the squad defending the Crucible.",
+     "Catalyze deals more damage for each status type already on an enemy, which suits a mode built on constant elemental application: the Panzer Vulpaphyla's Viral Quills and the weapons' status output prime groups around the Crucible, and Catalyze detonates that priming while Amphor throws add their own explosions."
+    ],
+    "confidence": "Checked against the game data export and the wiki.",
     "test": ""
    }
   },
@@ -7501,28 +8881,29 @@
     "No self-revive"
    ],
    "build": {
-    "status": "pending",
-    "pendingMessage": "Not yet team-reviewed",
-    "role": "Endless Arbitration survival and clear.",
+    "status": "Not yet team-reviewed",
+    "held": false,
+    "role": "Endless Arbitration survival and clear under instant-death rules.",
+    "alsoFits": [],
     "warframe": {
-     "name": "",
-     "aura": "",
+     "name": "Rhino Prime",
+     "aura": "Steel Charge",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Blind Rage",
+      "Umbral Intensify",
+      "Umbral Vitality",
+      "Primed Continuity",
+      "Transient Fortitude",
+      "Primed Flow",
+      "Steel Fiber",
+      "Ironclad Charge"
      ],
-     "exilus": "",
+     "exilus": "Power Drift",
      "arcanes": [
-      "",
-      ""
+      "Arcane Guardian",
+      "Molt Augmented"
      ],
-     "helminth": "",
+     "helminth": "Nourish over Rhino Stomp",
      "shards": [
       "",
       "",
@@ -7530,82 +8911,151 @@
       "",
       ""
      ],
-     "forma": "",
-     "capacity": ""
+     "forma": "5 Forma (2 Umbra)",
+     "capacity": "71 of 78"
     },
     "primary": {
-     "name": "",
+     "name": "Torid",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Galvanized Chamber",
+      "Galvanized Aptitude",
+      "Critical Delay",
+      "Vital Sense",
+      "Primed Shred",
+      "Stormbringer",
+      "Thermite Rounds",
+      "Malignant Force"
      ],
-     "exilus": "",
-     "arcane": "",
+     "exilus": "Vigilante Supplies",
+     "arcane": "Primary Merciless",
      "incarnon": "",
      "stance": "",
-     "forma": "",
-     "capacity": ""
+     "forma": "6 Forma",
+     "capacity": "57 of 60"
     },
     "secondary": {
-     "name": "",
+     "name": "Laetum",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Hornet Strike",
+      "Galvanized Diffusion",
+      "Galvanized Shot",
+      "Lethal Torrent",
+      "Scorch",
+      "Jolt",
+      "Frostbite",
+      "Pistol Elementalist"
      ],
-     "exilus": "",
-     "arcane": "",
+     "exilus": "Lethal Momentum",
+     "arcane": "Secondary Deadhead",
      "incarnon": "",
      "stance": "",
-     "forma": "",
-     "capacity": ""
+     "forma": "4 Forma",
+     "capacity": "60 of 60"
     },
     "melee": {
-     "name": "",
+     "name": "Xoris",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Condition Overload",
+      "Blood Rush",
+      "Weeping Wounds",
+      "Organ Shatter",
+      "Voltaic Strike",
+      "Killing Blow",
+      "Primed Fury",
+      "Volatile Rebound"
      ],
-     "exilus": "",
-     "arcane": "",
+     "exilus": "Whirlwind",
+     "arcane": "Melee Influence",
      "incarnon": "",
-     "stance": "",
-     "forma": "",
-     "capacity": ""
+     "stance": "Astral Twilight",
+     "forma": "5 Forma",
+     "capacity": "69 of 70"
     },
     "companion": {
-     "name": "",
-     "weapon": "",
-     "mods": "",
-     "notes": ""
+     "name": "Panzer Vulpaphyla",
+     "weapon": "Panzer Claws",
+     "posture": "Assassin Posture",
+     "mods": [
+      "Viral Quills",
+      "Panzer Devolution",
+      "Fetch",
+      "Link Vitality",
+      "Link Fiber",
+      "Tenacious Bond",
+      "Loyal Companion",
+      "Medi-Pet Kit",
+      "Duplex Bond",
+      "Synth Deconstruct"
+     ],
+     "weaponMods": [
+      "Bite",
+      "Precision Conditioning",
+      "Shocking Claws",
+      "Cull the Weak",
+      "Bloodthirst",
+      "Flame Gland",
+      "Shock Collar",
+      ""
+     ],
+     "notes": "",
+     "weaponForma": "1 Forma",
+     "weaponCapacity": "0 of 60"
     },
     "operator": {
-     "school": "",
-     "nodes": "",
-     "amp": "",
-     "magus": "",
-     "ampArcanes": ""
+     "school": "Vazarin",
+     "nodes": "Mending Soul and Protective Sling (Vazarin) speed revives at the Revive Tower and heal and shield a teammate brought back with Resurgence Tokens, and Waybound Enduring Tides and Rejuvenating Tides (Vazarin) keep the Operator alive while running tokens across the map. Operator build not yet team-reviewed.",
+     "amp": "747 (Klamora Prism, Phahd Scaffold, Certus Brace)",
+     "magus": "Magus Elevate and Magus Repair",
+     "ampArcanes": "Eternal Eradicate and Eternal Onslaught"
+    },
+    "vehicles": {
+     "archwing": {
+      "name": "Amesha",
+      "mods": [
+       "Hyperion Thrusters",
+       "Primed Morphic Transformer",
+       "Efficient Transferral",
+       "Energy Amplifier",
+       "System Reroute",
+       "Auxiliary Power",
+       "Argon Plating",
+       "Superior Defenses"
+      ]
+     },
+     "archgun": {
+      "name": "Mausolon",
+      "mods": [
+       "Automatic Trigger",
+       "Dual Rounds",
+       "Rubedo-Lined Barrel",
+       "Venomous Clip",
+       "Polar Magazine",
+       "Ammo Chain",
+       "Critical Focus",
+       "Sabot Rounds"
+      ]
+     },
+     "archmelee": {
+      "name": "",
+      "mods": []
+     },
+     "necramech": {
+      "name": "",
+      "mods": []
+     },
+     "kdrive": {
+      "name": "",
+      "mods": []
+     }
     },
     "extra": "",
-    "why": [],
-    "confidence": "",
+    "why": [
+     "Arbitrations remove bleedout entirely: a death is instant, there is no self-revive, and reviving costs 5 Resurgence Tokens carried to a Revive Tower. Iron Skin is the answer in this map, a large absorb pool built from armor that has to be broken completely before Rhino's health is touched at all, so the death that burdens the squad with tokens should not happen.",
+     "Ironclad Charge, the augment in this map, raises armor for each enemy hit by Rhino Charge, and that armor feeds the next Iron Skin cast: charge through a group first, then cast, and Steel Fiber, Umbral Vitality, Umbral Intensify, and Arcane Guardian all stack into the same pool. Recast before the pool breaks, not after.",
+     "Arbitration Shield Drones are immune to abilities and shield the enemies around them, so no ability in this kit is the drone answer: the Torid, Laetum, and Xoris kill the drone first with weapon damage, and only then does the protected group take ability and area damage normally.",
+     "The hourly rotation gives a random frame and weapons +300% Ability Strength or +300% damage, but this build does not depend on drawing that bonus: Nourish, subsumed over Rhino Stomp, supplies energy and Viral application every run, and the strength-stacked Iron Skin and weapon maps carry endless scaling whether or not Rhino is the boosted pick that hour."
+    ],
+    "confidence": "Checked against the game data export and the wiki.",
     "test": ""
    }
   },
@@ -7744,7 +9194,7 @@
     "operator": {
      "school": "Vazarin",
      "nodes": "Mending Soul and Protective Sling (Vazarin). The team-reviewed build runs Vazarin because the mode's own tips name the Vazarin Tauron Strike as the squad revive tool. Mending Soul makes the first 4 revives instant (additional revives 100% faster), and Protective Sling grants 5s of damage immunity and heals 60% over 5s to any ally slung through.",
-     "amp": "Not named in the team-reviewed build — no number in the build depends on it. The all-round 747 (Klamora Prism, Phahd Scaffold, Certus Brace) is the standing default.",
+     "amp": "Not named in the team-reviewed build \u2014 no number in the build depends on it. The all-round 747 (Klamora Prism, Phahd Scaffold, Certus Brace) is the standing default.",
      "magus": "Magus Elevate and Magus Repair",
      "ampArcanes": "None named in the team-reviewed build"
     },
@@ -7821,117 +9271,208 @@
    "name": "Sortie",
    "group": "Endgame",
    "faction": "Daily",
-   "level": "50–100",
+   "level": "50\u2013100",
    "summary": "Three stages with daily modifiers, then a level 100 boss. Weapon or damage restrictions can force a swap.",
    "flags": [
     "Daily modifiers"
    ],
    "build": {
-    "status": "pending",
-    "pendingMessage": "Not yet team-reviewed",
+    "status": "Not yet team-reviewed",
+    "held": false,
     "role": "Daily three-stage Sortie loadout, with modifier swaps.",
+    "alsoFits": [],
     "warframe": {
-     "name": "",
-     "aura": "",
+     "name": "Vauban Prime",
+     "aura": "Growing Power",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Umbral Intensify",
+      "Umbral Vitality",
+      "Umbral Fiber",
+      "Hunter Adrenaline",
+      "Rolling Guard",
+      "Primed Continuity",
+      "Streamline",
+      "Photon Repeater"
      ],
-     "exilus": "",
+     "exilus": "Power Drift",
      "arcanes": [
-      "",
-      ""
+      "Arcane Persistence",
+      "Arcane Nullifier"
      ],
-     "helminth": "",
+     "helminth": "Gloom in place of Tesla Nervos",
      "shards": [
-      "",
-      "",
-      "",
-      "",
-      ""
+      {
+       "color": "Crimson",
+       "tau": true,
+       "bonus": "ability_strength"
+      },
+      {
+       "color": "Azure",
+       "tau": true,
+       "bonus": "armor"
+      },
+      {
+       "color": "Azure",
+       "tau": true,
+       "bonus": "armor"
+      },
+      {
+       "color": "Azure",
+       "tau": true,
+       "bonus": "armor"
+      },
+      {
+       "color": "Azure",
+       "tau": true,
+       "bonus": "armor"
+      }
      ],
-     "forma": "",
-     "capacity": ""
+     "forma": "4 Forma (3 Umbra)",
+     "capacity": "71 of 74"
     },
     "primary": {
-     "name": "",
+     "name": "Torid",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Galvanized Chamber",
+      "Galvanized Aptitude",
+      "Critical Delay",
+      "Vital Sense",
+      "Primed Shred",
+      "Stormbringer",
+      "Thermite Rounds",
+      "Malignant Force"
      ],
-     "exilus": "",
-     "arcane": "",
+     "exilus": "Vigilante Supplies",
+     "arcane": "Primary Merciless",
      "incarnon": "",
      "stance": "",
-     "forma": "",
-     "capacity": ""
+     "forma": "6 Forma",
+     "capacity": "57 of 60"
     },
     "secondary": {
-     "name": "",
+     "name": "Laetum",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Hornet Strike",
+      "Galvanized Diffusion",
+      "Galvanized Shot",
+      "Lethal Torrent",
+      "Scorch",
+      "Jolt",
+      "Frostbite",
+      "Pistol Elementalist"
      ],
-     "exilus": "",
-     "arcane": "",
+     "exilus": "Lethal Momentum",
+     "arcane": "Secondary Deadhead",
      "incarnon": "",
      "stance": "",
-     "forma": "",
-     "capacity": ""
+     "forma": "4 Forma",
+     "capacity": "60 of 60"
     },
     "melee": {
-     "name": "",
+     "name": "Xoris",
      "mods": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "Condition Overload",
+      "Blood Rush",
+      "Weeping Wounds",
+      "Organ Shatter",
+      "Voltaic Strike",
+      "Killing Blow",
+      "Primed Fury",
+      "Volatile Rebound"
      ],
-     "exilus": "",
-     "arcane": "",
+     "exilus": "Whirlwind",
+     "arcane": "Melee Influence",
      "incarnon": "",
-     "stance": "",
-     "forma": "",
-     "capacity": ""
+     "stance": "Astral Twilight",
+     "forma": "5 Forma",
+     "capacity": "69 of 70"
     },
     "companion": {
-     "name": "",
-     "weapon": "",
-     "mods": "",
-     "notes": ""
+     "name": "Panzer Vulpaphyla",
+     "weapon": "Panzer Claws",
+     "posture": "Assassin Posture",
+     "mods": [
+      "Viral Quills",
+      "Panzer Devolution",
+      "Fetch",
+      "Link Vitality",
+      "Link Fiber",
+      "Tenacious Bond",
+      "Loyal Companion",
+      "Medi-Pet Kit",
+      "Duplex Bond",
+      "Synth Deconstruct"
+     ],
+     "weaponMods": [
+      "Bite",
+      "Precision Conditioning",
+      "Shocking Claws",
+      "Cull the Weak",
+      "Bloodthirst",
+      "Flame Gland",
+      "Shock Collar",
+      ""
+     ],
+     "notes": "",
+     "weaponForma": "1 Forma",
+     "weaponCapacity": "0 of 60"
     },
     "operator": {
-     "school": "",
-     "nodes": "",
-     "amp": "",
-     "magus": "",
-     "ampArcanes": ""
+     "school": "Zenurik",
+     "nodes": "Wellspring and Inner Might (Zenurik) fund Bastille, Vortex, and the Gloom upkeep across three stages, with Waybound Last Gasp (Unairu) as the self-revive and Enduring Tides (Vazarin) for Operator health in the level 100 final stage. Operator build not yet team-reviewed.",
+     "amp": "747 (Klamora Prism, Phahd Scaffold, Certus Brace)",
+     "magus": "Magus Elevate and Magus Repair",
+     "ampArcanes": "Virtuos Shadow and Eternal Eradicate"
+    },
+    "vehicles": {
+     "archwing": {
+      "name": "Amesha",
+      "mods": [
+       "Hyperion Thrusters",
+       "Primed Morphic Transformer",
+       "Efficient Transferral",
+       "Energy Amplifier",
+       "System Reroute",
+       "Auxiliary Power",
+       "Argon Plating",
+       "Superior Defenses"
+      ]
+     },
+     "archgun": {
+      "name": "Mausolon",
+      "mods": [
+       "Automatic Trigger",
+       "Dual Rounds",
+       "Rubedo-Lined Barrel",
+       "Venomous Clip",
+       "Polar Magazine",
+       "Ammo Chain",
+       "Critical Focus",
+       "Sabot Rounds"
+      ]
+     },
+     "archmelee": {
+      "name": "",
+      "mods": []
+     },
+     "necramech": {
+      "name": "",
+      "mods": []
+     },
+     "kdrive": {
+      "name": "",
+      "mods": []
+     }
     },
     "extra": "",
-    "why": [],
-    "confidence": "",
+    "why": [
+     "Bastille suspends groups of level 50 to 100 enemies and strips their armor the longer they hang in it, and Enduring Bastille in this config keeps that control up through Defense, Mobile Defense, and Interception style Sortie stages.",
+     "Gloom in place of Tesla Nervos slows everything approaching an objective or the squad, which blunts daily modifier stages where enemy damage or speed is raised.",
+     "The frame does the control work, so a weapon or damage restriction modifier that forces a swap in one slot does not collapse the loadout: Torid, Laetum, and Xoris each carry a stage on their own while Bastille holds the room.",
+     "Arcane Nullifier in this config blocks Magnetic procs that would drain energy, a recurring Sortie hazard, and the Umbral health and armor set plus Rolling Guard carries Vauban into the level 100 boss stage that ends the set.",
+     "Vortex gathers spread enemies into one Torid or Xoris target for the Exterminate and Survival style stages, keeping clear speed up without changing frames between the three daily stages."
+    ],
+    "confidence": "Checked against the game data export and the wiki.",
     "test": ""
    }
   },
@@ -7940,7 +9481,7 @@
    "name": "Elite Sanctuary Onslaught",
    "group": "Endgame",
    "faction": "All (weekly rotation)",
-   "level": "Zones from level 60–70, rising past 250",
+   "level": "Zones from level 60\u201370, rising past 250",
    "summary": "Endless Sanctuary zones run by Cephalon Simaris: kill fast enough to keep the Efficiency meter alive and take the Data-Conduit every 2 minutes 30 seconds. Buffs, active abilities, and Energy reset at every zone change, and repeated ability use triggers Simaris lockouts.",
    "flags": [
     "Efficiency timer",
@@ -8068,10 +9609,10 @@
     },
     "operator": {
      "school": "Zenurik",
-     "nodes": "Wellspring (5 Energy/s for 30s) is cast at every conduit to keep the nuke rotation fed, and Hardened Wellspring adds +20% Ability Strength inside the well. Waybound Last Gasp (Unairu) covers a death without ending the run. The amp does no work in this mode — there are no Void targets — so the Operator is an energy and safety tool only. Operator build not yet team-reviewed.",
-     "amp": "747 (Klamora Prism, Phahd Scaffold, Certus Brace) — the standing all-round amp, carried for Last Gasp kills if it triggers",
+     "nodes": "Wellspring (5 Energy/s for 30s) is cast at every conduit to keep the nuke rotation fed, and Hardened Wellspring adds +20% Ability Strength inside the well. Waybound Last Gasp (Unairu) covers a death without ending the run. The amp does no work in this mode \u2014 there are no Void targets \u2014 so the Operator is an energy and safety tool only. Operator build not yet team-reviewed.",
+     "amp": "747 (Klamora Prism, Phahd Scaffold, Certus Brace) \u2014 the standing all-round amp, carried for Last Gasp kills if it triggers",
      "magus": "Magus Elevate and Magus Repair",
-     "ampArcanes": "Virtuos Shadow and Eternal Eradicate — the standing all-round pair; ESO has no amp-gated mechanic"
+     "ampArcanes": "Virtuos Shadow and Eternal Eradicate \u2014 the standing all-round pair; ESO has no amp-gated mechanic"
     },
     "vehicles": {
      "archwing": {
@@ -8110,7 +9651,7 @@
    "group": "Star Chart",
    "faction": "Varies by node",
    "level": "+100 (+50 in Archwing / Railjack)",
-   "summary": "Enemy health and shields are 2.5×. Acolytes can spawn. This is the general star-chart Steel Path loadout. Named endgame modes and bosses have their own cards.",
+   "summary": "Enemy health and shields are 2.5\u00d7. Acolytes can spawn. This is the general star-chart Steel Path loadout. Named endgame modes and bosses have their own cards.",
    "flags": [
     "Steel Path"
    ],
@@ -9826,7 +11367,7 @@
    },
    {
     "title": "Teshin and Baro",
-    "detail": "Steel Path Teshin: 3× Forma for 75 Steel Essence. Baro is not visiting this week. Next arrival: Friday, Dec 11, 2026, 9:00 AM ET (14:00 UTC) at Larunda Relay (Mercury), until Sunday, Dec 13, 2026, 9:00 AM ET (14:00 UTC).",
+    "detail": "Steel Path Teshin: 3\u00d7 Forma for 75 Steel Essence. Baro is not visiting this week. Next arrival: Friday, Dec 11, 2026, 9:00 AM ET (14:00 UTC) at Larunda Relay (Mercury), until Sunday, Dec 13, 2026, 9:00 AM ET (14:00 UTC).",
     "activityId": null
    }
   ]
