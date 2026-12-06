@@ -586,7 +586,7 @@
     }).join("");
     const ex = S.builds.quickBuildsExcluded || [];
     const empty = matched.length ? "" : `<p class="muted" data-no-results>No Quick Builds match that filter.</p>`;
-    const body = `<p class="lead">${list.length} past Quick Builds that fit the rules. Each shows its total Forma and where it goes, worked out by this app from wiki mod data. Not yet team-reviewed.</p>
+    const body = `<p class="lead">${list.length} Quick Builds that fit the rules. Each shows its total Forma and where it goes, worked out by this app from wiki mod data. Each card is marked Not yet team-reviewed or Team-reviewed.</p>
       ${bar}
       ${empty}${groups}
       <details class="excluded"><summary>Not imported and why (${ex.length})</summary>
