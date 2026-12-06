@@ -1,7 +1,8 @@
 /* Shared search, filters, hash, shards, guides, and dialogs for Warframe Loadouts v2. */
 (function (root) {
   "use strict";
-  const TAB_IDS = ["activities", "quick-builds", "all-round", "builder", "weekly", "events"];
+  const TAB_IDS = ["home", "warframes", "frame", "activities", "events", "all-round", "weekly", "editor"];
+  const LEGACY_TABS = { "quick-builds": "warframes", "bot-builds": "warframes", "builder": "editor", "mods": "editor" };
   const filtersByTab = {};
   let shardData = null;
   let guides = { builds: {} };
@@ -20,31 +21,38 @@
   }
 
   function parseHash() {
-    const raw = (location.hash || "#activities").replace(/^#/, "");
+    const raw = (location.hash || "").replace(/^#/, "");
     const qAt = raw.indexOf("?");
     const path = (qAt >= 0 ? raw.slice(0, qAt) : raw);
     const query = qAt >= 0 ? raw.slice(qAt + 1) : "";
     const parts = path.split("/").filter(Boolean);
-    let tab = parts[0] || "activities";
-    const incoming = tab;
-    if (tab === "bot-builds") tab = "quick-builds";
-    if (tab === "mods") tab = "builder";
-    if (!TAB_IDS.includes(tab)) tab = "activities";
+    let tab = parts[0] || "home";
+    if (tab === "warframe") tab = "frame";
+    if (LEGACY_TABS[tab]) tab = LEGACY_TABS[tab];
+    if (!TAB_IDS.includes(tab)) tab = "home";
     const filters = {};
     new URLSearchParams(query).forEach((v, k) => { if (v) filters[k] = v; });
     filtersByTab[tab] = filters;
-    const parsed = { tab, activityId: parts[1] || null, subId: parts[2] || null, filters };
-    if (incoming === "mods" || incoming === "bot-builds") {
-      writeHash(tab, incoming === "mods" ? null : parsed.activityId, incoming === "mods" ? null : parsed.subId);
-    }
-    return parsed;
+    return {
+      tab,
+      activityId: tab === "activities" ? (parts[1] || null) : null,
+      subId: tab === "activities" ? (parts[2] || null) : null,
+      frameSlug: tab === "frame" ? (parts[1] || null) : null,
+      filters
+    };
   }
 
   function writeHash(tab, activityId, subId) {
-    let path = tab;
-    if (tab === "activities" && activityId) {
-      path += "/" + activityId;
-      if (subId) path += "/" + subId;
+    if (LEGACY_TABS[tab]) tab = LEGACY_TABS[tab];
+    let path;
+    if (tab === "home") path = "home";
+    else if (tab === "frame") path = "warframe/" + (activityId || "");
+    else {
+      path = tab;
+      if (tab === "activities" && activityId) {
+        path += "/" + activityId;
+        if (subId) path += "/" + subId;
+      }
     }
     const f = filtersByTab[tab] || {};
     const qs = new URLSearchParams();
@@ -544,18 +552,18 @@
 
   function renderHelp() {
     return `<h3 id="help-title">How to use this app</h3>
-      <h4>Tabs</h4>
-      <p>Activities holds one card per game mode. Quick Builds are past setups with a computed Forma total. Each one is marked Not yet team-reviewed until it is Team-reviewed. Team-reviewed means the review team agreed on the build. Build Your Own is where you pick a mission and a Warframe, see the riven-free Quick Builds that fit, and edit any slot in the in-game style arsenal on the same tab. Best All-Round lists a Team-reviewed Uriel loadout for general Steel Path. Steel Path (General) lists a Team-reviewed Vauban Prime loadout. The overall rating is AT RISK. This Week lists the current weekly reset notes and the Quick Builds that fit each item. Events lists recurring and returning events (Plague Star, Dog Days, Belly of the Beast, Thermia Fractures, Star Days, Nights of Naberus and more), with what each one is, how it works, what is worth farming, and a loadout. Dog Days shows the forced Soaktron and Noodletron gear instead of a build.</p>
+      <h4>Finding a build</h4>
+      <p>The home page is a search box and three doors. Search finds Warframes, activities, events, and builds by name. Warframes opens the library A to Z: every Warframe has its own page with its God build and its Best build, each with a computed Forma total and where every Forma goes. Activities holds one card per game mode, with its filled loadout and the riven-free Quick Builds that fit. Events lists recurring and returning events (Plague Star, Dog Days, Belly of the Beast, Thermia Fractures, Star Days, Nights of Naberus and more), with what each one is, how it works, what is worth farming, and a loadout. Dog Days shows the forced Soaktron and Noodletron gear instead of a build. Best All-Round and This Week sit quietly under the three doors on the home page. Each build is marked Not yet team-reviewed until it is Team-reviewed. Team-reviewed means the review team agreed on the build. Best All-Round lists a Team-reviewed Uriel loadout for general Steel Path. Steel Path (General) lists a Team-reviewed Vauban Prime loadout. The overall rating is AT RISK.</p>
       <h4>Build Your Own arsenal</h4>
-      <p>The suggested loadout on Build Your Own loads into the arsenal below the picker. Use the slot buttons to edit the Warframe, primary, secondary, or melee, then tap a slot to place a mod, set a polarity, or load a recommended Quick Build. Capacity is the bar at the top. Warframes also have two arcane slots and five Archon Shard slots. Guns and melee have a weapon arcane slot (a weapon Arcane Adapter is required in game). Your setup is saved in this browser only.</p>
+      <p>Every build has an Open in Build Your Own button. It opens the arsenal editor loaded with that build. Use the slot buttons to edit the Warframe, primary, secondary, or melee, then tap a slot to place a mod, set a polarity, or load a recommended Quick Build. Capacity is the bar at the top. Warframes also have two arcane slots and five Archon Shard slots. Guns and melee have a weapon arcane slot (a weapon Arcane Adapter is required in game). Your setup is saved in this browser only.</p>
       <h4>Forma warning</h4>
       <p>If the build is over capacity, a warning tells you how many Forma you need and where they go. Each Forma resets the item to rank 0, so you re-level it. On Kuva, Tenet, Coda and Paracesis weapons, each Forma also adds 2 ranks, up to 40 at 5 Forma, and those Forma count in the total.</p>
       <h4>Apply Forma</h4>
       <p>Apply these Forma, or Auto Forma, places the fewest-Forma plan on the slots. Remove all Forma returns the built-in polarities. After the first Forma you can swap polarities between slots for free.</p>
       <h4>Search and filters</h4>
-      <p>Every browse tab, including Events, has a search box and filters. On Events you can filter by group, event type, typical month and loadout kind. You can filter Quick Builds by Warframe, item category, weapon type, subtype, game mode, review status (Not yet team-reviewed or Team-reviewed), Forma count, Helminth, Incarnon, arcane, and shard color. The current filters are stored in the page link, so you can share or bookmark them. Clear filters removes them.</p>
+      <p>Search on the home page is the main finder. Inside Warframes there is one quiet refinement, review status (Not yet team-reviewed or Team-reviewed). Events keeps its own search box and group filter. Page links carry the view and any Events filters, so you can share or bookmark them.</p>
       <h4>Saving</h4>
-      <p>The arsenal on Build Your Own writes to local storage in this browser (key wf-modscreen-v2). Nothing is uploaded. Clearing site data, or another browser, starts a fresh setup.</p>`;
+      <p>The arsenal editor writes to local storage in this browser (key wf-modscreen-v2). Nothing is uploaded. Clearing site data, or another browser, starts a fresh setup.</p>`;
   }
 
   function hasIssues() {

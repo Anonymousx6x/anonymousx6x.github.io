@@ -1,17 +1,35 @@
-/* Warframe Loadouts v2. Builds come from builds.json, mod data from data/game.json. */
+/* Warframe Loadouts v2. Builds come from builds.json, mod data from data/game.json.
+   Calm front door: home search + Warframes / Activities / Events categories.
+   Frame pages carry each frame's God and Best builds. The arsenal editor
+   opens from a build, preloaded with it. */
 
 const PENDING = "Not yet team-reviewed";
-const TAB_IDS = ["activities", "quick-builds", "all-round", "builder", "weekly", "events"];
 
 const state = {
   data: null,
-  tab: "activities",
+  events: null,
+  view: "home",
   activityId: null,
-  subId: null
+  subId: null,
+  frameSlug: null,
+  frameStatus: "",
+  homeQ: ""
 };
 
 const $ = (id) => document.getElementById(id);
 const UI = () => window.WFUI;
+
+function slugify(text) {
+  return String(text || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+function frameRecord(slug) {
+  return (state.data?.frames || []).find((f) => slugify(f.name) === slug) || null;
+}
+
+function buildById(id) {
+  return (state.data?.quickBuilds || []).find((b) => b.id === id) || null;
+}
 
 function dash(value) {
   const text = (value ?? "").toString().trim();
@@ -53,117 +71,6 @@ function findBuild(activity, subId) {
   }
   return { title: activity.name, parent: null, build: activity.build, flags: activity.flags, summary: activity.summary, activity };
 }
-
-function setHash() {
-  UI().writeHash(state.tab, state.activityId, state.subId);
-}
-
-function readHash() {
-  const h = UI().parseHash();
-  state.tab = TAB_IDS.includes(h.tab) ? h.tab : "activities";
-  state.activityId = h.activityId;
-  state.subId = h.subId;
-}
-
-function showTab(tab, activityId, subId) {
-  state.tab = tab;
-  if (tab !== "activities") {
-    state.activityId = null;
-    state.subId = null;
-  } else {
-    if (activityId !== undefined) state.activityId = activityId;
-    if (subId !== undefined) state.subId = subId;
-  }
-  setHash();
-  render();
-  $("main").focus({ preventScroll: true });
-  window.scrollTo(0, 0);
-}
-
-function renderTabs() {
-  document.querySelectorAll("[data-tab]").forEach((button) => {
-    const selected = button.dataset.tab === state.tab;
-    button.setAttribute("aria-selected", selected ? "true" : "false");
-    button.tabIndex = selected ? 0 : -1;
-  });
-  document.querySelectorAll(".panel").forEach((panel) => {
-    panel.classList.toggle("active", panel.id === "panel-" + state.tab);
-  });
-}
-
-function activityModes() {
-  const names = ["Steel Path", "Circuit", "Archon Hunt", "Netracells", "Disruption", "Survival", "Defense"];
-  (state.data.activities || []).forEach((a) => { if (a.name && !names.includes(a.name)) names.push(a.name); });
-  return names;
-}
-
-function renderActivityFilters(rebuild) {
-  const wrap = $("activity-filters");
-  if (!wrap) return;
-  const f = UI().getFilters("activities");
-  const all = state.data.activities || [];
-  const items = all.filter((item) => UI().matchActivity(item, f));
-  if (rebuild || !wrap.dataset.ready) {
-    const groups = ["All", ...(state.data.groups || [])];
-    const chips = `<div class="chips" id="group-chips" aria-label="Filter by group">${groups.map((g) => UI().chip("group", g === "All" ? "" : g, f.group || "", g)).join("")}</div>`;
-    const mode = UI().select("mode", f.mode || "", activityModes(), "Any mode", "Game mode");
-    wrap.innerHTML = UI().filterBar({
-      label: "Search activities",
-      searchId: "activity-search",
-      placeholder: "Search activities",
-      filters: f,
-      shown: items.length,
-      total: all.length,
-      controls: chips + mode
-    });
-    wrap.dataset.ready = "1";
-  } else {
-    UI().syncFilterMeta(wrap, items.length, all.length, f);
-  }
-  return items;
-}
-
-function renderActivities(opts) {
-  const list = $("activity-grid");
-  const detail = $("activity-detail");
-  const browse = $("activity-browse");
-  if (!list) return;
-
-  if (state.activityId) {
-    const activity = findActivity(state.activityId);
-    const found = findBuild(activity, state.subId);
-    browse.classList.add("hidden");
-    detail.classList.remove("hidden");
-    if (!found) {
-      detail.innerHTML = `<button class="back" type="button" data-back>Back to activities</button><p class="error">That activity was not found.</p>`;
-      return;
-    }
-    detail.innerHTML = renderDetail(activity, found);
-    return;
-  }
-
-  browse.classList.remove("hidden");
-  detail.classList.add("hidden");
-  const items = renderActivityFilters(opts && opts.rebuild);
-  list.innerHTML = items.length
-    ? items.map(activityCard).join("")
-    : `<p class="muted" data-no-results>No activities match that filter. Try Clear filters, or search a different name or group.</p>`;
-}
-
-function activityCard(item) {
-  const flags = (item.flags || []).map((flag) => `<span class="flag">${escapeHtml(flag)}</span>`).join("");
-  const count = item.subActivities ? `<span class="muted">${item.subActivities.length} sub-cards</span>` : "";
-  const pill = isFilledLoadout(item.build) ? statusPill(item.build) : "";
-  return `<button class="card" type="button" data-open="${item.id}">
-    <span class="group-tag">${escapeHtml(item.group)}</span>
-    <h3>${escapeHtml(item.name)}</h3>
-    <p>${escapeHtml(item.summary || "")}</p>
-    ${pill}
-    ${count}
-    <div class="flags">${flags}</div>
-  </button>`;
-}
-
 
 function isHeldLoadout(build) {
   return !!(build && build.held);
@@ -214,7 +121,6 @@ function renderModeNote(note) {
   if (!note) return "";
   return `<p class="kit-note">${escapeHtml(note.text)} Source: <a href="${escapeHtml(note.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(note.title)} on the Warframe Wiki</a>.</p>`;
 }
-
 
 function setExpanded(btn, open) {
   if (!btn) return;
@@ -406,7 +312,6 @@ function renderSuggestedKit(activity, weeklyItem, opts) {
     ${cards.join("")}
   </section>`;
 }
-
 
 function modsArray(value) {
   if (Array.isArray(value)) return value.filter((m) => String(m || "").trim());
@@ -655,67 +560,224 @@ function allRoundFound() {
   return { title: "Best All-Round", flags: [], summary: all.summary, build: all.build, activity: findActivity("steel-path") || { group: "Steel Path", name: "Steel Path", id: "steel-path" } };
 }
 
-function renderAllRound(opts) {
-  const root = $("all-round-root");
-  const wrap = $("all-round-filters");
-  const found = allRoundFound();
-  const f = UI().getFilters("all-round");
-  const hay = [found.title, found.summary, found.build?.role, found.build?.warframe?.name, "Steel Path"].join(" ");
-  const qOk = !f.q || hay.toLowerCase().includes(f.q.toLowerCase());
-  const frameOk = !f.frame || hay.toLowerCase().includes(f.frame.toLowerCase());
-  const modeOk = !f.mode || hay.toLowerCase().includes(f.mode.toLowerCase()) || f.mode === "Steel Path";
-  const shown = (qOk && frameOk && modeOk) ? 1 : 0;
-  if (wrap && (opts && opts.rebuild || !wrap.dataset.ready)) {
-    wrap.innerHTML = UI().filterBar({
-      label: "Search Best All-Round",
-      searchId: "all-round-search",
-      placeholder: "Search this card",
-      filters: f,
-      shown,
-      total: 1,
-      controls: UI().select("frame", f.frame || "", (state.data.quickBuilds || []).filter((b) => b.kind === "warframe").map((b) => b.item).filter((v, i, a) => a.indexOf(v) === i).sort(), "Any Warframe", "Warframe") +
-        UI().select("mode", f.mode || "", activityModes(), "Any mode", "Game mode")
-    });
-    wrap.dataset.ready = "1";
-  } else if (wrap) {
-    UI().syncFilterMeta(wrap, shown, 1, f);
-  }
-  if (!shown) {
-    root.innerHTML = noResults("No Best All-Round card matches that filter. Try Clear filters, or pick a different Warframe or mode.");
-    return;
-  }
-  root.innerHTML = renderBuildCard("Best All-Round", found);
+function activityCard(item) {
+  const flags = (item.flags || []).map((flag) => `<span class="flag">${escapeHtml(flag)}</span>`).join("");
+  const count = item.subActivities ? `<span class="muted">${item.subActivities.length} sub-cards</span>` : "";
+  const pill = isFilledLoadout(item.build) ? statusPill(item.build) : "";
+  return `<a class="card" href="#activities/${item.id}">
+    <span class="group-tag">${escapeHtml(item.group)}</span>
+    <h3>${escapeHtml(item.name)}</h3>
+    <p>${escapeHtml(item.summary || "")}</p>
+    ${pill}
+    ${count}
+    <div class="flags">${flags}</div>
+  </a>`;
 }
 
-function renderWeekly(opts) {
-  const root = $("weekly-root");
-  const wrap = $("weekly-filters");
-  const weekly = state.data.weekly;
-  const f = UI().getFilters("weekly");
-  const all = weekly.items || [];
-  const items = all.filter((item) => {
-    if (f.q) {
-      const hay = [item.title, item.detail].join(" ").toLowerCase();
-      if (!hay.includes(f.q.toLowerCase())) return false;
+
+/* ---------- routing ---------- */
+
+const VIEW_PANEL = {
+  home: "panel-home",
+  warframes: "panel-warframes",
+  frame: "panel-frame",
+  activities: "panel-activities",
+  events: "panel-events",
+  "all-round": "panel-all-round",
+  weekly: "panel-weekly",
+  editor: "panel-editor"
+};
+const VIEW_NAV = { home: "home", warframes: "warframes", frame: "warframes", activities: "activities", events: "events" };
+
+function readRoute() {
+  const h = UI().parseHash();
+  state.view = h.tab;
+  state.activityId = h.activityId;
+  state.subId = h.subId;
+  state.frameSlug = h.frameSlug;
+  if (h.tab === "warframes") state.frameStatus = h.filters.status || "";
+}
+
+function go(hash) {
+  if (location.hash === hash) { readRoute(); render(); window.scrollTo(0, 0); }
+  else location.hash = hash;
+}
+
+/* ---------- home ---------- */
+
+function homeMatches(q) {
+  const needle = q.trim().toLowerCase();
+  if (!needle) return null;
+  const frames = (state.data.frames || [])
+    .filter((f) => f.name.toLowerCase().includes(needle))
+    .slice(0, 8);
+  const activities = (state.data.activities || [])
+    .filter((a) => [a.name, a.summary, a.group].join(" ").toLowerCase().includes(needle))
+    .slice(0, 8);
+  const events = ((state.events && state.events.events) || [])
+    .filter((e) => [e.name, e.summary, e.kind, e.group].join(" ").toLowerCase().includes(needle))
+    .slice(0, 8);
+  const builds = (state.data.quickBuilds || [])
+    .filter((b) => [b.title, b.item, b.activity].join(" ").toLowerCase().includes(needle))
+    .slice(0, 8);
+  return { frames, activities, events, builds };
+}
+
+function renderHomeResults() {
+  const box = $("home-results");
+  if (!box) return;
+  const found = homeMatches(state.homeQ || "");
+  if (!found) { box.innerHTML = ""; return; }
+  const total = found.frames.length + found.activities.length + found.events.length + found.builds.length;
+  if (!total) {
+    box.innerHTML = `<p class="muted home-none">Nothing in the library matches that yet. Try a Warframe name, an activity like Netracells, or an event like Plague Star.</p>`;
+    return;
+  }
+  const group = (title, items) => items.length
+    ? `<h3 class="search-group">${escapeHtml(title)}</h3><ul class="search-list">${items.join("")}</ul>`
+    : "";
+  const frameItems = found.frames.map((f) =>
+    `<li><a class="search-hit" href="#warframe/${slugify(f.name)}"><span>${escapeHtml(f.name)}</span>${statusPill({ status: f.status })}</a></li>`);
+  const actItems = found.activities.map((a) =>
+    `<li><a class="search-hit" href="#activities/${escapeHtml(a.id)}"><span>${escapeHtml(a.name)}</span><span class="muted small">${escapeHtml(a.group || "")}</span></a></li>`);
+  const eventItems = found.events.map((e) =>
+    `<li><button type="button" class="search-hit as-btn" data-event-q="${escapeHtml(e.name)}"><span>${escapeHtml(e.name)}</span><span class="muted small">Event</span></button></li>`);
+  const buildItems = found.builds.map((b) => {
+    const rec = (state.data.frames || []).find((f) => f.name === b.item);
+    if (b.kind === "warframe" && rec) {
+      return `<li><a class="search-hit" href="#warframe/${slugify(rec.name)}"><span>${escapeHtml(b.title)}</span><span class="muted small">${escapeHtml(b.activity || "")}</span></a></li>`;
     }
-    if (f.mode && !(item.title || "").toLowerCase().includes(f.mode.toLowerCase()) && !(item.detail || "").toLowerCase().includes(f.mode.toLowerCase())) return false;
+    return `<li><button type="button" class="search-hit as-btn" data-openbuild="${escapeHtml(b.id)}"><span>${escapeHtml(b.title)}</span><span class="muted small">Open in Build Your Own</span></button></li>`;
+  });
+  box.innerHTML = `<div class="search-results">${group("Warframes", frameItems)}${group("Activities", actItems)}${group("Events", eventItems)}${group("Builds", buildItems)}</div>`;
+}
+
+/* ---------- warframes library ---------- */
+
+function renderWarframes() {
+  const root = $("warframes-root");
+  if (!root) return;
+  const frames = [...(state.data.frames || [])].sort((a, b) => a.name.localeCompare(b.name));
+  const statuses = ["", "Team-reviewed", "Not yet team-reviewed"];
+  const chips = `<div class="chips refine-row" aria-label="Refine by review status">${statuses.map((s) =>
+    `<button type="button" class="chip" data-frame-status="${escapeHtml(s)}" aria-pressed="${state.frameStatus === s ? "true" : "false"}">${s || "All"}</button>`).join("")}</div>`;
+  const shown = frames.filter((f) => !state.frameStatus || f.status === state.frameStatus);
+  let lastLetter = "";
+  const rows = shown.map((f) => {
+    const letter = f.name.charAt(0).toUpperCase();
+    const head = letter !== lastLetter ? `<h3 class="frame-letter">${escapeHtml(letter)}</h3>` : "";
+    lastLetter = letter;
+    return `${head}<a class="frame-row" href="#warframe/${slugify(f.name)}">
+      <span class="frame-name">${escapeHtml(f.name)}</span>
+      <span class="frame-tiers muted">God · Best</span>
+      ${statusPill({ status: f.status })}
+    </a>`;
+  }).join("");
+  const ex = state.data.quickBuildsExcluded || [];
+  const excluded = ex.length ? `<details class="excluded"><summary>Not imported and why (${ex.length})</summary>
+    <table class="extable"><thead><tr><th>Date</th><th>Build</th><th>Why not</th></tr></thead><tbody>
+    ${ex.map((x) => `<tr><td>${escapeHtml(x.date)}</td><td>${escapeHtml(x.title)}<br><span class="muted small">${escapeHtml(UI().formatSource ? UI().formatSource(x.source) : "")}</span></td><td>${escapeHtml((x.reasons || []).join("; "))}</td></tr>`).join("")}
+    </tbody></table></details>` : "";
+  root.innerHTML = `<p class="lead">Every Warframe, A to Z. Open one for its God build and Best build.</p>
+    ${chips}
+    <div class="frame-list">${rows || noResults("No Warframes carry that review status yet.")}</div>
+    ${excluded}`;
+}
+
+/* ---------- one frame's page ---------- */
+
+function renderFramePage() {
+  const root = $("frame-root");
+  if (!root) return;
+  const rec = frameRecord(state.frameSlug);
+  if (!rec) {
+    root.innerHTML = `<p><a class="back" href="#warframes">Back to Warframes</a></p><p class="error">That Warframe was not found.</p>`;
+    return;
+  }
+  if (!window.WFMods || !window.WFMods.buildCard) {
+    root.innerHTML = `<p><a class="back" href="#warframes">Back to Warframes</a></p><p class="muted">Loading build data…</p>`;
+    return;
+  }
+  const god = buildById(rec.god);
+  const best = buildById(rec.best);
+  const card = window.WFMods.buildCard;
+  const tier = (b, label) => b ? `<section class="frame-tier"><h3 class="section-title">${label}</h3>${card(b)}</section>` : "";
+  const shownIds = new Set([rec.god, rec.best]);
+  const all = state.data.quickBuilds || [];
+  const wfExtras = all.filter((b) => !shownIds.has(b.id) && b.kind === "warframe" && b.item === rec.name);
+  const family = [god, best, ...wfExtras].filter(Boolean);
+  const base = rec.name.replace(/ Prime$/, "");
+  const weaponExtras = all.filter((b) => {
+    if (shownIds.has(b.id) || b.kind === "warframe") return false;
+    if (!family.some((h) => UI().shareWriteup(b, h))) return false;
+    const tag = /\(([^)]+) loadout\)/.exec(b.title || "");
+    if (tag && tag[1] !== rec.name && tag[1] !== base) return false;
     return true;
   });
-  if (wrap && (opts && opts.rebuild || !wrap.dataset.ready)) {
-    wrap.innerHTML = UI().filterBar({
-      label: "Search this week",
-      searchId: "weekly-search",
-      placeholder: "Search this week",
-      filters: f,
-      shown: items.length,
-      total: all.length,
-      controls: UI().select("mode", f.mode || "", activityModes(), "Any mode", "Game mode")
-    });
-    wrap.dataset.ready = "1";
-  } else if (wrap) {
-    UI().syncFilterMeta(wrap, items.length, all.length, f);
+  const extras = [...wfExtras, ...weaponExtras];
+  const extrasHtml = extras.length
+    ? `<section class="frame-extras"><h3 class="section-title">More in the library for ${escapeHtml(rec.name)}</h3>
+       <div class="bgrid">${extras.map((b) => card(b)).join("")}</div></section>`
+    : "";
+  root.innerHTML = `<p><a class="back" href="#warframes">Back to Warframes</a></p>
+    <div class="frame-head">
+      <h2>${escapeHtml(rec.name)}</h2>
+      ${statusPill({ status: rec.status })}
+    </div>
+    <p class="lead">Two riven-free builds for ${escapeHtml(rec.name)}: the God build, and the Best build inside a tight Forma budget. Open either in Build Your Own to edit it in the arsenal.</p>
+    ${tier(god, "God build")}
+    ${tier(best, "Best build")}
+    ${extrasHtml}`;
+}
+
+/* ---------- activities ---------- */
+
+
+function renderActivities() {
+  const detail = $("activity-detail");
+  const browse = $("activity-browse");
+  const groupsHost = $("activity-groups");
+  if (!detail || !browse) return;
+
+  if (state.activityId) {
+    const activity = findActivity(state.activityId);
+    const found = findBuild(activity, state.subId);
+    browse.classList.add("hidden");
+    detail.classList.remove("hidden");
+    if (!found) {
+      detail.innerHTML = `<button class="back" type="button" data-back>Back to activities</button><p class="error">That activity was not found.</p>`;
+      return;
+    }
+    detail.innerHTML = renderDetail(activity, found);
+    return;
   }
-  const cards = items.map((item) => {
+
+  browse.classList.remove("hidden");
+  detail.classList.add("hidden");
+  if (!groupsHost) return;
+  const all = state.data.activities || [];
+  const groupNames = [...(state.data.groups || [])];
+  all.forEach((a) => { if (a.group && !groupNames.includes(a.group)) groupNames.push(a.group); });
+  groupsHost.innerHTML = groupNames.map((g) => {
+    const items = all.filter((a) => a.group === g);
+    if (!items.length) return "";
+    return `<h3 class="section-title act-group-title">${escapeHtml(g)}</h3><div class="grid">${items.map(activityCard).join("")}</div>`;
+  }).join("");
+}
+
+/* ---------- all-round and weekly ---------- */
+
+function renderAllRound() {
+  const root = $("all-round-root");
+  if (!root) return;
+  root.innerHTML = renderBuildCard("Best All-Round", allRoundFound());
+}
+
+function renderWeekly() {
+  const root = $("weekly-root");
+  if (!root) return;
+  const weekly = state.data.weekly;
+  const cards = (weekly.items || []).map((item) => {
     const act = item.activityId ? findActivity(item.activityId) : null;
     const body = `<span class="group-tag">This week</span><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.detail)}</p>`;
     const kit = renderSuggestedKit(act, item);
@@ -726,7 +788,7 @@ function renderWeekly(opts) {
   }).join("");
   root.innerHTML = `
     <p class="lead">${escapeHtml(weekly.label)}. Resets ${escapeHtml(weekly.resets)}. ${escapeHtml(weekly.note)}</p>
-    <div class="week-grid">${cards || noResults("No weekly items match that filter. Try Clear filters, or search a different name.")}</div>`;
+    <div class="week-grid">${cards}</div>`;
 }
 
 function renderEvents(opts) {
@@ -736,137 +798,12 @@ function renderEvents(opts) {
   });
 }
 
-function renderBuilder(opts) {
-  const mission = $("builder-mission");
-  const frame = $("builder-frame");
-  if (mission && !mission.options.length) {
-    mission.innerHTML = `<option value="">Select a mission type</option>` +
-      state.data.activities.map((item) => `<option value="${item.id}">${escapeHtml(item.name)}</option>`).join("");
-  }
-  if (frame) {
-    const placeholder = state.data.builder?.framePlaceholder || "Type any Warframe name";
-    if (!frame.getAttribute("placeholder")) frame.setAttribute("placeholder", placeholder);
-  }
-  const wrap = $("builder-filters");
-  const f = UI().getFilters("builder");
-  const list = state.data.quickBuilds || [];
-  const itemsByKey = window.WFMods && window.WFMods.state && window.WFMods.state.items || {};
-  const matched = list.filter((b) => UI().matchBuild(b, f, itemsByKey));
-  if (wrap && (opts && opts.rebuild || !wrap.dataset.ready)) {
-    const frames = list.filter((b) => b.kind === "warframe").map((b) => b.item).filter((v, i, a) => a.indexOf(v) === i).sort();
-    wrap.innerHTML = UI().filterBar({
-      label: "Search recommendations",
-      searchId: "builder-search",
-      placeholder: "Search Quick Builds and recommendations",
-      filters: f,
-      shown: matched.length,
-      total: list.length,
-      controls: UI().select("frame", f.frame || "", frames, "Any Warframe", "Warframe") +
-        UI().select("mode", f.mode || "", activityModes(), "Any mode", "Game mode") +
-        UI().select("forma", UI().formaValue(f), [{ value: "le2", label: "2 or fewer" }, { value: "3-4", label: "3 to 4" }, { value: "ge5", label: "5 or more" }], "Any Forma count", "Forma")
-    });
-    wrap.dataset.ready = "1";
-  } else if (wrap) {
-    UI().syncFilterMeta(wrap, matched.length, list.length, f);
-  }
-  const box = $("builder-matches");
-  if (box) {
-    box.innerHTML = matched.length
-      ? `<h2 class="section-title">Matching Quick Builds</h2>
-         <ul class="reco-list">${matched.map((b) => `<li><button type="button" class="act" data-openbuild="${escapeHtml(b.id)}">${escapeHtml(b.title)}</button> <span class="muted">${escapeHtml(b.activity)} · ${b.forma.total} Forma</span> <button type="button" class="act" data-guide-build="${escapeHtml(b.id)}">How to use this build</button></li>`).join("")}</ul>`
-      : (UI().hasAny(f) ? noResults("No Quick Builds match that filter. Try Clear filters, or pick a different Warframe, mode, or Forma count. The app only lists riven-free Quick Builds already in the library.") : "");
-  }
-  updateRecommendations();
-}
-
-function updateRecommendations() {
-  const activity = findActivity($("builder-mission").value);
-  const frame = ($("builder-frame").value || "").trim();
-  const box = $("builder-reco");
-  if (!box) return;
-  const warnings = state.data.builder?.warnings || [];
-  const warn = `<p class="muted" style="margin:16px 0 8px">Warning checks</p>
-    <ul class="warn-list">${warnings.map((w) => `<li>${escapeHtml(w)}</li>`).join("")}</ul>`;
-  if (!activity && !frame) {
-    box.innerHTML = `<p class="muted">Pick a mission type and a Warframe to see the best riven-free Quick Build the app has for that choice.</p>${warn}`;
-    return;
-  }
-  const lines = [];
-  if (activity) {
-    lines.push(`Mission: ${activity.name}. ${(activity.flags || []).join(", ") || "No special flags listed."}`);
-    if (activity.summary) lines.push(activity.summary);
-  }
-  if (frame) lines.push(`Frame pick: ${frame}.`);
-  const kitOpts = frame ? { frameName: frame } : {};
-  const kit = renderSuggestedKit(activity, null, kitOpts);
-  box.innerHTML = `<ul class="reco-list">${lines.map((line) => `<li>${escapeHtml(line)}</li>`).join("")}</ul>
-    ${kit}
-    ${warn}`;
-  maybeLoadSuggestedLoadout(activity, frame);
-}
-
-let lastSuggestedKey = "";
-function suggestedListFor(activity, frameName) {
-  const builds = state.data.quickBuilds || [];
-  let list = builds;
-  if (frameName) {
-    const q = frameName.toLowerCase().trim();
-    const frameHits = builds.filter((b) => b.kind === "warframe" && b.item.toLowerCase().includes(q));
-    if (frameHits.length) {
-      list = builds.filter((b) => frameHits.some((f) => f === b || UI().shareWriteup(b, f)));
-      if (!list.length) list = frameHits;
-    }
-  }
-  return UI().listFittingKits(list, activity, null, null);
-}
-
-function maybeLoadSuggestedLoadout(activity, frameName) {
-  if (!window.WFMods || !window.WFMods.loadLoadout) return;
-  if (!activity && !frameName) return;
-  const listed = suggestedListFor(activity, frameName);
-  const kit = listed.kits && listed.kits[0];
-  if (!kit || !kit.frame) return;
-  const key = [activity && activity.id, frameName || "", kit.frame.id, kit.primary && kit.primary.id, kit.secondary && kit.secondary.id, kit.melee && kit.melee.id].join("|");
-  if (key === lastSuggestedKey) return;
-  lastSuggestedKey = key;
-  window.WFMods.loadLoadout(kit);
-}
-
-function render(opts) {
-  const issuesBtn = document.querySelector("[data-open-issues]");
-  if (issuesBtn) issuesBtn.classList.toggle("hidden", !(window.WFUI && window.WFUI.hasIssues && window.WFUI.hasIssues()));
-  $("patch-pill").textContent = "Patch " + (state.data.meta.patch || "");
-  $("status-pill").textContent = state.data.meta.status || PENDING;
-  $("footer-disclaimer").textContent = state.data.meta.disclaimer;
-  renderTabs();
-  renderActivities(opts);
-  renderAllRound(opts);
-  renderWeekly(opts);
-  renderEvents(opts);
-  renderBuilder(opts);
-  if (window.WFMods) window.WFMods.render(opts);
-}
-
-function onTabKey(event) {
-  const tabs = [...document.querySelectorAll(".tab")];
-  const index = tabs.indexOf(event.target);
-  if (index < 0) return;
-  let next = index;
-  if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
-  else if (event.key === "ArrowLeft") next = (index + 1 + tabs.length - 2) % tabs.length;
-  else if (event.key === "Home") next = 0;
-  else if (event.key === "End") next = tabs.length - 1;
-  else return;
-  event.preventDefault();
-  tabs[next].focus();
-  showTab(tabs[next].dataset.tab);
-}
-
+/* ---------- editor ---------- */
 
 function openLoadoutInBuilder(frameId, activityId) {
   const frame = (state.data.quickBuilds || []).find((b) => b.id === frameId);
   if (!frame || !window.WFMods) return;
-  const activity = findActivity(activityId) || findActivity(($("builder-mission") || {}).value) || null;
+  const activity = findActivity(activityId) || null;
   let kit = null;
   if (window.WFUI && window.WFUI.assembleLoadout) {
     const ctx = window.WFUI.contextFor(activity, null, null);
@@ -874,9 +811,9 @@ function openLoadoutInBuilder(frameId, activityId) {
   }
   if (kit && window.WFMods.loadLoadout) window.WFMods.loadLoadout(kit);
   else if (window.WFMods.loadBuild) window.WFMods.loadBuild(frameId);
-  lastSuggestedKey = "";
-  if ((location.hash || "").replace(/^#/, "").split(/[/?]/)[0] !== "builder") {
-    showTab("builder");
+  const head = (location.hash || "").replace(/^#/, "").split(/[/?]/)[0];
+  if (head !== "editor" && head !== "builder") {
+    location.hash = "#editor";
   } else {
     const ed = $("mods-root");
     if (ed) ed.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -890,7 +827,7 @@ function openGuideForBuild(id) {
 }
 
 function openGuideForActivity(activityId) {
-  if (state.tab === "all-round" && !activityId) {
+  if (state.view === "all-round" && !activityId) {
     UI().openModal("app-modal", UI().renderActivityGuide({ name: "Best All-Round", summary: state.data.allRound.summary, flags: [] }, allRoundFound()), "guide-title");
     return;
   }
@@ -899,15 +836,34 @@ function openGuideForActivity(activityId) {
   UI().openModal("app-modal", UI().renderActivityGuide(activity, found), "guide-title");
 }
 
-function bindFilter(id, tab, draw) {
-  const el = $(id);
-  if (!el) return;
-  UI().bindFilterBar(el, tab, (f, src) => {
-    UI().writeHash(tab, tab === "activities" ? state.activityId : null, tab === "activities" ? state.subId : null);
-    const rebuild = src !== "input";
-    if (tab === "activities") { state.tab = "activities"; draw({ rebuild }); }
-    else draw({ rebuild });
+/* ---------- render dispatch ---------- */
+
+function render() {
+  const issuesBtn = document.querySelector("[data-open-issues]");
+  if (issuesBtn) issuesBtn.classList.toggle("hidden", !(window.WFUI && window.WFUI.hasIssues && window.WFUI.hasIssues()));
+  if (state.data) {
+    $("patch-pill").textContent = "Patch " + (state.data.meta.patch || "");
+    $("status-pill").textContent = state.data.meta.status || PENDING;
+    $("footer-disclaimer").textContent = state.data.meta.disclaimer;
+  }
+  document.querySelectorAll(".panel").forEach((panel) => {
+    panel.classList.toggle("active", panel.id === VIEW_PANEL[state.view]);
   });
+  document.querySelectorAll("[data-nav]").forEach((a) => {
+    const on = a.dataset.nav === VIEW_NAV[state.view];
+    a.classList.toggle("on", on);
+    if (on) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
+  if (!state.data) return;
+  if (state.view === "home") renderHomeResults();
+  else if (state.view === "warframes") renderWarframes();
+  else if (state.view === "frame") renderFramePage();
+  else if (state.view === "activities") renderActivities();
+  else if (state.view === "events") renderEvents();
+  else if (state.view === "all-round") renderAllRound();
+  else if (state.view === "weekly") renderWeekly();
+  else if (state.view === "editor" && window.WFMods) window.WFMods.render();
 }
 
 async function init() {
@@ -929,17 +885,29 @@ async function init() {
     }
   } catch (err) { state.events = null; }
   UI().bindModals();
-  readHash();
-  bindFilter("activity-filters", "activities", renderActivities);
-  bindFilter("all-round-filters", "all-round", renderAllRound);
-  bindFilter("weekly-filters", "weekly", renderWeekly);
-  bindFilter("events-filters", "events", renderEvents);
-  bindFilter("builder-filters", "builder", renderBuilder);
-  document.querySelector(".tabs").addEventListener("click", (event) => {
-    const tab = event.target.closest("[data-tab]");
-    if (tab) showTab(tab.dataset.tab);
-  });
-  document.querySelector(".tabs").addEventListener("keydown", onTabKey);
+  readRoute();
+  const evFilters = $("events-filters");
+  if (evFilters) {
+    UI().bindFilterBar(evFilters, "events", (f, src) => {
+      UI().writeHash("events");
+      if (state.view === "events") renderEvents({ rebuild: src !== "input" });
+    });
+  }
+  const searchForm = $("home-search-form");
+  const searchInput = $("home-search-input");
+  if (searchForm && searchInput) {
+    searchForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      state.homeQ = searchInput.value;
+      renderHomeResults();
+      const box = $("home-results");
+      if (box) box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+    searchInput.addEventListener("input", () => {
+      state.homeQ = searchInput.value;
+      renderHomeResults();
+    });
+  }
   document.body.addEventListener("click", (event) => {
     if (event.target.closest("[data-open-help]")) {
       UI().openModal("app-modal", UI().renderHelp(), "help-title");
@@ -956,6 +924,20 @@ async function init() {
     const openLoadout = event.target.closest("[data-openloadout]");
     if (openLoadout) {
       openLoadoutInBuilder(openLoadout.dataset.openloadout, openLoadout.dataset.activity);
+      return;
+    }
+    const fs = event.target.closest("[data-frame-status]");
+    if (fs) {
+      state.frameStatus = fs.dataset.frameStatus || "";
+      const next = "#warframes" + (state.frameStatus ? "?status=" + encodeURIComponent(state.frameStatus) : "");
+      history.replaceState(null, "", next);
+      renderWarframes();
+      return;
+    }
+    const eq = event.target.closest("[data-event-q]");
+    if (eq) {
+      UI().setFilters("events", { q: eq.dataset.eventQ });
+      go("#events");
       return;
     }
     const expandAll = event.target.closest("[data-expand-all]");
@@ -975,12 +957,15 @@ async function init() {
     }
     const back = event.target.closest("[data-back]");
     if (back) {
-      if (state.subId) showTab("activities", state.activityId, null);
-      else showTab("activities", null, null);
+      if (state.subId) go("#activities/" + state.activityId);
+      else go("#activities");
       return;
     }
     const open = event.target.closest("[data-open]");
-    if (open) showTab("activities", open.dataset.open, open.dataset.sub || null);
+    if (open) {
+      go("#activities/" + open.dataset.open + (open.dataset.sub ? "/" + open.dataset.sub : ""));
+      return;
+    }
   });
   document.body.addEventListener("keydown", (event) => {
     const btn = event.target.closest("[data-loadout-toggle], [data-section-toggle], .loadout-all");
@@ -996,17 +981,13 @@ async function init() {
     else if (event.key === "ArrowDown") list[Math.min(list.length - 1, index + 1)].focus();
     else list[Math.max(0, index - 1)].focus();
   });
-  $("builder-mission").addEventListener("change", updateRecommendations);
-  $("builder-frame").addEventListener("change", updateRecommendations);
-  $("builder-frame").addEventListener("input", updateRecommendations);
   window.addEventListener("hashchange", () => {
-    readHash();
-    ["activity-filters", "all-round-filters", "weekly-filters", "events-filters", "builder-filters", "quick-builds-root"].forEach((id) => {
-      const el = $(id); if (el) delete el.dataset.ready;
-    });
-    render({ rebuild: true });
+    readRoute();
+    render();
+    $("main").focus({ preventScroll: true });
+    window.scrollTo(0, 0);
   });
-  render({ rebuild: true });
+  render();
   if (window.WFMods) window.WFMods.init(state.data);
 }
 

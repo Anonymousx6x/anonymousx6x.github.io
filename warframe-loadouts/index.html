@@ -15,7 +15,7 @@
     <header class="masthead">
       <div class="brand">
         <div class="kicker">Arsenal reference</div>
-        <h1>Warframe Loadouts</h1>
+        <h1><a class="brand-link" href="#home">Warframe Loadouts</a></h1>
       </div>
       <div class="meta-row">
         <span class="pill" id="patch-pill">Patch</span>
@@ -25,72 +25,85 @@
       </div>
     </header>
 
-    <div role="tablist" aria-label="App sections" class="tabs">
-      <button class="tab" role="tab" id="tab-activities" data-tab="activities" aria-controls="panel-activities" aria-selected="true">Activities</button>
-      <button class="tab" role="tab" id="tab-quick-builds" data-tab="quick-builds" aria-controls="panel-quick-builds" aria-selected="false">Quick Builds</button>
-      <button class="tab" role="tab" id="tab-all-round" data-tab="all-round" aria-controls="panel-all-round" aria-selected="false">Best All-Round</button>
-      <button class="tab" role="tab" id="tab-builder" data-tab="builder" aria-controls="panel-builder" aria-selected="false">Build Your Own</button>
-      <button class="tab" role="tab" id="tab-weekly" data-tab="weekly" aria-controls="panel-weekly" aria-selected="false">This Week</button>
-      <button class="tab" role="tab" id="tab-events" data-tab="events" aria-controls="panel-events" aria-selected="false">Events</button>
-    </div>
+    <nav class="topnav" aria-label="Sections">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#warframes" data-nav="warframes">Warframes</a>
+      <a href="#activities" data-nav="activities">Activities</a>
+      <a href="#events" data-nav="events">Events</a>
+    </nav>
 
     <p class="error hidden" id="boot-error"></p>
 
     <main id="main" tabindex="-1">
-      <section class="panel active" role="tabpanel" id="panel-activities" aria-labelledby="tab-activities">
+      <section class="panel" id="panel-home" aria-label="Home">
+        <div class="hero">
+          <div class="hero-emblem" aria-hidden="true"></div>
+          <h2 class="hero-title">Find a build</h2>
+          <p class="lead hero-lead">Riven-free loadouts for every Warframe and the activities that need them, each marked Not yet team-reviewed or Team-reviewed.</p>
+          <form class="home-search" id="home-search-form" role="search">
+            <label class="hidden" for="home-search-input">Search Warframes, activities, events, and builds</label>
+            <input class="search home-search-input" id="home-search-input" type="search" placeholder="Search a Warframe, activity, event, or build" autocomplete="off" spellcheck="false">
+            <button type="submit" class="act primary home-search-btn">Search</button>
+          </form>
+          <div id="home-results" aria-live="polite"></div>
+        </div>
+        <div class="cat-grid">
+          <a class="card cat-card" href="#warframes">
+            <span class="group-tag">Library</span>
+            <h3>Warframes</h3>
+            <p>Every Warframe A to Z, each with its God build and Best build on its own page.</p>
+          </a>
+          <a class="card cat-card" href="#activities">
+            <span class="group-tag">Modes</span>
+            <h3>Activities</h3>
+            <p>One card per activity. Open a card for its filled loadout and the Quick Builds that fit.</p>
+          </a>
+          <a class="card cat-card" href="#events">
+            <span class="group-tag">Recurring</span>
+            <h3>Events</h3>
+            <p>What each returning event is, how it works, what is worth farming, and the loadout that fits.</p>
+          </a>
+        </div>
+        <div class="cat-row">
+          <a class="cat-quiet" href="#all-round">Best All-Round: the Team-reviewed Uriel loadout</a>
+          <a class="cat-quiet" href="#weekly">This Week: weekly reset notes and fitting builds</a>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-warframes" aria-label="Warframes">
+        <div id="warframes-root"><p class="muted">Loading…</p></div>
+      </section>
+
+      <section class="panel" id="panel-frame" aria-label="Warframe builds">
+        <div id="frame-root"><p class="muted">Loading…</p></div>
+      </section>
+
+      <section class="panel" id="panel-activities" aria-label="Activities">
         <div id="activity-browse">
-          <p class="lead">One card per activity. Open a card to see the riven-free Quick Builds that fit, each marked Not yet team-reviewed or Team-reviewed.</p>
-          <div id="activity-filters"></div>
-          <div class="grid" id="activity-grid" style="margin-top:16px"></div>
+          <p class="lead">One card per activity. Open a card to see its filled loadout and the riven-free Quick Builds that fit, each marked Not yet team-reviewed or Team-reviewed.</p>
+          <div id="activity-groups" style="margin-top:16px"></div>
         </div>
         <div id="activity-detail" class="hidden"></div>
       </section>
 
-      <section class="panel" role="tabpanel" id="panel-quick-builds" aria-labelledby="tab-quick-builds">
-        <div id="quick-builds-root"><p class="muted">Loading…</p></div>
-      </section>
-
-      <section class="panel" role="tabpanel" id="panel-all-round" aria-labelledby="tab-all-round">
+      <section class="panel" id="panel-all-round" aria-label="Best All-Round">
         <p class="lead">A Uriel loadout is listed on this card. It is Team-reviewed. Open the card for the full kit, including the primary swap, vehicles, and Operator.</p>
-        <div id="all-round-filters"></div>
         <div id="all-round-root"></div>
       </section>
 
-      <section class="panel" role="tabpanel" id="panel-builder" aria-labelledby="tab-builder">
-        <p class="lead">Pick a mission type and a Warframe to see the riven-free Quick Builds that fit, then edit any slot in the arsenal below. Each build is marked Not yet team-reviewed or Team-reviewed.</p>
-        <div id="builder-filters"></div>
-        <div class="builder">
-          <form class="form-card" id="builder-form" onsubmit="return false;">
-            <div class="field">
-              <label for="builder-mission">Mission type</label>
-              <select id="builder-mission"></select>
-            </div>
-            <div class="field">
-              <label for="builder-frame">Warframe</label>
-              <input id="builder-frame" type="text" placeholder="Type any Warframe name" autocomplete="off" spellcheck="false">
-            </div>
-          </form>
-          <div class="reco">
-            <h2 class="section-title">Suggested loadout</h2>
-            <div id="builder-reco" style="margin-top:12px"></div>
-          </div>
-        </div>
-        <div class="builder-editor">
-          <h2 class="section-title">Edit this loadout</h2>
-          <p class="muted">The picked or suggested loadout loads into this in-game style arsenal. Switch slots to edit the Warframe and each weapon. Watch capacity, and see how many Forma you need when you run out.</p>
-          <div id="mods-root"><p class="muted">Loading mod data…</p></div>
-        </div>
-        <div id="builder-matches" style="margin-top:18px"></div>
-      </section>
-
-      <section class="panel" role="tabpanel" id="panel-weekly" aria-labelledby="tab-weekly">
-        <div id="weekly-filters"></div>
+      <section class="panel" id="panel-weekly" aria-label="This Week">
         <div id="weekly-root"></div>
       </section>
 
-      <section class="panel" role="tabpanel" id="panel-events" aria-labelledby="tab-events">
+      <section class="panel" id="panel-events" aria-label="Events">
         <div id="events-filters"></div>
         <div id="events-root"><p class="muted">Loading…</p></div>
+      </section>
+
+      <section class="panel" id="panel-editor" aria-label="Build Your Own">
+        <h2 class="section-title">Build Your Own</h2>
+        <p class="lead">The in-game style arsenal. It opens here loaded with the build you picked. Switch slots to edit the Warframe and each weapon. Watch capacity, and see how many Forma you need when you run out.</p>
+        <div id="mods-root"><p class="muted">Loading mod data…</p></div>
       </section>
     </main>
 

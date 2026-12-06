@@ -655,7 +655,7 @@
       S.panel = "mods";
       renderModScreen();
       const tab = (location.hash || "").replace(/^#/, "").split(/[/?]/)[0];
-      if (tab !== "builder") location.hash = "#builder";
+      if (tab !== "builder" && tab !== "editor") location.hash = "#editor";
       else {
         const ed = $("mods-root");
         if (ed) ed.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -728,5 +728,5 @@
     }
     renderBotBuilds(opts);
   }
-  window.WFMods = { init, render, loadBuild, loadLoadout, activateSlot, state: S };
+  window.WFMods = { init, render, loadBuild, loadLoadout, activateSlot, buildCard, state: S };
 })();

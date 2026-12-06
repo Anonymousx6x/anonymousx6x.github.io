@@ -230,10 +230,7 @@
         filters: f,
         shown: items.length,
         total: all.length,
-        controls: chips +
-          h.UI().select("kind", f.kind || "", kindOptions(), "Any type", "Event type") +
-          h.UI().select("month", f.month || "", monthOptions(), "Any month", "Typical month") +
-          h.UI().select("loadout", f.loadout || "", loadoutOptions(), "Any loadout", "Loadout kind")
+        controls: chips
       });
       wrap.dataset.ready = "1";
     } else if (wrap) {
