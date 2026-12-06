@@ -1059,3 +1059,18 @@ a.card { text-decoration: none; }
 .frame-extras { margin-top: 34px; }
 .act-group-title { margin: 26px 0 12px; }
 .act-group-title:first-child { margin-top: 6px; }
+
+/* Phase 6: mod alternatives */
+.notown-badge { display: inline-block; margin-top: 2px; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--pending); color: var(--pending); font-size: 0.68rem; letter-spacing: 0.04em; text-transform: uppercase; }
+.alt-panel { margin-top: 18px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: linear-gradient(180deg, rgba(168, 85, 247, 0.10), rgba(168, 85, 247, 0.02)), var(--surface); padding: 16px; box-shadow: var(--shadow); }
+.alt-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; justify-content: space-between; }
+.alt-head h3 { margin: 0; }
+.alt-slot { margin-top: 14px; }
+.alt-slot h4 { margin: 0 0 4px; font-size: 0.98rem; }
+.alt-compare { margin-top: 16px; }
+.alt-compare h4 { margin: 0 0 4px; }
+.alt-table td:nth-child(2), .alt-table td:nth-child(3), .alt-table th:nth-child(2), .alt-table th:nth-child(3) { font-variant-numeric: tabular-nums; }
+.alt-note { color: var(--pending); margin: 10px 0 0; }
+.alt-acts { margin-top: 12px; }
+.alt-restore { margin-top: 14px; border: 1px solid var(--pending); border-radius: var(--radius); padding: 10px 12px; color: var(--text); background: rgba(232, 194, 104, 0.08); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.pick.on { border-color: var(--magenta); background: linear-gradient(180deg, rgba(168, 85, 247, 0.22), rgba(168, 85, 247, 0.06)), #0d1430; box-shadow: var(--sel-glow); }

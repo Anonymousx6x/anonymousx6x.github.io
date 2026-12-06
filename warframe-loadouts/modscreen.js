@@ -8,7 +8,8 @@
   const S = {
     game: null, builds: null, mods: {}, items: {}, pools: {},
     cfg: null, innate: null, item: null, selected: "s0", panel: "mods", search: "", polFilter: "", showAll: false,
-    loadedBuild: null, ready: false, arcaneNote: "", loadout: { warframe: null, primary: null, secondary: null, melee: null }, quietSave: false
+    loadedBuild: null, ready: false, arcaneNote: "", loadout: { warframe: null, primary: null, secondary: null, melee: null }, quietSave: false,
+    notOwned: {}, altPick: {}, preVariant: null
   };
   const $ = (id) => document.getElementById(id);
   const esc = (t) => String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -56,6 +57,7 @@
   function setItem(kind, name, keepMods) {
     const item = S.items[kind + ":" + name];
     if (!item) return false;
+    S.notOwned = {}; S.altPick = {}; S.preVariant = null;
     const old = S.cfg;
     S.item = item; S.innate = innateOf(item); S.cfg = newCfg(item); S.loadedBuild = null;
     if (keepMods && old && old.kind === kind) {
@@ -83,6 +85,7 @@
   function loadBuild(id) {
     const b = (S.builds.quickBuilds || []).find((x) => x.id === id);
     if (!b) return false;
+    S.notOwned = {}; S.altPick = {}; S.preVariant = null;
     setItem(b.kind, b.item, false);
     if (S.cfg.top) S.cfg.top.mod = b.top || "";
     S.cfg.exilus.mod = b.exilus || "";
@@ -241,7 +244,7 @@
         const s = S.loadout[kind];
         if (s && s.cfg) loadout[kind] = { cfg: s.cfg, build: s.build && s.build.id };
       }
-      localStorage.setItem("wf-modscreen-v2", JSON.stringify({ cfg: S.cfg, build: S.loadedBuild && S.loadedBuild.id, loadout, activeKind: S.cfg && S.cfg.kind }));
+      localStorage.setItem("wf-modscreen-v2", JSON.stringify({ cfg: S.cfg, build: S.loadedBuild && S.loadedBuild.id, loadout, activeKind: S.cfg && S.cfg.kind, notOwned: S.notOwned, altPick: S.altPick, preVariant: S.preVariant }));
     } catch (e) { /* private mode */ }
   }
   function restore() {
@@ -257,6 +260,9 @@
         }
       }
       const ok = applySavedCfg(raw.cfg, raw.build);
+      S.notOwned = raw.notOwned || {};
+      S.altPick = raw.altPick || {};
+      S.preVariant = raw.preVariant || null;
       S.quietSave = false;
       if (ok) { save(); return true; }
     } catch (e) { /* ignore */ }
@@ -291,7 +297,7 @@
       const pips = m.r ? `<span class="pips" aria-label="Rank ${rank} of ${m.r}">${"\u25CF".repeat(Math.min(rank, 10))}${"\u25CB".repeat(Math.max(0, Math.min(m.r, 10) - Math.min(rank, 10)))}</span>` : "";
       const num = key === "top" && m.b < 0 ? "+" + part.value : part.drain;
       inner = `<span class="mc-top"><span class="mc-drain ${part.rel}">${num}</span>${glyph(m.p)}</span>
-        <span class="mc-name">${esc(m.n)}</span>${pips}`;
+        <span class="mc-name">${esc(m.n)}</span>${pips}${S.notOwned[key] ? `<span class="notown-badge">Not owned</span>` : ""}`;
     } else {
       inner = `<span class="mc-empty">${key === "exilus" ? "[ Exilus ]" : key === "top" ? (kind === "warframe" ? "Aura" : "Stance") : "+"}</span>`;
     }
@@ -403,7 +409,8 @@
           <label class="toggle small"><input type="checkbox" data-input="showall" ${S.showAll ? "checked" : ""}> Show every mod (skip weapon type filter)</label>
           ${e && e.mod ? `<div class="cur-mod">In this slot: <b>${esc(e.mod)}</b>
               <span class="rank-ctl">Rank <button type="button" class="act sm" data-act="rank-">\u2212</button> <b>${e.rank == null ? S.mods[e.mod].r : e.rank}</b>/${S.mods[e.mod].r} <button type="button" class="act sm" data-act="rank+">+</button></span>
-              <button type="button" class="act sm danger" data-act="remove">Remove</button></div>` : ""}
+              <button type="button" class="act sm danger" data-act="remove">Remove</button>
+              <button type="button" class="act sm ${S.notOwned[key] ? "primary" : ""}" data-act="notown" aria-pressed="${!!S.notOwned[key]}">${S.notOwned[key] ? "Marked as not owned" : "I do not have this mod"}</button></div>` : ""}
           <ul class="modpick">${list.map((m) => `<li><button type="button" class="pick ${inUse.has(m.n) ? "inuse" : ""}" data-mod="${esc(m.n)}" draggable="true">
               <span class="pk-top">${glyph(m.p)}<span class="pk-name">${esc(m.n)}</span><span class="pk-cost">${costLine(key, m.n)}</span></span>
               <span class="pk-desc muted">${esc((m.d || "").replace(/\n/g, " "))}${inUse.has(m.n) ? " (already equipped)" : ""}</span></button></li>`).join("") || `<li class="muted">No mods match.</li>`}</ul>`;
@@ -449,6 +456,86 @@
     if (!lines.length) return `<p class="muted small shard-totals">No shard bonuses yet. Pick a color and a bonus for each slot. Values are from the wiki Archon Shard page.</p>`;
     return `<ul class="shard-totals" aria-label="Shard bonus totals">${lines.map((l) => `<li>${esc(l.text)}</li>`).join("")}</ul>`;
   }
+  /* ---------- mod alternatives (phase 6) ---------- */
+  function markedKeys() {
+    return Object.keys(S.notOwned).filter((key) => {
+      if (!S.notOwned[key]) return false;
+      const e = entry(key);
+      return e && e.mod;
+    });
+  }
+  function partOf(ev, key) {
+    return key === "top" ? ev.top : key === "exilus" ? ev.exilus : ev.slots[Number(key.slice(1))];
+  }
+  function altPanel(r) {
+    const A = window.WFAlts;
+    const restoreBar = S.preVariant ? `<div class="alt-restore"><span>A variant is open in the editor. The original build is untouched and saved.</span> <button type="button" class="act sm" data-act="alt-restore">Restore the original</button></div>` : "";
+    if (!A) return restoreBar;
+    const marks = markedKeys();
+    if (!marks.length) return restoreBar;
+    const lists = {};
+    const picks = {};
+    marks.forEach((key) => {
+      const list = A.rankAlternatives(E, S.game, S.item, S.cfg, key, S.mods, 6);
+      lists[key] = list;
+      if (!list.some((c) => c.name === S.altPick[key])) S.altPick[key] = list.length ? list[0].name : "";
+      picks[key] = S.altPick[key];
+    });
+    const sections = marks.map((key) => {
+      const e = entry(key);
+      const orig = S.mods[e.mod];
+      const list = lists[key];
+      const rows = list.map((c) => `<li><button type="button" class="pick ${picks[key] === c.name ? "on" : ""}" data-altpick="${key}|${esc(c.name)}" aria-pressed="${picks[key] === c.name}">
+          <span class="pk-top">${glyph(c.pol)}<span class="pk-name">${esc(c.name)}</span><span class="pk-cost">${c.drain} drain (${c.drainDelta > 0 ? "+" : ""}${c.drainDelta} vs ${esc(e.mod)})</span></span>
+          <span class="pk-desc muted">${esc(c.reason)}. ${esc(c.desc)}</span></button></li>`).join("");
+      return `<div class="alt-slot"><h4>${esc(slotLabel(key, S.cfg.kind))}: ${esc(e.mod)} ${glyph(orig.p)} <span class="muted">(${A.maxDrain(orig)} drain at max rank)</span></h4>
+        ${list.length ? `<ul class="modpick">${rows}</ul>` : `<p class="muted">No legal substitute in the mod data for this slot. The build keeps the original mod here.</p>`}</div>`;
+    }).join("");
+    let compare = "";
+    const anyPick = marks.some((key) => picks[key]);
+    if (anyPick) {
+      const vcfg = A.variantCfg(S.cfg, picks);
+      const v = A.retune(E, vcfg, S.innate, S.mods, optOpts());
+      S.variantInfo = { picks: { ...picks }, retune: v };
+      if (v.fits) {
+        const swapRows = marks.filter((key) => picks[key]).map((key) => {
+          const oPart = partOf(r.ev, key);
+          const vPart = partOf(v.ev, key);
+          const oNum = key === "top" && S.mods[entry(key).mod].b < 0 ? "+" + oPart.value : oPart.drain;
+          const vMod = S.mods[picks[key]];
+          const vNum = key === "top" && vMod.b < 0 ? "+" + vPart.value : vPart.drain;
+          return `<tr><td>${esc(slotLabel(key, S.cfg.kind))}</td><td>${esc(entry(key).mod)} (${oNum})</td><td>${esc(picks[key])} (${vNum})</td></tr>`;
+        }).join("");
+        const extraForma = v.used.total - r.used.total;
+        compare = `<div class="alt-compare">
+          <h4>Original beside the variant</h4>
+          <table class="extable alt-table"><thead><tr><th></th><th>Original</th><th>Variant</th></tr></thead><tbody>
+            <tr><td>Capacity</td><td>${r.ev.capacity}</td><td>${v.ev.capacity}</td></tr>
+            <tr><td>Used</td><td>${r.ev.used}</td><td>${v.ev.used}</td></tr>
+            <tr><td>Spare</td><td>${r.ev.remaining}</td><td>${v.ev.remaining}</td></tr>
+            <tr><td>Forma on this setup</td><td>${r.used.total}</td><td>${v.used.total}</td></tr>
+            <tr><td>Fewest Forma that fits</td><td>${r.opt.fits ? r.opt.total : "no fit"}</td><td>${v.opt.total}</td></tr>
+            ${swapRows}
+          </tbody></table>
+          ${extraForma > 0 ? `<p class="alt-note">This variant needs ${extraForma} more Forma than the original. The engine's polarity plan adds ${extraForma === 1 ? "that Forma" : "those Forma"} so the variant fits legally.</p>` : ""}
+          ${v.problems.length ? `<ul class="warn-list probs">${v.problems.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
+          <div class="alt-acts"><button type="button" class="act primary" data-act="alt-open">Open this variant in the editor</button></div>
+        </div>`;
+      } else {
+        S.variantInfo = { picks: { ...picks }, retune: v };
+        const nextBtns = marks.filter((key) => lists[key].length > 1).map((key) => `<button type="button" class="act sm" data-altnext="${key}">Try the next alternative for ${esc(slotLabel(key, S.cfg.kind))}</button>`).join(" ");
+        compare = `<div class="short-warn" role="alert"><b>This variant does not fit.</b> Even with every slot matched to its mod, the set is over capacity, so the app will not present it as a legal build. Pick a cheaper alternative below and the variant retunes again. ${nextBtns}</div>`;
+      }
+    } else {
+      S.variantInfo = null;
+    }
+    return `${restoreBar}<section class="alt-panel" aria-label="Mod alternatives">
+      <div class="alt-head"><h3>Alternatives for mods you do not have</h3>
+      <button type="button" class="act sm" data-act="alt-top">Accept the top suggestion for all</button></div>
+      <p class="muted small">Ranked by the data: same polarity and slot class first, then the nearest stat family. Drains are at max rank. Picking an alternative retunes the whole build through the same capacity and Forma engine, and the original stays untouched until you open a variant.</p>
+      ${sections}${compare}</section>`;
+  }
+
   function renderModScreen() {
     const root = $("mods-root");
     if (!root || !S.ready) return;
@@ -496,6 +583,7 @@
               <button type="button" class="act" data-act="reset">Remove all Forma</button>
               <button type="button" class="act" data-act="clear">Clear mods</button>
             </div>
+            ${altPanel(r)}
             <p class="muted small">Tap a slot, then pick a mod, a polarity or a recommended build on the right. On a computer you can also drag a mod from the list onto a slot. Costs are at max rank unless you change the rank. Mismatch cost is rounded to the nearest number, per the wiki Mods table.</p>
           </div>
           <aside class="ars-side" aria-label="Slot options">${sidePanel(r)}</aside>
@@ -615,7 +703,9 @@
   /* ---------- events ---------- */
   function placeMod(key, name) {
     const e = entry(key); if (!e) return;
-    e.mod = name; e.rank = null; save();
+    e.mod = name; e.rank = null;
+    if (S.notOwned[key]) { delete S.notOwned[key]; delete S.altPick[key]; }
+    save();
   }
   function onClick(ev) {
     const t = ev.target;
@@ -662,14 +752,59 @@
       }
       return;
     }
+    const ap = t.closest("[data-altpick]");
+    if (ap && ap.closest("#mods-root")) {
+      const [key, name] = ap.dataset.altpick.split("|");
+      S.altPick[key] = name;
+      save(); renderModScreen(); return;
+    }
+    const an = t.closest("[data-altnext]");
+    if (an && an.closest("#mods-root")) {
+      const key = an.dataset.altnext;
+      const list = window.WFAlts ? window.WFAlts.rankAlternatives(E, S.game, S.item, S.cfg, key, S.mods, 6) : [];
+      const i = list.findIndex((c) => c.name === S.altPick[key]);
+      if (list.length) S.altPick[key] = list[(i + 1) % list.length].name;
+      save(); renderModScreen(); return;
+    }
     const act = t.closest("[data-act]");
     if (act && act.closest("#mods-root")) {
       const a = act.dataset.act; const e = entry(S.selected);
       if (a === "apply") applyPlan();
       if (a === "reset") resetForma();
-      if (a === "clear") { S.cfg.slots.forEach((s) => (s.mod = "")); S.cfg.exilus.mod = ""; if (S.cfg.top) S.cfg.top.mod = ""; S.cfg.arcanes = S.cfg.arcanes.map(() => ""); if (S.cfg.shards) S.cfg.shards = S.cfg.kind === "warframe" && window.WFUI ? window.WFUI.emptyShards() : []; S.loadedBuild = null; save(); }
+      if (a === "notown" && e && e.mod) {
+        if (S.notOwned[S.selected]) { delete S.notOwned[S.selected]; delete S.altPick[S.selected]; }
+        else S.notOwned[S.selected] = true;
+        save();
+      }
+      if (a === "alt-top") {
+        markedKeys().forEach((key) => {
+          const list = window.WFAlts ? window.WFAlts.rankAlternatives(E, S.game, S.item, S.cfg, key, S.mods, 6) : [];
+          if (list.length) S.altPick[key] = list[0].name;
+        });
+        save();
+      }
+      if (a === "alt-open" && S.variantInfo && S.variantInfo.retune && S.variantInfo.retune.fits) {
+        S.preVariant = { cfg: JSON.parse(JSON.stringify(S.cfg)), build: S.loadedBuild && S.loadedBuild.id, notOwned: { ...S.notOwned }, altPick: { ...S.altPick } };
+        S.cfg = S.variantInfo.retune.cfg;
+        S.loadedBuild = null;
+        S.notOwned = {}; S.altPick = {};
+        S.selected = "s0";
+        stashCurrent();
+        save();
+      }
+      if (a === "alt-restore" && S.preVariant) {
+        S.cfg = S.preVariant.cfg;
+        S.notOwned = S.preVariant.notOwned || {};
+        S.altPick = S.preVariant.altPick || {};
+        S.loadedBuild = S.preVariant.build ? (S.builds.quickBuilds || []).find((b) => b.id === S.preVariant.build) || null : null;
+        S.preVariant = null;
+        S.selected = "s0";
+        stashCurrent();
+        save();
+      }
+      if (a === "clear") { S.cfg.slots.forEach((s) => (s.mod = "")); S.cfg.exilus.mod = ""; if (S.cfg.top) S.cfg.top.mod = ""; S.cfg.arcanes = S.cfg.arcanes.map(() => ""); if (S.cfg.shards) S.cfg.shards = S.cfg.kind === "warframe" && window.WFUI ? window.WFUI.emptyShards() : []; S.loadedBuild = null; S.notOwned = {}; S.altPick = {}; S.preVariant = null; save(); }
       if (a === "clear-shard" && S.selected[0] === "h") { S.cfg.shards[Number(S.selected.slice(1))] = { color: "", tau: false, bonus: "" }; save(); }
-      if (a === "remove") { if (e) e.mod = ""; else if (S.selected[0] === "a") S.cfg.arcanes[Number(S.selected.slice(1))] = ""; else if (S.selected[0] === "h") S.cfg.shards[Number(S.selected.slice(1))] = { color: "", tau: false, bonus: "" }; save(); }
+      if (a === "remove") { if (e) { e.mod = ""; delete S.notOwned[S.selected]; delete S.altPick[S.selected]; } else if (S.selected[0] === "a") S.cfg.arcanes[Number(S.selected.slice(1))] = ""; else if (S.selected[0] === "h") S.cfg.shards[Number(S.selected.slice(1))] = { color: "", tau: false, bonus: "" }; save(); }
       if ((a === "rank-" || a === "rank+") && e && e.mod) { const m = S.mods[e.mod]; const cur = e.rank == null ? m.r : e.rank; e.rank = Math.max(0, Math.min(m.r, cur + (a === "rank+" ? 1 : -1))); save(); }
       renderModScreen();
     }
