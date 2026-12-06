@@ -716,7 +716,7 @@
    "name": "Temporal Archimedea",
    "group": "Endgame",
    "faction": "Scaldra / Techrot",
-   "level": "350\u2013375",
+   "level": "350–375",
    "summary": "Three missions in a row with a locked loadout. Companions are disabled. No self-revive.",
    "flags": [
     "Loadout lock",
@@ -726,7 +726,7 @@
    "build": {
     "status": "pending",
     "pendingMessage": "Not yet team-reviewed",
-    "role": "Endurance loadout for Hollvania at level 350\u2013375.",
+    "role": "Endurance loadout for Hollvania at level 350–375.",
     "warframe": {
      "name": "",
      "aura": "",
@@ -837,7 +837,7 @@
    "name": "Deep Archimedea",
    "group": "Endgame",
    "faction": "Murmur",
-   "level": "250\u2013275",
+   "level": "250–275",
    "summary": "Three missions in a row in Albrecht's Labs with a locked loadout. Companions are disabled. Void Angels block self-revive. Deviations can include Sealed Armor, Fissure Cascade, and Necramech Influx.",
    "flags": [
     "Loadout lock",
@@ -1765,7 +1765,7 @@
    "name": "Archon Hunt",
    "group": "Endgame",
    "faction": "Rotates weekly",
-   "level": "130\u2013150",
+   "level": "130–150",
    "summary": "Three stages, rank 30 frames only, no Ciphers. Amar, Nira, and Boreal rotate weekly.",
    "flags": [
     "Rank 30",
@@ -2379,9 +2379,9 @@
     "operator": {
      "school": "Vazarin",
      "nodes": "Mending Soul and Protective Sling (Vazarin)",
-     "amp": "",
+     "amp": "Owner's choice — the team-reviewed build states the amp is the owner's choice and no number in the build depends on it",
      "magus": "Magus Elevate and Magus Repair",
-     "ampArcanes": ""
+     "ampArcanes": "None named in the team-reviewed build — its operator arcanes are the Magus pair"
     },
     "vehicles": {
      "archwing": {
@@ -2540,11 +2540,11 @@
      "notes": ""
     },
     "operator": {
-     "school": "",
-     "nodes": "",
-     "amp": "",
-     "magus": "",
-     "ampArcanes": ""
+     "school": "Madurai, all nodes",
+     "nodes": "Waybound Last Gasp and Vengeance (Unairu) and Enduring Tides (Vazarin), unbound and active. Void Strike is the shield-phase tool: it consumes all Operator energy to add up to +1000% damage for 8s (40s cooldown), and the same window buffs the Warframe's limb shots. Power Transfer adds +100% Amp Critical Damage for 20s after switching to Operator. You live in Operator form for every shield phase — Void Mode through the Energy Spikes, Void Strike, fire the amp, straight back to the frame for the limb. A squadmate on Unairu adds Unairu Wisp (+100% Operator damage for 20s after Caustic Strike). Operator build not yet team-reviewed.",
+     "amp": "727 (Klamora Prism, Shraksun Scaffold, Certus Brace)",
+     "magus": "Magus Elevate and Magus Repair",
+     "ampArcanes": "Eternal Onslaught and Eternal Eradicate — Void Strike's full energy drain is the energy-depleted trigger for Onslaught's +180% Critical Chance, and the cast itself triggers Eradicate's +60% Amp damage. Virtuos Shadow is the classic alternative."
     },
     "extra": "",
     "why": [],
@@ -2780,11 +2780,11 @@
      "notes": ""
     },
     "operator": {
-     "school": "",
-     "nodes": "",
-     "amp": "",
-     "magus": "",
-     "ampArcanes": ""
+     "school": "Madurai, all nodes",
+     "nodes": "Waybound Last Gasp and Vengeance (Unairu) and Enduring Tides (Vazarin), unbound and active. Thrax turn spectral when their bodies fall and only Void damage finishes them, so the Operator is a damage role here, not a utility: Void Strike (up to +1000% damage for 8s, 40s cooldown) is the burst window for spectral Thrax and for holding an Exolizer under pressure. Operator build not yet team-reviewed.",
+     "amp": "747 (Klamora Prism, Phahd Scaffold, Certus Brace)",
+     "magus": "Magus Elevate and Magus Lockdown",
+     "ampArcanes": "Eternal Eradicate and Eternal Onslaught — Void Strike triggers both at once, and both drop from the Thrax and Void Angels in this mode family."
     },
     "extra": "",
     "why": [],
@@ -5544,7 +5544,13 @@
      "weaponForma": "1 Forma",
      "weaponCapacity": "0 of 60"
     },
-    "operator": {},
+    "operator": {
+     "school": "Zenurik",
+     "nodes": "Wellspring (5 Energy/s for 30s) feeds the frame's upkeep between phases, and Inner Might gives one free cast per 60s. Waybound Last Gasp (Unairu) is the self-revive safety net, and Enduring Tides (Vazarin) keeps the Operator alive through the firestorm phases. The Operator is utility here — Void Sling repositioning and healing, never the damage plan. Operator build not yet team-reviewed.",
+     "amp": "747 (Klamora Prism, Phahd Scaffold, Certus Brace) — the standing all-round amp; nothing in this fight gates on amp damage",
+     "magus": "Magus Elevate and Magus Repair",
+     "ampArcanes": "Virtuos Shadow and Eternal Eradicate — the standing all-round pair; no Exploiter mechanic depends on them"
+    },
     "vehicles": {
      "archwing": {
       "name": "Amesha",
@@ -5596,7 +5602,7 @@
     },
     "extra": "",
     "why": [
-     "Exploiter is a mechanics fight with short, hard damage windows, and Chroma Prime is the frame that multiplies exactly those windows. The fight's three damage jobs are: (1) Phase 1 vents, which have Object Health and are **immune to Critical Hits**, so they pay for raw damage and multipliers, not crit; (2) Phase 2 weak spots, where a third of a 12,000 Health bar must come off per overheat cycle; and (3) Coolant Raknoid interception, which is a pure damage race repeated for the whole of Phase 2. Vex Armor answers all three: Scorn builds Armor from incoming shield damage (or melee kills) and Fury builds weapon damage from incoming health damage (or ranged weapon kills) \u2014 the Chroma page's own description of the ability \u2014 and the belly turret and Raknoid swarms supply a steady stream of both. Elemental Ward on Cold adds Armor and reflects damage (Chroma page), stacking the frame's survival against the Main Laser's burst and the Ice Vent Cold procs. Subsumed Roar multiplies every weapon on top of Fury, including the Mausolon in Archwing overwatch. The page notes she is immune to Corrosive Projection, so this build does not waste its aura on it: Growing Power feeds Strength instead. Her armor type is not published, so no element in this loadout is justified by an armor matchup claim; the Rubico's Radiation is justified by the wiki's own Raknoid tip, and the rest by role."
+     "Exploiter is a mechanics fight with short, hard damage windows, and Chroma Prime is the frame that multiplies exactly those windows. The fight's three damage jobs are: (1) Phase 1 vents, which have Object Health and are **immune to Critical Hits**, so they pay for raw damage and multipliers, not crit; (2) Phase 2 weak spots, where a third of a 12,000 Health bar must come off per overheat cycle; and (3) Coolant Raknoid interception, which is a pure damage race repeated for the whole of Phase 2. Vex Armor answers all three: Scorn builds Armor from incoming shield damage (or melee kills) and Fury builds weapon damage from incoming health damage (or ranged weapon kills) — the Chroma page's own description of the ability — and the belly turret and Raknoid swarms supply a steady stream of both. Elemental Ward on Cold adds Armor and reflects damage (Chroma page), stacking the frame's survival against the Main Laser's burst and the Ice Vent Cold procs. Subsumed Roar multiplies every weapon on top of Fury, including the Mausolon in Archwing overwatch. The page notes she is immune to Corrosive Projection, so this build does not waste its aura on it: Growing Power feeds Strength instead. Her armor type is not published, so no element in this loadout is justified by an armor matchup claim; the Rubico's Radiation is justified by the wiki's own Raknoid tip, and the rest by role."
     ],
     "confidence": "Checked against the game data export and the wiki.",
     "test": "Not play-tested yet."
@@ -5735,7 +5741,13 @@
      "weaponForma": "1 Forma",
      "weaponCapacity": "0 of 60"
     },
-    "operator": {},
+    "operator": {
+     "school": "Zenurik",
+     "nodes": "The team-reviewed build names no focus school; Zenurik is the operator pass pick for the energy economy (Wellspring, 5 Energy/s for 30s) behind the Archgun and ability upkeep, with Waybound Last Gasp (Unairu) as the self-revive. Do not bring Unairu expecting a shield skip — Magnetic Flare's full shield strip on this boss was removed by hotfix, so the school pick is Zenurik. Operator school pick not yet team-reviewed.",
+     "amp": "Any amp — in the team-reviewed build the Void beam is a shield-cycle skip tool (a 5-second lockout per skip), never the damage plan. The all-round 747 (Klamora Prism, Phahd Scaffold, Certus Brace) covers it.",
+     "magus": "Magus Elevate and Magus Repair",
+     "ampArcanes": "None named in the team-reviewed build"
+    },
     "vehicles": {
      "archwing": {
       "name": "Amesha",
@@ -5929,7 +5941,7 @@
    "name": "Conjunction Survival",
    "group": "Star Chart",
    "faction": "Orokin / Thrax",
-   "level": "80\u2013100, plus Steel Path",
+   "level": "80–100, plus Steel Path",
    "summary": "Lua star chart, including Conjunction Survival on Yuvarium and Circulus. The Lone Guardian field gives +100% Ability Strength and +50% Casting Speed.",
    "flags": [
     "Conjunction field"
@@ -6652,7 +6664,13 @@
      "weaponForma": "1 Forma",
      "weaponCapacity": "0 of 60"
     },
-    "operator": {},
+    "operator": {
+     "school": "Vazarin",
+     "nodes": "Mending Soul and Protective Sling (Vazarin). The team-reviewed build runs Vazarin because the mode's own tips name the Vazarin Tauron Strike as the squad revive tool. Mending Soul makes the first 4 revives instant (additional revives 100% faster), and Protective Sling grants 5s of damage immunity and heals 60% over 5s to any ally slung through.",
+     "amp": "Not named in the team-reviewed build — no number in the build depends on it. The all-round 747 (Klamora Prism, Phahd Scaffold, Certus Brace) is the standing default.",
+     "magus": "Magus Elevate and Magus Repair",
+     "ampArcanes": "None named in the team-reviewed build"
+    },
     "vehicles": {
      "archwing": {
       "name": "Amesha",
@@ -6726,7 +6744,7 @@
    "name": "Sortie",
    "group": "Endgame",
    "faction": "Daily",
-   "level": "50\u2013100",
+   "level": "50–100",
    "summary": "Three stages with daily modifiers, then a level 100 boss. Weapon or damage restrictions can force a swap.",
    "flags": [
     "Daily modifiers"
@@ -6845,7 +6863,7 @@
    "name": "Elite Sanctuary Onslaught",
    "group": "Endgame",
    "faction": "All (weekly rotation)",
-   "level": "Zones from level 60\u201370, rising past 250",
+   "level": "Zones from level 60–70, rising past 250",
    "summary": "Endless Sanctuary zones run by Cephalon Simaris: kill fast enough to keep the Efficiency meter alive and take the Data-Conduit every 2 minutes 30 seconds. Buffs, active abilities, and Energy reset at every zone change, and repeated ability use triggers Simaris lockouts.",
    "flags": [
     "Efficiency timer",
@@ -6971,7 +6989,13 @@
      "weaponForma": "4 Forma",
      "weaponCapacity": "57 of 60"
     },
-    "operator": {},
+    "operator": {
+     "school": "Zenurik",
+     "nodes": "Wellspring (5 Energy/s for 30s) is cast at every conduit to keep the nuke rotation fed, and Hardened Wellspring adds +20% Ability Strength inside the well. Waybound Last Gasp (Unairu) covers a death without ending the run. The amp does no work in this mode — there are no Void targets — so the Operator is an energy and safety tool only. Operator build not yet team-reviewed.",
+     "amp": "747 (Klamora Prism, Phahd Scaffold, Certus Brace) — the standing all-round amp, carried for Last Gasp kills if it triggers",
+     "magus": "Magus Elevate and Magus Repair",
+     "ampArcanes": "Virtuos Shadow and Eternal Eradicate — the standing all-round pair; ESO has no amp-gated mechanic"
+    },
     "vehicles": {
      "archwing": {
       "name": "",
@@ -7009,7 +7033,7 @@
    "group": "Star Chart",
    "faction": "Varies by node",
    "level": "+100 (+50 in Archwing / Railjack)",
-   "summary": "Enemy health and shields are 2.5\u00d7. Acolytes can spawn. This is the general star-chart Steel Path loadout. Named endgame modes and bosses have their own cards.",
+   "summary": "Enemy health and shields are 2.5×. Acolytes can spawn. This is the general star-chart Steel Path loadout. Named endgame modes and bosses have their own cards.",
    "flags": [
     "Steel Path"
    ],
@@ -8725,7 +8749,7 @@
    },
    {
     "title": "Teshin and Baro",
-    "detail": "Steel Path Teshin: 3\u00d7 Forma for 75 Steel Essence. Baro is not visiting this week. Next arrival: Friday, Dec 11, 2026, 9:00 AM ET (14:00 UTC) at Larunda Relay (Mercury), until Sunday, Dec 13, 2026, 9:00 AM ET (14:00 UTC).",
+    "detail": "Steel Path Teshin: 3× Forma for 75 Steel Essence. Baro is not visiting this week. Next arrival: Friday, Dec 11, 2026, 9:00 AM ET (14:00 UTC) at Larunda Relay (Mercury), until Sunday, Dec 13, 2026, 9:00 AM ET (14:00 UTC).",
     "activityId": null
    }
   ]
@@ -13814,7 +13838,7 @@
   {
    "id": "roster-ash-best",
    "date": "2026-12-06",
-   "title": "Ash Best 1\u20132 Forma Build",
+   "title": "Ash Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Ash",
@@ -14117,7 +14141,7 @@
   {
    "id": "roster-ash-prime-best",
    "date": "2026-12-06",
-   "title": "Ash Prime Best 1\u20132 Forma Build",
+   "title": "Ash Prime Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Ash Prime",
@@ -14415,7 +14439,7 @@
   {
    "id": "roster-atlas-best",
    "date": "2026-12-06",
-   "title": "Atlas Best 1\u20132 Forma Build",
+   "title": "Atlas Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Atlas",
@@ -14708,7 +14732,7 @@
   {
    "id": "roster-atlas-prime-best",
    "date": "2026-12-06",
-   "title": "Atlas Prime Best 1\u20132 Forma Build",
+   "title": "Atlas Prime Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Atlas Prime",
@@ -15005,7 +15029,7 @@
   {
    "id": "roster-banshee-best",
    "date": "2026-12-06",
-   "title": "Banshee Best 1\u20132 Forma Build",
+   "title": "Banshee Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Banshee",
@@ -15308,7 +15332,7 @@
   {
    "id": "roster-banshee-prime-best",
    "date": "2026-12-06",
-   "title": "Banshee Prime Best 1\u20132 Forma Build",
+   "title": "Banshee Prime Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Banshee Prime",
@@ -15594,7 +15618,7 @@
   {
    "id": "roster-baruuk-best",
    "date": "2026-12-06",
-   "title": "Baruuk Best 1\u20132 Forma Build",
+   "title": "Baruuk Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Baruuk",
@@ -15875,7 +15899,7 @@
   {
    "id": "roster-baruuk-prime-best",
    "date": "2026-12-06",
-   "title": "Baruuk Prime Best 1\u20132 Forma Build",
+   "title": "Baruuk Prime Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Baruuk Prime",
@@ -16193,7 +16217,7 @@
   {
    "id": "roster-caliban-best",
    "date": "2026-12-06",
-   "title": "Caliban Best 1\u20132 Forma Build",
+   "title": "Caliban Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Caliban",
@@ -16501,7 +16525,7 @@
   {
    "id": "roster-caliban-prime-best",
    "date": "2026-12-06",
-   "title": "Caliban Prime Best 1\u20132 Forma Build",
+   "title": "Caliban Prime Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Caliban Prime",
@@ -16824,7 +16848,7 @@
   {
    "id": "roster-chroma-best",
    "date": "2026-12-06",
-   "title": "Chroma Best 1\u20132 Forma Build",
+   "title": "Chroma Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Chroma",
@@ -17137,7 +17161,7 @@
   {
    "id": "roster-chroma-prime-best",
    "date": "2026-12-06",
-   "title": "Chroma Prime Best 1\u20132 Forma Build",
+   "title": "Chroma Prime Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Chroma Prime",
@@ -17431,7 +17455,7 @@
   {
    "id": "roster-citrine-prime-best",
    "date": "2026-12-06",
-   "title": "Citrine Prime Best 1\u20132 Forma Build",
+   "title": "Citrine Prime Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Citrine Prime",
@@ -17754,7 +17778,7 @@
   {
    "id": "roster-cyte-09-best",
    "date": "2026-12-06",
-   "title": "Cyte-09 Best 1\u20132 Forma Build",
+   "title": "Cyte-09 Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Cyte-09",
@@ -18050,7 +18074,7 @@
   {
    "id": "roster-dagath-best",
    "date": "2026-12-06",
-   "title": "Dagath Best 1\u20132 Forma Build",
+   "title": "Dagath Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Dagath",
@@ -18346,7 +18370,7 @@
   {
    "id": "roster-ember-best",
    "date": "2026-12-06",
-   "title": "Ember Best 1\u20132 Forma Build",
+   "title": "Ember Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Ember",
@@ -18669,7 +18693,7 @@
   {
    "id": "roster-ember-prime-best",
    "date": "2026-12-06",
-   "title": "Ember Prime Best 1\u20132 Forma Build",
+   "title": "Ember Prime Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Ember Prime",
@@ -18965,7 +18989,7 @@
   {
    "id": "roster-equinox-best",
    "date": "2026-12-06",
-   "title": "Equinox Best 1\u20132 Forma Build",
+   "title": "Equinox Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Equinox",
@@ -19251,7 +19275,7 @@
   {
    "id": "roster-equinox-prime-best",
    "date": "2026-12-06",
-   "title": "Equinox Prime Best 1\u20132 Forma Build",
+   "title": "Equinox Prime Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Equinox Prime",
@@ -19542,7 +19566,7 @@
   {
    "id": "roster-excalibur-best",
    "date": "2026-12-06",
-   "title": "Excalibur Best 1\u20132 Forma Build",
+   "title": "Excalibur Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Excalibur",
@@ -19823,7 +19847,7 @@
   {
    "id": "roster-excalibur-prime-best",
    "date": "2026-12-06",
-   "title": "Excalibur Prime Best 1\u20132 Forma Build",
+   "title": "Excalibur Prime Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Excalibur Prime",
@@ -20106,7 +20130,7 @@
   {
    "id": "roster-excalibur-umbra-best",
    "date": "2026-12-06",
-   "title": "Excalibur Umbra Best 1\u20132 Forma Build",
+   "title": "Excalibur Umbra Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Excalibur Umbra",
@@ -20402,7 +20426,7 @@
   {
    "id": "roster-follie-best",
    "date": "2026-12-06",
-   "title": "Follie Best 1\u20132 Forma Build",
+   "title": "Follie Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Follie",
@@ -20693,7 +20717,7 @@
   {
    "id": "roster-frost-best",
    "date": "2026-12-06",
-   "title": "Frost Best 1\u20132 Forma Build",
+   "title": "Frost Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Frost",
@@ -20979,7 +21003,7 @@
   {
    "id": "roster-frost-prime-best",
    "date": "2026-12-06",
-   "title": "Frost Prime Best 1\u20132 Forma Build",
+   "title": "Frost Prime Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Frost Prime",
@@ -21275,7 +21299,7 @@
   {
    "id": "roster-gara-best",
    "date": "2026-12-06",
-   "title": "Gara Best 1\u20132 Forma Build",
+   "title": "Gara Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Gara",
@@ -21566,7 +21590,7 @@
   {
    "id": "roster-gara-prime-best",
    "date": "2026-12-06",
-   "title": "Gara Prime Best 1\u20132 Forma Build",
+   "title": "Gara Prime Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Gara Prime",
@@ -21841,7 +21865,7 @@
   {
    "id": "roster-garuda-best",
    "date": "2026-12-06",
-   "title": "Garuda Best 1\u20132 Forma Build",
+   "title": "Garuda Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Garuda",
@@ -22122,7 +22146,7 @@
   {
    "id": "roster-garuda-prime-best",
    "date": "2026-12-06",
-   "title": "Garuda Prime Best 1\u20132 Forma Build",
+   "title": "Garuda Prime Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Garuda Prime",
@@ -22415,7 +22439,7 @@
   {
    "id": "roster-gauss-best",
    "date": "2026-12-06",
-   "title": "Gauss Best 1\u20132 Forma Build",
+   "title": "Gauss Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Gauss",
@@ -22696,7 +22720,7 @@
   {
    "id": "roster-gauss-prime-best",
    "date": "2026-12-06",
-   "title": "Gauss Prime Best 1\u20132 Forma Build",
+   "title": "Gauss Prime Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Gauss Prime",
@@ -22977,7 +23001,7 @@
   {
    "id": "roster-grendel-best",
    "date": "2026-12-06",
-   "title": "Grendel Best 1\u20132 Forma Build",
+   "title": "Grendel Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Grendel",
@@ -23285,7 +23309,7 @@
   {
    "id": "roster-grendel-prime-best",
    "date": "2026-12-06",
-   "title": "Grendel Prime Best 1\u20132 Forma Build",
+   "title": "Grendel Prime Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Grendel Prime",
@@ -23566,7 +23590,7 @@
   {
    "id": "roster-gyre-best",
    "date": "2026-12-06",
-   "title": "Gyre Best 1\u20132 Forma Build",
+   "title": "Gyre Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Gyre",
@@ -23852,7 +23876,7 @@
   {
    "id": "roster-gyre-prime-best",
    "date": "2026-12-06",
-   "title": "Gyre Prime Best 1\u20132 Forma Build",
+   "title": "Gyre Prime Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Gyre Prime",
@@ -24133,7 +24157,7 @@
   {
    "id": "roster-harrow-best",
    "date": "2026-12-06",
-   "title": "Harrow Best 1\u20132 Forma Build",
+   "title": "Harrow Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Harrow",
@@ -24409,7 +24433,7 @@
   {
    "id": "roster-harrow-prime-best",
    "date": "2026-12-06",
-   "title": "Harrow Prime Best 1\u20132 Forma Build",
+   "title": "Harrow Prime Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Harrow Prime",
@@ -24705,7 +24729,7 @@
   {
    "id": "roster-hildryn-best",
    "date": "2026-12-06",
-   "title": "Hildryn Best 1\u20132 Forma Build",
+   "title": "Hildryn Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Hildryn",
@@ -24996,7 +25020,7 @@
   {
    "id": "roster-hildryn-prime-best",
    "date": "2026-12-06",
-   "title": "Hildryn Prime Best 1\u20132 Forma Build",
+   "title": "Hildryn Prime Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Hildryn Prime",
@@ -25282,7 +25306,7 @@
   {
    "id": "roster-hydroid-best",
    "date": "2026-12-06",
-   "title": "Hydroid Best 1\u20132 Forma Build",
+   "title": "Hydroid Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Hydroid",
@@ -25563,7 +25587,7 @@
   {
    "id": "roster-hydroid-prime-best",
    "date": "2026-12-06",
-   "title": "Hydroid Prime Best 1\u20132 Forma Build",
+   "title": "Hydroid Prime Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Hydroid Prime",
@@ -25859,7 +25883,7 @@
   {
    "id": "roster-inaros-best",
    "date": "2026-12-06",
-   "title": "Inaros Best 1\u20132 Forma Build",
+   "title": "Inaros Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Inaros",
@@ -26150,7 +26174,7 @@
   {
    "id": "roster-inaros-prime-best",
    "date": "2026-12-06",
-   "title": "Inaros Prime Best 1\u20132 Forma Build",
+   "title": "Inaros Prime Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Inaros Prime",
@@ -26436,7 +26460,7 @@
   {
    "id": "roster-ivara-best",
    "date": "2026-12-06",
-   "title": "Ivara Best 1\u20132 Forma Build",
+   "title": "Ivara Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Ivara",
@@ -26717,7 +26741,7 @@
   {
    "id": "roster-ivara-prime-best",
    "date": "2026-12-06",
-   "title": "Ivara Prime Best 1\u20132 Forma Build",
+   "title": "Ivara Prime Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Ivara Prime",
@@ -27002,7 +27026,7 @@
   {
    "id": "roster-jade-best",
    "date": "2026-12-06",
-   "title": "Jade Best 1\u20132 Forma Build",
+   "title": "Jade Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Jade",
@@ -27293,7 +27317,7 @@
   {
    "id": "roster-khora-best",
    "date": "2026-12-06",
-   "title": "Khora Best 1\u20132 Forma Build",
+   "title": "Khora Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Khora",
@@ -27579,7 +27603,7 @@
   {
    "id": "roster-khora-prime-best",
    "date": "2026-12-06",
-   "title": "Khora Prime Best 1\u20132 Forma Build",
+   "title": "Khora Prime Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Khora Prime",
@@ -27865,7 +27889,7 @@
   {
    "id": "roster-koumei-best",
    "date": "2026-12-06",
-   "title": "Koumei Best 1\u20132 Forma Build",
+   "title": "Koumei Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Koumei",
@@ -28151,7 +28175,7 @@
   {
    "id": "roster-lavos-best",
    "date": "2026-12-06",
-   "title": "Lavos Best 1\u20132 Forma Build",
+   "title": "Lavos Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Lavos",
@@ -28437,7 +28461,7 @@
   {
    "id": "roster-lavos-prime-best",
    "date": "2026-12-06",
-   "title": "Lavos Prime Best 1\u20132 Forma Build",
+   "title": "Lavos Prime Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Lavos Prime",
@@ -28722,7 +28746,7 @@
   {
    "id": "roster-limbo-best",
    "date": "2026-12-06",
-   "title": "Limbo Best 1\u20132 Forma Build",
+   "title": "Limbo Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Limbo",
@@ -29003,7 +29027,7 @@
   {
    "id": "roster-limbo-prime-best",
    "date": "2026-12-06",
-   "title": "Limbo Prime Best 1\u20132 Forma Build",
+   "title": "Limbo Prime Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Limbo Prime",
@@ -29294,7 +29318,7 @@
   {
    "id": "roster-loki-best",
    "date": "2026-12-06",
-   "title": "Loki Best 1\u20132 Forma Build",
+   "title": "Loki Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Loki",
@@ -29569,7 +29593,7 @@
   {
    "id": "roster-loki-prime-best",
    "date": "2026-12-06",
-   "title": "Loki Prime Best 1\u20132 Forma Build",
+   "title": "Loki Prime Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Loki Prime",
@@ -29860,7 +29884,7 @@
   {
    "id": "roster-mag-best",
    "date": "2026-12-06",
-   "title": "Mag Best 1\u20132 Forma Build",
+   "title": "Mag Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Mag",
@@ -30151,7 +30175,7 @@
   {
    "id": "roster-mesa-best",
    "date": "2026-12-06",
-   "title": "Mesa Best 1\u20132 Forma Build",
+   "title": "Mesa Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Mesa",
@@ -30432,7 +30456,7 @@
   {
    "id": "roster-mesa-prime-best",
    "date": "2026-12-06",
-   "title": "Mesa Prime Best 1\u20132 Forma Build",
+   "title": "Mesa Prime Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Mesa Prime",
@@ -30718,7 +30742,7 @@
   {
    "id": "roster-mirage-best",
    "date": "2026-12-06",
-   "title": "Mirage Best 1\u20132 Forma Build",
+   "title": "Mirage Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Mirage",
@@ -31004,7 +31028,7 @@
   {
    "id": "roster-mirage-prime-best",
    "date": "2026-12-06",
-   "title": "Mirage Prime Best 1\u20132 Forma Build",
+   "title": "Mirage Prime Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Mirage Prime",
@@ -31290,7 +31314,7 @@
   {
    "id": "roster-narin-best",
    "date": "2026-12-06",
-   "title": "Narin Best 1\u20132 Forma Build",
+   "title": "Narin Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Narin",
@@ -31581,7 +31605,7 @@
   {
    "id": "roster-nekros-best",
    "date": "2026-12-06",
-   "title": "Nekros Best 1\u20132 Forma Build",
+   "title": "Nekros Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Nekros",
@@ -31872,7 +31896,7 @@
   {
    "id": "roster-nekros-prime-best",
    "date": "2026-12-06",
-   "title": "Nekros Prime Best 1\u20132 Forma Build",
+   "title": "Nekros Prime Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Nekros Prime",
@@ -32158,7 +32182,7 @@
   {
    "id": "roster-nezha-best",
    "date": "2026-12-06",
-   "title": "Nezha Best 1\u20132 Forma Build",
+   "title": "Nezha Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Nezha",
@@ -32439,7 +32463,7 @@
   {
    "id": "roster-nezha-prime-best",
    "date": "2026-12-06",
-   "title": "Nezha Prime Best 1\u20132 Forma Build",
+   "title": "Nezha Prime Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Nezha Prime",
@@ -32720,7 +32744,7 @@
   {
    "id": "roster-nidus-best",
    "date": "2026-12-06",
-   "title": "Nidus Best 1\u20132 Forma Build",
+   "title": "Nidus Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Nidus",
@@ -33006,7 +33030,7 @@
   {
    "id": "roster-nidus-prime-best",
    "date": "2026-12-06",
-   "title": "Nidus Prime Best 1\u20132 Forma Build",
+   "title": "Nidus Prime Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Nidus Prime",
@@ -33319,7 +33343,7 @@
   {
    "id": "roster-nokko-best",
    "date": "2026-12-06",
-   "title": "Nokko Best 1\u20132 Forma Build",
+   "title": "Nokko Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Nokko",
@@ -33600,7 +33624,7 @@
   {
    "id": "roster-nova-best",
    "date": "2026-12-06",
-   "title": "Nova Best 1\u20132 Forma Build",
+   "title": "Nova Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Nova",
@@ -33891,7 +33915,7 @@
   {
    "id": "roster-nova-prime-best",
    "date": "2026-12-06",
-   "title": "Nova Prime Best 1\u20132 Forma Build",
+   "title": "Nova Prime Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Nova Prime",
@@ -34166,7 +34190,7 @@
   {
    "id": "roster-nyx-best",
    "date": "2026-12-06",
-   "title": "Nyx Best 1\u20132 Forma Build",
+   "title": "Nyx Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Nyx",
@@ -34447,7 +34471,7 @@
   {
    "id": "roster-nyx-prime-best",
    "date": "2026-12-06",
-   "title": "Nyx Prime Best 1\u20132 Forma Build",
+   "title": "Nyx Prime Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Nyx Prime",
@@ -34728,7 +34752,7 @@
   {
    "id": "roster-oberon-best",
    "date": "2026-12-06",
-   "title": "Oberon Best 1\u20132 Forma Build",
+   "title": "Oberon Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Oberon",
@@ -35004,7 +35028,7 @@
   {
    "id": "roster-oberon-prime-best",
    "date": "2026-12-06",
-   "title": "Oberon Prime Best 1\u20132 Forma Build",
+   "title": "Oberon Prime Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Oberon Prime",
@@ -35295,7 +35319,7 @@
   {
    "id": "roster-octavia-best",
    "date": "2026-12-06",
-   "title": "Octavia Best 1\u20132 Forma Build",
+   "title": "Octavia Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Octavia",
@@ -35576,7 +35600,7 @@
   {
    "id": "roster-octavia-prime-best",
    "date": "2026-12-06",
-   "title": "Octavia Prime Best 1\u20132 Forma Build",
+   "title": "Octavia Prime Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Octavia Prime",
@@ -35862,7 +35886,7 @@
   {
    "id": "roster-oraxia-best",
    "date": "2026-12-06",
-   "title": "Oraxia Best 1\u20132 Forma Build",
+   "title": "Oraxia Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Oraxia",
@@ -36148,7 +36172,7 @@
   {
    "id": "roster-orion-best",
    "date": "2026-12-06",
-   "title": "Orion Best 1\u20132 Forma Build",
+   "title": "Orion Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Orion",
@@ -36429,7 +36453,7 @@
   {
    "id": "roster-protea-best",
    "date": "2026-12-06",
-   "title": "Protea Best 1\u20132 Forma Build (Roar over Dispensary)",
+   "title": "Protea Best 1–2 Forma Build (Roar over Dispensary)",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Protea",
@@ -36715,7 +36739,7 @@
   {
    "id": "roster-protea-prime-best",
    "date": "2026-12-06",
-   "title": "Protea Prime Best 1\u20132 Forma Build (Roar over Dispensary)",
+   "title": "Protea Prime Best 1–2 Forma Build (Roar over Dispensary)",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Protea Prime",
@@ -37016,7 +37040,7 @@
   {
    "id": "roster-qorvex-best",
    "date": "2026-12-06",
-   "title": "Qorvex Best 1\u20132 Forma Build",
+   "title": "Qorvex Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Qorvex",
@@ -37302,7 +37326,7 @@
   {
    "id": "roster-revenant-best",
    "date": "2026-12-06",
-   "title": "Revenant Best 1\u20132 Forma Build",
+   "title": "Revenant Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Revenant",
@@ -37588,7 +37612,7 @@
   {
    "id": "roster-rhino-best",
    "date": "2026-12-06",
-   "title": "Rhino Best 1\u20132 Forma Build (Nourish over Stomp)",
+   "title": "Rhino Best 1–2 Forma Build (Nourish over Stomp)",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Rhino",
@@ -37879,7 +37903,7 @@
   {
    "id": "roster-rhino-prime-best",
    "date": "2026-12-06",
-   "title": "Rhino Prime Best 1\u20132 Forma Build",
+   "title": "Rhino Prime Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Rhino Prime",
@@ -38160,7 +38184,7 @@
   {
    "id": "roster-saryn-best",
    "date": "2026-12-06",
-   "title": "Saryn Best 1\u20132 Forma Build",
+   "title": "Saryn Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Saryn",
@@ -38451,7 +38475,7 @@
   {
    "id": "roster-saryn-prime-best",
    "date": "2026-12-06",
-   "title": "Saryn Prime Best 1\u20132 Forma Build",
+   "title": "Saryn Prime Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Saryn Prime",
@@ -38747,7 +38771,7 @@
   {
    "id": "roster-sevagoth-best",
    "date": "2026-12-06",
-   "title": "Sevagoth Best 1\u20132 Forma Build",
+   "title": "Sevagoth Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Sevagoth",
@@ -39033,7 +39057,7 @@
   {
    "id": "roster-sevagoth-prime-best",
    "date": "2026-12-06",
-   "title": "Sevagoth Prime Best 1\u20132 Forma Build",
+   "title": "Sevagoth Prime Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Sevagoth Prime",
@@ -39336,7 +39360,7 @@
   {
    "id": "roster-sevagoth-s-shadow-best",
    "date": "2026-12-06",
-   "title": "Sevagoth's Shadow Best 1\u20132 Forma Build",
+   "title": "Sevagoth's Shadow Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Sevagoth's Shadow",
@@ -39627,7 +39651,7 @@
   {
    "id": "roster-sirius-best",
    "date": "2026-12-06",
-   "title": "Sirius Best 1\u20132 Forma Build",
+   "title": "Sirius Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Sirius",
@@ -39913,7 +39937,7 @@
   {
    "id": "roster-styanax-best",
    "date": "2026-12-06",
-   "title": "Styanax Best 1\u20132 Forma Build",
+   "title": "Styanax Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Styanax",
@@ -40199,7 +40223,7 @@
   {
    "id": "roster-styanax-prime-best",
    "date": "2026-12-06",
-   "title": "Styanax Prime Best 1\u20132 Forma Build",
+   "title": "Styanax Prime Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Styanax Prime",
@@ -40490,7 +40514,7 @@
   {
    "id": "roster-temple-best",
    "date": "2026-12-06",
-   "title": "Temple Best 1\u20132 Forma Build",
+   "title": "Temple Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Temple",
@@ -40781,7 +40805,7 @@
   {
    "id": "roster-titania-best",
    "date": "2026-12-06",
-   "title": "Titania Best 1\u20132 Forma Build",
+   "title": "Titania Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Titania",
@@ -41057,7 +41081,7 @@
   {
    "id": "roster-titania-prime-best",
    "date": "2026-12-06",
-   "title": "Titania Prime Best 1\u20132 Forma Build",
+   "title": "Titania Prime Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Titania Prime",
@@ -41353,7 +41377,7 @@
   {
    "id": "roster-trinity-best",
    "date": "2026-12-06",
-   "title": "Trinity Best 1\u20132 Forma Build",
+   "title": "Trinity Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Trinity",
@@ -41639,7 +41663,7 @@
   {
    "id": "roster-trinity-prime-best",
    "date": "2026-12-06",
-   "title": "Trinity Prime Best 1\u20132 Forma Build",
+   "title": "Trinity Prime Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Trinity Prime",
@@ -41930,7 +41954,7 @@
   {
    "id": "roster-uriel-best",
    "date": "2026-12-06",
-   "title": "Uriel Best 1\u20132 Forma Build",
+   "title": "Uriel Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Uriel",
@@ -42216,7 +42240,7 @@
   {
    "id": "roster-valkyr-best",
    "date": "2026-12-06",
-   "title": "Valkyr Best 1\u20132 Forma Build",
+   "title": "Valkyr Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Valkyr",
@@ -42507,7 +42531,7 @@
   {
    "id": "roster-valkyr-prime-best",
    "date": "2026-12-06",
-   "title": "Valkyr Prime Best 1\u20132 Forma Build",
+   "title": "Valkyr Prime Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Valkyr Prime",
@@ -42793,7 +42817,7 @@
   {
    "id": "roster-vauban-best",
    "date": "2026-12-06",
-   "title": "Vauban Best 1\u20132 Forma Build",
+   "title": "Vauban Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Vauban",
@@ -43069,7 +43093,7 @@
   {
    "id": "roster-vauban-prime-best",
    "date": "2026-12-06",
-   "title": "Vauban Prime Best 1\u20132 Forma Build",
+   "title": "Vauban Prime Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Vauban Prime",
@@ -43365,7 +43389,7 @@
   {
    "id": "roster-volt-best",
    "date": "2026-12-06",
-   "title": "Volt Best 1\u20132 Forma Build",
+   "title": "Volt Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Volt",
@@ -43651,7 +43675,7 @@
   {
    "id": "roster-volt-prime-best",
    "date": "2026-12-06",
-   "title": "Volt Prime Best 1\u20132 Forma Build",
+   "title": "Volt Prime Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Volt Prime",
@@ -43947,7 +43971,7 @@
   {
    "id": "roster-voruna-best",
    "date": "2026-12-06",
-   "title": "Voruna Best 1\u20132 Forma Build",
+   "title": "Voruna Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Voruna",
@@ -44238,7 +44262,7 @@
   {
    "id": "roster-voruna-prime-best",
    "date": "2026-12-06",
-   "title": "Voruna Prime Best 1\u20132 Forma Build",
+   "title": "Voruna Prime Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Voruna Prime",
@@ -44524,7 +44548,7 @@
   {
    "id": "roster-wisp-best",
    "date": "2026-12-06",
-   "title": "Wisp Best 1\u20132 Forma Build",
+   "title": "Wisp Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Wisp",
@@ -44805,7 +44829,7 @@
   {
    "id": "roster-wisp-prime-best",
    "date": "2026-12-06",
-   "title": "Wisp Prime Best 1\u20132 Forma Build",
+   "title": "Wisp Prime Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Wisp Prime",
@@ -45091,7 +45115,7 @@
   {
    "id": "roster-wukong-best",
    "date": "2026-12-06",
-   "title": "Wukong Best 1\u20132 Forma Build (Roar over Primal Fury)",
+   "title": "Wukong Best 1–2 Forma Build (Roar over Primal Fury)",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Wukong",
@@ -45392,7 +45416,7 @@
   {
    "id": "roster-xaku-best",
    "date": "2026-12-06",
-   "title": "Xaku Best 1\u20132 Forma Build",
+   "title": "Xaku Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Xaku",
@@ -45678,7 +45702,7 @@
   {
    "id": "roster-xaku-prime-best",
    "date": "2026-12-06",
-   "title": "Xaku Prime Best 1\u20132 Forma Build",
+   "title": "Xaku Prime Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Xaku Prime",
@@ -45974,7 +45998,7 @@
   {
    "id": "roster-yareli-best",
    "date": "2026-12-06",
-   "title": "Yareli Best 1\u20132 Forma Build",
+   "title": "Yareli Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Yareli",
@@ -46265,7 +46289,7 @@
   {
    "id": "roster-yareli-prime-best",
    "date": "2026-12-06",
-   "title": "Yareli Prime Best 1\u20132 Forma Build",
+   "title": "Yareli Prime Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Yareli Prime",
@@ -46561,7 +46585,7 @@
   {
    "id": "roster-zephyr-best",
    "date": "2026-12-06",
-   "title": "Zephyr Best 1\u20132 Forma Build",
+   "title": "Zephyr Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Zephyr",
@@ -46852,7 +46876,7 @@
   {
    "id": "roster-zephyr-prime-best",
    "date": "2026-12-06",
-   "title": "Zephyr Prime Best 1\u20132 Forma Build",
+   "title": "Zephyr Prime Best 1–2 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Zephyr Prime",
