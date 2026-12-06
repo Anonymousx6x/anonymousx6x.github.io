@@ -2740,9 +2740,9 @@
       "Galvanized Diffusion",
       "Galvanized Shot",
       "Lethal Torrent",
-      "Scorch",
-      "Jolt",
       "Frostbite",
+      "Pistol Pestilence",
+      "Scorch",
       "Pistol Elementalist"
      ],
      "exilus": "Lethal Momentum",
@@ -3044,7 +3044,7 @@
     "extra": "",
     "why": [
      "Archon Hunts are three missions, not one boss: two level 130 to 140 Narmer missions and then a level 150 Archon whose armor cannot be stripped, who is immune to most Warframe abilities, who accepts at most 4 status effects, and whose damage attenuation soft-caps a single trigger pull near 460,000 theoretical damage.",
-     "Revenant Prime's Mesmer Skin is the survival answer in a mode with no self revive: 31 charges at build Strength with the Mesmer Shield augment (38 with the shard line), a Health floor of 2 while charges remain, and no duration to expire.",
+     "Revenant Prime's Mesmer Skin is the survival answer in a mode with no self revive: 24 charges at build Strength with the Mesmer Shield augment (28 with the shard line), a Health floor of 2 while charges remain, and no duration to expire.",
      "Roar counts as faction damage and applies before attenuation, so it raises every pellet, shot, and attrition proc toward the per-trigger cap instead of being flattened after it. Danse Macabre is the sacrifice: its energy drain fights the 45% Efficiency line and the boss largely ignores it.",
      "The Phenmor and Laetum Incarnon forms are the instance answer: high per-shot damage with Devouring Attrition's 50% chance of +2000% damage on non-critical hits, delivered shot by shot rather than in one capped spike.",
      "Nothing in the loadout depends on armor strip or on status volume past the 4-effect cap: one Viral source per gun, Heat as the second element, Corrosive Projection and the Xoris carried for the first two missions and the escort."
@@ -3488,9 +3488,9 @@
       "Galvanized Diffusion",
       "Galvanized Shot",
       "Lethal Torrent",
-      "Scorch",
-      "Jolt",
       "Frostbite",
+      "Pistol Pestilence",
+      "Scorch",
       "Pistol Elementalist"
      ],
      "exilus": "Lethal Momentum",
@@ -3699,9 +3699,9 @@
       "Galvanized Diffusion",
       "Galvanized Shot",
       "Lethal Torrent",
-      "Scorch",
-      "Jolt",
       "Frostbite",
+      "Pistol Pestilence",
+      "Scorch",
       "Pistol Elementalist"
      ],
      "exilus": "Lethal Momentum",
@@ -3933,7 +3933,7 @@
       "Volcanic Edge"
      ],
      "exilus": "Dispatch Overdrive",
-     "arcane": "Melee Influence",
+     "arcane": "",
      "incarnon": "",
      "stance": "Bullet Dance",
      "forma": "6 Forma",
@@ -4182,11 +4182,11 @@
      "notes": "Companions and gear do not enter the Circuit; the offered frame and weapons carry the run."
     },
     "operator": {
-     "school": "Drifter",
-     "nodes": "No Focus school, amp, or Operator ability functions inside the Circuit: the Drifter hands each stage to the offered Warframe, and Decrees replace the Focus layer as the run's scaling system. Operator build not yet team-reviewed.",
-     "amp": "Not used in this mode",
-     "magus": "Not used in this mode",
-     "ampArcanes": "Not used in this mode"
+     "school": "Standing Operator setup",
+     "nodes": "Decrees, not Focus, are the run's scaling system, and companions and gear do not enter the Circuit. Operator Transference does function in Undercroft stages, with the player's Focus school, Way-Bounds, and equipped Amp active there, so bring your standing Operator setup. Operator build not yet team-reviewed.",
+     "amp": "Your standing Amp (the all-round 747, Klamora Prism, Phahd Scaffold, Certus Brace, is the standing default)",
+     "magus": "Your standing Magus arcanes",
+     "ampArcanes": "Your standing Amp arcanes"
     },
     "vehicles": {
      "archwing": {
@@ -4292,9 +4292,9 @@
       "Galvanized Diffusion",
       "Galvanized Shot",
       "Lethal Torrent",
-      "Scorch",
-      "Jolt",
       "Frostbite",
+      "Pistol Pestilence",
+      "Scorch",
       "Pistol Elementalist"
      ],
      "exilus": "Lethal Momentum",
@@ -4482,9 +4482,9 @@
       "Galvanized Diffusion",
       "Galvanized Shot",
       "Lethal Torrent",
-      "Scorch",
-      "Jolt",
       "Frostbite",
+      "Pistol Pestilence",
+      "Scorch",
       "Pistol Elementalist"
      ],
      "exilus": "Lethal Momentum",
@@ -4672,9 +4672,9 @@
       "Galvanized Diffusion",
       "Galvanized Shot",
       "Lethal Torrent",
-      "Scorch",
-      "Jolt",
       "Frostbite",
+      "Pistol Pestilence",
+      "Scorch",
       "Pistol Elementalist"
      ],
      "exilus": "Lethal Momentum",
@@ -4862,9 +4862,9 @@
       "Galvanized Diffusion",
       "Galvanized Shot",
       "Lethal Torrent",
-      "Scorch",
-      "Jolt",
       "Frostbite",
+      "Pistol Pestilence",
+      "Scorch",
       "Pistol Elementalist"
      ],
      "exilus": "Lethal Momentum",
@@ -5051,9 +5051,9 @@
       "Galvanized Diffusion",
       "Galvanized Shot",
       "Lethal Torrent",
-      "Scorch",
-      "Jolt",
       "Frostbite",
+      "Pistol Pestilence",
+      "Scorch",
       "Pistol Elementalist"
      ],
      "exilus": "Lethal Momentum",
@@ -5202,7 +5202,7 @@
       "Arcane Energize",
       "Molt Augmented"
      ],
-     "helminth": "Helminth over Sol Gate",
+     "helminth": "Roar over Sol Gate",
      "shards": [
       "",
       "",
@@ -5239,9 +5239,9 @@
       "Galvanized Diffusion",
       "Galvanized Shot",
       "Lethal Torrent",
-      "Scorch",
-      "Jolt",
       "Frostbite",
+      "Pistol Pestilence",
+      "Scorch",
       "Pistol Elementalist"
      ],
      "exilus": "Lethal Momentum",
@@ -6551,9 +6551,9 @@
       "Galvanized Diffusion",
       "Galvanized Shot",
       "Lethal Torrent",
-      "Scorch",
-      "Jolt",
       "Frostbite",
+      "Pistol Pestilence",
+      "Scorch",
       "Pistol Elementalist"
      ],
      "exilus": "Lethal Momentum",
@@ -8183,9 +8183,9 @@
       "Galvanized Diffusion",
       "Galvanized Shot",
       "Lethal Torrent",
-      "Scorch",
-      "Jolt",
       "Frostbite",
+      "Pistol Pestilence",
+      "Scorch",
       "Pistol Elementalist"
      ],
      "exilus": "Lethal Momentum",
@@ -8372,9 +8372,9 @@
       "Galvanized Diffusion",
       "Galvanized Shot",
       "Lethal Torrent",
-      "Scorch",
-      "Jolt",
       "Frostbite",
+      "Pistol Pestilence",
+      "Scorch",
       "Pistol Elementalist"
      ],
      "exilus": "Lethal Momentum",
@@ -8561,9 +8561,9 @@
       "Galvanized Diffusion",
       "Galvanized Shot",
       "Lethal Torrent",
-      "Scorch",
-      "Jolt",
       "Frostbite",
+      "Pistol Pestilence",
+      "Scorch",
       "Pistol Elementalist"
      ],
      "exilus": "Lethal Momentum",
@@ -8750,9 +8750,9 @@
       "Galvanized Diffusion",
       "Galvanized Shot",
       "Lethal Torrent",
-      "Scorch",
-      "Jolt",
       "Frostbite",
+      "Pistol Pestilence",
+      "Scorch",
       "Pistol Elementalist"
      ],
      "exilus": "Lethal Momentum",
@@ -8940,9 +8940,9 @@
       "Galvanized Diffusion",
       "Galvanized Shot",
       "Lethal Torrent",
-      "Scorch",
-      "Jolt",
       "Frostbite",
+      "Pistol Pestilence",
+      "Scorch",
       "Pistol Elementalist"
      ],
      "exilus": "Lethal Momentum",
@@ -9193,7 +9193,7 @@
     },
     "operator": {
      "school": "Vazarin",
-     "nodes": "Mending Soul and Protective Sling (Vazarin). The team-reviewed build runs Vazarin because the mode's own tips name the Vazarin Tauron Strike as the squad revive tool. Mending Soul makes the first 4 revives instant (additional revives 100% faster), and Protective Sling grants 5s of damage immunity and heals 60% over 5s to any ally slung through.",
+     "nodes": "Mending Soul and Protective Sling (Vazarin). The team-reviewed Descendia build names the Vazarin Tauron Strike as the squad revive tool [product-derived; the in-game tip text is not verified]. Mending Soul makes the first 4 revives instant (additional revives 100% faster), and Protective Sling grants 5s of damage immunity and heals 60% over 5s to any ally slung through.",
      "amp": "Not named in the team-reviewed build \u2014 no number in the build depends on it. The all-round 747 (Klamora Prism, Phahd Scaffold, Certus Brace) is the standing default.",
      "magus": "Magus Elevate and Magus Repair",
      "ampArcanes": "None named in the team-reviewed build"
@@ -9356,9 +9356,9 @@
       "Galvanized Diffusion",
       "Galvanized Shot",
       "Lethal Torrent",
-      "Scorch",
-      "Jolt",
       "Frostbite",
+      "Pistol Pestilence",
+      "Scorch",
       "Pistol Elementalist"
      ],
      "exilus": "Lethal Momentum",
