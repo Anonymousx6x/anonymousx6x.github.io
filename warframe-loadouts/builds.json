@@ -2439,6 +2439,218 @@
    }
   },
   {
+   "id": "the-icebind",
+   "name": "The Icebind",
+   "group": "Endgame",
+   "faction": "Random: Grineer, Corpus, Infested, Murmur, or Orokin",
+   "level": "Level 999+ \u00b7 Yuvan Peak",
+   "summary": "Six Tenno, six different Warframes, one Cryobell. A randomized Survival, Mobile Defense, Excavation, or Disruption at level 999+ with enemy health, shields, and armor up to +800%. No self-revive: the fallen leave a Tombstone that three Tenno must channel, paying health to do it. Up to three Squad Side Objectives each pay a Frozen Key, and a started objective that fails fails the mission. A clear pays a guaranteed Riven Splicer and a Crested Frozen Key. Three clears a week, and a Cryobell is spent only on a clear.",
+   "flags": [
+    "No self-revive",
+    "Six-player squad",
+    "No duplicate Warframes",
+    "3 clears weekly"
+   ],
+   "build": {
+    "status": "Not yet team-reviewed",
+    "held": false,
+    "role": "Squad Overguard anchor. Dante keeps all six Tenno behind a regenerating Overguard pool while Tragedy's detonation does the level-cap killing.",
+    "alsoFits": [],
+    "warframe": {
+     "name": "Dante",
+     "aura": "Growing Power",
+     "mods": [
+      "Blind Rage",
+      "Transient Fortitude",
+      "Umbral Intensify",
+      "Primed Continuity",
+      "Primed Flow",
+      "Stretch",
+      "Rolling Guard",
+      "Augur Reach"
+     ],
+     "exilus": "Power Drift",
+     "arcanes": [
+      "Molt Augmented",
+      "Arcane Energize"
+     ],
+     "helminth": "",
+     "shards": [
+      {
+       "color": "Crimson",
+       "tau": true,
+       "bonus": "ability_strength"
+      },
+      {
+       "color": "Crimson",
+       "tau": true,
+       "bonus": "ability_strength"
+      },
+      {
+       "color": "Crimson",
+       "tau": true,
+       "bonus": "ability_strength"
+      },
+      {
+       "color": "Crimson",
+       "tau": true,
+       "bonus": "ability_duration"
+      },
+      {
+       "color": "Crimson",
+       "tau": true,
+       "bonus": "ability_duration"
+      }
+     ],
+     "forma": "5 Forma",
+     "capacity": "72 of 74"
+    },
+    "primary": {
+     "name": "Torid",
+     "mods": [
+      "Galvanized Chamber",
+      "Galvanized Aptitude",
+      "Critical Delay",
+      "Vital Sense",
+      "Primed Shred",
+      "Stormbringer",
+      "Thermite Rounds",
+      "Malignant Force"
+     ],
+     "exilus": "Vigilante Supplies",
+     "arcane": "Primary Merciless",
+     "incarnon": "",
+     "stance": "",
+     "forma": "6 Forma",
+     "capacity": "57 of 60"
+    },
+    "secondary": {
+     "name": "Laetum",
+     "mods": [
+      "Hornet Strike",
+      "Galvanized Diffusion",
+      "Galvanized Shot",
+      "Lethal Torrent",
+      "Scorch",
+      "Jolt",
+      "Frostbite",
+      "Pistol Elementalist"
+     ],
+     "exilus": "Lethal Momentum",
+     "arcane": "Secondary Deadhead",
+     "incarnon": "",
+     "stance": "",
+     "forma": "4 Forma",
+     "capacity": "60 of 60"
+    },
+    "melee": {
+     "name": "Xoris",
+     "mods": [
+      "Condition Overload",
+      "Blood Rush",
+      "Weeping Wounds",
+      "Organ Shatter",
+      "Voltaic Strike",
+      "Killing Blow",
+      "Primed Fury",
+      "Volatile Rebound"
+     ],
+     "exilus": "Whirlwind",
+     "arcane": "Melee Influence",
+     "incarnon": "",
+     "stance": "Astral Twilight",
+     "forma": "5 Forma",
+     "capacity": "69 of 70"
+    },
+    "companion": {
+     "name": "Panzer Vulpaphyla",
+     "weapon": "Panzer Claws",
+     "posture": "Assassin Posture",
+     "mods": [
+      "Viral Quills",
+      "Panzer Devolution",
+      "Fetch",
+      "Link Vitality",
+      "Link Fiber",
+      "Tenacious Bond",
+      "Loyal Companion",
+      "Medi-Pet Kit",
+      "Duplex Bond",
+      "Synth Deconstruct"
+     ],
+     "weaponMods": [
+      "Bite",
+      "Precision Conditioning",
+      "Shocking Claws",
+      "Cull the Weak",
+      "Bloodthirst",
+      "Flame Gland",
+      "Shock Collar",
+      ""
+     ],
+     "notes": "Fatigued Companions doubles companion recovery in this mode. The Panzer cannot stay dead: Devolution respawns it, and its 107.5% claw crit chance switches on Tenacious Bond for the frame.",
+     "weaponForma": "1 Forma",
+     "weaponCapacity": "67 of 70"
+    },
+    "operator": {
+     "school": "Madurai",
+     "nodes": "Void Strike is the burst window (up to +1000% damage for 8s, Warframe included) for Demolysts and Tomb Guardians, and Power Transfer adds +100% Amp Critical Damage on switching to Operator. Way-Bounds: Unairu's Last Gasp and Vengeance are the emergency pair \u2014 Last Gasp is the only self-save in a mode with no self-revive, and each use cuts the bleedout timer by 2s, so it is spent once, with the 3 kills already in reach. Vazarin's Enduring Tides and Rejuvenating Tides are the survival pair. Operator build not yet team-reviewed.",
+     "amp": "747 (Klamora Prism, Phahd Scaffold, Certus Brace)",
+     "magus": "Magus Elevate and Magus Repair \u2014 Repair pays back the health the Tombstone channel costs while it runs",
+     "ampArcanes": "Eternal Eradicate and Eternal Onslaught \u2014 Void Strike's full energy drain triggers Onslaught, so both windows stack on one press"
+    },
+    "vehicles": {
+     "archwing": {
+      "name": "Amesha",
+      "mods": [
+       "Hyperion Thrusters",
+       "Primed Morphic Transformer",
+       "Efficient Transferral",
+       "Energy Amplifier",
+       "System Reroute",
+       "Auxiliary Power",
+       "Argon Plating",
+       "Superior Defenses"
+      ]
+     },
+     "archgun": {
+      "name": "Mausolon",
+      "mods": [
+       "Automatic Trigger",
+       "Dual Rounds",
+       "Rubedo-Lined Barrel",
+       "Venomous Clip",
+       "Polar Magazine",
+       "Ammo Chain",
+       "Critical Focus",
+       "Sabot Rounds"
+      ]
+     },
+     "archmelee": {
+      "name": "",
+      "mods": []
+     },
+     "necramech": {
+      "name": "",
+      "mods": []
+     },
+     "kdrive": {
+      "name": "",
+      "mods": []
+     }
+    },
+    "extra": "Archwing and K-Drive do not deploy in these tileset missions, and Necramech deployment in The Icebind is not verified, so no Necramech map is carried. The Mausolon is the Heavy Warfare answer: under that Tactical Bind, enemies take 90% less damage from non-heavy weapons. Squad note, since no frame may repeat: this build is the insurance slot. The other five should bring a room-clear damage frame, a point defender for Excavation and Mobile Defense bells, a second support, an unkillable Cryothermia holder, and a scaling flex.",
+    "why": [
+     "Open every fight with Light Verse, Light Verse, Final Verse. Triumph's Overguard regen on kills is the squad's real health bar at level 999+: it absorbs the Cryothermia holder's escalating damage, the Entropy Orb's pulses, and the health the Tombstone revive takes from its three channelers.",
+     "Dark Verse paints Slash, the Torid feeds Toxin, and Tragedy detonates the accumulated damage over time at 10.74 times its remaining value. That detonation is the kill mechanism: it scales with damage already dealt instead of flattening against level-cap health pools.",
+     "Noctua and two Incarnon weapons mean the ammo binds cannot starve the build: Noctua consumes no pickups, and the Torid and Laetum charge their transformed forms on hits. The Laetum is the Disruption tool, charged before each conduit, with the Void Strike window as its backup for Demolysts.",
+     "Start a Squad Side Objective only on a squad call: a failed one fails the whole mission, and the mission will not extract while one is active. The Panzer is the companion pick because doubled recovery time makes ordinary companions a liability, and the Panzer respawns itself."
+    ],
+    "confidence": "Checked against the game data export and DE's Update 44.1.0 patch notes.",
+    "test": ""
+   }
+  },
+  {
    "id": "eidolon-hunts",
    "name": "Eidolon Hunts",
    "group": "Bosses",
