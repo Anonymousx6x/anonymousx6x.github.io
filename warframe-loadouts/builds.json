@@ -2291,16 +2291,7 @@
        }
       ]
      },
-     "rivenNote": "This build works without a riven. The Forma and capacity numbers are for the other seven mods and the Exilus, with that first slot empty. A riven may need more Forma, depending on its drain and polarity.",
-     "bestRiven": {
-      "positives": [
-       "Critical Chance",
-       "Critical Damage",
-       "Multishot"
-      ],
-      "negative": "Zoom",
-      "community": true
-     }
+     "rivenNote": "This build works without a riven. The Forma and capacity numbers are for the other seven mods and the Exilus, with that first slot empty. A riven may need more Forma, depending on its drain and polarity."
     },
     "secondary": {
      "name": "Dual Toxocyst Incarnon",
@@ -2426,15 +2417,6 @@
         "rel": "none"
        }
       ]
-     },
-     "bestRiven": {
-      "positives": [
-       "Critical Chance",
-       "Critical Damage",
-       "Multishot"
-      ],
-      "negative": "Zoom",
-      "community": true
      }
     },
     "melee": {
@@ -2557,16 +2539,7 @@
       ]
      },
      "rivenNote": "This build works without a riven. If you do not have one, use Killing Blow in this slot. The Forma and capacity numbers are for that Killing Blow setup. Valence Fusion the Coda Mire to 60% Toxin.",
-     "rivenFreeMod": "Killing Blow",
-     "bestRiven": {
-      "positives": [
-       "Critical Chance",
-       "Critical Damage",
-       "Melee Damage"
-      ],
-      "negative": "Finisher Damage",
-      "community": true
-     }
+     "rivenFreeMod": "Killing Blow"
     },
     "companion": {
      "name": "Vasca Kavat",
@@ -2645,16 +2618,7 @@
        "Primary Compression",
        "Secondary Enervate"
       ],
-      "notes": "Needs two Archgun Arcane Adapters, one per slot. Aim when firing the charged shot.",
-      "bestRiven": {
-       "positives": [
-        "Critical Chance",
-        "Critical Damage",
-        "Multishot"
-       ],
-       "negative": "Zoom",
-       "community": true
-      }
+      "notes": "Needs two Archgun Arcane Adapters, one per slot. Aim when firing the charged shot."
      },
      "archmelee": {
       "name": "Prisma Veritux",
@@ -10016,16 +9980,7 @@
        }
       ]
      },
-     "notes": "Default primary. Viral from Primed Cryo Rounds and Malignant Force, then Heat from Hellfire. If a riven replaces Malignant Force and its drain is higher, this gun needs one more Forma.",
-     "bestRiven": {
-      "positives": [
-       "Damage",
-       "Multishot",
-       "Toxin"
-      ],
-      "negative": "Critical Chance",
-      "community": true
-     }
+     "notes": "Default primary. Viral from Primed Cryo Rounds and Malignant Force, then Heat from Hellfire. If a riven replaces Malignant Force and its drain is higher, this gun needs one more Forma."
     },
     "secondary": {
      "name": "Laetum Incarnon",
@@ -10158,16 +10113,7 @@
        }
       ]
      },
-     "notes": "Viral from Deep Freeze and Pathogen Rounds, then Heat from Primed Heated Charge.",
-     "bestRiven": {
-      "positives": [
-       "Damage",
-       "Multishot",
-       "Toxin"
-      ],
-      "negative": "Critical Chance",
-      "community": true
-     }
+     "notes": "Viral from Deep Freeze and Pathogen Rounds, then Heat from Primed Heated Charge."
     },
     "melee": {
      "name": "Coda Pathocyst",
@@ -10282,16 +10228,7 @@
        }
       ]
      },
-     "notes": "Throw, then heavy attack to detonate.",
-     "bestRiven": {
-      "positives": [
-       "Melee Damage",
-       "Critical Damage",
-       "Toxin"
-      ],
-      "negative": "Finisher Damage",
-      "community": true
-     }
+     "notes": "Throw, then heavy attack to detonate."
     },
     "companion": {
      "name": "Nautilus Prime",
@@ -10322,15 +10259,6 @@
      "capacity": "59 of 60",
      "weaponForma": "3 Forma",
      "weaponCapacity": "57 of 60",
-     "weaponBestRiven": {
-      "positives": [
-       "Damage",
-       "Critical Chance",
-       "Multishot"
-      ],
-      "negative": "Zoom",
-      "community": true
-     },
      "notes": "Nautilus Prime and Verglas Prime are not in the app catalog, so these Forma totals come from the Vauban write-up. Read the Arsenal bar."
     },
     "vehicles": {
@@ -10368,16 +10296,7 @@
       ],
       "forma": "5 Forma",
       "capacity": "58 of 60",
-      "notes": "Needs two Archgun Arcane Adapters, one per slot. Assumes an Orokin Catalyst, so read the Arsenal bar. In Archwing missions use Primary Merciless in place of Primary Bulwark.",
-      "bestRiven": {
-       "positives": [
-        "Damage",
-        "Critical Damage",
-        "Toxin"
-       ],
-       "negative": "Zoom",
-       "community": true
-      }
+      "notes": "Needs two Archgun Arcane Adapters, one per slot. Assumes an Orokin Catalyst, so read the Arsenal bar. In Archwing missions use Primary Merciless in place of Primary Bulwark."
      },
      "archmelee": {
       "name": "Prisma Veritux",
@@ -10796,16 +10715,7 @@
       }
      ]
     },
-    "notes": "Default primary. For Netracells, leave demons unsummoned and use this gun. Viral from Primed Cryo Rounds and Malignant Force.",
-    "bestRiven": {
-     "positives": [
-      "Multishot",
-      "Damage",
-      "Toxin"
-     ],
-     "negative": "Critical Chance",
-     "community": true
-    }
+    "notes": "Default primary. For Netracells, leave demons unsummoned and use this gun. Viral from Primed Cryo Rounds and Malignant Force."
    },
    "swapPrimary": {
     "name": "Acceltra Prime",
@@ -10926,16 +10836,7 @@
       }
      ]
     },
-    "notes": "Riven-free swap for bosses, Archon Hunts, and large packs. This version uses Hammer Shot.",
-    "bestRiven": {
-     "positives": [
-      "Critical Chance",
-      "Critical Damage",
-      "Damage"
-     ],
-     "negative": "Recoil",
-     "community": true
-    }
+    "notes": "Riven-free swap for bosses, Archon Hunts, and large packs. This version uses Hammer Shot."
    },
    "secondary": {
     "name": "Laetum Incarnon",
@@ -11062,16 +10963,7 @@
       }
      ]
     },
-    "notes": "Keep untransformed as the default at the cap. Viral from Frostbite and Pistol Pestilence, with Primed Convulsion adding Electricity. Innate Radiation on the Incarnon radial.",
-    "bestRiven": {
-     "positives": [
-      "Damage",
-      "Multishot",
-      "Toxin"
-     ],
-     "negative": "Zoom",
-     "community": true
-    }
+    "notes": "Keep untransformed as the default at the cap. Viral from Frostbite and Pistol Pestilence, with Primed Convulsion adding Electricity. Innate Radiation on the Incarnon radial."
    },
    "melee": {
     "name": "Falcor",
@@ -11198,16 +11090,7 @@
       }
      ]
     },
-    "notes": "Build G is the default and the boss and Archon pick. Viral from Primed Fever Strike and North Wind, with Shocking Touch merging into Falcor's innate Electricity. Capacity 70 includes the stance slot; read the Arsenal bar.",
-    "bestRiven": {
-     "positives": [
-      "Melee Damage",
-      "Critical Damage",
-      "Critical Chance"
-     ],
-     "negative": "Finisher Damage",
-     "community": true
-    }
+    "notes": "Build G is the default and the boss and Archon pick. Viral from Primed Fever Strike and North Wind, with Shocking Touch merging into Falcor's innate Electricity. Capacity 70 includes the stance slot; read the Arsenal bar."
    },
    "companion": {
     "name": "Nautilus Prime",
@@ -11238,15 +11121,6 @@
     "capacity": "59 of 60",
     "weaponForma": "4 Forma",
     "weaponCapacity": "59 of 60",
-    "weaponBestRiven": {
-     "positives": [
-      "Multishot",
-      "Damage",
-      "Toxin"
-     ],
-     "negative": "Damage to Corpus",
-     "community": true
-    },
     "notes": "Nautilus Prime and Verglas Prime are not in the app catalog, so these Forma totals come from the Uriel write-up. Read the Arsenal bar. No Link mods; Calculated Redirection, Enhanced Vitality, and Metal Fiber are the legal trio."
    },
    "vehicles": {
@@ -11284,16 +11158,7 @@
      ],
      "forma": "5 Forma",
      "capacity": "57 of 60",
-     "notes": "Needs two Archgun Arcane Adapters, one per slot. Assumes an Orokin Catalyst; read the Arsenal bar. Viral from Primed Polar Magazine and Contamination Casing, Primed Combustion Rounds for Heat, plus innate Magnetic.",
-     "bestRiven": {
-      "positives": [
-       "Critical Damage",
-       "Damage",
-       "Critical Chance"
-      ],
-      "negative": "Zoom",
-      "community": true
-     }
+     "notes": "Needs two Archgun Arcane Adapters, one per slot. Assumes an Orokin Catalyst; read the Arsenal bar. Viral from Primed Polar Magazine and Contamination Casing, Primed Combustion Rounds for Heat, plus innate Magnetic."
     },
     "archmelee": {
      "name": "Prisma Veritux",
