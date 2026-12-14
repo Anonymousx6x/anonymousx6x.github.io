@@ -21,7 +21,7 @@
  "frames": [
   {
    "name": "Ash",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "god": "roster-ash-god",
    "best": "roster-ash-best",
    "ladder": [
@@ -33,7 +33,7 @@
   },
   {
    "name": "Ash Prime",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "god": "roster-ash-prime-god",
    "best": "roster-ash-prime-best",
    "ladder": [
@@ -44,7 +44,7 @@
   },
   {
    "name": "Atlas",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "god": "roster-atlas-god",
    "best": "roster-atlas-best",
    "ladder": [
@@ -55,7 +55,7 @@
   },
   {
    "name": "Atlas Prime",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "god": "roster-atlas-prime-god",
    "best": "roster-atlas-prime-best",
    "ladder": [
@@ -65,7 +65,7 @@
   },
   {
    "name": "Banshee",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "god": "roster-banshee-god",
    "best": "roster-banshee-best",
    "ladder": [
@@ -77,7 +77,7 @@
   },
   {
    "name": "Banshee Prime",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "god": "roster-banshee-prime-god",
    "best": "roster-banshee-prime-best",
    "ladder": [
@@ -88,7 +88,7 @@
   },
   {
    "name": "Baruuk",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "god": "roster-baruuk-god",
    "best": "roster-baruuk-best",
    "ladder": [
@@ -102,7 +102,7 @@
   },
   {
    "name": "Baruuk Prime",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "god": "roster-baruuk-prime-god",
    "best": "roster-baruuk-prime-best",
    "ladder": [
@@ -114,7 +114,7 @@
   },
   {
    "name": "Caliban",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "god": "roster-caliban-god",
    "best": "roster-caliban-best",
    "ladder": [
@@ -128,7 +128,7 @@
   },
   {
    "name": "Caliban Prime",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "god": "roster-caliban-prime-god",
    "best": "roster-caliban-prime-best",
    "ladder": [
@@ -140,7 +140,7 @@
   },
   {
    "name": "Chroma",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "god": "roster-chroma-god",
    "best": "roster-chroma-best",
    "ladder": [
@@ -155,7 +155,7 @@
   },
   {
    "name": "Chroma Prime",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "god": "roster-chroma-prime-god",
    "best": "roster-chroma-prime-best",
    "ladder": [
@@ -167,8 +167,22 @@
    ]
   },
   {
+   "name": "Citrine",
+   "status": "Not yet team-reviewed",
+   "god": "roster-citrine-god",
+   "best": "roster-citrine-best",
+   "ladder": [
+    "roster-citrine-forma-0",
+    "roster-citrine-forma-1",
+    "roster-citrine-best",
+    "roster-citrine-forma-3",
+    "roster-citrine-forma-4",
+    "roster-citrine-god"
+   ]
+  },
+  {
    "name": "Citrine Prime",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "god": "roster-citrine-prime-god",
    "best": "roster-citrine-prime-best",
    "ladder": [
@@ -182,7 +196,7 @@
   },
   {
    "name": "Cyte-09",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "god": "roster-cyte-09-god",
    "best": "roster-cyte-09-best",
    "ladder": [
@@ -197,7 +211,7 @@
   },
   {
    "name": "Dagath",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "god": "roster-dagath-god",
    "best": "roster-dagath-best",
    "ladder": [
@@ -212,7 +226,7 @@
   },
   {
    "name": "Ember",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "god": "roster-ember-god",
    "best": "roster-ember-best",
    "ladder": [
@@ -227,7 +241,7 @@
   },
   {
    "name": "Ember Prime",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "god": "roster-ember-prime-god",
    "best": "roster-ember-prime-best",
    "ladder": [
@@ -242,7 +256,7 @@
   },
   {
    "name": "Equinox",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "god": "roster-equinox-god",
    "best": "roster-equinox-best",
    "ladder": [
@@ -270,7 +284,7 @@
   },
   {
    "name": "Excalibur",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "god": "roster-excalibur-god",
    "best": "roster-excalibur-best",
    "ladder": [
@@ -285,7 +299,7 @@
   },
   {
    "name": "Excalibur Prime",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "god": "roster-excalibur-prime-god",
    "best": "roster-excalibur-prime-best",
    "ladder": [
@@ -297,7 +311,7 @@
   },
   {
    "name": "Excalibur Umbra",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "god": "roster-excalibur-umbra-god",
    "best": "roster-excalibur-umbra-best",
    "ladder": [
@@ -309,7 +323,7 @@
   },
   {
    "name": "Follie",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "god": "roster-follie-god",
    "best": "roster-follie-best",
    "ladder": [
@@ -324,7 +338,7 @@
   },
   {
    "name": "Frost",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "god": "roster-frost-god",
    "best": "roster-frost-best",
    "ladder": [
@@ -338,7 +352,7 @@
   },
   {
    "name": "Frost Prime",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "god": "roster-frost-prime-god",
    "best": "roster-frost-prime-best",
    "ladder": [
@@ -351,7 +365,7 @@
   },
   {
    "name": "Gara",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "god": "roster-gara-god",
    "best": "roster-gara-best",
    "ladder": [
@@ -366,7 +380,7 @@
   },
   {
    "name": "Gara Prime",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "god": "roster-gara-prime-god",
    "best": "roster-gara-prime-best",
    "ladder": [
@@ -380,7 +394,7 @@
   },
   {
    "name": "Garuda",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "god": "roster-garuda-god",
    "best": "roster-garuda-best",
    "ladder": [
@@ -393,7 +407,7 @@
   },
   {
    "name": "Garuda Prime",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "god": "roster-garuda-prime-god",
    "best": "roster-garuda-prime-best",
    "ladder": [
@@ -405,7 +419,7 @@
   },
   {
    "name": "Gauss",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "god": "roster-gauss-god",
    "best": "roster-gauss-best",
    "ladder": [
@@ -420,7 +434,7 @@
   },
   {
    "name": "Gauss Prime",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "god": "roster-gauss-prime-god",
    "best": "roster-gauss-prime-best",
    "ladder": [
@@ -432,7 +446,7 @@
   },
   {
    "name": "Grendel",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "god": "roster-grendel-god",
    "best": "roster-grendel-best",
    "ladder": [
@@ -445,7 +459,7 @@
   },
   {
    "name": "Grendel Prime",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "god": "roster-grendel-prime-god",
    "best": "roster-grendel-prime-best",
    "ladder": [
@@ -457,7 +471,7 @@
   },
   {
    "name": "Gyre",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "god": "roster-gyre-god",
    "best": "roster-gyre-best",
    "ladder": [
@@ -483,7 +497,7 @@
   },
   {
    "name": "Harrow",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "god": "roster-harrow-god",
    "best": "roster-harrow-best",
    "ladder": [
@@ -495,7 +509,7 @@
   },
   {
    "name": "Harrow Prime",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "god": "roster-harrow-prime-god",
    "best": "roster-harrow-prime-best",
    "ladder": [
@@ -506,7 +520,7 @@
   },
   {
    "name": "Hildryn",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "god": "roster-hildryn-god",
    "best": "roster-hildryn-best",
    "ladder": [
@@ -521,7 +535,7 @@
   },
   {
    "name": "Hildryn Prime",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "god": "roster-hildryn-prime-god",
    "best": "roster-hildryn-prime-best",
    "ladder": [
@@ -535,7 +549,7 @@
   },
   {
    "name": "Hydroid",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "god": "roster-hydroid-god",
    "best": "roster-hydroid-best",
    "ladder": [
@@ -548,7 +562,7 @@
   },
   {
    "name": "Hydroid Prime",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "god": "roster-hydroid-prime-god",
    "best": "roster-hydroid-prime-best",
    "ladder": [
@@ -560,7 +574,7 @@
   },
   {
    "name": "Inaros",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "god": "roster-inaros-god",
    "best": "roster-inaros-best",
    "ladder": [
@@ -1574,7 +1588,7 @@
    "name": "Temporal Archimedea",
    "group": "Endgame",
    "faction": "Scaldra / Techrot",
-   "level": "350\u2013375",
+   "level": "350–375",
    "summary": "Three missions in a row with a locked loadout. Companions are allowed, unless the opt-in No Pets Allowed modifier is taken. No self-revive.",
    "flags": [
     "Loadout lock",
@@ -1584,7 +1598,7 @@
    "build": {
     "status": "Not yet team-reviewed",
     "held": false,
-    "role": "The same Citrine anchor carried into H\u00f6llvania 1999: health-based sustain the era's modifiers cannot switch off.",
+    "role": "The same Citrine anchor carried into Höllvania 1999: health-based sustain the era's modifiers cannot switch off.",
     "alsoFits": [],
     "warframe": {
      "name": "Citrine",
@@ -1760,12 +1774,12 @@
       "mods": []
      }
     },
-    "extra": "Deviation swap: on a Sealed Armor week the Torid comes out and the Nataruk goes into the primary slot \u2014 its Perfect Shot is a single heavy weakpoint hit that takes none of the 90% non-weakpoint cut, and deviations are listed before the loadout locks, so the swap is a pre-run decision. The Mausolon in the Archgun slot is the Heavy Warfare answer in Temporal Archimedea: under that variable Heavy Weapons deal 1.25x damage while other sources deal 95% less, and Gear Embargo expressly still allows Heavy Weapons, Atomicycles, and Necramechs.",
+    "extra": "Deviation swap: on a Sealed Armor week the Torid comes out and the Nataruk goes into the primary slot — its Perfect Shot is a single heavy weakpoint hit that takes none of the 90% non-weakpoint cut, and deviations are listed before the loadout locks, so the swap is a pre-run decision. The Mausolon in the Archgun slot is the Heavy Warfare answer in Temporal Archimedea: under that variable Heavy Weapons deal 1.25x damage while other sources deal 95% less, and Gear Embargo expressly still allows Heavy Weapons, Atomicycles, and Necramechs.",
     "why": [
-     "The Citrine loop carries over unchanged from Deep Archimedea: Preserving Shell at its cap on cast, Fractured Blast's orb economy, Prismatic Gem priming, and Crystallize control \u2014 none of her sustain runs on shields, so the Personal Modifiers that punish shield and energy plans slide off it.",
+     "The Citrine loop carries over unchanged from Deep Archimedea: Preserving Shell at its cap on cast, Fractured Blast's orb economy, Prismatic Gem priming, and Crystallize control — none of her sustain runs on shields, so the Personal Modifiers that punish shield and energy plans slide off it.",
      "Under Constricted (-75% max Energy) the pool falls to about 128, which still covers Fractured Blast and Preserving Shell; Crystallize becomes an orb-first cast on those weeks.",
      "Under Heavy Warfare, ordinary weapons deal 95% less damage and Heavy Weapons deal 1.25x: the Mausolon in the Archgun slot is the plan, deployed through the Archgun Deployer, and Gear Embargo expressly still allows Heavy Weapons, Atomicycles, and Necramechs.",
-     "Under Thermian Plating, only Thermian RPGs can damage the H-09 Efervon Tank \u2014 no loadout slot answers it, the Mausolon included. The routes to an RPG are the Wakeup Call Peely Pix or the RPGs the mission itself provides, and as Heavy Weapons they keep the 1.25x under Heavy Warfare.",
+     "Under Thermian Plating, only Thermian RPGs can damage the H-09 Efervon Tank — no loadout slot answers it, the Mausolon included. The routes to an RPG are the Wakeup Call Peely Pix or the RPGs the mission itself provides, and as Heavy Weapons they keep the 1.25x under Heavy Warfare.",
      "The Laetum is the attenuated-target tool for the Legacyte and the era's armored targets: Devouring Attrition's damage does not ride on crits, so it keeps working where crit builds flatten out."
     ],
     "confidence": "Checked against the game data export and the wiki.",
@@ -1777,7 +1791,7 @@
    "name": "Deep Archimedea",
    "group": "Endgame",
    "faction": "Murmur",
-   "level": "250\u2013275",
+   "level": "250–275",
    "summary": "Three missions in a row in Albrecht's Labs with a locked loadout. Companions are allowed, unless the opt-in No Pets Allowed modifier is taken. Void Angels block self-revive. Deviations can include Sealed Armor, Fissure Cascade, and Necramech Influx.",
    "flags": [
     "Loadout lock",
@@ -1963,14 +1977,14 @@
       "mods": []
      }
     },
-    "extra": "Deviation swap: on a Sealed Armor week the Torid comes out and the Nataruk goes into the primary slot \u2014 its Perfect Shot is a single heavy weakpoint hit that takes none of the 90% non-weakpoint cut, and deviations are listed before the loadout locks, so the swap is a pre-run decision. The Mausolon in the Archgun slot is the Heavy Warfare answer in Temporal Archimedea: under that variable Heavy Weapons deal 1.25x damage while other sources deal 95% less, and Gear Embargo expressly still allows Heavy Weapons, Atomicycles, and Necramechs.",
+    "extra": "Deviation swap: on a Sealed Armor week the Torid comes out and the Nataruk goes into the primary slot — its Perfect Shot is a single heavy weakpoint hit that takes none of the 90% non-weakpoint cut, and deviations are listed before the loadout locks, so the swap is a pre-run decision. The Mausolon in the Archgun slot is the Heavy Warfare answer in Temporal Archimedea: under that variable Heavy Weapons deal 1.25x damage while other sources deal 95% less, and Gear Embargo expressly still allows Heavy Weapons, Atomicycles, and Necramechs.",
     "why": [
-     "Preserving Shell starts at its 90% cap on cast at this build's 299% Strength \u2014 no ramp-up kills are needed \u2014 and since Update 44 it also covers the Panzer while it is inside Citrine's Affinity Range.",
+     "Preserving Shell starts at its 90% cap on cast at this build's 299% Strength — no ramp-up kills are needed — and since Update 44 it also covers the Panzer while it is inside Citrine's Affinity Range.",
      "The sustain is health-based on purpose: the passive's regeneration and Fractured Blast's orb economy (50% Health Orb and 20% Energy Orb chances per afflicted enemy) keep working under Exposure Curse, Exposed, and Lethargic Shields, which punish shield- and energy-based plans.",
-     "Prismatic Gem primes the squad: +100% weapon Status Chance and +100% Status Duration for allies inside the aurora, with free Electricity beams \u2014 one of the two elements the Murmur are weak to.",
-     "Crystallize immobilizes in a 43.5m cone at build Range and sets weapon Critical Chance to 300% absolute on the growths, the control and crit tool for the assassination and capture targets. The growths are not weak points, so they do not answer Sealed Armor \u2014 the Nataruk swap in the notes does.",
+     "Prismatic Gem primes the squad: +100% weapon Status Chance and +100% Status Duration for allies inside the aurora, with free Electricity beams — one of the two elements the Murmur are weak to.",
+     "Crystallize immobilizes in a 43.5m cone at build Range and sets weapon Critical Chance to 300% absolute on the growths, the control and crit tool for the assassination and capture targets. The growths are not weak points, so they do not answer Sealed Armor — the Nataruk swap in the notes does.",
      "Citrine is also the Mirror Defense frame by design, and Mirror Defense is one of Deep Archimedea's six mission types. No Helminth subsume: each of her four abilities is a load-bearing part of the loop the other three depend on.",
-     "The Xoris is the Melee Influence engine for a mode whose faction is weak to Electricity: Melee Influence spreads the Xoris's Electricity status through crowds on non-lethal hits only \u2014 a spread whose hit kills its target does not occur \u2014 so this engine pays into crowds it does not one-shot, and its paper spread rate overstates the high-damage case; detonations are priced on crowds the hit does not one-shot, not on stragglers."
+     "The Xoris is the Melee Influence engine for a mode whose faction is weak to Electricity: Melee Influence spreads the Xoris's Electricity status through crowds on non-lethal hits only — a spread whose hit kills its target does not occur — so this engine pays into crowds it does not one-shot, and its paper spread rate overstates the high-damage case; detonations are priced on crowds the hit does not one-shot, not on stragglers."
     ],
     "confidence": "Checked against the game data export and the wiki.",
     "test": ""
@@ -1988,7 +2002,7 @@
     "Boss attenuation"
    ],
    "build": {
-    "status": "Team-reviewed",
+    "status": "Not yet team-reviewed",
     "held": false,
     "role": "Dark Refractory hardmode boss rush. Break Vanguard and Dactolyst weak points under Magnetic nullification with no self-revive, then finish the Hunhullus Archwing stage.",
     "alsoFits": [
@@ -2805,7 +2819,7 @@
      "nodes": "Wellspring and Hardened Wellspring (Zenurik) to keep the ability rotation funded across the long runs between battlefield tiles, with Waybound Enduring Tides (Vazarin) and Last Gasp (Unairu) unbound and active. Operator build not yet team-reviewed.",
      "amp": "747 (Klamora Prism, Phahd Scaffold, Certus Brace)",
      "magus": "Magus Elevate and Magus Lockdown",
-     "ampArcanes": "Eternal Eradicate and Eternal Onslaught \u2014 general amp damage for armored targets and any Void-weak enemy the mixed faction fields throw up."
+     "ampArcanes": "Eternal Eradicate and Eternal Onslaught — general amp damage for armored targets and any Void-weak enemy the mixed faction fields throw up."
     },
     "vehicles": {
      "archwing": {
@@ -2864,7 +2878,7 @@
    "name": "Archon Hunt",
    "group": "Endgame",
    "faction": "Rotates weekly",
-   "level": "130\u2013150",
+   "level": "130–150",
    "summary": "Three stages, rank 30 frames only, no Ciphers. Amar, Nira, and Boreal rotate weekly.",
    "flags": [
     "Rank 30",
@@ -3408,7 +3422,7 @@
     "No self-revive"
    ],
    "build": {
-    "status": "Team-reviewed",
+    "status": "Not yet team-reviewed",
     "held": false,
     "role": "Keyglyph zone clear with summons disabled.",
     "alsoFits": [],
@@ -3551,9 +3565,9 @@
     "operator": {
      "school": "Vazarin",
      "nodes": "Mending Soul and Protective Sling (Vazarin)",
-     "amp": "Owner's choice \u2014 the team-reviewed build states the amp is the owner's choice and no number in the build depends on it",
+     "amp": "Owner's choice — the team-reviewed build states the amp is the owner's choice and no number in the build depends on it",
      "magus": "Magus Elevate and Magus Repair",
-     "ampArcanes": "None named in the team-reviewed build \u2014 its operator arcanes are the Magus pair"
+     "ampArcanes": "None named in the team-reviewed build — its operator arcanes are the Magus pair"
     },
     "vehicles": {
      "archwing": {
@@ -3610,7 +3624,7 @@
    "name": "The Icebind",
    "group": "Endgame",
    "faction": "Random: Grineer, Corpus, Infested, Murmur, or Orokin",
-   "level": "Level 999+ \u00b7 Yuvan Peak",
+   "level": "Level 999+ · Yuvan Peak",
    "summary": "Six Tenno, six different Warframes, one Cryobell. A randomized Survival, Mobile Defense, Excavation, or Disruption at level 999+ with enemy health, shields, and armor up to +800%. No self-revive: the fallen leave a Tombstone that three Tenno must channel, paying health to do it. Up to three Squad Side Objectives each pay a Frozen Key, and a started objective that fails fails the mission. A clear pays a guaranteed Riven Splicer and a Crested Frozen Key. Three clears a week, and a Cryobell is spent only on a clear.",
    "flags": [
     "No self-revive",
@@ -3761,10 +3775,10 @@
     },
     "operator": {
      "school": "Madurai",
-     "nodes": "Void Strike is the burst window (up to +1000% damage for 8s, Warframe included) for Demolysts and Tomb Guardians, and Power Transfer adds +100% Amp Critical Damage on switching to Operator. Way-Bounds: Unairu's Last Gasp and Vengeance are the emergency pair \u2014 Last Gasp is the only self-save in a mode with no self-revive, and each use cuts the bleedout timer by 2s, so it is spent once, with the 3 kills already in reach. Vazarin's Enduring Tides and Rejuvenating Tides are the survival pair. Operator build not yet team-reviewed.",
+     "nodes": "Void Strike is the burst window (up to +1000% damage for 8s, Warframe included) for Demolysts and Tomb Guardians, and Power Transfer adds +100% Amp Critical Damage on switching to Operator. Way-Bounds: Unairu's Last Gasp and Vengeance are the emergency pair — Last Gasp is the only self-save in a mode with no self-revive, and each use cuts the bleedout timer by 2s, so it is spent once, with the 3 kills already in reach. Vazarin's Enduring Tides and Rejuvenating Tides are the survival pair. Operator build not yet team-reviewed.",
      "amp": "747 (Klamora Prism, Phahd Scaffold, Certus Brace)",
      "magus": "Magus Elevate and Magus Repair. Repair heals current Health in Void Mode; whether it interacts with the Tombstone sacrifice is not published by DE, and no repayment is claimed.",
-     "ampArcanes": "Eternal Eradicate and Eternal Onslaught \u2014 Void Strike's full energy drain triggers Onslaught, so both windows stack on one press"
+     "ampArcanes": "Eternal Eradicate and Eternal Onslaught — Void Strike's full energy drain triggers Onslaught, so both windows stack on one press"
     },
     "vehicles": {
      "archwing": {
@@ -3970,10 +3984,10 @@
     },
     "operator": {
      "school": "Madurai, all nodes",
-     "nodes": "Waybound Last Gasp and Vengeance (Unairu) and Enduring Tides (Vazarin), unbound and active. Void Strike is the shield-phase tool: it consumes all Operator energy to add up to +1000% damage for 8s (40s cooldown), and the same window buffs the Warframe's limb shots. Power Transfer adds +100% Amp Critical Damage for 20s after switching to Operator. You live in Operator form for every shield phase \u2014 Void Mode through the Energy Spikes, Void Strike, fire the amp, straight back to the frame for the limb. A squadmate on Unairu adds Unairu Wisp (+100% Operator damage for 20s after Caustic Strike). Operator build not yet team-reviewed. Shield math follows the settled pre-Update 40.0 form (Amp damage x 0.04 plus a flat 108/fire-rate term, effective critical multiplier doubled); whether that formula still operates after Update 40.0\u2019s attenuation standardization is not verified, and Klamora\u2019s ticks land at effectively half its listed damage on most ticks in the capture record, with Shraksun\u2019s crit damage at 2.0x.",
+     "nodes": "Waybound Last Gasp and Vengeance (Unairu) and Enduring Tides (Vazarin), unbound and active. Void Strike is the shield-phase tool: it consumes all Operator energy to add up to +1000% damage for 8s (40s cooldown), and the same window buffs the Warframe's limb shots. Power Transfer adds +100% Amp Critical Damage for 20s after switching to Operator. You live in Operator form for every shield phase — Void Mode through the Energy Spikes, Void Strike, fire the amp, straight back to the frame for the limb. A squadmate on Unairu adds Unairu Wisp (+100% Operator damage for 20s after Caustic Strike). Operator build not yet team-reviewed. Shield math follows the settled pre-Update 40.0 form (Amp damage x 0.04 plus a flat 108/fire-rate term, effective critical multiplier doubled); whether that formula still operates after Update 40.0’s attenuation standardization is not verified, and Klamora’s ticks land at effectively half its listed damage on most ticks in the capture record, with Shraksun’s crit damage at 2.0x.",
      "amp": "727 (Klamora Prism, Shraksun Scaffold, Certus Brace) for consistency and Vomvalyst work; 177 (Raplak Prism, Propa Scaffold, Certus Brace) for organised Madurai burst windows",
      "magus": "Magus Elevate and Magus Repair",
-     "ampArcanes": "Eternal Onslaught and Eternal Eradicate \u2014 Void Strike's full energy drain is the energy-depleted trigger for Onslaught's +180% Critical Chance, and the cast itself triggers Eradicate's +60% Amp damage. Virtuos Shadow is the classic alternative."
+     "ampArcanes": "Eternal Onslaught and Eternal Eradicate — Void Strike's full energy drain is the energy-depleted trigger for Onslaught's +180% Critical Chance, and the cast itself triggers Eradicate's +60% Amp damage. Virtuos Shadow is the classic alternative."
     },
     "vehicles": {
      "archwing": {
@@ -4357,7 +4371,7 @@
      "nodes": "Waybound Last Gasp and Vengeance (Unairu) and Enduring Tides (Vazarin), unbound and active. Thrax turn spectral when their bodies fall and only Void damage finishes them, so the Operator is a damage role here, not a utility: Void Strike (up to +1000% damage for 8s, 40s cooldown) is the burst window for spectral Thrax and for holding an Exolizer under pressure. Operator build not yet team-reviewed.",
      "amp": "747 (Klamora Prism, Phahd Scaffold, Certus Brace)",
      "magus": "Magus Elevate and Magus Lockdown",
-     "ampArcanes": "Eternal Eradicate and Eternal Onslaught \u2014 Void Strike triggers both at once, and both drop from the Thrax and Void Angels in this mode family."
+     "ampArcanes": "Eternal Eradicate and Eternal Onslaught — Void Strike triggers both at once, and both drop from the Thrax and Void Angels in this mode family."
     },
     "vehicles": {
      "archwing": {
@@ -4547,7 +4561,7 @@
      "nodes": "Wellspring and Hardened Wellspring (Zenurik) for energy recovery the Skittergirl cannot fully deny, with Waybound Enduring Tides (Vazarin) and Last Gasp (Unairu) unbound and active for the Thrax phases. Operator build not yet team-reviewed.",
      "amp": "747 (Klamora Prism, Phahd Scaffold, Certus Brace)",
      "magus": "Magus Elevate and Magus Lockdown",
-     "ampArcanes": "Eternal Eradicate and Eternal Onslaught \u2014 sustained amp fire for the spectral Thrax that spawn after every third Rupture is sealed."
+     "ampArcanes": "Eternal Eradicate and Eternal Onslaught — sustained amp fire for the spectral Thrax that spawn after every third Rupture is sealed."
     },
     "vehicles": {
      "archwing": {
@@ -4737,7 +4751,7 @@
      "nodes": "Protective Sling and Mending Soul (Vazarin) to restore the Exodampers and the Eternal Relic and to revive without leaving a post, with Waybound Last Gasp (Unairu) and Enduring Tides (Vazarin) unbound and active for the Void Angel phase. Operator build not yet team-reviewed.",
      "amp": "747 (Klamora Prism, Phahd Scaffold, Certus Brace)",
      "magus": "Magus Elevate and Magus Repair",
-     "ampArcanes": "Eternal Eradicate and Eternal Onslaught \u2014 amp burst for the Void Angel that attacks the Eternal Relic at the end of each round."
+     "ampArcanes": "Eternal Eradicate and Eternal Onslaught — amp burst for the Void Angel that attacks the Eternal Relic at the end of each round."
     },
     "vehicles": {
      "archwing": {
@@ -7467,7 +7481,7 @@
     "No armor strip"
    ],
    "build": {
-    "status": "Team-reviewed",
+    "status": "Not yet team-reviewed",
     "held": false,
     "role": "Orb fight: coolant raknoid control, vent phases, and a precision weak-point gun.",
     "alsoFits": [],
@@ -7609,10 +7623,10 @@
     },
     "operator": {
      "school": "Zenurik",
-     "nodes": "Wellspring (5 Energy/s for 30s) feeds the frame's upkeep between phases, and Inner Might gives one free cast per 60s. Waybound Last Gasp (Unairu) is the self-revive safety net, and Enduring Tides (Vazarin) keeps the Operator alive through the firestorm phases. The Operator is utility here \u2014 Void Sling repositioning and healing, never the damage plan. Operator build not yet team-reviewed.",
-     "amp": "747 (Klamora Prism, Phahd Scaffold, Certus Brace) \u2014 the standing all-round amp; nothing in this fight gates on amp damage",
+     "nodes": "Wellspring (5 Energy/s for 30s) feeds the frame's upkeep between phases, and Inner Might gives one free cast per 60s. Waybound Last Gasp (Unairu) is the self-revive safety net, and Enduring Tides (Vazarin) keeps the Operator alive through the firestorm phases. The Operator is utility here — Void Sling repositioning and healing, never the damage plan. Operator build not yet team-reviewed.",
+     "amp": "747 (Klamora Prism, Phahd Scaffold, Certus Brace) — the standing all-round amp; nothing in this fight gates on amp damage",
      "magus": "Magus Elevate and Magus Repair",
-     "ampArcanes": "Virtuos Shadow and Eternal Eradicate \u2014 the standing all-round pair; no Exploiter mechanic depends on them"
+     "ampArcanes": "Virtuos Shadow and Eternal Eradicate — the standing all-round pair; no Exploiter mechanic depends on them"
     },
     "vehicles": {
      "archwing": {
@@ -7665,9 +7679,9 @@
     },
     "extra": "",
     "why": [
-     "Exploiter is a mechanics fight with short, hard damage windows, and Chroma Prime is the frame that multiplies exactly those windows. The fight's three damage jobs are: (1) Phase 1 vents, which have Object Health and are **immune to Critical Hits**, so they pay for raw damage and multipliers, not crit; (2) Phase 2 weak spots, where a third of a 12,000 Health bar must come off per overheat cycle; and (3) Coolant Raknoid interception, which is a pure damage race repeated for the whole of Phase 2. Vex Armor answers all three: Scorn builds Armor from incoming shield damage (or melee kills) and Fury builds weapon damage from incoming health damage (or ranged weapon kills) \u2014 the Chroma page's own description of the ability \u2014 and the belly turret and Raknoid swarms supply a steady stream of both. Elemental Ward on Cold adds Armor and reflects damage (Chroma page), stacking the frame's survival against the Main Laser's burst and the Ice Vent Cold procs. The Helminth slot carries Nourish over Spectral Scream (corrected 2026-12-06: Roar may only replace Vex Armor on Chroma, so it cannot sit in this slot; Nourish is unrestricted, and its Viral weapon damage and energy multiplier apply on top of Fury, the Viral damage to the Mausolon in Archwing overwatch as to any weapon). The page notes she is immune to Corrosive Projection, so this build does not waste its aura on it: Growing Power feeds Strength instead. Her armor type is not published, so no element in this loadout is justified by an armor matchup claim; the Rubico's Radiation is justified by the wiki's own Raknoid tip, and the rest by role.",
-     "Phase 1 vents are crit-immune and this build's vent damage is Serration, Galvanized Chamber, Radiation, the combo counter, and Fury, with Nourish's Viral weapon damage on top, none of which need a crit. (Corrected 2026-12-06, activity builds confirmation round: the earlier form of this list named Roar as a current contributor; Roar is not slotted in this build \u2014 the Helminth slot carries Nourish over Spectral Scream, and the Roar placement is illegal on Chroma, see section 1.)",
-     "Vent damage is Serration + Galvanized Chamber + Radiation + the Rubico's combo counter (1.5x from the first shot), multiplied by Fury, with Nourish's Viral weapon damage on top. (Corrected 2026-12-06: the earlier form multiplied by Fury and Roar, with no Nourish term; the Roar placement is illegal on Chroma \u2014 see section 1.) If a vent burn must be finished while carrying a canister, the Laetum's Devouring Attrition is the fallback, since it does not ride on crits either."
+     "Exploiter is a mechanics fight with short, hard damage windows, and Chroma Prime is the frame that multiplies exactly those windows. The fight's three damage jobs are: (1) Phase 1 vents, which have Object Health and are **immune to Critical Hits**, so they pay for raw damage and multipliers, not crit; (2) Phase 2 weak spots, where a third of a 12,000 Health bar must come off per overheat cycle; and (3) Coolant Raknoid interception, which is a pure damage race repeated for the whole of Phase 2. Vex Armor answers all three: Scorn builds Armor from incoming shield damage (or melee kills) and Fury builds weapon damage from incoming health damage (or ranged weapon kills) — the Chroma page's own description of the ability — and the belly turret and Raknoid swarms supply a steady stream of both. Elemental Ward on Cold adds Armor and reflects damage (Chroma page), stacking the frame's survival against the Main Laser's burst and the Ice Vent Cold procs. The Helminth slot carries Nourish over Spectral Scream (corrected 2026-12-06: Roar may only replace Vex Armor on Chroma, so it cannot sit in this slot; Nourish is unrestricted, and its Viral weapon damage and energy multiplier apply on top of Fury, the Viral damage to the Mausolon in Archwing overwatch as to any weapon). The page notes she is immune to Corrosive Projection, so this build does not waste its aura on it: Growing Power feeds Strength instead. Her armor type is not published, so no element in this loadout is justified by an armor matchup claim; the Rubico's Radiation is justified by the wiki's own Raknoid tip, and the rest by role.",
+     "Phase 1 vents are crit-immune and this build's vent damage is Serration, Galvanized Chamber, Radiation, the combo counter, and Fury, with Nourish's Viral weapon damage on top, none of which need a crit. (Corrected 2026-12-06, activity builds confirmation round: the earlier form of this list named Roar as a current contributor; Roar is not slotted in this build — the Helminth slot carries Nourish over Spectral Scream, and the Roar placement is illegal on Chroma, see section 1.)",
+     "Vent damage is Serration + Galvanized Chamber + Radiation + the Rubico's combo counter (1.5x from the first shot), multiplied by Fury, with Nourish's Viral weapon damage on top. (Corrected 2026-12-06: the earlier form multiplied by Fury and Roar, with no Nourish term; the Roar placement is illegal on Chroma — see section 1.) If a vent burn must be finished while carrying a canister, the Laetum's Devouring Attrition is the fallback, since it does not ride on crits either."
     ],
     "confidence": "Checked against the game data export and the wiki.",
     "test": ""
@@ -7686,7 +7700,7 @@
     "No armor strip"
    ],
    "build": {
-    "status": "Team-reviewed",
+    "status": "Not yet team-reviewed",
     "held": false,
     "role": "Orb fight: rotating element shields answered by a three-weapon element spread and an Archgun finisher.",
     "alsoFits": [],
@@ -7828,8 +7842,8 @@
     },
     "operator": {
      "school": "Zenurik",
-     "nodes": "The team-reviewed build names no focus school; Zenurik is the operator pass pick for the energy economy (Wellspring, 5 Energy/s for 30s) behind the Archgun and ability upkeep, with Waybound Last Gasp (Unairu) as the self-revive. Do not bring Unairu expecting a shield skip \u2014 Magnetic Flare's full shield strip on this boss was removed by hotfix, so the school pick is Zenurik. Operator school pick not yet team-reviewed.",
-     "amp": "Any amp \u2014 in the team-reviewed build the Void beam is a shield-cycle skip tool (a 5-second lockout per skip), never the damage plan. The all-round 747 (Klamora Prism, Phahd Scaffold, Certus Brace) covers it.",
+     "nodes": "The team-reviewed build names no focus school; Zenurik is the operator pass pick for the energy economy (Wellspring, 5 Energy/s for 30s) behind the Archgun and ability upkeep, with Waybound Last Gasp (Unairu) as the self-revive. Do not bring Unairu expecting a shield skip — Magnetic Flare's full shield strip on this boss was removed by hotfix, so the school pick is Zenurik. Operator school pick not yet team-reviewed.",
+     "amp": "Any amp — in the team-reviewed build the Void beam is a shield-cycle skip tool (a 5-second lockout per skip), never the damage plan. The all-round 747 (Klamora Prism, Phahd Scaffold, Certus Brace) covers it.",
      "magus": "Magus Elevate and Magus Repair",
      "ampArcanes": "None named in the team-reviewed build"
     },
@@ -7897,7 +7911,7 @@
     },
     "extra": "",
     "why": [
-     "Three mode facts pick the frame. First, the body phases are Archgun-only against a flat 50% Archgun damage resistance, so the fight is a buff-delivery problem: Vex Armor's Fury is the largest weapon base-damage buff a frame carries (275% base cap, scaling with Strength, additive with base-damage mods per the Vex Armor page), and it applies to the deployed Archgun exactly as to any weapon, which a Necramech's unbuffable Archgun cannot match. Second, the wiki's Profit-Taker notes state outright that Chroma's Effigy credit aura can double the Credits reward at the kill, which no other frame replicates; this mode is the game's credit farm and the Effigy is kept for that alone. Third, Scorn turns the add pressure and the Orb's own turret fire into armor: at this build's Strength the Scorn cap is a 1,249.5% armor bonus, which is how a 370-Health frame tanks a fight the wiki says demands a tank build. The Helminth slot carries Nourish over Spectral Scream (corrected 2026-12-06: Roar in that slot is not a legal placement on Chroma \u2014 a damage-buff subsume may only replace Vex Armor \u2014 so the slot takes the unrestricted buff instead, an energy multiplier and Viral weapon damage on every weapon including the Mausolon), and Spectral Scream is the one kit slot that does nothing the loadout needs: its four elements are covered by the weapons below with room to spare."
+     "Three mode facts pick the frame. First, the body phases are Archgun-only against a flat 50% Archgun damage resistance, so the fight is a buff-delivery problem: Vex Armor's Fury is the largest weapon base-damage buff a frame carries (275% base cap, scaling with Strength, additive with base-damage mods per the Vex Armor page), and it applies to the deployed Archgun exactly as to any weapon, which a Necramech's unbuffable Archgun cannot match. Second, the wiki's Profit-Taker notes state outright that Chroma's Effigy credit aura can double the Credits reward at the kill, which no other frame replicates; this mode is the game's credit farm and the Effigy is kept for that alone. Third, Scorn turns the add pressure and the Orb's own turret fire into armor: at this build's Strength the Scorn cap is a 1,249.5% armor bonus, which is how a 370-Health frame tanks a fight the wiki says demands a tank build. The Helminth slot carries Nourish over Spectral Scream (corrected 2026-12-06: Roar in that slot is not a legal placement on Chroma — a damage-buff subsume may only replace Vex Armor — so the slot takes the unrestricted buff instead, an energy multiplier and Viral weapon damage on every weapon including the Mausolon), and Spectral Scream is the one kit slot that does nothing the loadout needs: its four elements are covered by the weapons below with room to spare."
     ],
     "confidence": "Checked against the game data export and the wiki.",
     "test": ""
@@ -8057,7 +8071,7 @@
     },
     "operator": {
      "school": "Zenurik",
-     "nodes": "Wellspring supports the away team on ground tiles and at points of interest; the Unairu and Vazarin waybounds are unbound and active as Last Gasp insurance on boarding actions. Lavos himself never needs the energy \u2014 the school is a squad pick here. Operator build not yet team-reviewed.",
+     "nodes": "Wellspring supports the away team on ground tiles and at points of interest; the Unairu and Vazarin waybounds are unbound and active as Last Gasp insurance on boarding actions. Lavos himself never needs the energy — the school is a squad pick here. Operator build not yet team-reviewed.",
      "amp": "747 (Klamora Prism, Phahd Scaffold, Certus Brace)",
      "magus": "Magus Elevate and Magus Repair",
      "ampArcanes": "Eternal Onslaught and Eternal Eradicate"
@@ -8141,7 +8155,7 @@
    "name": "Conjunction Survival",
    "group": "Star Chart",
    "faction": "Orokin / Thrax",
-   "level": "80\u2013100, plus Steel Path",
+   "level": "80–100, plus Steel Path",
    "summary": "Lua star chart, including Conjunction Survival on Yuvarium and Circulus. The Lone Guardian field gives +100% Ability Strength and +50% Casting Speed.",
    "flags": [
     "Conjunction field"
@@ -9114,7 +9128,7 @@
     "Weekly challenges"
    ],
    "build": {
-    "status": "Team-reviewed",
+    "status": "Not yet team-reviewed",
     "held": false,
     "role": "21-floor run, including secondary-only challenge floors.",
     "alsoFits": [],
@@ -9237,7 +9251,7 @@
     "operator": {
      "school": "Vazarin",
      "nodes": "Mending Soul and Protective Sling (Vazarin). The team-reviewed Descendia build names the Vazarin Tauron Strike as the squad revive tool [product-derived; the in-game tip text is not verified]. Mending Soul makes the first 4 revives instant (additional revives 100% faster), and Protective Sling grants 5s of damage immunity and heals 60% over 5s to any ally slung through.",
-     "amp": "Not named in the team-reviewed build \u2014 no number in the build depends on it. The all-round 747 (Klamora Prism, Phahd Scaffold, Certus Brace) is the standing default.",
+     "amp": "Not named in the team-reviewed build — no number in the build depends on it. The all-round 747 (Klamora Prism, Phahd Scaffold, Certus Brace) is the standing default.",
      "magus": "Magus Elevate and Magus Repair",
      "ampArcanes": "None named in the team-reviewed build"
     },
@@ -9314,7 +9328,7 @@
    "name": "Sortie",
    "group": "Endgame",
    "faction": "Daily",
-   "level": "50\u2013100",
+   "level": "50–100",
    "summary": "Three stages with daily modifiers, then a level 100 boss. Weapon or damage restrictions can force a swap.",
    "flags": [
     "Daily modifiers"
@@ -9524,7 +9538,7 @@
    "name": "Elite Sanctuary Onslaught",
    "group": "Endgame",
    "faction": "All (weekly rotation)",
-   "level": "Zones from level 60\u201370, rising past 250",
+   "level": "Zones from level 60–70, rising past 250",
    "summary": "Endless Sanctuary zones run by Cephalon Simaris: kill fast enough to keep the Efficiency meter alive and take the Data-Conduit every 2 minutes 30 seconds. Buffs, active abilities, and Energy reset at every zone change, and repeated ability use triggers Simaris lockouts.",
    "flags": [
     "Efficiency timer",
@@ -9532,7 +9546,7 @@
     "No gear wheel"
    ],
    "build": {
-    "status": "Team-reviewed",
+    "status": "Not yet team-reviewed",
     "held": false,
     "role": "Zone clear on a strict efficiency timer: Spores spread, Roar multiplier, and a Torid room-clear.",
     "alsoFits": [],
@@ -9652,10 +9666,10 @@
     },
     "operator": {
      "school": "Zenurik",
-     "nodes": "Wellspring (5 Energy/s for 30s) is cast at every conduit to keep the nuke rotation fed, and Hardened Wellspring adds +20% Ability Strength inside the well. Waybound Last Gasp (Unairu) covers a death without ending the run. The amp does no work in this mode \u2014 there are no Void targets \u2014 so the Operator is an energy and safety tool only. Operator build not yet team-reviewed.",
-     "amp": "747 (Klamora Prism, Phahd Scaffold, Certus Brace) \u2014 the standing all-round amp, carried for Last Gasp kills if it triggers",
+     "nodes": "Wellspring (5 Energy/s for 30s) is cast at every conduit to keep the nuke rotation fed, and Hardened Wellspring adds +20% Ability Strength inside the well. Waybound Last Gasp (Unairu) covers a death without ending the run. The amp does no work in this mode — there are no Void targets — so the Operator is an energy and safety tool only. Operator build not yet team-reviewed.",
+     "amp": "747 (Klamora Prism, Phahd Scaffold, Certus Brace) — the standing all-round amp, carried for Last Gasp kills if it triggers",
      "magus": "Magus Elevate and Magus Repair",
-     "ampArcanes": "Virtuos Shadow and Eternal Eradicate \u2014 the standing all-round pair; ESO has no amp-gated mechanic"
+     "ampArcanes": "Virtuos Shadow and Eternal Eradicate — the standing all-round pair; ESO has no amp-gated mechanic"
     },
     "vehicles": {
      "archwing": {
@@ -9694,12 +9708,12 @@
    "group": "Star Chart",
    "faction": "Varies by node",
    "level": "+100 (+50 in Archwing / Railjack)",
-   "summary": "Enemy health and shields are 2.5\u00d7. Acolytes can spawn. This is the general star-chart Steel Path loadout. Named endgame modes and bosses have their own cards.",
+   "summary": "Enemy health and shields are 2.5×. Acolytes can spawn. This is the general star-chart Steel Path loadout. Named endgame modes and bosses have their own cards.",
    "flags": [
     "Steel Path"
    ],
    "build": {
-    "status": "Team-reviewed",
+    "status": "Not yet team-reviewed",
     "pendingMessage": "Team-reviewed",
     "held": false,
     "role": "One Vauban Prime setup for general Steel Path and similar content. The overall rating is AT RISK. Team-reviewed.",
@@ -10462,7 +10476,7 @@
   }
  ],
  "allRound": {
-  "status": "Team-reviewed",
+  "status": "Not yet team-reviewed",
   "pendingMessage": "Team-reviewed",
   "summary": "A Uriel loadout is listed here. It is Team-reviewed. Open the card for the full loadout, including the primary swap, vehicles, and Operator.",
   "coversWell": [
@@ -10474,7 +10488,7 @@
   ],
   "needsDedicated": [],
   "build": {
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "pendingMessage": "Team-reviewed",
    "held": false,
    "role": "One Uriel setup for general Steel Path and similar content. Phenmor is the default primary; Acceltra Prime is the boss, Archon, and large-pack swap. Team-reviewed.",
@@ -11410,7 +11424,7 @@
    },
    {
     "title": "Teshin and Baro",
-    "detail": "Steel Path Teshin: 3\u00d7 Forma for 75 Steel Essence. Baro is not visiting this week. Next arrival: Friday, Dec 11, 2026, 9:00 AM ET (14:00 UTC) at Larunda Relay (Mercury), until Sunday, Dec 13, 2026, 9:00 AM ET (14:00 UTC).",
+    "detail": "Steel Path Teshin: 3× Forma for 75 Steel Essence. Baro is not visiting this week. Next arrival: Friday, Dec 11, 2026, 9:00 AM ET (14:00 UTC) at Larunda Relay (Mercury), until Sunday, Dec 13, 2026, 9:00 AM ET (14:00 UTC).",
     "activityId": null
    }
   ]
@@ -12143,7 +12157,7 @@
     "Arcane Energize"
    ],
    "helminth": "Gloom over Prism",
-   "claimed": "74/74, 3 Forma + 1 Umbra (Plan A)",
+   "claimed": "67/67, 3 Forma (2 regular + 1 Umbra)",
    "source": "Build of the Day, Oct 19 2026",
    "status": "Not yet team-reviewed",
    "forma": {
@@ -12807,7 +12821,7 @@
     "Molt Augmented"
    ],
    "helminth": "Roar over Desiccation",
-   "claimed": "67/67, 3 Umbra + 3 Forma",
+   "claimed": "71/74, 3 Forma (3 Umbra)",
    "source": "Build of the Day, Nov 2 2026",
    "status": "Not yet team-reviewed",
    "forma": {
@@ -12946,7 +12960,7 @@
     "Arcane Energize"
    ],
    "helminth": "Roar over Lantern",
-   "claimed": "66/67, 1 Umbra + 3 Forma",
+   "claimed": "71/74, 2 Forma (1 regular + 1 Umbra)",
    "source": "Build of the Day, Nov 3 2026",
    "status": "Not yet team-reviewed",
    "forma": {
@@ -13221,7 +13235,7 @@
     "Arcane Energize"
    ],
    "helminth": "Roar over Navigator",
-   "claimed": "67/74, 4 Forma + 1 Umbra",
+   "claimed": "67/67, 3 Forma (2 regular + 1 Umbra)",
    "source": "Build of the Day, Nov 6 2026",
    "status": "Not yet team-reviewed",
    "forma": {
@@ -13644,7 +13658,7 @@
    "helminth": "Nourish over Infernalis. Catenach remains on default, unmodded values.",
    "claimed": "73/74, 5 Forma (2 regular + 3 Umbra)",
    "source": "Uriel loadout, Dec 2 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 5,
     "regular": 2,
@@ -13834,7 +13848,7 @@
    "claimed": "71/74, 4 Forma (1 regular + 3 Umbra)",
    "source": "Vauban loadout, Dec 2 2026",
    "writeup": "vauban-1202",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 4,
     "regular": 1,
@@ -14102,16 +14116,7 @@
     "Survival",
     "Alchemy",
     "Star Chart Modes"
-   ],
-   "bestRiven": {
-    "positives": [
-     "Critical Chance",
-     "Critical Damage",
-     "Multishot"
-    ],
-    "negative": "Zoom",
-    "community": true
-   }
+   ]
   },
   {
    "id": "botd-1029-nikana-prime",
@@ -14136,7 +14141,7 @@
     "Melee Crescendo"
    ],
    "helminth": null,
-   "claimed": "70/70, 1 Umbra + 1 Forma",
+   "claimed": "69/70, 2 Forma (1 regular + 1 Umbra)",
    "source": "Build of the Day, Oct 29 2026 and Nov 3 2026",
    "status": "Not yet team-reviewed",
    "forma": {
@@ -14210,16 +14215,7 @@
     "Survival",
     "Exterminate",
     "Star Chart Modes"
-   ],
-   "bestRiven": {
-    "positives": [
-     "Critical Chance",
-     "Critical Damage",
-     "Melee Damage"
-    ],
-    "negative": "Finisher Damage",
-    "community": true
-   }
+   ]
   },
   {
    "id": "botd-1102-skana-prime",
@@ -14244,7 +14240,7 @@
     "Melee Crescendo"
    ],
    "helminth": null,
-   "claimed": "69/70, 1 Umbra Forma",
+   "claimed": "64/70, 2 Forma (1 regular + 1 Umbra)",
    "source": "Build of the Day, Nov 2 2026",
    "status": "Not yet team-reviewed",
    "forma": {
@@ -14317,16 +14313,7 @@
     "The Descendia",
     "Arbitrations",
     "Star Chart Modes"
-   ],
-   "bestRiven": {
-    "positives": [
-     "Critical Chance",
-     "Critical Damage",
-     "Melee Damage"
-    ],
-    "negative": "Finisher Damage",
-    "community": true
-   }
+   ]
   },
   {
    "id": "botd-1103-kunai",
@@ -14351,7 +14338,7 @@
     "Secondary Merciless"
    ],
    "helminth": null,
-   "claimed": "58 to 59/60, 4 Forma",
+   "claimed": "58/60, 4 Forma",
    "source": "Build of the Day, Nov 3 2026 and Nov 6 2026",
    "status": "Not yet team-reviewed",
    "forma": {
@@ -14429,16 +14416,7 @@
     "Survival",
     "Exterminate",
     "Star Chart Modes"
-   ],
-   "bestRiven": {
-    "positives": [
-     "Critical Chance",
-     "Critical Damage",
-     "Multishot"
-    ],
-    "negative": "Zoom",
-    "community": true
-   }
+   ]
   },
   {
    "id": "botd-1106-praedos",
@@ -14534,16 +14512,7 @@
     "Temporal Archimedea",
     "Circuit",
     "Archon Hunt"
-   ],
-   "bestRiven": {
-    "positives": [
-     "Critical Chance",
-     "Critical Damage",
-     "Melee Damage"
-    ],
-    "negative": "Finisher Damage",
-    "community": true
-   }
+   ]
   },
   {
    "id": "botd-1109-boar-prime",
@@ -14659,16 +14628,7 @@
     "Survival",
     "Exterminate",
     "Star Chart Modes"
-   ],
-   "bestRiven": {
-    "positives": [
-     "Critical Chance",
-     "Critical Damage",
-     "Multishot"
-    ],
-    "negative": "Zoom",
-    "community": true
-   }
+   ]
   },
   {
    "id": "botd-1109-synoid-gammacor",
@@ -14769,16 +14729,7 @@
     "Survival",
     "Exterminate",
     "Star Chart Modes"
-   ],
-   "bestRiven": {
-    "positives": [
-     "Critical Chance",
-     "Critical Damage",
-     "Multishot"
-    ],
-    "negative": "Zoom",
-    "community": true
-   }
+   ]
   },
   {
    "id": "botd-1109-anku",
@@ -14808,7 +14759,7 @@
    "status": "Not yet team-reviewed",
    "forma": {
     "total": 4,
-    "regular": 4,
+    "regular": 3,
     "umbra": 0,
     "stance": 1,
     "remaining": 1,
@@ -14888,16 +14839,7 @@
     "Survival",
     "Exterminate",
     "Star Chart Modes"
-   ],
-   "bestRiven": {
-    "positives": [
-     "Critical Chance",
-     "Critical Damage",
-     "Melee Damage"
-    ],
-    "negative": "Finisher Damage",
-    "community": true
-   }
+   ]
   },
   {
    "id": "g041-phenmor",
@@ -15001,16 +14943,7 @@
     "The Descendia",
     "Arbitrations",
     "Star Chart Modes"
-   ],
-   "bestRiven": {
-    "positives": [
-     "Critical Chance",
-     "Critical Damage",
-     "Multishot"
-    ],
-    "negative": "Zoom",
-    "community": true
-   }
+   ]
   },
   {
    "id": "g041-kuva-nukor",
@@ -15115,16 +15048,7 @@
     "The Descendia",
     "Arbitrations",
     "Star Chart Modes"
-   ],
-   "bestRiven": {
-    "positives": [
-     "Critical Chance",
-     "Critical Damage",
-     "Multishot"
-    ],
-    "negative": "Zoom",
-    "community": true
-   }
+   ]
   },
   {
    "id": "g041-praedos",
@@ -15222,16 +15146,7 @@
     "The Descendia",
     "Arbitrations",
     "Star Chart Modes"
-   ],
-   "bestRiven": {
-    "positives": [
-     "Critical Chance",
-     "Critical Damage",
-     "Melee Damage"
-    ],
-    "negative": "Finisher Damage",
-    "community": true
-   }
+   ]
   },
   {
    "id": "uriel-1202-phenmor",
@@ -15258,7 +15173,7 @@
    "helminth": null,
    "claimed": "58/60, 4 Forma",
    "source": "Uriel loadout, Dec 2 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 4,
     "regular": 4,
@@ -15380,21 +15295,12 @@
     "Void Armageddon",
     "Mirror Defense"
    ],
-   "bestRiven": {
-    "positives": [
-     "Multishot",
-     "Damage",
-     "Toxin"
-    ],
-    "negative": "Critical Chance",
-    "community": true
-   },
    "incarnon": "II Rapid Wrath, III Ready Retaliation, IV Elemental Excess, V Devouring Attrition"
   },
   {
    "id": "uriel-1202-acceltra-prime",
    "date": "2026-12-02",
-   "title": "Acceltra Prime (Uriel swap, riven-free)",
+   "title": "Acceltra Prime (Uriel swap)",
    "activity": "Steel Path",
    "kind": "primary",
    "item": "Acceltra Prime",
@@ -15416,7 +15322,7 @@
    "helminth": null,
    "claimed": "59/60, 4 Forma",
    "source": "Uriel loadout, Dec 2 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 4,
     "regular": 4,
@@ -15537,16 +15443,7 @@
     "Void Flood",
     "Void Armageddon",
     "Mirror Defense"
-   ],
-   "bestRiven": {
-    "positives": [
-     "Critical Chance",
-     "Critical Damage",
-     "Damage"
-    ],
-    "negative": "Recoil",
-    "community": true
-   }
+   ]
   },
   {
    "id": "uriel-1202-laetum",
@@ -15573,7 +15470,7 @@
    "helminth": null,
    "claimed": "58/60, 5 Forma",
    "source": "Uriel loadout, Dec 2 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 5,
     "regular": 5,
@@ -15701,15 +15598,6 @@
     "Void Armageddon",
     "Mirror Defense"
    ],
-   "bestRiven": {
-    "positives": [
-     "Damage",
-     "Multishot",
-     "Toxin"
-    ],
-    "negative": "Zoom",
-    "community": true
-   },
    "incarnon": "II Rapid Wrath, III Lethal Rearmament, IV Elemental Excess, V Devouring Attrition"
   },
   {
@@ -15737,7 +15625,7 @@
    "helminth": null,
    "claimed": "66/70, 5 Forma (1 Umbra)",
    "source": "Uriel loadout, Dec 2 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 5,
     "regular": 4,
@@ -15868,16 +15756,7 @@
     "Void Flood",
     "Void Armageddon",
     "Mirror Defense"
-   ],
-   "bestRiven": {
-    "positives": [
-     "Melee Damage",
-     "Critical Damage",
-     "Critical Chance"
-    ],
-    "negative": "Finisher Damage",
-    "community": true
-   }
+   ]
   },
   {
    "id": "vauban-1202-phenmor",
@@ -15905,7 +15784,7 @@
    "claimed": "59/60, 4 Forma",
    "source": "Vauban loadout, Dec 2 2026",
    "writeup": "vauban-1202",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 4,
     "regular": 4,
@@ -16027,15 +15906,6 @@
     "Void Armageddon",
     "Mirror Defense"
    ],
-   "bestRiven": {
-    "positives": [
-     "Damage",
-     "Multishot",
-     "Toxin"
-    ],
-    "negative": "Critical Chance",
-    "community": true
-   },
    "incarnon": "II Rapid Wrath, III Retribution's Vessel, IV Elemental Excess, V Devouring Attrition"
   },
   {
@@ -16064,7 +15934,7 @@
    "claimed": "56/60, 7 Forma",
    "source": "Vauban loadout, Dec 2 2026",
    "writeup": "vauban-1202",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 7,
     "regular": 7,
@@ -16204,15 +16074,6 @@
     "Void Armageddon",
     "Mirror Defense"
    ],
-   "bestRiven": {
-    "positives": [
-     "Damage",
-     "Multishot",
-     "Toxin"
-    ],
-    "negative": "Critical Chance",
-    "community": true
-   },
    "incarnon": "II Rapid Wrath, III Lethal Rearmament, IV Elemental Excess, V Devouring Attrition"
   },
   {
@@ -16241,7 +16102,7 @@
    "claimed": "74/82, 3 Forma (1 Umbra)",
    "source": "Vauban loadout, Dec 2 2026",
    "writeup": "vauban-1202",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 3,
     "regular": 2,
@@ -16356,16 +16217,7 @@
     "Void Flood",
     "Void Armageddon",
     "Mirror Defense"
-   ],
-   "bestRiven": {
-    "positives": [
-     "Melee Damage",
-     "Critical Damage",
-     "Toxin"
-    ],
-    "negative": "Finisher Damage",
-    "community": true
-   }
+   ]
   },
   {
    "id": "roster-ash-god",
@@ -16393,7 +16245,7 @@
    "helminth": "Roar over Teleport.",
    "claimed": "75/78, 3 Forma (1 regular + 2 Umbra)",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 3,
     "regular": 1,
@@ -16564,7 +16416,7 @@
    "helminth": null,
    "claimed": "74/78, 2 Forma",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 2,
     "regular": 2,
@@ -16701,7 +16553,7 @@
    "helminth": "Roar over Teleport.",
    "claimed": "75/78, 2 Forma (0 regular + 2 Umbra)",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 2,
     "regular": 0,
@@ -16867,7 +16719,7 @@
    "helminth": null,
    "claimed": "74/78, 1 Forma",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 1,
     "regular": 1,
@@ -16999,7 +16851,7 @@
    "helminth": "Roar over Tectonics.",
    "claimed": "76/78, 2 Forma (0 regular + 2 Umbra)",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 2,
     "regular": 0,
@@ -17165,7 +17017,7 @@
    "helminth": null,
    "claimed": "76/78, 1 Forma",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 1,
     "regular": 1,
@@ -17297,7 +17149,7 @@
    "helminth": "Roar over Tectonics.",
    "claimed": "77/78, 1 Forma (0 regular + 1 Umbra)",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 1,
     "regular": 0,
@@ -17458,7 +17310,7 @@
    "helminth": null,
    "claimed": "76/78, 0 Forma",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 0,
     "regular": 0,
@@ -17584,7 +17436,7 @@
    "helminth": "Roar over Sound Quake.",
    "claimed": "70/74, 3 Forma (2 regular + 1 Umbra)",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 3,
     "regular": 2,
@@ -17755,7 +17607,7 @@
    "helminth": null,
    "claimed": "74/74, 2 Forma",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 2,
     "regular": 2,
@@ -17892,7 +17744,7 @@
    "helminth": "Roar over Sound Quake.",
    "claimed": "70/74, 2 Forma (1 regular + 1 Umbra)",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 2,
     "regular": 1,
@@ -18058,7 +17910,7 @@
    "helminth": null,
    "claimed": "74/74, 1 Forma",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 1,
     "regular": 1,
@@ -18188,15 +18040,15 @@
     "Molt Augmented"
    ],
    "helminth": "Roar over Elude.",
-   "claimed": "71/74, 5 Forma (3 regular + 2 Umbra)",
+   "claimed": "72/74, 5 Forma (3 regular + 2 Umbra)",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 5,
     "regular": 3,
     "umbra": 2,
     "stance": 0,
-    "remaining": 3,
+    "remaining": 2,
     "capacity": 60,
     "steps": [
      {
@@ -18344,7 +18196,7 @@
    "helminth": null,
    "claimed": "69/74, 2 Forma",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 2,
     "regular": 2,
@@ -18479,15 +18331,15 @@
     "Molt Augmented"
    ],
    "helminth": "Roar over Elude.",
-   "claimed": "71/74, 3 Forma (1 regular + 2 Umbra)",
+   "claimed": "72/74, 3 Forma (1 regular + 2 Umbra)",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 3,
     "regular": 1,
     "umbra": 2,
     "stance": 0,
-    "remaining": 3,
+    "remaining": 2,
     "capacity": 60,
     "steps": [
      {
@@ -18625,7 +18477,7 @@
    "helminth": null,
    "claimed": "64/74, 2 Forma",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 2,
     "regular": 2,
@@ -18762,7 +18614,7 @@
    "helminth": "Roar over Razor Gyre.",
    "claimed": "69/74, 5 Forma (3 regular + 2 Umbra)",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 5,
     "regular": 3,
@@ -18943,7 +18795,7 @@
    "helminth": null,
    "claimed": "71/74, 2 Forma",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 2,
     "regular": 2,
@@ -19080,7 +18932,7 @@
    "helminth": "Roar over Razor Gyre.",
    "claimed": "69/74, 3 Forma (1 regular + 2 Umbra)",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 3,
     "regular": 1,
@@ -19251,7 +19103,7 @@
    "helminth": null,
    "claimed": "68/74, 2 Forma",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 2,
     "regular": 2,
@@ -19388,7 +19240,7 @@
    "helminth": "Nourish over Spectral Scream.",
    "claimed": "63/74, 6 Forma (5 regular + 1 Umbra)",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 6,
     "regular": 5,
@@ -19574,7 +19426,7 @@
    "helminth": null,
    "claimed": "74/74, 2 Forma",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 2,
     "regular": 2,
@@ -19711,7 +19563,7 @@
    "helminth": "Nourish over Spectral Scream.",
    "claimed": "63/74, 4 Forma (3 regular + 1 Umbra)",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 4,
     "regular": 3,
@@ -19890,7 +19742,7 @@
    "helminth": null,
    "claimed": "72/74, 2 Forma",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 2,
     "regular": 2,
@@ -20002,6 +19854,297 @@
    ]
   },
   {
+   "id": "roster-citrine-god",
+   "date": "2026-12-06",
+   "title": "Citrine God Build",
+   "activity": "Steel Path",
+   "kind": "warframe",
+   "item": "Citrine",
+   "top": "Corrosive Projection",
+   "exilus": "Power Drift",
+   "mods": [
+    "Umbral Vitality",
+    "Umbral Intensify",
+    "Blind Rage",
+    "Primed Continuity",
+    "Primed Flow",
+    "Adaptation",
+    "Rolling Guard",
+    "Stretch"
+   ],
+   "arcanes": [
+    "Molt Augmented",
+    "Arcane Energize"
+   ],
+   "helminth": null,
+   "claimed": "72/74, 5 Forma (4 regular + 1 Umbra)",
+   "source": "Roster build, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "forma": {
+    "total": 5,
+    "regular": 4,
+    "umbra": 1,
+    "stance": 0,
+    "remaining": 2,
+    "capacity": 60,
+    "steps": [
+     {
+      "slot": "s0",
+      "mod": "Umbral Vitality",
+      "pol": "U"
+     },
+     {
+      "slot": "s2",
+      "mod": "Blind Rage",
+      "pol": "V"
+     },
+     {
+      "slot": "s4",
+      "mod": "Primed Flow",
+      "pol": "-"
+     },
+     {
+      "slot": "s6",
+      "mod": "Rolling Guard",
+      "pol": "D"
+     },
+     {
+      "slot": "s7",
+      "mod": "Stretch",
+      "pol": "-"
+     }
+    ],
+    "plan": [
+     {
+      "key": "top",
+      "mod": "Corrosive Projection",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "exilus",
+      "mod": "Power Drift",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Umbral Vitality",
+      "pol": "U",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Umbral Intensify",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "Blind Rage",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Continuity",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Flow",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Adaptation",
+      "pol": "D",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s6",
+      "mod": "Rolling Guard",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s7",
+      "mod": "Stretch",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ]
+  },
+  {
+   "id": "roster-citrine-best",
+   "date": "2026-12-06",
+   "title": "Citrine Budget Build",
+   "activity": "Steel Path",
+   "kind": "warframe",
+   "item": "Citrine",
+   "top": "Corrosive Projection",
+   "exilus": "Power Drift",
+   "mods": [
+    "Blind Rage",
+    "Primed Continuity",
+    "Primed Flow",
+    "Vitality",
+    "Stretch",
+    "Streamline",
+    "Augur Secrets",
+    "Adaptation"
+   ],
+   "arcanes": [],
+   "helminth": null,
+   "claimed": "74/74, 2 Forma",
+   "source": "Roster build, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "forma": {
+    "total": 2,
+    "regular": 2,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 0,
+    "capacity": 60,
+    "steps": [
+     {
+      "slot": "s1",
+      "mod": "Primed Continuity",
+      "pol": "V"
+     },
+     {
+      "slot": "s2",
+      "mod": "Primed Flow",
+      "pol": "-"
+     }
+    ],
+    "plan": [
+     {
+      "key": "top",
+      "mod": "Corrosive Projection",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "exilus",
+      "mod": "Power Drift",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Blind Rage",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Primed Continuity",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Primed Flow",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Vitality",
+      "pol": "D",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Stretch",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Streamline",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Augur Secrets",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "Adaptation",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "Sortie",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ]
+  },
+  {
    "id": "roster-citrine-prime-god",
    "date": "2026-12-06",
    "title": "Citrine Prime God Build",
@@ -20027,7 +20170,7 @@
    "helminth": null,
    "claimed": "60/74, 5 Forma (4 regular + 1 Umbra)",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 5,
     "regular": 4,
@@ -20181,7 +20324,7 @@
    "helminth": null,
    "claimed": "68/74, 2 Forma",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 2,
     "regular": 2,
@@ -20318,7 +20461,7 @@
    "helminth": "Roar over Resupply.",
    "claimed": "60/74, 6 Forma (5 regular + 1 Umbra)",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 6,
     "regular": 5,
@@ -20504,7 +20647,7 @@
    "helminth": null,
    "claimed": "74/74, 2 Forma",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 2,
     "regular": 2,
@@ -20641,7 +20784,7 @@
    "helminth": null,
    "claimed": "60/65, 6 Forma (5 regular + 1 Umbra)",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 6,
     "regular": 5,
@@ -20800,7 +20943,7 @@
    "helminth": null,
    "claimed": "73/74, 2 Forma",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 2,
     "regular": 2,
@@ -20937,7 +21080,7 @@
    "helminth": null,
    "claimed": "62/74, 6 Forma (5 regular + 1 Umbra)",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 6,
     "regular": 5,
@@ -21096,7 +21239,7 @@
    "helminth": null,
    "claimed": "71/74, 2 Forma",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 2,
     "regular": 2,
@@ -21233,7 +21376,7 @@
    "helminth": "Roar over Fireball.",
    "claimed": "62/74, 6 Forma (5 regular + 1 Umbra)",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 6,
     "regular": 5,
@@ -21419,7 +21562,7 @@
    "helminth": null,
    "claimed": "71/74, 2 Forma",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 2,
     "regular": 2,
@@ -21556,7 +21699,7 @@
    "helminth": "Roar over Pacify.",
    "claimed": "62/74, 6 Forma (5 regular + 1 Umbra)",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 6,
     "regular": 5,
@@ -21715,7 +21858,7 @@
    "helminth": null,
    "claimed": "67/74, 2 Forma",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 2,
     "regular": 2,
@@ -22133,7 +22276,7 @@
    "helminth": null,
    "claimed": "60/67, 6 Forma (5 regular + 1 Umbra)",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 6,
     "regular": 5,
@@ -22292,7 +22435,7 @@
    "helminth": null,
    "claimed": "67/67, 2 Forma",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 2,
     "regular": 2,
@@ -22429,7 +22572,7 @@
    "helminth": null,
    "claimed": "71/78, 3 Forma",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 3,
     "regular": 3,
@@ -22573,7 +22716,7 @@
    "helminth": null,
    "claimed": "76/78, 2 Forma",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 2,
     "regular": 2,
@@ -22710,7 +22853,7 @@
    "helminth": "Roar over Radial Javelin.",
    "claimed": "77/78, 3 Forma",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 3,
     "regular": 3,
@@ -22881,7 +23024,7 @@
    "helminth": null,
    "claimed": "72/78, 2 Forma",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 2,
     "regular": 2,
@@ -23018,7 +23161,7 @@
    "helminth": "Roar over Shadowgraph.",
    "claimed": "60/65, 6 Forma",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 6,
     "regular": 6,
@@ -23177,7 +23320,7 @@
    "helminth": null,
    "claimed": "62/65, 2 Forma",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 2,
     "regular": 2,
@@ -23314,7 +23457,7 @@
    "helminth": null,
    "claimed": "62/65, 5 Forma",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 5,
     "regular": 5,
@@ -23468,7 +23611,7 @@
    "helminth": null,
    "claimed": "64/65, 2 Forma",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 2,
     "regular": 2,
@@ -23605,7 +23748,7 @@
    "helminth": "Roar over Ice Wave.",
    "claimed": "62/65, 4 Forma",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 4,
     "regular": 4,
@@ -23754,7 +23897,7 @@
    "helminth": null,
    "claimed": "64/65, 2 Forma",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 2,
     "regular": 2,
@@ -23891,7 +24034,7 @@
    "helminth": null,
    "claimed": "60/65, 6 Forma",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 6,
     "regular": 6,
@@ -24050,7 +24193,7 @@
    "helminth": null,
    "claimed": "59/65, 2 Forma",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 2,
     "regular": 2,
@@ -24187,7 +24330,7 @@
    "helminth": null,
    "claimed": "60/65, 5 Forma",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 5,
     "regular": 5,
@@ -24341,7 +24484,7 @@
    "helminth": null,
    "claimed": "59/65, 0 Forma",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 0,
     "regular": 0,
@@ -24467,7 +24610,7 @@
    "helminth": null,
    "claimed": "76/78, 4 Forma",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 4,
     "regular": 4,
@@ -24616,7 +24759,7 @@
    "helminth": null,
    "claimed": "65/78, 2 Forma",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 2,
     "regular": 2,
@@ -24753,7 +24896,7 @@
    "helminth": null,
    "claimed": "76/78, 3 Forma",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 3,
     "regular": 3,
@@ -24897,7 +25040,7 @@
    "helminth": null,
    "claimed": "65/78, 1 Forma",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 1,
     "regular": 1,
@@ -25027,15 +25170,15 @@
     "Arcane Energize"
    ],
    "helminth": null,
-   "claimed": "64/74, 6 Forma",
+   "claimed": "65/74, 6 Forma",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 6,
     "regular": 6,
     "umbra": 0,
     "stance": 0,
-    "remaining": 10,
+    "remaining": 9,
     "capacity": 60,
     "steps": [
      {
@@ -25188,7 +25331,7 @@
    "helminth": null,
    "claimed": "67/74, 2 Forma",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 2,
     "regular": 2,
@@ -25323,15 +25466,15 @@
     "Arcane Energize"
    ],
    "helminth": "Roar over Mach Rush.",
-   "claimed": "71/74, 3 Forma (1 regular + 2 Umbra)",
+   "claimed": "72/74, 3 Forma (1 regular + 2 Umbra)",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 3,
     "regular": 1,
     "umbra": 2,
     "stance": 0,
-    "remaining": 3,
+    "remaining": 2,
     "capacity": 60,
     "steps": [
      {
@@ -25469,7 +25612,7 @@
    "helminth": null,
    "claimed": "67/74, 1 Forma",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 1,
     "regular": 1,
@@ -25601,7 +25744,7 @@
    "helminth": "Roar over Regurgitate.",
    "claimed": "68/74, 4 Forma (2 regular + 2 Umbra)",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 4,
     "regular": 2,
@@ -25750,7 +25893,7 @@
    "helminth": null,
    "claimed": "68/74, 2 Forma",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 2,
     "regular": 2,
@@ -25887,7 +26030,7 @@
    "helminth": "Roar over Regurgitate.",
    "claimed": "74/74, 3 Forma (1 regular + 2 Umbra)",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 3,
     "regular": 1,
@@ -26058,7 +26201,7 @@
    "helminth": null,
    "claimed": "64/74, 1 Forma",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 1,
     "regular": 1,
@@ -26190,7 +26333,7 @@
    "helminth": null,
    "claimed": "69/74, 4 Forma (3 regular + 1 Umbra)",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 4,
     "regular": 3,
@@ -26339,7 +26482,7 @@
    "helminth": null,
    "claimed": "67/74, 2 Forma",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 2,
     "regular": 2,
@@ -26762,7 +26905,7 @@
    "helminth": "Roar over Condemn.",
    "claimed": "73/74, 3 Forma (2 regular + 1 Umbra)",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 3,
     "regular": 2,
@@ -26906,7 +27049,7 @@
    "helminth": null,
    "claimed": "67/74, 2 Forma",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 2,
     "regular": 2,
@@ -27043,7 +27186,7 @@
    "helminth": "Roar over Condemn.",
    "claimed": "73/74, 2 Forma (1 regular + 1 Umbra)",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 2,
     "regular": 1,
@@ -27182,7 +27325,7 @@
    "helminth": null,
    "claimed": "61/74, 2 Forma",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 2,
     "regular": 2,
@@ -27319,7 +27462,7 @@
    "helminth": "Roar over Haven.",
    "claimed": "69/74, 6 Forma (5 regular + 1 Umbra)",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 6,
     "regular": 5,
@@ -27478,7 +27621,7 @@
    "helminth": null,
    "claimed": "68/74, 2 Forma",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 2,
     "regular": 2,
@@ -27613,15 +27756,15 @@
     "Arcane Barrier"
    ],
    "helminth": "Roar over Haven.",
-   "claimed": "72/74, 5 Forma (4 regular + 1 Umbra)",
+   "claimed": "73/74, 5 Forma (4 regular + 1 Umbra)",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 5,
     "regular": 4,
     "umbra": 1,
     "stance": 0,
-    "remaining": 2,
+    "remaining": 1,
     "capacity": 60,
     "steps": [
      {
@@ -27769,7 +27912,7 @@
    "helminth": null,
    "claimed": "59/74, 2 Forma",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 2,
     "regular": 2,
@@ -27906,7 +28049,7 @@
    "helminth": "Roar over Tidal Surge.",
    "claimed": "74/74, 4 Forma (2 regular + 2 Umbra)",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 4,
     "regular": 2,
@@ -28055,7 +28198,7 @@
    "helminth": null,
    "claimed": "69/74, 2 Forma",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 2,
     "regular": 2,
@@ -28192,7 +28335,7 @@
    "helminth": "Roar over Tidal Surge.",
    "claimed": "71/74, 3 Forma (2 regular + 1 Umbra)",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 3,
     "regular": 2,
@@ -28336,7 +28479,7 @@
    "helminth": null,
    "claimed": "57/74, 2 Forma",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 2,
     "regular": 2,
@@ -28473,7 +28616,7 @@
    "helminth": null,
    "claimed": "67/74, 6 Forma (5 regular + 1 Umbra)",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 6,
     "regular": 5,
@@ -28632,7 +28775,7 @@
    "helminth": null,
    "claimed": "67/74, 2 Forma",
    "source": "Roster build, Dec 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 2,
     "regular": 2,
@@ -29665,6 +29808,13 @@
       "rel": "match"
      },
      {
+      "key": "top",
+      "mod": "Growing Power",
+      "pol": "D",
+      "forma": false,
+      "rel": "mismatch"
+     },
+     {
       "key": "exilus",
       "mod": "Power Drift",
       "pol": "",
@@ -29773,7 +29923,7 @@
    ],
    "arcanes": [],
    "helminth": null,
-   "claimed": "73/79, 2 Forma",
+   "claimed": "73/74, 2 Forma",
    "source": "Roster build, Dec 2026",
    "status": "Not yet team-reviewed",
    "forma": {
@@ -29781,7 +29931,7 @@
     "regular": 2,
     "umbra": 0,
     "stance": 0,
-    "remaining": 6,
+    "remaining": 1,
     "capacity": 60,
     "steps": [
      {
@@ -29910,15 +30060,15 @@
     "Arcane Fury"
    ],
    "helminth": null,
-   "claimed": "67/67, 5 Forma",
+   "claimed": "61/67, 6 Forma",
    "source": "Roster build, Dec 2026",
    "status": "Not yet team-reviewed",
    "forma": {
-    "total": 5,
-    "regular": 5,
+    "total": 6,
+    "regular": 6,
     "umbra": 0,
     "stance": 0,
-    "remaining": 0,
+    "remaining": 6,
     "capacity": 60,
     "steps": [
      {
@@ -29945,6 +30095,11 @@
       "slot": "s7",
       "mod": "Rolling Guard",
       "pol": "D"
+     },
+     {
+      "slot": "exilus",
+      "mod": "Power Drift",
+      "pol": "="
      }
     ],
     "plan": [
@@ -29958,9 +30113,9 @@
      {
       "key": "exilus",
       "mod": "Power Drift",
-      "pol": "-",
-      "forma": false,
-      "rel": "mismatch"
+      "pol": "=",
+      "forma": true,
+      "rel": "match"
      },
      {
       "key": "s0",
@@ -30064,7 +30219,7 @@
    ],
    "arcanes": [],
    "helminth": null,
-   "claimed": "63/67, 2 Forma",
+   "claimed": "64/67, 2 Forma",
    "source": "Roster build, Dec 2026",
    "status": "Not yet team-reviewed",
    "forma": {
@@ -30072,7 +30227,7 @@
     "regular": 2,
     "umbra": 0,
     "stance": 0,
-    "remaining": 4,
+    "remaining": 3,
     "capacity": 60,
     "steps": [
      {
@@ -30201,15 +30356,15 @@
     "Arcane Fury"
    ],
    "helminth": null,
-   "claimed": "67/67, 4 Forma",
+   "claimed": "61/67, 5 Forma",
    "source": "Roster build, Dec 2026",
    "status": "Not yet team-reviewed",
    "forma": {
-    "total": 4,
-    "regular": 4,
+    "total": 5,
+    "regular": 5,
     "umbra": 0,
     "stance": 0,
-    "remaining": 0,
+    "remaining": 6,
     "capacity": 60,
     "steps": [
      {
@@ -30231,6 +30386,11 @@
       "slot": "s7",
       "mod": "Rolling Guard",
       "pol": "D"
+     },
+     {
+      "slot": "exilus",
+      "mod": "Power Drift",
+      "pol": "="
      }
     ],
     "plan": [
@@ -30244,9 +30404,9 @@
      {
       "key": "exilus",
       "mod": "Power Drift",
-      "pol": "-",
-      "forma": false,
-      "rel": "mismatch"
+      "pol": "=",
+      "forma": true,
+      "rel": "match"
      },
      {
       "key": "s0",
@@ -30350,7 +30510,7 @@
    ],
    "arcanes": [],
    "helminth": null,
-   "claimed": "63/67, 1 Forma",
+   "claimed": "64/67, 1 Forma",
    "source": "Roster build, Dec 2026",
    "status": "Not yet team-reviewed",
    "forma": {
@@ -30358,7 +30518,7 @@
     "regular": 1,
     "umbra": 0,
     "stance": 0,
-    "remaining": 4,
+    "remaining": 3,
     "capacity": 60,
     "steps": [
      {
@@ -50736,7 +50896,7 @@
     "Molt Augmented"
    ],
    "helminth": "Roar over Elude.",
-   "claimed": "69/74, 3 Forma (2 regular + 1 Umbra)",
+   "claimed": "70/74, 3 Forma (2 regular + 1 Umbra)",
    "source": "Forma ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
    "ladder": 3,
@@ -50745,7 +50905,7 @@
     "regular": 2,
     "umbra": 1,
     "stance": 0,
-    "remaining": 5,
+    "remaining": 4,
     "capacity": 60,
     "steps": [
      {
@@ -50862,7 +51022,7 @@
     "Molt Augmented"
    ],
    "helminth": "Roar over Elude.",
-   "claimed": "69/74, 4 Forma (3 regular + 1 Umbra)",
+   "claimed": "70/74, 4 Forma (3 regular + 1 Umbra)",
    "source": "Forma ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
    "ladder": 4,
@@ -50871,7 +51031,7 @@
     "regular": 3,
     "umbra": 1,
     "stance": 0,
-    "remaining": 5,
+    "remaining": 4,
     "capacity": 60,
     "steps": [
      {
@@ -53012,6 +53172,483 @@
      "bonus": "ability_strength"
     }
    ]
+  },
+  {
+   "id": "roster-citrine-forma-0",
+   "date": "2026-12-06",
+   "title": "Citrine 0 Forma Build",
+   "activity": "Steel Path",
+   "kind": "warframe",
+   "item": "Citrine",
+   "top": "Corrosive Projection",
+   "exilus": "Power Drift",
+   "mods": [
+    "Intensify",
+    "Continuity",
+    "Flow",
+    "Vitality",
+    "Stretch",
+    "Streamline",
+    "Augur Secrets",
+    "Adaptation"
+   ],
+   "arcanes": [],
+   "helminth": null,
+   "claimed": "74/74, 0 Forma",
+   "source": "Forma ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 0,
+   "forma": {
+    "total": 0,
+    "regular": 0,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 0,
+    "capacity": 60,
+    "steps": [],
+    "plan": [
+     {
+      "key": "top",
+      "mod": "Corrosive Projection",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "exilus",
+      "mod": "Power Drift",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Intensify",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Continuity",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "Flow",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Vitality",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Stretch",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Streamline",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Augur Secrets",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "Adaptation",
+      "pol": "D",
+      "forma": false,
+      "rel": "match"
+     }
+    ]
+   }
+  },
+  {
+   "id": "roster-citrine-forma-1",
+   "date": "2026-12-06",
+   "title": "Citrine 1 Forma Build",
+   "activity": "Steel Path",
+   "kind": "warframe",
+   "item": "Citrine",
+   "top": "Corrosive Projection",
+   "exilus": "Power Drift",
+   "mods": [
+    "Blind Rage",
+    "Continuity",
+    "Flow",
+    "Vitality",
+    "Stretch",
+    "Streamline",
+    "Augur Secrets",
+    "Adaptation"
+   ],
+   "arcanes": [],
+   "helminth": null,
+   "claimed": "73/74, 1 Forma",
+   "source": "Forma ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 1,
+   "forma": {
+    "total": 1,
+    "regular": 1,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 1,
+    "capacity": 60,
+    "steps": [
+     {
+      "slot": "s1",
+      "mod": "Continuity",
+      "pol": "V"
+     }
+    ],
+    "plan": [
+     {
+      "key": "top",
+      "mod": "Corrosive Projection",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "exilus",
+      "mod": "Power Drift",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Blind Rage",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Continuity",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Flow",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Vitality",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Stretch",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Streamline",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Augur Secrets",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "Adaptation",
+      "pol": "D",
+      "forma": false,
+      "rel": "match"
+     }
+    ]
+   }
+  },
+  {
+   "id": "roster-citrine-forma-3",
+   "date": "2026-12-06",
+   "title": "Citrine 3 Forma Build",
+   "activity": "Steel Path",
+   "kind": "warframe",
+   "item": "Citrine",
+   "top": "Corrosive Projection",
+   "exilus": "Power Drift",
+   "mods": [
+    "Vitality",
+    "Intensify",
+    "Blind Rage",
+    "Continuity",
+    "Primed Flow",
+    "Adaptation",
+    "Rolling Guard",
+    "Stretch"
+   ],
+   "arcanes": [
+    "Molt Augmented",
+    "Arcane Energize"
+   ],
+   "helminth": null,
+   "claimed": "71/74, 3 Forma",
+   "source": "Forma ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 3,
+   "forma": {
+    "total": 3,
+    "regular": 3,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 3,
+    "capacity": 60,
+    "steps": [
+     {
+      "slot": "s4",
+      "mod": "Primed Flow",
+      "pol": "-"
+     },
+     {
+      "slot": "s6",
+      "mod": "Rolling Guard",
+      "pol": "D"
+     },
+     {
+      "slot": "s7",
+      "mod": "Stretch",
+      "pol": "-"
+     }
+    ],
+    "plan": [
+     {
+      "key": "top",
+      "mod": "Corrosive Projection",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "exilus",
+      "mod": "Power Drift",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Vitality",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Intensify",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "Blind Rage",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Continuity",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Flow",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Adaptation",
+      "pol": "D",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s6",
+      "mod": "Rolling Guard",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s7",
+      "mod": "Stretch",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     }
+    ]
+   }
+  },
+  {
+   "id": "roster-citrine-forma-4",
+   "date": "2026-12-06",
+   "title": "Citrine 4 Forma Build",
+   "activity": "Steel Path",
+   "kind": "warframe",
+   "item": "Citrine",
+   "top": "Corrosive Projection",
+   "exilus": "Power Drift",
+   "mods": [
+    "Umbral Vitality",
+    "Intensify",
+    "Blind Rage",
+    "Continuity",
+    "Primed Flow",
+    "Adaptation",
+    "Rolling Guard",
+    "Stretch"
+   ],
+   "arcanes": [
+    "Molt Augmented",
+    "Arcane Energize"
+   ],
+   "helminth": null,
+   "claimed": "70/74, 4 Forma",
+   "source": "Forma ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 4,
+   "forma": {
+    "total": 4,
+    "regular": 4,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 4,
+    "capacity": 60,
+    "steps": [
+     {
+      "slot": "s2",
+      "mod": "Blind Rage",
+      "pol": "V"
+     },
+     {
+      "slot": "s4",
+      "mod": "Primed Flow",
+      "pol": "-"
+     },
+     {
+      "slot": "s6",
+      "mod": "Rolling Guard",
+      "pol": "D"
+     },
+     {
+      "slot": "s7",
+      "mod": "Stretch",
+      "pol": "-"
+     }
+    ],
+    "plan": [
+     {
+      "key": "top",
+      "mod": "Corrosive Projection",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "exilus",
+      "mod": "Power Drift",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Umbral Vitality",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Intensify",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Blind Rage",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Continuity",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Flow",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Adaptation",
+      "pol": "D",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s6",
+      "mod": "Rolling Guard",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s7",
+      "mod": "Stretch",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     }
+    ]
+   }
   },
   {
    "id": "roster-citrine-prime-forma-0",
@@ -61479,7 +62116,7 @@
     "Arcane Energize"
    ],
    "helminth": null,
-   "claimed": "70/74, 3 Forma",
+   "claimed": "71/74, 3 Forma",
    "source": "Forma ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
    "ladder": 3,
@@ -61488,7 +62125,7 @@
     "regular": 3,
     "umbra": 0,
     "stance": 0,
-    "remaining": 4,
+    "remaining": 3,
     "capacity": 60,
     "steps": [
      {
@@ -61605,7 +62242,7 @@
     "Arcane Energize"
    ],
    "helminth": null,
-   "claimed": "68/74, 4 Forma",
+   "claimed": "69/74, 4 Forma",
    "source": "Forma ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
    "ladder": 4,
@@ -61614,7 +62251,7 @@
     "regular": 4,
     "umbra": 0,
     "stance": 0,
-    "remaining": 6,
+    "remaining": 5,
     "capacity": 60,
     "steps": [
      {
@@ -61736,7 +62373,7 @@
     "Arcane Energize"
    ],
    "helminth": null,
-   "claimed": "68/74, 5 Forma",
+   "claimed": "69/74, 5 Forma",
    "source": "Forma ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
    "ladder": 5,
@@ -61745,7 +62382,7 @@
     "regular": 5,
     "umbra": 0,
     "stance": 0,
-    "remaining": 6,
+    "remaining": 5,
     "capacity": 60,
     "steps": [
      {
@@ -63803,7 +64440,7 @@
    ],
    "arcanes": [],
    "helminth": null,
-   "claimed": "73/74, 0 Forma",
+   "claimed": "74/74, 0 Forma",
    "source": "Forma ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
    "ladder": 0,
@@ -63812,7 +64449,7 @@
     "regular": 0,
     "umbra": 0,
     "stance": 0,
-    "remaining": 1,
+    "remaining": 0,
     "capacity": 60,
     "steps": [],
     "plan": [
@@ -64026,7 +64663,7 @@
     "Arcane Barrier"
    ],
    "helminth": "Roar over Haven.",
-   "claimed": "68/74, 3 Forma",
+   "claimed": "69/74, 3 Forma",
    "source": "Forma ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
    "ladder": 3,
@@ -64035,7 +64672,7 @@
     "regular": 3,
     "umbra": 0,
     "stance": 0,
-    "remaining": 6,
+    "remaining": 5,
     "capacity": 60,
     "steps": [
      {
@@ -64152,7 +64789,7 @@
     "Arcane Barrier"
    ],
    "helminth": "Roar over Haven.",
-   "claimed": "70/74, 4 Forma",
+   "claimed": "71/74, 4 Forma",
    "source": "Forma ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
    "ladder": 4,
@@ -64161,7 +64798,7 @@
     "regular": 4,
     "umbra": 0,
     "stance": 0,
-    "remaining": 4,
+    "remaining": 3,
     "capacity": 60,
     "steps": [
      {
@@ -64283,7 +64920,7 @@
     "Arcane Barrier"
    ],
    "helminth": "Roar over Haven.",
-   "claimed": "67/74, 5 Forma (4 regular + 1 Umbra)",
+   "claimed": "68/74, 5 Forma (4 regular + 1 Umbra)",
    "source": "Forma ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
    "ladder": 5,
@@ -64292,7 +64929,7 @@
     "regular": 4,
     "umbra": 1,
     "stance": 0,
-    "remaining": 7,
+    "remaining": 6,
     "capacity": 60,
     "steps": [
      {
@@ -64639,7 +65276,7 @@
     "Arcane Barrier"
    ],
    "helminth": "Roar over Haven.",
-   "claimed": "68/74, 3 Forma (2 regular + 1 Umbra)",
+   "claimed": "69/74, 3 Forma (2 regular + 1 Umbra)",
    "source": "Forma ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
    "ladder": 3,
@@ -64648,7 +65285,7 @@
     "regular": 2,
     "umbra": 1,
     "stance": 0,
-    "remaining": 6,
+    "remaining": 5,
     "capacity": 60,
     "steps": [
      {
@@ -64765,7 +65402,7 @@
     "Arcane Barrier"
    ],
    "helminth": "Roar over Haven.",
-   "claimed": "72/74, 4 Forma (3 regular + 1 Umbra)",
+   "claimed": "73/74, 4 Forma (3 regular + 1 Umbra)",
    "source": "Forma ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
    "ladder": 4,
@@ -64774,7 +65411,7 @@
     "regular": 3,
     "umbra": 1,
     "stance": 0,
-    "remaining": 2,
+    "remaining": 1,
     "capacity": 60,
     "steps": [
      {
@@ -65682,7 +66319,7 @@
     "Arcane Guardian"
    ],
    "helminth": null,
-   "claimed": "72/74, 3 Forma",
+   "claimed": "73/74, 3 Forma",
    "source": "Forma ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
    "ladder": 3,
@@ -65691,7 +66328,7 @@
     "regular": 3,
     "umbra": 0,
     "stance": 0,
-    "remaining": 2,
+    "remaining": 1,
     "capacity": 60,
     "steps": [
      {
@@ -67153,6 +67790,13 @@
       "rel": "match"
      },
      {
+      "key": "top",
+      "mod": "Growing Power",
+      "pol": "D",
+      "forma": false,
+      "rel": "mismatch"
+     },
+     {
       "key": "exilus",
       "mod": "",
       "pol": "",
@@ -67264,6 +67908,13 @@
       "pol": "*",
       "forma": false,
       "rel": "match"
+     },
+     {
+      "key": "top",
+      "mod": "Growing Power",
+      "pol": "D",
+      "forma": false,
+      "rel": "mismatch"
      },
      {
       "key": "exilus",
@@ -67390,6 +68041,13 @@
       "pol": "*",
       "forma": false,
       "rel": "match"
+     },
+     {
+      "key": "top",
+      "mod": "Growing Power",
+      "pol": "D",
+      "forma": false,
+      "rel": "mismatch"
      },
      {
       "key": "exilus",
@@ -67521,6 +68179,13 @@
       "pol": "*",
       "forma": false,
       "rel": "match"
+     },
+     {
+      "key": "top",
+      "mod": "Growing Power",
+      "pol": "D",
+      "forma": false,
+      "rel": "mismatch"
      },
      {
       "key": "exilus",
@@ -67659,6 +68324,13 @@
       "rel": "match"
      },
      {
+      "key": "top",
+      "mod": "Growing Power",
+      "pol": "D",
+      "forma": false,
+      "rel": "mismatch"
+     },
+     {
       "key": "exilus",
       "mod": "Power Drift",
       "pol": "",
@@ -67732,7 +68404,7 @@
    "kind": "warframe",
    "item": "Khora",
    "top": "Steel Charge",
-   "exilus": "Power Drift",
+   "exilus": "",
    "mods": [
     "Augur Secrets",
     "Transient Fortitude",
@@ -67745,7 +68417,7 @@
    ],
    "arcanes": [],
    "helminth": null,
-   "claimed": "67/67, 0 Forma",
+   "claimed": "56/67, 0 Forma",
    "source": "Forma ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
    "ladder": 0,
@@ -67754,7 +68426,7 @@
     "regular": 0,
     "umbra": 0,
     "stance": 0,
-    "remaining": 0,
+    "remaining": 11,
     "capacity": 60,
     "steps": [],
     "plan": [
@@ -67762,13 +68434,6 @@
       "key": "top",
       "mod": "Steel Charge",
       "pol": "D",
-      "forma": false,
-      "rel": "mismatch"
-     },
-     {
-      "key": "exilus",
-      "mod": "Power Drift",
-      "pol": "-",
       "forma": false,
       "rel": "mismatch"
      },
@@ -67852,7 +68517,7 @@
    ],
    "arcanes": [],
    "helminth": null,
-   "claimed": "62/67, 1 Forma",
+   "claimed": "63/67, 1 Forma",
    "source": "Forma ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
    "ladder": 1,
@@ -67861,7 +68526,7 @@
     "regular": 1,
     "umbra": 0,
     "stance": 0,
-    "remaining": 5,
+    "remaining": 4,
     "capacity": 60,
     "steps": [
      {
@@ -67968,7 +68633,7 @@
     "Arcane Fury"
    ],
    "helminth": null,
-   "claimed": "64/67, 3 Forma",
+   "claimed": "65/67, 3 Forma",
    "source": "Forma ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
    "ladder": 3,
@@ -67977,7 +68642,7 @@
     "regular": 3,
     "umbra": 0,
     "stance": 0,
-    "remaining": 3,
+    "remaining": 2,
     "capacity": 60,
     "steps": [
      {
@@ -68094,7 +68759,7 @@
     "Arcane Fury"
    ],
    "helminth": null,
-   "claimed": "61/67, 4 Forma",
+   "claimed": "62/67, 4 Forma",
    "source": "Forma ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
    "ladder": 4,
@@ -68103,7 +68768,7 @@
     "regular": 4,
     "umbra": 0,
     "stance": 0,
-    "remaining": 6,
+    "remaining": 5,
     "capacity": 60,
     "steps": [
      {
@@ -68222,7 +68887,7 @@
    ],
    "arcanes": [],
    "helminth": null,
-   "claimed": "62/67, 0 Forma",
+   "claimed": "63/67, 0 Forma",
    "source": "Forma ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
    "ladder": 0,
@@ -68231,7 +68896,7 @@
     "regular": 0,
     "umbra": 0,
     "stance": 0,
-    "remaining": 5,
+    "remaining": 4,
     "capacity": 60,
     "steps": [],
     "plan": [
@@ -68450,7 +69115,7 @@
     "Arcane Fury"
    ],
    "helminth": null,
-   "claimed": "61/67, 3 Forma",
+   "claimed": "62/67, 3 Forma",
    "source": "Forma ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
    "ladder": 3,
@@ -68459,7 +69124,7 @@
     "regular": 3,
     "umbra": 0,
     "stance": 0,
-    "remaining": 6,
+    "remaining": 5,
     "capacity": 60,
     "steps": [
      {
