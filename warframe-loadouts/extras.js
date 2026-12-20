@@ -2,7 +2,7 @@
 (function (root) {
   "use strict";
   const TAB_IDS = ["home", "warframes", "frame", "activities", "events", "all-round", "weekly", "editor"];
-  const LEGACY_TABS = { "quick-builds": "warframes", "bot-builds": "warframes", "builder": "editor", "mods": "editor" };
+  const LEGACY_TABS = { "quick-builds": "warframes", "builder": "editor", "mods": "editor" };
   const filtersByTab = {};
   let shardData = null;
   let guides = { builds: {} };

@@ -632,7 +632,7 @@
     </article>`;
   }
   function uniqueSorted(arr) { return [...new Set(arr.filter(Boolean))].sort((a, b) => a.localeCompare(b)); }
-  function renderBotBuilds(opts) {
+  function renderQuickBuilds(opts) {
     const root = $("quick-builds-root");
     if (!root || !S.ready) return;
     const UI = window.WFUI;
@@ -693,7 +693,7 @@
     if (!root.dataset.bound) {
       UI.bindFilterBar(root, "quick-builds", (nf, src) => {
         UI.writeHash("quick-builds");
-        renderBotBuilds({ keepBar: src === "input" });
+        renderQuickBuilds({ keepBar: src === "input" });
       });
       root.dataset.bound = "1";
     }
@@ -861,7 +861,7 @@
       const root = $("quick-builds-root");
       if (root) delete root.dataset.ready;
     }
-    renderBotBuilds(opts);
+    renderQuickBuilds(opts);
   }
   window.WFMods = { init, render, loadBuild, loadLoadout, activateSlot, buildCard, state: S };
 })();
