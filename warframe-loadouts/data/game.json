@@ -10,7 +10,8 @@
    "Weapons_data_melee.lua": "633f674dc86fb9d511b5760bd9f20721ac8ed97d478aa7f9b9c9ca52326e0edf",
    "Weapons_data_primary.lua": "4df3199cc9233c20f93c13944126e3ebd47e805bd196e31f05a6495df216e21c",
    "Weapons_data_secondary.lua": "ae871e3a6f3279551f8cc5cb4f3c20d93e619d7c8f1d18e306b18c50bc2c0e41"
-  }
+  },
+  "u45Additions": "2026-12-16: 11 Update 45 Arcanes added from Module:Arcane/data (sha256 44d08ea5...), each checked against its wiki page and the official Update 45 and Hotfix 45.0.3 notes. Arcane Excision uses the 45.0.3 value (2-12%). Shotgun Chipflip added 2026-12-16 with the Hotfix 45.0.4 rework text (Module:Arcane/data rev 2833450 and the wiki page match the 45.0.4 notes; module Type is Primary, stored as Shotgun). Magus Phase (Operator) and Sensate Claws/Edge/Barrel (Beast Claws, Arch-melee, Arch-gun) are outside the gear types this app models."
  },
  "items": [
   {
@@ -9345,7 +9346,7 @@
   {
    "n": "Jade",
    "k": "warframe",
-   "a": "?",
+   "a": "*",
    "pl": [
     "-"
    ],
@@ -9400,8 +9401,11 @@
   {
    "n": "Kullervo Prime",
    "k": "warframe",
-   "a": "",
-   "pl": [],
+   "a": "-",
+   "pl": [
+    "V",
+    "V"
+   ],
    "ex": "",
    "rk": 30
   },
@@ -10267,7 +10271,7 @@
    "b": 6,
    "r": 3,
    "q": "R",
-   "d": "+60% Fire Rate\n+60% Puncture"
+   "d": "+90% Puncture\n+60% Fire Rate"
   },
   {
    "n": "Accelerated Isotope",
@@ -10699,7 +10703,7 @@
     "POWER_WEAPON"
    ],
    "s": "Amar Set",
-   "d": "+90% Melee Damage\n+30% Slash"
+   "d": "+90% Melee Damage\n+60% Slash"
   },
   {
    "n": "Amar's Hatred",
@@ -11062,7 +11066,7 @@
    "b": 6,
    "r": 5,
    "q": "R",
-   "d": "+120% Puncture"
+   "d": "+180% Puncture\n+1 max Puncture Status stacks"
   },
   {
    "n": "Augur Accord",
@@ -11518,7 +11522,7 @@
    "b": 6,
    "r": 5,
    "q": "R",
-   "d": "+120% Puncture"
+   "d": "+180% Puncture\n+1 max Puncture Status stacks"
   },
   {
    "n": "Boreal's Anguish",
@@ -11602,7 +11606,7 @@
    "b": 6,
    "r": 5,
    "q": "R",
-   "d": "+120% Puncture"
+   "d": "+180% Puncture\n+1 max Puncture Status stacks"
   },
   {
    "n": "Brief Respite",
@@ -11726,7 +11730,7 @@
    "b": 6,
    "r": 5,
    "q": "R",
-   "d": "+120% Slash"
+   "d": "+180% Slash\n+45% Status Duration"
   },
   {
    "n": "Calculated Shot",
@@ -11806,7 +11810,7 @@
     "HOUND_WEAPON"
    ],
    "s": "Carnis Set",
-   "d": "+90% Slash\n+60% Status Chance"
+   "d": "+120% Slash\n+60% Status Chance"
   },
   {
    "n": "Carnis Stinger",
@@ -11816,7 +11820,7 @@
    "r": 5,
    "q": "R",
    "s": "Carnis Set",
-   "d": "+90% Slash\n+60% Status Chance"
+   "d": "+120% Slash\n+60% Status Chance"
   },
   {
    "n": "Carving Mantis",
@@ -12176,7 +12180,7 @@
    "b": 6,
    "r": 5,
    "q": "R",
-   "d": "+120% Impact"
+   "d": "+180% Impact\n+60% Melee Damage"
   },
   {
    "n": "Combat Discipline",
@@ -12282,7 +12286,7 @@
    "i": [
     "Flawed Concussion Rounds"
    ],
-   "d": "+90% Impact"
+   "d": "+150% Impact"
   },
   {
    "n": "Condition Overload",
@@ -12493,7 +12497,7 @@
    "b": 6,
    "r": 5,
    "q": "R",
-   "d": "+120% Impact"
+   "d": "+180% Impact\n+60% Damage"
   },
   {
    "n": "Crash Shot",
@@ -12978,7 +12982,7 @@
    "i": [
     "Flawed Disruptor"
    ],
-   "d": "+90% Impact"
+   "d": "+150% Impact"
   },
   {
    "n": "Dividing Blades",
@@ -13662,7 +13666,7 @@
    "b": 6,
    "r": 5,
    "q": "R",
-   "d": "+120% Slash"
+   "d": "+180% Slash\n+45% Status Duration"
   },
   {
    "n": "Fass Canticle",
@@ -13919,7 +13923,7 @@
    "i": [
     "Flawed Flechette"
    ],
-   "d": "+90% Puncture"
+   "d": "+150% Puncture"
   },
   {
    "n": "Fleeting Expertise",
@@ -14109,7 +14113,7 @@
    "b": 6,
    "r": 5,
    "q": "R",
-   "d": "+120% Impact"
+   "d": "+180% Impact\n+60% Damage"
   },
   {
    "n": "Fulmination",
@@ -14854,7 +14858,7 @@
     "Flawed Heavy Trauma",
     "Primed Heavy Trauma"
    ],
-   "d": "+90% Impact"
+   "d": "+150% Impact"
   },
   {
    "n": "Heavy Warhead",
@@ -15452,7 +15456,7 @@
    "i": [
     "Flawed Jagged Edge"
    ],
-   "d": "+90% Slash"
+   "d": "+150% Slash"
   },
   {
    "n": "Jahu Canticle",
@@ -15499,7 +15503,7 @@
     "HOUND_WEAPON"
    ],
    "s": "Jugulus Set",
-   "d": "+90% Puncture\n+60% Status Chance"
+   "d": "+120% Puncture\n+60% Status Chance"
   },
   {
    "n": "Jugulus Carapace",
@@ -15519,7 +15523,7 @@
    "r": 5,
    "q": "R",
    "s": "Jugulus Set",
-   "d": "+90% Puncture\n+60% Status Chance"
+   "d": "+120% Puncture\n+60% Status Chance"
   },
   {
    "n": "Justice Blades",
@@ -16047,7 +16051,7 @@
    "b": 6,
    "r": 5,
    "q": "R",
-   "d": "+120% Slash"
+   "d": "+180% Slash\n+45% Status Duration"
   },
   {
    "n": "Maiming Strike",
@@ -16703,7 +16707,7 @@
    "i": [
     "Flawed No Return"
    ],
-   "d": "+90% Puncture"
+   "d": "+150% Puncture"
   },
   {
    "n": "Noble Cadence",
@@ -17082,7 +17086,7 @@
    "b": 6,
    "r": 5,
    "q": "R",
-   "d": "+120% Puncture"
+   "d": "+180% Puncture\n+1 max Puncture Status stacks"
   },
   {
    "n": "Piercing Fury",
@@ -17106,7 +17110,7 @@
    "i": [
     "Flawed Piercing Hit"
    ],
-   "d": "+90% Puncture"
+   "d": "+150% Puncture"
   },
   {
    "n": "Piercing Navigator",
@@ -17861,7 +17865,7 @@
     "Heavy Trauma",
     "Flawed Heavy Trauma"
    ],
-   "d": "+165% Impact"
+   "d": "+275% Impact"
   },
   {
    "n": "Primed Magazine Warp",
@@ -18303,7 +18307,7 @@
    "b": 6,
    "r": 5,
    "q": "R",
-   "d": "+120% Impact"
+   "d": "+180% Impact\n+60% Damage"
   },
   {
    "n": "Purging Slash",
@@ -18525,7 +18529,7 @@
    "i": [
     "Flawed Razor Shot"
    ],
-   "d": "+90% Slash"
+   "d": "+150% Slash"
   },
   {
    "n": "Razorwing",
@@ -18796,7 +18800,7 @@
    "b": 6,
    "r": 3,
    "q": "R",
-   "d": "+60% Slash\n+80% Puncture"
+   "d": "+90% Slash\n+110% Puncture"
   },
   {
    "n": "Rending Turn",
@@ -19169,7 +19173,7 @@
    "i": [
     "Flawed Rupture"
    ],
-   "d": "+90% Impact"
+   "d": "+150% Impact"
   },
   {
    "n": "Rush",
@@ -19289,7 +19293,7 @@
    "i": [
     "Flawed Sawtooth Clip"
    ],
-   "d": "+90% Slash"
+   "d": "+150% Slash"
   },
   {
    "n": "Saxum Carapace",
@@ -19309,7 +19313,7 @@
    "r": 5,
    "q": "R",
    "s": "Saxum Set",
-   "d": "+90% Impact\n+60% Status Chance"
+   "d": "+120% Impact\n+60% Status Chance"
   },
   {
    "n": "Saxum Thorax",
@@ -19323,7 +19327,7 @@
     "HOUND_WEAPON"
    ],
    "s": "Saxum Set",
-   "d": "+90% Impact\n+60% Status Chance"
+   "d": "+120% Impact\n+60% Status Chance"
   },
   {
    "n": "Scan Aquatic Lifeforms",
@@ -19513,7 +19517,7 @@
   {
    "n": "Sensate Shell",
    "t": "Shotgun",
-   "p": "D",
+   "p": "-",
    "b": 6,
    "r": 5,
    "q": "U",
@@ -19531,7 +19535,7 @@
   {
    "n": "Sensate Strike",
    "t": "Melee",
-   "p": "D",
+   "p": "-",
    "b": 6,
    "r": 5,
    "q": "U",
@@ -19966,7 +19970,7 @@
    "i": [
     "Flawed Shredder"
    ],
-   "d": "+90% Slash"
+   "d": "+150% Slash"
   },
   {
    "n": "Signal Flare",
@@ -20707,7 +20711,7 @@
    "i": [
     "Flawed Sundering Strike"
    ],
-   "d": "+90% Puncture"
+   "d": "+150% Puncture"
   },
   {
    "n": "Sundering Weave",
@@ -20806,7 +20810,7 @@
    "b": 6,
    "r": 5,
    "q": "R",
-   "d": "+120% Slash"
+   "d": "+180% Slash\n+45% Status Duration"
   },
   {
    "n": "Swift Bite",
@@ -22269,6 +22273,11 @@
    "d": "On Reload:\n60% chance for +150% Damage to Pistols for 24s"
   },
   {
+   "n": "Arcane Barricade",
+   "t": "Warframe",
+   "d": "While Exalted Weapon is equipped: Set Damage Reduction to 70%. Ignores other sources of Damage Reduction."
+  },
+  {
    "n": "Arcane Barrier",
    "t": "Warframe",
    "d": "On Shield Damaged:\n6% chance to instantly restore all Shields\n6s cooldown"
@@ -22349,6 +22358,11 @@
    "d": "On Mercy Kill: Gain a stack of Escapist, up to 9x. On taking fatal damage, consume 3 stacks to avoid death and become invulnerable for 12s."
   },
   {
+   "n": "Arcane Excision",
+   "t": "Warframe",
+   "d": "On Ability Slash Damage: Gain +2% (rank 0) to +12% (rank 5) Health Regeneration/s for 6s."
+  },
+  {
    "n": "Arcane Expertise",
    "t": "Warframe",
    "d": "100% of Ability Strength modifiers are also applied to Max Shields."
@@ -22357,6 +22371,11 @@
    "n": "Arcane Fury",
    "t": "Warframe",
    "d": "On Critical Hit:\n60% chance for +180% Melee Damage to Melee Weapons for 18s"
+  },
+  {
+   "n": "Arcane Glacier",
+   "t": "Warframe",
+   "d": "On Ability Cold Status: +60% Ability Damage on targets affected by Cold Status for 7s."
   },
   {
    "n": "Arcane Grace",
@@ -22397,6 +22416,11 @@
    "n": "Arcane Intention",
    "t": "Warframe",
    "d": "Gain +250 Max Health per active channeled ability."
+  },
+  {
+   "n": "Arcane Investment",
+   "t": "Warframe",
+   "d": "On Energy Pickup: increases max Energy by 12, max 600."
   },
   {
    "n": "Arcane Momentum",
@@ -22449,6 +22473,11 @@
    "d": "On Headshot:\n15% chance for +180% Damage to Primary Weapons for 24s"
   },
   {
+   "n": "Arcane Rapport",
+   "t": "Warframe",
+   "d": "On Ability Blast Damage: Companion Weapon Damage increased by 300% for 5s."
+  },
+  {
    "n": "Arcane Reaper",
    "t": "Warframe",
    "d": "On Melee Kill:\n+24 Health Regen/s and +660 Armor for 10s."
@@ -22487,6 +22516,16 @@
    "n": "Arcane Tempo",
    "t": "Warframe",
    "d": "On Critical Hit:\n15% chance for +90% Fire Rate to Shotguns for 12s"
+  },
+  {
+   "n": "Arcane Thermodynamic",
+   "t": "Warframe",
+   "d": "On Energy Pickup:\n+24% Weapon Cold Damage. Stacks up to 10x. for 20s\nOn Health Pickup:\n+24% Weapon Heat Damage. Stacks up to 10x. for 20s"
+  },
+  {
+   "n": "Arcane Transposition",
+   "t": "Warframe",
+   "d": "When Health is Above 1000: Convert Health into Energy at a rate of 6/s."
   },
   {
    "n": "Arcane Trickery",
@@ -22614,6 +22653,11 @@
    "d": "Gain 30% Melee Damage for every 200 current Shields, up to 420%. Bonus halved for Overshields."
   },
   {
+   "n": "Melee Scourge",
+   "t": "Melee",
+   "d": "On Melee Hit: 15% chance to apply 7 random Status Effects as long as Combo Count is less than 5x."
+  },
+  {
    "n": "Melee Vortex",
    "t": "Melee",
    "d": "Kill an enemy affected by Magnetic Status for a 45% chance to pull in enemies within 18m radius"
@@ -22657,6 +22701,11 @@
    "n": "Primary Crux",
    "t": "Primary",
    "d": "On Weak Point Hit: Gain +30% Status Chance and +6% Ammo Efficiency for 10s. Stacks up to 10x."
+  },
+  {
+   "n": "Primary Darkshot",
+   "t": "Primary",
+   "d": "On Player Invisible upon damaging Overguard: +300% Critical Chance for 24 seconds."
   },
   {
    "n": "Primary Deadhead",
@@ -22707,6 +22756,11 @@
    "n": "Secondary Cryogenic",
    "t": "Secondary",
    "d": "On Puncture: Apply 3 Cold stacks on targets within 15m."
+  },
+  {
+   "n": "Secondary Dauntless",
+   "t": "Secondary",
+   "d": "Consume 18 Overguard per hit to increase weapon's base damage by 200% of consumed Overguard."
   },
   {
    "n": "Secondary Deadhead",
@@ -22762,6 +22816,16 @@
    "n": "Secondary Surge",
    "t": "Secondary",
    "d": "On Ability Cast: Next shot gains a Damage Multiplier for every 200 current Energy, up to x8."
+  },
+  {
+   "n": "Secondary Targe",
+   "t": "Secondary",
+   "d": "On Shield Break: For 3s, Weak Point kills restore +48% of max Shields."
+  },
+  {
+   "n": "Shotgun Chipflip",
+   "t": "Shotgun",
+   "d": "Weak Point hits with 3 pellets: +150% Critical Hit Chance for 5s.\nNon-Weak Point hits with 3 pellets: +150% Critical Hit Damage for 5s."
   },
   {
    "n": "Shotgun Vendetta",

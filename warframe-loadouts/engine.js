@@ -9,7 +9,7 @@
      ceil rule. Official mods guide only says "rounded up" for the 50% match discount.
    - Aura and stance bonus: matching doubles it; mismatched gives 80% rounded down (Aura page); no polarity gives it as listed.
    - Universal (Omni / Aura Forma) slot matches every polarity except Umbra; an Umbra mod there is neutral (Omni Forma page).
-   - Umbra polarity comes only from Umbra Forma, on Warframes and melee only, and not straight onto aura or exilus (Umbra Forma page).
+   - Umbra polarity comes only from Umbra Forma, on Warframes, Secondary weapons (since Update 45) and melee, and not straight onto aura or exilus (Umbra Forma page; Update 45 notes).
    - Capacity is the item rank, doubled by an Orokin Reactor or Catalyst (Orokin Reactor page). Max frame capacity 78 (60 + Steel Charge 9 x 2).
    - Kuva, Tenet, Coda and Paracesis: each Forma adds 2 ranks, up to 40 at 5 Forma. Capacity with a Catalyst is
      2 x min(40, 30 + 2 x Forma). Those Forma count in the total (Mastery Rank and Weapons wiki, Overleveling).
@@ -125,7 +125,7 @@
   // between aura, exilus and normal slots once the item has been polarized at least once (Arsenal page, Swap Polarity).
   function optimize(cfg, innate, modsByName, opts) {
     opts = opts || {};
-    const allowUmbra = cfg.kind === "warframe" || cfg.kind === "melee";
+    const allowUmbra = cfg.kind === "warframe" || cfg.kind === "melee" || cfg.kind === "secondary"; // Update 45: Umbra Forma now allowed on Secondary weapons
     const maxRank = opts.maxRank || cfg.maxRank || 30;
     const over = maxRank > 30;
     const capAt = (formaCount) => {
@@ -221,6 +221,39 @@
         }
       }
     });
+    // Zero-Forma check. The DP above keeps one path per polarity-count state, so it can drop the 0 Forma layout when a
+    // layout that needs a swap (swaps need a Forma first) scores higher. Second pass of the same DP with aura and exilus
+    // held at their innate polarity and the normal slots limited to the innate polarities, so mods can be moved between
+    // the normal slots but nothing is polarized or swapped.
+    {
+      let z = new Map();
+      z.set(types.map(() => 0).join(","), { v: 0, path: [] });
+      positions.forEach((pos) => {
+        const next = new Map();
+        const choices = pos.isTop || pos.isEx ? [pos.innate || ""] : innateTypes;
+        z.forEach((st, key) => {
+          const counts = key.split(",").map(Number);
+          choices.forEach((p) => {
+            const c = counts.slice(); c[idx[p]] += 1;
+            const k = c.join(",");
+            const v = st.v + valueAt(pos, p);
+            const prev = next.get(k);
+            if (!prev || v > prev.v) next.set(k, { v, path: st.path.concat(p) });
+          });
+        });
+        z = next;
+      });
+      const sv0 = stancePlan ? stancePlan.keep : 0;
+      const base0 = capAt(0);
+      z.forEach((st, key) => {
+        const counts = key.split(",").map(Number);
+        if (!types.every((t, i) => counts[i] === (innateCount[t === "" ? "_" : t] || 0))) return;
+        const rem0 = base0 + st.v + sv0;
+        if (rem0 >= 0 && (!best || best.total > 0 || rem0 > best.remaining)) {
+          best = { total: 0, regular: 0, umbra: 0, stanceForma: 0, spareForma: 0, remaining: rem0, path: st.path, base: base0, stanceBonus: sv0 };
+        }
+      });
+    }
     if (!best) {
       // Even every slot matched does not fit: report best possible
       return { fits: false, reason: "Does not fit even with every slot matched. Drop or swap a mod." };

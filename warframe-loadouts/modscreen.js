@@ -420,7 +420,7 @@
       else if (key[0] === "h") body = `<p class="muted">Archon Shard slots have no polarity and use no capacity.</p>`;
       else {
         const isTop = key === "top"; const isEx = key === "exilus";
-        const umbraOk = (k === "warframe" || k === "melee") && !isTop && !isEx;
+        const umbraOk = (k === "warframe" || k === "melee" || k === "secondary") && !isTop && !isEx;
         const stanceLocked = isTop && k === "melee" && isExalted();
         const opts = ["V", "D", "-", "=", "R", "Y"].concat(umbraOk ? ["U"] : []).concat(["*"]);
         const inn = innatePol(key);
