@@ -10396,9 +10396,9 @@
   }
  ],
  "allRound": {
-  "status": "Team-reviewed",
-  "pendingMessage": "Team-reviewed",
-  "summary": "A Uriel loadout is listed here. It is Team-reviewed. Open the card for the full loadout, including the primary swap, vehicles, and Operator.",
+  "status": "Not yet team-reviewed",
+  "pendingMessage": "Not yet team-reviewed",
+  "summary": "A Uriel loadout is listed here. It is not yet team-reviewed. Open the card for the full loadout, including the primary swap, vehicles, and Operator.",
   "coversWell": [
    "Steel Path",
    "Survival",
@@ -10408,10 +10408,10 @@
   ],
   "needsDedicated": [],
   "build": {
-   "status": "Team-reviewed",
-   "pendingMessage": "Team-reviewed",
+   "status": "Not yet team-reviewed",
+   "pendingMessage": "Not yet team-reviewed",
    "held": false,
-   "role": "One Uriel setup for general Steel Path and similar content. Phenmor is the default primary; Acceltra Prime is the boss, Archon, and large-pack swap. Team-reviewed.",
+   "role": "One Uriel setup for general Steel Path and similar content. Phenmor is the default primary; Acceltra Prime is the boss, Archon, and large-pack swap. Not yet team-reviewed.",
    "alsoFits": [
     "Steel Path",
     "Survival",
@@ -10438,21 +10438,21 @@
     "name": "Uriel",
     "aura": "Growing Power",
     "mods": [
-     "Umbral Intensify",
-     "Umbral Vitality",
-     "Umbral Fiber",
-     "Transient Fortitude",
-     "Primed Continuity",
+     "Infernum",
      "Primed Flow",
-     "Adaptation",
-     "Rolling Guard"
+     "Equilibrium",
+     "Stretch",
+     "Archon Vitality",
+     "Blind Rage",
+     "Archon Intensify",
+     "Primed Continuity"
     ],
-    "exilus": "Power Drift",
+    "exilus": "Primed Sure Footed",
     "arcanes": [
-     "Arcane Circumvent",
-     "Arcane Energize"
+     "Arcane Camisado",
+     "Arcane Hot Shot"
     ],
-    "helminth": "Nourish over Infernalis. Catenach remains on default, unmodded values.",
+    "helminth": null,
     "shards": [
      {
       "color": "Crimson",
@@ -10465,59 +10465,59 @@
       "bonus": "ability_strength"
      },
      {
+      "color": "Amber",
+      "tau": true,
+      "bonus": "casting_speed"
+     },
+     {
+      "color": "Amber",
+      "tau": true,
+      "bonus": "casting_speed"
+     },
+     {
       "color": "Crimson",
       "tau": true,
-      "bonus": "ability_strength"
-     },
-     {
-      "color": "Azure",
-      "tau": true,
-      "bonus": "max_health"
-     },
-     {
-      "color": "Azure",
-      "tau": true,
-      "bonus": "armor"
+      "bonus": "ability_duration"
      }
     ],
-    "forma": "5 Forma (3 Umbra)",
-    "capacity": "73 of 74",
+    "forma": "5 Forma",
+    "capacity": "71 of 74",
     "formaPlan": {
      "total": 5,
-     "regular": 2,
-     "umbra": 3,
+     "regular": 5,
+     "umbra": 0,
      "stance": 0,
-     "remaining": 1,
-     "used": 73,
+     "remaining": 3,
+     "used": 71,
      "capacity": 74,
      "rank": 30,
      "steps": [
       {
-       "key": "s0",
-       "mod": "Umbral Intensify",
-       "pol": "U",
-       "umbra": true
+       "key": "exilus",
+       "mod": "Primed Sure Footed",
+       "pol": "D",
+       "umbra": false
       },
       {
        "key": "s1",
-       "mod": "Umbral Vitality",
-       "pol": "U",
-       "umbra": true
+       "mod": "Primed Flow",
+       "pol": "-",
+       "umbra": false
       },
       {
-       "key": "s2",
-       "mod": "Umbral Fiber",
-       "pol": "U",
-       "umbra": true
-      },
-      {
-       "key": "s3",
-       "mod": "Transient Fortitude",
+       "key": "s5",
+       "mod": "Blind Rage",
        "pol": "V",
        "umbra": false
       },
       {
-       "key": "s4",
+       "key": "s6",
+       "mod": "Archon Intensify",
+       "pol": "V",
+       "umbra": false
+      },
+      {
+       "key": "s7",
        "mod": "Primed Continuity",
        "pol": "V",
        "umbra": false
@@ -10533,65 +10533,65 @@
       },
       {
        "key": "exilus",
-       "mod": "Power Drift",
+       "mod": "Primed Sure Footed",
+       "pol": "D",
+       "forma": true,
+       "rel": "match"
+      },
+      {
+       "key": "s0",
+       "mod": "Infernum",
        "pol": "",
        "forma": false,
        "rel": "none"
       },
       {
-       "key": "s0",
-       "mod": "Umbral Intensify",
-       "pol": "U",
-       "forma": true,
-       "rel": "match"
-      },
-      {
        "key": "s1",
-       "mod": "Umbral Vitality",
-       "pol": "U",
+       "mod": "Primed Flow",
+       "pol": "-",
        "forma": true,
        "rel": "match"
       },
       {
        "key": "s2",
-       "mod": "Umbral Fiber",
-       "pol": "U",
-       "forma": true,
-       "rel": "match"
-      },
-      {
-       "key": "s3",
-       "mod": "Transient Fortitude",
-       "pol": "V",
-       "forma": true,
-       "rel": "match"
-      },
-      {
-       "key": "s4",
-       "mod": "Primed Continuity",
-       "pol": "V",
-       "forma": true,
-       "rel": "match"
-      },
-      {
-       "key": "s5",
-       "mod": "Primed Flow",
+       "mod": "Equilibrium",
        "pol": "-",
        "forma": false,
        "rel": "match"
       },
       {
-       "key": "s6",
-       "mod": "Adaptation",
+       "key": "s3",
+       "mod": "Stretch",
        "pol": "",
        "forma": false,
        "rel": "none"
       },
       {
-       "key": "s7",
-       "mod": "Rolling Guard",
+       "key": "s4",
+       "mod": "Archon Vitality",
        "pol": "D",
        "forma": false,
+       "rel": "match"
+      },
+      {
+       "key": "s5",
+       "mod": "Blind Rage",
+       "pol": "V",
+       "forma": true,
+       "rel": "match"
+      },
+      {
+       "key": "s6",
+       "mod": "Archon Intensify",
+       "pol": "V",
+       "forma": true,
+       "rel": "match"
+      },
+      {
+       "key": "s7",
+       "mod": "Primed Continuity",
+       "pol": "V",
+       "forma": true,
        "rel": "match"
       }
      ]
@@ -11232,19 +11232,19 @@
      "arcane": "Zid-An Asheir"
     }
    },
-   "extra": "Uriel is 5 Forma, 73 of 74, with 292% Ability Strength before Growing Power (317% while the aura is up). Energy can run short at the cap. Companion, Archwing, Necramech, and K-Drive Forma totals are from the write-up because those items are not in the app catalog; read the Arsenal bar.",
+   "extra": "Uriel is 5 Forma, 71 of 74, with 259% Ability Strength before Growing Power (284% while the aura is up). The rotation runs at 45% Efficiency, paid by Equilibrium's orb conversion; in sparse spawns it can stall between casts. Companion, Archwing, Necramech, and K-Drive Forma totals are from the write-up because those items are not in the app catalog; read the Arsenal bar.",
    "why": [
-    "Arcane Circumvent and Arcane Energize are the survival and energy pair. Ability Strength is 292% before Growing Power (317% while the aura is up).",
-    "Helminth is Nourish over Infernalis. Demonium stays. Catenach remains, but it uses default unmodded values once Infernalis is replaced.",
+    "Arcane Camisado and Arcane Hot Shot are the arcane pair: Camisado raises Ability Strength on the next cast after the summoned demons attack, and Hot Shot pays weapon Critical Chance for Heat status the kit's abilities inflict. Ability Strength is 259% before Growing Power (284% while the aura is up).",
+    "No Helminth subsume. Infernalis stays, and Infernum's fireballs are the engine: they charge Brimstone and spend it on snapshot fields under Demonium's vulnerability.",
     "Phenmor Incarnon is the default primary. Acceltra Prime, riven-free with Hammer Shot, is the swap for bosses, Archon Hunts, and large packs.",
     "For Netracells, leave demons unsummoned and use Phenmor.",
     "Keep Laetum untransformed as the default at the cap.",
-    "Shards are three Tauforged Crimson Ability Strength, one Tauforged Azure Health, and one Tauforged Azure Armor.",
-    "This kit is Team-reviewed."
+    "Shards are two Tauforged Crimson Ability Strength, two Tauforged Amber Casting Speed, and one Tauforged Crimson Ability Duration.",
+    "This kit is not yet team-reviewed."
    ],
    "confidence": "Checked against the wiki and published patch notes.",
-   "test": "In the Arsenal, confirm capacity on each item after polarizing, including the companion, Archwing, Necramech, and K-Drive. Try a Steel Path mission at the cap and watch energy at 292% Ability Strength before Growing Power; it can run short. Any damage comfort bands for this kit are theoretical estimates only, so treat them as rough theory until you try the kit in-game.",
-   "whyLastBullet": "This kit is Team-reviewed."
+   "test": "In the Arsenal, confirm capacity on each item after polarizing, including the companion, Archwing, Necramech, and K-Drive. Try a Steel Path mission at the cap and watch energy at 259% Ability Strength before Growing Power; the 45% Efficiency rotation leans on Equilibrium orb conversion and can stall in sparse spawns. Any damage comfort bands for this kit are theoretical estimates only, so treat them as rough theory until you try the kit in-game.",
+   "whyLastBullet": "This kit is not yet team-reviewed."
   }
  },
  "weekly": {
@@ -13904,64 +13904,64 @@
   {
    "id": "uriel-1202-uriel",
    "date": "2026-12-02",
-   "title": "Uriel (Nourish over Infernalis)",
+   "title": "Uriel (Best All-Round)",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Uriel",
    "top": "Growing Power",
-   "exilus": "Power Drift",
+   "exilus": "Primed Sure Footed",
    "mods": [
-    "Umbral Intensify",
-    "Umbral Vitality",
-    "Umbral Fiber",
-    "Transient Fortitude",
-    "Primed Continuity",
+    "Infernum",
     "Primed Flow",
-    "Adaptation",
-    "Rolling Guard"
+    "Equilibrium",
+    "Stretch",
+    "Archon Vitality",
+    "Blind Rage",
+    "Archon Intensify",
+    "Primed Continuity"
    ],
    "arcanes": [
-    "Arcane Circumvent",
-    "Arcane Energize"
+    "Arcane Camisado",
+    "Arcane Hot Shot"
    ],
-   "helminth": "Nourish over Infernalis. Catenach remains on default, unmodded values.",
-   "claimed": "73/74, 5 Forma (2 regular + 3 Umbra)",
+   "helminth": null,
+   "claimed": "71/74, 5 Forma",
    "source": "Uriel loadout, Dec 2 2026",
-   "status": "Team-reviewed",
+   "status": "Not yet team-reviewed",
    "forma": {
     "total": 5,
-    "regular": 2,
-    "umbra": 3,
+    "regular": 5,
+    "umbra": 0,
     "stance": 0,
-    "remaining": 1,
+    "remaining": 3,
     "capacity": 60,
     "steps": [
      {
-      "key": "s0",
-      "mod": "Umbral Intensify",
-      "pol": "U",
-      "umbra": true
+      "key": "exilus",
+      "mod": "Primed Sure Footed",
+      "pol": "D",
+      "umbra": false
      },
      {
       "key": "s1",
-      "mod": "Umbral Vitality",
-      "pol": "U",
-      "umbra": true
+      "mod": "Primed Flow",
+      "pol": "-",
+      "umbra": false
      },
      {
-      "key": "s2",
-      "mod": "Umbral Fiber",
-      "pol": "U",
-      "umbra": true
-     },
-     {
-      "key": "s3",
-      "mod": "Transient Fortitude",
+      "key": "s5",
+      "mod": "Blind Rage",
       "pol": "V",
       "umbra": false
      },
      {
-      "key": "s4",
+      "key": "s6",
+      "mod": "Archon Intensify",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s7",
       "mod": "Primed Continuity",
       "pol": "V",
       "umbra": false
@@ -13977,65 +13977,65 @@
      },
      {
       "key": "exilus",
-      "mod": "Power Drift",
+      "mod": "Primed Sure Footed",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s0",
+      "mod": "Infernum",
       "pol": "",
       "forma": false,
       "rel": "none"
      },
      {
-      "key": "s0",
-      "mod": "Umbral Intensify",
-      "pol": "U",
-      "forma": true,
-      "rel": "match"
-     },
-     {
       "key": "s1",
-      "mod": "Umbral Vitality",
-      "pol": "U",
+      "mod": "Primed Flow",
+      "pol": "-",
       "forma": true,
       "rel": "match"
      },
      {
       "key": "s2",
-      "mod": "Umbral Fiber",
-      "pol": "U",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s3",
-      "mod": "Transient Fortitude",
-      "pol": "V",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s4",
-      "mod": "Primed Continuity",
-      "pol": "V",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s5",
-      "mod": "Primed Flow",
+      "mod": "Equilibrium",
       "pol": "-",
       "forma": false,
       "rel": "match"
      },
      {
-      "key": "s6",
-      "mod": "Adaptation",
+      "key": "s3",
+      "mod": "Stretch",
       "pol": "",
       "forma": false,
       "rel": "none"
      },
      {
-      "key": "s7",
-      "mod": "Rolling Guard",
+      "key": "s4",
+      "mod": "Archon Vitality",
       "pol": "D",
       "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Blind Rage",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s6",
+      "mod": "Archon Intensify",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s7",
+      "mod": "Primed Continuity",
+      "pol": "V",
+      "forma": true,
       "rel": "match"
      }
     ]
@@ -14052,19 +14052,19 @@
      "bonus": "ability_strength"
     },
     {
+     "color": "Amber",
+     "tau": true,
+     "bonus": "casting_speed"
+    },
+    {
+     "color": "Amber",
+     "tau": true,
+     "bonus": "casting_speed"
+    },
+    {
      "color": "Crimson",
      "tau": true,
-     "bonus": "ability_strength"
-    },
-    {
-     "color": "Azure",
-     "tau": true,
-     "bonus": "max_health"
-    },
-    {
-     "color": "Azure",
-     "tau": true,
-     "bonus": "armor"
+     "bonus": "ability_duration"
     }
    ],
    "alsoFits": [
@@ -45037,15 +45037,15 @@
    "kind": "warframe",
    "item": "Uriel",
    "top": "Growing Power",
-   "exilus": "Power Drift",
+   "exilus": "Primed Sure Footed",
    "mods": [
     "Infernum",
     "Primed Flow",
     "Equilibrium",
-    "Archon Stretch",
+    "Stretch",
     "Archon Vitality",
     "Blind Rage",
-    "Transient Fortitude",
+    "Archon Intensify",
     "Primed Continuity"
    ],
    "arcanes": [
@@ -45065,13 +45065,13 @@
     "capacity": 60,
     "steps": [
      {
-      "slot": "s1",
-      "mod": "Primed Flow",
-      "pol": "-"
+      "slot": "exilus",
+      "mod": "Primed Sure Footed",
+      "pol": "D"
      },
      {
-      "slot": "s2",
-      "mod": "Equilibrium",
+      "slot": "s1",
+      "mod": "Primed Flow",
       "pol": "-"
      },
      {
@@ -45081,7 +45081,7 @@
      },
      {
       "slot": "s6",
-      "mod": "Transient Fortitude",
+      "mod": "Archon Intensify",
       "pol": "V"
      },
      {
@@ -45100,10 +45100,10 @@
      },
      {
       "key": "exilus",
-      "mod": "Power Drift",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
+      "mod": "Primed Sure Footed",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
      },
      {
       "key": "s0",
@@ -45123,15 +45123,15 @@
       "key": "s2",
       "mod": "Equilibrium",
       "pol": "-",
-      "forma": true,
+      "forma": false,
       "rel": "match"
      },
      {
       "key": "s3",
-      "mod": "Archon Stretch",
-      "pol": "-",
+      "mod": "Stretch",
+      "pol": "",
       "forma": false,
-      "rel": "match"
+      "rel": "none"
      },
      {
       "key": "s4",
@@ -45149,7 +45149,7 @@
      },
      {
       "key": "s6",
-      "mod": "Transient Fortitude",
+      "mod": "Archon Intensify",
       "pol": "V",
       "forma": true,
       "rel": "match"
