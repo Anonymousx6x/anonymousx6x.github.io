@@ -45163,6 +45163,33 @@
      }
     ]
    },
+   "shards": [
+    {
+     "color": "Crimson",
+     "tau": true,
+     "bonus": "ability_strength"
+    },
+    {
+     "color": "Crimson",
+     "tau": true,
+     "bonus": "ability_strength"
+    },
+    {
+     "color": "Amber",
+     "tau": true,
+     "bonus": "casting_speed"
+    },
+    {
+     "color": "Amber",
+     "tau": true,
+     "bonus": "casting_speed"
+    },
+    {
+     "color": "Crimson",
+     "tau": true,
+     "bonus": "ability_duration"
+    }
+   ],
    "alsoFits": [
     "Steel Path",
     "Survival",
