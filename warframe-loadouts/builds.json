@@ -109712,6 +109712,725 @@
     "Void Armageddon",
     "Mirror Defense"
    ]
+  },
+  {
+   "id": "qb-2026-12-21-ripkas-forma-0",
+   "date": "2026-12-21",
+   "title": "Ripkas 0 Forma Build",
+   "activity": "Steel Path",
+   "kind": "melee",
+   "item": "Ripkas",
+   "top": "Four Riders",
+   "exilus": "Discipline's Merit",
+   "mods": [
+    "Condition Overload",
+    "Berserker Fury",
+    "Jagged Edge",
+    "Drifting Contact",
+    "Voltaic Strike",
+    "Gladiator Might",
+    "Magnetic Rush",
+    "Amalgam Ripkas True Steel"
+   ],
+   "arcanes": [
+    "Melee Exposure"
+   ],
+   "helminth": null,
+   "claimed": "70/70, 0 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 0,
+   "forma": {
+    "total": 0,
+    "regular": 0,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 0,
+    "capacity": 70,
+    "steps": [],
+    "plan": [
+     {
+      "key": "top",
+      "mod": "Four Riders",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "exilus",
+      "mod": "Discipline's Merit",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Condition Overload",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Berserker Fury",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "Jagged Edge",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Drifting Contact",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Voltaic Strike",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Gladiator Might",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Magnetic Rush",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "Amalgam Ripkas True Steel",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ]
+  },
+  {
+   "id": "qb-2026-12-21-ripkas-budget",
+   "date": "2026-12-21",
+   "title": "Ripkas Budget Build",
+   "activity": "Steel Path",
+   "kind": "melee",
+   "item": "Ripkas",
+   "top": "Four Riders",
+   "exilus": "Discipline's Merit",
+   "mods": [
+    "Condition Overload",
+    "Blood Rush",
+    "Organ Shatter",
+    "Berserker Fury",
+    "Drifting Contact",
+    "Voltaic Strike",
+    "Magnetic Rush",
+    "Amalgam Ripkas True Steel"
+   ],
+   "arcanes": [
+    "Melee Exposure"
+   ],
+   "helminth": null,
+   "claimed": "70/70, 1 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 1,
+   "forma": {
+    "total": 1,
+    "regular": 1,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 0,
+    "capacity": 70,
+    "steps": [
+     {
+      "key": "s1",
+      "mod": "Blood Rush",
+      "pol": "V",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "top",
+      "mod": "Four Riders",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "exilus",
+      "mod": "Discipline's Merit",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Condition Overload",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Blood Rush",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Organ Shatter",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Berserker Fury",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Drifting Contact",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Voltaic Strike",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Magnetic Rush",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "Amalgam Ripkas True Steel",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ]
+  },
+  {
+   "id": "qb-2026-12-21-ripkas-forma-2",
+   "date": "2026-12-21",
+   "title": "Ripkas 2 Forma Build",
+   "activity": "Steel Path",
+   "kind": "melee",
+   "item": "Ripkas",
+   "top": "Four Riders",
+   "exilus": "Discipline's Merit",
+   "mods": [
+    "Condition Overload",
+    "Blood Rush",
+    "Organ Shatter",
+    "Berserker Fury",
+    "Voltaic Strike",
+    "Gladiator Might",
+    "Magnetic Rush",
+    "Amalgam Ripkas True Steel"
+   ],
+   "arcanes": [
+    "Melee Exposure"
+   ],
+   "helminth": null,
+   "claimed": "69/70, 2 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 2,
+   "forma": {
+    "total": 2,
+    "regular": 2,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 1,
+    "capacity": 70,
+    "steps": [
+     {
+      "key": "s1",
+      "mod": "Blood Rush",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s7",
+      "mod": "Amalgam Ripkas True Steel",
+      "pol": "V",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "top",
+      "mod": "Four Riders",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "exilus",
+      "mod": "Discipline's Merit",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Condition Overload",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Blood Rush",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Organ Shatter",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Berserker Fury",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Voltaic Strike",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Gladiator Might",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Magnetic Rush",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "Amalgam Ripkas True Steel",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ]
+  },
+  {
+   "id": "qb-2026-12-21-ripkas-forma-3",
+   "date": "2026-12-21",
+   "title": "Ripkas 3 Forma Build",
+   "activity": "Steel Path",
+   "kind": "melee",
+   "item": "Ripkas",
+   "top": "Four Riders",
+   "exilus": "Discipline's Merit",
+   "mods": [
+    "Condition Overload",
+    "Blood Rush",
+    "Organ Shatter",
+    "Berserker Fury",
+    "Primed Fever Strike",
+    "Gladiator Might",
+    "Magnetic Rush",
+    "Amalgam Ripkas True Steel"
+   ],
+   "arcanes": [
+    "Melee Exposure"
+   ],
+   "helminth": null,
+   "claimed": "70/70, 3 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 3,
+   "forma": {
+    "total": 3,
+    "regular": 3,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 0,
+    "capacity": 70,
+    "steps": [
+     {
+      "key": "s1",
+      "mod": "Blood Rush",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Fever Strike",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s7",
+      "mod": "Amalgam Ripkas True Steel",
+      "pol": "V",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "top",
+      "mod": "Four Riders",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "exilus",
+      "mod": "Discipline's Merit",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Condition Overload",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Blood Rush",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Organ Shatter",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Berserker Fury",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Fever Strike",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Gladiator Might",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Magnetic Rush",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "Amalgam Ripkas True Steel",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ]
+  },
+  {
+   "id": "qb-2026-12-21-ripkas-god",
+   "date": "2026-12-21",
+   "title": "Ripkas God Build",
+   "activity": "Steel Path",
+   "kind": "melee",
+   "item": "Ripkas",
+   "top": "Four Riders",
+   "exilus": "Discipline's Merit",
+   "mods": [
+    "Primed Pressure Point",
+    "Condition Overload",
+    "Blood Rush",
+    "Weeping Wounds",
+    "Organ Shatter",
+    "Carnis Mandible",
+    "Berserker Fury",
+    "Amalgam Ripkas True Steel"
+   ],
+   "arcanes": [
+    "Melee Exposure"
+   ],
+   "helminth": null,
+   "claimed": "67/70, 4 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 4,
+   "forma": {
+    "total": 4,
+    "regular": 4,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 3,
+    "capacity": 70,
+    "steps": [
+     {
+      "key": "s0",
+      "mod": "Primed Pressure Point",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s2",
+      "mod": "Blood Rush",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s5",
+      "mod": "Carnis Mandible",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s7",
+      "mod": "Amalgam Ripkas True Steel",
+      "pol": "V",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "top",
+      "mod": "Four Riders",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "exilus",
+      "mod": "Discipline's Merit",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Primed Pressure Point",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Condition Overload",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Blood Rush",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Weeping Wounds",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Organ Shatter",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Carnis Mandible",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s6",
+      "mod": "Berserker Fury",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "Amalgam Ripkas True Steel",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ]
   }
  ]
 }
