@@ -2,7 +2,7 @@
  "meta": {
   "title": "Warframe Loadouts",
   "patch": "Hotfix 45.0.4",
-  "updated": "2026-12-16",
+  "updated": "2026-12-21",
   "status": "Not yet team-reviewed",
   "disclaimer": "Fan-made, not affiliated with or endorsed by Digital Extremes Ltd. Warframe is a registered trademark of Digital Extremes Ltd. All related names, characters, and game content are copyright Digital Extremes Ltd.",
   "notes": "Edit this file to fill builds. Leave status as pending until a loadout is agreed. Do not add personal account data or unique weapon rolls.",
@@ -100457,10 +100457,2627 @@
    "writeup": "qb-2026-12-14-eso-god"
   },
   {
-   "id": "qb-2026-12-14-eso-phenmor-forma-0",
-   "date": "2026-12-14",
-   "title": "Phenmor Incarnon 0 Forma Build (Elite Sanctuary Onslaught)",
-   "activity": "Elite Sanctuary Onslaught",
+   "id": "qb-2026-12-21-burston-prime-forma-0",
+   "date": "2026-12-21",
+   "title": "Burston Prime 0 Forma Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Burston Prime",
+   "top": null,
+   "exilus": "Vigilante Supplies",
+   "mods": [
+    "Serration",
+    "Point Strike",
+    "Vital Sense",
+    "Hammer Shot",
+    "Rime Rounds",
+    "Malignant Force"
+   ],
+   "arcanes": [
+    "Primary Deadhead"
+   ],
+   "helminth": null,
+   "claimed": "56/60, 0 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Team-reviewed",
+   "ladder": 0,
+   "forma": {
+    "total": 0,
+    "regular": 0,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 4,
+    "capacity": 60,
+    "steps": [],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Vigilante Supplies",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s0",
+      "mod": "Serration",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Point Strike",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Vital Sense",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Hammer Shot",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Rime Rounds",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "Malignant Force",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ],
+   "incarnon": "II Fortress Salvo, III Kinetic Battle, IV Absolute Valor"
+  },
+  {
+   "id": "qb-2026-12-21-burston-prime-budget",
+   "date": "2026-12-21",
+   "title": "Burston Prime Budget Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Burston Prime",
+   "top": null,
+   "exilus": "Vigilante Supplies",
+   "mods": [
+    "Serration",
+    "Point Strike",
+    "Vigilante Armaments",
+    "Vital Sense",
+    "Hammer Shot",
+    "Rime Rounds",
+    "Malignant Force"
+   ],
+   "arcanes": [
+    "Primary Deadhead"
+   ],
+   "helminth": null,
+   "claimed": "58/60, 1 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Team-reviewed",
+   "ladder": 1,
+   "forma": {
+    "total": 1,
+    "regular": 1,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 2,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s0",
+      "mod": "Serration",
+      "pol": "V",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Vigilante Supplies",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s0",
+      "mod": "Serration",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Point Strike",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Vigilante Armaments",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Vital Sense",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Hammer Shot",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Rime Rounds",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "Malignant Force",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ],
+   "incarnon": "II Fortress Salvo, III Kinetic Battle, IV Absolute Valor"
+  },
+  {
+   "id": "qb-2026-12-21-burston-prime-forma-2",
+   "date": "2026-12-21",
+   "title": "Burston Prime 2 Forma Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Burston Prime",
+   "top": null,
+   "exilus": "Vigilante Supplies",
+   "mods": [
+    "Serration",
+    "Point Strike",
+    "Vigilante Armaments",
+    "Vital Sense",
+    "Hammer Shot",
+    "Primed Cryo Rounds",
+    "Malignant Force"
+   ],
+   "arcanes": [
+    "Primary Deadhead"
+   ],
+   "helminth": null,
+   "claimed": "59/60, 2 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Team-reviewed",
+   "ladder": 2,
+   "forma": {
+    "total": 2,
+    "regular": 2,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 1,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s0",
+      "mod": "Serration",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s6",
+      "mod": "Primed Cryo Rounds",
+      "pol": "D",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Vigilante Supplies",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s0",
+      "mod": "Serration",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Point Strike",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Vigilante Armaments",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Vital Sense",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Hammer Shot",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Primed Cryo Rounds",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s7",
+      "mod": "Malignant Force",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ],
+   "incarnon": "II Fortress Salvo, III Kinetic Battle, IV Absolute Valor"
+  },
+  {
+   "id": "qb-2026-12-21-burston-prime-forma-3",
+   "date": "2026-12-21",
+   "title": "Burston Prime 3 Forma Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Burston Prime",
+   "top": null,
+   "exilus": "Vigilante Supplies",
+   "mods": [
+    "Vital Sense",
+    "Primary Acuity",
+    "Galvanized Scope",
+    "Serration",
+    "Hammer Shot",
+    "Primed Cryo Rounds",
+    "Malignant Force"
+   ],
+   "arcanes": [
+    "Primary Deadhead"
+   ],
+   "helminth": null,
+   "claimed": "59/60, 3 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Team-reviewed",
+   "ladder": 3,
+   "forma": {
+    "total": 3,
+    "regular": 3,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 1,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s1",
+      "mod": "Primary Acuity",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s2",
+      "mod": "Galvanized Scope",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s6",
+      "mod": "Primed Cryo Rounds",
+      "pol": "D",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Vigilante Supplies",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s0",
+      "mod": "Vital Sense",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Primary Acuity",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Galvanized Scope",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Serration",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Hammer Shot",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Primed Cryo Rounds",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s7",
+      "mod": "Malignant Force",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ],
+   "incarnon": "II Fortress Salvo, III Kinetic Battle, IV Absolute Valor"
+  },
+  {
+   "id": "qb-2026-12-21-burston-prime-forma-4",
+   "date": "2026-12-21",
+   "title": "Burston Prime 4 Forma Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Burston Prime",
+   "top": null,
+   "exilus": "Vigilante Supplies",
+   "mods": [
+    "Rime Rounds",
+    "Primary Acuity",
+    "Galvanized Scope",
+    "Critical Delay",
+    "Vital Sense",
+    "Hammer Shot",
+    "Primed Cryo Rounds",
+    "Malignant Force"
+   ],
+   "arcanes": [
+    "Primary Deadhead"
+   ],
+   "helminth": null,
+   "claimed": "60/60, 4 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Team-reviewed",
+   "ladder": 4,
+   "forma": {
+    "total": 4,
+    "regular": 4,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 0,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s1",
+      "mod": "Primary Acuity",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s2",
+      "mod": "Galvanized Scope",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s3",
+      "mod": "Critical Delay",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s6",
+      "mod": "Primed Cryo Rounds",
+      "pol": "D",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Vigilante Supplies",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s0",
+      "mod": "Rime Rounds",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Primary Acuity",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Galvanized Scope",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Critical Delay",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Vital Sense",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Hammer Shot",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Primed Cryo Rounds",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s7",
+      "mod": "Malignant Force",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ],
+   "incarnon": "II Fortress Salvo, III Kinetic Battle, IV Absolute Valor"
+  },
+  {
+   "id": "qb-2026-12-21-burston-prime-god",
+   "date": "2026-12-21",
+   "title": "Burston Prime God Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Burston Prime",
+   "top": null,
+   "exilus": "Vigilante Supplies",
+   "mods": [
+    "Serration",
+    "Primary Acuity",
+    "Galvanized Scope",
+    "Rime Rounds",
+    "Vital Sense",
+    "Hammer Shot",
+    "Primed Cryo Rounds",
+    "Malignant Force"
+   ],
+   "arcanes": [
+    "Primary Deadhead"
+   ],
+   "helminth": null,
+   "claimed": "58/60, 5 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Team-reviewed",
+   "ladder": 5,
+   "forma": {
+    "total": 5,
+    "regular": 5,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 2,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s0",
+      "mod": "Serration",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s1",
+      "mod": "Primary Acuity",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s2",
+      "mod": "Galvanized Scope",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s5",
+      "mod": "Hammer Shot",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s6",
+      "mod": "Primed Cryo Rounds",
+      "pol": "D",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Vigilante Supplies",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s0",
+      "mod": "Serration",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Primary Acuity",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Galvanized Scope",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Rime Rounds",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Vital Sense",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Hammer Shot",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s6",
+      "mod": "Primed Cryo Rounds",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s7",
+      "mod": "Malignant Force",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ],
+   "incarnon": "II Fortress Salvo, III Kinetic Battle, IV Absolute Valor"
+  },
+  {
+   "id": "qb-2026-12-21-kuva-nukor-forma-0",
+   "date": "2026-12-21",
+   "title": "Kuva Nukor 0 Forma Build",
+   "activity": "Steel Path",
+   "kind": "secondary",
+   "item": "Kuva Nukor",
+   "top": null,
+   "exilus": "Ruinous Extension",
+   "mods": [
+    "Barrel Diffusion",
+    "Lethal Torrent",
+    "Galvanized Shot",
+    "Deep Freeze",
+    "Pistol Pestilence"
+   ],
+   "arcanes": [
+    "Secondary Enervate"
+   ],
+   "helminth": null,
+   "claimed": "57/60, 0 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Team-reviewed",
+   "ladder": 0,
+   "forma": {
+    "total": 0,
+    "regular": 0,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 3,
+    "capacity": 60,
+    "steps": [],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Ruinous Extension",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Barrel Diffusion",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "Lethal Torrent",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Galvanized Shot",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Deep Freeze",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Pistol Pestilence",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ]
+  },
+  {
+   "id": "qb-2026-12-21-kuva-nukor-budget",
+   "date": "2026-12-21",
+   "title": "Kuva Nukor Budget Build",
+   "activity": "Steel Path",
+   "kind": "secondary",
+   "item": "Kuva Nukor",
+   "top": null,
+   "exilus": "Ruinous Extension",
+   "mods": [
+    "Barrel Diffusion",
+    "Lethal Torrent",
+    "Galvanized Shot",
+    "Frostbite",
+    "Pistol Pestilence",
+    "Scorch",
+    "Primed Target Cracker"
+   ],
+   "arcanes": [
+    "Secondary Enervate"
+   ],
+   "helminth": null,
+   "claimed": "62/64, 1 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Team-reviewed",
+   "ladder": 1,
+   "forma": {
+    "total": 1,
+    "regular": 1,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 2,
+    "capacity": 64,
+    "steps": [
+     {
+      "key": "s7",
+      "mod": "Primed Target Cracker",
+      "pol": "V",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Ruinous Extension",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Barrel Diffusion",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "Lethal Torrent",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Galvanized Shot",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Frostbite",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Pistol Pestilence",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Scorch",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "Primed Target Cracker",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ]
+  },
+  {
+   "id": "qb-2026-12-21-kuva-nukor-forma-2",
+   "date": "2026-12-21",
+   "title": "Kuva Nukor 2 Forma Build",
+   "activity": "Steel Path",
+   "kind": "secondary",
+   "item": "Kuva Nukor",
+   "top": null,
+   "exilus": "Ruinous Extension",
+   "mods": [
+    "Barrel Diffusion",
+    "Lethal Torrent",
+    "Galvanized Shot",
+    "Deep Freeze",
+    "Pistol Pestilence",
+    "Primed Heated Charge",
+    "Primed Target Cracker"
+   ],
+   "arcanes": [
+    "Secondary Enervate"
+   ],
+   "helminth": null,
+   "claimed": "67/68, 2 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Team-reviewed",
+   "ladder": 2,
+   "forma": {
+    "total": 2,
+    "regular": 2,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 1,
+    "capacity": 68,
+    "steps": [
+     {
+      "key": "s7",
+      "mod": "Primed Target Cracker",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s6",
+      "mod": "Primed Heated Charge",
+      "pol": "-",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Ruinous Extension",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Barrel Diffusion",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "Lethal Torrent",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Galvanized Shot",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Deep Freeze",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Pistol Pestilence",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Primed Heated Charge",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s7",
+      "mod": "Primed Target Cracker",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ]
+  },
+  {
+   "id": "qb-2026-12-21-kuva-nukor-forma-3",
+   "date": "2026-12-21",
+   "title": "Kuva Nukor 3 Forma Build",
+   "activity": "Steel Path",
+   "kind": "secondary",
+   "item": "Kuva Nukor",
+   "top": null,
+   "exilus": "Ruinous Extension",
+   "mods": [
+    "Barrel Diffusion",
+    "Hornet Strike",
+    "Lethal Torrent",
+    "Galvanized Shot",
+    "Frostbite",
+    "Pistol Pestilence",
+    "Primed Heated Charge",
+    "Primed Target Cracker"
+   ],
+   "arcanes": [
+    "Secondary Enervate"
+   ],
+   "helminth": null,
+   "claimed": "70/72, 3 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Team-reviewed",
+   "ladder": 3,
+   "forma": {
+    "total": 3,
+    "regular": 3,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 2,
+    "capacity": 72,
+    "steps": [
+     {
+      "key": "s7",
+      "mod": "Primed Target Cracker",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s6",
+      "mod": "Primed Heated Charge",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s1",
+      "mod": "Hornet Strike",
+      "pol": "V",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Ruinous Extension",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Barrel Diffusion",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Hornet Strike",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Lethal Torrent",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Galvanized Shot",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Frostbite",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Pistol Pestilence",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Primed Heated Charge",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s7",
+      "mod": "Primed Target Cracker",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ]
+  },
+  {
+   "id": "qb-2026-12-21-kuva-nukor-god",
+   "date": "2026-12-21",
+   "title": "Kuva Nukor God Build",
+   "activity": "Steel Path",
+   "kind": "secondary",
+   "item": "Kuva Nukor",
+   "top": null,
+   "exilus": "Ruinous Extension",
+   "mods": [
+    "Barrel Diffusion",
+    "Hornet Strike",
+    "Lethal Torrent",
+    "Galvanized Shot",
+    "Deep Freeze",
+    "Pistol Pestilence",
+    "Primed Heated Charge",
+    "Primed Target Cracker"
+   ],
+   "arcanes": [
+    "Secondary Enervate"
+   ],
+   "helminth": null,
+   "claimed": "68/76, 4 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Team-reviewed",
+   "ladder": 4,
+   "forma": {
+    "total": 4,
+    "regular": 4,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 8,
+    "capacity": 76,
+    "steps": [
+     {
+      "key": "s7",
+      "mod": "Primed Target Cracker",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s6",
+      "mod": "Primed Heated Charge",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s1",
+      "mod": "Hornet Strike",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s3",
+      "mod": "Galvanized Shot",
+      "pol": "D",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Ruinous Extension",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Barrel Diffusion",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Hornet Strike",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Lethal Torrent",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Galvanized Shot",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Deep Freeze",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Pistol Pestilence",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Primed Heated Charge",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s7",
+      "mod": "Primed Target Cracker",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ]
+  },
+  {
+   "id": "qb-2026-12-21-dual-ichor-forma-0",
+   "date": "2026-12-21",
+   "title": "Dual Ichor 0 Forma Build",
+   "activity": "Steel Path",
+   "kind": "melee",
+   "item": "Dual Ichor",
+   "top": "Swirling Tiger",
+   "exilus": "Dispatch Overdrive",
+   "mods": [
+    "Condition Overload",
+    "Blood Rush",
+    "Weeping Wounds",
+    "Virulent Scourge (rank 0)",
+    "Vicious Frost (rank 0)",
+    "Shocking Touch",
+    "Drifting Contact"
+   ],
+   "arcanes": [
+    "Melee Influence"
+   ],
+   "helminth": null,
+   "claimed": "69/70, 0 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Team-reviewed",
+   "ladder": 0,
+   "forma": {
+    "total": 0,
+    "regular": 0,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 1,
+    "capacity": 70,
+    "steps": [],
+    "plan": [
+     {
+      "key": "top",
+      "mod": "Swirling Tiger",
+      "pol": "=",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "exilus",
+      "mod": "Dispatch Overdrive",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Condition Overload",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Blood Rush",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "Weeping Wounds",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Virulent Scourge (rank 0)",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Vicious Frost (rank 0)",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Shocking Touch",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "Drifting Contact",
+      "pol": "D",
+      "forma": false,
+      "rel": "match"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ],
+   "incarnon": "Ronin's Rush / Resolute Force / Absolute Valor"
+  },
+  {
+   "id": "qb-2026-12-21-dual-ichor-budget",
+   "date": "2026-12-21",
+   "title": "Dual Ichor Budget Build",
+   "activity": "Steel Path",
+   "kind": "melee",
+   "item": "Dual Ichor",
+   "top": "Swirling Tiger",
+   "exilus": "Dispatch Overdrive",
+   "mods": [
+    "Condition Overload",
+    "Blood Rush",
+    "Weeping Wounds",
+    "Organ Shatter",
+    "Virulent Scourge (rank 0)",
+    "Vicious Frost (rank 0)",
+    "Shocking Touch"
+   ],
+   "arcanes": [
+    "Melee Influence"
+   ],
+   "helminth": null,
+   "claimed": "68/70, 1 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Team-reviewed",
+   "ladder": 1,
+   "forma": {
+    "total": 1,
+    "regular": 1,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 2,
+    "capacity": 70,
+    "steps": [
+     {
+      "key": "s0",
+      "mod": "Condition Overload",
+      "pol": "V",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "top",
+      "mod": "Swirling Tiger",
+      "pol": "=",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "exilus",
+      "mod": "Dispatch Overdrive",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Condition Overload",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Blood Rush",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "Weeping Wounds",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Organ Shatter",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Virulent Scourge (rank 0)",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Vicious Frost (rank 0)",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Shocking Touch",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ],
+   "incarnon": "Ronin's Rush / Resolute Force / Absolute Valor"
+  },
+  {
+   "id": "qb-2026-12-21-dual-ichor-forma-2",
+   "date": "2026-12-21",
+   "title": "Dual Ichor 2 Forma Build",
+   "activity": "Steel Path",
+   "kind": "melee",
+   "item": "Dual Ichor",
+   "top": "Swirling Tiger",
+   "exilus": "Dispatch Overdrive",
+   "mods": [
+    "Condition Overload",
+    "Blood Rush",
+    "Weeping Wounds",
+    "Virulent Scourge (rank 0)",
+    "Vicious Frost (rank 0)",
+    "Shocking Touch",
+    "Galvanized Steel"
+   ],
+   "arcanes": [
+    "Melee Influence"
+   ],
+   "helminth": null,
+   "claimed": "67/70, 2 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Team-reviewed",
+   "ladder": 2,
+   "forma": {
+    "total": 2,
+    "regular": 2,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 3,
+    "capacity": 70,
+    "steps": [
+     {
+      "key": "s0",
+      "mod": "Condition Overload",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s1",
+      "mod": "Blood Rush",
+      "pol": "V",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "top",
+      "mod": "Swirling Tiger",
+      "pol": "=",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "exilus",
+      "mod": "Dispatch Overdrive",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Condition Overload",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Blood Rush",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Weeping Wounds",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Virulent Scourge (rank 0)",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Vicious Frost (rank 0)",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Shocking Touch",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "Galvanized Steel",
+      "pol": "D",
+      "forma": false,
+      "rel": "mismatch"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ],
+   "incarnon": "Ronin's Rush / Resolute Force / Absolute Valor"
+  },
+  {
+   "id": "qb-2026-12-21-dual-ichor-god",
+   "date": "2026-12-21",
+   "title": "Dual Ichor God Build",
+   "activity": "Steel Path",
+   "kind": "melee",
+   "item": "Dual Ichor",
+   "top": "Swirling Tiger",
+   "exilus": "Dispatch Overdrive",
+   "mods": [
+    "Condition Overload",
+    "Blood Rush",
+    "Weeping Wounds",
+    "Berserker Fury",
+    "Virulent Scourge (rank 0)",
+    "Vicious Frost (rank 0)",
+    "Shocking Touch",
+    "Galvanized Steel"
+   ],
+   "arcanes": [
+    "Melee Influence"
+   ],
+   "helminth": null,
+   "claimed": "67/70, 3 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Team-reviewed",
+   "ladder": 3,
+   "forma": {
+    "total": 3,
+    "regular": 3,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 3,
+    "capacity": 70,
+    "steps": [
+     {
+      "key": "s0",
+      "mod": "Condition Overload",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s1",
+      "mod": "Blood Rush",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s7",
+      "mod": "Galvanized Steel",
+      "pol": "V",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "top",
+      "mod": "Swirling Tiger",
+      "pol": "=",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "exilus",
+      "mod": "Dispatch Overdrive",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Condition Overload",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Blood Rush",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Weeping Wounds",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Berserker Fury",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Virulent Scourge (rank 0)",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Vicious Frost (rank 0)",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Shocking Touch",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "Galvanized Steel",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ],
+   "incarnon": "Ronin's Rush / Resolute Force / Absolute Valor"
+  },
+  {
+   "id": "qb-2026-12-21-tenet-arca-plasmor-forma-0",
+   "date": "2026-12-21",
+   "title": "Tenet Arca Plasmor 0 Forma Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Tenet Arca Plasmor",
+   "top": null,
+   "exilus": "Fatal Acceleration",
+   "mods": [
+    "Blaze",
+    "Chilling Reload",
+    "Toxic Barrage",
+    "Primed Point Blank",
+    "Primed Ravage",
+    "Critical Deceleration",
+    "Galvanized Savvy"
+   ],
+   "arcanes": [
+    "Primary Merciless"
+   ],
+   "helminth": null,
+   "claimed": "60/60, 0 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Team-reviewed",
+   "ladder": 0,
+   "forma": {
+    "total": 0,
+    "regular": 0,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 0,
+    "capacity": 60,
+    "steps": [],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Fatal Acceleration",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s0",
+      "mod": "Blaze",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Chilling Reload",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "Toxic Barrage",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Point Blank",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Ravage",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Critical Deceleration",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Galvanized Savvy",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ]
+  },
+  {
+   "id": "qb-2026-12-21-tenet-arca-plasmor-budget",
+   "date": "2026-12-21",
+   "title": "Tenet Arca Plasmor Budget Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Tenet Arca Plasmor",
+   "top": null,
+   "exilus": "Fatal Acceleration",
+   "mods": [
+    "Blaze",
+    "Chilling Reload",
+    "Toxic Barrage",
+    "Primed Point Blank",
+    "Ravage",
+    "Critical Deceleration",
+    "Galvanized Savvy",
+    "Galvanized Hell"
+   ],
+   "arcanes": [
+    "Primary Merciless"
+   ],
+   "helminth": null,
+   "claimed": "64/64, 1 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Team-reviewed",
+   "ladder": 1,
+   "forma": {
+    "total": 1,
+    "regular": 1,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 0,
+    "capacity": 64,
+    "steps": [
+     {
+      "key": "s6",
+      "mod": "Galvanized Savvy",
+      "pol": "D",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Fatal Acceleration",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s0",
+      "mod": "Blaze",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Chilling Reload",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "Toxic Barrage",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Point Blank",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Ravage",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Critical Deceleration",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Galvanized Savvy",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s7",
+      "mod": "Galvanized Hell",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ]
+  },
+  {
+   "id": "qb-2026-12-21-tenet-arca-plasmor-forma-2",
+   "date": "2026-12-21",
+   "title": "Tenet Arca Plasmor 2 Forma Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Tenet Arca Plasmor",
+   "top": null,
+   "exilus": "Fatal Acceleration",
+   "mods": [
+    "Chilling Reload",
+    "Toxic Barrage",
+    "Primed Charged Shell",
+    "Primed Point Blank",
+    "Primed Ravage",
+    "Critical Deceleration",
+    "Galvanized Savvy",
+    "Galvanized Hell"
+   ],
+   "arcanes": [
+    "Primary Merciless"
+   ],
+   "helminth": null,
+   "claimed": "61/68, 2 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Team-reviewed",
+   "ladder": 2,
+   "forma": {
+    "total": 2,
+    "regular": 2,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 7,
+    "capacity": 68,
+    "steps": [
+     {
+      "key": "s6",
+      "mod": "Galvanized Savvy",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s2",
+      "mod": "Primed Charged Shell",
+      "pol": "-",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Fatal Acceleration",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s0",
+      "mod": "Chilling Reload",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Toxic Barrage",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "Primed Charged Shell",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Point Blank",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Ravage",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Critical Deceleration",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Galvanized Savvy",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s7",
+      "mod": "Galvanized Hell",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ]
+  },
+  {
+   "id": "qb-2026-12-21-tenet-arca-plasmor-god",
+   "date": "2026-12-21",
+   "title": "Tenet Arca Plasmor God Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Tenet Arca Plasmor",
+   "top": null,
+   "exilus": "Fatal Acceleration",
+   "mods": [
+    "Blaze",
+    "Primed Chilling Grasp",
+    "Primed Charged Shell",
+    "Primed Point Blank",
+    "Primed Ravage",
+    "Critical Deceleration",
+    "Galvanized Savvy",
+    "Galvanized Hell"
+   ],
+   "arcanes": [
+    "Primary Merciless"
+   ],
+   "helminth": null,
+   "claimed": "66/72, 3 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Team-reviewed",
+   "ladder": 3,
+   "forma": {
+    "total": 3,
+    "regular": 3,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 6,
+    "capacity": 72,
+    "steps": [
+     {
+      "key": "s6",
+      "mod": "Galvanized Savvy",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s2",
+      "mod": "Primed Charged Shell",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s1",
+      "mod": "Primed Chilling Grasp",
+      "pol": "D",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Fatal Acceleration",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s0",
+      "mod": "Blaze",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Primed Chilling Grasp",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Primed Charged Shell",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Point Blank",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Ravage",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Critical Deceleration",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Galvanized Savvy",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s7",
+      "mod": "Galvanized Hell",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ]
+  },
+  {
+   "id": "qb-2026-12-21-phenmor-forma-0",
+   "date": "2026-12-21",
+   "title": "Phenmor 0 Forma Build",
+   "activity": "Steel Path",
    "kind": "primary",
    "item": "Phenmor",
    "top": null,
@@ -100468,24 +103085,24 @@
    "mods": [
     "Serration",
     "Galvanized Chamber",
-    "Vigilante Armaments",
-    "Speed Trigger",
-    "Vile Acceleration",
-    "Malignant Force"
+    "Galvanized Aptitude",
+    "Primed Cryo Rounds",
+    "Vile Acceleration"
    ],
    "arcanes": [
-    "Primary Merciless"
+    "Primary Deadhead"
    ],
    "helminth": null,
-   "claimed": "56/60, 0 Forma",
+   "claimed": "59/60, 0 Forma",
    "source": "Quick Build ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
+   "ladder": 0,
    "forma": {
     "total": 0,
     "regular": 0,
     "umbra": 0,
     "stance": 0,
-    "remaining": 4,
+    "remaining": 1,
     "capacity": 60,
     "steps": [],
     "plan": [
@@ -100512,14 +103129,1144 @@
      },
      {
       "key": "s2",
-      "mod": "Vigilante Armaments",
+      "mod": "Galvanized Aptitude",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Cryo Rounds",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "Vile Acceleration",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ],
+   "incarnon": "II Rapid Wrath, III Ready Retaliation, IV Elemental Excess, V Devouring Attrition"
+  },
+  {
+   "id": "qb-2026-12-21-phenmor-budget",
+   "date": "2026-12-21",
+   "title": "Phenmor Budget Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Phenmor",
+   "top": null,
+   "exilus": "Terminal Velocity",
+   "mods": [
+    "Serration",
+    "Galvanized Chamber",
+    "Galvanized Aptitude",
+    "Primed Cryo Rounds",
+    "Infected Clip",
+    "Vile Acceleration"
+   ],
+   "arcanes": [
+    "Primary Deadhead"
+   ],
+   "helminth": null,
+   "claimed": "57/60, 1 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 1,
+   "forma": {
+    "total": 1,
+    "regular": 1,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 3,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s3",
+      "mod": "Primed Cryo Rounds",
+      "pol": "D",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Terminal Velocity",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Serration",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Galvanized Chamber",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Galvanized Aptitude",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Cryo Rounds",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Infected Clip",
       "pol": "-",
       "forma": false,
       "rel": "match"
      },
      {
+      "key": "s5",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "Vile Acceleration",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ],
+   "incarnon": "II Rapid Wrath, III Ready Retaliation, IV Elemental Excess, V Devouring Attrition"
+  },
+  {
+   "id": "qb-2026-12-21-phenmor-forma-2",
+   "date": "2026-12-21",
+   "title": "Phenmor 2 Forma Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Phenmor",
+   "top": null,
+   "exilus": "Terminal Velocity",
+   "mods": [
+    "Serration",
+    "Galvanized Chamber",
+    "Galvanized Aptitude",
+    "Primed Cryo Rounds",
+    "Infected Clip",
+    "Thermite Rounds",
+    "Vile Acceleration"
+   ],
+   "arcanes": [
+    "Primary Deadhead"
+   ],
+   "helminth": null,
+   "claimed": "58/60, 2 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 2,
+   "forma": {
+    "total": 2,
+    "regular": 2,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 2,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s2",
+      "mod": "Galvanized Aptitude",
+      "pol": "D",
+      "umbra": false
+     },
+     {
       "key": "s3",
-      "mod": "Speed Trigger",
+      "mod": "Primed Cryo Rounds",
+      "pol": "D",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Terminal Velocity",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Serration",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Galvanized Chamber",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Galvanized Aptitude",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Cryo Rounds",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Infected Clip",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Thermite Rounds",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "Vile Acceleration",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ],
+   "incarnon": "II Rapid Wrath, III Ready Retaliation, IV Elemental Excess, V Devouring Attrition"
+  },
+  {
+   "id": "qb-2026-12-21-phenmor-forma-3",
+   "date": "2026-12-21",
+   "title": "Phenmor 3 Forma Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Phenmor",
+   "top": null,
+   "exilus": "Terminal Velocity",
+   "mods": [
+    "Serration",
+    "Galvanized Chamber",
+    "Galvanized Aptitude",
+    "Primed Cryo Rounds",
+    "Infected Clip",
+    "Hellfire",
+    "Vile Acceleration"
+   ],
+   "arcanes": [
+    "Primary Deadhead"
+   ],
+   "helminth": null,
+   "claimed": "57/60, 3 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 3,
+   "forma": {
+    "total": 3,
+    "regular": 3,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 3,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s2",
+      "mod": "Galvanized Aptitude",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Cryo Rounds",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s5",
+      "mod": "Hellfire",
+      "pol": "-",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Terminal Velocity",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Serration",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Galvanized Chamber",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Galvanized Aptitude",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Cryo Rounds",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Infected Clip",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Hellfire",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s6",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "Vile Acceleration",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ],
+   "incarnon": "II Rapid Wrath, III Ready Retaliation, IV Elemental Excess, V Devouring Attrition"
+  },
+  {
+   "id": "qb-2026-12-21-phenmor-forma-4",
+   "date": "2026-12-21",
+   "title": "Phenmor 4 Forma Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Phenmor",
+   "top": null,
+   "exilus": "Terminal Velocity",
+   "mods": [
+    "Serration",
+    "Galvanized Chamber",
+    "Galvanized Aptitude",
+    "Primed Cryo Rounds",
+    "Infected Clip",
+    "Hellfire",
+    "Thermite Rounds",
+    "Vile Acceleration"
+   ],
+   "arcanes": [
+    "Primary Deadhead"
+   ],
+   "helminth": null,
+   "claimed": "60/60, 4 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 4,
+   "forma": {
+    "total": 4,
+    "regular": 4,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 0,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s2",
+      "mod": "Galvanized Aptitude",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Cryo Rounds",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s5",
+      "mod": "Hellfire",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s7",
+      "mod": "Vile Acceleration",
+      "pol": "-",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Terminal Velocity",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Serration",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Galvanized Chamber",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Galvanized Aptitude",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Cryo Rounds",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Infected Clip",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Hellfire",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s6",
+      "mod": "Thermite Rounds",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "Vile Acceleration",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ],
+   "incarnon": "II Rapid Wrath, III Ready Retaliation, IV Elemental Excess, V Devouring Attrition"
+  },
+  {
+   "id": "qb-2026-12-21-phenmor-forma-5",
+   "date": "2026-12-21",
+   "title": "Phenmor 5 Forma Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Phenmor",
+   "top": null,
+   "exilus": "Terminal Velocity",
+   "mods": [
+    "Serration",
+    "Galvanized Chamber",
+    "Galvanized Aptitude",
+    "Primed Cryo Rounds",
+    "Infected Clip",
+    "Thermite Rounds",
+    "Primed Shred",
+    "Vile Acceleration"
+   ],
+   "arcanes": [
+    "Primary Deadhead"
+   ],
+   "helminth": null,
+   "claimed": "59/60, 5 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 5,
+   "forma": {
+    "total": 5,
+    "regular": 5,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 1,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s1",
+      "mod": "Galvanized Chamber",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s2",
+      "mod": "Galvanized Aptitude",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Cryo Rounds",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s6",
+      "mod": "Primed Shred",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s7",
+      "mod": "Vile Acceleration",
+      "pol": "-",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Terminal Velocity",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s0",
+      "mod": "Serration",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Galvanized Chamber",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Galvanized Aptitude",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Cryo Rounds",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Infected Clip",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Thermite Rounds",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Primed Shred",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s7",
+      "mod": "Vile Acceleration",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ],
+   "incarnon": "II Rapid Wrath, III Ready Retaliation, IV Elemental Excess, V Devouring Attrition"
+  },
+  {
+   "id": "qb-2026-12-21-phenmor-god",
+   "date": "2026-12-21",
+   "title": "Phenmor God Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Phenmor",
+   "top": null,
+   "exilus": "Terminal Velocity",
+   "mods": [
+    "Serration",
+    "Galvanized Chamber",
+    "Galvanized Aptitude",
+    "Primed Cryo Rounds",
+    "Infected Clip",
+    "Hellfire",
+    "Primed Shred",
+    "Vile Acceleration"
+   ],
+   "arcanes": [
+    "Primary Deadhead"
+   ],
+   "helminth": null,
+   "claimed": "58/60, 6 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 6,
+   "forma": {
+    "total": 6,
+    "regular": 6,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 2,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s0",
+      "mod": "Serration",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s1",
+      "mod": "Galvanized Chamber",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s2",
+      "mod": "Galvanized Aptitude",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Cryo Rounds",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s5",
+      "mod": "Hellfire",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s7",
+      "mod": "Vile Acceleration",
+      "pol": "-",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Terminal Velocity",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s0",
+      "mod": "Serration",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Galvanized Chamber",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Galvanized Aptitude",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Cryo Rounds",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Infected Clip",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Hellfire",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s6",
+      "mod": "Primed Shred",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s7",
+      "mod": "Vile Acceleration",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ],
+   "incarnon": "II Rapid Wrath, III Ready Retaliation, IV Elemental Excess, V Devouring Attrition"
+  },
+  {
+   "id": "qb-2026-12-21-torid-forma-0",
+   "date": "2026-12-21",
+   "title": "Torid 0 Forma Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Torid",
+   "top": null,
+   "exilus": "Vigilante Supplies",
+   "mods": [
+    "Galvanized Chamber",
+    "Vital Sense",
+    "Primed Cryo Rounds",
+    "High Voltage",
+    "Thermite Rounds"
+   ],
+   "arcanes": [
+    "Primary Merciless"
+   ],
+   "helminth": null,
+   "claimed": "60/60, 0 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 0,
+   "forma": {
+    "total": 0,
+    "regular": 0,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 0,
+    "capacity": 60,
+    "steps": [],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Vigilante Supplies",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s0",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Galvanized Chamber",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Vital Sense",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Primed Cryo Rounds",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "High Voltage",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "Thermite Rounds",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ],
+   "incarnon": "II Final Fusillade, III Swift Deliverance, IV Survivor's Edge"
+  },
+  {
+   "id": "qb-2026-12-21-torid-budget",
+   "date": "2026-12-21",
+   "title": "Torid Budget Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Torid",
+   "top": null,
+   "exilus": "Vigilante Supplies",
+   "mods": [
+    "Critical Delay",
+    "Vital Sense",
+    "Vile Acceleration",
+    "Primed Cryo Rounds",
+    "High Voltage",
+    "Thermite Rounds"
+   ],
+   "arcanes": [
+    "Primary Merciless"
+   ],
+   "helminth": null,
+   "claimed": "54/60, 1 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 1,
+   "forma": {
+    "total": 1,
+    "regular": 1,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 6,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s5",
+      "mod": "Primed Cryo Rounds",
+      "pol": "D",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Vigilante Supplies",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s0",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "Critical Delay",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Vital Sense",
       "pol": "",
       "forma": false,
       "rel": "none"
@@ -100533,7 +104280,727 @@
      },
      {
       "key": "s5",
+      "mod": "Primed Cryo Rounds",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s6",
+      "mod": "High Voltage",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "Thermite Rounds",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ],
+   "incarnon": "II Final Fusillade, III Swift Deliverance, IV Survivor's Edge"
+  },
+  {
+   "id": "qb-2026-12-21-torid-forma-2",
+   "date": "2026-12-21",
+   "title": "Torid 2 Forma Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Torid",
+   "top": null,
+   "exilus": "Vigilante Supplies",
+   "mods": [
+    "Galvanized Chamber",
+    "Critical Delay",
+    "Vital Sense",
+    "Malignant Force",
+    "Primed Cryo Rounds",
+    "High Voltage",
+    "Thermite Rounds"
+   ],
+   "arcanes": [
+    "Primary Merciless"
+   ],
+   "helminth": null,
+   "claimed": "60/60, 2 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 2,
+   "forma": {
+    "total": 2,
+    "regular": 2,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 0,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s1",
+      "mod": "Galvanized Chamber",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s5",
+      "mod": "Primed Cryo Rounds",
+      "pol": "D",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Vigilante Supplies",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s0",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Galvanized Chamber",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Critical Delay",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Vital Sense",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
       "mod": "Malignant Force",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Primed Cryo Rounds",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s6",
+      "mod": "High Voltage",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "Thermite Rounds",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ],
+   "incarnon": "II Final Fusillade, III Swift Deliverance, IV Survivor's Edge"
+  },
+  {
+   "id": "qb-2026-12-21-torid-forma-3",
+   "date": "2026-12-21",
+   "title": "Torid 3 Forma Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Torid",
+   "top": null,
+   "exilus": "Vigilante Supplies",
+   "mods": [
+    "Galvanized Chamber",
+    "Critical Delay",
+    "Vital Sense",
+    "Vile Acceleration",
+    "Primed Cryo Rounds",
+    "High Voltage",
+    "Thermite Rounds"
+   ],
+   "arcanes": [
+    "Primary Merciless"
+   ],
+   "helminth": null,
+   "claimed": "58/60, 3 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 3,
+   "forma": {
+    "total": 3,
+    "regular": 3,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 2,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s1",
+      "mod": "Galvanized Chamber",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s2",
+      "mod": "Critical Delay",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s5",
+      "mod": "Primed Cryo Rounds",
+      "pol": "D",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Vigilante Supplies",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s0",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Galvanized Chamber",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Critical Delay",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Vital Sense",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Vile Acceleration",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Primed Cryo Rounds",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s6",
+      "mod": "High Voltage",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "Thermite Rounds",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ],
+   "incarnon": "II Final Fusillade, III Swift Deliverance, IV Survivor's Edge"
+  },
+  {
+   "id": "qb-2026-12-21-torid-forma-5",
+   "date": "2026-12-21",
+   "title": "Torid 5 Forma Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Torid",
+   "top": null,
+   "exilus": "Vigilante Supplies",
+   "mods": [
+    "Infected Clip",
+    "Galvanized Chamber",
+    "Critical Delay",
+    "Vital Sense",
+    "Vile Acceleration",
+    "Primed Cryo Rounds",
+    "High Voltage",
+    "Thermite Rounds"
+   ],
+   "arcanes": [
+    "Primary Merciless"
+   ],
+   "helminth": null,
+   "claimed": "60/60, 5 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 5,
+   "forma": {
+    "total": 5,
+    "regular": 5,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 0,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s0",
+      "mod": "Infected Clip",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s1",
+      "mod": "Galvanized Chamber",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s2",
+      "mod": "Critical Delay",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s4",
+      "mod": "Vile Acceleration",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s5",
+      "mod": "Primed Cryo Rounds",
+      "pol": "D",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Vigilante Supplies",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s0",
+      "mod": "Infected Clip",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Galvanized Chamber",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Critical Delay",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Vital Sense",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Vile Acceleration",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Primed Cryo Rounds",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s6",
+      "mod": "High Voltage",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "Thermite Rounds",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ],
+   "incarnon": "II Final Fusillade, III Swift Deliverance, IV Survivor's Edge"
+  },
+  {
+   "id": "qb-2026-12-21-torid-god",
+   "date": "2026-12-21",
+   "title": "Torid God Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Torid",
+   "top": null,
+   "exilus": "Vigilante Supplies",
+   "mods": [
+    "Serration",
+    "Galvanized Chamber",
+    "Critical Delay",
+    "Vital Sense",
+    "Vile Acceleration",
+    "Primed Cryo Rounds",
+    "High Voltage",
+    "Thermite Rounds"
+   ],
+   "arcanes": [
+    "Primary Merciless"
+   ],
+   "helminth": null,
+   "claimed": "57/60, 6 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 6,
+   "forma": {
+    "total": 6,
+    "regular": 6,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 3,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s0",
+      "mod": "Serration",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s1",
+      "mod": "Galvanized Chamber",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s2",
+      "mod": "Critical Delay",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s3",
+      "mod": "Vital Sense",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s4",
+      "mod": "Vile Acceleration",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s5",
+      "mod": "Primed Cryo Rounds",
+      "pol": "D",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Vigilante Supplies",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s0",
+      "mod": "Serration",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Galvanized Chamber",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Critical Delay",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Vital Sense",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Vile Acceleration",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Primed Cryo Rounds",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s6",
+      "mod": "High Voltage",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "Thermite Rounds",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ],
+   "incarnon": "II Final Fusillade, III Swift Deliverance, IV Survivor's Edge"
+  },
+  {
+   "id": "qb-2026-12-21-felarx-forma-0",
+   "date": "2026-12-21",
+   "title": "Felarx 0 Forma Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Felarx",
+   "top": null,
+   "exilus": "Fatal Acceleration",
+   "mods": [
+    "Primed Point Blank",
+    "Galvanized Hell",
+    "Galvanized Savvy",
+    "Contagious Spread",
+    "Chilling Grasp"
+   ],
+   "arcanes": [
+    "Primary Deadhead"
+   ],
+   "helminth": null,
+   "claimed": "60/60, 0 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 0,
+   "forma": {
+    "total": 0,
+    "regular": 0,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 0,
+    "capacity": 60,
+    "steps": [],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Fatal Acceleration",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s0",
+      "mod": "Primed Point Blank",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Galvanized Hell",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Galvanized Savvy",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Contagious Spread",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Chilling Grasp",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "",
       "pol": "",
       "forma": false,
       "rel": "none"
@@ -100555,38 +105022,54 @@
     ]
    },
    "alsoFits": [
-    "Elite Sanctuary Onslaught",
-    "Sanctuary Onslaught"
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
    ],
-   "writeup": "qb-2026-12-14-eso-f0",
-   "incarnon": "I Incarnon Form, II Rapid Wrath, III Ready Retaliation, IV Elemental Excess, V Devouring Attrition",
-   "ladder": 0
+   "incarnon": "II Frictionless Flight, III Evolved Autoloader, IV Racking Wrath, V Devastating Attrition"
   },
   {
-   "id": "qb-2026-12-14-eso-phenmor-budget",
-   "date": "2026-12-14",
-   "title": "Phenmor Incarnon Budget Build (Elite Sanctuary Onslaught)",
-   "activity": "Elite Sanctuary Onslaught",
+   "id": "qb-2026-12-21-felarx-budget",
+   "date": "2026-12-21",
+   "title": "Felarx Budget Build",
+   "activity": "Steel Path",
    "kind": "primary",
-   "item": "Phenmor",
+   "item": "Felarx",
    "top": null,
-   "exilus": "Terminal Velocity",
+   "exilus": "Fatal Acceleration",
    "mods": [
-    "Serration",
-    "Galvanized Chamber",
-    "Vigilante Armaments",
-    "Speed Trigger",
-    "Vile Acceleration",
-    "Malignant Force",
-    "Galvanized Aptitude"
+    "Primed Point Blank",
+    "Galvanized Hell",
+    "Galvanized Savvy",
+    "Primed Charged Shell",
+    "Blaze",
+    "Toxic Barrage"
    ],
    "arcanes": [
-    "Primary Merciless"
+    "Primary Deadhead"
    ],
    "helminth": null,
    "claimed": "58/60, 1 Forma",
    "source": "Quick Build ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
+   "ladder": 1,
    "forma": {
     "total": 1,
     "regular": 1,
@@ -100596,8 +105079,144 @@
     "capacity": 60,
     "steps": [
      {
+      "key": "s3",
+      "mod": "Primed Charged Shell",
+      "pol": "-",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Fatal Acceleration",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Primed Point Blank",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Galvanized Hell",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Galvanized Savvy",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Charged Shell",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Blaze",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Toxic Barrage",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
       "key": "s6",
-      "mod": "Galvanized Aptitude",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ],
+   "incarnon": "II Frictionless Flight, III Evolved Autoloader, IV Racking Wrath, V Devastating Attrition"
+  },
+  {
+   "id": "qb-2026-12-21-felarx-forma-2",
+   "date": "2026-12-21",
+   "title": "Felarx 2 Forma Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Felarx",
+   "top": null,
+   "exilus": "Fatal Acceleration",
+   "mods": [
+    "Primed Point Blank",
+    "Galvanized Hell",
+    "Galvanized Savvy",
+    "Primed Charged Shell",
+    "Primed Chilling Grasp",
+    "Blaze"
+   ],
+   "arcanes": [
+    "Primary Deadhead"
+   ],
+   "helminth": null,
+   "claimed": "59/60, 2 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 2,
+   "forma": {
+    "total": 2,
+    "regular": 2,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 1,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s3",
+      "mod": "Primed Charged Shell",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Chilling Grasp",
       "pol": "D",
       "umbra": false
      }
@@ -100605,56 +105224,1900 @@
     "plan": [
      {
       "key": "exilus",
-      "mod": "Terminal Velocity",
+      "mod": "Fatal Acceleration",
       "pol": "",
       "forma": false,
       "rel": "none"
      },
      {
       "key": "s0",
-      "mod": "Serration",
+      "mod": "Primed Point Blank",
       "pol": "V",
       "forma": false,
       "rel": "match"
      },
      {
       "key": "s1",
-      "mod": "Galvanized Chamber",
+      "mod": "Galvanized Hell",
       "pol": "V",
       "forma": false,
       "rel": "match"
      },
      {
       "key": "s2",
-      "mod": "Vigilante Armaments",
-      "pol": "-",
+      "mod": "Galvanized Savvy",
+      "pol": "",
       "forma": false,
-      "rel": "match"
+      "rel": "none"
      },
      {
       "key": "s3",
-      "mod": "Speed Trigger",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
+      "mod": "Primed Charged Shell",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
      },
      {
       "key": "s4",
-      "mod": "Vile Acceleration",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
+      "mod": "Primed Chilling Grasp",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
      },
      {
       "key": "s5",
-      "mod": "Malignant Force",
+      "mod": "Blaze",
       "pol": "",
       "forma": false,
       "rel": "none"
      },
      {
       "key": "s6",
-      "mod": "Galvanized Aptitude",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ],
+   "incarnon": "II Frictionless Flight, III Evolved Autoloader, IV Racking Wrath, V Devastating Attrition"
+  },
+  {
+   "id": "qb-2026-12-21-felarx-forma-3",
+   "date": "2026-12-21",
+   "title": "Felarx 3 Forma Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Felarx",
+   "top": null,
+   "exilus": "Fatal Acceleration",
+   "mods": [
+    "Primed Point Blank",
+    "Galvanized Hell",
+    "Galvanized Savvy",
+    "Primed Charged Shell",
+    "Primed Chilling Grasp",
+    "Blaze",
+    "Toxic Barrage"
+   ],
+   "arcanes": [
+    "Primary Deadhead"
+   ],
+   "helminth": null,
+   "claimed": "60/60, 3 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 3,
+   "forma": {
+    "total": 3,
+    "regular": 3,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 0,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s2",
+      "mod": "Galvanized Savvy",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Charged Shell",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Chilling Grasp",
+      "pol": "D",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Fatal Acceleration",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Primed Point Blank",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Galvanized Hell",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Galvanized Savvy",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Charged Shell",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Chilling Grasp",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Blaze",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Toxic Barrage",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ],
+   "incarnon": "II Frictionless Flight, III Evolved Autoloader, IV Racking Wrath, V Devastating Attrition"
+  },
+  {
+   "id": "qb-2026-12-21-felarx-forma-4",
+   "date": "2026-12-21",
+   "title": "Felarx 4 Forma Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Felarx",
+   "top": null,
+   "exilus": "Fatal Acceleration",
+   "mods": [
+    "Primed Point Blank",
+    "Galvanized Hell",
+    "Galvanized Savvy",
+    "Primed Charged Shell",
+    "Primed Chilling Grasp",
+    "Shotgun Barrage",
+    "Blaze"
+   ],
+   "arcanes": [
+    "Primary Deadhead"
+   ],
+   "helminth": null,
+   "claimed": "58/60, 4 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 4,
+   "forma": {
+    "total": 4,
+    "regular": 4,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 2,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s2",
+      "mod": "Galvanized Savvy",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Charged Shell",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Chilling Grasp",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s5",
+      "mod": "Shotgun Barrage",
+      "pol": "V",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Fatal Acceleration",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Primed Point Blank",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Galvanized Hell",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Galvanized Savvy",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Charged Shell",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Chilling Grasp",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Shotgun Barrage",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s6",
+      "mod": "Blaze",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ],
+   "incarnon": "II Frictionless Flight, III Evolved Autoloader, IV Racking Wrath, V Devastating Attrition"
+  },
+  {
+   "id": "qb-2026-12-21-felarx-god",
+   "date": "2026-12-21",
+   "title": "Felarx God Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Felarx",
+   "top": null,
+   "exilus": "Fatal Acceleration",
+   "mods": [
+    "Primed Point Blank",
+    "Galvanized Hell",
+    "Galvanized Savvy",
+    "Primed Charged Shell",
+    "Contagious Spread",
+    "Primed Chilling Grasp",
+    "Shotgun Barrage",
+    "Blaze"
+   ],
+   "arcanes": [
+    "Primary Deadhead"
+   ],
+   "helminth": null,
+   "claimed": "60/60, 6 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 6,
+   "forma": {
+    "total": 6,
+    "regular": 6,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 0,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s2",
+      "mod": "Galvanized Savvy",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Charged Shell",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s4",
+      "mod": "Contagious Spread",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s5",
+      "mod": "Primed Chilling Grasp",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s6",
+      "mod": "Shotgun Barrage",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s7",
+      "mod": "Blaze",
+      "pol": "V",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Fatal Acceleration",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Primed Point Blank",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Galvanized Hell",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Galvanized Savvy",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Charged Shell",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Contagious Spread",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Primed Chilling Grasp",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s6",
+      "mod": "Shotgun Barrage",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s7",
+      "mod": "Blaze",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ],
+   "incarnon": "II Frictionless Flight, III Evolved Autoloader, IV Racking Wrath, V Devastating Attrition"
+  },
+  {
+   "id": "qb-2026-12-21-vasto-prime-forma-0",
+   "date": "2026-12-21",
+   "title": "Vasto Prime 0 Forma Build",
+   "activity": "Steel Path",
+   "kind": "secondary",
+   "item": "Vasto Prime",
+   "top": null,
+   "exilus": "Reflex Draw",
+   "mods": [
+    "Hornet Strike",
+    "Pistol Acuity",
+    "Primed Target Cracker",
+    "Primed Convulsion",
+    "Magnetic Might"
+   ],
+   "arcanes": [
+    "Secondary Deadhead"
+   ],
+   "helminth": null,
+   "claimed": "57/60, 0 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 0,
+   "forma": {
+    "total": 0,
+    "regular": 0,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 3,
+    "capacity": 60,
+    "steps": [],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Reflex Draw",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s0",
+      "mod": "Hornet Strike",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Pistol Acuity",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "Primed Target Cracker",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Convulsion",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Magnetic Might",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ],
+   "incarnon": "II Deathtrap Trigger, III Extended Volley, IV Commodore's Fortune"
+  },
+  {
+   "id": "qb-2026-12-21-vasto-prime-budget",
+   "date": "2026-12-21",
+   "title": "Vasto Prime Budget Build",
+   "activity": "Steel Path",
+   "kind": "secondary",
+   "item": "Vasto Prime",
+   "top": null,
+   "exilus": "Reflex Draw",
+   "mods": [
+    "Hornet Strike",
+    "Pistol Acuity",
+    "Creeping Bullseye",
+    "Primed Target Cracker",
+    "Primed Convulsion",
+    "Caustic Fortuity",
+    "Magnetic Might"
+   ],
+   "arcanes": [
+    "Secondary Deadhead"
+   ],
+   "helminth": null,
+   "claimed": "60/60, 1 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 1,
+   "forma": {
+    "total": 1,
+    "regular": 1,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 0,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s4",
+      "mod": "Primed Convulsion",
+      "pol": "-",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Reflex Draw",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Hornet Strike",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Pistol Acuity",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Creeping Bullseye",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Target Cracker",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Convulsion",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Caustic Fortuity",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Magnetic Might",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ],
+   "incarnon": "II Deathtrap Trigger, III Extended Volley, IV Commodore's Fortune"
+  },
+  {
+   "id": "qb-2026-12-21-vasto-prime-forma-2",
+   "date": "2026-12-21",
+   "title": "Vasto Prime 2 Forma Build",
+   "activity": "Steel Path",
+   "kind": "secondary",
+   "item": "Vasto Prime",
+   "top": null,
+   "exilus": "Reflex Draw",
+   "mods": [
+    "Hornet Strike",
+    "Pistol Acuity",
+    "Primed Target Cracker",
+    "Primed Convulsion",
+    "Caustic Fortuity",
+    "Primed Heated Charge",
+    "Magnetic Might"
+   ],
+   "arcanes": [
+    "Secondary Deadhead"
+   ],
+   "helminth": null,
+   "claimed": "59/60, 2 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 2,
+   "forma": {
+    "total": 2,
+    "regular": 2,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 1,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s3",
+      "mod": "Primed Convulsion",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s5",
+      "mod": "Primed Heated Charge",
+      "pol": "-",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Reflex Draw",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Hornet Strike",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Pistol Acuity",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Primed Target Cracker",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Convulsion",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Caustic Fortuity",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Primed Heated Charge",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s6",
+      "mod": "Magnetic Might",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ],
+   "incarnon": "II Deathtrap Trigger, III Extended Volley, IV Commodore's Fortune"
+  },
+  {
+   "id": "qb-2026-12-21-vasto-prime-forma-3",
+   "date": "2026-12-21",
+   "title": "Vasto Prime 3 Forma Build",
+   "activity": "Steel Path",
+   "kind": "secondary",
+   "item": "Vasto Prime",
+   "top": null,
+   "exilus": "Reflex Draw",
+   "mods": [
+    "Hornet Strike",
+    "Pistol Acuity",
+    "Creeping Bullseye",
+    "Primed Target Cracker",
+    "Primed Convulsion",
+    "Primed Heated Charge",
+    "Magnetic Might"
+   ],
+   "arcanes": [
+    "Secondary Deadhead"
+   ],
+   "helminth": null,
+   "claimed": "57/60, 3 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 3,
+   "forma": {
+    "total": 3,
+    "regular": 3,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 3,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s2",
+      "mod": "Creeping Bullseye",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Convulsion",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s5",
+      "mod": "Primed Heated Charge",
+      "pol": "-",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Reflex Draw",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Hornet Strike",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Pistol Acuity",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Creeping Bullseye",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Target Cracker",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Convulsion",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Primed Heated Charge",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s6",
+      "mod": "Magnetic Might",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ],
+   "incarnon": "II Deathtrap Trigger, III Extended Volley, IV Commodore's Fortune"
+  },
+  {
+   "id": "qb-2026-12-21-vasto-prime-forma-4",
+   "date": "2026-12-21",
+   "title": "Vasto Prime 4 Forma Build",
+   "activity": "Steel Path",
+   "kind": "secondary",
+   "item": "Vasto Prime",
+   "top": null,
+   "exilus": "Reflex Draw",
+   "mods": [
+    "Hornet Strike",
+    "Pistol Acuity",
+    "Primed Target Cracker",
+    "Primed Convulsion",
+    "Pistol Pestilence",
+    "Caustic Fortuity",
+    "Primed Heated Charge",
+    "Magnetic Might"
+   ],
+   "arcanes": [
+    "Secondary Deadhead"
+   ],
+   "helminth": null,
+   "claimed": "60/60, 4 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 4,
+   "forma": {
+    "total": 4,
+    "regular": 4,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 0,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s1",
+      "mod": "Pistol Acuity",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Convulsion",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s4",
+      "mod": "Pistol Pestilence",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s6",
+      "mod": "Primed Heated Charge",
+      "pol": "-",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Reflex Draw",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s0",
+      "mod": "Hornet Strike",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Pistol Acuity",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Primed Target Cracker",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Convulsion",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Pistol Pestilence",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Caustic Fortuity",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Primed Heated Charge",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s7",
+      "mod": "Magnetic Might",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ],
+   "incarnon": "II Deathtrap Trigger, III Extended Volley, IV Commodore's Fortune"
+  },
+  {
+   "id": "qb-2026-12-21-vasto-prime-forma-5",
+   "date": "2026-12-21",
+   "title": "Vasto Prime 5 Forma Build",
+   "activity": "Steel Path",
+   "kind": "secondary",
+   "item": "Vasto Prime",
+   "top": null,
+   "exilus": "Reflex Draw",
+   "mods": [
+    "Hornet Strike",
+    "Pistol Acuity",
+    "Creeping Bullseye",
+    "Primed Target Cracker",
+    "Primed Convulsion",
+    "Pathogen Rounds",
+    "Primed Heated Charge",
+    "Magnetic Might"
+   ],
+   "arcanes": [
+    "Secondary Deadhead"
+   ],
+   "helminth": null,
+   "claimed": "60/60, 5 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 5,
+   "forma": {
+    "total": 5,
+    "regular": 5,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 0,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s1",
+      "mod": "Pistol Acuity",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s2",
+      "mod": "Creeping Bullseye",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Convulsion",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s5",
+      "mod": "Pathogen Rounds",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s6",
+      "mod": "Primed Heated Charge",
+      "pol": "-",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Reflex Draw",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s0",
+      "mod": "Hornet Strike",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Pistol Acuity",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Creeping Bullseye",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Target Cracker",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Convulsion",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Pathogen Rounds",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s6",
+      "mod": "Primed Heated Charge",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s7",
+      "mod": "Magnetic Might",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ],
+   "incarnon": "II Deathtrap Trigger, III Extended Volley, IV Commodore's Fortune"
+  },
+  {
+   "id": "qb-2026-12-21-vasto-prime-god",
+   "date": "2026-12-21",
+   "title": "Vasto Prime God Build",
+   "activity": "Steel Path",
+   "kind": "secondary",
+   "item": "Vasto Prime",
+   "top": null,
+   "exilus": "Reflex Draw",
+   "mods": [
+    "Hornet Strike",
+    "Pistol Acuity",
+    "Primed Pistol Gambit",
+    "Primed Target Cracker",
+    "Primed Convulsion",
+    "Pathogen Rounds",
+    "Primed Heated Charge",
+    "Magnetic Might"
+   ],
+   "arcanes": [
+    "Secondary Deadhead"
+   ],
+   "helminth": null,
+   "claimed": "58/60, 6 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 6,
+   "forma": {
+    "total": 6,
+    "regular": 6,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 2,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s1",
+      "mod": "Pistol Acuity",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Target Cracker",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Convulsion",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s5",
+      "mod": "Pathogen Rounds",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s6",
+      "mod": "Primed Heated Charge",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s7",
+      "mod": "Magnetic Might",
+      "pol": "V",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Reflex Draw",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s0",
+      "mod": "Hornet Strike",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Pistol Acuity",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Primed Pistol Gambit",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Target Cracker",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Convulsion",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Pathogen Rounds",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s6",
+      "mod": "Primed Heated Charge",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s7",
+      "mod": "Magnetic Might",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ],
+   "incarnon": "II Deathtrap Trigger, III Extended Volley, IV Commodore's Fortune"
+  },
+  {
+   "id": "qb-2026-12-21-kuva-hek-forma-0",
+   "date": "2026-12-21",
+   "title": "Kuva Hek 0 Forma Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Kuva Hek",
+   "top": null,
+   "exilus": "Vigilante Supplies",
+   "mods": [
+    "Scattered Justice",
+    "Galvanized Hell",
+    "Caustic Ruinate",
+    "Semi-Shotgun Cannonade",
+    "Critical Deceleration",
+    "Toxic Barrage"
+   ],
+   "arcanes": [
+    "Primary Merciless"
+   ],
+   "helminth": null,
+   "claimed": "60/60, 0 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 0,
+   "forma": {
+    "total": 0,
+    "regular": 0,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 0,
+    "capacity": 60,
+    "steps": [],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Vigilante Supplies",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s0",
+      "mod": "Scattered Justice",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Galvanized Hell",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "Caustic Ruinate",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Semi-Shotgun Cannonade",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Critical Deceleration",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Toxic Barrage",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ]
+  },
+  {
+   "id": "qb-2026-12-21-kuva-hek-budget",
+   "date": "2026-12-21",
+   "title": "Kuva Hek Budget Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Kuva Hek",
+   "top": null,
+   "exilus": "Vigilante Supplies",
+   "mods": [
+    "Scattered Justice",
+    "Galvanized Hell",
+    "Caustic Ruinate",
+    "Semi-Shotgun Cannonade",
+    "Critical Deceleration",
+    "Primed Charged Shell",
+    "Shell Shock"
+   ],
+   "arcanes": [
+    "Primary Merciless"
+   ],
+   "helminth": null,
+   "claimed": "64/64, 1 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 1,
+   "forma": {
+    "total": 1,
+    "regular": 1,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 0,
+    "capacity": 64,
+    "steps": [
+     {
+      "key": "s1",
+      "mod": "Galvanized Hell",
+      "pol": "V",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Vigilante Supplies",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Scattered Justice",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Galvanized Hell",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Caustic Ruinate",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Semi-Shotgun Cannonade",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Critical Deceleration",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Primed Charged Shell",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s6",
+      "mod": "Shell Shock",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ]
+  },
+  {
+   "id": "qb-2026-12-21-kuva-hek-forma-2",
+   "date": "2026-12-21",
+   "title": "Kuva Hek 2 Forma Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Kuva Hek",
+   "top": null,
+   "exilus": "Vigilante Supplies",
+   "mods": [
+    "Scattered Justice",
+    "Galvanized Hell",
+    "Caustic Ruinate",
+    "Semi-Shotgun Cannonade",
+    "Critical Deceleration",
+    "Primed Ravage",
+    "Primed Chilling Grasp"
+   ],
+   "arcanes": [
+    "Primary Merciless"
+   ],
+   "helminth": null,
+   "claimed": "67/68, 2 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 2,
+   "forma": {
+    "total": 2,
+    "regular": 2,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 1,
+    "capacity": 68,
+    "steps": [
+     {
+      "key": "s1",
+      "mod": "Galvanized Hell",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s6",
+      "mod": "Primed Chilling Grasp",
+      "pol": "D",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Vigilante Supplies",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s0",
+      "mod": "Scattered Justice",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Galvanized Hell",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Caustic Ruinate",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Semi-Shotgun Cannonade",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Critical Deceleration",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Primed Ravage",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Primed Chilling Grasp",
       "pol": "D",
       "forma": true,
       "rel": "match"
@@ -100669,67 +107132,78 @@
     ]
    },
    "alsoFits": [
-    "Elite Sanctuary Onslaught",
-    "Sanctuary Onslaught"
-   ],
-   "writeup": "qb-2026-12-14-eso-budget",
-   "incarnon": "I Incarnon Form, II Rapid Wrath, III Ready Retaliation, IV Elemental Excess, V Devouring Attrition"
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ]
   },
   {
-   "id": "qb-2026-12-14-eso-phenmor-god",
-   "date": "2026-12-14",
-   "title": "Phenmor Incarnon God Build (Elite Sanctuary Onslaught)",
-   "activity": "Elite Sanctuary Onslaught",
+   "id": "qb-2026-12-21-kuva-hek-god",
+   "date": "2026-12-21",
+   "title": "Kuva Hek God Build",
+   "activity": "Steel Path",
    "kind": "primary",
-   "item": "Phenmor",
+   "item": "Kuva Hek",
    "top": null,
-   "exilus": "Terminal Velocity",
+   "exilus": "Vigilante Supplies",
    "mods": [
-    "Serration",
-    "Galvanized Chamber",
-    "Vigilante Armaments",
-    "Speed Trigger",
-    "Vile Acceleration",
-    "Malignant Force",
-    "Galvanized Aptitude",
-    "Primed Cryo Rounds"
+    "Semi-Shotgun Cannonade",
+    "Galvanized Hell",
+    "Scattered Justice",
+    "Critical Deceleration",
+    "Primed Ravage",
+    "Caustic Ruinate",
+    "Primed Chilling Grasp",
+    "Primed Charged Shell"
    ],
    "arcanes": [
     "Primary Merciless"
    ],
    "helminth": null,
-   "claimed": "58/60, 4 Forma",
+   "claimed": "72/72, 3 Forma",
    "source": "Quick Build ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
+   "ladder": 3,
    "forma": {
-    "total": 4,
-    "regular": 4,
+    "total": 3,
+    "regular": 3,
     "umbra": 0,
     "stance": 0,
-    "remaining": 2,
-    "capacity": 60,
+    "remaining": 0,
+    "capacity": 72,
     "steps": [
      {
-      "key": "s3",
-      "mod": "Speed Trigger",
+      "key": "s1",
+      "mod": "Galvanized Hell",
       "pol": "V",
       "umbra": false
      },
      {
       "key": "s4",
-      "mod": "Vile Acceleration",
-      "pol": "-",
+      "mod": "Primed Ravage",
+      "pol": "V",
       "umbra": false
      },
      {
       "key": "s6",
-      "mod": "Galvanized Aptitude",
-      "pol": "D",
-      "umbra": false
-     },
-     {
-      "key": "s7",
-      "mod": "Primed Cryo Rounds",
+      "mod": "Primed Chilling Grasp",
       "pol": "D",
       "umbra": false
      }
@@ -100737,63 +107211,1727 @@
     "plan": [
      {
       "key": "exilus",
-      "mod": "Terminal Velocity",
+      "mod": "Vigilante Supplies",
       "pol": "",
       "forma": false,
       "rel": "none"
      },
      {
       "key": "s0",
-      "mod": "Serration",
-      "pol": "V",
+      "mod": "Semi-Shotgun Cannonade",
+      "pol": "",
       "forma": false,
-      "rel": "match"
+      "rel": "none"
      },
      {
       "key": "s1",
-      "mod": "Galvanized Chamber",
-      "pol": "V",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "s2",
-      "mod": "Vigilante Armaments",
-      "pol": "-",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "s3",
-      "mod": "Speed Trigger",
+      "mod": "Galvanized Hell",
       "pol": "V",
       "forma": true,
       "rel": "match"
      },
      {
+      "key": "s2",
+      "mod": "Scattered Justice",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Critical Deceleration",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
       "key": "s4",
-      "mod": "Vile Acceleration",
-      "pol": "-",
+      "mod": "Primed Ravage",
+      "pol": "V",
       "forma": true,
       "rel": "match"
      },
      {
       "key": "s5",
-      "mod": "Malignant Force",
+      "mod": "Caustic Ruinate",
       "pol": "",
       "forma": false,
       "rel": "none"
      },
      {
       "key": "s6",
-      "mod": "Galvanized Aptitude",
+      "mod": "Primed Chilling Grasp",
       "pol": "D",
       "forma": true,
       "rel": "match"
      },
      {
       "key": "s7",
-      "mod": "Primed Cryo Rounds",
+      "mod": "Primed Charged Shell",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ]
+  },
+  {
+   "id": "qb-2026-12-21-exergis-forma-0",
+   "date": "2026-12-21",
+   "title": "Exergis 0 Forma Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Exergis",
+   "top": null,
+   "exilus": "Fatal Acceleration",
+   "mods": [
+    "Semi-Shotgun Cannonade",
+    "Galvanized Hell",
+    "Galvanized Savvy",
+    "Contagious Spread",
+    "Caustic Ruinate",
+    "Magnetic Strafe"
+   ],
+   "arcanes": [
+    "Primary Merciless"
+   ],
+   "helminth": null,
+   "claimed": "60/60, 0 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 0,
+   "forma": {
+    "total": 0,
+    "regular": 0,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 0,
+    "capacity": 60,
+    "steps": [],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Fatal Acceleration",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s0",
+      "mod": "Semi-Shotgun Cannonade",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Galvanized Hell",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "Galvanized Savvy",
+      "pol": "D",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Contagious Spread",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Caustic Ruinate",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Magnetic Strafe",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ]
+  },
+  {
+   "id": "qb-2026-12-21-exergis-budget",
+   "date": "2026-12-21",
+   "title": "Exergis Budget Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Exergis",
+   "top": null,
+   "exilus": "Fatal Acceleration",
+   "mods": [
+    "Semi-Shotgun Cannonade",
+    "Galvanized Hell",
+    "Galvanized Savvy",
+    "Primed Charged Shell",
+    "Chilling Reload",
+    "Blaze",
+    "Caustic Ruinate"
+   ],
+   "arcanes": [
+    "Primary Merciless"
+   ],
+   "helminth": null,
+   "claimed": "59/60, 1 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 1,
+   "forma": {
+    "total": 1,
+    "regular": 1,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 1,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s3",
+      "mod": "Primed Charged Shell",
+      "pol": "-",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Fatal Acceleration",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Semi-Shotgun Cannonade",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Galvanized Hell",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Galvanized Savvy",
+      "pol": "D",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Charged Shell",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Chilling Reload",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Blaze",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Caustic Ruinate",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ]
+  },
+  {
+   "id": "qb-2026-12-21-exergis-forma-2",
+   "date": "2026-12-21",
+   "title": "Exergis 2 Forma Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Exergis",
+   "top": null,
+   "exilus": "Fatal Acceleration",
+   "mods": [
+    "Semi-Shotgun Cannonade",
+    "Galvanized Hell",
+    "Galvanized Savvy",
+    "Toxic Barrage",
+    "Primed Chilling Grasp",
+    "Chilling Reload",
+    "Caustic Ruinate",
+    "Magnetic Strafe"
+   ],
+   "arcanes": [
+    "Primary Merciless"
+   ],
+   "helminth": null,
+   "claimed": "60/60, 2 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 2,
+   "forma": {
+    "total": 2,
+    "regular": 2,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 0,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s2",
+      "mod": "Galvanized Savvy",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Chilling Grasp",
+      "pol": "D",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Fatal Acceleration",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Semi-Shotgun Cannonade",
+      "pol": "D",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Galvanized Hell",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Galvanized Savvy",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Toxic Barrage",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Chilling Grasp",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Chilling Reload",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Caustic Ruinate",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "Magnetic Strafe",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ]
+  },
+  {
+   "id": "qb-2026-12-21-exergis-forma-3",
+   "date": "2026-12-21",
+   "title": "Exergis 3 Forma Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Exergis",
+   "top": null,
+   "exilus": "Fatal Acceleration",
+   "mods": [
+    "Semi-Shotgun Cannonade",
+    "Galvanized Hell",
+    "Galvanized Savvy",
+    "Toxic Barrage",
+    "Primed Chilling Grasp",
+    "Blaze",
+    "Caustic Ruinate",
+    "Magnetic Strafe"
+   ],
+   "arcanes": [
+    "Primary Merciless"
+   ],
+   "helminth": null,
+   "claimed": "60/60, 3 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 3,
+   "forma": {
+    "total": 3,
+    "regular": 3,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 0,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s2",
+      "mod": "Galvanized Savvy",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Chilling Grasp",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s5",
+      "mod": "Blaze",
+      "pol": "V",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Fatal Acceleration",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Semi-Shotgun Cannonade",
+      "pol": "D",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Galvanized Hell",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Galvanized Savvy",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Toxic Barrage",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Chilling Grasp",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Blaze",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s6",
+      "mod": "Caustic Ruinate",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "Magnetic Strafe",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ]
+  },
+  {
+   "id": "qb-2026-12-21-exergis-forma-4",
+   "date": "2026-12-21",
+   "title": "Exergis 4 Forma Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Exergis",
+   "top": null,
+   "exilus": "Fatal Acceleration",
+   "mods": [
+    "Semi-Shotgun Cannonade",
+    "Galvanized Hell",
+    "Galvanized Savvy",
+    "Primed Charged Shell",
+    "Primed Chilling Grasp",
+    "Chilling Reload",
+    "Blaze",
+    "Caustic Ruinate"
+   ],
+   "arcanes": [
+    "Primary Merciless"
+   ],
+   "helminth": null,
+   "claimed": "59/60, 4 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 4,
+   "forma": {
+    "total": 4,
+    "regular": 4,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 1,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s2",
+      "mod": "Galvanized Savvy",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Charged Shell",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Chilling Grasp",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s6",
+      "mod": "Blaze",
+      "pol": "V",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Fatal Acceleration",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Semi-Shotgun Cannonade",
+      "pol": "D",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Galvanized Hell",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Galvanized Savvy",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Charged Shell",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Chilling Grasp",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Chilling Reload",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Blaze",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s7",
+      "mod": "Caustic Ruinate",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ]
+  },
+  {
+   "id": "qb-2026-12-21-exergis-god",
+   "date": "2026-12-21",
+   "title": "Exergis God Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Exergis",
+   "top": null,
+   "exilus": "Fatal Acceleration",
+   "mods": [
+    "Semi-Shotgun Cannonade",
+    "Galvanized Hell",
+    "Galvanized Savvy",
+    "Primed Charged Shell",
+    "Primed Chilling Grasp",
+    "Blaze",
+    "Caustic Ruinate",
+    "Vigilante Armaments"
+   ],
+   "arcanes": [
+    "Primary Merciless"
+   ],
+   "helminth": null,
+   "claimed": "59/60, 5 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 5,
+   "forma": {
+    "total": 5,
+    "regular": 5,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 1,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s2",
+      "mod": "Galvanized Savvy",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Charged Shell",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Chilling Grasp",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s5",
+      "mod": "Blaze",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s7",
+      "mod": "Vigilante Armaments",
+      "pol": "-",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Fatal Acceleration",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Semi-Shotgun Cannonade",
+      "pol": "D",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Galvanized Hell",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Galvanized Savvy",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Charged Shell",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Chilling Grasp",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Blaze",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s6",
+      "mod": "Caustic Ruinate",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "Vigilante Armaments",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ]
+  },
+  {
+   "id": "qb-2026-12-21-vesper-77-forma-0",
+   "date": "2026-12-21",
+   "title": "Vesper 77 0 Forma Build",
+   "activity": "Steel Path",
+   "kind": "secondary",
+   "item": "Vesper 77",
+   "top": null,
+   "exilus": "Eject Magazine",
+   "mods": [
+    "Semi-Pistol Cannonade",
+    "Pistol Acuity",
+    "Leaded Gas",
+    "Primed Target Cracker",
+    "Galvanized Crosshairs",
+    "Magnetic Might"
+   ],
+   "arcanes": [
+    "Secondary Deadhead"
+   ],
+   "helminth": null,
+   "claimed": "59/60, 0 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 0,
+   "forma": {
+    "total": 0,
+    "regular": 0,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 1,
+    "capacity": 60,
+    "steps": [],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Eject Magazine",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Semi-Pistol Cannonade",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Pistol Acuity",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Leaded Gas",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Target Cracker",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Galvanized Crosshairs",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Magnetic Might",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ]
+  },
+  {
+   "id": "qb-2026-12-21-vesper-77-budget",
+   "date": "2026-12-21",
+   "title": "Vesper 77 Budget Build",
+   "activity": "Steel Path",
+   "kind": "secondary",
+   "item": "Vesper 77",
+   "top": null,
+   "exilus": "Eject Magazine",
+   "mods": [
+    "Semi-Pistol Cannonade",
+    "Pistol Acuity",
+    "Leaded Gas",
+    "Primed Target Cracker",
+    "Galvanized Crosshairs",
+    "Magnetic Might",
+    "Caustic Fortuity"
+   ],
+   "arcanes": [
+    "Secondary Deadhead"
+   ],
+   "helminth": null,
+   "claimed": "60/60, 1 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 1,
+   "forma": {
+    "total": 1,
+    "regular": 1,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 0,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s3",
+      "mod": "Primed Target Cracker",
+      "pol": "V",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Eject Magazine",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Semi-Pistol Cannonade",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Pistol Acuity",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Leaded Gas",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Target Cracker",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Galvanized Crosshairs",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Magnetic Might",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Caustic Fortuity",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ]
+  },
+  {
+   "id": "qb-2026-12-21-vesper-77-forma-2",
+   "date": "2026-12-21",
+   "title": "Vesper 77 2 Forma Build",
+   "activity": "Steel Path",
+   "kind": "secondary",
+   "item": "Vesper 77",
+   "top": null,
+   "exilus": "Eject Magazine",
+   "mods": [
+    "Semi-Pistol Cannonade",
+    "Pistol Acuity",
+    "Leaded Gas",
+    "Primed Target Cracker",
+    "Primed Heated Charge",
+    "Pistol Pestilence",
+    "Magnetic Might"
+   ],
+   "arcanes": [
+    "Secondary Deadhead"
+   ],
+   "helminth": null,
+   "claimed": "58/60, 2 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 2,
+   "forma": {
+    "total": 2,
+    "regular": 2,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 2,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s1",
+      "mod": "Pistol Acuity",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Heated Charge",
+      "pol": "-",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Eject Magazine",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s0",
+      "mod": "Semi-Pistol Cannonade",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Pistol Acuity",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Leaded Gas",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Target Cracker",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Heated Charge",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Pistol Pestilence",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Magnetic Might",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ]
+  },
+  {
+   "id": "qb-2026-12-21-vesper-77-forma-3",
+   "date": "2026-12-21",
+   "title": "Vesper 77 3 Forma Build",
+   "activity": "Steel Path",
+   "kind": "secondary",
+   "item": "Vesper 77",
+   "top": null,
+   "exilus": "Eject Magazine",
+   "mods": [
+    "Semi-Pistol Cannonade",
+    "Pistol Acuity",
+    "Leaded Gas",
+    "Primed Target Cracker",
+    "Primed Heated Charge",
+    "Primed Convulsion",
+    "Magnetic Might"
+   ],
+   "arcanes": [
+    "Secondary Deadhead"
+   ],
+   "helminth": null,
+   "claimed": "59/60, 3 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 3,
+   "forma": {
+    "total": 3,
+    "regular": 3,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 1,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s1",
+      "mod": "Pistol Acuity",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Heated Charge",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s5",
+      "mod": "Primed Convulsion",
+      "pol": "-",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Eject Magazine",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s0",
+      "mod": "Semi-Pistol Cannonade",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Pistol Acuity",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Leaded Gas",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Target Cracker",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Heated Charge",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Primed Convulsion",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s6",
+      "mod": "Magnetic Might",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ]
+  },
+  {
+   "id": "qb-2026-12-21-vesper-77-forma-4",
+   "date": "2026-12-21",
+   "title": "Vesper 77 4 Forma Build",
+   "activity": "Steel Path",
+   "kind": "secondary",
+   "item": "Vesper 77",
+   "top": null,
+   "exilus": "Eject Magazine",
+   "mods": [
+    "Semi-Pistol Cannonade",
+    "Pistol Acuity",
+    "Leaded Gas",
+    "Primed Target Cracker",
+    "Galvanized Crosshairs",
+    "Primed Heated Charge",
+    "Pistol Pestilence",
+    "Magnetic Might"
+   ],
+   "arcanes": [
+    "Secondary Deadhead"
+   ],
+   "helminth": null,
+   "claimed": "60/60, 4 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 4,
+   "forma": {
+    "total": 4,
+    "regular": 4,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 0,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s0",
+      "mod": "Semi-Pistol Cannonade",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s1",
+      "mod": "Pistol Acuity",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Target Cracker",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s5",
+      "mod": "Primed Heated Charge",
+      "pol": "-",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Eject Magazine",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s0",
+      "mod": "Semi-Pistol Cannonade",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Pistol Acuity",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Leaded Gas",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Target Cracker",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Galvanized Crosshairs",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Primed Heated Charge",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s6",
+      "mod": "Pistol Pestilence",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "Magnetic Might",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ]
+  },
+  {
+   "id": "qb-2026-12-21-vesper-77-god",
+   "date": "2026-12-21",
+   "title": "Vesper 77 God Build",
+   "activity": "Steel Path",
+   "kind": "secondary",
+   "item": "Vesper 77",
+   "top": null,
+   "exilus": "Eject Magazine",
+   "mods": [
+    "Semi-Pistol Cannonade",
+    "Pistol Acuity",
+    "Leaded Gas",
+    "Primed Target Cracker",
+    "Creeping Bullseye",
+    "Perpetual Agony",
+    "Augur Seeker",
+    "Pistol Elementalist"
+   ],
+   "arcanes": [
+    "Secondary Deadhead"
+   ],
+   "helminth": null,
+   "claimed": "59/60, 4 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 4,
+   "forma": {
+    "total": 4,
+    "regular": 4,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 1,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s1",
+      "mod": "Pistol Acuity",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Target Cracker",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s4",
+      "mod": "Creeping Bullseye",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s7",
+      "mod": "Pistol Elementalist",
+      "pol": "D",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Eject Magazine",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s0",
+      "mod": "Semi-Pistol Cannonade",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Pistol Acuity",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Leaded Gas",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Target Cracker",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Creeping Bullseye",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Perpetual Agony",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s6",
+      "mod": "Augur Seeker",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "Pistol Elementalist",
       "pol": "D",
       "forma": true,
       "rel": "match"
@@ -100801,11 +108939,752 @@
     ]
    },
    "alsoFits": [
-    "Elite Sanctuary Onslaught",
-    "Sanctuary Onslaught"
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ]
+  },
+  {
+   "id": "qb-2026-12-21-harmony-forma-0",
+   "date": "2026-12-21",
+   "title": "Harmony 0 Forma Build",
+   "activity": "Steel Path",
+   "kind": "melee",
+   "item": "Harmony",
+   "top": "Reaping Spiral",
+   "exilus": "Dispatch Overdrive",
+   "mods": [
+    "Galvanized Steel",
+    "Pressure Point",
+    "Spoiled Strike",
+    "Organ Shatter",
+    "Melee Elementalist",
+    "Galvanized Reflex",
+    "Voltaic Strike",
+    "Drifting Contact"
    ],
-   "writeup": "qb-2026-12-14-eso-god",
-   "incarnon": "I Incarnon Form, II Rapid Wrath, III Ready Retaliation, IV Elemental Excess, V Devouring Attrition"
+   "arcanes": [
+    "Melee Exposure"
+   ],
+   "helminth": null,
+   "claimed": "69/70, 0 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 0,
+   "forma": {
+    "total": 0,
+    "regular": 0,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 1,
+    "capacity": 70,
+    "steps": [],
+    "plan": [
+     {
+      "key": "top",
+      "mod": "Reaping Spiral",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "exilus",
+      "mod": "Dispatch Overdrive",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Galvanized Steel",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Pressure Point",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "Spoiled Strike",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Organ Shatter",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Melee Elementalist",
+      "pol": "D",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Galvanized Reflex",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Voltaic Strike",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "Drifting Contact",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ]
+  },
+  {
+   "id": "qb-2026-12-21-harmony-budget",
+   "date": "2026-12-21",
+   "title": "Harmony Budget Build",
+   "activity": "Steel Path",
+   "kind": "melee",
+   "item": "Harmony",
+   "top": "Reaping Spiral",
+   "exilus": "Dispatch Overdrive",
+   "mods": [
+    "Condition Overload",
+    "Galvanized Steel",
+    "Pressure Point",
+    "Spoiled Strike",
+    "Organ Shatter",
+    "Galvanized Reflex",
+    "Voltaic Strike",
+    "Drifting Contact"
+   ],
+   "arcanes": [
+    "Melee Exposure"
+   ],
+   "helminth": null,
+   "claimed": "70/70, 1 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 1,
+   "forma": {
+    "total": 1,
+    "regular": 1,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 0,
+    "capacity": 70,
+    "steps": [
+     {
+      "key": "s1",
+      "mod": "Galvanized Steel",
+      "pol": "V",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "top",
+      "mod": "Reaping Spiral",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "exilus",
+      "mod": "Dispatch Overdrive",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Condition Overload",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Galvanized Steel",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Pressure Point",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Spoiled Strike",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Organ Shatter",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Galvanized Reflex",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Voltaic Strike",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "Drifting Contact",
+      "pol": "D",
+      "forma": false,
+      "rel": "match"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ]
+  },
+  {
+   "id": "qb-2026-12-21-harmony-forma-2",
+   "date": "2026-12-21",
+   "title": "Harmony 2 Forma Build",
+   "activity": "Steel Path",
+   "kind": "melee",
+   "item": "Harmony",
+   "top": "Reaping Spiral",
+   "exilus": "Dispatch Overdrive",
+   "mods": [
+    "Condition Overload",
+    "Galvanized Steel",
+    "Primed Pressure Point",
+    "Spoiled Strike",
+    "Organ Shatter",
+    "Melee Elementalist",
+    "Galvanized Reflex",
+    "Voltaic Strike"
+   ],
+   "arcanes": [
+    "Melee Exposure"
+   ],
+   "helminth": null,
+   "claimed": "70/70, 2 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 2,
+   "forma": {
+    "total": 2,
+    "regular": 2,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 0,
+    "capacity": 70,
+    "steps": [
+     {
+      "key": "s1",
+      "mod": "Galvanized Steel",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s2",
+      "mod": "Primed Pressure Point",
+      "pol": "V",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "top",
+      "mod": "Reaping Spiral",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "exilus",
+      "mod": "Dispatch Overdrive",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Condition Overload",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Galvanized Steel",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Primed Pressure Point",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Spoiled Strike",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Organ Shatter",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Melee Elementalist",
+      "pol": "D",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s6",
+      "mod": "Galvanized Reflex",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "Voltaic Strike",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ]
+  },
+  {
+   "id": "qb-2026-12-21-harmony-forma-3",
+   "date": "2026-12-21",
+   "title": "Harmony 3 Forma Build",
+   "activity": "Steel Path",
+   "kind": "melee",
+   "item": "Harmony",
+   "top": "Reaping Spiral",
+   "exilus": "Dispatch Overdrive",
+   "mods": [
+    "Condition Overload",
+    "Galvanized Steel",
+    "Primed Pressure Point",
+    "Spoiled Strike",
+    "Killing Blow",
+    "Organ Shatter",
+    "Galvanized Reflex",
+    "Voltaic Strike"
+   ],
+   "arcanes": [
+    "Melee Exposure"
+   ],
+   "helminth": null,
+   "claimed": "70/70, 3 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 3,
+   "forma": {
+    "total": 3,
+    "regular": 3,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 0,
+    "capacity": 70,
+    "steps": [
+     {
+      "key": "s1",
+      "mod": "Galvanized Steel",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s2",
+      "mod": "Primed Pressure Point",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s6",
+      "mod": "Galvanized Reflex",
+      "pol": "V",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "top",
+      "mod": "Reaping Spiral",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "exilus",
+      "mod": "Dispatch Overdrive",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Condition Overload",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Galvanized Steel",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Primed Pressure Point",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Spoiled Strike",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Killing Blow",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Organ Shatter",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Galvanized Reflex",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s7",
+      "mod": "Voltaic Strike",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ]
+  },
+  {
+   "id": "qb-2026-12-21-harmony-god",
+   "date": "2026-12-21",
+   "title": "Harmony God Build",
+   "activity": "Steel Path",
+   "kind": "melee",
+   "item": "Harmony",
+   "top": "Reaping Spiral",
+   "exilus": "Dispatch Overdrive",
+   "mods": [
+    "Condition Overload",
+    "Sacrificial Steel",
+    "Primed Pressure Point",
+    "Killing Blow",
+    "Amalgam Organ Shatter",
+    "Melee Elementalist",
+    "Lasting Sting",
+    "Galvanized Reflex"
+   ],
+   "arcanes": [
+    "Melee Exposure"
+   ],
+   "helminth": null,
+   "claimed": "68/70, 5 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 5,
+   "forma": {
+    "total": 5,
+    "regular": 4,
+    "umbra": 1,
+    "stance": 0,
+    "remaining": 2,
+    "capacity": 70,
+    "steps": [
+     {
+      "key": "s1",
+      "mod": "Sacrificial Steel",
+      "pol": "U",
+      "umbra": true
+     },
+     {
+      "key": "s2",
+      "mod": "Primed Pressure Point",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s3",
+      "mod": "Killing Blow",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s6",
+      "mod": "Lasting Sting",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s7",
+      "mod": "Galvanized Reflex",
+      "pol": "V",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "top",
+      "mod": "Reaping Spiral",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "exilus",
+      "mod": "Dispatch Overdrive",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Condition Overload",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Sacrificial Steel",
+      "pol": "U",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Primed Pressure Point",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Killing Blow",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Amalgam Organ Shatter",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Melee Elementalist",
+      "pol": "D",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s6",
+      "mod": "Lasting Sting",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s7",
+      "mod": "Galvanized Reflex",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ]
   }
  ]
 }

@@ -15,6 +15,8 @@ const state = {
   frameSlug: null,
   frameStatus: "",
   frameStep: {},
+  weaponSlug: null,
+  weaponStep: {},
   homeQ: ""
 };
 
@@ -583,13 +585,15 @@ const VIEW_PANEL = {
   home: "panel-home",
   warframes: "panel-warframes",
   frame: "panel-frame",
+  weapons: "panel-weapons",
+  weapon: "panel-weapon",
   activities: "panel-activities",
   events: "panel-events",
   "all-round": "panel-all-round",
   weekly: "panel-weekly",
   editor: "panel-editor"
 };
-const VIEW_NAV = { home: "home", warframes: "warframes", frame: "warframes", activities: "activities", events: "events" };
+const VIEW_NAV = { home: "home", warframes: "warframes", frame: "warframes", weapons: "weapons", weapon: "weapons", activities: "activities", events: "events" };
 
 function readRoute() {
   const h = UI().parseHash();
@@ -597,6 +601,7 @@ function readRoute() {
   state.activityId = h.activityId;
   state.subId = h.subId;
   state.frameSlug = h.frameSlug;
+  state.weaponSlug = h.weaponSlug;
   if (h.tab === "warframes") state.frameStatus = h.filters.status || "";
 }
 
@@ -747,6 +752,100 @@ function renderFramePage() {
     ${extrasHtml}`;
 }
 
+/* ---------- weapons library ---------- */
+
+/* A weapon record is one weapon's Forma ladder: the quick builds that
+   carry a ladder step number, plus any same-family step entries (older
+   ladders mark only their 0 Forma step). Single weapon builds that are
+   part of a frame loadout are not ladders and stay on their frame pages. */
+function weaponRecords() {
+  const all = state.data?.quickBuilds || [];
+  const fams = new Map();
+  for (const b of all) {
+    if (b.kind === "warframe" || b.ladder == null) continue;
+    const prefix = b.id.replace(/-(forma-\d+|budget|god)$/, "");
+    if (!fams.has(prefix)) fams.set(prefix, []);
+    fams.get(prefix).push(b);
+  }
+  const recs = new Map();
+  for (const [prefix, steps] of fams) {
+    const item = steps[0].item;
+    const sibs = all.filter((b) => b.kind !== "warframe" && b.item === item
+      && b.id.startsWith(prefix) && !steps.includes(b));
+    const ladder = [...steps, ...sibs].sort((a, b) => a.forma.total - b.forma.total);
+    if (!recs.has(item)) recs.set(item, { name: item, kind: ladder[0].kind, ladder });
+  }
+  return [...recs.values()].map((r) => ({
+    ...r,
+    status: r.ladder.every((b) => b.status === "Team-reviewed") ? "Team-reviewed" : PENDING
+  })).sort((a, b) => a.name.localeCompare(b.name));
+}
+
+function weaponRecord(slug) {
+  return weaponRecords().find((r) => slugify(r.name) === slug) || null;
+}
+
+function renderWeapons() {
+  const root = $("weapons-root");
+  if (!root) return;
+  const recs = weaponRecords();
+  let lastLetter = "";
+  const rows = recs.map((r) => {
+    const letter = r.name.charAt(0).toUpperCase();
+    const head = letter !== lastLetter ? `<h3 class="frame-letter">${escapeHtml(letter)}</h3>` : "";
+    lastLetter = letter;
+    const kindLabel = r.kind === "primary" ? "Primary" : r.kind === "secondary" ? "Secondary" : "Melee";
+    return `${head}<a class="frame-row" href="#weapon/${slugify(r.name)}">
+      <span class="frame-name">${escapeHtml(r.name)}</span>
+      <span class="frame-tiers muted">${kindLabel} · God · Budget</span>
+      ${statusPill({ status: r.status })}
+    </a>`;
+  }).join("");
+  root.innerHTML = `<p class="lead">Every weapon with a full Forma ladder, A to Z. Open one for its ladder, from 0 Forma up to its God build.</p>
+    <div class="frame-list">${rows || noResults("No weapon ladders yet.")}</div>`;
+}
+
+/* ---------- one weapon's page ---------- */
+
+function renderWeaponPage() {
+  const root = $("weapon-root");
+  if (!root) return;
+  const rec = weaponRecord(state.weaponSlug);
+  if (!rec) {
+    root.innerHTML = `<p><a class="back" href="#weapons">Back to Weapons</a></p><p class="error">That weapon was not found.</p>`;
+    return;
+  }
+  if (!window.WFMods || !window.WFMods.buildCard) {
+    root.innerHTML = `<p><a class="back" href="#weapons">Back to Weapons</a></p><p class="muted">Loading build data…</p>`;
+    return;
+  }
+  const card = window.WFMods.buildCard;
+  const ladder = rec.ladder;
+  const topStep = ladder.length - 1;
+  let sel = state.weaponStep[slugify(rec.name)];
+  if (sel == null || sel > topStep) sel = topStep;
+  const selBuild = ladder[sel];
+  const isBudget = (b) => /Budget/.test(b.title || "");
+  const stepLabel = sel === topStep ? "God build"
+    : (isBudget(selBuild) ? `${selBuild.forma.total} Forma · Budget build` : `${selBuild.forma.total} Forma build`);
+  const chips = ladder.map((b, k) => {
+    const label = k === topStep ? "God" : (isBudget(b) ? `${b.forma.total} · Budget` : String(b.forma.total));
+    return `<button type="button" class="chip" data-weapon-step="${k}" aria-pressed="${k === sel ? "true" : "false"}">${label}</button>`;
+  }).join("");
+  root.innerHTML = `<p><a class="back" href="#weapons">Back to Weapons</a></p>
+    <div class="frame-head">
+      <h2>${escapeHtml(rec.name)}</h2>
+      ${statusPill({ status: rec.status })}
+    </div>
+    <p class="lead">Riven-free builds for ${escapeHtml(rec.name)} at every Forma step, from 0 Forma up to the God build. The Budget build anchors the low steps. Open any step in Build Your Own to edit it in the arsenal.</p>
+    <section class="frame-tier">
+      <h3 class="section-title">Forma ladder</h3>
+      <div class="chips ladder-bar" role="group" aria-label="Forma steps for ${escapeHtml(rec.name)}">${chips}</div>
+      <h4 class="ladder-step-title">${escapeHtml(stepLabel)}</h4>
+      ${selBuild ? card(selBuild) : ""}
+    </section>`;
+}
+
 /* ---------- activities ---------- */
 
 
@@ -876,6 +975,8 @@ function render() {
   if (state.view === "home") renderHomeResults();
   else if (state.view === "warframes") renderWarframes();
   else if (state.view === "frame") renderFramePage();
+  else if (state.view === "weapons") renderWeapons();
+  else if (state.view === "weapon") renderWeaponPage();
   else if (state.view === "activities") renderActivities();
   else if (state.view === "events") renderEvents();
   else if (state.view === "all-round") renderAllRound();
@@ -955,6 +1056,12 @@ async function init() {
     if (ls && state.frameSlug) {
       state.frameStep[state.frameSlug] = parseInt(ls.dataset.ladderStep, 10) || 0;
       renderFramePage();
+      return;
+    }
+    const ws = event.target.closest("[data-weapon-step]");
+    if (ws && state.weaponSlug) {
+      state.weaponStep[state.weaponSlug] = parseInt(ws.dataset.weaponStep, 10) || 0;
+      renderWeaponPage();
       return;
     }
     const eq = event.target.closest("[data-event-q]");

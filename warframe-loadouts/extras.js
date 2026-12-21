@@ -1,7 +1,7 @@
 /* Shared search, filters, hash, shards, guides, and dialogs for Warframe Loadouts v2. */
 (function (root) {
   "use strict";
-  const TAB_IDS = ["home", "warframes", "frame", "activities", "events", "all-round", "weekly", "editor"];
+  const TAB_IDS = ["home", "warframes", "frame", "weapons", "weapon", "activities", "events", "all-round", "weekly", "editor"];
   const LEGACY_TABS = { "quick-builds": "warframes", "builder": "editor", "mods": "editor" };
   const filtersByTab = {};
   let shardData = null;
@@ -38,6 +38,7 @@
       activityId: tab === "activities" ? (parts[1] || null) : null,
       subId: tab === "activities" ? (parts[2] || null) : null,
       frameSlug: tab === "frame" ? (parts[1] || null) : null,
+      weaponSlug: tab === "weapon" ? (parts[1] || null) : null,
       filters
     };
   }
@@ -47,6 +48,7 @@
     let path;
     if (tab === "home") path = "home";
     else if (tab === "frame") path = "warframe/" + (activityId || "");
+    else if (tab === "weapon") path = "weapon/" + (activityId || "");
     else {
       path = tab;
       if (tab === "activities" && activityId) {
