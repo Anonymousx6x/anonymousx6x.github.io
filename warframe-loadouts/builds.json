@@ -59340,7 +59340,7 @@
     "Adaptation",
     "Rolling Guard",
     "Umbral Intensify",
-    "Intensify",
+    "Hunter Adrenaline",
     "Archon Continuity"
    ],
    "arcanes": [
@@ -59367,7 +59367,7 @@
      },
      {
       "slot": "s6",
-      "mod": "Intensify",
+      "mod": "Hunter Adrenaline",
       "pol": "V"
      },
      {
@@ -59435,7 +59435,7 @@
      },
      {
       "key": "s6",
-      "mod": "Intensify",
+      "mod": "Hunter Adrenaline",
       "pol": "V",
       "forma": true,
       "rel": "match"
@@ -59466,7 +59466,7 @@
     "Adaptation",
     "Rolling Guard",
     "Umbral Intensify",
-    "Archon Intensify",
+    "Blind Rage",
     "Transient Fortitude"
    ],
    "arcanes": [
@@ -59498,7 +59498,7 @@
      },
      {
       "slot": "s6",
-      "mod": "Archon Intensify",
+      "mod": "Blind Rage",
       "pol": "V"
      },
      {
@@ -59566,7 +59566,7 @@
      },
      {
       "key": "s6",
-      "mod": "Archon Intensify",
+      "mod": "Blind Rage",
       "pol": "V",
       "forma": true,
       "rel": "match"
@@ -65121,7 +65121,7 @@
    "top": "Corrosive Projection",
    "exilus": "Power Drift",
    "mods": [
-    "Intensify",
+    "Transient Fortitude",
     "Redirection",
     "Primed Fast Deflection",
     "Adaptation",
@@ -65135,7 +65135,7 @@
     "Arcane Barrier"
    ],
    "helminth": "Roar over Haven.",
-   "claimed": "69/74, 4 Forma (3 regular + 1 Umbra)",
+   "claimed": "74/74, 4 Forma (3 regular + 1 Umbra)",
    "source": "Forma ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
    "ladder": 4,
@@ -65144,7 +65144,7 @@
     "regular": 3,
     "umbra": 1,
     "stance": 0,
-    "remaining": 5,
+    "remaining": 0,
     "capacity": 60,
     "steps": [
      {
@@ -65185,7 +65185,7 @@
      },
      {
       "key": "s0",
-      "mod": "Intensify",
+      "mod": "Transient Fortitude",
       "pol": "",
       "forma": false,
       "rel": "none"
@@ -66908,7 +66908,7 @@
    "top": "Corrosive Projection",
    "exilus": "Primed Sure Footed",
    "mods": [
-    "Intensify",
+    "Umbral Fiber",
     "Primed Flow",
     "Rolling Guard",
     "Adaptation",
@@ -66922,7 +66922,7 @@
     "Arcane Guardian"
    ],
    "helminth": null,
-   "claimed": "69/74, 5 Forma (3 regular + 2 Umbra)",
+   "claimed": "74/74, 5 Forma (3 regular + 2 Umbra)",
    "source": "Forma ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
    "ladder": 5,
@@ -66931,7 +66931,7 @@
     "regular": 3,
     "umbra": 2,
     "stance": 0,
-    "remaining": 5,
+    "remaining": 0,
     "capacity": 60,
     "steps": [
      {
@@ -66977,7 +66977,7 @@
      },
      {
       "key": "s0",
-      "mod": "Intensify",
+      "mod": "Umbral Fiber",
       "pol": "",
       "forma": false,
       "rel": "none"
@@ -67390,7 +67390,7 @@
    "top": "Corrosive Projection",
    "exilus": "Primed Sure Footed",
    "mods": [
-    "Intensify",
+    "Umbral Fiber",
     "Primed Flow",
     "Rolling Guard",
     "Adaptation",
@@ -67404,7 +67404,7 @@
     "Arcane Guardian"
    ],
    "helminth": null,
-   "claimed": "69/74, 4 Forma (2 regular + 2 Umbra)",
+   "claimed": "74/74, 4 Forma (2 regular + 2 Umbra)",
    "source": "Forma ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
    "ladder": 4,
@@ -67413,7 +67413,7 @@
     "regular": 2,
     "umbra": 2,
     "stance": 0,
-    "remaining": 5,
+    "remaining": 0,
     "capacity": 60,
     "steps": [
      {
@@ -67454,7 +67454,7 @@
      },
      {
       "key": "s0",
-      "mod": "Intensify",
+      "mod": "Umbral Fiber",
       "pol": "",
       "forma": false,
       "rel": "none"
@@ -73913,7 +73913,7 @@
    "top": "Growing Power",
    "exilus": "Mesa's Waltz",
    "mods": [
-    "Intensify",
+    "Energy Conversion",
     "Augur Message",
     "Primed Flow",
     "Streamline",
@@ -73924,7 +73924,7 @@
    ],
    "arcanes": [],
    "helminth": null,
-   "claimed": "70/74, 2 Forma (2 Umbra)",
+   "claimed": "74/74, 2 Forma (2 Umbra)",
    "source": "Forma ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
    "ladder": 2,
@@ -73933,7 +73933,7 @@
     "regular": 0,
     "umbra": 2,
     "stance": 0,
-    "remaining": 4,
+    "remaining": 0,
     "capacity": 60,
     "steps": [
      {
@@ -73964,7 +73964,7 @@
      },
      {
       "key": "s0",
-      "mod": "Intensify",
+      "mod": "Energy Conversion",
       "pol": "",
       "forma": false,
       "rel": "none"
@@ -87219,7 +87219,7 @@
    "exilus": "Power Drift",
    "mods": [
     "Flow",
-    "Intensify",
+    "Blind Rage",
     "Primed Continuity",
     "Stretch",
     "Overextended",
@@ -87232,7 +87232,7 @@
     "Arcane Energize"
    ],
    "helminth": null,
-   "claimed": "64/67, 3 Forma (1 regular + 2 Umbra)",
+   "claimed": "66/67, 3 Forma (1 regular + 2 Umbra)",
    "source": "Forma ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
    "ladder": 3,
@@ -87241,12 +87241,12 @@
     "regular": 1,
     "umbra": 2,
     "stance": 0,
-    "remaining": 3,
+    "remaining": 1,
     "capacity": 60,
     "steps": [
      {
       "slot": "s1",
-      "mod": "Intensify",
+      "mod": "Blind Rage",
       "pol": "*"
      },
      {
@@ -87284,7 +87284,7 @@
      },
      {
       "key": "s1",
-      "mod": "Intensify",
+      "mod": "Blind Rage",
       "pol": "*",
       "forma": true,
       "rel": "match"
@@ -92679,7 +92679,7 @@
     "Streamline",
     "Umbral Intensify",
     "Transient Fortitude",
-    "Intensify",
+    "Hunter Adrenaline",
     "Primed Continuity"
    ],
    "arcanes": [
@@ -92774,7 +92774,7 @@
      },
      {
       "key": "s6",
-      "mod": "Intensify",
+      "mod": "Hunter Adrenaline",
       "pol": "V",
       "forma": false,
       "rel": "match"
