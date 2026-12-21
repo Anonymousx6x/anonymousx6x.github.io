@@ -110431,6 +110431,685 @@
     "Void Armageddon",
     "Mirror Defense"
    ]
+  },
+  {
+   "id": "qb-2026-12-21-sobek-forma-0",
+   "date": "2026-12-21",
+   "title": "Kuva Sobek 0 Forma Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Kuva Sobek",
+   "top": null,
+   "exilus": "Vigilante Supplies",
+   "mods": [
+    "Acid Shells",
+    "Clip Delegation",
+    "Critical Deceleration",
+    "Primed Ravage",
+    "Toxic Barrage",
+    "Shotgun Barrage"
+   ],
+   "arcanes": [
+    "Primary Merciless"
+   ],
+   "helminth": null,
+   "claimed": "60/60, 0 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 0,
+   "forma": {
+    "total": 0,
+    "regular": 0,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 0,
+    "capacity": 60,
+    "steps": [],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Vigilante Supplies",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s0",
+      "mod": "Acid Shells",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Clip Delegation",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "Critical Deceleration",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Ravage",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Toxic Barrage",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Shotgun Barrage",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ]
+  },
+  {
+   "id": "qb-2026-12-21-sobek-budget",
+   "date": "2026-12-21",
+   "title": "Kuva Sobek Budget Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Kuva Sobek",
+   "top": null,
+   "exilus": "Vigilante Supplies",
+   "mods": [
+    "Acid Shells",
+    "Clip Delegation",
+    "Critical Deceleration",
+    "Primed Ravage",
+    "Primed Charged Shell",
+    "Shotgun Barrage"
+   ],
+   "arcanes": [
+    "Primary Merciless"
+   ],
+   "helminth": null,
+   "claimed": "58/64, 1 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 1,
+   "forma": {
+    "total": 1,
+    "regular": 1,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 6,
+    "capacity": 64,
+    "steps": [
+     {
+      "key": "s3",
+      "mod": "Primed Ravage",
+      "pol": "V",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Vigilante Supplies",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Acid Shells",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Clip Delegation",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "Critical Deceleration",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Ravage",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Charged Shell",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Shotgun Barrage",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ]
+  },
+  {
+   "id": "qb-2026-12-21-sobek-forma-2",
+   "date": "2026-12-21",
+   "title": "Kuva Sobek 2 Forma Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Kuva Sobek",
+   "top": null,
+   "exilus": "Vigilante Supplies",
+   "mods": [
+    "Acid Shells",
+    "Galvanized Hell",
+    "Clip Delegation",
+    "Critical Deceleration",
+    "Primed Ravage",
+    "Primed Charged Shell",
+    "Shotgun Barrage"
+   ],
+   "arcanes": [
+    "Primary Merciless"
+   ],
+   "helminth": null,
+   "claimed": "66/68, 2 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 2,
+   "forma": {
+    "total": 2,
+    "regular": 2,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 2,
+    "capacity": 68,
+    "steps": [
+     {
+      "key": "s1",
+      "mod": "Galvanized Hell",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Ravage",
+      "pol": "V",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Vigilante Supplies",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Acid Shells",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Galvanized Hell",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Clip Delegation",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Critical Deceleration",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Ravage",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Primed Charged Shell",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s6",
+      "mod": "Shotgun Barrage",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ]
+  },
+  {
+   "id": "qb-2026-12-21-sobek-forma-3",
+   "date": "2026-12-21",
+   "title": "Kuva Sobek 3 Forma Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Kuva Sobek",
+   "top": null,
+   "exilus": "Vigilante Supplies",
+   "mods": [
+    "Acid Shells",
+    "Galvanized Hell",
+    "Clip Delegation",
+    "Blaze",
+    "Critical Deceleration",
+    "Primed Ravage",
+    "Primed Chilling Grasp",
+    "Shotgun Barrage"
+   ],
+   "arcanes": [
+    "Primary Merciless"
+   ],
+   "helminth": null,
+   "claimed": "71/72, 3 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 3,
+   "forma": {
+    "total": 3,
+    "regular": 3,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 1,
+    "capacity": 72,
+    "steps": [
+     {
+      "key": "s1",
+      "mod": "Galvanized Hell",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s5",
+      "mod": "Primed Ravage",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s6",
+      "mod": "Primed Chilling Grasp",
+      "pol": "D",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Vigilante Supplies",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s0",
+      "mod": "Acid Shells",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Galvanized Hell",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Clip Delegation",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Blaze",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Critical Deceleration",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Primed Ravage",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s6",
+      "mod": "Primed Chilling Grasp",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s7",
+      "mod": "Shotgun Barrage",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ]
+  },
+  {
+   "id": "qb-2026-12-21-sobek-god",
+   "date": "2026-12-21",
+   "title": "Kuva Sobek God Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Kuva Sobek",
+   "top": null,
+   "exilus": "Vigilante Supplies",
+   "mods": [
+    "Acid Shells",
+    "Galvanized Hell",
+    "Critical Deceleration",
+    "Primed Ravage",
+    "Primed Chilling Grasp",
+    "Clip Delegation",
+    "Shotgun Barrage",
+    "Primed Charged Shell"
+   ],
+   "arcanes": [
+    "Primary Merciless"
+   ],
+   "helminth": null,
+   "claimed": "70/76, 4 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 4,
+   "forma": {
+    "total": 4,
+    "regular": 4,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 6,
+    "capacity": 76,
+    "steps": [
+     {
+      "key": "s1",
+      "mod": "Galvanized Hell",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Ravage",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Chilling Grasp",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s7",
+      "mod": "Primed Charged Shell",
+      "pol": "-",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Vigilante Supplies",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s0",
+      "mod": "Acid Shells",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Galvanized Hell",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Critical Deceleration",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Ravage",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Chilling Grasp",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Clip Delegation",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Shotgun Barrage",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "Primed Charged Shell",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ]
   }
  ]
 }
