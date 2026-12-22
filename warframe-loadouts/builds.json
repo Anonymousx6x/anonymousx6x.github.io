@@ -99737,363 +99737,6 @@
    "writeup": "qb-2026-12-14-tau-god"
   },
   {
-   "id": "qb-2026-12-14-tau-acceltra-prime-forma-0",
-   "date": "2026-12-14",
-   "title": "Acceltra Prime 0 Forma Build (Fornax endless, Cold)",
-   "activity": "Fornax Racket / Mayhem",
-   "kind": "primary",
-   "item": "Acceltra Prime",
-   "top": null,
-   "exilus": "Rifle Ammo Mutation",
-   "mods": [
-    "Serration",
-    "Vigilante Armaments",
-    "Critical Delay",
-    "Vital Sense",
-    "Rime Rounds",
-    "Hunter Munitions"
-   ],
-   "arcanes": [
-    "Primary Merciless"
-   ],
-   "helminth": null,
-   "claimed": "55/60, 0 Forma",
-   "source": "Quick Build ladder step, Dec 2026",
-   "status": "Not yet team-reviewed",
-   "forma": {
-    "total": 0,
-    "regular": 0,
-    "umbra": 0,
-    "stance": 0,
-    "remaining": 5,
-    "capacity": 60,
-    "steps": [],
-    "plan": [
-     {
-      "key": "exilus",
-      "mod": "Rifle Ammo Mutation",
-      "pol": "V",
-      "forma": false,
-      "rel": "mismatch"
-     },
-     {
-      "key": "s0",
-      "mod": "Serration",
-      "pol": "V",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "s1",
-      "mod": "Vigilante Armaments",
-      "pol": "-",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "s2",
-      "mod": "Critical Delay",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s3",
-      "mod": "Vital Sense",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s4",
-      "mod": "Rime Rounds",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s5",
-      "mod": "Hunter Munitions",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s6",
-      "mod": "",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s7",
-      "mod": "",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     }
-    ]
-   },
-   "alsoFits": [
-    "Fornax",
-    "Racket",
-    "Mayhem",
-    "Tau",
-    "Steel Path"
-   ],
-   "writeup": "qb-2026-12-14-tau-f0",
-   "ladder": 0
-  },
-  {
-   "id": "qb-2026-12-14-tau-acceltra-prime-budget",
-   "date": "2026-12-14",
-   "title": "Acceltra Prime Budget Build (Fornax endless, Cold)",
-   "activity": "Fornax Racket / Mayhem",
-   "kind": "primary",
-   "item": "Acceltra Prime",
-   "top": null,
-   "exilus": "Rifle Ammo Mutation",
-   "mods": [
-    "Serration",
-    "Vigilante Armaments",
-    "Critical Delay",
-    "Vital Sense",
-    "Primed Cryo Rounds",
-    "Hunter Munitions",
-    "Rime Rounds"
-   ],
-   "arcanes": [
-    "Primary Merciless"
-   ],
-   "helminth": null,
-   "claimed": "57/60, 1 Forma",
-   "source": "Quick Build ladder step, Dec 2026",
-   "status": "Not yet team-reviewed",
-   "forma": {
-    "total": 1,
-    "regular": 1,
-    "umbra": 0,
-    "stance": 0,
-    "remaining": 3,
-    "capacity": 60,
-    "steps": [
-     {
-      "key": "s4",
-      "mod": "Primed Cryo Rounds",
-      "pol": "D",
-      "umbra": false
-     }
-    ],
-    "plan": [
-     {
-      "key": "exilus",
-      "mod": "Rifle Ammo Mutation",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s0",
-      "mod": "Serration",
-      "pol": "V",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "s1",
-      "mod": "Vigilante Armaments",
-      "pol": "-",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "s2",
-      "mod": "Critical Delay",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s3",
-      "mod": "Vital Sense",
-      "pol": "V",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "s4",
-      "mod": "Primed Cryo Rounds",
-      "pol": "D",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s5",
-      "mod": "Hunter Munitions",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s6",
-      "mod": "Rime Rounds",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s7",
-      "mod": "",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     }
-    ]
-   },
-   "alsoFits": [
-    "Fornax",
-    "Racket",
-    "Mayhem",
-    "Tau",
-    "Steel Path"
-   ],
-   "writeup": "qb-2026-12-14-tau-budget"
-  },
-  {
-   "id": "qb-2026-12-14-tau-acceltra-prime-god",
-   "date": "2026-12-14",
-   "title": "Acceltra Prime God Build (Fornax endless, Cold)",
-   "activity": "Fornax Racket / Mayhem",
-   "kind": "primary",
-   "item": "Acceltra Prime",
-   "top": null,
-   "exilus": "Rifle Ammo Mutation",
-   "mods": [
-    "Serration",
-    "Galvanized Chamber",
-    "Vigilante Armaments",
-    "Critical Delay",
-    "Vital Sense",
-    "Primed Cryo Rounds",
-    "Hunter Munitions",
-    "Rime Rounds"
-   ],
-   "arcanes": [
-    "Primary Merciless"
-   ],
-   "helminth": null,
-   "claimed": "57/60, 4 Forma",
-   "source": "Quick Build ladder step, Dec 2026",
-   "status": "Not yet team-reviewed",
-   "forma": {
-    "total": 4,
-    "regular": 4,
-    "umbra": 0,
-    "stance": 0,
-    "remaining": 3,
-    "capacity": 60,
-    "steps": [
-     {
-      "key": "s3",
-      "mod": "Critical Delay",
-      "pol": "-",
-      "umbra": false
-     },
-     {
-      "key": "s4",
-      "mod": "Vital Sense",
-      "pol": "V",
-      "umbra": false
-     },
-     {
-      "key": "s5",
-      "mod": "Primed Cryo Rounds",
-      "pol": "D",
-      "umbra": false
-     },
-     {
-      "key": "s6",
-      "mod": "Hunter Munitions",
-      "pol": "V",
-      "umbra": false
-     }
-    ],
-    "plan": [
-     {
-      "key": "exilus",
-      "mod": "Rifle Ammo Mutation",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s0",
-      "mod": "Serration",
-      "pol": "V",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "s1",
-      "mod": "Galvanized Chamber",
-      "pol": "V",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "s2",
-      "mod": "Vigilante Armaments",
-      "pol": "-",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "s3",
-      "mod": "Critical Delay",
-      "pol": "-",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s4",
-      "mod": "Vital Sense",
-      "pol": "V",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s5",
-      "mod": "Primed Cryo Rounds",
-      "pol": "D",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s6",
-      "mod": "Hunter Munitions",
-      "pol": "V",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s7",
-      "mod": "Rime Rounds",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     }
-    ]
-   },
-   "alsoFits": [
-    "Fornax",
-    "Racket",
-    "Mayhem",
-    "Tau",
-    "Steel Path"
-   ],
-   "writeup": "qb-2026-12-14-tau-god"
-  },
-  {
    "id": "qb-2026-12-14-eso-mesa-prime-forma-0",
    "date": "2026-12-14",
    "title": "Mesa Prime 0 Forma Build (Elite Sanctuary Onslaught)",
@@ -111082,6 +110725,686 @@
      {
       "key": "s7",
       "mod": "Primed Charged Shell",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ]
+  },
+  {
+   "id": "qb-2026-12-21-acceltra-prime-forma-0",
+   "date": "2026-12-21",
+   "title": "Acceltra Prime 0 Forma Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Acceltra Prime",
+   "top": null,
+   "exilus": "Vigilante Supplies",
+   "mods": [
+    "Galvanized Chamber",
+    "Critical Delay",
+    "Vital Sense",
+    "Wildfire",
+    "Caustic Induction",
+    "Vile Acceleration"
+   ],
+   "arcanes": [
+    "Primary Merciless"
+   ],
+   "helminth": null,
+   "claimed": "58/60, 0 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 0,
+   "forma": {
+    "total": 0,
+    "regular": 0,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 2,
+    "capacity": 60,
+    "steps": [],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Vigilante Supplies",
+      "pol": "V",
+      "forma": false,
+      "rel": "mismatch"
+     },
+     {
+      "key": "s0",
+      "mod": "Galvanized Chamber",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Critical Delay",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Vital Sense",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Wildfire",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Caustic Induction",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Vile Acceleration",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ]
+  },
+  {
+   "id": "qb-2026-12-21-acceltra-prime-budget",
+   "date": "2026-12-21",
+   "title": "Acceltra Prime Budget Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Acceltra Prime",
+   "top": null,
+   "exilus": "Vigilante Supplies",
+   "mods": [
+    "Galvanized Chamber",
+    "Critical Delay",
+    "Vital Sense",
+    "Hammer Shot",
+    "Primed Cryo Rounds",
+    "Caustic Induction",
+    "Vile Acceleration"
+   ],
+   "arcanes": [
+    "Primary Merciless"
+   ],
+   "helminth": null,
+   "claimed": "60/60, 1 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 1,
+   "forma": {
+    "total": 1,
+    "regular": 1,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 0,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s4",
+      "mod": "Primed Cryo Rounds",
+      "pol": "D",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Vigilante Supplies",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Galvanized Chamber",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Critical Delay",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Vital Sense",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Hammer Shot",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Cryo Rounds",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Caustic Induction",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Vile Acceleration",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ]
+  },
+  {
+   "id": "qb-2026-12-21-acceltra-prime-forma-2",
+   "date": "2026-12-21",
+   "title": "Acceltra Prime 2 Forma Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Acceltra Prime",
+   "top": null,
+   "exilus": "Vigilante Supplies",
+   "mods": [
+    "Serration",
+    "Galvanized Chamber",
+    "Critical Delay",
+    "Vital Sense",
+    "Primed Cryo Rounds",
+    "Caustic Induction",
+    "Vile Acceleration"
+   ],
+   "arcanes": [
+    "Primary Merciless"
+   ],
+   "helminth": null,
+   "claimed": "58/60, 2 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 2,
+   "forma": {
+    "total": 2,
+    "regular": 2,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 2,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s3",
+      "mod": "Vital Sense",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Cryo Rounds",
+      "pol": "D",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Vigilante Supplies",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Serration",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Galvanized Chamber",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Critical Delay",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Vital Sense",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Cryo Rounds",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Caustic Induction",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Vile Acceleration",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ]
+  },
+  {
+   "id": "qb-2026-12-21-acceltra-prime-forma-3",
+   "date": "2026-12-21",
+   "title": "Acceltra Prime 3 Forma Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Acceltra Prime",
+   "top": null,
+   "exilus": "Vigilante Supplies",
+   "mods": [
+    "Galvanized Chamber",
+    "Critical Delay",
+    "Vital Sense",
+    "Hammer Shot",
+    "Primed Cryo Rounds",
+    "Malignant Force",
+    "Caustic Induction",
+    "Vile Acceleration"
+   ],
+   "arcanes": [
+    "Primary Merciless"
+   ],
+   "helminth": null,
+   "claimed": "59/60, 3 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 3,
+   "forma": {
+    "total": 3,
+    "regular": 3,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 1,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s3",
+      "mod": "Hammer Shot",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Cryo Rounds",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s7",
+      "mod": "Vile Acceleration",
+      "pol": "-",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Vigilante Supplies",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Galvanized Chamber",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Critical Delay",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Vital Sense",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Hammer Shot",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Cryo Rounds",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Malignant Force",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Caustic Induction",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "Vile Acceleration",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ]
+  },
+  {
+   "id": "qb-2026-12-21-acceltra-prime-god",
+   "date": "2026-12-21",
+   "title": "Acceltra Prime God Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Acceltra Prime",
+   "top": null,
+   "exilus": "Vigilante Supplies",
+   "mods": [
+    "Serration",
+    "Galvanized Chamber",
+    "Critical Delay",
+    "Vital Sense",
+    "Hammer Shot",
+    "Primed Cryo Rounds",
+    "Caustic Induction",
+    "Vile Acceleration"
+   ],
+   "arcanes": [
+    "Primary Merciless"
+   ],
+   "helminth": null,
+   "claimed": "59/60, 4 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 4,
+   "forma": {
+    "total": 4,
+    "regular": 4,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 1,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s3",
+      "mod": "Vital Sense",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s4",
+      "mod": "Hammer Shot",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s5",
+      "mod": "Primed Cryo Rounds",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s7",
+      "mod": "Vile Acceleration",
+      "pol": "-",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Vigilante Supplies",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Serration",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Galvanized Chamber",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Critical Delay",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Vital Sense",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Hammer Shot",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Primed Cryo Rounds",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s6",
+      "mod": "Caustic Induction",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "Vile Acceleration",
       "pol": "-",
       "forma": true,
       "rel": "match"
