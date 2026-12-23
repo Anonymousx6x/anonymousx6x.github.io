@@ -6456,6 +6456,342 @@
       "confidence": "",
       "test": ""
      }
+    },
+    {
+     "id": "defection",
+     "name": "Defection",
+     "build": {
+      "status": "pending",
+      "pendingMessage": "Not yet team-reviewed",
+      "role": "Escort defector groups to extraction.",
+      "warframe": {
+       "name": "",
+       "aura": "",
+       "mods": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       "exilus": "",
+       "arcanes": [
+        "",
+        ""
+       ],
+       "helminth": "",
+       "shards": [
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       "forma": "",
+       "capacity": ""
+      },
+      "primary": {
+       "name": "",
+       "mods": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       "exilus": "",
+       "arcane": "",
+       "incarnon": "",
+       "stance": "",
+       "forma": "",
+       "capacity": ""
+      },
+      "secondary": {
+       "name": "",
+       "mods": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       "exilus": "",
+       "arcane": "",
+       "incarnon": "",
+       "stance": "",
+       "forma": "",
+       "capacity": ""
+      },
+      "melee": {
+       "name": "",
+       "mods": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       "exilus": "",
+       "arcane": "",
+       "incarnon": "",
+       "stance": "",
+       "forma": "",
+       "capacity": ""
+      },
+      "companion": {
+       "name": "",
+       "weapon": "",
+       "mods": "",
+       "notes": ""
+      },
+      "operator": {
+       "school": "",
+       "nodes": "",
+       "amp": "",
+       "magus": "",
+       "ampArcanes": ""
+      },
+      "extra": "",
+      "why": [],
+      "confidence": "",
+      "test": ""
+     }
+    },
+    {
+     "id": "infested-salvage",
+     "name": "Infested Salvage",
+     "build": {
+      "status": "pending",
+      "pendingMessage": "Not yet team-reviewed",
+      "role": "Power and defend the consoles.",
+      "warframe": {
+       "name": "",
+       "aura": "",
+       "mods": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       "exilus": "",
+       "arcanes": [
+        "",
+        ""
+       ],
+       "helminth": "",
+       "shards": [
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       "forma": "",
+       "capacity": ""
+      },
+      "primary": {
+       "name": "",
+       "mods": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       "exilus": "",
+       "arcane": "",
+       "incarnon": "",
+       "stance": "",
+       "forma": "",
+       "capacity": ""
+      },
+      "secondary": {
+       "name": "",
+       "mods": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       "exilus": "",
+       "arcane": "",
+       "incarnon": "",
+       "stance": "",
+       "forma": "",
+       "capacity": ""
+      },
+      "melee": {
+       "name": "",
+       "mods": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       "exilus": "",
+       "arcane": "",
+       "incarnon": "",
+       "stance": "",
+       "forma": "",
+       "capacity": ""
+      },
+      "companion": {
+       "name": "",
+       "weapon": "",
+       "mods": "",
+       "notes": ""
+      },
+      "operator": {
+       "school": "",
+       "nodes": "",
+       "amp": "",
+       "magus": "",
+       "ampArcanes": ""
+      },
+      "extra": "",
+      "why": [],
+      "confidence": "",
+      "test": ""
+     }
+    },
+    {
+     "id": "hijack",
+     "name": "Hijack",
+     "build": {
+      "status": "pending",
+      "pendingMessage": "Not yet team-reviewed",
+      "role": "Escort the payload to extraction.",
+      "warframe": {
+       "name": "",
+       "aura": "",
+       "mods": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       "exilus": "",
+       "arcanes": [
+        "",
+        ""
+       ],
+       "helminth": "",
+       "shards": [
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       "forma": "",
+       "capacity": ""
+      },
+      "primary": {
+       "name": "",
+       "mods": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       "exilus": "",
+       "arcane": "",
+       "incarnon": "",
+       "stance": "",
+       "forma": "",
+       "capacity": ""
+      },
+      "secondary": {
+       "name": "",
+       "mods": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       "exilus": "",
+       "arcane": "",
+       "incarnon": "",
+       "stance": "",
+       "forma": "",
+       "capacity": ""
+      },
+      "melee": {
+       "name": "",
+       "mods": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       "exilus": "",
+       "arcane": "",
+       "incarnon": "",
+       "stance": "",
+       "forma": "",
+       "capacity": ""
+      },
+      "companion": {
+       "name": "",
+       "weapon": "",
+       "mods": "",
+       "notes": ""
+      },
+      "operator": {
+       "school": "",
+       "nodes": "",
+       "amp": "",
+       "magus": "",
+       "ampArcanes": ""
+      },
+      "extra": "",
+      "why": [],
+      "confidence": "",
+      "test": ""
+     }
     }
    ]
   },
@@ -9665,7 +10001,121 @@
     ],
     "confidence": "Checked against the game data export and the wiki.",
     "test": ""
-   }
+   },
+   "subActivities": [
+    {
+     "id": "sanctuary-onslaught",
+     "name": "Sanctuary Onslaught",
+     "build": {
+      "status": "pending",
+      "pendingMessage": "Not yet team-reviewed",
+      "role": "Keep Efficiency up through the zones.",
+      "warframe": {
+       "name": "",
+       "aura": "",
+       "mods": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       "exilus": "",
+       "arcanes": [
+        "",
+        ""
+       ],
+       "helminth": "",
+       "shards": [
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       "forma": "",
+       "capacity": ""
+      },
+      "primary": {
+       "name": "",
+       "mods": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       "exilus": "",
+       "arcane": "",
+       "incarnon": "",
+       "stance": "",
+       "forma": "",
+       "capacity": ""
+      },
+      "secondary": {
+       "name": "",
+       "mods": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       "exilus": "",
+       "arcane": "",
+       "incarnon": "",
+       "stance": "",
+       "forma": "",
+       "capacity": ""
+      },
+      "melee": {
+       "name": "",
+       "mods": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       "exilus": "",
+       "arcane": "",
+       "incarnon": "",
+       "stance": "",
+       "forma": "",
+       "capacity": ""
+      },
+      "companion": {
+       "name": "",
+       "weapon": "",
+       "mods": "",
+       "notes": ""
+      },
+      "operator": {
+       "school": "",
+       "nodes": "",
+       "amp": "",
+       "magus": "",
+       "ampArcanes": ""
+      },
+      "extra": "",
+      "why": [],
+      "confidence": "",
+      "test": ""
+     }
+    }
+   ]
   },
   {
    "id": "steel-path",
