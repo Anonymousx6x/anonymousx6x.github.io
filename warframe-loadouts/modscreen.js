@@ -672,15 +672,11 @@
       const items = matched.filter((b) => b.kind === k);
       return items.length ? `<h2 class="section-title" style="margin:22px 0 10px">${KIND_LABEL[k]} (${items.length})</h2><div class="bgrid">${items.map(buildCard).join("")}</div>` : "";
     }).join("");
-    const ex = S.builds.quickBuildsExcluded || [];
     const empty = matched.length ? "" : `<p class="muted" data-no-results>No Quick Builds match that filter.</p>`;
     const body = `<p class="lead">${list.length} Quick Builds that fit the rules. Each shows its total Forma and where it goes, worked out by this app from wiki mod data. Each card is marked Not yet team-reviewed or Team-reviewed.</p>
       ${bar}
       ${empty}${groups}
-      <details class="excluded"><summary>Not imported and why (${ex.length})</summary>
-        <table class="extable"><thead><tr><th>Date</th><th>Build</th><th>Why not</th></tr></thead><tbody>
-        ${ex.map((x) => `<tr><td>${esc(x.date)}</td><td>${esc(x.title)}<br><span class="muted small">${esc(window.WFUI && window.WFUI.formatSource ? window.WFUI.formatSource(x.source) : "")}</span></td><td>${esc((x.reasons || []).join("; "))}</td></tr>`).join("")}
-        </tbody></table></details>`;
+`;
     if (opts && opts.keepBar && root.dataset.ready) {
       const gridHost = root.querySelector("[data-qb-body]");
       if (gridHost) {

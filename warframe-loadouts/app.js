@@ -680,15 +680,10 @@ function renderWarframes() {
       ${statusPill({ status: f.status })}
     </a>`;
   }).join("");
-  const ex = state.data.quickBuildsExcluded || [];
-  const excluded = ex.length ? `<details class="excluded"><summary>Not imported and why (${ex.length})</summary>
-    <table class="extable"><thead><tr><th>Date</th><th>Build</th><th>Why not</th></tr></thead><tbody>
-    ${ex.map((x) => `<tr><td>${escapeHtml(x.date)}</td><td>${escapeHtml(x.title)}<br><span class="muted small">${escapeHtml(UI().formatSource ? UI().formatSource(x.source) : "")}</span></td><td>${escapeHtml((x.reasons || []).join("; "))}</td></tr>`).join("")}
-    </tbody></table></details>` : "";
   root.innerHTML = `<p class="lead">Every Warframe, A to Z. Open one for its Forma ladder, from 0 Forma up to its God build.</p>
     ${chips}
     <div class="frame-list">${rows || noResults("No Warframes carry that review status yet.")}</div>
-    ${excluded}`;
+    `;
 }
 
 /* ---------- one frame's page ---------- */
