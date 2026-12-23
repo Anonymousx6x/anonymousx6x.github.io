@@ -2679,7 +2679,7 @@
      "exilus": "Power Drift",
      "arcanes": [
       "Arcane Camisado",
-      "Arcane Hot Shot"
+      "Arcane Thermodynamic"
      ],
      "helminth": "",
      "shards": [
@@ -2829,7 +2829,7 @@
     "extra": "",
     "why": [
      "Orders spawn across four battlefield tiles in a 1-2-3-4-3-2-1 pattern, so the run is mostly travel between fights: Uriel's summoned demons from Demonium move with him and are already on target when each order starts, instead of a stationary defense kit being left behind on the previous tile.",
-     "The faction is Mixed and the level is Normal, so no single elemental answer covers every tile: this build leans on Heat, with Archon Vitality doubling Heat status damage, the Infernum augment in the mod list, and Arcane Hot Shot converting Heat procs into weapon critical chance, a package that works into every faction the pattern rotates through.",
+     "The faction is Mixed and the level is Normal, so no single elemental answer covers every tile: this build leans on Heat, with Archon Vitality doubling Heat status damage, the Infernum augment in the mod list, and Arcane Thermodynamic converting the kit's Health Orb drops into weapon Heat damage, a package that works into every faction the pattern rotates through.",
      "Arcane Camisado rewards the summon rotation directly: it raises the damage of summoned minions and returns Ability Strength from their kills, so arriving at a new tile, summoning, and fighting is one continuous loop rather than a setup cost at each stop.",
      "Long objective distances punish an empty energy pool at the wrong moment: Primed Flow, Equilibrium, and Growing Power keep the rotation funded tile after tile, and Primed Continuity plus Stretch keep the demons and area effects up for the whole fight at each order instead of expiring mid-clear.",
      "Torid chains clear the clustered spawns at each order site, Laetum is the single-target answer for the toughest unit on a tile, and Xoris throws cover the run between tiles, so the same loadout handles the travel legs and the stand-and-fight orders without a swap."
@@ -10900,7 +10900,7 @@
     "exilus": "Primed Sure Footed",
     "arcanes": [
      "Arcane Camisado",
-     "Arcane Hot Shot"
+     "Arcane Thermodynamic"
     ],
     "helminth": null,
     "shards": [
@@ -11684,7 +11684,7 @@
    },
    "extra": "Uriel is 5 Forma, 71 of 74, with 259% Ability Strength before Growing Power (284% while the aura is up). The rotation runs at 45% Efficiency, paid by Equilibrium's orb conversion; in sparse spawns it can stall between casts. Companion, Archwing, Necramech, and K-Drive Forma totals are from the write-up because those items are not in the app catalog; read the Arsenal bar.",
    "why": [
-    "Arcane Camisado and Arcane Hot Shot are the arcane pair: Camisado raises Ability Strength on the next cast after the summoned demons attack, and Hot Shot pays weapon Critical Chance for Heat status the kit's abilities inflict. Ability Strength is 259% before Growing Power (284% while the aura is up).",
+    "Arcane Camisado and Arcane Thermodynamic are the arcane pair: Camisado raises Ability Strength on the next cast after the summoned demons attack, and Thermodynamic pays weapon Heat Damage for the Health Orbs the kit's kills drop, stacking to +240%. Ability Strength is 259% before Growing Power (284% while the aura is up).",
     "No Helminth subsume. Infernalis stays, and Infernum's fireballs are the engine: they charge Brimstone and spend it on snapshot fields under Demonium's vulnerability.",
     "Phenmor Incarnon is the default primary. Acceltra Prime, riven-free with Hammer Shot, is the swap for bosses, Archon Hunts, and large packs.",
     "For Netracells, leave demons unsummoned and use Phenmor.",
@@ -13969,7 +13969,7 @@
    ],
    "arcanes": [
     "Arcane Camisado",
-    "Arcane Hot Shot"
+    "Arcane Thermodynamic"
    ],
    "helminth": null,
    "claimed": "71/74, 5 Forma",
@@ -45097,7 +45097,7 @@
    ],
    "arcanes": [
     "Arcane Camisado",
-    "Arcane Hot Shot"
+    "Arcane Thermodynamic"
    ],
    "helminth": null,
    "claimed": "71/74, 5 Forma",
@@ -90887,7 +90887,7 @@
    ],
    "arcanes": [
     "Arcane Camisado",
-    "Arcane Hot Shot"
+    "Arcane Thermodynamic"
    ],
    "helminth": null,
    "claimed": "73/74, 3 Forma",
@@ -91013,7 +91013,7 @@
    ],
    "arcanes": [
     "Arcane Camisado",
-    "Arcane Hot Shot"
+    "Arcane Thermodynamic"
    ],
    "helminth": null,
    "claimed": "71/74, 4 Forma",
