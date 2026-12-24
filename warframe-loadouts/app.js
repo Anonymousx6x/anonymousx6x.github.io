@@ -221,9 +221,11 @@ function renderLoadoutCard(kit, { expanded, ctx } = {}) {
   if (kit.primary) summaryParts.push("Primary: " + kit.primary.item);
   if (kit.secondary) summaryParts.push("Secondary: " + kit.secondary.item);
   if (kit.melee) summaryParts.push("Melee: " + kit.melee.item);
+  if (kit.exalted) summaryParts.push("Exalted: " + kit.exalted.item);
   const weapons = renderSlot("Primary", kit.primarySlot || { build: kit.primary }, "primary")
     + renderSlot("Secondary", kit.secondarySlot || { build: kit.secondary }, "secondary")
-    + renderSlot("Melee", kit.meleeSlot || { build: kit.melee }, "melee");
+    + renderSlot("Melee", kit.meleeSlot || { build: kit.melee }, "melee")
+    + (kit.exaltedSlot ? renderSlot("Exalted", kit.exaltedSlot, "exalted") : "");
   const companions = renderSlot("Companion", kit.companionSlot || { build: null }, "companion")
     + renderSlot("Companion weapon", kit.companionWeaponSlot || { build: null }, "companion-weapon");
   const vehicles = (kit.vehicleSlots || []).map((v) => renderSlot(v.name, v, v.name)).join("");
@@ -688,12 +690,13 @@ function renderWarframes() {
 
 /* ---------- one frame's page ---------- */
 
-/* Entire-loadout pilot: a frames record may carry a loadout pairing
-   (primary / secondary / melee item names). The loadout card for the
-   selected ladder step pairs the frame build with each weapon's own
-   ladder build at the matching Forma step; at the frame's God step
-   every part is shown at its God build. Slots with no ladder build in
-   the library (companion, companion weapon, vehicles) stay empty. */
+/* Entire-loadout presentation: a frames record may carry a loadout
+   pairing (primary / secondary / melee item names, plus the exalted
+   weapon for frames that have one). The loadout card for the selected
+   ladder step pairs the frame build with each weapon's own ladder
+   build at the matching Forma step; at the frame's God step every
+   part is shown at its God build. Slots with no ladder build in the
+   library (companion, companion weapon, vehicles) stay empty. */
 function loadoutKitForStep(rec, frameBuild, isTop) {
   if (!rec.loadout || !frameBuild) return null;
   const pickStep = (item) => {
@@ -710,16 +713,19 @@ function loadoutKitForStep(rec, frameBuild, isTop) {
   const primary = pickStep(rec.loadout.primary);
   const secondary = pickStep(rec.loadout.secondary);
   const melee = pickStep(rec.loadout.melee);
-  if (!primary && !secondary && !melee) return null;
+  const exalted = pickStep(rec.loadout.exalted);
+  if (!primary && !secondary && !melee && !exalted) return null;
   return {
     frame: frameBuild,
     head: frameBuild,
     primary,
     secondary,
     melee,
+    exalted,
     primarySlot: { build: primary, origin: "writeup" },
     secondarySlot: { build: secondary, origin: "writeup" },
     meleeSlot: { build: melee, origin: "writeup" },
+    exaltedSlot: rec.loadout.exalted ? { build: exalted, origin: "writeup" } : null,
     companionSlot: { build: null, origin: null },
     companionWeaponSlot: { build: null, origin: null },
     vehicleSlots: [],
@@ -768,10 +774,12 @@ function renderFramePage() {
   });
   const extras = [...wfExtras, ...weaponExtras];
   const kit = loadoutKitForStep(rec, selBuild, sel === topStep);
+  const kitParts = ["primary", "secondary", "melee"];
+  if (rec.loadout && rec.loadout.exalted) kitParts.push("exalted weapon");
   const loadoutHtml = kit
     ? `<section class="frame-loadout">
       <h3 class="section-title">Entire loadout</h3>
-      <p class="lead">The whole kit for this step, not the Warframe alone: its primary, secondary and melee, each shown at the matching Forma step from its own ladder. At the God step every part is at its God build. The library has no companion or vehicle builds yet, so those slots show as empty for now.</p>
+      <p class="lead">The whole kit for this step, not the Warframe alone: its ${kitParts.join(", ")}, each shown at the matching Forma step from its own ladder. At the God step every part is at its God build. The library has no companion or vehicle builds yet, so those slots show as empty for now.</p>
       ${renderLoadoutCard(kit, { expanded: true, ctx: null })}
     </section>`
     : "";

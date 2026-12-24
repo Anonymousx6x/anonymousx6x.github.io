@@ -1510,7 +1510,13 @@
     "roster-wukong-best",
     "roster-wukong-forma-3",
     "roster-wukong-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Kuva Nukor",
+    "melee": "Nikana Prime",
+    "exalted": "Iron Staff"
+   }
   },
   {
    "name": "Xaku",
