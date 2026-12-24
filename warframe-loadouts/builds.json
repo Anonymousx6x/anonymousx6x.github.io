@@ -118407,7 +118407,7 @@
    "mods": [
     "Pressure Point",
     "Gladiator Might",
-    "Melee Prowess",
+    "Weeping Wounds",
     "Galvanized Steel",
     "Virulent Scourge",
     "Voltaic Strike",
@@ -118418,7 +118418,7 @@
     "Melee Exposure"
    ],
    "helminth": null,
-   "claimed": "66/70, 0 Forma",
+   "claimed": "69/70, 0 Forma",
    "source": "Quick Build ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
    "ladder": 0,
@@ -118427,7 +118427,7 @@
     "regular": 0,
     "umbra": 0,
     "stance": 0,
-    "remaining": 4,
+    "remaining": 1,
     "capacity": 70,
     "steps": [],
     "plan": [
@@ -118461,10 +118461,10 @@
      },
      {
       "key": "s2",
-      "mod": "Melee Prowess",
-      "pol": "D",
+      "mod": "Weeping Wounds",
+      "pol": "",
       "forma": false,
-      "rel": "match"
+      "rel": "none"
      },
      {
       "key": "s3",
@@ -118497,9 +118497,9 @@
      {
       "key": "s7",
       "mod": "Reach",
-      "pol": "D",
+      "pol": "",
       "forma": false,
-      "rel": "mismatch"
+      "rel": "none"
      }
     ]
    },
@@ -118538,18 +118538,18 @@
    "mods": [
     "Pressure Point",
     "Gladiator Might",
-    "Weeping Wounds",
+    "Melee Elementalist",
     "Galvanized Steel",
-    "Virulent Scourge",
+    "Primed Fever Strike",
     "Voltaic Strike",
-    "Fury",
+    "Berserker Fury",
     "Reach"
    ],
    "arcanes": [
     "Melee Exposure"
    ],
    "helminth": null,
-   "claimed": "63/70, 1 Forma",
+   "claimed": "70/70, 1 Forma",
    "source": "Quick Build ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
    "ladder": 1,
@@ -118558,13 +118558,13 @@
     "regular": 1,
     "umbra": 0,
     "stance": 0,
-    "remaining": 7,
+    "remaining": 0,
     "capacity": 70,
     "steps": [
      {
-      "key": "s3",
-      "mod": "Galvanized Steel",
-      "pol": "V",
+      "key": "s4",
+      "mod": "Primed Fever Strike",
+      "pol": "-",
       "umbra": false
      }
     ],
@@ -118579,7 +118579,7 @@
      {
       "key": "exilus",
       "mod": "",
-      "pol": "D",
+      "pol": "",
       "forma": false,
       "rel": "none"
      },
@@ -118599,7 +118599,7 @@
      },
      {
       "key": "s2",
-      "mod": "Weeping Wounds",
+      "mod": "Melee Elementalist",
       "pol": "",
       "forma": false,
       "rel": "none"
@@ -118607,16 +118607,16 @@
      {
       "key": "s3",
       "mod": "Galvanized Steel",
-      "pol": "V",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s4",
-      "mod": "Virulent Scourge",
       "pol": "",
       "forma": false,
       "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Fever Strike",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
      },
      {
       "key": "s5",
@@ -118627,7 +118627,7 @@
      },
      {
       "key": "s6",
-      "mod": "Fury",
+      "mod": "Berserker Fury",
       "pol": "",
       "forma": false,
       "rel": "none"
@@ -118675,7 +118675,7 @@
    "exilus": "",
    "mods": [
     "Condition Overload",
-    "Blood Rush",
+    "Gladiator Might",
     "Melee Elementalist",
     "Galvanized Steel",
     "Primed Fever Strike",
@@ -118687,7 +118687,7 @@
     "Melee Exposure"
    ],
    "helminth": null,
-   "claimed": "70/70, 2 Forma",
+   "claimed": "69/70, 2 Forma",
    "source": "Quick Build ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
    "ladder": 2,
@@ -118696,12 +118696,12 @@
     "regular": 2,
     "umbra": 0,
     "stance": 0,
-    "remaining": 0,
+    "remaining": 1,
     "capacity": 70,
     "steps": [
      {
-      "key": "s1",
-      "mod": "Blood Rush",
+      "key": "s0",
+      "mod": "Condition Overload",
       "pol": "V",
       "umbra": false
      },
@@ -118730,23 +118730,23 @@
      {
       "key": "s0",
       "mod": "Condition Overload",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s1",
-      "mod": "Blood Rush",
       "pol": "V",
       "forma": true,
       "rel": "match"
      },
      {
+      "key": "s1",
+      "mod": "Gladiator Might",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
       "key": "s2",
       "mod": "Melee Elementalist",
-      "pol": "D",
+      "pol": "",
       "forma": false,
-      "rel": "match"
+      "rel": "none"
      },
      {
       "key": "s3",
@@ -118825,13 +118825,13 @@
     "Primed Fever Strike",
     "Voltaic Strike",
     "Berserker Fury",
-    "Primed Reach"
+    "Reach"
    ],
    "arcanes": [
     "Melee Exposure"
    ],
    "helminth": null,
-   "claimed": "70/70, 3 Forma",
+   "claimed": "67/70, 3 Forma",
    "source": "Quick Build ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
    "ladder": 3,
@@ -118840,9 +118840,15 @@
     "regular": 3,
     "umbra": 0,
     "stance": 0,
-    "remaining": 0,
+    "remaining": 3,
     "capacity": 70,
     "steps": [
+     {
+      "key": "s0",
+      "mod": "Condition Overload",
+      "pol": "V",
+      "umbra": false
+     },
      {
       "key": "s1",
       "mod": "Blood Rush",
@@ -118853,12 +118859,6 @@
       "key": "s4",
       "mod": "Primed Fever Strike",
       "pol": "-",
-      "umbra": false
-     },
-     {
-      "key": "s7",
-      "mod": "Primed Reach",
-      "pol": "V",
       "umbra": false
      }
     ],
@@ -118880,9 +118880,9 @@
      {
       "key": "s0",
       "mod": "Condition Overload",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
      },
      {
       "key": "s1",
@@ -118894,9 +118894,9 @@
      {
       "key": "s2",
       "mod": "Melee Elementalist",
-      "pol": "D",
+      "pol": "",
       "forma": false,
-      "rel": "match"
+      "rel": "none"
      },
      {
       "key": "s3",
@@ -118928,10 +118928,10 @@
      },
      {
       "key": "s7",
-      "mod": "Primed Reach",
-      "pol": "V",
-      "forma": true,
-      "rel": "match"
+      "mod": "Reach",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
      }
     ]
    },
