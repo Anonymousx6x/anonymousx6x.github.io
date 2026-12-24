@@ -16101,6 +16101,18 @@
    "d": "+150% Critical Chance for Slide Attack"
   },
   {
+   "n": "Malicious Raptor",
+   "t": "Claws",
+   "p": "V",
+   "b": -2,
+   "r": 3,
+   "q": "R",
+   "ct": [
+    "CLAWS_STANCE_STANCE"
+   ],
+   "d": "Puncturing strikes and quick slashes."
+  },
+  {
    "n": "Malignant Force",
    "t": "Rifle",
    "p": "V",
