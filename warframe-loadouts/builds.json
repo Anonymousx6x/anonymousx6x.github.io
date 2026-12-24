@@ -147266,6 +147266,673 @@
      }
     ]
    }
+  },
+  {
+   "id": "qb-2026-12-24-amesha",
+   "date": "2026-12-24",
+   "title": "Amesha Build",
+   "activity": "Steel Path",
+   "kind": "archwing",
+   "item": "Amesha",
+   "top": null,
+   "exilus": "",
+   "mods": [
+    "Hyperion Thrusters",
+    "Primed Morphic Transformer",
+    "Efficient Transferral",
+    "Energy Amplifier",
+    "System Reroute",
+    "Auxiliary Power",
+    "Argon Plating",
+    "Superior Defenses"
+   ],
+   "arcanes": [],
+   "helminth": null,
+   "claimed": "58/60, 3 Forma",
+   "source": "Shared vehicle record, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": null,
+   "forma": {
+    "total": 3,
+    "regular": 3,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 2,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s3",
+      "mod": "Energy Amplifier",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s4",
+      "mod": "System Reroute",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s5",
+      "mod": "Auxiliary Power",
+      "pol": "V",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Hyperion Thrusters",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Primed Morphic Transformer",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Efficient Transferral",
+      "pol": "D",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Energy Amplifier",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "System Reroute",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Auxiliary Power",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s6",
+      "mod": "Argon Plating",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "Superior Defenses",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   }
+  },
+  {
+   "id": "qb-2026-12-24-mausolon",
+   "date": "2026-12-24",
+   "title": "Mausolon Build",
+   "activity": "Steel Path",
+   "kind": "archgun",
+   "item": "Mausolon",
+   "top": null,
+   "exilus": "",
+   "mods": [
+    "Automatic Trigger",
+    "Dual Rounds",
+    "Rubedo-Lined Barrel",
+    "Venomous Clip",
+    "Polar Magazine",
+    "Ammo Chain",
+    "Critical Focus",
+    "Sabot Rounds"
+   ],
+   "arcanes": [
+    "Primary Merciless",
+    "Secondary Fortifier"
+   ],
+   "helminth": null,
+   "claimed": "60/60, 4 Forma",
+   "source": "Shared vehicle record, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": null,
+   "forma": {
+    "total": 4,
+    "regular": 4,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 0,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s0",
+      "mod": "Automatic Trigger",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s1",
+      "mod": "Dual Rounds",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s3",
+      "mod": "Venomous Clip",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s7",
+      "mod": "Sabot Rounds",
+      "pol": "-",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Automatic Trigger",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Dual Rounds",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Rubedo-Lined Barrel",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Venomous Clip",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Polar Magazine",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Ammo Chain",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Critical Focus",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "Sabot Rounds",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     }
+    ]
+   }
+  },
+  {
+   "id": "qb-2026-12-24-centaur",
+   "date": "2026-12-24",
+   "title": "Centaur Build",
+   "activity": "Steel Path",
+   "kind": "archmelee",
+   "item": "Centaur",
+   "top": null,
+   "exilus": "",
+   "mods": [
+    "Cutting Edge",
+    "Conductive Blade",
+    "Critical Meltdown",
+    "Cryo Coating",
+    "Searing Steel",
+    "Sudden Impact",
+    "Glacial Edge",
+    "Furor"
+   ],
+   "arcanes": [],
+   "helminth": null,
+   "claimed": "60/60, 1 Forma",
+   "source": "Shared vehicle record, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": null,
+   "forma": {
+    "total": 1,
+    "regular": 1,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 0,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s1",
+      "mod": "Conductive Blade",
+      "pol": "-",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Cutting Edge",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Conductive Blade",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Critical Meltdown",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Cryo Coating",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Searing Steel",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Sudden Impact",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Glacial Edge",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "Furor",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   }
+  },
+  {
+   "id": "qb-2026-12-24-voidrig",
+   "date": "2026-12-24",
+   "title": "Voidrig Build",
+   "activity": "Steel Path",
+   "kind": "necramech",
+   "item": "Voidrig",
+   "top": null,
+   "exilus": "",
+   "mods": [
+    "Necramech Intensify",
+    "Necramech Redirection",
+    "Necramech Flow",
+    "Necramech Repair",
+    "Necramech Vitality",
+    "Necramech Steel Fiber",
+    "Necramech Continuity",
+    "Necramech Streamline",
+    "Necramech Deflection",
+    "Necramech Aviator",
+    "Necramech Augur",
+    "Necramech Enemy Sense"
+   ],
+   "arcanes": [],
+   "helminth": null,
+   "claimed": "77/80, 6 Forma",
+   "source": "Shared vehicle record, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": null,
+   "forma": {
+    "total": 6,
+    "regular": 6,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 3,
+    "capacity": 80,
+    "steps": [
+     {
+      "key": "s3",
+      "mod": "Necramech Repair",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s4",
+      "mod": "Necramech Vitality",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s5",
+      "mod": "Necramech Steel Fiber",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s6",
+      "mod": "Necramech Continuity",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s7",
+      "mod": "Necramech Streamline",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s8",
+      "mod": "Necramech Deflection",
+      "pol": "D",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Necramech Intensify",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Necramech Redirection",
+      "pol": "D",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Necramech Flow",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Necramech Repair",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Necramech Vitality",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Necramech Steel Fiber",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s6",
+      "mod": "Necramech Continuity",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s7",
+      "mod": "Necramech Streamline",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s8",
+      "mod": "Necramech Deflection",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s9",
+      "mod": "Necramech Aviator",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s10",
+      "mod": "Necramech Augur",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s11",
+      "mod": "Necramech Enemy Sense",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   }
+  },
+  {
+   "id": "qb-2026-12-24-feverspine",
+   "date": "2026-12-24",
+   "title": "Feverspine Build",
+   "activity": "Steel Path",
+   "kind": "kdrive",
+   "item": "Feverspine",
+   "top": null,
+   "exilus": "",
+   "mods": [
+    "Juice",
+    "Slay Board",
+    "Venerdo Hoverdrive",
+    "Nitro Boost",
+    "Pop Top",
+    "Bomb The Landin'"
+   ],
+   "arcanes": [],
+   "helminth": null,
+   "claimed": "57/60, 0 Forma",
+   "source": "Shared vehicle record, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": null,
+   "forma": {
+    "total": 0,
+    "regular": 0,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 3,
+    "capacity": 60,
+    "steps": [],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Juice",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Slay Board",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "Venerdo Hoverdrive",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Nitro Boost",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Pop Top",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Bomb The Landin'",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   }
+  },
+  {
+   "id": "qb-2026-12-24-parazon",
+   "date": "2026-12-24",
+   "title": "Parazon Build",
+   "activity": "Steel Path",
+   "kind": "parazon",
+   "item": "Parazon",
+   "top": null,
+   "exilus": "",
+   "mods": [
+    "Blood for Energy",
+    "Blood for Life",
+    "Auto Breach"
+   ],
+   "arcanes": [],
+   "helminth": null,
+   "claimed": "No capacity or Forma system",
+   "source": "Shared vehicle record, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": null,
+   "forma": {
+    "total": 0,
+    "regular": 0,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 0,
+    "capacity": 0,
+    "steps": [],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Blood for Energy",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Blood for Life",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "Auto Breach",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   }
   }
  ]
 }

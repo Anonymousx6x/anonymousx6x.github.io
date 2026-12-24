@@ -699,8 +699,8 @@ function renderWarframes() {
    weapon for frames that have one, and the companion and its weapon).
    The loadout card for the selected ladder step pairs the frame build
    with each part's own ladder build at the matching Forma step; at the
-   frame's God step every part is shown at its God build. Slots with no
-   ladder build in the library (vehicles) stay empty. */
+   frame's God step every part is shown at its God build. The vehicle
+   section shows the shared vehicle set every loadout carries. */
 function loadoutKitForStep(rec, frameBuild, isTop) {
   if (!rec.loadout || !frameBuild) return null;
   const pickFrom = (item, recFn) => {
@@ -723,6 +723,11 @@ function loadoutKitForStep(rec, frameBuild, isTop) {
   const exalted2 = pickStep(rec.loadout.exalted2);
   const companion = pickCompanion(rec.loadout.companion);
   const companionWeapon = pickCompanion(rec.loadout.companionWeapon);
+  // The vehicle set is the shared set every roster loadout carries
+  // (one build per kind in the library), shown at every step as-is:
+  // vehicle builds are single shared builds, not Forma ladders.
+  const vehicleSlots = [["Archwing", "archwing"], ["Archgun", "archgun"], ["Archmelee", "archmelee"], ["Necramech", "necramech"], ["K-Drive", "kdrive"], ["Parazon", "parazon"]]
+    .map(([name, kind]) => ({ name, build: vehicleBuild(kind), origin: "writeup" }));
   // A pairing always renders its loadout section: a slot whose weapon
   // has no ladder in the library shows as an empty slot, never a
   // missing section.
@@ -743,7 +748,7 @@ function loadoutKitForStep(rec, frameBuild, isTop) {
     companionWeapon,
     companionSlot: { build: companion, origin: "writeup" },
     companionWeaponSlot: { build: companionWeapon, origin: "writeup" },
-    vehicleSlots: [],
+    vehicleSlots,
     reason: ""
   };
 }
@@ -795,7 +800,7 @@ function renderFramePage() {
   const loadoutHtml = kit
     ? `<section class="frame-loadout">
       <h3 class="section-title">Entire loadout</h3>
-      <p class="lead">The whole kit for this step, not the Warframe alone: its ${kitParts.join(", ")}, each shown at the matching Forma step from its own ladder. At the God step every part is at its God build. The library has no vehicle builds yet, so those slots show as empty for now.</p>
+      <p class="lead">The whole kit for this step, not the Warframe alone: its ${kitParts.join(", ")}, each shown at the matching Forma step from its own ladder. At the God step every part is at its God build. The vehicle set below is the shared set every loadout carries.</p>
       ${renderLoadoutCard(kit, { expanded: true, ctx: null })}
     </section>`
     : "";
@@ -872,6 +877,13 @@ function companionRecords() {
 
 function companionRecord(slug) {
   return companionRecords().find((r) => slugify(r.name) === slug) || null;
+}
+
+/* The shared vehicle builds: one library build per vehicle kind,
+   carried by every loadout. */
+function vehicleBuild(kind) {
+  const all = state.data?.quickBuilds || [];
+  return all.find((b) => b.kind === kind) || null;
 }
 
 function renderWeapons() {
