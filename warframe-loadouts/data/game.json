@@ -581,7 +581,8 @@
    "rk": 30,
    "f": "Desert Wind",
    "ct": [
-    "POWER_WEAPON"
+    "POWER_WEAPON",
+    "POWER_WEAPON_STANCE"
    ],
    "st": "="
   },
@@ -598,7 +599,8 @@
    "rk": 30,
    "f": "Desert Wind",
    "ct": [
-    "POWER_WEAPON"
+    "POWER_WEAPON",
+    "POWER_WEAPON_STANCE"
    ],
    "st": "="
   },
@@ -677,7 +679,8 @@
    "rk": 30,
    "f": "Diwata",
    "ct": [
-    "POWER_WEAPON"
+    "POWER_WEAPON",
+    "POWER_WEAPON_STANCE"
    ],
    "st": "="
   },
@@ -694,7 +697,8 @@
    "rk": 30,
    "f": "Diwata",
    "ct": [
-    "POWER_WEAPON"
+    "POWER_WEAPON",
+    "POWER_WEAPON_STANCE"
    ],
    "st": "="
   },
@@ -1018,7 +1022,8 @@
    "rk": 30,
    "f": "Exalted Blade",
    "ct": [
-    "POWER_WEAPON"
+    "POWER_WEAPON",
+    "POWER_WEAPON_STANCE"
    ],
    "st": "="
   },
@@ -1035,7 +1040,8 @@
    "rk": 30,
    "f": "Exalted Blade",
    "ct": [
-    "POWER_WEAPON"
+    "POWER_WEAPON",
+    "POWER_WEAPON_STANCE"
    ],
    "st": "="
   },
@@ -1051,7 +1057,8 @@
    "rk": 30,
    "f": "Exalted Blade",
    "ct": [
-    "POWER_WEAPON"
+    "POWER_WEAPON",
+    "POWER_WEAPON_STANCE"
    ],
    "st": "="
   },
@@ -1562,7 +1569,8 @@
    "rk": 30,
    "f": "Iron Staff",
    "ct": [
-    "POWER_WEAPON"
+    "POWER_WEAPON",
+    "POWER_WEAPON_STANCE"
    ],
    "st": "="
   },
@@ -1579,7 +1587,8 @@
    "rk": 30,
    "f": "Iron Staff",
    "ct": [
-    "POWER_WEAPON"
+    "POWER_WEAPON",
+    "POWER_WEAPON_STANCE"
    ],
    "st": "="
   },
@@ -1916,7 +1925,8 @@
     "POWER_WEAPON_LITE",
     "NO_FINISHER",
     "NO_SLIDE",
-    "NO_ATTACK_SPEED"
+    "NO_ATTACK_SPEED",
+    "POWER_WEAPON_STANCE"
    ],
    "st": "="
   },
@@ -1936,7 +1946,8 @@
     "POWER_WEAPON_LITE",
     "NO_FINISHER",
     "NO_SLIDE",
-    "NO_ATTACK_SPEED"
+    "NO_ATTACK_SPEED",
+    "POWER_WEAPON_STANCE"
    ],
    "st": "="
   },
@@ -2844,12 +2855,16 @@
    "n": "Shadow Claws",
    "k": "melee",
    "c": "Exalted Weapon",
-   "pl": [],
+   "pl": [
+    "D",
+    "D"
+   ],
    "ex": "",
    "rk": 30,
    "f": "Shadow Claws",
    "ct": [
-    "POWER_WEAPON"
+    "POWER_WEAPON",
+    "POWER_WEAPON_STANCE"
    ],
    "st": "="
   },
@@ -2866,7 +2881,8 @@
    "rk": 30,
    "f": "Shadow Claws",
    "ct": [
-    "POWER_WEAPON"
+    "POWER_WEAPON",
+    "POWER_WEAPON_STANCE"
    ],
    "st": "="
   },
@@ -2884,7 +2900,8 @@
    "ct": [
     "POWER_WEAPON",
     "POWER_WEAPON_LITE",
-    "NO_SLIDE"
+    "NO_SLIDE",
+    "POWER_WEAPON_STANCE"
    ],
    "st": "="
   },
@@ -2902,7 +2919,8 @@
    "ct": [
     "POWER_WEAPON",
     "POWER_WEAPON_LITE",
-    "NO_SLIDE"
+    "NO_SLIDE",
+    "POWER_WEAPON_STANCE"
    ],
    "st": "="
   },
@@ -2935,7 +2953,8 @@
     "POWER_WEAPON_LITE",
     "NO_FINISHER",
     "NO_SLIDE",
-    "NO_ATTACK_SPEED"
+    "NO_ATTACK_SPEED",
+    "POWER_WEAPON_STANCE"
    ],
    "st": "="
   },
@@ -2955,7 +2974,8 @@
     "POWER_WEAPON_LITE",
     "NO_FINISHER",
     "NO_SLIDE",
-    "NO_ATTACK_SPEED"
+    "NO_ATTACK_SPEED",
+    "POWER_WEAPON_STANCE"
    ],
    "st": "="
   },
@@ -3438,7 +3458,8 @@
    "rk": 30,
    "f": "Valkyr Talons",
    "ct": [
-    "POWER_WEAPON"
+    "POWER_WEAPON",
+    "POWER_WEAPON_STANCE"
    ],
    "st": "="
   },
@@ -3455,7 +3476,8 @@
    "rk": 30,
    "f": "Valkyr Talons",
    "ct": [
-    "POWER_WEAPON"
+    "POWER_WEAPON",
+    "POWER_WEAPON_STANCE"
    ],
    "st": "="
   },
@@ -3682,7 +3704,8 @@
     "POWER_WEAPON_LITE",
     "NO_FINISHER",
     "NO_SLIDE",
-    "NO_ATTACK_SPEED"
+    "NO_ATTACK_SPEED",
+    "POWER_WEAPON_STANCE"
    ],
    "st": "="
   },
@@ -3702,7 +3725,8 @@
     "POWER_WEAPON_LITE",
     "NO_FINISHER",
     "NO_SLIDE",
-    "NO_ATTACK_SPEED"
+    "NO_ATTACK_SPEED",
+    "POWER_WEAPON_STANCE"
    ],
    "st": "="
   },
@@ -11351,10 +11375,13 @@
    "n": "Blade Storm",
    "t": "Shadow Clones",
    "p": "=",
-   "b": 0,
+   "b": -2,
    "r": 3,
    "q": "C",
-   "d": "Stance: Project fierce Shadow Clones of Ash upon groups of distant enemies. Join the fray using Teleport. The Shadow Clones can be upgraded with mods."
+   "d": "Stance: Project fierce Shadow Clones of Ash upon groups of distant enemies. Join the fray using Teleport. The Shadow Clones can be upgraded with mods.",
+   "ct": [
+    "POWER_WEAPON_STANCE"
+   ]
   },
   {
    "n": "Blade of Truth",
@@ -13543,10 +13570,13 @@
    "n": "Exalted Blade",
    "t": "Exalted Blade",
    "p": "=",
-   "b": 0,
+   "b": -2,
    "r": 3,
    "q": "C",
-   "d": "Stance: Summon a sword of pure light and immense power."
+   "d": "Stance: Summon a sword of pure light and immense power.",
+   "ct": [
+    "POWER_WEAPON_STANCE"
+   ]
   },
   {
    "n": "Eximus Advantage",
@@ -15148,10 +15178,13 @@
    "n": "Hysteria",
    "t": "Valkyr Talons",
    "p": "=",
-   "b": 0,
+   "b": -2,
    "r": 3,
    "q": "C",
-   "d": "Stance: Valkyr is imbued with energy and becomes a ball of vicious rage, capable of unleashing a torrent of deadly claw attacks on unsuspecting foes."
+   "d": "Stance: Valkyr is imbued with energy and becomes a ball of vicious rage, capable of unleashing a torrent of deadly claw attacks on unsuspecting foes.",
+   "ct": [
+    "POWER_WEAPON_STANCE"
+   ]
   },
   {
    "n": "Hysterical Assault",
@@ -15616,10 +15649,13 @@
    "n": "Landslide",
    "t": "Landslide Fists",
    "p": "=",
-   "b": 0,
+   "b": -2,
    "r": 3,
    "q": "C",
-   "d": "Stance: Bash enemies with an explosive sliding punch, repeat up to three times for a combo attack. Each hit in the three-punch combo increases the radius of the"
+   "d": "Stance: Bash enemies with an explosive sliding punch, repeat up to three times for a combo attack. Each hit in the three-punch combo increases the radius of the",
+   "ct": [
+    "POWER_WEAPON_STANCE"
+   ]
   },
   {
    "n": "Larva Burst",
@@ -16587,11 +16623,6 @@
    "b": 10,
    "r": 3,
    "q": "R",
-   "i": [
-    "Ris Invocation",
-    "Vome Invocation",
-    "Xata Invocation"
-   ],
    "d": "Alternate Fire increases Ability Efficiency by 4% for 20s for each enemy hit. Stacks up to 15 times."
   },
   {
@@ -17449,10 +17480,13 @@
    "n": "Primal Fury",
    "t": "Iron Staff",
    "p": "=",
-   "b": 0,
+   "b": -2,
    "r": 3,
    "q": "R",
-   "d": "Stance: Summon the iron staff and unleash fury."
+   "d": "Stance: Summon the iron staff and unleash fury.",
+   "ct": [
+    "POWER_WEAPON_STANCE"
+   ]
   },
   {
    "n": "Primal Rage",
@@ -18492,10 +18526,13 @@
    "n": "Ravenous Wraith",
    "t": "Shadow Claws",
    "p": "=",
-   "b": 0,
+   "b": -2,
    "r": 3,
    "q": "C",
-   "d": "Stance: When the Death Well fills, Sevagoth's Shadow form is ready to be released. Tear the enemy asunder with a collection of melee-focused abilties."
+   "d": "Stance: When the Death Well fills, Sevagoth's Shadow form is ready to be released. Tear the enemy asunder with a collection of melee-focused abilties.",
+   "ct": [
+    "POWER_WEAPON_STANCE"
+   ]
   },
   {
    "n": "Razor Mortar",
@@ -18535,10 +18572,13 @@
    "n": "Razorwing",
    "t": "Diwata",
    "p": "=",
-   "b": 0,
+   "b": -2,
    "r": 3,
    "q": "C",
-   "d": "Stance: Shrink down and take flight, while razorflies attack nearby enemies and amplify the damage they take."
+   "d": "Stance: Shrink down and take flight, while razorflies attack nearby enemies and amplify the damage they take.",
+   "ct": [
+    "POWER_WEAPON_STANCE"
+   ]
   },
   {
    "n": "Razorwing Blitz",
@@ -19064,11 +19104,6 @@
    "b": 10,
    "r": 3,
    "q": "R",
-   "i": [
-    "Netra Invocation",
-    "Vome Invocation",
-    "Xata Invocation"
-   ],
    "d": "Alternate Fire increases Ability Duration by 4% for 20s for each enemy hit. Stacks up to 15 times."
   },
   {
@@ -19581,10 +19616,13 @@
    "n": "Serene Storm",
    "t": "Desert Wind",
    "p": "=",
-   "b": 0,
+   "b": -2,
    "r": 3,
    "q": "C",
-   "d": "Stance: With his Restraint eroded, Baruuk commands the Desert Wind to deliver powerful radial strikes with his fists and feet. Each moment commanding the storm "
+   "d": "Stance: With his Restraint eroded, Baruuk commands the Desert Wind to deliver powerful radial strikes with his fists and feet. Each moment commanding the storm ",
+   "ct": [
+    "POWER_WEAPON_STANCE"
+   ]
   },
   {
    "n": "Serrated Edges",
@@ -19686,10 +19724,13 @@
    "n": "Shattered Lash",
    "t": "Shattered Lash",
    "p": "=",
-   "b": 0,
+   "b": -2,
    "r": 3,
    "q": "C",
-   "d": "Stance: Lash out with stream of shattered glass, or hold for an arcing strike. Stats are boosted by the equipped mods on Shattered Lash."
+   "d": "Stance: Lash out with stream of shattered glass, or hold for an arcing strike. Stats are boosted by the equipped mods on Shattered Lash.",
+   "ct": [
+    "POWER_WEAPON_STANCE"
+   ]
   },
   {
    "n": "Shattered Storm",
@@ -22005,11 +22046,6 @@
    "b": 10,
    "r": 3,
    "q": "R",
-   "i": [
-    "Netra Invocation",
-    "Ris Invocation",
-    "Xata Invocation"
-   ],
    "d": "Alternate Fire increases Ability Strength by 4% for 20s for each enemy hit. Stacks up to 15 times."
   },
   {
@@ -22104,10 +22140,13 @@
    "n": "Whipclaw",
    "t": "Whipclaw",
    "p": "=",
-   "b": 0,
+   "b": -2,
    "r": 3,
    "q": "C",
-   "d": "Stance: Send enemies reeling with a deafening whipcrack. Stats are boosted by the equipped mods on Whipclaw."
+   "d": "Stance: Send enemies reeling with a deafening whipcrack. Stats are boosted by the equipped mods on Whipclaw.",
+   "ct": [
+    "POWER_WEAPON_STANCE"
+   ]
   },
   {
    "n": "Whirlwind",
@@ -22198,11 +22237,6 @@
    "b": 10,
    "r": 3,
    "q": "R",
-   "i": [
-    "Netra Invocation",
-    "Ris Invocation",
-    "Vome Invocation"
-   ],
    "d": "Alternate Fire grants 1 Energy Regen/s for 20s for each enemy hit. Stacks up to 10 times."
   },
   {
