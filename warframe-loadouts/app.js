@@ -222,10 +222,12 @@ function renderLoadoutCard(kit, { expanded, ctx } = {}) {
   if (kit.secondary) summaryParts.push("Secondary: " + kit.secondary.item);
   if (kit.melee) summaryParts.push("Melee: " + kit.melee.item);
   if (kit.exalted) summaryParts.push("Exalted: " + kit.exalted.item);
+  if (kit.exalted2) summaryParts.push("Exalted: " + kit.exalted2.item);
   const weapons = renderSlot("Primary", kit.primarySlot || { build: kit.primary }, "primary")
     + renderSlot("Secondary", kit.secondarySlot || { build: kit.secondary }, "secondary")
     + renderSlot("Melee", kit.meleeSlot || { build: kit.melee }, "melee")
-    + (kit.exaltedSlot ? renderSlot("Exalted", kit.exaltedSlot, "exalted") : "");
+    + (kit.exaltedSlot ? renderSlot("Exalted", kit.exaltedSlot, "exalted") : "")
+    + (kit.exalted2Slot ? renderSlot("Exalted", kit.exalted2Slot, "exalted") : "");
   const companions = renderSlot("Companion", kit.companionSlot || { build: null }, "companion")
     + renderSlot("Companion weapon", kit.companionWeaponSlot || { build: null }, "companion-weapon");
   const vehicles = (kit.vehicleSlots || []).map((v) => renderSlot(v.name, v, v.name)).join("");
@@ -714,7 +716,10 @@ function loadoutKitForStep(rec, frameBuild, isTop) {
   const secondary = pickStep(rec.loadout.secondary);
   const melee = pickStep(rec.loadout.melee);
   const exalted = pickStep(rec.loadout.exalted);
-  if (!primary && !secondary && !melee && !exalted) return null;
+  const exalted2 = pickStep(rec.loadout.exalted2);
+  // A pairing always renders its loadout section: a slot whose weapon
+  // has no ladder in the library shows as an empty slot, never a
+  // missing section.
   return {
     frame: frameBuild,
     head: frameBuild,
@@ -722,10 +727,12 @@ function loadoutKitForStep(rec, frameBuild, isTop) {
     secondary,
     melee,
     exalted,
+    exalted2,
     primarySlot: { build: primary, origin: "writeup" },
     secondarySlot: { build: secondary, origin: "writeup" },
     meleeSlot: { build: melee, origin: "writeup" },
     exaltedSlot: rec.loadout.exalted ? { build: exalted, origin: "writeup" } : null,
+    exalted2Slot: rec.loadout.exalted2 ? { build: exalted2, origin: "writeup" } : null,
     companionSlot: { build: null, origin: null },
     companionWeaponSlot: { build: null, origin: null },
     vehicleSlots: [],

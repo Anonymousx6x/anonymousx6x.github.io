@@ -29,7 +29,13 @@
     "roster-ash-forma-1",
     "roster-ash-best",
     "roster-ash-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Kuva Nukor",
+    "melee": "Nikana Prime",
+    "exalted": "Shadow Clones"
+   }
   },
   {
    "name": "Ash Prime",
@@ -40,7 +46,13 @@
     "roster-ash-prime-forma-0",
     "roster-ash-prime-best",
     "roster-ash-prime-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Kuva Nukor",
+    "melee": "Nikana Prime",
+    "exalted": "Shadow Clones Prime"
+   }
   },
   {
    "name": "Atlas",
@@ -51,7 +63,13 @@
     "roster-atlas-forma-0",
     "roster-atlas-best",
     "roster-atlas-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Acceltra Prime",
+    "secondary": "Kuva Nukor",
+    "melee": "Tekko Prime",
+    "exalted": "Landslide Fists"
+   }
   },
   {
    "name": "Atlas Prime",
@@ -61,7 +79,13 @@
    "ladder": [
     "roster-atlas-prime-best",
     "roster-atlas-prime-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Acceltra Prime",
+    "secondary": "Kuva Nukor",
+    "melee": "Tekko Prime",
+    "exalted": "Landslide Fists Prime"
+   }
   },
   {
    "name": "Banshee",
@@ -73,7 +97,12 @@
     "roster-banshee-forma-1",
     "roster-banshee-best",
     "roster-banshee-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Nataruk",
+    "secondary": "Laetum",
+    "melee": "Xoris"
+   }
   },
   {
    "name": "Banshee Prime",
@@ -84,7 +113,12 @@
     "roster-banshee-prime-forma-0",
     "roster-banshee-prime-best",
     "roster-banshee-prime-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Nataruk",
+    "secondary": "Laetum",
+    "melee": "Xoris"
+   }
   },
   {
    "name": "Baruuk",
@@ -98,7 +132,13 @@
     "roster-baruuk-forma-3",
     "roster-baruuk-forma-4",
     "roster-baruuk-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Acceltra Prime",
+    "secondary": "Kuva Nukor",
+    "melee": "Desert Wind",
+    "exalted": "Desert Wind"
+   }
   },
   {
    "name": "Baruuk Prime",
@@ -110,7 +150,13 @@
     "roster-baruuk-prime-forma-1",
     "roster-baruuk-prime-best",
     "roster-baruuk-prime-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Acceltra Prime",
+    "secondary": "Kuva Nukor",
+    "melee": "Desert Wind Prime",
+    "exalted": "Desert Wind Prime"
+   }
   },
   {
    "name": "Caliban",
@@ -124,7 +170,12 @@
     "roster-caliban-forma-3",
     "roster-caliban-forma-4",
     "roster-caliban-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Kuva Nukor",
+    "melee": "Venato"
+   }
   },
   {
    "name": "Caliban Prime",
@@ -136,7 +187,12 @@
     "roster-caliban-prime-forma-1",
     "roster-caliban-prime-best",
     "roster-caliban-prime-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Kuva Nukor",
+    "melee": "Venato"
+   }
   },
   {
    "name": "Chroma",
@@ -151,7 +207,12 @@
     "roster-chroma-forma-4",
     "roster-chroma-forma-5",
     "roster-chroma-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Kuva Nukor",
+    "melee": "Xoris"
+   }
   },
   {
    "name": "Chroma Prime",
@@ -164,7 +225,12 @@
     "roster-chroma-prime-best",
     "roster-chroma-prime-forma-3",
     "roster-chroma-prime-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Kuva Nukor",
+    "melee": "Xoris"
+   }
   },
   {
    "name": "Citrine",
@@ -178,7 +244,12 @@
     "roster-citrine-forma-3",
     "roster-citrine-forma-4",
     "roster-citrine-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Laetum",
+    "melee": "Xoris"
+   }
   },
   {
    "name": "Citrine Prime",
@@ -192,7 +263,12 @@
     "roster-citrine-prime-forma-3",
     "roster-citrine-prime-forma-4",
     "roster-citrine-prime-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Laetum",
+    "melee": "Xoris"
+   }
   },
   {
    "name": "Cyte-09",
@@ -207,7 +283,13 @@
     "roster-cyte-09-forma-4",
     "roster-cyte-09-forma-5",
     "roster-cyte-09-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Neutralizer",
+    "secondary": "Torid",
+    "melee": "Laetum",
+    "exalted": "Neutralizer"
+   }
   },
   {
    "name": "Dagath",
@@ -222,7 +304,12 @@
     "roster-dagath-forma-4",
     "roster-dagath-forma-5",
     "roster-dagath-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Kuva Nukor",
+    "melee": "Xoris"
+   }
   },
   {
    "name": "Ember",
@@ -237,7 +324,12 @@
     "roster-ember-forma-4",
     "roster-ember-forma-5",
     "roster-ember-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Laetum",
+    "melee": "Xoris"
+   }
   },
   {
    "name": "Ember Prime",
@@ -252,7 +344,12 @@
     "roster-ember-prime-forma-4",
     "roster-ember-prime-forma-5",
     "roster-ember-prime-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Laetum",
+    "melee": "Xoris"
+   }
   },
   {
    "name": "Equinox",
@@ -267,7 +364,12 @@
     "roster-equinox-forma-4",
     "roster-equinox-forma-5",
     "roster-equinox-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Kuva Nukor",
+    "melee": "Xoris"
+   }
   },
   {
    "name": "Equinox Prime",
@@ -280,7 +382,12 @@
     "roster-equinox-prime-forma-2",
     "roster-equinox-prime-forma-3",
     "roster-equinox-prime-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Kuva Nukor",
+    "melee": "Xoris"
+   }
   },
   {
    "name": "Excalibur",
@@ -295,7 +402,13 @@
     "roster-excalibur-forma-4",
     "roster-excalibur-forma-5",
     "roster-excalibur-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Laetum",
+    "melee": "Exalted Blade",
+    "exalted": "Exalted Blade"
+   }
   },
   {
    "name": "Excalibur Prime",
@@ -307,7 +420,13 @@
     "roster-excalibur-prime-forma-1",
     "roster-excalibur-prime-best",
     "roster-excalibur-prime-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Laetum",
+    "melee": "Exalted Prime Blade",
+    "exalted": "Exalted Prime Blade"
+   }
   },
   {
    "name": "Excalibur Umbra",
@@ -319,7 +438,13 @@
     "roster-excalibur-umbra-forma-1",
     "roster-excalibur-umbra-best",
     "roster-excalibur-umbra-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Laetum",
+    "melee": "Exalted Umbra Blade",
+    "exalted": "Exalted Umbra Blade"
+   }
   },
   {
    "name": "Follie",
@@ -334,7 +459,12 @@
     "roster-follie-forma-4",
     "roster-follie-forma-5",
     "roster-follie-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Enkaus",
+    "secondary": "Laetum",
+    "melee": "Xoris"
+   }
   },
   {
    "name": "Frost",
@@ -348,7 +478,12 @@
     "roster-frost-forma-3",
     "roster-frost-forma-4",
     "roster-frost-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Epitaph Prime",
+    "melee": "Xoris"
+   }
   },
   {
    "name": "Frost Prime",
@@ -361,7 +496,12 @@
     "roster-frost-prime-best",
     "roster-frost-prime-forma-3",
     "roster-frost-prime-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Epitaph Prime",
+    "melee": "Xoris"
+   }
   },
   {
    "name": "Gara",
@@ -376,7 +516,13 @@
     "roster-gara-forma-4",
     "roster-gara-forma-5",
     "roster-gara-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Laetum",
+    "melee": "Ceramic Dagger",
+    "exalted": "Shattered Lash"
+   }
   },
   {
    "name": "Gara Prime",
@@ -390,7 +536,13 @@
     "roster-gara-prime-forma-3",
     "roster-gara-prime-forma-4",
     "roster-gara-prime-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Laetum",
+    "melee": "Ceramic Dagger",
+    "exalted": "Shattered Lash Prime"
+   }
   },
   {
    "name": "Garuda",
@@ -403,7 +555,13 @@
     "roster-garuda-best",
     "roster-garuda-forma-3",
     "roster-garuda-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Laetum",
+    "melee": "Xoris",
+    "exalted": "Garuda Talons"
+   }
   },
   {
    "name": "Garuda Prime",
@@ -415,7 +573,13 @@
     "roster-garuda-prime-best",
     "roster-garuda-prime-forma-2",
     "roster-garuda-prime-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Laetum",
+    "melee": "Xoris",
+    "exalted": "Garuda Prime Talons"
+   }
   },
   {
    "name": "Gauss",
@@ -430,7 +594,12 @@
     "roster-gauss-forma-4",
     "roster-gauss-forma-5",
     "roster-gauss-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Acceltra Prime",
+    "secondary": "Laetum",
+    "melee": "Praedos"
+   }
   },
   {
    "name": "Gauss Prime",
@@ -442,7 +611,12 @@
     "roster-gauss-prime-best",
     "roster-gauss-prime-forma-2",
     "roster-gauss-prime-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Acceltra Prime",
+    "secondary": "Kuva Nukor",
+    "melee": "Dual Ichor"
+   }
   },
   {
    "name": "Grendel",
@@ -455,7 +629,12 @@
     "roster-grendel-best",
     "roster-grendel-forma-3",
     "roster-grendel-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Laetum",
+    "melee": "Xoris"
+   }
   },
   {
    "name": "Grendel Prime",
@@ -467,7 +646,12 @@
     "roster-grendel-prime-best",
     "roster-grendel-prime-forma-2",
     "roster-grendel-prime-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Laetum",
+    "melee": "Xoris"
+   }
   },
   {
    "name": "Gyre",
@@ -480,7 +664,12 @@
     "roster-gyre-best",
     "roster-gyre-forma-3",
     "roster-gyre-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Laetum",
+    "melee": "Xoris"
+   }
   },
   {
    "name": "Gyre Prime",
@@ -493,7 +682,12 @@
     "roster-gyre-prime-best",
     "roster-gyre-prime-forma-3",
     "roster-gyre-prime-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Laetum",
+    "melee": "Xoris"
+   }
   },
   {
    "name": "Harrow",
@@ -505,7 +699,12 @@
     "roster-harrow-forma-1",
     "roster-harrow-best",
     "roster-harrow-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Burston Prime",
+    "secondary": "Kuva Nukor",
+    "melee": "Dual Ichor"
+   }
   },
   {
    "name": "Harrow Prime",
@@ -516,7 +715,12 @@
     "roster-harrow-prime-forma-0",
     "roster-harrow-prime-forma-1",
     "roster-harrow-prime-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Burston Prime",
+    "secondary": "Kuva Nukor",
+    "melee": "Dual Ichor"
+   }
   },
   {
    "name": "Hildryn",
@@ -531,7 +735,13 @@
     "roster-hildryn-forma-4",
     "roster-hildryn-forma-5",
     "roster-hildryn-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Laetum",
+    "melee": "Xoris",
+    "exalted": "Balefire Charger"
+   }
   },
   {
    "name": "Hildryn Prime",
@@ -545,7 +755,13 @@
     "roster-hildryn-prime-forma-3",
     "roster-hildryn-prime-forma-4",
     "roster-hildryn-prime-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Laetum",
+    "melee": "Xoris",
+    "exalted": "Balefire Charger Prime"
+   }
   },
   {
    "name": "Hydroid",
@@ -558,7 +774,12 @@
     "roster-hydroid-best",
     "roster-hydroid-forma-3",
     "roster-hydroid-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Laetum",
+    "melee": "Xoris"
+   }
   },
   {
    "name": "Hydroid Prime",
@@ -570,7 +791,12 @@
     "roster-hydroid-prime-forma-1",
     "roster-hydroid-prime-best",
     "roster-hydroid-prime-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Kuva Nukor",
+    "melee": "Xoris"
+   }
   },
   {
    "name": "Inaros",
@@ -585,7 +811,12 @@
     "roster-inaros-forma-4",
     "roster-inaros-forma-5",
     "roster-inaros-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Phenmor",
+    "secondary": "Laetum",
+    "melee": "Dual Ichor"
+   }
   },
   {
    "name": "Inaros Prime",
@@ -599,7 +830,12 @@
     "roster-inaros-prime-forma-3",
     "roster-inaros-prime-forma-4",
     "roster-inaros-prime-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Phenmor",
+    "secondary": "Laetum",
+    "melee": "Dual Ichor"
+   }
   },
   {
    "name": "Ivara",
@@ -612,7 +848,13 @@
     "roster-ivara-best",
     "roster-ivara-forma-3",
     "roster-ivara-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Nataruk",
+    "secondary": "Laetum",
+    "melee": "Dual Ichor",
+    "exalted": "Artemis Bow"
+   }
   },
   {
    "name": "Ivara Prime",
@@ -624,7 +866,13 @@
     "roster-ivara-prime-forma-1",
     "roster-ivara-prime-forma-2",
     "roster-ivara-prime-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Nataruk",
+    "secondary": "Laetum",
+    "melee": "Dual Ichor",
+    "exalted": "Artemis Bow Prime"
+   }
   },
   {
    "name": "Jade",
@@ -639,7 +887,13 @@
     "roster-jade-forma-4",
     "roster-jade-forma-5",
     "roster-jade-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Burston Prime",
+    "secondary": "Kuva Nukor",
+    "melee": "Xoris",
+    "exalted": "Glory"
+   }
   },
   {
    "name": "Khora",
@@ -653,7 +907,13 @@
     "roster-khora-forma-3",
     "roster-khora-forma-4",
     "roster-khora-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Acceltra Prime",
+    "secondary": "Kuva Nukor",
+    "melee": "Dual Ichor",
+    "exalted": "Whipclaw"
+   }
   },
   {
    "name": "Khora Prime",
@@ -666,7 +926,13 @@
     "roster-khora-prime-forma-2",
     "roster-khora-prime-forma-3",
     "roster-khora-prime-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Acceltra Prime",
+    "secondary": "Kuva Nukor",
+    "melee": "Dual Ichor",
+    "exalted": "Whipclaw Prime"
+   }
   },
   {
    "name": "Koumei",
@@ -680,7 +946,12 @@
     "roster-koumei-forma-3",
     "roster-koumei-forma-4",
     "roster-koumei-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Laetum",
+    "melee": "Xoris"
+   }
   },
   {
    "name": "Kullervo Prime",
@@ -711,7 +982,12 @@
     "roster-lavos-best",
     "roster-lavos-forma-3",
     "roster-lavos-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Phenmor",
+    "secondary": "Laetum",
+    "melee": "Dual Ichor"
+   }
   },
   {
    "name": "Lavos Prime",
@@ -724,7 +1000,12 @@
     "roster-lavos-prime-forma-2",
     "roster-lavos-prime-forma-3",
     "roster-lavos-prime-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Cedo Prime",
+    "secondary": "Kuva Nukor",
+    "melee": "Xoris"
+   }
   },
   {
    "name": "Limbo",
@@ -739,7 +1020,12 @@
     "roster-limbo-forma-4",
     "roster-limbo-forma-5",
     "roster-limbo-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Laetum",
+    "melee": "Xoris"
+   }
   },
   {
    "name": "Limbo Prime",
@@ -752,7 +1038,12 @@
     "roster-limbo-prime-forma-2",
     "roster-limbo-prime-forma-3",
     "roster-limbo-prime-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Laetum",
+    "melee": "Xoris"
+   }
   },
   {
    "name": "Loki",
@@ -767,7 +1058,12 @@
     "roster-loki-forma-4",
     "roster-loki-forma-5",
     "roster-loki-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Laetum",
+    "melee": "Xoris"
+   }
   },
   {
    "name": "Loki Prime",
@@ -780,7 +1076,12 @@
     "roster-loki-prime-forma-2",
     "roster-loki-prime-forma-3",
     "roster-loki-prime-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Laetum",
+    "melee": "Xoris"
+   }
   },
   {
    "name": "Mag",
@@ -795,7 +1096,12 @@
     "roster-mag-forma-4",
     "roster-mag-forma-5",
     "roster-mag-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Laetum",
+    "melee": "Xoris"
+   }
   },
   {
    "name": "Mesa",
@@ -809,7 +1115,13 @@
     "roster-mesa-forma-3",
     "roster-mesa-forma-4",
     "roster-mesa-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "melee": "Xoris",
+    "secondary": "Laetum",
+    "exalted": "Regulators"
+   }
   },
   {
    "name": "Mesa Prime",
@@ -821,7 +1133,13 @@
     "roster-mesa-prime-best",
     "roster-mesa-prime-forma-2",
     "roster-mesa-prime-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "melee": "Xoris",
+    "secondary": "Laetum",
+    "exalted": "Regulators Prime"
+   }
   },
   {
    "name": "Mirage",
@@ -835,7 +1153,12 @@
     "roster-mirage-forma-3",
     "roster-mirage-forma-4",
     "roster-mirage-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Laetum",
+    "melee": "Xoris"
+   }
   },
   {
    "name": "Mirage Prime",
@@ -848,7 +1171,12 @@
     "roster-mirage-prime-best",
     "roster-mirage-prime-forma-3",
     "roster-mirage-prime-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Laetum",
+    "melee": "Xoris"
+   }
   },
   {
    "name": "Narin",
@@ -861,7 +1189,12 @@
     "roster-narin-best",
     "roster-narin-forma-3",
     "roster-narin-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Kuva Nukor",
+    "melee": "Nikana Prime"
+   }
   },
   {
    "name": "Nekros",
@@ -875,7 +1208,12 @@
     "roster-nekros-forma-3",
     "roster-nekros-forma-4",
     "roster-nekros-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Kuva Nukor",
+    "melee": "Xoris"
+   }
   },
   {
    "name": "Nekros Prime",
@@ -889,7 +1227,12 @@
     "roster-nekros-prime-forma-3",
     "roster-nekros-prime-forma-4",
     "roster-nekros-prime-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Kuva Nukor",
+    "melee": "Xoris"
+   }
   },
   {
    "name": "Nezha",
@@ -902,7 +1245,12 @@
     "roster-nezha-best",
     "roster-nezha-forma-3",
     "roster-nezha-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Kuva Nukor",
+    "melee": "Nikana Prime"
+   }
   },
   {
    "name": "Nezha Prime",
@@ -914,7 +1262,12 @@
     "roster-nezha-prime-best",
     "roster-nezha-prime-forma-2",
     "roster-nezha-prime-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Kuva Nukor",
+    "melee": "Nikana Prime"
+   }
   },
   {
    "name": "Nidus",
@@ -927,7 +1280,12 @@
     "roster-nidus-best",
     "roster-nidus-forma-3",
     "roster-nidus-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Laetum",
+    "melee": "Xoris"
+   }
   },
   {
    "name": "Nidus Prime",
@@ -940,7 +1298,12 @@
     "roster-nidus-prime-best",
     "roster-nidus-prime-forma-3",
     "roster-nidus-prime-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Laetum",
+    "melee": "Xoris"
+   }
   },
   {
    "name": "Nokko",
@@ -953,7 +1316,12 @@
     "roster-nokko-forma-2",
     "roster-nokko-forma-3",
     "roster-nokko-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Kuva Nukor",
+    "melee": "Xoris"
+   }
   },
   {
    "name": "Nova",
@@ -966,7 +1334,12 @@
     "roster-nova-best",
     "roster-nova-forma-3",
     "roster-nova-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Laetum",
+    "melee": "Xoris"
+   }
   },
   {
    "name": "Nova Prime",
@@ -980,7 +1353,12 @@
     "roster-nova-prime-forma-3",
     "roster-nova-prime-forma-4",
     "roster-nova-prime-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Laetum",
+    "melee": "Xoris"
+   }
   },
   {
    "name": "Nyx",
@@ -993,7 +1371,12 @@
     "roster-nyx-forma-2",
     "roster-nyx-forma-3",
     "roster-nyx-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Kuva Nukor",
+    "melee": "Xoris"
+   }
   },
   {
    "name": "Nyx Prime",
@@ -1006,7 +1389,12 @@
     "roster-nyx-prime-forma-2",
     "roster-nyx-prime-forma-3",
     "roster-nyx-prime-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Kuva Nukor",
+    "melee": "Xoris"
+   }
   },
   {
    "name": "Oberon",
@@ -1019,7 +1407,12 @@
     "roster-oberon-best",
     "roster-oberon-forma-3",
     "roster-oberon-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Burston Prime",
+    "secondary": "Laetum",
+    "melee": "Nikana Prime"
+   }
   },
   {
    "name": "Oberon Prime",
@@ -1030,7 +1423,12 @@
     "roster-oberon-prime-forma-0",
     "roster-oberon-prime-forma-1",
     "roster-oberon-prime-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Burston Prime",
+    "secondary": "Laetum",
+    "melee": "Nikana Prime"
+   }
   },
   {
    "name": "Octavia",
@@ -1044,7 +1442,12 @@
     "roster-octavia-forma-3",
     "roster-octavia-forma-4",
     "roster-octavia-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Nataruk",
+    "secondary": "Kuva Nukor",
+    "melee": "Xoris"
+   }
   },
   {
    "name": "Octavia Prime",
@@ -1057,7 +1460,12 @@
     "roster-octavia-prime-best",
     "roster-octavia-prime-forma-3",
     "roster-octavia-prime-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Nataruk",
+    "secondary": "Kuva Nukor",
+    "melee": "Xoris"
+   }
   },
   {
    "name": "Oraxia",
@@ -1070,7 +1478,12 @@
     "roster-oraxia-best",
     "roster-oraxia-forma-3",
     "roster-oraxia-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Kuva Nukor",
+    "melee": "Dual Ichor"
+   }
   },
   {
    "name": "Orion",
@@ -1083,7 +1496,12 @@
     "roster-orion-forma-2",
     "roster-orion-forma-3",
     "roster-orion-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Kuva Nukor",
+    "melee": "Nikana Prime"
+   }
   },
   {
    "name": "Protea",
@@ -1096,7 +1514,12 @@
     "roster-protea-best",
     "roster-protea-forma-3",
     "roster-protea-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Laetum",
+    "melee": "Nikana Prime"
+   }
   },
   {
    "name": "Protea Prime",
@@ -1109,7 +1532,12 @@
     "roster-protea-prime-best",
     "roster-protea-prime-forma-3",
     "roster-protea-prime-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Laetum",
+    "melee": "Nikana Prime"
+   }
   },
   {
    "name": "Qorvex",
@@ -1125,7 +1553,12 @@
     "roster-qorvex-forma-5",
     "roster-qorvex-forma-6",
     "roster-qorvex-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Tenet Arca Plasmor",
+    "secondary": "Laetum",
+    "melee": "Xoris"
+   }
   },
   {
    "name": "Revenant",
@@ -1138,7 +1571,12 @@
     "roster-revenant-forma-2",
     "roster-revenant-forma-3",
     "roster-revenant-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Kuva Nukor",
+    "melee": "Xoris"
+   }
   },
   {
    "name": "Rhino",
@@ -1152,7 +1590,12 @@
     "roster-rhino-forma-3",
     "roster-rhino-forma-4",
     "roster-rhino-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Burston Prime",
+    "secondary": "Laetum",
+    "melee": "Nikana Prime"
+   }
   },
   {
    "name": "Rhino Prime",
@@ -1166,7 +1609,12 @@
     "roster-rhino-prime-forma-3",
     "roster-rhino-prime-forma-4",
     "roster-rhino-prime-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Burston Prime",
+    "secondary": "Laetum",
+    "melee": "Nikana Prime"
+   }
   },
   {
    "name": "Saryn",
@@ -1179,7 +1627,12 @@
     "roster-saryn-best",
     "roster-saryn-forma-3",
     "roster-saryn-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Kuva Nukor",
+    "melee": "Nikana Prime"
+   }
   },
   {
    "name": "Saryn Prime",
@@ -1193,7 +1646,12 @@
     "roster-saryn-prime-forma-3",
     "roster-saryn-prime-forma-4",
     "roster-saryn-prime-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Kuva Nukor",
+    "melee": "Nikana Prime"
+   }
   },
   {
    "name": "Sevagoth",
@@ -1208,7 +1666,13 @@
     "roster-sevagoth-forma-4",
     "roster-sevagoth-forma-5",
     "roster-sevagoth-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Burston Prime",
+    "secondary": "Laetum",
+    "melee": "Xoris",
+    "exalted": "Shadow Claws"
+   }
   },
   {
    "name": "Sevagoth Prime",
@@ -1222,7 +1686,13 @@
     "roster-sevagoth-prime-forma-3",
     "roster-sevagoth-prime-forma-4",
     "roster-sevagoth-prime-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Burston Prime",
+    "secondary": "Laetum",
+    "melee": "Xoris",
+    "exalted": "Shadow Claws Prime"
+   }
   },
   {
    "name": "Sevagoth's Shadow",
@@ -1239,7 +1709,10 @@
     "roster-sevagoth-s-shadow-forma-6",
     "roster-sevagoth-s-shadow-forma-7",
     "roster-sevagoth-s-shadow-god"
-   ]
+   ],
+   "loadout": {
+    "exalted": "Shadow Claws Prime"
+   }
   },
   {
    "name": "Sirius",
@@ -1253,7 +1726,12 @@
     "roster-sirius-forma-3",
     "roster-sirius-forma-4",
     "roster-sirius-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Kuva Nukor",
+    "melee": "Nikana Prime"
+   }
   },
   {
    "name": "Styanax",
@@ -1267,7 +1745,12 @@
     "roster-styanax-forma-3",
     "roster-styanax-forma-4",
     "roster-styanax-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Kuva Nukor",
+    "melee": "Xoris"
+   }
   },
   {
    "name": "Styanax Prime",
@@ -1280,7 +1763,12 @@
     "roster-styanax-prime-best",
     "roster-styanax-prime-forma-3",
     "roster-styanax-prime-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Kuva Nukor",
+    "melee": "Xoris"
+   }
   },
   {
    "name": "Temple",
@@ -1294,7 +1782,13 @@
     "roster-temple-forma-3",
     "roster-temple-forma-4",
     "roster-temple-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Kuva Nukor",
+    "melee": "Nikana Prime",
+    "exalted": "Lizzie"
+   }
   },
   {
    "name": "Titania",
@@ -1308,7 +1802,14 @@
     "roster-titania-forma-3",
     "roster-titania-forma-4",
     "roster-titania-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Kuva Nukor",
+    "melee": "Nikana Prime",
+    "exalted": "Dex Pixia",
+    "exalted2": "Diwata"
+   }
   },
   {
    "name": "Titania Prime",
@@ -1320,7 +1821,14 @@
     "roster-titania-prime-best",
     "roster-titania-prime-forma-2",
     "roster-titania-prime-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Kuva Nukor",
+    "melee": "Nikana Prime",
+    "exalted": "Dex Pixia Prime",
+    "exalted2": "Diwata Prime"
+   }
   },
   {
    "name": "Trinity",
@@ -1336,7 +1844,12 @@
     "roster-trinity-forma-5",
     "roster-trinity-forma-6",
     "roster-trinity-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Kuva Nukor",
+    "melee": "Nikana Prime"
+   }
   },
   {
    "name": "Trinity Prime",
@@ -1349,7 +1862,12 @@
     "roster-trinity-prime-best",
     "roster-trinity-prime-forma-3",
     "roster-trinity-prime-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Kuva Nukor",
+    "melee": "Nikana Prime"
+   }
   },
   {
    "name": "Uriel",
@@ -1363,7 +1881,12 @@
     "roster-uriel-forma-3",
     "roster-uriel-forma-4",
     "roster-uriel-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Kuva Nukor",
+    "melee": "Nikana Prime"
+   }
   },
   {
    "name": "Valkyr",
@@ -1376,7 +1899,13 @@
     "roster-valkyr-best",
     "roster-valkyr-forma-3",
     "roster-valkyr-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Kuva Nukor",
+    "melee": "Nikana Prime",
+    "exalted": "Valkyr Talons"
+   }
   },
   {
    "name": "Valkyr Prime",
@@ -1390,7 +1919,13 @@
     "roster-valkyr-prime-forma-3",
     "roster-valkyr-prime-forma-4",
     "roster-valkyr-prime-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Kuva Nukor",
+    "melee": "Nikana Prime",
+    "exalted": "Valkyr Prime Talons"
+   }
   },
   {
    "name": "Vauban",
@@ -1403,7 +1938,12 @@
     "roster-vauban-forma-2",
     "roster-vauban-forma-3",
     "roster-vauban-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Kuva Nukor",
+    "melee": "Nikana Prime"
+   }
   },
   {
    "name": "Vauban Prime",
@@ -1415,7 +1955,12 @@
     "roster-vauban-prime-forma-1",
     "roster-vauban-prime-best",
     "roster-vauban-prime-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Kuva Nukor",
+    "melee": "Nikana Prime"
+   }
   },
   {
    "name": "Volt",
@@ -1430,7 +1975,12 @@
     "roster-volt-forma-4",
     "roster-volt-forma-5",
     "roster-volt-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Kuva Nukor",
+    "melee": "Xoris"
+   }
   },
   {
    "name": "Volt Prime",
@@ -1443,7 +1993,12 @@
     "roster-volt-prime-best",
     "roster-volt-prime-forma-3",
     "roster-volt-prime-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Kuva Nukor",
+    "melee": "Nikana Prime"
+   }
   },
   {
    "name": "Voruna",
@@ -1458,7 +2013,12 @@
     "roster-voruna-forma-4",
     "roster-voruna-forma-5",
     "roster-voruna-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Kuva Nukor",
+    "melee": "Nikana Prime"
+   }
   },
   {
    "name": "Voruna Prime",
@@ -1472,7 +2032,12 @@
     "roster-voruna-prime-forma-3",
     "roster-voruna-prime-forma-4",
     "roster-voruna-prime-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Kuva Nukor",
+    "melee": "Dual Ichor"
+   }
   },
   {
    "name": "Wisp",
@@ -1485,7 +2050,12 @@
     "roster-wisp-best",
     "roster-wisp-forma-3",
     "roster-wisp-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Laetum",
+    "melee": "Xoris"
+   }
   },
   {
    "name": "Wisp Prime",
@@ -1497,7 +2067,12 @@
     "roster-wisp-prime-forma-1",
     "roster-wisp-prime-best",
     "roster-wisp-prime-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Burston Prime",
+    "secondary": "Laetum",
+    "melee": "Xoris"
+   }
   },
   {
    "name": "Wukong",
@@ -1532,7 +2107,12 @@
     "roster-xaku-forma-5",
     "roster-xaku-forma-6",
     "roster-xaku-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Laetum",
+    "melee": "Xoris"
+   }
   },
   {
    "name": "Xaku Prime",
@@ -1545,7 +2125,12 @@
     "roster-xaku-prime-best",
     "roster-xaku-prime-forma-3",
     "roster-xaku-prime-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Burston Prime",
+    "secondary": "Laetum",
+    "melee": "Xoris"
+   }
   },
   {
    "name": "Yareli",
@@ -1560,7 +2145,12 @@
     "roster-yareli-forma-4",
     "roster-yareli-forma-5",
     "roster-yareli-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Laetum",
+    "melee": "Nikana Prime"
+   }
   },
   {
    "name": "Yareli Prime",
@@ -1574,7 +2164,12 @@
     "roster-yareli-prime-forma-3",
     "roster-yareli-prime-forma-4",
     "roster-yareli-prime-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Pyrana Prime",
+    "melee": "Nikana Prime"
+   }
   },
   {
    "name": "Zephyr",
@@ -1589,7 +2184,12 @@
     "roster-zephyr-forma-4",
     "roster-zephyr-forma-5",
     "roster-zephyr-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Nataruk",
+    "secondary": "Kuva Nukor",
+    "melee": "Xoris"
+   }
   },
   {
    "name": "Zephyr Prime",
@@ -1603,7 +2203,12 @@
     "roster-zephyr-prime-forma-3",
     "roster-zephyr-prime-forma-4",
     "roster-zephyr-prime-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Torid",
+    "secondary": "Kuva Nukor",
+    "melee": "Nikana Prime"
+   }
   }
  ],
  "activities": [
