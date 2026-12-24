@@ -143606,6 +143606,478 @@
     "Survival",
     "Exterminate"
    ]
+  },
+  {
+   "id": "past-mag-prime-2026-04-16",
+   "date": "2026-04-16",
+   "title": "Mag Prime (Past build)",
+   "activity": "Steel Path",
+   "kind": "warframe",
+   "item": "Mag Prime",
+   "top": "Brief Respite",
+   "exilus": "Power Drift",
+   "mods": [
+    "Transient Fortitude",
+    "Stretch",
+    "Umbral Intensify",
+    "Primed Continuity",
+    "Primed Flow",
+    "Rolling Guard",
+    "Augur Secrets",
+    "Fracturing Crush"
+   ],
+   "arcanes": [
+    "Arcane Energize",
+    "Molt Augmented"
+   ],
+   "helminth": null,
+   "claimed": "72/74, 2 Forma",
+   "source": "Past build, photo Apr 16 2026",
+   "status": "Not yet team-reviewed",
+   "forma": {
+    "total": 2,
+    "regular": 1,
+    "umbra": 1,
+    "stance": 0,
+    "remaining": 2,
+    "capacity": 74,
+    "steps": [
+     {
+      "key": "top",
+      "mod": "Brief Respite",
+      "pol": "=",
+      "umbra": false
+     },
+     {
+      "key": "s2",
+      "mod": "Umbral Intensify",
+      "pol": "U",
+      "umbra": true
+     }
+    ],
+    "plan": [
+     {
+      "key": "top",
+      "mod": "Brief Respite",
+      "pol": "=",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "exilus",
+      "mod": "Power Drift",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Transient Fortitude",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Stretch",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Umbral Intensify",
+      "pol": "U",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Continuity",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Flow",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Rolling Guard",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Augur Secrets",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "Fracturing Crush",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   }
+  },
+  {
+   "id": "past-kuva-karak",
+   "date": "2026-12-24",
+   "title": "Kuva Karak (Past build)",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Kuva Karak",
+   "top": null,
+   "exilus": "Guided Ordnance",
+   "mods": [
+    "Split Chamber",
+    "Point Strike",
+    "Primed Bane of Grineer",
+    "Vigilante Armaments",
+    "Serration",
+    "Vital Sense",
+    "Malignant Force",
+    "Heavy Caliber"
+   ],
+   "arcanes": [],
+   "helminth": null,
+   "claimed": "67/72, 3 Forma",
+   "source": "Past build, photo (Drive/Xbox capture)",
+   "status": "Not yet team-reviewed",
+   "forma": {
+    "total": 3,
+    "regular": 3,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 5,
+    "capacity": 72,
+    "steps": [
+     {
+      "key": "s2",
+      "mod": "Primed Bane of Grineer",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s4",
+      "mod": "Serration",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s7",
+      "mod": "Heavy Caliber",
+      "pol": "V",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Guided Ordnance",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Split Chamber",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Point Strike",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Primed Bane of Grineer",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Vigilante Armaments",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Serration",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Vital Sense",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Malignant Force",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "Heavy Caliber",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     }
+    ]
+   }
+  },
+  {
+   "id": "past-synoid-simulor",
+   "date": "2026-04-18",
+   "title": "Synoid Simulor (Past build)",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Synoid Simulor",
+   "top": null,
+   "exilus": "Primed Rifle Ammo Mutation",
+   "mods": [
+    "Simulor Toxi-critatis",
+    "Heavy Caliber",
+    "Serration",
+    "Point Strike",
+    "Vital Sense",
+    "Stormbringer",
+    "Hammer Shot"
+   ],
+   "arcanes": [],
+   "helminth": null,
+   "claimed": "49/60, 1 Forma",
+   "source": "Past build, photo Apr 18 2026",
+   "status": "Not yet team-reviewed",
+   "forma": {
+    "total": 1,
+    "regular": 1,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 11,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s5",
+      "mod": "Stormbringer",
+      "pol": "-",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Primed Rifle Ammo Mutation",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s0",
+      "mod": "Simulor Toxi-critatis",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Heavy Caliber",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Serration",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Point Strike",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Vital Sense",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Stormbringer",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s6",
+      "mod": "Hammer Shot",
+      "pol": "D",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s7",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   }
+  },
+  {
+   "id": "past-kneepads",
+   "date": "2026-05-02",
+   "title": "Kneepads (Past build)",
+   "activity": "Steel Path",
+   "kind": "secondary",
+   "item": "Kneepads",
+   "top": null,
+   "exilus": "",
+   "mods": [
+    "Amalgam Barrel Diffusion",
+    "Lethal Torrent",
+    "Primed Target Cracker",
+    "Primed Pistol Gambit",
+    "Riven",
+    "Pistol Pestilence",
+    "Galvanized Shot",
+    "Primed Heated Charge"
+   ],
+   "arcanes": [
+    "Pax Charge",
+    "Secondary Encumber"
+   ],
+   "helminth": null,
+   "claimed": "59/60, 4 Forma",
+   "source": "Past build, photo May 2 2026",
+   "status": "Not yet team-reviewed",
+   "forma": {
+    "total": 4,
+    "regular": 4,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 1,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s0",
+      "mod": "Amalgam Barrel Diffusion",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s2",
+      "mod": "Primed Target Cracker",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s6",
+      "mod": "Galvanized Shot",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s7",
+      "mod": "Primed Heated Charge",
+      "pol": "-",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Amalgam Barrel Diffusion",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Lethal Torrent",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "Primed Target Cracker",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Pistol Gambit",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Riven",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Pistol Pestilence",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Galvanized Shot",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s7",
+      "mod": "Primed Heated Charge",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     }
+    ]
+   }
   }
  ]
 }
