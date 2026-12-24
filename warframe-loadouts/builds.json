@@ -139478,20 +139478,20 @@
    "kind": "secondary",
    "item": "Epitaph Prime",
    "top": null,
-   "exilus": "Ruinous Extension",
+   "exilus": "Lethal Momentum",
    "mods": [
-    "Hornet Strike",
+    "Augur Pact",
     "Galvanized Diffusion",
     "Galvanized Shot",
-    "Gunslinger",
-    "Deep Freeze",
-    "Ice Storm"
+    "Lethal Torrent",
+    "Frostbite",
+    "Deep Freeze"
    ],
    "arcanes": [
     "Secondary Encumber"
    ],
    "helminth": null,
-   "claimed": "58/60, 0 Forma",
+   "claimed": "59/60, 0 Forma",
    "source": "Quick Build ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
    "ladder": 0,
@@ -139500,23 +139500,23 @@
     "regular": 0,
     "umbra": 0,
     "stance": 0,
-    "remaining": 2,
+    "remaining": 1,
     "capacity": 60,
     "steps": [],
     "plan": [
      {
       "key": "exilus",
-      "mod": "Ruinous Extension",
+      "mod": "Lethal Momentum",
       "pol": "-",
       "forma": false,
-      "rel": "match"
+      "rel": "mismatch"
      },
      {
       "key": "s0",
-      "mod": "Hornet Strike",
-      "pol": "V",
+      "mod": "Augur Pact",
+      "pol": "",
       "forma": false,
-      "rel": "match"
+      "rel": "none"
      },
      {
       "key": "s1",
@@ -139534,21 +139534,21 @@
      },
      {
       "key": "s3",
-      "mod": "Gunslinger",
-      "pol": "",
+      "mod": "Lethal Torrent",
+      "pol": "V",
       "forma": false,
-      "rel": "none"
+      "rel": "match"
      },
      {
       "key": "s4",
-      "mod": "Deep Freeze",
+      "mod": "Frostbite",
       "pol": "",
       "forma": false,
       "rel": "none"
      },
      {
       "key": "s5",
-      "mod": "Ice Storm",
+      "mod": "Deep Freeze",
       "pol": "",
       "forma": false,
       "rel": "none"
@@ -139600,12 +139600,12 @@
    "kind": "secondary",
    "item": "Epitaph Prime",
    "top": null,
-   "exilus": "Ruinous Extension",
+   "exilus": "Lethal Momentum",
    "mods": [
-    "Hornet Strike",
+    "Augur Pact",
     "Galvanized Diffusion",
     "Galvanized Shot",
-    "Gunslinger",
+    "Lethal Torrent",
     "Frostbite",
     "Deep Freeze",
     "Ice Storm"
@@ -139614,7 +139614,7 @@
     "Secondary Encumber"
    ],
    "helminth": null,
-   "claimed": "59/60, 1 Forma",
+   "claimed": "57/60, 1 Forma",
    "source": "Quick Build ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
    "ladder": 1,
@@ -139623,7 +139623,7 @@
     "regular": 1,
     "umbra": 0,
     "stance": 0,
-    "remaining": 1,
+    "remaining": 3,
     "capacity": 60,
     "steps": [
      {
@@ -139636,15 +139636,15 @@
     "plan": [
      {
       "key": "exilus",
-      "mod": "Ruinous Extension",
-      "pol": "-",
+      "mod": "Lethal Momentum",
+      "pol": "",
       "forma": false,
-      "rel": "match"
+      "rel": "none"
      },
      {
       "key": "s0",
-      "mod": "Hornet Strike",
-      "pol": "V",
+      "mod": "Augur Pact",
+      "pol": "-",
       "forma": false,
       "rel": "match"
      },
@@ -139664,10 +139664,10 @@
      },
      {
       "key": "s3",
-      "mod": "Gunslinger",
-      "pol": "",
+      "mod": "Lethal Torrent",
+      "pol": "V",
       "forma": false,
-      "rel": "none"
+      "rel": "match"
      },
      {
       "key": "s4",
@@ -139730,7 +139730,7 @@
    "kind": "secondary",
    "item": "Epitaph Prime",
    "top": null,
-   "exilus": "Ruinous Extension",
+   "exilus": "Lethal Momentum",
    "mods": [
     "Hornet Strike",
     "Galvanized Diffusion",
@@ -139744,7 +139744,7 @@
     "Secondary Encumber"
    ],
    "helminth": null,
-   "claimed": "56/60, 2 Forma",
+   "claimed": "60/60, 2 Forma",
    "source": "Quick Build ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
    "ladder": 2,
@@ -139753,7 +139753,7 @@
     "regular": 2,
     "umbra": 0,
     "stance": 0,
-    "remaining": 4,
+    "remaining": 0,
     "capacity": 60,
     "steps": [
      {
@@ -139772,10 +139772,10 @@
     "plan": [
      {
       "key": "exilus",
-      "mod": "Ruinous Extension",
-      "pol": "-",
+      "mod": "Lethal Momentum",
+      "pol": "",
       "forma": false,
-      "rel": "match"
+      "rel": "none"
      },
      {
       "key": "s0",
@@ -139829,7 +139829,7 @@
      {
       "key": "s7",
       "mod": "",
-      "pol": "",
+      "pol": "-",
       "forma": false,
       "rel": "none"
      }
