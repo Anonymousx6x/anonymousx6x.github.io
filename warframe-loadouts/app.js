@@ -210,6 +210,28 @@ function renderSection(title, body, { expanded, key } = {}) {
   </section>`;
 }
 
+function renderFocusSlot(fixed) {
+  const f = fixed && fixed.focus;
+  if (!f) return "";
+  const nodes = (f.nodes || []).map((n) => `<li>${escapeHtml(n.name)}: ${escapeHtml(n.effect)}</li>`).join("");
+  return `<article class="loadout-slot" data-slot="focus">
+    <h4>Focus school: ${escapeHtml(f.school)}</h4>
+    <p class="muted">The school every loadout runs. The nodes it leans on:</p>
+    <ul class="modlist">${nodes}</ul>
+  </article>`;
+}
+
+function renderOperatorSlot(fixed) {
+  const o = fixed && fixed.operator;
+  if (!o) return "";
+  return `<article class="loadout-slot" data-slot="operator">
+    <h4>Operator</h4>
+    <p class="muted">Amp: ${escapeHtml((o.ampParts || []).join(", "))} (${escapeHtml(o.ampConfig || "")} amp)</p>
+    <p class="kit-shards">Amp arcanes: ${escapeHtml((o.ampArcanes || []).join(", "))}</p>
+    <p class="kit-shards">Operator arcanes: ${escapeHtml((o.operatorArcanes || []).join(", "))}</p>
+  </article>`;
+}
+
 function renderLoadoutCard(kit, { expanded, ctx } = {}) {
   const head = kit.frame || kit.head;
   const src = tagSourceLabel(kit.reason);
@@ -236,6 +258,12 @@ function renderLoadoutCard(kit, { expanded, ctx } = {}) {
   const vehicleSection = vehicles
     ? renderSection("Vehicles", `<div class="kit-grid">${vehicles}</div>`, { expanded: open, key: "vehicles" })
     : "";
+  const focusSection = kit.fixed
+    ? renderSection("Focus school", `<div class="kit-grid">${renderFocusSlot(kit.fixed)}</div>`, { expanded: open, key: "focus" })
+    : "";
+  const operatorSection = kit.fixed
+    ? renderSection("Operator", `<div class="kit-grid">${renderOperatorSlot(kit.fixed)}</div>`, { expanded: open, key: "operator" })
+    : "";
   return `<article class="loadout-card" data-loadout data-kit="${escapeHtml(kit.reason || "")}" data-head="${escapeHtml((head && head.id) || "")}">
     <div class="loadout-card-head">
       <button type="button" class="loadout-toggle" id="${btnId}" data-loadout-toggle aria-expanded="${open ? "true" : "false"}" aria-controls="${bodyId}">
@@ -252,6 +280,8 @@ function renderLoadoutCard(kit, { expanded, ctx } = {}) {
       ${renderSection("Weapons", `<div class="kit-grid">${weapons}</div>`, { expanded: true, key: "weapons" })}
       ${renderSection("Companion", `<div class="kit-grid">${companions}</div>`, { expanded: true, key: "companion" })}
       ${vehicleSection}
+      ${focusSection}
+      ${operatorSection}
     </div>
   </article>`;
 }
@@ -700,7 +730,9 @@ function renderWarframes() {
    The loadout card for the selected ladder step pairs the frame build
    with each part's own ladder build at the matching Forma step; at the
    frame's God step every part is shown at its God build. The vehicle
-   section shows the shared vehicle set every loadout carries. */
+   section shows the shared vehicle set every loadout carries, and the
+   focus school and operator sections show the shared operator record
+   (fixed sections, not Forma ladders) from data.fixedLoadout. */
 function loadoutKitForStep(rec, frameBuild, isTop) {
   if (!rec.loadout || !frameBuild) return null;
   const pickFrom = (item, recFn) => {
@@ -749,6 +781,7 @@ function loadoutKitForStep(rec, frameBuild, isTop) {
     companionSlot: { build: companion, origin: "writeup" },
     companionWeaponSlot: { build: companionWeapon, origin: "writeup" },
     vehicleSlots,
+    fixed: (typeof state !== "undefined" && state.data && state.data.fixedLoadout) || null,
     reason: ""
   };
 }
@@ -800,7 +833,7 @@ function renderFramePage() {
   const loadoutHtml = kit
     ? `<section class="frame-loadout">
       <h3 class="section-title">Entire loadout</h3>
-      <p class="lead">The whole kit for this step, not the Warframe alone: its ${kitParts.join(", ")}, each shown at the matching Forma step from its own ladder. At the God step every part is at its God build. The vehicle set below is the shared set every loadout carries.</p>
+      <p class="lead">The whole kit for this step, not the Warframe alone: its ${kitParts.join(", ")}, each shown at the matching Forma step from its own ladder. At the God step every part is at its God build. The vehicle set, focus school, and operator below are the shared set every loadout carries.</p>
       ${renderLoadoutCard(kit, { expanded: true, ctx: null })}
     </section>`
     : "";
