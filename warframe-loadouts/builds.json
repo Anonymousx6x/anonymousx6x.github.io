@@ -34,7 +34,9 @@
     "primary": "Torid",
     "secondary": "Kuva Nukor",
     "melee": "Nikana Prime",
-    "exalted": "Shadow Clones"
+    "exalted": "Shadow Clones",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -51,7 +53,9 @@
     "primary": "Torid",
     "secondary": "Kuva Nukor",
     "melee": "Nikana Prime",
-    "exalted": "Shadow Clones Prime"
+    "exalted": "Shadow Clones Prime",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -68,7 +72,9 @@
     "primary": "Acceltra Prime",
     "secondary": "Kuva Nukor",
     "melee": "Tekko Prime",
-    "exalted": "Landslide Fists"
+    "exalted": "Landslide Fists",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -84,7 +90,9 @@
     "primary": "Acceltra Prime",
     "secondary": "Kuva Nukor",
     "melee": "Tekko Prime",
-    "exalted": "Landslide Fists Prime"
+    "exalted": "Landslide Fists Prime",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -101,7 +109,9 @@
    "loadout": {
     "primary": "Nataruk",
     "secondary": "Laetum",
-    "melee": "Xoris"
+    "melee": "Xoris",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -117,7 +127,9 @@
    "loadout": {
     "primary": "Nataruk",
     "secondary": "Laetum",
-    "melee": "Xoris"
+    "melee": "Xoris",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -137,7 +149,9 @@
     "primary": "Acceltra Prime",
     "secondary": "Kuva Nukor",
     "melee": "Desert Wind",
-    "exalted": "Desert Wind"
+    "exalted": "Desert Wind",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -155,7 +169,9 @@
     "primary": "Acceltra Prime",
     "secondary": "Kuva Nukor",
     "melee": "Desert Wind Prime",
-    "exalted": "Desert Wind Prime"
+    "exalted": "Desert Wind Prime",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -174,7 +190,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Kuva Nukor",
-    "melee": "Venato"
+    "melee": "Venato",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -191,7 +209,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Kuva Nukor",
-    "melee": "Venato"
+    "melee": "Venato",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -211,7 +231,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Kuva Nukor",
-    "melee": "Xoris"
+    "melee": "Xoris",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -229,7 +251,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Kuva Nukor",
-    "melee": "Xoris"
+    "melee": "Xoris",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -248,7 +272,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Laetum",
-    "melee": "Xoris"
+    "melee": "Xoris",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -267,7 +293,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Laetum",
-    "melee": "Xoris"
+    "melee": "Xoris",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -288,7 +316,9 @@
     "primary": "Neutralizer",
     "secondary": "Torid",
     "melee": "Laetum",
-    "exalted": "Neutralizer"
+    "exalted": "Neutralizer",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -308,7 +338,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Kuva Nukor",
-    "melee": "Xoris"
+    "melee": "Xoris",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -328,7 +360,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Laetum",
-    "melee": "Xoris"
+    "melee": "Xoris",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -348,7 +382,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Laetum",
-    "melee": "Xoris"
+    "melee": "Xoris",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -368,7 +404,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Kuva Nukor",
-    "melee": "Xoris"
+    "melee": "Xoris",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -386,7 +424,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Kuva Nukor",
-    "melee": "Xoris"
+    "melee": "Xoris",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -407,7 +447,9 @@
     "primary": "Torid",
     "secondary": "Laetum",
     "melee": "Exalted Blade",
-    "exalted": "Exalted Blade"
+    "exalted": "Exalted Blade",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -425,7 +467,9 @@
     "primary": "Torid",
     "secondary": "Laetum",
     "melee": "Exalted Prime Blade",
-    "exalted": "Exalted Prime Blade"
+    "exalted": "Exalted Prime Blade",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -443,7 +487,9 @@
     "primary": "Torid",
     "secondary": "Laetum",
     "melee": "Exalted Umbra Blade",
-    "exalted": "Exalted Umbra Blade"
+    "exalted": "Exalted Umbra Blade",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -463,7 +509,9 @@
    "loadout": {
     "primary": "Enkaus",
     "secondary": "Laetum",
-    "melee": "Xoris"
+    "melee": "Xoris",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -482,7 +530,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Epitaph Prime",
-    "melee": "Xoris"
+    "melee": "Xoris",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -500,7 +550,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Epitaph Prime",
-    "melee": "Xoris"
+    "melee": "Xoris",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -521,7 +573,9 @@
     "primary": "Torid",
     "secondary": "Laetum",
     "melee": "Ceramic Dagger",
-    "exalted": "Shattered Lash"
+    "exalted": "Shattered Lash",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -541,7 +595,9 @@
     "primary": "Torid",
     "secondary": "Laetum",
     "melee": "Ceramic Dagger",
-    "exalted": "Shattered Lash Prime"
+    "exalted": "Shattered Lash Prime",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -560,7 +616,9 @@
     "primary": "Torid",
     "secondary": "Laetum",
     "melee": "Xoris",
-    "exalted": "Garuda Talons"
+    "exalted": "Garuda Talons",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -578,7 +636,9 @@
     "primary": "Torid",
     "secondary": "Laetum",
     "melee": "Xoris",
-    "exalted": "Garuda Prime Talons"
+    "exalted": "Garuda Prime Talons",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -598,7 +658,9 @@
    "loadout": {
     "primary": "Acceltra Prime",
     "secondary": "Laetum",
-    "melee": "Praedos"
+    "melee": "Praedos",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -615,7 +677,9 @@
    "loadout": {
     "primary": "Acceltra Prime",
     "secondary": "Kuva Nukor",
-    "melee": "Dual Ichor"
+    "melee": "Dual Ichor",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -633,7 +697,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Laetum",
-    "melee": "Xoris"
+    "melee": "Xoris",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -650,7 +716,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Laetum",
-    "melee": "Xoris"
+    "melee": "Xoris",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -668,7 +736,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Laetum",
-    "melee": "Xoris"
+    "melee": "Xoris",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -686,7 +756,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Laetum",
-    "melee": "Xoris"
+    "melee": "Xoris",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -703,7 +775,9 @@
    "loadout": {
     "primary": "Burston Prime",
     "secondary": "Kuva Nukor",
-    "melee": "Dual Ichor"
+    "melee": "Dual Ichor",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -719,7 +793,9 @@
    "loadout": {
     "primary": "Burston Prime",
     "secondary": "Kuva Nukor",
-    "melee": "Dual Ichor"
+    "melee": "Dual Ichor",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -740,7 +816,9 @@
     "primary": "Torid",
     "secondary": "Laetum",
     "melee": "Xoris",
-    "exalted": "Balefire Charger"
+    "exalted": "Balefire Charger",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -760,7 +838,9 @@
     "primary": "Torid",
     "secondary": "Laetum",
     "melee": "Xoris",
-    "exalted": "Balefire Charger Prime"
+    "exalted": "Balefire Charger Prime",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -778,7 +858,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Laetum",
-    "melee": "Xoris"
+    "melee": "Xoris",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -795,7 +877,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Kuva Nukor",
-    "melee": "Xoris"
+    "melee": "Xoris",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -815,7 +899,9 @@
    "loadout": {
     "primary": "Phenmor",
     "secondary": "Laetum",
-    "melee": "Dual Ichor"
+    "melee": "Dual Ichor",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -834,7 +920,9 @@
    "loadout": {
     "primary": "Phenmor",
     "secondary": "Laetum",
-    "melee": "Dual Ichor"
+    "melee": "Dual Ichor",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -853,7 +941,9 @@
     "primary": "Nataruk",
     "secondary": "Laetum",
     "melee": "Dual Ichor",
-    "exalted": "Artemis Bow"
+    "exalted": "Artemis Bow",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -871,7 +961,9 @@
     "primary": "Nataruk",
     "secondary": "Laetum",
     "melee": "Dual Ichor",
-    "exalted": "Artemis Bow Prime"
+    "exalted": "Artemis Bow Prime",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -892,7 +984,9 @@
     "primary": "Burston Prime",
     "secondary": "Kuva Nukor",
     "melee": "Xoris",
-    "exalted": "Glory"
+    "exalted": "Glory",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -912,7 +1006,9 @@
     "primary": "Acceltra Prime",
     "secondary": "Kuva Nukor",
     "melee": "Dual Ichor",
-    "exalted": "Whipclaw"
+    "exalted": "Whipclaw",
+    "companion": "Venari",
+    "companionWeapon": "Venari Claws"
    }
   },
   {
@@ -931,7 +1027,9 @@
     "primary": "Acceltra Prime",
     "secondary": "Kuva Nukor",
     "melee": "Dual Ichor",
-    "exalted": "Whipclaw Prime"
+    "exalted": "Whipclaw Prime",
+    "companion": "Venari Prime",
+    "companionWeapon": "Venari Prime Claws"
    }
   },
   {
@@ -950,7 +1048,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Laetum",
-    "melee": "Xoris"
+    "melee": "Xoris",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -968,7 +1068,9 @@
    "loadout": {
     "primary": "Burston Prime",
     "secondary": "Kuva Nukor",
-    "melee": "Dual Ichor"
+    "melee": "Dual Ichor",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -986,7 +1088,9 @@
    "loadout": {
     "primary": "Phenmor",
     "secondary": "Laetum",
-    "melee": "Dual Ichor"
+    "melee": "Dual Ichor",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1004,7 +1108,9 @@
    "loadout": {
     "primary": "Cedo Prime",
     "secondary": "Kuva Nukor",
-    "melee": "Xoris"
+    "melee": "Xoris",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1024,7 +1130,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Laetum",
-    "melee": "Xoris"
+    "melee": "Xoris",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1042,7 +1150,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Laetum",
-    "melee": "Xoris"
+    "melee": "Xoris",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1062,7 +1172,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Laetum",
-    "melee": "Xoris"
+    "melee": "Xoris",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1080,7 +1192,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Laetum",
-    "melee": "Xoris"
+    "melee": "Xoris",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1100,7 +1214,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Laetum",
-    "melee": "Xoris"
+    "melee": "Xoris",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1120,7 +1236,9 @@
     "primary": "Torid",
     "melee": "Xoris",
     "secondary": "Laetum",
-    "exalted": "Regulators"
+    "exalted": "Regulators",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1138,7 +1256,9 @@
     "primary": "Torid",
     "melee": "Xoris",
     "secondary": "Laetum",
-    "exalted": "Regulators Prime"
+    "exalted": "Regulators Prime",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1157,7 +1277,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Laetum",
-    "melee": "Xoris"
+    "melee": "Xoris",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1175,7 +1297,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Laetum",
-    "melee": "Xoris"
+    "melee": "Xoris",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1193,7 +1317,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Kuva Nukor",
-    "melee": "Nikana Prime"
+    "melee": "Nikana Prime",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1212,7 +1338,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Kuva Nukor",
-    "melee": "Xoris"
+    "melee": "Xoris",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1231,7 +1359,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Kuva Nukor",
-    "melee": "Xoris"
+    "melee": "Xoris",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1249,7 +1379,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Kuva Nukor",
-    "melee": "Nikana Prime"
+    "melee": "Nikana Prime",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1266,7 +1398,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Kuva Nukor",
-    "melee": "Nikana Prime"
+    "melee": "Nikana Prime",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1284,7 +1418,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Laetum",
-    "melee": "Xoris"
+    "melee": "Xoris",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1302,7 +1438,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Laetum",
-    "melee": "Xoris"
+    "melee": "Xoris",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1320,7 +1458,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Kuva Nukor",
-    "melee": "Xoris"
+    "melee": "Xoris",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1338,7 +1478,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Laetum",
-    "melee": "Xoris"
+    "melee": "Xoris",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1357,7 +1499,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Laetum",
-    "melee": "Xoris"
+    "melee": "Xoris",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1375,7 +1519,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Kuva Nukor",
-    "melee": "Xoris"
+    "melee": "Xoris",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1393,7 +1539,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Kuva Nukor",
-    "melee": "Xoris"
+    "melee": "Xoris",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1411,7 +1559,9 @@
    "loadout": {
     "primary": "Burston Prime",
     "secondary": "Laetum",
-    "melee": "Nikana Prime"
+    "melee": "Nikana Prime",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1427,7 +1577,9 @@
    "loadout": {
     "primary": "Burston Prime",
     "secondary": "Laetum",
-    "melee": "Nikana Prime"
+    "melee": "Nikana Prime",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1446,7 +1598,9 @@
    "loadout": {
     "primary": "Nataruk",
     "secondary": "Kuva Nukor",
-    "melee": "Xoris"
+    "melee": "Xoris",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1464,7 +1618,9 @@
    "loadout": {
     "primary": "Nataruk",
     "secondary": "Kuva Nukor",
-    "melee": "Xoris"
+    "melee": "Xoris",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1482,7 +1638,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Kuva Nukor",
-    "melee": "Dual Ichor"
+    "melee": "Dual Ichor",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1500,7 +1658,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Kuva Nukor",
-    "melee": "Nikana Prime"
+    "melee": "Nikana Prime",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1518,7 +1678,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Laetum",
-    "melee": "Nikana Prime"
+    "melee": "Nikana Prime",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1536,7 +1698,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Laetum",
-    "melee": "Nikana Prime"
+    "melee": "Nikana Prime",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1557,7 +1721,9 @@
    "loadout": {
     "primary": "Tenet Arca Plasmor",
     "secondary": "Laetum",
-    "melee": "Xoris"
+    "melee": "Xoris",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1575,7 +1741,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Kuva Nukor",
-    "melee": "Xoris"
+    "melee": "Xoris",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1594,7 +1762,9 @@
    "loadout": {
     "primary": "Burston Prime",
     "secondary": "Laetum",
-    "melee": "Nikana Prime"
+    "melee": "Nikana Prime",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1613,7 +1783,9 @@
    "loadout": {
     "primary": "Burston Prime",
     "secondary": "Laetum",
-    "melee": "Nikana Prime"
+    "melee": "Nikana Prime",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1631,7 +1803,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Kuva Nukor",
-    "melee": "Nikana Prime"
+    "melee": "Nikana Prime",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1650,7 +1824,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Kuva Nukor",
-    "melee": "Nikana Prime"
+    "melee": "Nikana Prime",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1671,7 +1847,9 @@
     "primary": "Burston Prime",
     "secondary": "Laetum",
     "melee": "Xoris",
-    "exalted": "Shadow Claws"
+    "exalted": "Shadow Claws",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1691,7 +1869,9 @@
     "primary": "Burston Prime",
     "secondary": "Laetum",
     "melee": "Xoris",
-    "exalted": "Shadow Claws Prime"
+    "exalted": "Shadow Claws Prime",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1711,7 +1891,9 @@
     "roster-sevagoth-s-shadow-god"
    ],
    "loadout": {
-    "exalted": "Shadow Claws Prime"
+    "exalted": "Shadow Claws Prime",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1730,7 +1912,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Kuva Nukor",
-    "melee": "Nikana Prime"
+    "melee": "Nikana Prime",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1749,7 +1933,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Kuva Nukor",
-    "melee": "Xoris"
+    "melee": "Xoris",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1767,7 +1953,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Kuva Nukor",
-    "melee": "Xoris"
+    "melee": "Xoris",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1787,7 +1975,9 @@
     "primary": "Torid",
     "secondary": "Kuva Nukor",
     "melee": "Nikana Prime",
-    "exalted": "Lizzie"
+    "exalted": "Lizzie",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1808,7 +1998,9 @@
     "secondary": "Kuva Nukor",
     "melee": "Nikana Prime",
     "exalted": "Dex Pixia",
-    "exalted2": "Diwata"
+    "exalted2": "Diwata",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1827,7 +2019,9 @@
     "secondary": "Kuva Nukor",
     "melee": "Nikana Prime",
     "exalted": "Dex Pixia Prime",
-    "exalted2": "Diwata Prime"
+    "exalted2": "Diwata Prime",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1848,7 +2042,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Kuva Nukor",
-    "melee": "Nikana Prime"
+    "melee": "Nikana Prime",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1866,7 +2062,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Kuva Nukor",
-    "melee": "Nikana Prime"
+    "melee": "Nikana Prime",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1885,7 +2083,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Kuva Nukor",
-    "melee": "Nikana Prime"
+    "melee": "Nikana Prime",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1904,7 +2104,9 @@
     "primary": "Torid",
     "secondary": "Kuva Nukor",
     "melee": "Nikana Prime",
-    "exalted": "Valkyr Talons"
+    "exalted": "Valkyr Talons",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1924,7 +2126,9 @@
     "primary": "Torid",
     "secondary": "Kuva Nukor",
     "melee": "Nikana Prime",
-    "exalted": "Valkyr Prime Talons"
+    "exalted": "Valkyr Prime Talons",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1942,7 +2146,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Kuva Nukor",
-    "melee": "Nikana Prime"
+    "melee": "Nikana Prime",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1959,7 +2165,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Kuva Nukor",
-    "melee": "Nikana Prime"
+    "melee": "Nikana Prime",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1979,7 +2187,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Kuva Nukor",
-    "melee": "Xoris"
+    "melee": "Xoris",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -1997,7 +2207,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Kuva Nukor",
-    "melee": "Nikana Prime"
+    "melee": "Nikana Prime",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -2017,7 +2229,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Kuva Nukor",
-    "melee": "Nikana Prime"
+    "melee": "Nikana Prime",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -2036,7 +2250,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Kuva Nukor",
-    "melee": "Dual Ichor"
+    "melee": "Dual Ichor",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -2054,7 +2270,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Laetum",
-    "melee": "Xoris"
+    "melee": "Xoris",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -2071,7 +2289,9 @@
    "loadout": {
     "primary": "Burston Prime",
     "secondary": "Laetum",
-    "melee": "Xoris"
+    "melee": "Xoris",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -2090,7 +2310,9 @@
     "primary": "Torid",
     "secondary": "Kuva Nukor",
     "melee": "Nikana Prime",
-    "exalted": "Iron Staff"
+    "exalted": "Iron Staff",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -2111,7 +2333,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Laetum",
-    "melee": "Xoris"
+    "melee": "Xoris",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -2129,7 +2353,9 @@
    "loadout": {
     "primary": "Burston Prime",
     "secondary": "Laetum",
-    "melee": "Xoris"
+    "melee": "Xoris",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -2149,7 +2375,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Laetum",
-    "melee": "Nikana Prime"
+    "melee": "Nikana Prime",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -2168,7 +2396,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Pyrana Prime",
-    "melee": "Nikana Prime"
+    "melee": "Nikana Prime",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -2188,7 +2418,9 @@
    "loadout": {
     "primary": "Nataruk",
     "secondary": "Kuva Nukor",
-    "melee": "Xoris"
+    "melee": "Xoris",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   },
   {
@@ -2207,7 +2439,9 @@
    "loadout": {
     "primary": "Torid",
     "secondary": "Kuva Nukor",
-    "melee": "Nikana Prime"
+    "melee": "Nikana Prime",
+    "companion": "Panzer Vulpaphyla",
+    "companionWeapon": "Panzer Vulpaphyla Claws"
    }
   }
  ],
@@ -144686,6 +144920,2349 @@
       "pol": "-",
       "forma": true,
       "rel": "match"
+     }
+    ]
+   }
+  },
+  {
+   "id": "qb-2026-12-24-panzer-vulpaphyla-god",
+   "date": "2026-12-24",
+   "title": "Panzer Vulpaphyla God Build",
+   "activity": "Steel Path",
+   "kind": "companion",
+   "item": "Panzer Vulpaphyla",
+   "top": null,
+   "exilus": "",
+   "mods": [
+    "Viral Quills",
+    "Panzer Devolution",
+    "Fetch",
+    "Link Vitality",
+    "Link Fiber",
+    "Tenacious Bond",
+    "Loyal Companion",
+    "Medi-Pet Kit",
+    "Duplex Bond",
+    "Synth Deconstruct"
+   ],
+   "arcanes": [],
+   "helminth": null,
+   "claimed": "59/60, 2 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 2,
+   "forma": {
+    "total": 2,
+    "regular": 2,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 1,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s3",
+      "mod": "Link Vitality",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s4",
+      "mod": "Link Fiber",
+      "pol": "D",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Viral Quills",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Panzer Devolution",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "Fetch",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Link Vitality",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Link Fiber",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Tenacious Bond",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Loyal Companion",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "Medi-Pet Kit",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s8",
+      "mod": "Duplex Bond",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s9",
+      "mod": "Synth Deconstruct",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     }
+    ]
+   }
+  },
+  {
+   "id": "qb-2026-12-24-panzer-vulpaphyla-budget",
+   "date": "2026-12-24",
+   "title": "Panzer Vulpaphyla Budget Build",
+   "activity": "Steel Path",
+   "kind": "companion",
+   "item": "Panzer Vulpaphyla",
+   "top": null,
+   "exilus": "",
+   "mods": [
+    "Viral Quills",
+    "Panzer Devolution",
+    "Fetch",
+    "Link Vitality",
+    "Link Fiber",
+    "Tenacious Bond",
+    "Loyal Companion",
+    "Duplex Bond",
+    "Synth Deconstruct"
+   ],
+   "arcanes": [],
+   "helminth": null,
+   "claimed": "56/60, 1 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 1,
+   "forma": {
+    "total": 1,
+    "regular": 1,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 4,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s4",
+      "mod": "Link Fiber",
+      "pol": "D",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Viral Quills",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Panzer Devolution",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "Fetch",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Link Vitality",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Link Fiber",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Tenacious Bond",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Loyal Companion",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s8",
+      "mod": "Duplex Bond",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s9",
+      "mod": "Synth Deconstruct",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     }
+    ]
+   }
+  },
+  {
+   "id": "qb-2026-12-24-panzer-vulpaphyla-forma-0",
+   "date": "2026-12-24",
+   "title": "Panzer Vulpaphyla 0 Forma Build",
+   "activity": "Steel Path",
+   "kind": "companion",
+   "item": "Panzer Vulpaphyla",
+   "top": null,
+   "exilus": "",
+   "mods": [
+    "Viral Quills",
+    "Panzer Devolution",
+    "Fetch",
+    "Link Vitality",
+    "Link Fiber",
+    "Tenacious Bond",
+    "Duplex Bond",
+    "Synth Deconstruct"
+   ],
+   "arcanes": [],
+   "helminth": null,
+   "claimed": "56/60, 0 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 0,
+   "forma": {
+    "total": 0,
+    "regular": 0,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 4,
+    "capacity": 60,
+    "steps": [],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Viral Quills",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Panzer Devolution",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "Fetch",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Link Vitality",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Link Fiber",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Tenacious Bond",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s8",
+      "mod": "Duplex Bond",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s9",
+      "mod": "Synth Deconstruct",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     }
+    ]
+   }
+  },
+  {
+   "id": "qb-2026-12-24-panzer-vulpaphyla-claws-god",
+   "date": "2026-12-24",
+   "title": "Panzer Vulpaphyla Claws God Build",
+   "activity": "Steel Path",
+   "kind": "companionWeapon",
+   "item": "Panzer Vulpaphyla Claws",
+   "top": "Assassin Posture",
+   "exilus": "",
+   "mods": [
+    "Bite",
+    "Precision Conditioning",
+    "Shocking Claws",
+    "Cull The Weak",
+    "Bloodthirst",
+    "Flame Gland",
+    "Shock Collar"
+   ],
+   "arcanes": [],
+   "helminth": null,
+   "claimed": "67/70, 1 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 1,
+   "forma": {
+    "total": 1,
+    "regular": 1,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 3,
+    "capacity": 70,
+    "steps": [
+     {
+      "key": "s1",
+      "mod": "Precision Conditioning",
+      "pol": "V",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "top",
+      "mod": "Assassin Posture",
+      "pol": "Y",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "exilus",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Bite",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Precision Conditioning",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Shocking Claws",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Cull The Weak",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Bloodthirst",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Flame Gland",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Shock Collar",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   }
+  },
+  {
+   "id": "qb-2026-12-24-panzer-vulpaphyla-claws-forma-0",
+   "date": "2026-12-24",
+   "title": "Panzer Vulpaphyla Claws 0 Forma Build",
+   "activity": "Steel Path",
+   "kind": "companionWeapon",
+   "item": "Panzer Vulpaphyla Claws",
+   "top": "Assassin Posture",
+   "exilus": "",
+   "mods": [
+    "Bite",
+    "Precision Conditioning",
+    "Cull The Weak",
+    "Bloodthirst",
+    "Flame Gland",
+    "Shock Collar"
+   ],
+   "arcanes": [],
+   "helminth": null,
+   "claimed": "60/70, 0 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 0,
+   "forma": {
+    "total": 0,
+    "regular": 0,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 10,
+    "capacity": 70,
+    "steps": [],
+    "plan": [
+     {
+      "key": "top",
+      "mod": "Assassin Posture",
+      "pol": "Y",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "exilus",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Bite",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Precision Conditioning",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Cull The Weak",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Bloodthirst",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Flame Gland",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Shock Collar",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   }
+  },
+  {
+   "id": "qb-2026-12-24-venari-god",
+   "date": "2026-12-24",
+   "title": "Venari God Build",
+   "activity": "Steel Path",
+   "kind": "companion",
+   "item": "Venari",
+   "top": null,
+   "exilus": "",
+   "mods": [
+    "Fetch",
+    "Link Vitality",
+    "Link Fiber",
+    "Medi-Pet Kit",
+    "Tenacious Bond",
+    "Loyal Companion",
+    "Primed Pack Leader",
+    "Synth Deconstruct",
+    "Contagious Bond"
+   ],
+   "arcanes": [],
+   "helminth": null,
+   "claimed": "60/60, 5 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 5,
+   "forma": {
+    "total": 5,
+    "regular": 5,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 0,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s1",
+      "mod": "Link Vitality",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s2",
+      "mod": "Link Fiber",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s3",
+      "mod": "Medi-Pet Kit",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s6",
+      "mod": "Primed Pack Leader",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s7",
+      "mod": "Synth Deconstruct",
+      "pol": "V",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Fetch",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Link Vitality",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Link Fiber",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Medi-Pet Kit",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Tenacious Bond",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Loyal Companion",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Primed Pack Leader",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s7",
+      "mod": "Synth Deconstruct",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s8",
+      "mod": "Contagious Bond",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s9",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   }
+  },
+  {
+   "id": "qb-2026-12-24-venari-forma-4",
+   "date": "2026-12-24",
+   "title": "Venari 4 Forma Build",
+   "activity": "Steel Path",
+   "kind": "companion",
+   "item": "Venari",
+   "top": null,
+   "exilus": "",
+   "mods": [
+    "Fetch",
+    "Link Vitality",
+    "Link Fiber",
+    "Medi-Pet Kit",
+    "Tenacious Bond",
+    "Loyal Companion",
+    "Primed Pack Leader",
+    "Synth Deconstruct"
+   ],
+   "arcanes": [],
+   "helminth": null,
+   "claimed": "55/60, 4 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 4,
+   "forma": {
+    "total": 4,
+    "regular": 4,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 5,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s1",
+      "mod": "Link Vitality",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s2",
+      "mod": "Link Fiber",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s3",
+      "mod": "Medi-Pet Kit",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s6",
+      "mod": "Primed Pack Leader",
+      "pol": "V",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Fetch",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Link Vitality",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Link Fiber",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Medi-Pet Kit",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Tenacious Bond",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Loyal Companion",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Primed Pack Leader",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s7",
+      "mod": "Synth Deconstruct",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s8",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s9",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   }
+  },
+  {
+   "id": "qb-2026-12-24-venari-forma-3",
+   "date": "2026-12-24",
+   "title": "Venari 3 Forma Build",
+   "activity": "Steel Path",
+   "kind": "companion",
+   "item": "Venari",
+   "top": null,
+   "exilus": "",
+   "mods": [
+    "Fetch",
+    "Link Vitality",
+    "Link Fiber",
+    "Medi-Pet Kit",
+    "Tenacious Bond",
+    "Loyal Companion",
+    "Primed Pack Leader",
+    "Synth Deconstruct"
+   ],
+   "arcanes": [],
+   "helminth": null,
+   "claimed": "59/60, 3 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 3,
+   "forma": {
+    "total": 3,
+    "regular": 3,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 1,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s1",
+      "mod": "Link Vitality",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s2",
+      "mod": "Link Fiber",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s6",
+      "mod": "Primed Pack Leader",
+      "pol": "V",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Fetch",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Link Vitality",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Link Fiber",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Medi-Pet Kit",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Tenacious Bond",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Loyal Companion",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Primed Pack Leader",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s7",
+      "mod": "Synth Deconstruct",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s8",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s9",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   }
+  },
+  {
+   "id": "qb-2026-12-24-venari-forma-2",
+   "date": "2026-12-24",
+   "title": "Venari 2 Forma Build",
+   "activity": "Steel Path",
+   "kind": "companion",
+   "item": "Venari",
+   "top": null,
+   "exilus": "",
+   "mods": [
+    "Fetch",
+    "Link Vitality",
+    "Link Fiber",
+    "Tenacious Bond",
+    "Loyal Companion",
+    "Primed Pack Leader",
+    "Synth Deconstruct"
+   ],
+   "arcanes": [],
+   "helminth": null,
+   "claimed": "56/60, 2 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 2,
+   "forma": {
+    "total": 2,
+    "regular": 2,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 4,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s2",
+      "mod": "Link Fiber",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s6",
+      "mod": "Primed Pack Leader",
+      "pol": "V",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Fetch",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Link Vitality",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "Link Fiber",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Tenacious Bond",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Loyal Companion",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Primed Pack Leader",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s7",
+      "mod": "Synth Deconstruct",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s8",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s9",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   }
+  },
+  {
+   "id": "qb-2026-12-24-venari-budget",
+   "date": "2026-12-24",
+   "title": "Venari Budget Build",
+   "activity": "Steel Path",
+   "kind": "companion",
+   "item": "Venari",
+   "top": null,
+   "exilus": "",
+   "mods": [
+    "Fetch",
+    "Link Vitality",
+    "Link Fiber",
+    "Tenacious Bond",
+    "Loyal Companion",
+    "Primed Pack Leader"
+   ],
+   "arcanes": [],
+   "helminth": null,
+   "claimed": "54/60, 1 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 1,
+   "forma": {
+    "total": 1,
+    "regular": 1,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 6,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s2",
+      "mod": "Link Fiber",
+      "pol": "D",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Fetch",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Link Vitality",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "Link Fiber",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Tenacious Bond",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Loyal Companion",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Primed Pack Leader",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s8",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s9",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   }
+  },
+  {
+   "id": "qb-2026-12-24-venari-forma-0",
+   "date": "2026-12-24",
+   "title": "Venari 0 Forma Build",
+   "activity": "Steel Path",
+   "kind": "companion",
+   "item": "Venari",
+   "top": null,
+   "exilus": "",
+   "mods": [
+    "Fetch",
+    "Link Vitality",
+    "Link Fiber",
+    "Tenacious Bond",
+    "Primed Pack Leader"
+   ],
+   "arcanes": [],
+   "helminth": null,
+   "claimed": "54/60, 0 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 0,
+   "forma": {
+    "total": 0,
+    "regular": 0,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 6,
+    "capacity": 60,
+    "steps": [],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Fetch",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Link Vitality",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "Link Fiber",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Tenacious Bond",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Primed Pack Leader",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s8",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s9",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   }
+  },
+  {
+   "id": "qb-2026-12-24-venari-claws-god",
+   "date": "2026-12-24",
+   "title": "Venari Claws God Build",
+   "activity": "Steel Path",
+   "kind": "companionWeapon",
+   "item": "Venari Claws",
+   "top": "Persistent Posture",
+   "exilus": "",
+   "mods": [
+    "Bite",
+    "Maul",
+    "Swipe",
+    "Sharpened Claws",
+    "Venom Teeth",
+    "Bloodthirst",
+    "Cull The Weak"
+   ],
+   "arcanes": [],
+   "helminth": null,
+   "claimed": "63/70, 0 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 0,
+   "forma": {
+    "total": 0,
+    "regular": 0,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 7,
+    "capacity": 70,
+    "steps": [],
+    "plan": [
+     {
+      "key": "top",
+      "mod": "Persistent Posture",
+      "pol": "Y",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "exilus",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Bite",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Maul",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "Swipe",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Sharpened Claws",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Venom Teeth",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Bloodthirst",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Cull The Weak",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   }
+  },
+  {
+   "id": "qb-2026-12-24-venari-prime-god",
+   "date": "2026-12-24",
+   "title": "Venari Prime God Build",
+   "activity": "Steel Path",
+   "kind": "companion",
+   "item": "Venari Prime",
+   "top": null,
+   "exilus": "",
+   "mods": [
+    "Fetch",
+    "Link Vitality",
+    "Link Fiber",
+    "Medi-Pet Kit",
+    "Tenacious Bond",
+    "Loyal Companion",
+    "Primed Pack Leader",
+    "Synth Deconstruct",
+    "Contagious Bond"
+   ],
+   "arcanes": [],
+   "helminth": null,
+   "claimed": "60/60, 5 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 5,
+   "forma": {
+    "total": 5,
+    "regular": 5,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 0,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s1",
+      "mod": "Link Vitality",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s2",
+      "mod": "Link Fiber",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s3",
+      "mod": "Medi-Pet Kit",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s6",
+      "mod": "Primed Pack Leader",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s7",
+      "mod": "Synth Deconstruct",
+      "pol": "V",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Fetch",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Link Vitality",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Link Fiber",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Medi-Pet Kit",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Tenacious Bond",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Loyal Companion",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Primed Pack Leader",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s7",
+      "mod": "Synth Deconstruct",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s8",
+      "mod": "Contagious Bond",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s9",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   }
+  },
+  {
+   "id": "qb-2026-12-24-venari-prime-forma-4",
+   "date": "2026-12-24",
+   "title": "Venari Prime 4 Forma Build",
+   "activity": "Steel Path",
+   "kind": "companion",
+   "item": "Venari Prime",
+   "top": null,
+   "exilus": "",
+   "mods": [
+    "Fetch",
+    "Link Vitality",
+    "Link Fiber",
+    "Medi-Pet Kit",
+    "Tenacious Bond",
+    "Loyal Companion",
+    "Primed Pack Leader",
+    "Synth Deconstruct"
+   ],
+   "arcanes": [],
+   "helminth": null,
+   "claimed": "55/60, 4 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 4,
+   "forma": {
+    "total": 4,
+    "regular": 4,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 5,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s1",
+      "mod": "Link Vitality",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s2",
+      "mod": "Link Fiber",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s3",
+      "mod": "Medi-Pet Kit",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s6",
+      "mod": "Primed Pack Leader",
+      "pol": "V",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Fetch",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Link Vitality",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Link Fiber",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Medi-Pet Kit",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Tenacious Bond",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Loyal Companion",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Primed Pack Leader",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s7",
+      "mod": "Synth Deconstruct",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s8",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s9",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   }
+  },
+  {
+   "id": "qb-2026-12-24-venari-prime-forma-3",
+   "date": "2026-12-24",
+   "title": "Venari Prime 3 Forma Build",
+   "activity": "Steel Path",
+   "kind": "companion",
+   "item": "Venari Prime",
+   "top": null,
+   "exilus": "",
+   "mods": [
+    "Fetch",
+    "Link Vitality",
+    "Link Fiber",
+    "Medi-Pet Kit",
+    "Tenacious Bond",
+    "Loyal Companion",
+    "Primed Pack Leader",
+    "Synth Deconstruct"
+   ],
+   "arcanes": [],
+   "helminth": null,
+   "claimed": "59/60, 3 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 3,
+   "forma": {
+    "total": 3,
+    "regular": 3,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 1,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s1",
+      "mod": "Link Vitality",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s2",
+      "mod": "Link Fiber",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s6",
+      "mod": "Primed Pack Leader",
+      "pol": "V",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Fetch",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Link Vitality",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Link Fiber",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Medi-Pet Kit",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Tenacious Bond",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Loyal Companion",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Primed Pack Leader",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s7",
+      "mod": "Synth Deconstruct",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s8",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s9",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   }
+  },
+  {
+   "id": "qb-2026-12-24-venari-prime-forma-2",
+   "date": "2026-12-24",
+   "title": "Venari Prime 2 Forma Build",
+   "activity": "Steel Path",
+   "kind": "companion",
+   "item": "Venari Prime",
+   "top": null,
+   "exilus": "",
+   "mods": [
+    "Fetch",
+    "Link Vitality",
+    "Link Fiber",
+    "Tenacious Bond",
+    "Loyal Companion",
+    "Primed Pack Leader",
+    "Synth Deconstruct"
+   ],
+   "arcanes": [],
+   "helminth": null,
+   "claimed": "56/60, 2 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 2,
+   "forma": {
+    "total": 2,
+    "regular": 2,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 4,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s2",
+      "mod": "Link Fiber",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s6",
+      "mod": "Primed Pack Leader",
+      "pol": "V",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Fetch",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Link Vitality",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "Link Fiber",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Tenacious Bond",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Loyal Companion",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Primed Pack Leader",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s7",
+      "mod": "Synth Deconstruct",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s8",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s9",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   }
+  },
+  {
+   "id": "qb-2026-12-24-venari-prime-budget",
+   "date": "2026-12-24",
+   "title": "Venari Prime Budget Build",
+   "activity": "Steel Path",
+   "kind": "companion",
+   "item": "Venari Prime",
+   "top": null,
+   "exilus": "",
+   "mods": [
+    "Fetch",
+    "Link Vitality",
+    "Link Fiber",
+    "Tenacious Bond",
+    "Loyal Companion",
+    "Primed Pack Leader"
+   ],
+   "arcanes": [],
+   "helminth": null,
+   "claimed": "54/60, 1 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 1,
+   "forma": {
+    "total": 1,
+    "regular": 1,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 6,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s2",
+      "mod": "Link Fiber",
+      "pol": "D",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Fetch",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Link Vitality",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "Link Fiber",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Tenacious Bond",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Loyal Companion",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Primed Pack Leader",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s8",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s9",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   }
+  },
+  {
+   "id": "qb-2026-12-24-venari-prime-forma-0",
+   "date": "2026-12-24",
+   "title": "Venari Prime 0 Forma Build",
+   "activity": "Steel Path",
+   "kind": "companion",
+   "item": "Venari Prime",
+   "top": null,
+   "exilus": "",
+   "mods": [
+    "Fetch",
+    "Link Vitality",
+    "Link Fiber",
+    "Tenacious Bond",
+    "Primed Pack Leader"
+   ],
+   "arcanes": [],
+   "helminth": null,
+   "claimed": "54/60, 0 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 0,
+   "forma": {
+    "total": 0,
+    "regular": 0,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 6,
+    "capacity": 60,
+    "steps": [],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Fetch",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Link Vitality",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "Link Fiber",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Tenacious Bond",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Primed Pack Leader",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s8",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s9",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   }
+  },
+  {
+   "id": "qb-2026-12-24-venari-prime-claws-god",
+   "date": "2026-12-24",
+   "title": "Venari Prime Claws God Build",
+   "activity": "Steel Path",
+   "kind": "companionWeapon",
+   "item": "Venari Prime Claws",
+   "top": "Persistent Posture",
+   "exilus": "",
+   "mods": [
+    "Bite",
+    "Maul",
+    "Swipe",
+    "Sharpened Claws",
+    "Venom Teeth",
+    "Bloodthirst",
+    "Cull The Weak"
+   ],
+   "arcanes": [],
+   "helminth": null,
+   "claimed": "63/70, 0 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 0,
+   "forma": {
+    "total": 0,
+    "regular": 0,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 7,
+    "capacity": 70,
+    "steps": [],
+    "plan": [
+     {
+      "key": "top",
+      "mod": "Persistent Posture",
+      "pol": "Y",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "exilus",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Bite",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Maul",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "Swipe",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Sharpened Claws",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Venom Teeth",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Bloodthirst",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Cull The Weak",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
      }
     ]
    }

@@ -223,6 +223,8 @@ function renderLoadoutCard(kit, { expanded, ctx } = {}) {
   if (kit.melee) summaryParts.push("Melee: " + kit.melee.item);
   if (kit.exalted) summaryParts.push("Exalted: " + kit.exalted.item);
   if (kit.exalted2) summaryParts.push("Exalted: " + kit.exalted2.item);
+  if (kit.companion) summaryParts.push("Companion: " + kit.companion.item);
+  if (kit.companionWeapon) summaryParts.push("Companion weapon: " + kit.companionWeapon.item);
   const weapons = renderSlot("Primary", kit.primarySlot || { build: kit.primary }, "primary")
     + renderSlot("Secondary", kit.secondarySlot || { build: kit.secondary }, "secondary")
     + renderSlot("Melee", kit.meleeSlot || { build: kit.melee }, "melee")
@@ -694,17 +696,17 @@ function renderWarframes() {
 
 /* Entire-loadout presentation: a frames record may carry a loadout
    pairing (primary / secondary / melee item names, plus the exalted
-   weapon for frames that have one). The loadout card for the selected
-   ladder step pairs the frame build with each weapon's own ladder
-   build at the matching Forma step; at the frame's God step every
-   part is shown at its God build. Slots with no ladder build in the
-   library (companion, companion weapon, vehicles) stay empty. */
+   weapon for frames that have one, and the companion and its weapon).
+   The loadout card for the selected ladder step pairs the frame build
+   with each part's own ladder build at the matching Forma step; at the
+   frame's God step every part is shown at its God build. Slots with no
+   ladder build in the library (vehicles) stay empty. */
 function loadoutKitForStep(rec, frameBuild, isTop) {
   if (!rec.loadout || !frameBuild) return null;
-  const pickStep = (item) => {
+  const pickFrom = (item, recFn) => {
     if (!item) return null;
-    const wrec = weaponRecord(slugify(item));
-    const steps = wrec ? wrec.ladder : [];
+    const found = recFn(slugify(item));
+    const steps = found ? found.ladder : [];
     if (!steps.length) return null;
     if (isTop) return steps[steps.length - 1];
     const want = frameBuild.forma ? frameBuild.forma.total : 0;
@@ -712,11 +714,15 @@ function loadoutKitForStep(rec, frameBuild, isTop) {
     for (const s of steps) { if (s.forma && s.forma.total <= want) chosen = s; }
     return chosen;
   };
+  const pickStep = (item) => pickFrom(item, weaponRecord);
+  const pickCompanion = (item) => pickFrom(item, companionRecord);
   const primary = pickStep(rec.loadout.primary);
   const secondary = pickStep(rec.loadout.secondary);
   const melee = pickStep(rec.loadout.melee);
   const exalted = pickStep(rec.loadout.exalted);
   const exalted2 = pickStep(rec.loadout.exalted2);
+  const companion = pickCompanion(rec.loadout.companion);
+  const companionWeapon = pickCompanion(rec.loadout.companionWeapon);
   // A pairing always renders its loadout section: a slot whose weapon
   // has no ladder in the library shows as an empty slot, never a
   // missing section.
@@ -733,8 +739,10 @@ function loadoutKitForStep(rec, frameBuild, isTop) {
     meleeSlot: { build: melee, origin: "writeup" },
     exaltedSlot: rec.loadout.exalted ? { build: exalted, origin: "writeup" } : null,
     exalted2Slot: rec.loadout.exalted2 ? { build: exalted2, origin: "writeup" } : null,
-    companionSlot: { build: null, origin: null },
-    companionWeaponSlot: { build: null, origin: null },
+    companion,
+    companionWeapon,
+    companionSlot: { build: companion, origin: "writeup" },
+    companionWeaponSlot: { build: companionWeapon, origin: "writeup" },
     vehicleSlots: [],
     reason: ""
   };
@@ -783,10 +791,11 @@ function renderFramePage() {
   const kit = loadoutKitForStep(rec, selBuild, sel === topStep);
   const kitParts = ["primary", "secondary", "melee"];
   if (rec.loadout && rec.loadout.exalted) kitParts.push("exalted weapon");
+  if (rec.loadout && rec.loadout.companion) kitParts.push("companion and its weapon");
   const loadoutHtml = kit
     ? `<section class="frame-loadout">
       <h3 class="section-title">Entire loadout</h3>
-      <p class="lead">The whole kit for this step, not the Warframe alone: its ${kitParts.join(", ")}, each shown at the matching Forma step from its own ladder. At the God step every part is at its God build. The library has no companion or vehicle builds yet, so those slots show as empty for now.</p>
+      <p class="lead">The whole kit for this step, not the Warframe alone: its ${kitParts.join(", ")}, each shown at the matching Forma step from its own ladder. At the God step every part is at its God build. The library has no vehicle builds yet, so those slots show as empty for now.</p>
       ${renderLoadoutCard(kit, { expanded: true, ctx: null })}
     </section>`
     : "";
@@ -820,7 +829,7 @@ function weaponRecords() {
   const all = state.data?.quickBuilds || [];
   const fams = new Map();
   for (const b of all) {
-    if (b.kind === "warframe" || b.ladder == null) continue;
+    if (b.kind === "warframe" || b.kind === "companion" || b.kind === "companionWeapon" || b.ladder == null) continue;
     const prefix = b.id.replace(/-(forma-\d+|budget|god)$/, "");
     if (!fams.has(prefix)) fams.set(prefix, []);
     fams.get(prefix).push(b);
@@ -841,6 +850,28 @@ function weaponRecords() {
 
 function weaponRecord(slug) {
   return weaponRecords().find((r) => slugify(r.name) === slug) || null;
+}
+
+/* Companion records mirror weapon records: one item's Forma ladder,
+   grouped from the companion and companionWeapon quick builds. They
+   are not weapons and never appear in the weapons library. */
+function companionRecords() {
+  const all = state.data?.quickBuilds || [];
+  const byItem = new Map();
+  for (const b of all) {
+    if ((b.kind !== "companion" && b.kind !== "companionWeapon") || b.ladder == null) continue;
+    if (!byItem.has(b.item)) byItem.set(b.item, []);
+    byItem.get(b.item).push(b);
+  }
+  return [...byItem.entries()].map(([name, steps]) => ({
+    name,
+    kind: steps[0].kind,
+    ladder: steps.sort((a, b) => a.forma.total - b.forma.total)
+  }));
+}
+
+function companionRecord(slug) {
+  return companionRecords().find((r) => slugify(r.name) === slug) || null;
 }
 
 function renderWeapons() {

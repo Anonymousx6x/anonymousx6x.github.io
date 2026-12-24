@@ -86,10 +86,23 @@
     const b = (S.builds.quickBuilds || []).find((x) => x.id === id);
     if (!b) return false;
     S.notOwned = {}; S.altPick = {}; S.preVariant = null;
-    setItem(b.kind, b.item, false);
+    // A build whose item the arsenal data does not carry (companion
+    // bodies and claws, or an item missing from the data) cannot be
+    // edited here; fail safe instead of loading it into a wrong screen.
+    if (!setItem(b.kind, b.item, false)) return false;
     if (S.cfg.top) S.cfg.top.mod = b.top || "";
     S.cfg.exilus.mod = b.exilus || "";
     b.mods.forEach((m, i) => (S.cfg.slots[i].mod = m || ""));
+    // Per-mod ranks: a build's forma.plan entry may carry "rank" for a mod seated
+    // below max rank (e.g. Dual Ichor's rank-0 Virulent Scourge and Vicious Frost,
+    // priced at drain 4, not the max-rank 7). Apply it to the slot holding that mod.
+    ((b.forma && b.forma.plan) || []).forEach((p) => {
+      if (!p || p.rank == null || !p.mod) return;
+      const slot = S.cfg.slots.find((s) => s.mod === p.mod);
+      if (slot) slot.rank = p.rank;
+      else if (S.cfg.top && S.cfg.top.mod === p.mod) S.cfg.top.rank = p.rank;
+      else if (S.cfg.exilus && S.cfg.exilus.mod === p.mod) S.cfg.exilus.rank = p.rank;
+    });
     S.cfg.arcanes = S.cfg.arcanes.map((_, i) => (b.arcanes || [])[i] || "");
     if (S.cfg.kind === "warframe") {
       const src = b.shards && b.shards.length ? b.shards : [];
