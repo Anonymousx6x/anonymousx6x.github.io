@@ -5,9 +5,9 @@
     {
       "id": "companions",
       "title": "No companion editor in Build Your Own",
-      "detail": "The arsenal on Build Your Own covers Warframes and the three weapon slots only. Companion loadouts were not imported, and no companion Quick Build is in the library.",
-      "status": "No fix planned yet",
-      "plan": ""
+      "detail": "The arsenal on Build Your Own covers Warframes and the three weapon slots only. Companion Quick Builds are in the library, but the editor does not cover companions yet because the companion mod and item data is not in the app data yet.",
+      "status": "Fix planned",
+      "plan": "Companion, vehicle and Parazon mod and item data is being added to the app data so these builds can open in the editor."
     }
   ]
 }
