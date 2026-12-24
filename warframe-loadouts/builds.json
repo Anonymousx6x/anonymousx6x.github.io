@@ -693,7 +693,12 @@
     "roster-kullervo-prime-best",
     "roster-kullervo-prime-forma-3",
     "roster-kullervo-prime-god"
-   ]
+   ],
+   "loadout": {
+    "primary": "Burston Prime",
+    "secondary": "Kuva Nukor",
+    "melee": "Dual Ichor"
+   }
   },
   {
    "name": "Lavos",

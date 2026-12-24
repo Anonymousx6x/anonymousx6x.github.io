@@ -688,6 +688,45 @@ function renderWarframes() {
 
 /* ---------- one frame's page ---------- */
 
+/* Entire-loadout pilot: a frames record may carry a loadout pairing
+   (primary / secondary / melee item names). The loadout card for the
+   selected ladder step pairs the frame build with each weapon's own
+   ladder build at the matching Forma step; at the frame's God step
+   every part is shown at its God build. Slots with no ladder build in
+   the library (companion, companion weapon, vehicles) stay empty. */
+function loadoutKitForStep(rec, frameBuild, isTop) {
+  if (!rec.loadout || !frameBuild) return null;
+  const pickStep = (item) => {
+    if (!item) return null;
+    const wrec = weaponRecord(slugify(item));
+    const steps = wrec ? wrec.ladder : [];
+    if (!steps.length) return null;
+    if (isTop) return steps[steps.length - 1];
+    const want = frameBuild.forma ? frameBuild.forma.total : 0;
+    let chosen = steps[0];
+    for (const s of steps) { if (s.forma && s.forma.total <= want) chosen = s; }
+    return chosen;
+  };
+  const primary = pickStep(rec.loadout.primary);
+  const secondary = pickStep(rec.loadout.secondary);
+  const melee = pickStep(rec.loadout.melee);
+  if (!primary && !secondary && !melee) return null;
+  return {
+    frame: frameBuild,
+    head: frameBuild,
+    primary,
+    secondary,
+    melee,
+    primarySlot: { build: primary, origin: "writeup" },
+    secondarySlot: { build: secondary, origin: "writeup" },
+    meleeSlot: { build: melee, origin: "writeup" },
+    companionSlot: { build: null, origin: null },
+    companionWeaponSlot: { build: null, origin: null },
+    vehicleSlots: [],
+    reason: ""
+  };
+}
+
 function renderFramePage() {
   const root = $("frame-root");
   if (!root) return;
@@ -728,6 +767,14 @@ function renderFramePage() {
     return true;
   });
   const extras = [...wfExtras, ...weaponExtras];
+  const kit = loadoutKitForStep(rec, selBuild, sel === topStep);
+  const loadoutHtml = kit
+    ? `<section class="frame-loadout">
+      <h3 class="section-title">Entire loadout</h3>
+      <p class="lead">The whole kit for this step, not the Warframe alone: its primary, secondary and melee, each shown at the matching Forma step from its own ladder. At the God step every part is at its God build. The library has no companion or vehicle builds yet, so those slots show as empty for now.</p>
+      ${renderLoadoutCard(kit, { expanded: true, ctx: null })}
+    </section>`
+    : "";
   const extrasHtml = extras.length
     ? `<section class="frame-extras"><h3 class="section-title">More in the library for ${escapeHtml(rec.name)}</h3>
        <div class="bgrid">${extras.map((b) => card(b)).join("")}</div></section>`
@@ -744,6 +791,7 @@ function renderFramePage() {
       <h4 class="ladder-step-title">${escapeHtml(stepLabel)}</h4>
       ${selBuild ? card(selBuild) : ""}
     </section>
+    ${loadoutHtml}
     ${extrasHtml}`;
 }
 
