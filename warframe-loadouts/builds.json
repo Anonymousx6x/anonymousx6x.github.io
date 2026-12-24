@@ -1963,14 +1963,10 @@
    "god": "roster-sevagoth-s-shadow-god",
    "best": "roster-sevagoth-s-shadow-best",
    "ladder": [
-    "roster-sevagoth-s-shadow-forma-0",
-    "roster-sevagoth-s-shadow-forma-1",
     "roster-sevagoth-s-shadow-best",
+    "roster-sevagoth-s-shadow-forma-1",
+    "roster-sevagoth-s-shadow-forma-2",
     "roster-sevagoth-s-shadow-forma-3",
-    "roster-sevagoth-s-shadow-forma-4",
-    "roster-sevagoth-s-shadow-forma-5",
-    "roster-sevagoth-s-shadow-forma-6",
-    "roster-sevagoth-s-shadow-forma-7",
     "roster-sevagoth-s-shadow-god"
    ],
    "loadout": {
@@ -44328,13 +44324,556 @@
    ]
   },
   {
+   "id": "roster-sevagoth-s-shadow-best",
+   "date": "2026-12-24",
+   "title": "Sevagoth's Shadow Budget Build",
+   "activity": "Steel Path",
+   "kind": "warframe",
+   "item": "Sevagoth's Shadow",
+   "top": "Steel Charge",
+   "exilus": "",
+   "mods": [
+    "Stretch",
+    "Fleeting Expertise",
+    "Augur Secrets",
+    "",
+    "Umbral Intensify",
+    "Umbral Vitality",
+    "Blind Rage",
+    "Continuity"
+   ],
+   "arcanes": [],
+   "helminth": null,
+   "claimed": "71/78, 0 Forma",
+   "source": "Roster build, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "forma": {
+    "total": 0,
+    "regular": 0,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 7,
+    "capacity": 60,
+    "steps": [],
+    "plan": [
+     {
+      "key": "top",
+      "mod": "Steel Charge",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "exilus",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Stretch",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Fleeting Expertise",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "Augur Secrets",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Umbral Intensify",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Umbral Vitality",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Blind Rage",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s7",
+      "mod": "Continuity",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "Sortie",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ]
+  },
+  {
+   "id": "roster-sevagoth-s-shadow-forma-1",
+   "date": "2026-12-24",
+   "title": "Sevagoth's Shadow 1 Forma Build",
+   "activity": "Steel Path",
+   "kind": "warframe",
+   "item": "Sevagoth's Shadow",
+   "top": "Steel Charge",
+   "exilus": "Power Drift",
+   "mods": [
+    "",
+    "",
+    "Preparation",
+    "Narrow Minded",
+    "Umbral Fiber",
+    "Intensify",
+    "Umbral Vitality",
+    "Transient Fortitude"
+   ],
+   "arcanes": [],
+   "helminth": null,
+   "claimed": "75/78, 1 Forma (0 regular + 1 Umbra)",
+   "source": "Forma ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 1,
+   "forma": {
+    "total": 1,
+    "regular": 0,
+    "umbra": 1,
+    "stance": 0,
+    "remaining": 3,
+    "capacity": 60,
+    "steps": [
+     {
+      "slot": "s6",
+      "mod": "Umbral Vitality",
+      "pol": "U"
+     }
+    ],
+    "plan": [
+     {
+      "key": "top",
+      "mod": "Steel Charge",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "exilus",
+      "mod": "Power Drift",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "Preparation",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Narrow Minded",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Umbral Fiber",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Intensify",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s6",
+      "mod": "Umbral Vitality",
+      "pol": "U",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s7",
+      "mod": "Transient Fortitude",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ]
+  },
+  {
+   "id": "roster-sevagoth-s-shadow-forma-2",
+   "date": "2026-12-24",
+   "title": "Sevagoth's Shadow 2 Forma Build",
+   "activity": "Steel Path",
+   "kind": "warframe",
+   "item": "Sevagoth's Shadow",
+   "top": "Steel Charge",
+   "exilus": "Power Drift",
+   "mods": [
+    "",
+    "Stretch",
+    "Preparation",
+    "Narrow Minded",
+    "Umbral Fiber",
+    "Intensify",
+    "Umbral Vitality",
+    "Transient Fortitude"
+   ],
+   "arcanes": [],
+   "helminth": null,
+   "claimed": "76/78, 2 Forma (0 regular + 2 Umbra)",
+   "source": "Forma ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 2,
+   "forma": {
+    "total": 2,
+    "regular": 0,
+    "umbra": 2,
+    "stance": 0,
+    "remaining": 2,
+    "capacity": 60,
+    "steps": [
+     {
+      "slot": "s4",
+      "mod": "Umbral Fiber",
+      "pol": "U"
+     },
+     {
+      "slot": "s6",
+      "mod": "Umbral Vitality",
+      "pol": "U"
+     }
+    ],
+    "plan": [
+     {
+      "key": "top",
+      "mod": "Steel Charge",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "exilus",
+      "mod": "Power Drift",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Stretch",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "Preparation",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Narrow Minded",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Umbral Fiber",
+      "pol": "U",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Intensify",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s6",
+      "mod": "Umbral Vitality",
+      "pol": "U",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s7",
+      "mod": "Transient Fortitude",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ]
+  },
+  {
+   "id": "roster-sevagoth-s-shadow-forma-3",
+   "date": "2026-12-24",
+   "title": "Sevagoth's Shadow 3 Forma Build",
+   "activity": "Steel Path",
+   "kind": "warframe",
+   "item": "Sevagoth's Shadow",
+   "top": "Steel Charge",
+   "exilus": "Power Drift",
+   "mods": [
+    "Augur Secrets",
+    "Stretch",
+    "Preparation",
+    "Narrow Minded",
+    "Umbral Fiber",
+    "Intensify",
+    "Umbral Vitality",
+    "Transient Fortitude"
+   ],
+   "arcanes": [],
+   "helminth": null,
+   "claimed": "75/78, 3 Forma (1 regular + 2 Umbra)",
+   "source": "Forma ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 3,
+   "forma": {
+    "total": 3,
+    "regular": 1,
+    "umbra": 2,
+    "stance": 0,
+    "remaining": 3,
+    "capacity": 60,
+    "steps": [
+     {
+      "slot": "s3",
+      "mod": "Narrow Minded",
+      "pol": "D"
+     },
+     {
+      "slot": "s4",
+      "mod": "Umbral Fiber",
+      "pol": "U"
+     },
+     {
+      "slot": "s6",
+      "mod": "Umbral Vitality",
+      "pol": "U"
+     }
+    ],
+    "plan": [
+     {
+      "key": "top",
+      "mod": "Steel Charge",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "exilus",
+      "mod": "Power Drift",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Augur Secrets",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Stretch",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "Preparation",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Narrow Minded",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Umbral Fiber",
+      "pol": "U",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Intensify",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s6",
+      "mod": "Umbral Vitality",
+      "pol": "U",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s7",
+      "mod": "Transient Fortitude",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ]
+  },
+  {
    "id": "roster-sevagoth-s-shadow-god",
-   "date": "2026-12-06",
+   "date": "2026-12-24",
    "title": "Sevagoth's Shadow God Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Sevagoth's Shadow",
-   "top": "",
+   "top": "Steel Charge",
    "exilus": "Power Drift",
    "mods": [
     "Augur Secrets",
@@ -44348,37 +44887,17 @@
    ],
    "arcanes": [],
    "helminth": null,
-   "claimed": "60/60, 8 Forma (5 regular + 3 Umbra)",
+   "claimed": "77/78, 4 Forma (1 regular + 3 Umbra)",
    "source": "Roster build, Dec 2026",
    "status": "Not yet team-reviewed",
    "forma": {
-    "total": 8,
-    "regular": 5,
+    "total": 4,
+    "regular": 1,
     "umbra": 3,
     "stance": 0,
-    "remaining": 0,
+    "remaining": 1,
     "capacity": 60,
     "steps": [
-     {
-      "slot": "exilus",
-      "mod": "Power Drift",
-      "pol": "="
-     },
-     {
-      "slot": "s0",
-      "mod": "Augur Secrets",
-      "pol": "-"
-     },
-     {
-      "slot": "s1",
-      "mod": "Stretch",
-      "pol": "-"
-     },
-     {
-      "slot": "s2",
-      "mod": "Preparation",
-      "pol": "="
-     },
      {
       "slot": "s3",
       "mod": "Narrow Minded",
@@ -44403,38 +44922,38 @@
     "plan": [
      {
       "key": "top",
-      "mod": "",
+      "mod": "Steel Charge",
       "pol": "V",
       "forma": false,
-      "rel": "none"
+      "rel": "match"
      },
      {
       "key": "exilus",
       "mod": "Power Drift",
-      "pol": "=",
-      "forma": true,
-      "rel": "match"
+      "pol": "",
+      "forma": false,
+      "rel": "none"
      },
      {
       "key": "s0",
       "mod": "Augur Secrets",
-      "pol": "-",
-      "forma": true,
-      "rel": "match"
+      "pol": "",
+      "forma": false,
+      "rel": "none"
      },
      {
       "key": "s1",
       "mod": "Stretch",
-      "pol": "-",
-      "forma": true,
-      "rel": "match"
+      "pol": "",
+      "forma": false,
+      "rel": "none"
      },
      {
       "key": "s2",
       "mod": "Preparation",
-      "pol": "=",
-      "forma": true,
-      "rel": "match"
+      "pol": "",
+      "forma": false,
+      "rel": "none"
      },
      {
       "key": "s3",
@@ -44490,140 +45009,6 @@
     "Deep Archimedea",
     "Temporal Archimedea",
     "Archon Hunt",
-    "Conjunction Survival",
-    "Void Flood",
-    "Void Armageddon",
-    "Mirror Defense"
-   ]
-  },
-  {
-   "id": "roster-sevagoth-s-shadow-best",
-   "date": "2026-12-06",
-   "title": "Sevagoth's Shadow Budget Build",
-   "activity": "Steel Path",
-   "kind": "warframe",
-   "item": "Sevagoth's Shadow",
-   "top": "",
-   "exilus": "",
-   "mods": [
-    "Stretch",
-    "Fleeting Expertise",
-    "Augur Secrets",
-    "",
-    "Umbral Intensify",
-    "Umbral Vitality",
-    "Blind Rage",
-    "Continuity"
-   ],
-   "arcanes": [],
-   "helminth": null,
-   "claimed": "55/60, 2 Forma (2 Umbra)",
-   "source": "Roster build, Dec 2026",
-   "status": "Not yet team-reviewed",
-   "forma": {
-    "total": 2,
-    "regular": 0,
-    "umbra": 2,
-    "stance": 0,
-    "remaining": 5,
-    "capacity": 60,
-    "steps": [
-     {
-      "slot": "s4",
-      "mod": "Umbral Intensify",
-      "pol": "U"
-     },
-     {
-      "slot": "s5",
-      "mod": "Umbral Vitality",
-      "pol": "U"
-     }
-    ],
-    "plan": [
-     {
-      "key": "top",
-      "mod": "",
-      "pol": "V",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "exilus",
-      "mod": "",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s0",
-      "mod": "Stretch",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s1",
-      "mod": "Fleeting Expertise",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s2",
-      "mod": "Augur Secrets",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s3",
-      "mod": "",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s4",
-      "mod": "Umbral Intensify",
-      "pol": "U",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s5",
-      "mod": "Umbral Vitality",
-      "pol": "U",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s6",
-      "mod": "Blind Rage",
-      "pol": "V",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "s7",
-      "mod": "Continuity",
-      "pol": "V",
-      "forma": false,
-      "rel": "match"
-     }
-    ]
-   },
-   "alsoFits": [
-    "Steel Path",
-    "Survival",
-    "Exterminate",
-    "Defense",
-    "Disruption",
-    "Alchemy",
-    "Capture",
-    "Sabotage",
-    "Star Chart Modes",
-    "Arbitrations",
-    "Sortie",
     "Conjunction Survival",
     "Void Flood",
     "Void Armageddon",
@@ -87156,891 +87541,6 @@
       "mod": "Primed Continuity",
       "pol": "V",
       "forma": true,
-      "rel": "match"
-     }
-    ]
-   }
-  },
-  {
-   "id": "roster-sevagoth-s-shadow-forma-0",
-   "date": "2026-12-06",
-   "title": "Sevagoth's Shadow 0 Forma Build",
-   "activity": "Steel Path",
-   "kind": "warframe",
-   "item": "Sevagoth's Shadow",
-   "top": "",
-   "exilus": "",
-   "mods": [
-    "Blind Rage",
-    "Intensify",
-    "Vitality",
-    "Stretch",
-    "Streamline",
-    "Continuity",
-    "Augur Secrets",
-    ""
-   ],
-   "arcanes": [],
-   "helminth": null,
-   "claimed": "58/60, 0 Forma",
-   "source": "Forma ladder step, Dec 2026",
-   "status": "Not yet team-reviewed",
-   "ladder": 0,
-   "forma": {
-    "total": 0,
-    "regular": 0,
-    "umbra": 0,
-    "stance": 0,
-    "remaining": 2,
-    "capacity": 60,
-    "steps": [],
-    "plan": [
-     {
-      "key": "top",
-      "mod": "",
-      "pol": "V",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "exilus",
-      "mod": "",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s0",
-      "mod": "Blind Rage",
-      "pol": "V",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "s1",
-      "mod": "Intensify",
-      "pol": "V",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "s2",
-      "mod": "Vitality",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s3",
-      "mod": "Stretch",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s4",
-      "mod": "Streamline",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s5",
-      "mod": "Continuity",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s6",
-      "mod": "Augur Secrets",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s7",
-      "mod": "",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     }
-    ]
-   }
-  },
-  {
-   "id": "roster-sevagoth-s-shadow-forma-1",
-   "date": "2026-12-06",
-   "title": "Sevagoth's Shadow 1 Forma Build",
-   "activity": "Steel Path",
-   "kind": "warframe",
-   "item": "Sevagoth's Shadow",
-   "top": "",
-   "exilus": "",
-   "mods": [
-    "Blind Rage",
-    "Intensify",
-    "Vitality",
-    "Stretch",
-    "Streamline",
-    "Continuity",
-    "Augur Secrets",
-    "Augur Message"
-   ],
-   "arcanes": [],
-   "helminth": null,
-   "claimed": "59/60, 1 Forma",
-   "source": "Forma ladder step, Dec 2026",
-   "status": "Not yet team-reviewed",
-   "ladder": 1,
-   "forma": {
-    "total": 1,
-    "regular": 1,
-    "umbra": 0,
-    "stance": 0,
-    "remaining": 1,
-    "capacity": 60,
-    "steps": [
-     {
-      "slot": "s2",
-      "mod": "Vitality",
-      "pol": "D"
-     }
-    ],
-    "plan": [
-     {
-      "key": "top",
-      "mod": "",
-      "pol": "V",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "exilus",
-      "mod": "",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s0",
-      "mod": "Blind Rage",
-      "pol": "V",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "s1",
-      "mod": "Intensify",
-      "pol": "V",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "s2",
-      "mod": "Vitality",
-      "pol": "D",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s3",
-      "mod": "Stretch",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s4",
-      "mod": "Streamline",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s5",
-      "mod": "Continuity",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s6",
-      "mod": "Augur Secrets",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s7",
-      "mod": "Augur Message",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     }
-    ]
-   }
-  },
-  {
-   "id": "roster-sevagoth-s-shadow-forma-3",
-   "date": "2026-12-06",
-   "title": "Sevagoth's Shadow 3 Forma Build",
-   "activity": "Steel Path",
-   "kind": "warframe",
-   "item": "Sevagoth's Shadow",
-   "top": "",
-   "exilus": "",
-   "mods": [
-    "Amar's Hatred",
-    "Continuity",
-    "Augur Secrets",
-    "Archon Stretch",
-    "Preparation",
-    "Umbral Vitality",
-    "Intensify",
-    "Transient Fortitude"
-   ],
-   "arcanes": [],
-   "helminth": null,
-   "claimed": "59/60, 3 Forma (2 regular + 1 Umbra)",
-   "source": "Forma ladder step, Dec 2026",
-   "status": "Not yet team-reviewed",
-   "ladder": 3,
-   "forma": {
-    "total": 3,
-    "regular": 2,
-    "umbra": 1,
-    "stance": 0,
-    "remaining": 1,
-    "capacity": 60,
-    "steps": [
-     {
-      "slot": "s3",
-      "mod": "Archon Stretch",
-      "pol": "-"
-     },
-     {
-      "slot": "s4",
-      "mod": "Preparation",
-      "pol": "="
-     },
-     {
-      "slot": "s5",
-      "mod": "Umbral Vitality",
-      "pol": "U"
-     }
-    ],
-    "plan": [
-     {
-      "key": "top",
-      "mod": "",
-      "pol": "V",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "exilus",
-      "mod": "",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s0",
-      "mod": "Amar's Hatred",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s1",
-      "mod": "Continuity",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s2",
-      "mod": "Augur Secrets",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s3",
-      "mod": "Archon Stretch",
-      "pol": "-",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s4",
-      "mod": "Preparation",
-      "pol": "=",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s5",
-      "mod": "Umbral Vitality",
-      "pol": "U",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s6",
-      "mod": "Intensify",
-      "pol": "V",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "s7",
-      "mod": "Transient Fortitude",
-      "pol": "V",
-      "forma": false,
-      "rel": "match"
-     }
-    ]
-   }
-  },
-  {
-   "id": "roster-sevagoth-s-shadow-forma-4",
-   "date": "2026-12-06",
-   "title": "Sevagoth's Shadow 4 Forma Build",
-   "activity": "Steel Path",
-   "kind": "warframe",
-   "item": "Sevagoth's Shadow",
-   "top": "",
-   "exilus": "Power Drift",
-   "mods": [
-    "Continuity",
-    "Augur Secrets",
-    "Stretch",
-    "Preparation",
-    "Umbral Vitality",
-    "Blind Rage",
-    "Intensify",
-    "Transient Fortitude"
-   ],
-   "arcanes": [],
-   "helminth": null,
-   "claimed": "60/60, 4 Forma (3 regular + 1 Umbra)",
-   "source": "Forma ladder step, Dec 2026",
-   "status": "Not yet team-reviewed",
-   "ladder": 4,
-   "forma": {
-    "total": 4,
-    "regular": 3,
-    "umbra": 1,
-    "stance": 0,
-    "remaining": 0,
-    "capacity": 60,
-    "steps": [
-     {
-      "slot": "exilus",
-      "mod": "Power Drift",
-      "pol": "="
-     },
-     {
-      "slot": "s2",
-      "mod": "Stretch",
-      "pol": "-"
-     },
-     {
-      "slot": "s3",
-      "mod": "Preparation",
-      "pol": "="
-     },
-     {
-      "slot": "s4",
-      "mod": "Umbral Vitality",
-      "pol": "U"
-     }
-    ],
-    "plan": [
-     {
-      "key": "top",
-      "mod": "",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "exilus",
-      "mod": "Power Drift",
-      "pol": "=",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s0",
-      "mod": "Continuity",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s1",
-      "mod": "Augur Secrets",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s2",
-      "mod": "Stretch",
-      "pol": "-",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s3",
-      "mod": "Preparation",
-      "pol": "=",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s4",
-      "mod": "Umbral Vitality",
-      "pol": "U",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s5",
-      "mod": "Blind Rage",
-      "pol": "V",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "s6",
-      "mod": "Intensify",
-      "pol": "V",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "s7",
-      "mod": "Transient Fortitude",
-      "pol": "V",
-      "forma": false,
-      "rel": "match"
-     }
-    ]
-   }
-  },
-  {
-   "id": "roster-sevagoth-s-shadow-forma-5",
-   "date": "2026-12-06",
-   "title": "Sevagoth's Shadow 5 Forma Build",
-   "activity": "Steel Path",
-   "kind": "warframe",
-   "item": "Sevagoth's Shadow",
-   "top": "",
-   "exilus": "Power Drift",
-   "mods": [
-    "Augur Secrets",
-    "Stretch",
-    "Preparation",
-    "Umbral Vitality",
-    "Blind Rage",
-    "Intensify",
-    "Transient Fortitude",
-    "Primed Continuity"
-   ],
-   "arcanes": [],
-   "helminth": null,
-   "claimed": "60/60, 5 Forma (4 regular + 1 Umbra)",
-   "source": "Forma ladder step, Dec 2026",
-   "status": "Not yet team-reviewed",
-   "ladder": 5,
-   "forma": {
-    "total": 5,
-    "regular": 4,
-    "umbra": 1,
-    "stance": 0,
-    "remaining": 0,
-    "capacity": 60,
-    "steps": [
-     {
-      "slot": "exilus",
-      "mod": "Power Drift",
-      "pol": "="
-     },
-     {
-      "slot": "s1",
-      "mod": "Stretch",
-      "pol": "-"
-     },
-     {
-      "slot": "s2",
-      "mod": "Preparation",
-      "pol": "="
-     },
-     {
-      "slot": "s3",
-      "mod": "Umbral Vitality",
-      "pol": "U"
-     },
-     {
-      "slot": "s4",
-      "mod": "Blind Rage",
-      "pol": "V"
-     }
-    ],
-    "plan": [
-     {
-      "key": "top",
-      "mod": "",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "exilus",
-      "mod": "Power Drift",
-      "pol": "=",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s0",
-      "mod": "Augur Secrets",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s1",
-      "mod": "Stretch",
-      "pol": "-",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s2",
-      "mod": "Preparation",
-      "pol": "=",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s3",
-      "mod": "Umbral Vitality",
-      "pol": "U",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s4",
-      "mod": "Blind Rage",
-      "pol": "V",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s5",
-      "mod": "Intensify",
-      "pol": "V",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "s6",
-      "mod": "Transient Fortitude",
-      "pol": "V",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "s7",
-      "mod": "Primed Continuity",
-      "pol": "V",
-      "forma": false,
-      "rel": "match"
-     }
-    ]
-   }
-  },
-  {
-   "id": "roster-sevagoth-s-shadow-forma-6",
-   "date": "2026-12-06",
-   "title": "Sevagoth's Shadow 6 Forma Build",
-   "activity": "Steel Path",
-   "kind": "warframe",
-   "item": "Sevagoth's Shadow",
-   "top": "",
-   "exilus": "Power Drift",
-   "mods": [
-    "Archon Stretch",
-    "Augur Secrets",
-    "Preparation",
-    "Umbral Vitality",
-    "Blind Rage",
-    "Intensify",
-    "Transient Fortitude",
-    "Primed Continuity"
-   ],
-   "arcanes": [],
-   "helminth": null,
-   "claimed": "60/60, 6 Forma (5 regular + 1 Umbra)",
-   "source": "Forma ladder step, Dec 2026",
-   "status": "Not yet team-reviewed",
-   "ladder": 6,
-   "forma": {
-    "total": 6,
-    "regular": 5,
-    "umbra": 1,
-    "stance": 0,
-    "remaining": 0,
-    "capacity": 60,
-    "steps": [
-     {
-      "slot": "exilus",
-      "mod": "Power Drift",
-      "pol": "="
-     },
-     {
-      "slot": "s0",
-      "mod": "Archon Stretch",
-      "pol": "-"
-     },
-     {
-      "slot": "s1",
-      "mod": "Augur Secrets",
-      "pol": "-"
-     },
-     {
-      "slot": "s2",
-      "mod": "Preparation",
-      "pol": "="
-     },
-     {
-      "slot": "s3",
-      "mod": "Umbral Vitality",
-      "pol": "U"
-     },
-     {
-      "slot": "s4",
-      "mod": "Blind Rage",
-      "pol": "V"
-     }
-    ],
-    "plan": [
-     {
-      "key": "top",
-      "mod": "",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "exilus",
-      "mod": "Power Drift",
-      "pol": "=",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s0",
-      "mod": "Archon Stretch",
-      "pol": "-",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s1",
-      "mod": "Augur Secrets",
-      "pol": "-",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s2",
-      "mod": "Preparation",
-      "pol": "=",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s3",
-      "mod": "Umbral Vitality",
-      "pol": "U",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s4",
-      "mod": "Blind Rage",
-      "pol": "V",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s5",
-      "mod": "Intensify",
-      "pol": "V",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "s6",
-      "mod": "Transient Fortitude",
-      "pol": "V",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "s7",
-      "mod": "Primed Continuity",
-      "pol": "V",
-      "forma": false,
-      "rel": "match"
-     }
-    ]
-   }
-  },
-  {
-   "id": "roster-sevagoth-s-shadow-forma-7",
-   "date": "2026-12-06",
-   "title": "Sevagoth's Shadow 7 Forma Build",
-   "activity": "Steel Path",
-   "kind": "warframe",
-   "item": "Sevagoth's Shadow",
-   "top": "",
-   "exilus": "Mobilize",
-   "mods": [
-    "Primed Flow",
-    "Stretch",
-    "Preparation",
-    "Umbral Fiber",
-    "Umbral Intensify",
-    "Umbral Vitality",
-    "Primed Continuity",
-    "Transient Fortitude"
-   ],
-   "arcanes": [],
-   "helminth": null,
-   "claimed": "60/60, 7 Forma (4 regular + 3 Umbra)",
-   "source": "Forma ladder step, Dec 2026",
-   "status": "Not yet team-reviewed",
-   "ladder": 7,
-   "forma": {
-    "total": 7,
-    "regular": 4,
-    "umbra": 3,
-    "stance": 0,
-    "remaining": 0,
-    "capacity": 60,
-    "steps": [
-     {
-      "slot": "exilus",
-      "mod": "Mobilize",
-      "pol": "-"
-     },
-     {
-      "slot": "s0",
-      "mod": "Primed Flow",
-      "pol": "-"
-     },
-     {
-      "slot": "s1",
-      "mod": "Stretch",
-      "pol": "-"
-     },
-     {
-      "slot": "s2",
-      "mod": "Preparation",
-      "pol": "="
-     },
-     {
-      "slot": "s3",
-      "mod": "Umbral Fiber",
-      "pol": "U"
-     },
-     {
-      "slot": "s4",
-      "mod": "Umbral Intensify",
-      "pol": "U"
-     },
-     {
-      "slot": "s5",
-      "mod": "Umbral Vitality",
-      "pol": "U"
-     }
-    ],
-    "plan": [
-     {
-      "key": "top",
-      "mod": "",
-      "pol": "V",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "exilus",
-      "mod": "Mobilize",
-      "pol": "-",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s0",
-      "mod": "Primed Flow",
-      "pol": "-",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s1",
-      "mod": "Stretch",
-      "pol": "-",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s2",
-      "mod": "Preparation",
-      "pol": "=",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s3",
-      "mod": "Umbral Fiber",
-      "pol": "U",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s4",
-      "mod": "Umbral Intensify",
-      "pol": "U",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s5",
-      "mod": "Umbral Vitality",
-      "pol": "U",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s6",
-      "mod": "Primed Continuity",
-      "pol": "V",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "s7",
-      "mod": "Transient Fortitude",
-      "pol": "V",
-      "forma": false,
       "rel": "match"
      }
     ]
