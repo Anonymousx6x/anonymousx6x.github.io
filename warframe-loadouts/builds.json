@@ -786,7 +786,7 @@
    "god": "roster-harrow-prime-god",
    "best": "roster-harrow-prime-best",
    "ladder": [
-    "roster-harrow-prime-forma-0",
+    "roster-harrow-prime-best",
     "roster-harrow-prime-forma-1",
     "roster-harrow-prime-god"
    ],
@@ -978,6 +978,8 @@
     "roster-jade-forma-3",
     "roster-jade-forma-4",
     "roster-jade-forma-5",
+    "roster-jade-forma-6",
+    "roster-jade-forma-7",
     "roster-jade-god"
    ],
    "loadout": {
@@ -1570,7 +1572,7 @@
    "god": "roster-oberon-prime-god",
    "best": "roster-oberon-prime-best",
    "ladder": [
-    "roster-oberon-prime-forma-0",
+    "roster-oberon-prime-best",
     "roster-oberon-prime-forma-1",
     "roster-oberon-prime-god"
    ],
@@ -13461,7 +13463,7 @@
     "Arcane Impetus"
    ],
    "helminth": "Pillage over Fractured Blast",
-   "claimed": "73/74, 2 Forma + 1 Umbra (Critic fix)",
+   "claimed": "73/74, 2 Forma + 1 Umbra",
    "source": "Build of the Day, Oct 20 2026",
    "status": "Not yet team-reviewed",
    "forma": {
@@ -14677,7 +14679,7 @@
     "Arcane Fury"
    ],
    "helminth": "Roar over Elude",
-   "claimed": "74/78, 5 Forma + 1 Umbra",
+   "claimed": "74/78, 3 Forma + 1 Umbra",
    "source": "Build of the Day, Nov 25 2026",
    "status": "Not yet team-reviewed",
    "forma": {
@@ -15888,7 +15890,7 @@
     "Secondary Merciless"
    ],
    "helminth": null,
-   "claimed": "60/60, 4 Forma",
+   "claimed": "60/60, 3 Forma",
    "source": "Build of the Day, Nov 9 2026",
    "status": "Not yet team-reviewed",
    "forma": {
@@ -30988,173 +30990,223 @@
    ]
   },
   {
-   "id": "roster-jade-god",
+   "id": "roster-jade-forma-0",
    "date": "2026-12-06",
-   "title": "Jade God Build (Roar over Ophanim Eyes)",
+   "title": "Jade 0 Forma Build",
    "activity": "Steel Path",
    "kind": "warframe",
    "item": "Jade",
    "top": "Corrosive Projection",
-   "exilus": "Primed Sure Footed",
+   "exilus": "",
    "mods": [
     "Blind Rage",
-    "Primed Continuity",
+    "Intensify",
+    "Augur Secrets",
+    "Redirection",
     "Primed Flow",
-    "Archon Stretch",
-    "Primed Redirection",
-    "Umbral Intensify",
-    "Umbral Vitality",
-    "Umbral Fiber"
+    "Stretch",
+    "Streamline"
    ],
-   "arcanes": [
-    "Molt Augmented",
-    "Arcane Energize"
-   ],
-   "helminth": "Roar over Ophanim Eyes.",
-   "claimed": "70/74, 6 Forma (3 regular + 3 Umbra)",
-   "source": "Roster build, Dec 2026",
+   "arcanes": [],
+   "helminth": null,
+   "claimed": "71/74, 0 Forma",
+   "source": "Forma ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
+   "ladder": 0,
    "forma": {
-    "total": 6,
-    "regular": 3,
-    "umbra": 3,
+    "total": 0,
+    "regular": 0,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 3,
+    "capacity": 60,
+    "steps": [],
+    "plan": [
+     {
+      "key": "top",
+      "mod": "Corrosive Projection",
+      "pol": "*",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "exilus",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Blind Rage",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Intensify",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "Augur Secrets",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Redirection",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Flow",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Stretch",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Streamline",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   }
+  },
+  {
+   "id": "roster-jade-forma-1",
+   "date": "2026-12-06",
+   "title": "Jade 1 Forma Build",
+   "activity": "Steel Path",
+   "kind": "warframe",
+   "item": "Jade",
+   "top": "Corrosive Projection",
+   "exilus": "",
+   "mods": [
+    "Blind Rage",
+    "Continuity",
+    "Intensify",
+    "Augur Secrets",
+    "Redirection",
+    "Primed Flow",
+    "Stretch",
+    "Streamline"
+   ],
+   "arcanes": [],
+   "helminth": null,
+   "claimed": "70/74, 1 Forma",
+   "source": "Forma ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 1,
+   "forma": {
+    "total": 1,
+    "regular": 1,
+    "umbra": 0,
     "stance": 0,
     "remaining": 4,
     "capacity": 60,
     "steps": [
      {
-      "slot": "exilus",
-      "mod": "Primed Sure Footed",
-      "pol": "*"
-     },
-     {
-      "slot": "s0",
-      "mod": "Blind Rage",
-      "pol": "*"
-     },
-     {
-      "slot": "s1",
-      "mod": "Primed Continuity",
-      "pol": "*"
-     },
-     {
       "slot": "s5",
-      "mod": "Umbral Intensify",
-      "pol": "U"
-     },
-     {
-      "slot": "s6",
-      "mod": "Umbral Vitality",
-      "pol": "U"
-     },
-     {
-      "slot": "s7",
-      "mod": "Umbral Fiber",
-      "pol": "U"
+      "mod": "Primed Flow",
+      "pol": "-"
      }
     ],
     "plan": [
      {
       "key": "top",
       "mod": "Corrosive Projection",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "top",
-      "mod": "Growing Power",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "exilus",
-      "mod": "Primed Sure Footed",
-      "pol": "*",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s0",
-      "mod": "Blind Rage",
-      "pol": "*",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s1",
-      "mod": "Primed Continuity",
-      "pol": "*",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s2",
-      "mod": "Primed Flow",
-      "pol": "*",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "s3",
-      "mod": "Archon Stretch",
       "pol": "-",
       "forma": false,
       "rel": "match"
      },
      {
-      "key": "s4",
-      "mod": "Primed Redirection",
-      "pol": "D",
+      "key": "exilus",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Blind Rage",
+      "pol": "*",
       "forma": false,
       "rel": "match"
      },
      {
+      "key": "s1",
+      "mod": "Continuity",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "Intensify",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Augur Secrets",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Redirection",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
       "key": "s5",
-      "mod": "Umbral Intensify",
-      "pol": "U",
+      "mod": "Primed Flow",
+      "pol": "-",
       "forma": true,
       "rel": "match"
      },
      {
       "key": "s6",
-      "mod": "Umbral Vitality",
-      "pol": "U",
-      "forma": true,
-      "rel": "match"
+      "mod": "Stretch",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
      },
      {
       "key": "s7",
-      "mod": "Umbral Fiber",
-      "pol": "U",
-      "forma": true,
-      "rel": "match"
+      "mod": "Streamline",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
      }
     ]
-   },
-   "alsoFits": [
-    "Steel Path",
-    "Survival",
-    "Exterminate",
-    "Defense",
-    "Disruption",
-    "Alchemy",
-    "Capture",
-    "Sabotage",
-    "Star Chart Modes",
-    "Arbitrations",
-    "The Descendia",
-    "Sortie",
-    "Netracells",
-    "Deep Archimedea",
-    "Temporal Archimedea",
-    "Archon Hunt",
-    "Conjunction Survival",
-    "Void Flood",
-    "Void Armageddon",
-    "Mirror Defense"
-   ]
+   }
   },
   {
    "id": "roster-jade-best",
@@ -31284,6 +31336,857 @@
     "Star Chart Modes",
     "Arbitrations",
     "Sortie",
+    "Conjunction Survival",
+    "Void Flood",
+    "Void Armageddon",
+    "Mirror Defense"
+   ]
+  },
+  {
+   "id": "roster-jade-forma-3",
+   "date": "2026-12-06",
+   "title": "Jade 3 Forma Build",
+   "activity": "Steel Path",
+   "kind": "warframe",
+   "item": "Jade",
+   "top": "Corrosive Projection",
+   "exilus": "Power Drift",
+   "mods": [
+    "Intensify",
+    "Blind Rage",
+    "Archon Continuity",
+    "Vitality",
+    "Redirection",
+    "Primed Flow",
+    "Adaptation"
+   ],
+   "arcanes": [
+    "Molt Augmented",
+    "Arcane Energize"
+   ],
+   "helminth": "Roar over Ophanim Eyes.",
+   "claimed": "73/74, 3 Forma",
+   "source": "Forma ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 3,
+   "forma": {
+    "total": 3,
+    "regular": 3,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 1,
+    "capacity": 60,
+    "steps": [
+     {
+      "slot": "s2",
+      "mod": "Archon Continuity",
+      "pol": "V"
+     },
+     {
+      "slot": "s5",
+      "mod": "Primed Flow",
+      "pol": "-"
+     },
+     {
+      "slot": "s6",
+      "mod": "Adaptation",
+      "pol": "D"
+     }
+    ],
+    "plan": [
+     {
+      "key": "top",
+      "mod": "Corrosive Projection",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "exilus",
+      "mod": "Power Drift",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Intensify",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Blind Rage",
+      "pol": "*",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Archon Continuity",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Vitality",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Redirection",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Primed Flow",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s6",
+      "mod": "Adaptation",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s7",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   }
+  },
+  {
+   "id": "roster-jade-forma-4",
+   "date": "2026-12-06",
+   "title": "Jade 4 Forma Build",
+   "activity": "Steel Path",
+   "kind": "warframe",
+   "item": "Jade",
+   "top": "Corrosive Projection",
+   "exilus": "Power Drift",
+   "mods": [
+    "Intensify",
+    "Stretch",
+    "Blind Rage",
+    "Archon Continuity",
+    "Vitality",
+    "Redirection",
+    "Flow",
+    "Adaptation"
+   ],
+   "arcanes": [
+    "Molt Augmented",
+    "Arcane Energize"
+   ],
+   "helminth": "Roar over Ophanim Eyes.",
+   "claimed": "72/74, 4 Forma",
+   "source": "Forma ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 4,
+   "forma": {
+    "total": 4,
+    "regular": 4,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 2,
+    "capacity": 60,
+    "steps": [
+     {
+      "slot": "s3",
+      "mod": "Archon Continuity",
+      "pol": "V"
+     },
+     {
+      "slot": "s4",
+      "mod": "Vitality",
+      "pol": "D"
+     },
+     {
+      "slot": "s5",
+      "mod": "Redirection",
+      "pol": "D"
+     },
+     {
+      "slot": "s7",
+      "mod": "Adaptation",
+      "pol": "D"
+     }
+    ],
+    "plan": [
+     {
+      "key": "top",
+      "mod": "Corrosive Projection",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "exilus",
+      "mod": "Power Drift",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Intensify",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Stretch",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "Blind Rage",
+      "pol": "*",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Archon Continuity",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Vitality",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Redirection",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s6",
+      "mod": "Flow",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "Adaptation",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     }
+    ]
+   }
+  },
+  {
+   "id": "roster-jade-forma-5",
+   "date": "2026-12-06",
+   "title": "Jade 5 Forma Build",
+   "activity": "Steel Path",
+   "kind": "warframe",
+   "item": "Jade",
+   "top": "Corrosive Projection",
+   "exilus": "Power Drift",
+   "mods": [
+    "Intensify",
+    "Stretch",
+    "Blind Rage",
+    "Archon Continuity",
+    "Vitality",
+    "Redirection",
+    "Primed Flow",
+    "Adaptation"
+   ],
+   "arcanes": [
+    "Molt Augmented",
+    "Arcane Energize"
+   ],
+   "helminth": "Roar over Ophanim Eyes.",
+   "claimed": "70/74, 5 Forma",
+   "source": "Forma ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 5,
+   "forma": {
+    "total": 5,
+    "regular": 5,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 4,
+    "capacity": 60,
+    "steps": [
+     {
+      "slot": "s3",
+      "mod": "Archon Continuity",
+      "pol": "V"
+     },
+     {
+      "slot": "s4",
+      "mod": "Vitality",
+      "pol": "D"
+     },
+     {
+      "slot": "s5",
+      "mod": "Redirection",
+      "pol": "D"
+     },
+     {
+      "slot": "s6",
+      "mod": "Primed Flow",
+      "pol": "-"
+     },
+     {
+      "slot": "s7",
+      "mod": "Adaptation",
+      "pol": "D"
+     }
+    ],
+    "plan": [
+     {
+      "key": "top",
+      "mod": "Corrosive Projection",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "exilus",
+      "mod": "Power Drift",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Intensify",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Stretch",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "Blind Rage",
+      "pol": "*",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Archon Continuity",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Vitality",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Redirection",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s6",
+      "mod": "Primed Flow",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s7",
+      "mod": "Adaptation",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     }
+    ]
+   }
+  },
+  {
+   "id": "roster-jade-forma-6",
+   "date": "2026-12-06",
+   "title": "Jade 6 Forma Build",
+   "activity": "Steel Path",
+   "kind": "warframe",
+   "item": "Jade",
+   "top": "Corrosive Projection",
+   "exilus": "Power Drift",
+   "mods": [
+    "Intensify",
+    "Blind Rage",
+    "Archon Continuity",
+    "Vitality",
+    "Primed Flow",
+    "Primed Redirection",
+    "Archon Stretch",
+    "Adaptation"
+   ],
+   "arcanes": [
+    "Molt Augmented",
+    "Arcane Energize"
+   ],
+   "helminth": "Roar over Ophanim Eyes.",
+   "claimed": "71/74, 6 Forma",
+   "source": "Forma ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 6,
+   "forma": {
+    "total": 6,
+    "regular": 6,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 3,
+    "capacity": 60,
+    "steps": [
+     {
+      "slot": "s2",
+      "mod": "Archon Continuity",
+      "pol": "V"
+     },
+     {
+      "slot": "s3",
+      "mod": "Vitality",
+      "pol": "D"
+     },
+     {
+      "slot": "s4",
+      "mod": "Primed Flow",
+      "pol": "-"
+     },
+     {
+      "slot": "s5",
+      "mod": "Primed Redirection",
+      "pol": "D"
+     },
+     {
+      "slot": "s6",
+      "mod": "Archon Stretch",
+      "pol": "-"
+     },
+     {
+      "slot": "s7",
+      "mod": "Adaptation",
+      "pol": "D"
+     }
+    ],
+    "plan": [
+     {
+      "key": "top",
+      "mod": "Corrosive Projection",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "exilus",
+      "mod": "Power Drift",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Intensify",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Blind Rage",
+      "pol": "*",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Archon Continuity",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Vitality",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Flow",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Primed Redirection",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s6",
+      "mod": "Archon Stretch",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s7",
+      "mod": "Adaptation",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     }
+    ]
+   }
+  },
+  {
+   "id": "roster-jade-forma-7",
+   "date": "2026-12-06",
+   "title": "Jade 7 Forma Build",
+   "activity": "Steel Path",
+   "kind": "warframe",
+   "item": "Jade",
+   "top": "Corrosive Projection",
+   "exilus": "Power Drift",
+   "mods": [
+    "Blind Rage",
+    "Primed Continuity",
+    "Archon Vitality",
+    "Primed Flow",
+    "Primed Redirection",
+    "Archon Stretch",
+    "Adaptation",
+    "Umbral Intensify"
+   ],
+   "arcanes": [
+    "Molt Augmented",
+    "Arcane Energize"
+   ],
+   "helminth": "Roar over Ophanim Eyes.",
+   "claimed": "69/74, 7 Forma (6 regular + 1 Umbra)",
+   "source": "Forma ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 7,
+   "forma": {
+    "total": 7,
+    "regular": 6,
+    "umbra": 1,
+    "stance": 0,
+    "remaining": 5,
+    "capacity": 60,
+    "steps": [
+     {
+      "slot": "s1",
+      "mod": "Primed Continuity",
+      "pol": "V"
+     },
+     {
+      "slot": "s2",
+      "mod": "Archon Vitality",
+      "pol": "D"
+     },
+     {
+      "slot": "s3",
+      "mod": "Primed Flow",
+      "pol": "-"
+     },
+     {
+      "slot": "s4",
+      "mod": "Primed Redirection",
+      "pol": "D"
+     },
+     {
+      "slot": "s5",
+      "mod": "Archon Stretch",
+      "pol": "-"
+     },
+     {
+      "slot": "s6",
+      "mod": "Adaptation",
+      "pol": "D"
+     },
+     {
+      "slot": "s7",
+      "mod": "Umbral Intensify",
+      "pol": "U"
+     }
+    ],
+    "plan": [
+     {
+      "key": "top",
+      "mod": "Corrosive Projection",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "exilus",
+      "mod": "Power Drift",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Blind Rage",
+      "pol": "*",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Primed Continuity",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Archon Vitality",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Flow",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Redirection",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Archon Stretch",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s6",
+      "mod": "Adaptation",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s7",
+      "mod": "Umbral Intensify",
+      "pol": "U",
+      "forma": true,
+      "rel": "match"
+     }
+    ]
+   }
+  },
+  {
+   "id": "roster-jade-god",
+   "date": "2026-12-06",
+   "title": "Jade God Build (Roar over Ophanim Eyes)",
+   "activity": "Steel Path",
+   "kind": "warframe",
+   "item": "Jade",
+   "top": "Corrosive Projection",
+   "exilus": "Primed Sure Footed",
+   "mods": [
+    "Blind Rage",
+    "Primed Continuity",
+    "Primed Flow",
+    "Archon Stretch",
+    "Primed Redirection",
+    "Umbral Intensify",
+    "Umbral Vitality",
+    "Umbral Fiber"
+   ],
+   "arcanes": [
+    "Molt Augmented",
+    "Arcane Energize"
+   ],
+   "helminth": "Roar over Ophanim Eyes.",
+   "claimed": "70/74, 8 Forma (5 regular + 3 Umbra)",
+   "source": "Roster build, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "forma": {
+    "total": 8,
+    "regular": 5,
+    "umbra": 3,
+    "stance": 0,
+    "remaining": 4,
+    "capacity": 60,
+    "steps": [
+     {
+      "slot": "s0",
+      "mod": "Blind Rage",
+      "pol": "V"
+     },
+     {
+      "slot": "s1",
+      "mod": "Primed Continuity",
+      "pol": "V"
+     },
+     {
+      "slot": "s2",
+      "mod": "Primed Flow",
+      "pol": "-"
+     },
+     {
+      "slot": "s3",
+      "mod": "Archon Stretch",
+      "pol": "-"
+     },
+     {
+      "slot": "s4",
+      "mod": "Primed Redirection",
+      "pol": "D"
+     },
+     {
+      "slot": "s5",
+      "mod": "Umbral Intensify",
+      "pol": "U"
+     },
+     {
+      "slot": "s6",
+      "mod": "Umbral Vitality",
+      "pol": "U"
+     },
+     {
+      "slot": "s7",
+      "mod": "Umbral Fiber",
+      "pol": "U"
+     }
+    ],
+    "plan": [
+     {
+      "key": "top",
+      "mod": "Corrosive Projection",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "exilus",
+      "mod": "Primed Sure Footed",
+      "pol": "*",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s0",
+      "mod": "Blind Rage",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Primed Continuity",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Primed Flow",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Archon Stretch",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Redirection",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Umbral Intensify",
+      "pol": "U",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s6",
+      "mod": "Umbral Vitality",
+      "pol": "U",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s7",
+      "mod": "Umbral Fiber",
+      "pol": "U",
+      "forma": true,
+      "rel": "match"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate",
+    "Defense",
+    "Disruption",
+    "Alchemy",
+    "Capture",
+    "Sabotage",
+    "Star Chart Modes",
+    "Arbitrations",
+    "The Descendia",
+    "Sortie",
+    "Netracells",
+    "Deep Archimedea",
+    "Temporal Archimedea",
+    "Archon Hunt",
     "Conjunction Survival",
     "Void Flood",
     "Void Armageddon",
@@ -65464,116 +66367,6 @@
    }
   },
   {
-   "id": "roster-harrow-prime-forma-0",
-   "date": "2026-12-06",
-   "title": "Harrow Prime 0 Forma Build",
-   "activity": "Steel Path",
-   "kind": "warframe",
-   "item": "Harrow Prime",
-   "top": "Corrosive Projection",
-   "exilus": "Power Drift",
-   "mods": [
-    "Blind Rage",
-    "Continuity",
-    "Flow",
-    "Stretch",
-    "Augur Secrets",
-    "Intensify",
-    "Adaptation",
-    "Rolling Guard"
-   ],
-   "arcanes": [
-    "Molt Augmented",
-    "Arcane Avenger"
-   ],
-   "helminth": "Roar over Condemn.",
-   "claimed": "74/74, 0 Forma",
-   "source": "Forma ladder step, Dec 2026",
-   "status": "Not yet team-reviewed",
-   "ladder": 0,
-   "forma": {
-    "total": 0,
-    "regular": 0,
-    "umbra": 0,
-    "stance": 0,
-    "remaining": 0,
-    "capacity": 60,
-    "steps": [],
-    "plan": [
-     {
-      "key": "top",
-      "mod": "Corrosive Projection",
-      "pol": "-",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "exilus",
-      "mod": "Power Drift",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s0",
-      "mod": "Blind Rage",
-      "pol": "V",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "s1",
-      "mod": "Continuity",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s2",
-      "mod": "Flow",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s3",
-      "mod": "Stretch",
-      "pol": "-",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "s4",
-      "mod": "Augur Secrets",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s5",
-      "mod": "Intensify",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s6",
-      "mod": "Adaptation",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s7",
-      "mod": "Rolling Guard",
-      "pol": "D",
-      "forma": false,
-      "rel": "match"
-     }
-    ]
-   }
-  },
-  {
    "id": "roster-harrow-prime-forma-1",
    "date": "2026-12-06",
    "title": "Harrow Prime 1 Forma Build",
@@ -69013,654 +69806,6 @@
       "mod": "Blind Rage",
       "pol": "V",
       "forma": false,
-      "rel": "match"
-     }
-    ]
-   }
-  },
-  {
-   "id": "roster-jade-forma-0",
-   "date": "2026-12-06",
-   "title": "Jade 0 Forma Build",
-   "activity": "Steel Path",
-   "kind": "warframe",
-   "item": "Jade",
-   "top": "Corrosive Projection",
-   "exilus": "",
-   "mods": [
-    "Blind Rage",
-    "Continuity",
-    "Intensify",
-    "Augur Secrets",
-    "Redirection",
-    "Primed Flow",
-    "Stretch",
-    "Streamline"
-   ],
-   "arcanes": [],
-   "helminth": null,
-   "claimed": "78/79, 0 Forma",
-   "source": "Forma ladder step, Dec 2026",
-   "status": "Not yet team-reviewed",
-   "ladder": 0,
-   "forma": {
-    "total": 0,
-    "regular": 0,
-    "umbra": 0,
-    "stance": 0,
-    "remaining": 1,
-    "capacity": 60,
-    "steps": [],
-    "plan": [
-     {
-      "key": "top",
-      "mod": "Corrosive Projection",
-      "pol": "*",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "top",
-      "mod": "Growing Power",
-      "pol": "D",
-      "forma": false,
-      "rel": "mismatch"
-     },
-     {
-      "key": "exilus",
-      "mod": "",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s0",
-      "mod": "Blind Rage",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s1",
-      "mod": "Continuity",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s2",
-      "mod": "Intensify",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s3",
-      "mod": "Augur Secrets",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s4",
-      "mod": "Redirection",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s5",
-      "mod": "Primed Flow",
-      "pol": "-",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "s6",
-      "mod": "Stretch",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s7",
-      "mod": "Streamline",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     }
-    ]
-   }
-  },
-  {
-   "id": "roster-jade-forma-1",
-   "date": "2026-12-06",
-   "title": "Jade 1 Forma Build",
-   "activity": "Steel Path",
-   "kind": "warframe",
-   "item": "Jade",
-   "top": "Corrosive Projection",
-   "exilus": "",
-   "mods": [
-    "Blind Rage",
-    "Continuity",
-    "Intensify",
-    "Augur Secrets",
-    "Primed Redirection",
-    "Primed Flow",
-    "Stretch",
-    "Streamline"
-   ],
-   "arcanes": [],
-   "helminth": null,
-   "claimed": "74/79, 1 Forma",
-   "source": "Forma ladder step, Dec 2026",
-   "status": "Not yet team-reviewed",
-   "ladder": 1,
-   "forma": {
-    "total": 1,
-    "regular": 1,
-    "umbra": 0,
-    "stance": 0,
-    "remaining": 5,
-    "capacity": 60,
-    "steps": [
-     {
-      "slot": "s4",
-      "mod": "Primed Redirection",
-      "pol": "D"
-     }
-    ],
-    "plan": [
-     {
-      "key": "top",
-      "mod": "Corrosive Projection",
-      "pol": "*",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "top",
-      "mod": "Growing Power",
-      "pol": "D",
-      "forma": false,
-      "rel": "mismatch"
-     },
-     {
-      "key": "exilus",
-      "mod": "",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s0",
-      "mod": "Blind Rage",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s1",
-      "mod": "Continuity",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s2",
-      "mod": "Intensify",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s3",
-      "mod": "Augur Secrets",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s4",
-      "mod": "Primed Redirection",
-      "pol": "D",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s5",
-      "mod": "Primed Flow",
-      "pol": "-",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "s6",
-      "mod": "Stretch",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s7",
-      "mod": "Streamline",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     }
-    ]
-   }
-  },
-  {
-   "id": "roster-jade-forma-3",
-   "date": "2026-12-06",
-   "title": "Jade 3 Forma Build",
-   "activity": "Steel Path",
-   "kind": "warframe",
-   "item": "Jade",
-   "top": "Corrosive Projection",
-   "exilus": "Power Drift",
-   "mods": [
-    "Intensify",
-    "Stretch",
-    "Blind Rage",
-    "Archon Continuity",
-    "Vitality",
-    "Redirection",
-    "Primed Flow",
-    "Adaptation"
-   ],
-   "arcanes": [
-    "Molt Augmented",
-    "Arcane Energize"
-   ],
-   "helminth": "Roar over Ophanim Eyes.",
-   "claimed": "70/74, 3 Forma",
-   "source": "Forma ladder step, Dec 2026",
-   "status": "Not yet team-reviewed",
-   "ladder": 3,
-   "forma": {
-    "total": 3,
-    "regular": 3,
-    "umbra": 0,
-    "stance": 0,
-    "remaining": 4,
-    "capacity": 60,
-    "steps": [
-     {
-      "slot": "s2",
-      "mod": "Blind Rage",
-      "pol": "*"
-     },
-     {
-      "slot": "s3",
-      "mod": "Archon Continuity",
-      "pol": "*"
-     },
-     {
-      "slot": "s4",
-      "mod": "Vitality",
-      "pol": "*"
-     }
-    ],
-    "plan": [
-     {
-      "key": "top",
-      "mod": "Corrosive Projection",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "top",
-      "mod": "Growing Power",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "exilus",
-      "mod": "Power Drift",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s0",
-      "mod": "Intensify",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s1",
-      "mod": "Stretch",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s2",
-      "mod": "Blind Rage",
-      "pol": "*",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s3",
-      "mod": "Archon Continuity",
-      "pol": "*",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s4",
-      "mod": "Vitality",
-      "pol": "*",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s5",
-      "mod": "Redirection",
-      "pol": "*",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "s6",
-      "mod": "Primed Flow",
-      "pol": "-",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "s7",
-      "mod": "Adaptation",
-      "pol": "D",
-      "forma": false,
-      "rel": "match"
-     }
-    ]
-   }
-  },
-  {
-   "id": "roster-jade-forma-4",
-   "date": "2026-12-06",
-   "title": "Jade 4 Forma Build",
-   "activity": "Steel Path",
-   "kind": "warframe",
-   "item": "Jade",
-   "top": "Corrosive Projection",
-   "exilus": "Power Drift",
-   "mods": [
-    "Intensify",
-    "Blind Rage",
-    "Archon Continuity",
-    "Vitality",
-    "Primed Flow",
-    "Primed Redirection",
-    "Archon Stretch",
-    "Adaptation"
-   ],
-   "arcanes": [
-    "Molt Augmented",
-    "Arcane Energize"
-   ],
-   "helminth": "Roar over Ophanim Eyes.",
-   "claimed": "71/74, 4 Forma",
-   "source": "Forma ladder step, Dec 2026",
-   "status": "Not yet team-reviewed",
-   "ladder": 4,
-   "forma": {
-    "total": 4,
-    "regular": 4,
-    "umbra": 0,
-    "stance": 0,
-    "remaining": 3,
-    "capacity": 60,
-    "steps": [
-     {
-      "slot": "s1",
-      "mod": "Blind Rage",
-      "pol": "*"
-     },
-     {
-      "slot": "s2",
-      "mod": "Archon Continuity",
-      "pol": "*"
-     },
-     {
-      "slot": "s3",
-      "mod": "Vitality",
-      "pol": "*"
-     },
-     {
-      "slot": "s4",
-      "mod": "Primed Flow",
-      "pol": "*"
-     }
-    ],
-    "plan": [
-     {
-      "key": "top",
-      "mod": "Corrosive Projection",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "top",
-      "mod": "Growing Power",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "exilus",
-      "mod": "Power Drift",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s0",
-      "mod": "Intensify",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s1",
-      "mod": "Blind Rage",
-      "pol": "*",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s2",
-      "mod": "Archon Continuity",
-      "pol": "*",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s3",
-      "mod": "Vitality",
-      "pol": "*",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s4",
-      "mod": "Primed Flow",
-      "pol": "*",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s5",
-      "mod": "Primed Redirection",
-      "pol": "*",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "s6",
-      "mod": "Archon Stretch",
-      "pol": "-",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "s7",
-      "mod": "Adaptation",
-      "pol": "D",
-      "forma": false,
-      "rel": "match"
-     }
-    ]
-   }
-  },
-  {
-   "id": "roster-jade-forma-5",
-   "date": "2026-12-06",
-   "title": "Jade 5 Forma Build",
-   "activity": "Steel Path",
-   "kind": "warframe",
-   "item": "Jade",
-   "top": "Corrosive Projection",
-   "exilus": "Power Drift",
-   "mods": [
-    "Blind Rage",
-    "Primed Continuity",
-    "Archon Vitality",
-    "Primed Flow",
-    "Primed Redirection",
-    "Archon Stretch",
-    "Adaptation",
-    "Umbral Intensify"
-   ],
-   "arcanes": [
-    "Molt Augmented",
-    "Arcane Energize"
-   ],
-   "helminth": "Roar over Ophanim Eyes.",
-   "claimed": "69/74, 5 Forma (4 regular + 1 Umbra)",
-   "source": "Forma ladder step, Dec 2026",
-   "status": "Not yet team-reviewed",
-   "ladder": 5,
-   "forma": {
-    "total": 5,
-    "regular": 4,
-    "umbra": 1,
-    "stance": 0,
-    "remaining": 5,
-    "capacity": 60,
-    "steps": [
-     {
-      "slot": "s0",
-      "mod": "Blind Rage",
-      "pol": "*"
-     },
-     {
-      "slot": "s1",
-      "mod": "Primed Continuity",
-      "pol": "*"
-     },
-     {
-      "slot": "s2",
-      "mod": "Archon Vitality",
-      "pol": "*"
-     },
-     {
-      "slot": "s3",
-      "mod": "Primed Flow",
-      "pol": "*"
-     },
-     {
-      "slot": "s7",
-      "mod": "Umbral Intensify",
-      "pol": "U"
-     }
-    ],
-    "plan": [
-     {
-      "key": "top",
-      "mod": "Corrosive Projection",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "top",
-      "mod": "Growing Power",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "exilus",
-      "mod": "Power Drift",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s0",
-      "mod": "Blind Rage",
-      "pol": "*",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s1",
-      "mod": "Primed Continuity",
-      "pol": "*",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s2",
-      "mod": "Archon Vitality",
-      "pol": "*",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s3",
-      "mod": "Primed Flow",
-      "pol": "*",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s4",
-      "mod": "Primed Redirection",
-      "pol": "*",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "s5",
-      "mod": "Archon Stretch",
-      "pol": "-",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "s6",
-      "mod": "Adaptation",
-      "pol": "D",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "s7",
-      "mod": "Umbral Intensify",
-      "pol": "U",
-      "forma": true,
       "rel": "match"
      }
     ]
@@ -80593,116 +80738,6 @@
       "pol": "D",
       "forma": true,
       "rel": "match"
-     }
-    ]
-   }
-  },
-  {
-   "id": "roster-oberon-prime-forma-0",
-   "date": "2026-12-06",
-   "title": "Oberon Prime 0 Forma Build",
-   "activity": "Steel Path",
-   "kind": "warframe",
-   "item": "Oberon Prime",
-   "top": "Growing Power",
-   "exilus": "Power Drift",
-   "mods": [
-    "Blind Rage",
-    "Intensify",
-    "Vitality",
-    "Continuity",
-    "Flow",
-    "Stretch",
-    "Phoenix Renewal",
-    "Rolling Guard"
-   ],
-   "arcanes": [
-    "Molt Augmented",
-    "Arcane Guardian"
-   ],
-   "helminth": "Smite Infusion over Phoenix Renewal.",
-   "claimed": "73/74, 0 Forma",
-   "source": "Forma ladder step, Dec 2026",
-   "status": "Not yet team-reviewed",
-   "ladder": 0,
-   "forma": {
-    "total": 0,
-    "regular": 0,
-    "umbra": 0,
-    "stance": 0,
-    "remaining": 1,
-    "capacity": 60,
-    "steps": [],
-    "plan": [
-     {
-      "key": "top",
-      "mod": "Growing Power",
-      "pol": "V",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "exilus",
-      "mod": "Power Drift",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s0",
-      "mod": "Blind Rage",
-      "pol": "V",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "s1",
-      "mod": "Intensify",
-      "pol": "V",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "s2",
-      "mod": "Vitality",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s3",
-      "mod": "Continuity",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s4",
-      "mod": "Flow",
-      "pol": "-",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "s5",
-      "mod": "Stretch",
-      "pol": "-",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "s6",
-      "mod": "Phoenix Renewal",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s7",
-      "mod": "Rolling Guard",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
      }
     ]
    }
@@ -109231,155 +109266,6 @@
    ]
   },
   {
-   "id": "qb-2026-12-21-vesper-77-forma-4",
-   "date": "2026-12-21",
-   "title": "Vesper 77 4 Forma Build",
-   "activity": "Steel Path",
-   "kind": "secondary",
-   "item": "Vesper 77",
-   "top": null,
-   "exilus": "Eject Magazine",
-   "mods": [
-    "Semi-Pistol Cannonade",
-    "Pistol Acuity",
-    "Leaded Gas",
-    "Primed Target Cracker",
-    "Galvanized Crosshairs",
-    "Primed Heated Charge",
-    "Pistol Pestilence",
-    "Magnetic Might"
-   ],
-   "arcanes": [
-    "Secondary Deadhead"
-   ],
-   "helminth": null,
-   "claimed": "60/60, 4 Forma",
-   "source": "Quick Build ladder step, Dec 2026",
-   "status": "Not yet team-reviewed",
-   "ladder": 4,
-   "forma": {
-    "total": 4,
-    "regular": 4,
-    "umbra": 0,
-    "stance": 0,
-    "remaining": 0,
-    "capacity": 60,
-    "steps": [
-     {
-      "key": "s0",
-      "mod": "Semi-Pistol Cannonade",
-      "pol": "D",
-      "umbra": false
-     },
-     {
-      "key": "s1",
-      "mod": "Pistol Acuity",
-      "pol": "-",
-      "umbra": false
-     },
-     {
-      "key": "s3",
-      "mod": "Primed Target Cracker",
-      "pol": "V",
-      "umbra": false
-     },
-     {
-      "key": "s5",
-      "mod": "Primed Heated Charge",
-      "pol": "-",
-      "umbra": false
-     }
-    ],
-    "plan": [
-     {
-      "key": "exilus",
-      "mod": "Eject Magazine",
-      "pol": "-",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "s0",
-      "mod": "Semi-Pistol Cannonade",
-      "pol": "D",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s1",
-      "mod": "Pistol Acuity",
-      "pol": "-",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s2",
-      "mod": "Leaded Gas",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s3",
-      "mod": "Primed Target Cracker",
-      "pol": "V",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s4",
-      "mod": "Galvanized Crosshairs",
-      "pol": "V",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "s5",
-      "mod": "Primed Heated Charge",
-      "pol": "-",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s6",
-      "mod": "Pistol Pestilence",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s7",
-      "mod": "Magnetic Might",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     }
-    ]
-   },
-   "alsoFits": [
-    "Steel Path",
-    "Survival",
-    "Exterminate",
-    "Defense",
-    "Disruption",
-    "Alchemy",
-    "Capture",
-    "Sabotage",
-    "Star Chart Modes",
-    "Arbitrations",
-    "The Descendia",
-    "Sortie",
-    "Netracells",
-    "Deep Archimedea",
-    "Temporal Archimedea",
-    "Archon Hunt",
-    "Conjunction Survival",
-    "Void Flood",
-    "Void Armageddon",
-    "Mirror Defense"
-   ]
-  },
-  {
    "id": "qb-2026-12-21-vesper-77-god",
    "date": "2026-12-21",
    "title": "Vesper 77 God Build",
@@ -131023,7 +130909,14 @@
     "stance": 0,
     "remaining": 2,
     "capacity": 70,
-    "steps": [],
+    "steps": [
+     {
+      "key": "s1",
+      "mod": "Blood Rush",
+      "pol": "V",
+      "umbra": false
+     }
+    ],
     "plan": [
      {
       "key": "exilus",
@@ -131122,7 +131015,20 @@
     "stance": 0,
     "remaining": 1,
     "capacity": 70,
-    "steps": [],
+    "steps": [
+     {
+      "key": "s1",
+      "mod": "Blood Rush",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Fever Strike",
+      "pol": "-",
+      "umbra": false
+     }
+    ],
     "plan": [
      {
       "key": "exilus",
@@ -131222,7 +131128,26 @@
     "stance": 0,
     "remaining": 0,
     "capacity": 70,
-    "steps": [],
+    "steps": [
+     {
+      "key": "s1",
+      "mod": "Blood Rush",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s3",
+      "mod": "Galvanized Steel",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s5",
+      "mod": "Primed Heavy Trauma",
+      "pol": "-",
+      "umbra": false
+     }
+    ],
     "plan": [
      {
       "key": "exilus",
@@ -131329,7 +131254,32 @@
     "stance": 0,
     "remaining": 1,
     "capacity": 70,
-    "steps": [],
+    "steps": [
+     {
+      "key": "s1",
+      "mod": "Blood Rush",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s3",
+      "mod": "Galvanized Steel",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Fever Strike",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s5",
+      "mod": "Primed Heavy Trauma",
+      "pol": "-",
+      "umbra": false
+     }
+    ],
     "plan": [
      {
       "key": "exilus",
@@ -131516,7 +131466,14 @@
     "stance": 0,
     "remaining": 0,
     "capacity": 60,
-    "steps": [],
+    "steps": [
+     {
+      "key": "s0",
+      "mod": "Galvanized Hell",
+      "pol": "V",
+      "umbra": false
+     }
+    ],
     "plan": [
      {
       "key": "exilus",
@@ -131599,7 +131556,20 @@
     "stance": 0,
     "remaining": 3,
     "capacity": 60,
-    "steps": [],
+    "steps": [
+     {
+      "key": "s0",
+      "mod": "Galvanized Hell",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Chilling Grasp",
+      "pol": "D",
+      "umbra": false
+     }
+    ],
     "plan": [
      {
       "key": "exilus",
@@ -131683,7 +131653,26 @@
     "stance": 0,
     "remaining": 1,
     "capacity": 60,
-    "steps": [],
+    "steps": [
+     {
+      "key": "s0",
+      "mod": "Galvanized Hell",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s1",
+      "mod": "Primed Ravage",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Chilling Grasp",
+      "pol": "D",
+      "umbra": false
+     }
+    ],
     "plan": [
      {
       "key": "exilus",
@@ -131774,7 +131763,32 @@
     "stance": 0,
     "remaining": 2,
     "capacity": 60,
-    "steps": [],
+    "steps": [
+     {
+      "key": "s0",
+      "mod": "Galvanized Hell",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s1",
+      "mod": "Primed Ravage",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Chilling Grasp",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Charged Shell",
+      "pol": "-",
+      "umbra": false
+     }
+    ],
     "plan": [
      {
       "key": "exilus",
@@ -131866,7 +131880,38 @@
     "stance": 0,
     "remaining": 0,
     "capacity": 60,
-    "steps": [],
+    "steps": [
+     {
+      "key": "s0",
+      "mod": "Galvanized Hell",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s1",
+      "mod": "Primed Ravage",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s2",
+      "mod": "Critical Deceleration",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Chilling Grasp",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s4",
+      "mod": "Blaze",
+      "pol": "V",
+      "umbra": false
+     }
+    ],
     "plan": [
      {
       "key": "exilus",
@@ -131965,7 +132010,44 @@
     "stance": 0,
     "remaining": 1,
     "capacity": 60,
-    "steps": [],
+    "steps": [
+     {
+      "key": "s0",
+      "mod": "Galvanized Hell",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s1",
+      "mod": "Primed Ravage",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s2",
+      "mod": "Critical Deceleration",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Chilling Grasp",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Charged Shell",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s5",
+      "mod": "Shotgun Barrage",
+      "pol": "V",
+      "umbra": false
+     }
+    ],
     "plan": [
      {
       "key": "exilus",
@@ -132064,7 +132146,50 @@
     "stance": 0,
     "remaining": 3,
     "capacity": 60,
-    "steps": [],
+    "steps": [
+     {
+      "key": "s0",
+      "mod": "Primed Point Blank",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s1",
+      "mod": "Galvanized Hell",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s2",
+      "mod": "Primed Ravage",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s3",
+      "mod": "Critical Deceleration",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Chilling Grasp",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s5",
+      "mod": "Primed Charged Shell",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s6",
+      "mod": "Shotgun Barrage",
+      "pol": "V",
+      "umbra": false
+     }
+    ],
     "plan": [
      {
       "key": "exilus",
@@ -132164,7 +132289,56 @@
     "stance": 0,
     "remaining": 0,
     "capacity": 60,
-    "steps": [],
+    "steps": [
+     {
+      "key": "s0",
+      "mod": "Galvanized Hell",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s1",
+      "mod": "Primed Ravage",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s2",
+      "mod": "Critical Deceleration",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Chilling Grasp",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Charged Shell",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s5",
+      "mod": "Blaze",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s6",
+      "mod": "Shotgun Barrage",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s7",
+      "mod": "Frail Momentum",
+      "pol": "V",
+      "umbra": false
+     }
+    ],
     "plan": [
      {
       "key": "exilus",
@@ -132271,7 +132445,62 @@
     "stance": 0,
     "remaining": 2,
     "capacity": 60,
-    "steps": [],
+    "steps": [
+     {
+      "key": "exilus",
+      "mod": "Vigilante Supplies",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s0",
+      "mod": "Primed Point Blank",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s1",
+      "mod": "Galvanized Hell",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s2",
+      "mod": "Primed Ravage",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s3",
+      "mod": "Critical Deceleration",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Chilling Grasp",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s5",
+      "mod": "Primed Charged Shell",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s6",
+      "mod": "Shotgun Barrage",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s7",
+      "mod": "Frail Momentum",
+      "pol": "V",
+      "umbra": false
+     }
+    ],
     "plan": [
      {
       "key": "exilus",
@@ -132468,7 +132697,14 @@
     "stance": 0,
     "remaining": 0,
     "capacity": 60,
-    "steps": [],
+    "steps": [
+     {
+      "key": "s4",
+      "mod": "Primed Cryo Rounds",
+      "pol": "D",
+      "umbra": false
+     }
+    ],
     "plan": [
      {
       "key": "exilus",
@@ -132567,7 +132803,20 @@
     "stance": 0,
     "remaining": 2,
     "capacity": 60,
-    "steps": [],
+    "steps": [
+     {
+      "key": "s3",
+      "mod": "Vital Sense",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Cryo Rounds",
+      "pol": "D",
+      "umbra": false
+     }
+    ],
     "plan": [
      {
       "key": "exilus",
@@ -132667,7 +132916,26 @@
     "stance": 0,
     "remaining": 1,
     "capacity": 60,
-    "steps": [],
+    "steps": [
+     {
+      "key": "s3",
+      "mod": "Hammer Shot",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Cryo Rounds",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s7",
+      "mod": "Vile Acceleration",
+      "pol": "-",
+      "umbra": false
+     }
+    ],
     "plan": [
      {
       "key": "exilus",
@@ -132774,7 +133042,32 @@
     "stance": 0,
     "remaining": 0,
     "capacity": 60,
-    "steps": [],
+    "steps": [
+     {
+      "key": "s2",
+      "mod": "Critical Delay",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s3",
+      "mod": "Vital Sense",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Cryo Rounds",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s7",
+      "mod": "Vile Acceleration",
+      "pol": "-",
+      "umbra": false
+     }
+    ],
     "plan": [
      {
       "key": "exilus",
@@ -132979,7 +133272,14 @@
     "stance": 0,
     "remaining": 1,
     "capacity": 60,
-    "steps": [],
+    "steps": [
+     {
+      "key": "s4",
+      "mod": "Primed Charged Shell",
+      "pol": "-",
+      "umbra": false
+     }
+    ],
     "plan": [
      {
       "key": "exilus",
@@ -133079,7 +133379,20 @@
     "stance": 0,
     "remaining": 1,
     "capacity": 60,
-    "steps": [],
+    "steps": [
+     {
+      "key": "s6",
+      "mod": "Shotgun Barrage",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s7",
+      "mod": "Accelerated Blast",
+      "pol": "V",
+      "umbra": false
+     }
+    ],
     "plan": [
      {
       "key": "exilus",
@@ -133186,7 +133499,26 @@
     "stance": 0,
     "remaining": 0,
     "capacity": 60,
-    "steps": [],
+    "steps": [
+     {
+      "key": "s4",
+      "mod": "Primed Charged Shell",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s6",
+      "mod": "Shotgun Barrage",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s7",
+      "mod": "Accelerated Blast",
+      "pol": "V",
+      "umbra": false
+     }
+    ],
     "plan": [
      {
       "key": "exilus",
@@ -133293,7 +133625,32 @@
     "stance": 0,
     "remaining": 0,
     "capacity": 60,
-    "steps": [],
+    "steps": [
+     {
+      "key": "s3",
+      "mod": "Critical Deceleration",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s5",
+      "mod": "Primed Charged Shell",
+      "pol": "-",
+      "umbra": false
+     },
+     {
+      "key": "s6",
+      "mod": "Shotgun Barrage",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s7",
+      "mod": "Accelerated Blast",
+      "pol": "V",
+      "umbra": false
+     }
+    ],
     "plan": [
      {
       "key": "exilus",
@@ -133367,9 +133724,244 @@
    ]
   },
   {
-   "id": "qb-2026-12-24-panzer-vulpaphyla-god",
+   "id": "qb-2026-12-24-panzer-vulpaphyla-forma-0",
    "date": "2026-12-24",
-   "title": "Panzer Vulpaphyla God Build",
+   "title": "Panzer Vulpaphyla 0 Forma Build",
+   "activity": "Steel Path",
+   "kind": "companion",
+   "item": "Panzer Vulpaphyla",
+   "top": null,
+   "exilus": "",
+   "mods": [
+    "Viral Quills",
+    "Panzer Devolution",
+    "Fetch",
+    "Link Vitality",
+    "Link Fiber",
+    "Tenacious Bond",
+    "Duplex Bond",
+    "Synth Fiber"
+   ],
+   "arcanes": [],
+   "helminth": null,
+   "claimed": "59/60, 0 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 0,
+   "forma": {
+    "total": 0,
+    "regular": 0,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 1,
+    "capacity": 60,
+    "steps": [],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Viral Quills",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Panzer Devolution",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "Fetch",
+      "pol": "Y",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Link Vitality",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Link Fiber",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Tenacious Bond",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s8",
+      "mod": "Duplex Bond",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s9",
+      "mod": "Synth Fiber",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   }
+  },
+  {
+   "id": "qb-2026-12-24-panzer-vulpaphyla-budget",
+   "date": "2026-12-24",
+   "title": "Panzer Vulpaphyla Budget Build",
+   "activity": "Steel Path",
+   "kind": "companion",
+   "item": "Panzer Vulpaphyla",
+   "top": null,
+   "exilus": "",
+   "mods": [
+    "Viral Quills",
+    "Panzer Devolution",
+    "Fetch",
+    "Link Vitality",
+    "Link Fiber",
+    "Tenacious Bond",
+    "Duplex Bond",
+    "Synth Deconstruct"
+   ],
+   "arcanes": [],
+   "helminth": null,
+   "claimed": "54/60, 1 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 1,
+   "forma": {
+    "total": 1,
+    "regular": 1,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 6,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s4",
+      "mod": "Link Fiber",
+      "pol": "D",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Viral Quills",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Panzer Devolution",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "Fetch",
+      "pol": "Y",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Link Vitality",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Link Fiber",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Tenacious Bond",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s8",
+      "mod": "Duplex Bond",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s9",
+      "mod": "Synth Deconstruct",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   }
+  },
+  {
+   "id": "qb-2026-12-24-panzer-vulpaphyla-forma-2",
+   "date": "2026-12-24",
+   "title": "Panzer Vulpaphyla 2 Forma Build",
    "activity": "Steel Path",
    "kind": "companion",
    "item": "Panzer Vulpaphyla",
@@ -133383,13 +133975,12 @@
     "Link Fiber",
     "Tenacious Bond",
     "Loyal Companion",
-    "Medi-Pet Kit",
     "Duplex Bond",
     "Synth Deconstruct"
    ],
    "arcanes": [],
    "helminth": null,
-   "claimed": "59/60, 2 Forma",
+   "claimed": "55/60, 2 Forma",
    "source": "Quick Build ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
    "ladder": 2,
@@ -133398,7 +133989,7 @@
     "regular": 2,
     "umbra": 0,
     "stance": 0,
-    "remaining": 1,
+    "remaining": 5,
     "capacity": 60,
     "steps": [
      {
@@ -133439,9 +134030,144 @@
      {
       "key": "s2",
       "mod": "Fetch",
+      "pol": "Y",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Link Vitality",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Link Fiber",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Tenacious Bond",
       "pol": "",
       "forma": false,
       "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Loyal Companion",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s8",
+      "mod": "Duplex Bond",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s9",
+      "mod": "Synth Deconstruct",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   }
+  },
+  {
+   "id": "qb-2026-12-24-panzer-vulpaphyla-god",
+   "date": "2026-12-24",
+   "title": "Panzer Vulpaphyla God Build",
+   "activity": "Steel Path",
+   "kind": "companion",
+   "item": "Panzer Vulpaphyla",
+   "top": null,
+   "exilus": "",
+   "mods": [
+    "Viral Quills",
+    "Panzer Devolution",
+    "Fetch",
+    "Link Vitality",
+    "Link Fiber",
+    "Tenacious Bond",
+    "Loyal Companion",
+    "Medi-Pet Kit",
+    "Duplex Bond",
+    "Synth Deconstruct"
+   ],
+   "arcanes": [],
+   "helminth": null,
+   "claimed": "60/60, 3 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 3,
+   "forma": {
+    "total": 3,
+    "regular": 3,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 0,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s3",
+      "mod": "Link Vitality",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s4",
+      "mod": "Link Fiber",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s9",
+      "mod": "Synth Deconstruct",
+      "pol": "V",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Viral Quills",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Panzer Devolution",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "Fetch",
+      "pol": "Y",
+      "forma": false,
+      "rel": "match"
      },
      {
       "key": "s3",
@@ -133481,251 +134207,15 @@
      {
       "key": "s8",
       "mod": "Duplex Bond",
-      "pol": "V",
+      "pol": "",
       "forma": false,
-      "rel": "match"
+      "rel": "none"
      },
      {
       "key": "s9",
       "mod": "Synth Deconstruct",
       "pol": "V",
-      "forma": false,
-      "rel": "match"
-     }
-    ]
-   }
-  },
-  {
-   "id": "qb-2026-12-24-panzer-vulpaphyla-budget",
-   "date": "2026-12-24",
-   "title": "Panzer Vulpaphyla Budget Build",
-   "activity": "Steel Path",
-   "kind": "companion",
-   "item": "Panzer Vulpaphyla",
-   "top": null,
-   "exilus": "",
-   "mods": [
-    "Viral Quills",
-    "Panzer Devolution",
-    "Fetch",
-    "Link Vitality",
-    "Link Fiber",
-    "Tenacious Bond",
-    "Loyal Companion",
-    "Duplex Bond",
-    "Synth Deconstruct"
-   ],
-   "arcanes": [],
-   "helminth": null,
-   "claimed": "56/60, 1 Forma",
-   "source": "Quick Build ladder step, Dec 2026",
-   "status": "Not yet team-reviewed",
-   "ladder": 1,
-   "forma": {
-    "total": 1,
-    "regular": 1,
-    "umbra": 0,
-    "stance": 0,
-    "remaining": 4,
-    "capacity": 60,
-    "steps": [
-     {
-      "key": "s4",
-      "mod": "Link Fiber",
-      "pol": "D",
-      "umbra": false
-     }
-    ],
-    "plan": [
-     {
-      "key": "exilus",
-      "mod": "",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s0",
-      "mod": "Viral Quills",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s1",
-      "mod": "Panzer Devolution",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s2",
-      "mod": "Fetch",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s3",
-      "mod": "Link Vitality",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s4",
-      "mod": "Link Fiber",
-      "pol": "D",
       "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s5",
-      "mod": "Tenacious Bond",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s6",
-      "mod": "Loyal Companion",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s7",
-      "mod": "",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s8",
-      "mod": "Duplex Bond",
-      "pol": "V",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "s9",
-      "mod": "Synth Deconstruct",
-      "pol": "V",
-      "forma": false,
-      "rel": "match"
-     }
-    ]
-   }
-  },
-  {
-   "id": "qb-2026-12-24-panzer-vulpaphyla-forma-0",
-   "date": "2026-12-24",
-   "title": "Panzer Vulpaphyla 0 Forma Build",
-   "activity": "Steel Path",
-   "kind": "companion",
-   "item": "Panzer Vulpaphyla",
-   "top": null,
-   "exilus": "",
-   "mods": [
-    "Viral Quills",
-    "Panzer Devolution",
-    "Fetch",
-    "Link Vitality",
-    "Link Fiber",
-    "Tenacious Bond",
-    "Duplex Bond",
-    "Synth Deconstruct"
-   ],
-   "arcanes": [],
-   "helminth": null,
-   "claimed": "56/60, 0 Forma",
-   "source": "Quick Build ladder step, Dec 2026",
-   "status": "Not yet team-reviewed",
-   "ladder": 0,
-   "forma": {
-    "total": 0,
-    "regular": 0,
-    "umbra": 0,
-    "stance": 0,
-    "remaining": 4,
-    "capacity": 60,
-    "steps": [],
-    "plan": [
-     {
-      "key": "exilus",
-      "mod": "",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s0",
-      "mod": "Viral Quills",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s1",
-      "mod": "Panzer Devolution",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s2",
-      "mod": "Fetch",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s3",
-      "mod": "Link Vitality",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s4",
-      "mod": "Link Fiber",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s5",
-      "mod": "Tenacious Bond",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s6",
-      "mod": "",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s7",
-      "mod": "",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s8",
-      "mod": "Duplex Bond",
-      "pol": "V",
-      "forma": false,
-      "rel": "match"
-     },
-     {
-      "key": "s9",
-      "mod": "Synth Deconstruct",
-      "pol": "V",
-      "forma": false,
       "rel": "match"
      }
     ]
@@ -133950,9 +134440,9 @@
    }
   },
   {
-   "id": "qb-2026-12-24-venari-god",
+   "id": "qb-2026-12-24-venari-forma-0",
    "date": "2026-12-24",
-   "title": "Venari God Build",
+   "title": "Venari 0 Forma Build",
    "activity": "Steel Path",
    "kind": "companion",
    "item": "Venari",
@@ -133962,153 +134452,6 @@
     "Fetch",
     "Link Vitality",
     "Link Fiber",
-    "Medi-Pet Kit",
-    "Tenacious Bond",
-    "Loyal Companion",
-    "Primed Pack Leader",
-    "Synth Deconstruct",
-    "Contagious Bond"
-   ],
-   "arcanes": [],
-   "helminth": null,
-   "claimed": "60/60, 5 Forma",
-   "source": "Quick Build ladder step, Dec 2026",
-   "status": "Not yet team-reviewed",
-   "ladder": 5,
-   "forma": {
-    "total": 5,
-    "regular": 5,
-    "umbra": 0,
-    "stance": 0,
-    "remaining": 0,
-    "capacity": 60,
-    "steps": [
-     {
-      "key": "s1",
-      "mod": "Link Vitality",
-      "pol": "D",
-      "umbra": false
-     },
-     {
-      "key": "s2",
-      "mod": "Link Fiber",
-      "pol": "D",
-      "umbra": false
-     },
-     {
-      "key": "s3",
-      "mod": "Medi-Pet Kit",
-      "pol": "D",
-      "umbra": false
-     },
-     {
-      "key": "s6",
-      "mod": "Primed Pack Leader",
-      "pol": "V",
-      "umbra": false
-     },
-     {
-      "key": "s7",
-      "mod": "Synth Deconstruct",
-      "pol": "V",
-      "umbra": false
-     }
-    ],
-    "plan": [
-     {
-      "key": "exilus",
-      "mod": "",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s0",
-      "mod": "Fetch",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s1",
-      "mod": "Link Vitality",
-      "pol": "D",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s2",
-      "mod": "Link Fiber",
-      "pol": "D",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s3",
-      "mod": "Medi-Pet Kit",
-      "pol": "D",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s4",
-      "mod": "Tenacious Bond",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s5",
-      "mod": "Loyal Companion",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s6",
-      "mod": "Primed Pack Leader",
-      "pol": "V",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s7",
-      "mod": "Synth Deconstruct",
-      "pol": "V",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s8",
-      "mod": "Contagious Bond",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s9",
-      "mod": "",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     }
-    ]
-   }
-  },
-  {
-   "id": "qb-2026-12-24-venari-forma-4",
-   "date": "2026-12-24",
-   "title": "Venari 4 Forma Build",
-   "activity": "Steel Path",
-   "kind": "companion",
-   "item": "Venari",
-   "top": null,
-   "exilus": "",
-   "mods": [
-    "Fetch",
-    "Link Vitality",
-    "Link Fiber",
-    "Medi-Pet Kit",
     "Tenacious Bond",
     "Loyal Companion",
     "Primed Pack Leader",
@@ -134116,43 +134459,18 @@
    ],
    "arcanes": [],
    "helminth": null,
-   "claimed": "55/60, 4 Forma",
+   "claimed": "53/60, 0 Forma",
    "source": "Quick Build ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
-   "ladder": 4,
+   "ladder": 0,
    "forma": {
-    "total": 4,
-    "regular": 4,
+    "total": 0,
+    "regular": 0,
     "umbra": 0,
     "stance": 0,
-    "remaining": 5,
+    "remaining": 7,
     "capacity": 60,
-    "steps": [
-     {
-      "key": "s1",
-      "mod": "Link Vitality",
-      "pol": "D",
-      "umbra": false
-     },
-     {
-      "key": "s2",
-      "mod": "Link Fiber",
-      "pol": "D",
-      "umbra": false
-     },
-     {
-      "key": "s3",
-      "mod": "Medi-Pet Kit",
-      "pol": "D",
-      "umbra": false
-     },
-     {
-      "key": "s6",
-      "mod": "Primed Pack Leader",
-      "pol": "V",
-      "umbra": false
-     }
-    ],
+    "steps": [],
     "plan": [
      {
       "key": "exilus",
@@ -134164,30 +134482,30 @@
      {
       "key": "s0",
       "mod": "Fetch",
+      "pol": "Y",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Link Vitality",
       "pol": "",
       "forma": false,
       "rel": "none"
      },
      {
-      "key": "s1",
-      "mod": "Link Vitality",
-      "pol": "D",
-      "forma": true,
-      "rel": "match"
-     },
-     {
       "key": "s2",
       "mod": "Link Fiber",
       "pol": "D",
-      "forma": true,
+      "forma": false,
       "rel": "match"
      },
      {
       "key": "s3",
-      "mod": "Medi-Pet Kit",
-      "pol": "D",
-      "forma": true,
-      "rel": "match"
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
      },
      {
       "key": "s4",
@@ -134207,7 +134525,7 @@
       "key": "s6",
       "mod": "Primed Pack Leader",
       "pol": "V",
-      "forma": true,
+      "forma": false,
       "rel": "match"
      },
      {
@@ -134227,7 +134545,7 @@
      {
       "key": "s9",
       "mod": "",
-      "pol": "",
+      "pol": "-",
       "forma": false,
       "rel": "none"
      }
@@ -134235,9 +134553,9 @@
    }
   },
   {
-   "id": "qb-2026-12-24-venari-forma-3",
+   "id": "qb-2026-12-24-venari-budget",
    "date": "2026-12-24",
-   "title": "Venari 3 Forma Build",
+   "title": "Venari Budget Build",
    "activity": "Steel Path",
    "kind": "companion",
    "item": "Venari",
@@ -134255,34 +134573,22 @@
    ],
    "arcanes": [],
    "helminth": null,
-   "claimed": "59/60, 3 Forma",
+   "claimed": "56/60, 1 Forma",
    "source": "Quick Build ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
-   "ladder": 3,
+   "ladder": 1,
    "forma": {
-    "total": 3,
-    "regular": 3,
+    "total": 1,
+    "regular": 1,
     "umbra": 0,
     "stance": 0,
-    "remaining": 1,
+    "remaining": 4,
     "capacity": 60,
     "steps": [
-     {
-      "key": "s1",
-      "mod": "Link Vitality",
-      "pol": "D",
-      "umbra": false
-     },
      {
       "key": "s2",
       "mod": "Link Fiber",
       "pol": "D",
-      "umbra": false
-     },
-     {
-      "key": "s6",
-      "mod": "Primed Pack Leader",
-      "pol": "V",
       "umbra": false
      }
     ],
@@ -134297,15 +134603,15 @@
      {
       "key": "s0",
       "mod": "Fetch",
-      "pol": "",
+      "pol": "Y",
       "forma": false,
-      "rel": "none"
+      "rel": "match"
      },
      {
       "key": "s1",
       "mod": "Link Vitality",
       "pol": "D",
-      "forma": true,
+      "forma": false,
       "rel": "match"
      },
      {
@@ -134340,7 +134646,7 @@
       "key": "s6",
       "mod": "Primed Pack Leader",
       "pol": "V",
-      "forma": true,
+      "forma": false,
       "rel": "match"
      },
      {
@@ -134380,14 +134686,16 @@
     "Fetch",
     "Link Vitality",
     "Link Fiber",
+    "Medi-Pet Kit",
     "Tenacious Bond",
     "Loyal Companion",
     "Primed Pack Leader",
-    "Synth Deconstruct"
+    "Synth Fiber",
+    "Contagious Bond"
    ],
    "arcanes": [],
    "helminth": null,
-   "claimed": "56/60, 2 Forma",
+   "claimed": "59/60, 2 Forma",
    "source": "Quick Build ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
    "ladder": 2,
@@ -134396,7 +134704,7 @@
     "regular": 2,
     "umbra": 0,
     "stance": 0,
-    "remaining": 4,
+    "remaining": 1,
     "capacity": 60,
     "steps": [
      {
@@ -134406,8 +134714,8 @@
       "umbra": false
      },
      {
-      "key": "s6",
-      "mod": "Primed Pack Leader",
+      "key": "s8",
+      "mod": "Contagious Bond",
       "pol": "V",
       "umbra": false
      }
@@ -134423,16 +134731,16 @@
      {
       "key": "s0",
       "mod": "Fetch",
-      "pol": "",
+      "pol": "Y",
       "forma": false,
-      "rel": "none"
+      "rel": "match"
      },
      {
       "key": "s1",
       "mod": "Link Vitality",
-      "pol": "",
+      "pol": "D",
       "forma": false,
-      "rel": "none"
+      "rel": "match"
      },
      {
       "key": "s2",
@@ -134443,7 +134751,7 @@
      },
      {
       "key": "s3",
-      "mod": "",
+      "mod": "Medi-Pet Kit",
       "pol": "",
       "forma": false,
       "rel": "none"
@@ -134466,252 +134774,156 @@
       "key": "s6",
       "mod": "Primed Pack Leader",
       "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s7",
+      "mod": "Synth Fiber",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s8",
+      "mod": "Contagious Bond",
+      "pol": "V",
       "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s9",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   }
+  },
+  {
+   "id": "qb-2026-12-24-venari-god",
+   "date": "2026-12-24",
+   "title": "Venari God Build",
+   "activity": "Steel Path",
+   "kind": "companion",
+   "item": "Venari",
+   "top": null,
+   "exilus": "",
+   "mods": [
+    "Fetch",
+    "Link Vitality",
+    "Link Fiber",
+    "Medi-Pet Kit",
+    "Tenacious Bond",
+    "Loyal Companion",
+    "Primed Pack Leader",
+    "Synth Deconstruct",
+    "Contagious Bond"
+   ],
+   "arcanes": [],
+   "helminth": null,
+   "claimed": "57/60, 3 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 3,
+   "forma": {
+    "total": 3,
+    "regular": 3,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 3,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s2",
+      "mod": "Link Fiber",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s7",
+      "mod": "Synth Deconstruct",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s8",
+      "mod": "Contagious Bond",
+      "pol": "V",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Fetch",
+      "pol": "Y",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Link Vitality",
+      "pol": "D",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Link Fiber",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Medi-Pet Kit",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Tenacious Bond",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Loyal Companion",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Primed Pack Leader",
+      "pol": "V",
+      "forma": false,
       "rel": "match"
      },
      {
       "key": "s7",
       "mod": "Synth Deconstruct",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s8",
-      "mod": "",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s9",
-      "mod": "",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     }
-    ]
-   }
-  },
-  {
-   "id": "qb-2026-12-24-venari-budget",
-   "date": "2026-12-24",
-   "title": "Venari Budget Build",
-   "activity": "Steel Path",
-   "kind": "companion",
-   "item": "Venari",
-   "top": null,
-   "exilus": "",
-   "mods": [
-    "Fetch",
-    "Link Vitality",
-    "Link Fiber",
-    "Tenacious Bond",
-    "Loyal Companion",
-    "Primed Pack Leader"
-   ],
-   "arcanes": [],
-   "helminth": null,
-   "claimed": "54/60, 1 Forma",
-   "source": "Quick Build ladder step, Dec 2026",
-   "status": "Not yet team-reviewed",
-   "ladder": 1,
-   "forma": {
-    "total": 1,
-    "regular": 1,
-    "umbra": 0,
-    "stance": 0,
-    "remaining": 6,
-    "capacity": 60,
-    "steps": [
-     {
-      "key": "s2",
-      "mod": "Link Fiber",
-      "pol": "D",
-      "umbra": false
-     }
-    ],
-    "plan": [
-     {
-      "key": "exilus",
-      "mod": "",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s0",
-      "mod": "Fetch",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s1",
-      "mod": "Link Vitality",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s2",
-      "mod": "Link Fiber",
-      "pol": "D",
+      "pol": "V",
       "forma": true,
       "rel": "match"
      },
      {
-      "key": "s3",
-      "mod": "",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s4",
-      "mod": "Tenacious Bond",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s5",
-      "mod": "Loyal Companion",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s6",
-      "mod": "Primed Pack Leader",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s7",
-      "mod": "",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
       "key": "s8",
-      "mod": "",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s9",
-      "mod": "",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     }
-    ]
-   }
-  },
-  {
-   "id": "qb-2026-12-24-venari-forma-0",
-   "date": "2026-12-24",
-   "title": "Venari 0 Forma Build",
-   "activity": "Steel Path",
-   "kind": "companion",
-   "item": "Venari",
-   "top": null,
-   "exilus": "",
-   "mods": [
-    "Fetch",
-    "Link Vitality",
-    "Link Fiber",
-    "Tenacious Bond",
-    "Primed Pack Leader"
-   ],
-   "arcanes": [],
-   "helminth": null,
-   "claimed": "54/60, 0 Forma",
-   "source": "Quick Build ladder step, Dec 2026",
-   "status": "Not yet team-reviewed",
-   "ladder": 0,
-   "forma": {
-    "total": 0,
-    "regular": 0,
-    "umbra": 0,
-    "stance": 0,
-    "remaining": 6,
-    "capacity": 60,
-    "steps": [],
-    "plan": [
-     {
-      "key": "exilus",
-      "mod": "",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s0",
-      "mod": "Fetch",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s1",
-      "mod": "Link Vitality",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s2",
-      "mod": "Link Fiber",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s3",
-      "mod": "",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s4",
-      "mod": "Tenacious Bond",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s5",
-      "mod": "",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s6",
-      "mod": "Primed Pack Leader",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s7",
-      "mod": "",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s8",
-      "mod": "",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
+      "mod": "Contagious Bond",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
      },
      {
       "key": "s9",
@@ -134830,9 +135042,9 @@
    }
   },
   {
-   "id": "qb-2026-12-24-venari-prime-god",
+   "id": "qb-2026-12-24-venari-prime-forma-0",
    "date": "2026-12-24",
-   "title": "Venari Prime God Build",
+   "title": "Venari Prime 0 Forma Build",
    "activity": "Steel Path",
    "kind": "companion",
    "item": "Venari Prime",
@@ -134842,153 +135054,6 @@
     "Fetch",
     "Link Vitality",
     "Link Fiber",
-    "Medi-Pet Kit",
-    "Tenacious Bond",
-    "Loyal Companion",
-    "Primed Pack Leader",
-    "Synth Deconstruct",
-    "Contagious Bond"
-   ],
-   "arcanes": [],
-   "helminth": null,
-   "claimed": "60/60, 5 Forma",
-   "source": "Quick Build ladder step, Dec 2026",
-   "status": "Not yet team-reviewed",
-   "ladder": 5,
-   "forma": {
-    "total": 5,
-    "regular": 5,
-    "umbra": 0,
-    "stance": 0,
-    "remaining": 0,
-    "capacity": 60,
-    "steps": [
-     {
-      "key": "s1",
-      "mod": "Link Vitality",
-      "pol": "D",
-      "umbra": false
-     },
-     {
-      "key": "s2",
-      "mod": "Link Fiber",
-      "pol": "D",
-      "umbra": false
-     },
-     {
-      "key": "s3",
-      "mod": "Medi-Pet Kit",
-      "pol": "D",
-      "umbra": false
-     },
-     {
-      "key": "s6",
-      "mod": "Primed Pack Leader",
-      "pol": "V",
-      "umbra": false
-     },
-     {
-      "key": "s7",
-      "mod": "Synth Deconstruct",
-      "pol": "V",
-      "umbra": false
-     }
-    ],
-    "plan": [
-     {
-      "key": "exilus",
-      "mod": "",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s0",
-      "mod": "Fetch",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s1",
-      "mod": "Link Vitality",
-      "pol": "D",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s2",
-      "mod": "Link Fiber",
-      "pol": "D",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s3",
-      "mod": "Medi-Pet Kit",
-      "pol": "D",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s4",
-      "mod": "Tenacious Bond",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s5",
-      "mod": "Loyal Companion",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s6",
-      "mod": "Primed Pack Leader",
-      "pol": "V",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s7",
-      "mod": "Synth Deconstruct",
-      "pol": "V",
-      "forma": true,
-      "rel": "match"
-     },
-     {
-      "key": "s8",
-      "mod": "Contagious Bond",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s9",
-      "mod": "",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     }
-    ]
-   }
-  },
-  {
-   "id": "qb-2026-12-24-venari-prime-forma-4",
-   "date": "2026-12-24",
-   "title": "Venari Prime 4 Forma Build",
-   "activity": "Steel Path",
-   "kind": "companion",
-   "item": "Venari Prime",
-   "top": null,
-   "exilus": "",
-   "mods": [
-    "Fetch",
-    "Link Vitality",
-    "Link Fiber",
-    "Medi-Pet Kit",
     "Tenacious Bond",
     "Loyal Companion",
     "Primed Pack Leader",
@@ -134996,43 +135061,18 @@
    ],
    "arcanes": [],
    "helminth": null,
-   "claimed": "55/60, 4 Forma",
+   "claimed": "53/60, 0 Forma",
    "source": "Quick Build ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
-   "ladder": 4,
+   "ladder": 0,
    "forma": {
-    "total": 4,
-    "regular": 4,
+    "total": 0,
+    "regular": 0,
     "umbra": 0,
     "stance": 0,
-    "remaining": 5,
+    "remaining": 7,
     "capacity": 60,
-    "steps": [
-     {
-      "key": "s1",
-      "mod": "Link Vitality",
-      "pol": "D",
-      "umbra": false
-     },
-     {
-      "key": "s2",
-      "mod": "Link Fiber",
-      "pol": "D",
-      "umbra": false
-     },
-     {
-      "key": "s3",
-      "mod": "Medi-Pet Kit",
-      "pol": "D",
-      "umbra": false
-     },
-     {
-      "key": "s6",
-      "mod": "Primed Pack Leader",
-      "pol": "V",
-      "umbra": false
-     }
-    ],
+    "steps": [],
     "plan": [
      {
       "key": "exilus",
@@ -135044,30 +135084,30 @@
      {
       "key": "s0",
       "mod": "Fetch",
+      "pol": "Y",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Link Vitality",
       "pol": "",
       "forma": false,
       "rel": "none"
      },
      {
-      "key": "s1",
-      "mod": "Link Vitality",
-      "pol": "D",
-      "forma": true,
-      "rel": "match"
-     },
-     {
       "key": "s2",
       "mod": "Link Fiber",
       "pol": "D",
-      "forma": true,
+      "forma": false,
       "rel": "match"
      },
      {
       "key": "s3",
-      "mod": "Medi-Pet Kit",
-      "pol": "D",
-      "forma": true,
-      "rel": "match"
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
      },
      {
       "key": "s4",
@@ -135087,7 +135127,7 @@
       "key": "s6",
       "mod": "Primed Pack Leader",
       "pol": "V",
-      "forma": true,
+      "forma": false,
       "rel": "match"
      },
      {
@@ -135107,7 +135147,7 @@
      {
       "key": "s9",
       "mod": "",
-      "pol": "",
+      "pol": "-",
       "forma": false,
       "rel": "none"
      }
@@ -135115,9 +135155,9 @@
    }
   },
   {
-   "id": "qb-2026-12-24-venari-prime-forma-3",
+   "id": "qb-2026-12-24-venari-prime-budget",
    "date": "2026-12-24",
-   "title": "Venari Prime 3 Forma Build",
+   "title": "Venari Prime Budget Build",
    "activity": "Steel Path",
    "kind": "companion",
    "item": "Venari Prime",
@@ -135135,34 +135175,22 @@
    ],
    "arcanes": [],
    "helminth": null,
-   "claimed": "59/60, 3 Forma",
+   "claimed": "56/60, 1 Forma",
    "source": "Quick Build ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
-   "ladder": 3,
+   "ladder": 1,
    "forma": {
-    "total": 3,
-    "regular": 3,
+    "total": 1,
+    "regular": 1,
     "umbra": 0,
     "stance": 0,
-    "remaining": 1,
+    "remaining": 4,
     "capacity": 60,
     "steps": [
-     {
-      "key": "s1",
-      "mod": "Link Vitality",
-      "pol": "D",
-      "umbra": false
-     },
      {
       "key": "s2",
       "mod": "Link Fiber",
       "pol": "D",
-      "umbra": false
-     },
-     {
-      "key": "s6",
-      "mod": "Primed Pack Leader",
-      "pol": "V",
       "umbra": false
      }
     ],
@@ -135177,15 +135205,15 @@
      {
       "key": "s0",
       "mod": "Fetch",
-      "pol": "",
+      "pol": "Y",
       "forma": false,
-      "rel": "none"
+      "rel": "match"
      },
      {
       "key": "s1",
       "mod": "Link Vitality",
       "pol": "D",
-      "forma": true,
+      "forma": false,
       "rel": "match"
      },
      {
@@ -135220,7 +135248,7 @@
       "key": "s6",
       "mod": "Primed Pack Leader",
       "pol": "V",
-      "forma": true,
+      "forma": false,
       "rel": "match"
      },
      {
@@ -135260,14 +135288,16 @@
     "Fetch",
     "Link Vitality",
     "Link Fiber",
+    "Medi-Pet Kit",
     "Tenacious Bond",
     "Loyal Companion",
     "Primed Pack Leader",
-    "Synth Deconstruct"
+    "Synth Fiber",
+    "Contagious Bond"
    ],
    "arcanes": [],
    "helminth": null,
-   "claimed": "56/60, 2 Forma",
+   "claimed": "59/60, 2 Forma",
    "source": "Quick Build ladder step, Dec 2026",
    "status": "Not yet team-reviewed",
    "ladder": 2,
@@ -135276,7 +135306,7 @@
     "regular": 2,
     "umbra": 0,
     "stance": 0,
-    "remaining": 4,
+    "remaining": 1,
     "capacity": 60,
     "steps": [
      {
@@ -135286,8 +135316,8 @@
       "umbra": false
      },
      {
-      "key": "s6",
-      "mod": "Primed Pack Leader",
+      "key": "s8",
+      "mod": "Contagious Bond",
       "pol": "V",
       "umbra": false
      }
@@ -135303,16 +135333,16 @@
      {
       "key": "s0",
       "mod": "Fetch",
-      "pol": "",
+      "pol": "Y",
       "forma": false,
-      "rel": "none"
+      "rel": "match"
      },
      {
       "key": "s1",
       "mod": "Link Vitality",
-      "pol": "",
+      "pol": "D",
       "forma": false,
-      "rel": "none"
+      "rel": "match"
      },
      {
       "key": "s2",
@@ -135323,7 +135353,7 @@
      },
      {
       "key": "s3",
-      "mod": "",
+      "mod": "Medi-Pet Kit",
       "pol": "",
       "forma": false,
       "rel": "none"
@@ -135346,252 +135376,156 @@
       "key": "s6",
       "mod": "Primed Pack Leader",
       "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s7",
+      "mod": "Synth Fiber",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s8",
+      "mod": "Contagious Bond",
+      "pol": "V",
       "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s9",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   }
+  },
+  {
+   "id": "qb-2026-12-24-venari-prime-god",
+   "date": "2026-12-24",
+   "title": "Venari Prime God Build",
+   "activity": "Steel Path",
+   "kind": "companion",
+   "item": "Venari Prime",
+   "top": null,
+   "exilus": "",
+   "mods": [
+    "Fetch",
+    "Link Vitality",
+    "Link Fiber",
+    "Medi-Pet Kit",
+    "Tenacious Bond",
+    "Loyal Companion",
+    "Primed Pack Leader",
+    "Synth Deconstruct",
+    "Contagious Bond"
+   ],
+   "arcanes": [],
+   "helminth": null,
+   "claimed": "57/60, 3 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 3,
+   "forma": {
+    "total": 3,
+    "regular": 3,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 3,
+    "capacity": 60,
+    "steps": [
+     {
+      "key": "s2",
+      "mod": "Link Fiber",
+      "pol": "D",
+      "umbra": false
+     },
+     {
+      "key": "s7",
+      "mod": "Synth Deconstruct",
+      "pol": "V",
+      "umbra": false
+     },
+     {
+      "key": "s8",
+      "mod": "Contagious Bond",
+      "pol": "V",
+      "umbra": false
+     }
+    ],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Fetch",
+      "pol": "Y",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Link Vitality",
+      "pol": "D",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Link Fiber",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Medi-Pet Kit",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Tenacious Bond",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Loyal Companion",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Primed Pack Leader",
+      "pol": "V",
+      "forma": false,
       "rel": "match"
      },
      {
       "key": "s7",
       "mod": "Synth Deconstruct",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s8",
-      "mod": "",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s9",
-      "mod": "",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     }
-    ]
-   }
-  },
-  {
-   "id": "qb-2026-12-24-venari-prime-budget",
-   "date": "2026-12-24",
-   "title": "Venari Prime Budget Build",
-   "activity": "Steel Path",
-   "kind": "companion",
-   "item": "Venari Prime",
-   "top": null,
-   "exilus": "",
-   "mods": [
-    "Fetch",
-    "Link Vitality",
-    "Link Fiber",
-    "Tenacious Bond",
-    "Loyal Companion",
-    "Primed Pack Leader"
-   ],
-   "arcanes": [],
-   "helminth": null,
-   "claimed": "54/60, 1 Forma",
-   "source": "Quick Build ladder step, Dec 2026",
-   "status": "Not yet team-reviewed",
-   "ladder": 1,
-   "forma": {
-    "total": 1,
-    "regular": 1,
-    "umbra": 0,
-    "stance": 0,
-    "remaining": 6,
-    "capacity": 60,
-    "steps": [
-     {
-      "key": "s2",
-      "mod": "Link Fiber",
-      "pol": "D",
-      "umbra": false
-     }
-    ],
-    "plan": [
-     {
-      "key": "exilus",
-      "mod": "",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s0",
-      "mod": "Fetch",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s1",
-      "mod": "Link Vitality",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s2",
-      "mod": "Link Fiber",
-      "pol": "D",
+      "pol": "V",
       "forma": true,
       "rel": "match"
      },
      {
-      "key": "s3",
-      "mod": "",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s4",
-      "mod": "Tenacious Bond",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s5",
-      "mod": "Loyal Companion",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s6",
-      "mod": "Primed Pack Leader",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s7",
-      "mod": "",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
       "key": "s8",
-      "mod": "",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s9",
-      "mod": "",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     }
-    ]
-   }
-  },
-  {
-   "id": "qb-2026-12-24-venari-prime-forma-0",
-   "date": "2026-12-24",
-   "title": "Venari Prime 0 Forma Build",
-   "activity": "Steel Path",
-   "kind": "companion",
-   "item": "Venari Prime",
-   "top": null,
-   "exilus": "",
-   "mods": [
-    "Fetch",
-    "Link Vitality",
-    "Link Fiber",
-    "Tenacious Bond",
-    "Primed Pack Leader"
-   ],
-   "arcanes": [],
-   "helminth": null,
-   "claimed": "54/60, 0 Forma",
-   "source": "Quick Build ladder step, Dec 2026",
-   "status": "Not yet team-reviewed",
-   "ladder": 0,
-   "forma": {
-    "total": 0,
-    "regular": 0,
-    "umbra": 0,
-    "stance": 0,
-    "remaining": 6,
-    "capacity": 60,
-    "steps": [],
-    "plan": [
-     {
-      "key": "exilus",
-      "mod": "",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s0",
-      "mod": "Fetch",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s1",
-      "mod": "Link Vitality",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s2",
-      "mod": "Link Fiber",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s3",
-      "mod": "",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s4",
-      "mod": "Tenacious Bond",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s5",
-      "mod": "",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s6",
-      "mod": "Primed Pack Leader",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s7",
-      "mod": "",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
-     },
-     {
-      "key": "s8",
-      "mod": "",
-      "pol": "",
-      "forma": false,
-      "rel": "none"
+      "mod": "Contagious Bond",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
      },
      {
       "key": "s9",
