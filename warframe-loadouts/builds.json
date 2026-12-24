@@ -141134,6 +141134,509 @@
     "Void Armageddon",
     "Mirror Defense"
    ]
+  },
+  {
+   "id": "qb-2026-12-23-rain-and-shine-forma-0",
+   "date": "2026-12-23",
+   "title": "Rain & Shine 0 Forma Build",
+   "activity": "Steel Path",
+   "kind": "melee",
+   "item": "Rain & Shine",
+   "top": "Seismic Palm",
+   "exilus": "Dreamer's Wrath",
+   "mods": [
+    "Condition Overload",
+    "Blood Rush",
+    "Weeping Wounds",
+    "Galvanized Steel",
+    "North Wind",
+    "Magnetic Rush"
+   ],
+   "arcanes": [
+    "Melee Influence"
+   ],
+   "helminth": null,
+   "claimed": "70/70, 0 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 0,
+   "forma": {
+    "total": 0,
+    "regular": 0,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 0,
+    "capacity": 70,
+    "steps": [],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Dreamer's Wrath",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Condition Overload",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Blood Rush",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "Weeping Wounds",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Galvanized Steel",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "North Wind",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Magnetic Rush",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate"
+   ]
+  },
+  {
+   "id": "qb-2026-12-23-rain-and-shine-budget",
+   "date": "2026-12-23",
+   "title": "Rain & Shine Budget Build",
+   "activity": "Steel Path",
+   "kind": "melee",
+   "item": "Rain & Shine",
+   "top": "Seismic Palm",
+   "exilus": "Dreamer's Wrath",
+   "mods": [
+    "Condition Overload",
+    "Blood Rush",
+    "Weeping Wounds",
+    "Galvanized Steel",
+    "Voltaic Strike",
+    "Magnetic Rush",
+    "Berserker Fury"
+   ],
+   "arcanes": [
+    "Melee Influence"
+   ],
+   "helminth": null,
+   "claimed": "68/70, 1 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 1,
+   "forma": {
+    "total": 1,
+    "regular": 1,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 2,
+    "capacity": 70,
+    "steps": [],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Dreamer's Wrath",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Condition Overload",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Blood Rush",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Weeping Wounds",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Galvanized Steel",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Voltaic Strike",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Magnetic Rush",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Berserker Fury",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate"
+   ]
+  },
+  {
+   "id": "qb-2026-12-23-rain-and-shine-forma-2",
+   "date": "2026-12-23",
+   "title": "Rain & Shine 2 Forma Build",
+   "activity": "Steel Path",
+   "kind": "melee",
+   "item": "Rain & Shine",
+   "top": "Seismic Palm",
+   "exilus": "Dreamer's Wrath",
+   "mods": [
+    "Condition Overload",
+    "Blood Rush",
+    "Weeping Wounds",
+    "Galvanized Steel",
+    "Primed Fever Strike",
+    "Magnetic Rush",
+    "Berserker Fury"
+   ],
+   "arcanes": [
+    "Melee Influence"
+   ],
+   "helminth": null,
+   "claimed": "69/70, 2 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 2,
+   "forma": {
+    "total": 2,
+    "regular": 2,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 1,
+    "capacity": 70,
+    "steps": [],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Dreamer's Wrath",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Condition Overload",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Blood Rush",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Weeping Wounds",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Galvanized Steel",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Fever Strike",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Magnetic Rush",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Berserker Fury",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate"
+   ]
+  },
+  {
+   "id": "qb-2026-12-23-rain-and-shine-forma-3",
+   "date": "2026-12-23",
+   "title": "Rain & Shine 3 Forma Build",
+   "activity": "Steel Path",
+   "kind": "melee",
+   "item": "Rain & Shine",
+   "top": "Seismic Palm",
+   "exilus": "Dreamer's Wrath",
+   "mods": [
+    "Condition Overload",
+    "Blood Rush",
+    "Weeping Wounds",
+    "Galvanized Steel",
+    "Organ Shatter",
+    "Primed Heavy Trauma",
+    "Magnetic Rush",
+    "Berserker Fury"
+   ],
+   "arcanes": [
+    "Melee Influence"
+   ],
+   "helminth": null,
+   "claimed": "70/70, 3 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 3,
+   "forma": {
+    "total": 3,
+    "regular": 3,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 0,
+    "capacity": 70,
+    "steps": [],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Dreamer's Wrath",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Condition Overload",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Blood Rush",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Weeping Wounds",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Galvanized Steel",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Organ Shatter",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Primed Heavy Trauma",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s6",
+      "mod": "Magnetic Rush",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "Berserker Fury",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate"
+   ]
+  },
+  {
+   "id": "qb-2026-12-23-rain-and-shine-god",
+   "date": "2026-12-23",
+   "title": "Rain & Shine God Build",
+   "activity": "Steel Path",
+   "kind": "melee",
+   "item": "Rain & Shine",
+   "top": "Seismic Palm",
+   "exilus": "Dreamer's Wrath",
+   "mods": [
+    "Condition Overload",
+    "Blood Rush",
+    "Weeping Wounds",
+    "Galvanized Steel",
+    "Primed Fever Strike",
+    "Primed Heavy Trauma",
+    "Magnetic Rush",
+    "Berserker Fury"
+   ],
+   "arcanes": [
+    "Melee Influence"
+   ],
+   "helminth": null,
+   "claimed": "69/70, 4 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 4,
+   "forma": {
+    "total": 4,
+    "regular": 4,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 1,
+    "capacity": 70,
+    "steps": [],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Dreamer's Wrath",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Condition Overload",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Blood Rush",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Weeping Wounds",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Galvanized Steel",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Fever Strike",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Primed Heavy Trauma",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s6",
+      "mod": "Magnetic Rush",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "Berserker Fury",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate"
+   ]
   }
  ]
 }
