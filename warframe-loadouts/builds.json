@@ -141637,6 +141637,1970 @@
     "Survival",
     "Exterminate"
    ]
+  },
+  {
+   "id": "qb-2026-12-23-vondar-forma-0",
+   "date": "2026-12-23",
+   "title": "Vondar 0 Forma Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Vondar",
+   "top": null,
+   "exilus": "Vigilante Supplies",
+   "mods": [
+    "Galvanized Hell",
+    "Critical Deceleration",
+    "Toxic Barrage",
+    "Blaze",
+    "Shotgun Barrage"
+   ],
+   "arcanes": [
+    "Primary Merciless"
+   ],
+   "helminth": null,
+   "claimed": "59/60, 0 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 0,
+   "forma": {
+    "total": 0,
+    "regular": 0,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 1,
+    "capacity": 60,
+    "steps": [],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Vigilante Supplies",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Galvanized Hell",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s1",
+      "mod": "Critical Deceleration",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "Toxic Barrage",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Blaze",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Shotgun Barrage",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate"
+   ]
+  },
+  {
+   "id": "qb-2026-12-23-vondar-budget",
+   "date": "2026-12-23",
+   "title": "Vondar Budget Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Vondar",
+   "top": null,
+   "exilus": "Vigilante Supplies",
+   "mods": [
+    "Galvanized Hell",
+    "Ravage",
+    "Critical Deceleration",
+    "Primed Chilling Grasp",
+    "Shotgun Barrage"
+   ],
+   "arcanes": [
+    "Primary Merciless"
+   ],
+   "helminth": null,
+   "claimed": "60/60, 1 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 1,
+   "forma": {
+    "total": 1,
+    "regular": 1,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 0,
+    "capacity": 60,
+    "steps": [],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Vigilante Supplies",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Galvanized Hell",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Ravage",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "Critical Deceleration",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Chilling Grasp",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Shotgun Barrage",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate"
+   ]
+  },
+  {
+   "id": "qb-2026-12-23-vondar-forma-2",
+   "date": "2026-12-23",
+   "title": "Vondar 2 Forma Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Vondar",
+   "top": null,
+   "exilus": "Vigilante Supplies",
+   "mods": [
+    "Galvanized Hell",
+    "Primed Ravage",
+    "Critical Deceleration",
+    "Primed Chilling Grasp",
+    "Shotgun Barrage"
+   ],
+   "arcanes": [
+    "Primary Merciless"
+   ],
+   "helminth": null,
+   "claimed": "57/60, 2 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 2,
+   "forma": {
+    "total": 2,
+    "regular": 2,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 3,
+    "capacity": 60,
+    "steps": [],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Vigilante Supplies",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Galvanized Hell",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Primed Ravage",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "Critical Deceleration",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Chilling Grasp",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Shotgun Barrage",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate"
+   ]
+  },
+  {
+   "id": "qb-2026-12-23-vondar-forma-3",
+   "date": "2026-12-23",
+   "title": "Vondar 3 Forma Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Vondar",
+   "top": null,
+   "exilus": "Vigilante Supplies",
+   "mods": [
+    "Galvanized Hell",
+    "Primed Ravage",
+    "Critical Deceleration",
+    "Primed Chilling Grasp",
+    "Blaze",
+    "Shotgun Barrage"
+   ],
+   "arcanes": [
+    "Primary Merciless"
+   ],
+   "helminth": null,
+   "claimed": "59/60, 3 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 3,
+   "forma": {
+    "total": 3,
+    "regular": 3,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 1,
+    "capacity": 60,
+    "steps": [],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Vigilante Supplies",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Galvanized Hell",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Primed Ravage",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Critical Deceleration",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Chilling Grasp",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Blaze",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Shotgun Barrage",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate"
+   ]
+  },
+  {
+   "id": "qb-2026-12-23-vondar-forma-4",
+   "date": "2026-12-23",
+   "title": "Vondar 4 Forma Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Vondar",
+   "top": null,
+   "exilus": "Vigilante Supplies",
+   "mods": [
+    "Galvanized Hell",
+    "Primed Ravage",
+    "Critical Deceleration",
+    "Primed Chilling Grasp",
+    "Primed Charged Shell",
+    "Shotgun Barrage"
+   ],
+   "arcanes": [
+    "Primary Merciless"
+   ],
+   "helminth": null,
+   "claimed": "58/60, 4 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 4,
+   "forma": {
+    "total": 4,
+    "regular": 4,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 2,
+    "capacity": 60,
+    "steps": [],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Vigilante Supplies",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Galvanized Hell",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Primed Ravage",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Critical Deceleration",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Chilling Grasp",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Charged Shell",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Shotgun Barrage",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate"
+   ]
+  },
+  {
+   "id": "qb-2026-12-23-vondar-forma-5",
+   "date": "2026-12-23",
+   "title": "Vondar 5 Forma Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Vondar",
+   "top": null,
+   "exilus": "Vigilante Supplies",
+   "mods": [
+    "Galvanized Hell",
+    "Primed Ravage",
+    "Critical Deceleration",
+    "Primed Chilling Grasp",
+    "Blaze",
+    "Shotgun Barrage",
+    "Frail Momentum"
+   ],
+   "arcanes": [
+    "Primary Merciless"
+   ],
+   "helminth": null,
+   "claimed": "60/60, 5 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 5,
+   "forma": {
+    "total": 5,
+    "regular": 5,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 0,
+    "capacity": 60,
+    "steps": [],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Vigilante Supplies",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Galvanized Hell",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Primed Ravage",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Critical Deceleration",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Chilling Grasp",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Blaze",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Shotgun Barrage",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Frail Momentum",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate"
+   ]
+  },
+  {
+   "id": "qb-2026-12-23-vondar-forma-6",
+   "date": "2026-12-23",
+   "title": "Vondar 6 Forma Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Vondar",
+   "top": null,
+   "exilus": "Vigilante Supplies",
+   "mods": [
+    "Galvanized Hell",
+    "Primed Ravage",
+    "Critical Deceleration",
+    "Primed Chilling Grasp",
+    "Primed Charged Shell",
+    "Shotgun Barrage",
+    "Frail Momentum"
+   ],
+   "arcanes": [
+    "Primary Merciless"
+   ],
+   "helminth": null,
+   "claimed": "59/60, 6 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 6,
+   "forma": {
+    "total": 6,
+    "regular": 6,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 1,
+    "capacity": 60,
+    "steps": [],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Vigilante Supplies",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Galvanized Hell",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Primed Ravage",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Critical Deceleration",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Chilling Grasp",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Charged Shell",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Shotgun Barrage",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s6",
+      "mod": "Frail Momentum",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate"
+   ]
+  },
+  {
+   "id": "qb-2026-12-23-vondar-forma-7",
+   "date": "2026-12-23",
+   "title": "Vondar 7 Forma Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Vondar",
+   "top": null,
+   "exilus": "Vigilante Supplies",
+   "mods": [
+    "Primed Point Blank",
+    "Galvanized Hell",
+    "Primed Ravage",
+    "Critical Deceleration",
+    "Primed Chilling Grasp",
+    "Primed Charged Shell",
+    "Shotgun Barrage"
+   ],
+   "arcanes": [
+    "Primary Merciless"
+   ],
+   "helminth": null,
+   "claimed": "57/60, 7 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 7,
+   "forma": {
+    "total": 7,
+    "regular": 7,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 3,
+    "capacity": 60,
+    "steps": [],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Vigilante Supplies",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Primed Point Blank",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Galvanized Hell",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Primed Ravage",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Critical Deceleration",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Chilling Grasp",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Primed Charged Shell",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s6",
+      "mod": "Shotgun Barrage",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate"
+   ]
+  },
+  {
+   "id": "qb-2026-12-23-vondar-forma-8",
+   "date": "2026-12-23",
+   "title": "Vondar 8 Forma Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Vondar",
+   "top": null,
+   "exilus": "Vigilante Supplies",
+   "mods": [
+    "Galvanized Hell",
+    "Primed Ravage",
+    "Critical Deceleration",
+    "Primed Chilling Grasp",
+    "Primed Charged Shell",
+    "Blaze",
+    "Shotgun Barrage",
+    "Frail Momentum"
+   ],
+   "arcanes": [
+    "Primary Merciless"
+   ],
+   "helminth": null,
+   "claimed": "60/60, 8 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 8,
+   "forma": {
+    "total": 8,
+    "regular": 8,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 0,
+    "capacity": 60,
+    "steps": [],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Vigilante Supplies",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Galvanized Hell",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Primed Ravage",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Critical Deceleration",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Chilling Grasp",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Charged Shell",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Blaze",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s6",
+      "mod": "Shotgun Barrage",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s7",
+      "mod": "Frail Momentum",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate"
+   ]
+  },
+  {
+   "id": "qb-2026-12-23-vondar-god",
+   "date": "2026-12-23",
+   "title": "Vondar God Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Vondar",
+   "top": null,
+   "exilus": "Vigilante Supplies",
+   "mods": [
+    "Primed Point Blank",
+    "Galvanized Hell",
+    "Primed Ravage",
+    "Critical Deceleration",
+    "Primed Chilling Grasp",
+    "Primed Charged Shell",
+    "Shotgun Barrage",
+    "Frail Momentum"
+   ],
+   "arcanes": [
+    "Primary Merciless"
+   ],
+   "helminth": null,
+   "claimed": "58/60, 9 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 9,
+   "forma": {
+    "total": 9,
+    "regular": 9,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 2,
+    "capacity": 60,
+    "steps": [],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Vigilante Supplies",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s0",
+      "mod": "Primed Point Blank",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Galvanized Hell",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Primed Ravage",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Critical Deceleration",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Chilling Grasp",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Primed Charged Shell",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s6",
+      "mod": "Shotgun Barrage",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s7",
+      "mod": "Frail Momentum",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate"
+   ]
+  },
+  {
+   "id": "qb-2026-12-23-baza-prime-forma-0",
+   "date": "2026-12-23",
+   "title": "Baza Prime 0 Forma Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Baza Prime",
+   "top": null,
+   "exilus": "Vigilante Supplies",
+   "mods": [
+    "Galvanized Chamber",
+    "Critical Delay",
+    "Vital Sense",
+    "Primed Cryo Rounds",
+    "Caustic Induction",
+    "Vile Acceleration"
+   ],
+   "arcanes": [
+    "Primary Merciless"
+   ],
+   "helminth": null,
+   "claimed": "59/60, 0 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 0,
+   "forma": {
+    "total": 0,
+    "regular": 0,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 1,
+    "capacity": 60,
+    "steps": [],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Vigilante Supplies",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s0",
+      "mod": "Galvanized Chamber",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Critical Delay",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s2",
+      "mod": "Vital Sense",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Cryo Rounds",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Caustic Induction",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Vile Acceleration",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate"
+   ]
+  },
+  {
+   "id": "qb-2026-12-23-baza-prime-budget",
+   "date": "2026-12-23",
+   "title": "Baza Prime Budget Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Baza Prime",
+   "top": null,
+   "exilus": "Vigilante Supplies",
+   "mods": [
+    "Galvanized Chamber",
+    "Critical Delay",
+    "Vital Sense",
+    "Hammer Shot",
+    "Primed Cryo Rounds",
+    "Caustic Induction",
+    "Vile Acceleration"
+   ],
+   "arcanes": [
+    "Primary Merciless"
+   ],
+   "helminth": null,
+   "claimed": "60/60, 1 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 1,
+   "forma": {
+    "total": 1,
+    "regular": 1,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 0,
+    "capacity": 60,
+    "steps": [],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Vigilante Supplies",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Galvanized Chamber",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Critical Delay",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Vital Sense",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Hammer Shot",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Cryo Rounds",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Caustic Induction",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Vile Acceleration",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate"
+   ]
+  },
+  {
+   "id": "qb-2026-12-23-baza-prime-forma-2",
+   "date": "2026-12-23",
+   "title": "Baza Prime 2 Forma Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Baza Prime",
+   "top": null,
+   "exilus": "Vigilante Supplies",
+   "mods": [
+    "Serration",
+    "Galvanized Chamber",
+    "Critical Delay",
+    "Vital Sense",
+    "Primed Cryo Rounds",
+    "Caustic Induction",
+    "Vile Acceleration"
+   ],
+   "arcanes": [
+    "Primary Merciless"
+   ],
+   "helminth": null,
+   "claimed": "58/60, 2 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 2,
+   "forma": {
+    "total": 2,
+    "regular": 2,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 2,
+    "capacity": 60,
+    "steps": [],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Vigilante Supplies",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Serration",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Galvanized Chamber",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Critical Delay",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Vital Sense",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Cryo Rounds",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Caustic Induction",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Vile Acceleration",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate"
+   ]
+  },
+  {
+   "id": "qb-2026-12-23-baza-prime-forma-3",
+   "date": "2026-12-23",
+   "title": "Baza Prime 3 Forma Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Baza Prime",
+   "top": null,
+   "exilus": "Vigilante Supplies",
+   "mods": [
+    "Galvanized Chamber",
+    "Critical Delay",
+    "Vital Sense",
+    "Hammer Shot",
+    "Primed Cryo Rounds",
+    "Malignant Force",
+    "Caustic Induction",
+    "Vile Acceleration"
+   ],
+   "arcanes": [
+    "Primary Merciless"
+   ],
+   "helminth": null,
+   "claimed": "59/60, 3 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 3,
+   "forma": {
+    "total": 3,
+    "regular": 3,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 1,
+    "capacity": 60,
+    "steps": [],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Vigilante Supplies",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Galvanized Chamber",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Critical Delay",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Vital Sense",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Hammer Shot",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Cryo Rounds",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Malignant Force",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Caustic Induction",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "Vile Acceleration",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate"
+   ]
+  },
+  {
+   "id": "qb-2026-12-23-baza-prime-god",
+   "date": "2026-12-23",
+   "title": "Baza Prime God Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Baza Prime",
+   "top": null,
+   "exilus": "Vigilante Supplies",
+   "mods": [
+    "Serration",
+    "Galvanized Chamber",
+    "Critical Delay",
+    "Vital Sense",
+    "Primed Cryo Rounds",
+    "Infected Clip",
+    "Caustic Induction",
+    "Vile Acceleration"
+   ],
+   "arcanes": [
+    "Primary Merciless"
+   ],
+   "helminth": null,
+   "claimed": "60/60, 4 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 4,
+   "forma": {
+    "total": 4,
+    "regular": 4,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 0,
+    "capacity": 60,
+    "steps": [],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Vigilante Supplies",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Serration",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Galvanized Chamber",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Critical Delay",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Vital Sense",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Cryo Rounds",
+      "pol": "D",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Infected Clip",
+      "pol": "-",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s6",
+      "mod": "Caustic Induction",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s7",
+      "mod": "Vile Acceleration",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate"
+   ]
+  },
+  {
+   "id": "qb-2026-12-23-cedo-prime-forma-0",
+   "date": "2026-12-23",
+   "title": "Cedo Prime 0 Forma Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Cedo Prime",
+   "top": null,
+   "exilus": "Fatal Acceleration",
+   "mods": [
+    "Galvanized Hell",
+    "Critical Deceleration",
+    "Primed Chilling Grasp",
+    "Magnetic Strafe",
+    "Blaze",
+    "Shotgun Barrage",
+    "Accelerated Blast"
+   ],
+   "arcanes": [
+    "Primary Blight"
+   ],
+   "helminth": null,
+   "claimed": "59/60, 0 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 0,
+   "forma": {
+    "total": 0,
+    "regular": 0,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 1,
+    "capacity": 60,
+    "steps": [],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Fatal Acceleration",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s0",
+      "mod": "Galvanized Hell",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Critical Deceleration",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Primed Chilling Grasp",
+      "pol": "D",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Magnetic Strafe",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s4",
+      "mod": "Blaze",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Shotgun Barrage",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Accelerated Blast",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate"
+   ]
+  },
+  {
+   "id": "qb-2026-12-23-cedo-prime-budget",
+   "date": "2026-12-23",
+   "title": "Cedo Prime Budget Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Cedo Prime",
+   "top": null,
+   "exilus": "Fatal Acceleration",
+   "mods": [
+    "Galvanized Hell",
+    "Primed Ravage",
+    "Critical Deceleration",
+    "Primed Chilling Grasp",
+    "Primed Charged Shell",
+    "Magnetic Strafe",
+    "Accelerated Blast"
+   ],
+   "arcanes": [
+    "Primary Blight"
+   ],
+   "helminth": null,
+   "claimed": "59/60, 1 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 1,
+   "forma": {
+    "total": 1,
+    "regular": 1,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 1,
+    "capacity": 60,
+    "steps": [],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Fatal Acceleration",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Galvanized Hell",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Primed Ravage",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Critical Deceleration",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Chilling Grasp",
+      "pol": "D",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Charged Shell",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Magnetic Strafe",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Accelerated Blast",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate"
+   ]
+  },
+  {
+   "id": "qb-2026-12-23-cedo-prime-forma-2",
+   "date": "2026-12-23",
+   "title": "Cedo Prime 2 Forma Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Cedo Prime",
+   "top": null,
+   "exilus": "Fatal Acceleration",
+   "mods": [
+    "Galvanized Hell",
+    "Primed Ravage",
+    "Critical Deceleration",
+    "Primed Chilling Grasp",
+    "Toxic Barrage",
+    "Magnetic Strafe",
+    "Shotgun Barrage",
+    "Accelerated Blast"
+   ],
+   "arcanes": [
+    "Primary Blight"
+   ],
+   "helminth": null,
+   "claimed": "59/60, 2 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 2,
+   "forma": {
+    "total": 2,
+    "regular": 2,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 1,
+    "capacity": 60,
+    "steps": [],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Fatal Acceleration",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Galvanized Hell",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Primed Ravage",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Critical Deceleration",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Chilling Grasp",
+      "pol": "D",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Toxic Barrage",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s5",
+      "mod": "Magnetic Strafe",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Shotgun Barrage",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s7",
+      "mod": "Accelerated Blast",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate"
+   ]
+  },
+  {
+   "id": "qb-2026-12-23-cedo-prime-forma-3",
+   "date": "2026-12-23",
+   "title": "Cedo Prime 3 Forma Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Cedo Prime",
+   "top": null,
+   "exilus": "Fatal Acceleration",
+   "mods": [
+    "Galvanized Hell",
+    "Primed Ravage",
+    "Critical Deceleration",
+    "Primed Chilling Grasp",
+    "Primed Charged Shell",
+    "Magnetic Strafe",
+    "Shotgun Barrage",
+    "Accelerated Blast"
+   ],
+   "arcanes": [
+    "Primary Blight"
+   ],
+   "helminth": null,
+   "claimed": "60/60, 3 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 3,
+   "forma": {
+    "total": 3,
+    "regular": 3,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 0,
+    "capacity": 60,
+    "steps": [],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Fatal Acceleration",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Galvanized Hell",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Primed Ravage",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Critical Deceleration",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Primed Chilling Grasp",
+      "pol": "D",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Charged Shell",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Magnetic Strafe",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s6",
+      "mod": "Shotgun Barrage",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s7",
+      "mod": "Accelerated Blast",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate"
+   ]
+  },
+  {
+   "id": "qb-2026-12-23-cedo-prime-god",
+   "date": "2026-12-23",
+   "title": "Cedo Prime God Build",
+   "activity": "Steel Path",
+   "kind": "primary",
+   "item": "Cedo Prime",
+   "top": null,
+   "exilus": "Fatal Acceleration",
+   "mods": [
+    "Primed Point Blank",
+    "Galvanized Hell",
+    "Primed Ravage",
+    "Critical Deceleration",
+    "Primed Chilling Grasp",
+    "Primed Charged Shell",
+    "Shotgun Barrage",
+    "Accelerated Blast"
+   ],
+   "arcanes": [
+    "Primary Blight"
+   ],
+   "helminth": null,
+   "claimed": "60/60, 4 Forma",
+   "source": "Quick Build ladder step, Dec 2026",
+   "status": "Not yet team-reviewed",
+   "ladder": 4,
+   "forma": {
+    "total": 4,
+    "regular": 4,
+    "umbra": 0,
+    "stance": 0,
+    "remaining": 0,
+    "capacity": 60,
+    "steps": [],
+    "plan": [
+     {
+      "key": "exilus",
+      "mod": "Fatal Acceleration",
+      "pol": "",
+      "forma": false,
+      "rel": "none"
+     },
+     {
+      "key": "s0",
+      "mod": "Primed Point Blank",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s1",
+      "mod": "Galvanized Hell",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s2",
+      "mod": "Primed Ravage",
+      "pol": "V",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s3",
+      "mod": "Critical Deceleration",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s4",
+      "mod": "Primed Chilling Grasp",
+      "pol": "D",
+      "forma": false,
+      "rel": "match"
+     },
+     {
+      "key": "s5",
+      "mod": "Primed Charged Shell",
+      "pol": "-",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s6",
+      "mod": "Shotgun Barrage",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     },
+     {
+      "key": "s7",
+      "mod": "Accelerated Blast",
+      "pol": "V",
+      "forma": true,
+      "rel": "match"
+     }
+    ]
+   },
+   "alsoFits": [
+    "Steel Path",
+    "Survival",
+    "Exterminate"
+   ]
   }
  ]
 }
