@@ -156,11 +156,21 @@ function nextLoadoutId(prefix) {
 function renderModLines(build) {
   if (!build) return "";
   const mods = (build.mods || []).filter(Boolean);
-  const top = build.top ? `<li>Aura / stance: ${escapeHtml(build.top)}</li>` : "";
-  const exilus = build.exilus ? `<li>Exilus: ${escapeHtml(build.exilus)}</li>` : "";
+  const planByKey = {};
+  (((build.forma || {}).plan) || []).forEach((p) => { if (p && p.key) planByKey[p.key] = p; });
+  const rankSuffix = (p) => {
+    if (!p || p.rank == null || !p.mod) return "";
+    const recs = window.WFMods && window.WFMods.state && window.WFMods.state.mods;
+    const rec = recs && recs[p.mod];
+    if (!rec || p.rank >= rec.r) return "";
+    return ` (rank ${p.rank} of ${rec.r})`;
+  };
+  const slotPlans = Object.keys(planByKey).filter((k) => /^s\d+$/.test(k)).sort().map((k) => planByKey[k]).filter((p) => p.mod);
+  const top = build.top ? `<li>Aura / stance: ${escapeHtml(build.top)}${rankSuffix(planByKey.top)}</li>` : "";
+  const exilus = build.exilus ? `<li>Exilus: ${escapeHtml(build.exilus)}${rankSuffix(planByKey.exilus)}</li>` : "";
   const helm = build.helminth ? `<li>Helminth: ${escapeHtml(build.helminth)}</li>` : "";
   const list = mods.length
-    ? `<ul class="modlist">${top}${exilus}${helm}${mods.map((m, i) => `<li>${i + 1}. ${escapeHtml(m)}</li>`).join("")}</ul>`
+    ? `<ul class="modlist">${top}${exilus}${helm}${mods.map((m, i) => { let p = slotPlans[i]; if (!p || p.mod !== m) p = slotPlans.find((q) => q.mod === m) || null; return `<li>${i + 1}. ${escapeHtml(m)}${rankSuffix(p)}</li>`; }).join("")}</ul>`
     : `<p class="muted">No mods listed on this Quick Build.</p>`;
   const arcanes = (build.arcanes || []).filter(Boolean);
   const arc = arcanes.length

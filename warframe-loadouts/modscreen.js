@@ -616,7 +616,20 @@
     const f = b.forma;
     const sup = b.kind === "warframe" ? "Orokin Reactor" : "Orokin Catalyst";
     const steps = f.steps.length ? f.steps.map((s) => s.spare || s.slot === "spare" ? `<li>${esc(s.count || 1)} Forma on any remaining slot, to raise rank (these weapons gain 2 ranks per Forma, up to 40 at 5 Forma)</li>` : `<li>${s.slot === "top" ? (b.kind === "melee" ? "Stance slot" : "Aura slot") : s.slot === "exilus" ? "Exilus slot" : "Slot with " + esc(s.mod)}${s.slot === "top" || s.slot === "exilus" ? " (" + esc(s.mod) + ")" : ""}: <b>${esc(polName(s.pol))}</b> ${glyph(s.pol)}${s.pol === "U" ? " Umbra Forma" : ""}</li>`).join("") : "<li>No Forma needed</li>";
-    const mods = b.mods.map((m, i) => `<li>${i + 1}. ${esc(m)}</li>`).join("");
+    const planByKey = {};
+    ((f && f.plan) || []).forEach((p) => { if (p && p.key) planByKey[p.key] = p; });
+    const rankSuffix = (p) => {
+      if (!p || p.rank == null || !p.mod) return "";
+      const rec = S.mods[p.mod];
+      if (!rec || p.rank >= rec.r) return "";
+      return ` (rank ${p.rank} of ${rec.r})`;
+    };
+    const slotPlans = Object.keys(planByKey).filter((k) => /^s\d+$/.test(k)).sort().map((k) => planByKey[k]).filter((p) => p.mod);
+    const mods = b.mods.map((m, i) => {
+      let p = slotPlans[i];
+      if (!p || p.mod !== m) p = slotPlans.find((q) => q.mod === m) || null;
+      return `<li>${i + 1}. ${esc(m)}${rankSuffix(p)}</li>`;
+    }).join("");
     const needs = [sup, b.kind === "warframe" ? "Exilus Warframe Adapter" : "Exilus Weapon Adapter"].concat(b.kind !== "warframe" ? [KIND_LABEL[b.kind] + " Arcane Adapter"] : []);
     return `<article class="bcard">
       <div class="bc-head">
@@ -626,8 +639,8 @@
       <span class="pill pending">${esc(window.WFUI && window.WFUI.statusLabel ? window.WFUI.statusLabel(b) : (b.status || STATUS))}</span>
       <dl class="kv">
         <dt>${esc(b.kind === "warframe" ? "Frame" : "Weapon")}</dt><dd>${esc(b.item)}</dd>
-        ${b.top ? `<dt>${b.kind === "warframe" ? "Aura" : "Stance"}</dt><dd>${esc(b.top)}</dd>` : ""}
-        <dt>Exilus</dt><dd>${esc(b.exilus)}</dd>
+        ${b.top ? `<dt>${b.kind === "warframe" ? "Aura" : "Stance"}</dt><dd>${esc(b.top)}${rankSuffix(planByKey.top)}</dd>` : ""}
+        <dt>Exilus</dt><dd>${esc(b.exilus)}${rankSuffix(planByKey.exilus)}</dd>
         <dt>Arcane${b.arcanes.length > 1 ? "s" : ""}</dt><dd class="arcane-line">${esc((b.arcanes || []).filter(Boolean).join(", ") || "none listed")}</dd>
         ${b.helminth ? `<dt>Helminth</dt><dd>${esc(b.helminth)}</dd>` : ""}
         <dt>Capacity</dt><dd>${f.remaining} spare after Forma${f.capacity ? ` (${f.capacity} capacity${f.rank ? ` at rank ${f.rank}` : ""})` : ""}</dd>
