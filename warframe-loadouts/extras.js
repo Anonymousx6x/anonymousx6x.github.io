@@ -434,7 +434,8 @@
     const swaps = (g && g.swaps) || "The source file does not list a substitute if a named mod is missing.";
     const modes = (g && g.modes) || "See the activity name on the card for the modes this write-up had in mind.";
     const st = build ? statusLabel(build) : STATUS_PENDING;
-    const statusLine = `<p class="muted small"><span class="pill pending">${esc(st)}</span> Team-reviewed means the review team agreed on the build. Builds that have not reached that agreement are marked Not yet team-reviewed.</p>`;
+    const statusCls = st === STATUS_AGREED ? "pill status-team-reviewed" : "pill pending";
+    const statusLine = `<p class="muted small"><span class="${statusCls}">${esc(st)}</span> Team-reviewed means the review team agreed on the build. Builds that have not reached that agreement are marked Not yet team-reviewed.</p>`;
     return `<h3 id="guide-title">${esc(heading)}</h3>
       ${build ? `<p class="muted">${esc(build.title || "")}</p>` : ""}
       ${src}
