@@ -361,15 +361,47 @@ async function fetchWorldState() {
   if (process.env.WORLDSTATE_FILE) {
     return JSON.parse(readFileSync(process.env.WORLDSTATE_FILE, "utf8"));
   }
-  const res = await fetch(SOURCE, {
-    headers: {
-      Accept: "application/json,text/plain,*/*",
-      "Accept-Language": "en-US,en;q=0.9",
-      "User-Agent": "Mozilla/5.0 (compatible; WarframeLoadoutsLive/1.0; +https://anonymousx6x.github.io/warframe-loadouts/)"
+  const UA = "Mozilla/5.0 (compatible; WarframeLoadoutsLive/1.0; +https://anonymousx6x.github.io/warframe-loadouts/)";
+  const errors = [];
+  // Try Node fetch first (several attempts), then fall back to curl: the two
+  // clients present different network fingerprints, and the world-state CDN
+  // has refused one while serving the other from hosted runner IPs. Every
+  // failure is logged so the Actions log shows exactly what the CDN answered.
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const res = await fetch(SOURCE, {
+        headers: {
+          Accept: "application/json,text/plain,*/*",
+          "Accept-Language": "en-US,en;q=0.9",
+          "User-Agent": UA
+        },
+        signal: AbortSignal.timeout(30000)
+      });
+      if (!res.ok) throw new Error("worldState HTTP " + res.status + " " + (await res.text()).slice(0, 200));
+      return await res.json();
+    } catch (err) {
+      errors.push("fetch attempt " + attempt + ": " + (err && err.message));
+      console.error(errors[errors.length - 1]);
+      if (attempt < 3) await new Promise((r) => setTimeout(r, 2000 * attempt));
     }
-  });
-  if (!res.ok) throw new Error("worldState HTTP " + res.status);
-  return res.json();
+  }
+  try {
+    const { execFile } = await import("node:child_process");
+    const { promisify } = await import("node:util");
+    const run = promisify(execFile);
+    const { stdout } = await run("curl", [
+      "-fsSL", "--max-time", "40",
+      "-H", "Accept: application/json,text/plain,*/*",
+      "-H", "Accept-Language: en-US,en;q=0.9",
+      "-A", UA,
+      SOURCE
+    ], { maxBuffer: 32 * 1024 * 1024 });
+    return JSON.parse(stdout);
+  } catch (err) {
+    errors.push("curl fallback: " + (err && err.message));
+    console.error(errors[errors.length - 1]);
+  }
+  throw new Error("worldState fetch failed: " + errors.join(" | "));
 }
 
 function syndicateExpiry(ws, tag) {
