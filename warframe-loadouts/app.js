@@ -25,7 +25,9 @@ const state = {
   homeQ: "",
   listQ: { warframes: "", weapons: "", companions: "", activities: "" },
   issueFilters: { q: "", type: "", status: "" },
-  searchIndex: null
+  searchIndex: null,
+  farmingSlug: null,
+  mechanicsSlug: null
 };
 
 const $ = (id) => document.getElementById(id);
@@ -669,13 +671,17 @@ const VIEW_PANEL = {
   editor: "panel-editor",
   "find-by-mod": "panel-find",
   saved: "panel-saved",
-  issues: "panel-issues"
+  issues: "panel-issues",
+  farming: "panel-farming",
+  mechanics: "panel-mechanics",
+  live: "panel-live"
 };
 const VIEW_NAV = {
   home: "home", search: "home", warframes: "warframes", frame: "warframes",
   weapons: "weapons", weapon: "weapons", companions: "companions", companion: "companions",
   activities: "activities", events: "events", weekly: "weekly", "find-by-mod": "find-by-mod",
-  saved: "saved", issues: "issues", "all-round": "home", editor: "home"
+  saved: "saved", issues: "issues", "all-round": "home", editor: "home",
+  farming: "farming", mechanics: "mechanics", live: "live"
 };
 
 function readRoute() {
@@ -689,6 +695,8 @@ function readRoute() {
   state.weaponStepSlug = h.weaponStep;
   state.companionSlug = h.companionSlug;
   state.companionStepSlug = h.companionStep;
+  state.farmingSlug = h.farmingSlug;
+  state.mechanicsSlug = h.mechanicsSlug;
   if (h.tab === "warframes") state.frameStatus = h.filters.status || "";
   if (h.tab === "find-by-mod") {
     UI().setFilters("quick-builds", h.filters || {});
@@ -705,7 +713,10 @@ function go(hash) {
 
 function ensureSearchIndex() {
   if (state.searchIndex || !window.WFSearch || !state.data) return state.searchIndex;
-  state.searchIndex = window.WFSearch.buildIndex(state.data, state.events, UI().getIssues ? UI().getIssues() : { items: [] });
+  state.searchIndex = window.WFSearch.buildIndex(state.data, state.events, UI().getIssues ? UI().getIssues() : { items: [] }, {
+    farming: window.WFWave2 && window.WFWave2.state ? window.WFWave2.state.farming : null,
+    mechanics: window.WFWave2 && window.WFWave2.state ? window.WFWave2.state.mechanics : null
+  });
   return state.searchIndex;
 }
 
@@ -721,7 +732,7 @@ function renderSearchHtml(q) {
   if (!results.length) return `<p class="muted home-none">Nothing matches that yet. Try a Warframe, weapon, companion, mod, activity, or This Week.</p>`;
   const groups = window.WFSearch.groupResults(results);
   return `<div class="search-results">${groups.map((g) => `<h3 class="search-group">${escapeHtml(g.group)}</h3><ul class="search-list">${g.items.map((item) =>
-    `<li><a class="search-hit" href="${escapeHtml(item.href)}"><span>${escapeHtml(item.title)}</span><span class="muted small">${escapeHtml(item.subtitle || "")}</span></a></li>`
+    `<li><a class="search-hit" href="${escapeHtml(item.href)}">${window.WFImages ? window.WFImages.html(item.title.replace(/ · .*$/, ""), "wf-thumb wf-thumb-sm") : ""}<span>${escapeHtml(item.title)}</span><span class="muted small">${escapeHtml(item.subtitle || "")}</span></a></li>`
   ).join("")}</ul>`).join("")}</div>`;
 }
 
@@ -734,6 +745,7 @@ function renderHomeResults() {
     drop.classList.toggle("hidden", !html);
   }
   if (page) page.innerHTML = html || `<p class="muted">Type a name, alias, mod, or activity.</p>`;
+  if (window.WFImages) window.WFImages.bind(document);
 }
 
 function jumpTopSearch() {
@@ -828,6 +840,7 @@ function renderWarframes() {
     const head = letter !== lastLetter ? `<h3 class="frame-letter" id="wf-letter-${escapeHtml(letter)}">${escapeHtml(letter)}</h3>` : "";
     lastLetter = letter;
     return `${head}<a class="frame-row" href="#warframe/${slugify(f.name)}">
+      ${window.WFImages ? window.WFImages.html(f.name) : ""}
       <span class="frame-name">${escapeHtml(f.name)}</span>
       <span class="frame-tiers muted">God · Budget</span>
       ${hideStatus ? "" : statusPill({ status: f.status })}
@@ -965,8 +978,10 @@ function renderFramePage() {
     : "";
   root.innerHTML = `<p><a class="back" href="#warframes">Back to Warframes</a></p>
     <div class="frame-head">
+      ${window.WFImages ? window.WFImages.html(rec.name, "wf-thumb wf-thumb-lg") : ""}
       <h2>${escapeHtml(rec.name)}</h2>
       ${statusPill({ status: rec.status })}
+      <button type="button" class="farm-pill" data-farm-item="${escapeHtml(rec.name)}" data-farm-kind="warframe">Where to Farm</button>
       ${pinButton({ id: "warframe:" + slug, title: rec.name, href: "#warframe/" + slug, kind: "warframe" })}
     </div>
     <p class="lead">Riven-free builds for ${escapeHtml(rec.name)} at every Forma step, from 0 Forma up to the God build. The Budget build anchors the low steps. Open any step in Build Your Own to edit it in the arsenal.</p>
@@ -976,8 +991,19 @@ function renderFramePage() {
       <h4 class="ladder-step-title">${escapeHtml(stepLabel)}</h4>
       ${selBuild ? card(selBuild) : ""}
     </section>
+    <div id="frame-upgrade"></div>
     ${loadoutHtml}
     ${extrasHtml}`;
+  if (window.WFWave2) {
+    const ladderBuilds = ladderIds.map((id) => buildById(id)).filter(Boolean);
+    window.WFWave2.mountUpgrade($("frame-upgrade"), ladderBuilds, sel, (b) => {
+      if (b.id === rec.god) return "God";
+      if (b.id === rec.best) return "Budget";
+      return (b.forma ? b.forma.total : 0) + " Forma";
+    });
+    window.WFWave2.enhanceBuildDom(root);
+  }
+  if (window.WFImages) window.WFImages.bind(root);
 }
 
 /* ---------- weapons library ---------- */
@@ -1054,6 +1080,7 @@ function renderWeapons() {
     lastLetter = letter;
     const kindLabel = r.kind === "primary" ? "Primary" : r.kind === "secondary" ? "Secondary" : "Melee";
     return `${head}<a class="frame-row" href="#weapon/${slugify(r.name)}">
+      ${window.WFImages ? window.WFImages.html(r.name) : ""}
       <span class="frame-name">${escapeHtml(r.name)}</span>
       <span class="frame-tiers muted">${kindLabel} · God · Budget</span>
       ${hideStatus ? "" : statusPill({ status: r.status })}
@@ -1096,8 +1123,10 @@ function renderWeaponPage() {
   trackRecent({ id: "weapon:" + slug, title: rec.name, href: ladderHref("weapon", slug, stepSlugFromBuild(selBuild, sel, topStep, null)), kind: "weapon" });
   root.innerHTML = `<p><a class="back" href="#weapons">Back to Weapons</a></p>
     <div class="frame-head">
+      ${window.WFImages ? window.WFImages.html(rec.name, "wf-thumb wf-thumb-lg") : ""}
       <h2>${escapeHtml(rec.name)}</h2>
       ${statusPill({ status: rec.status })}
+      <button type="button" class="farm-pill" data-farm-item="${escapeHtml(rec.name)}" data-farm-kind="weapon">Where to Farm</button>
       ${pinButton({ id: "weapon:" + slug, title: rec.name, href: "#weapon/" + slug, kind: "weapon" })}
     </div>
     <p class="lead">Riven-free builds for ${escapeHtml(rec.name)} at every Forma step, from 0 Forma up to the God build. The Budget build anchors the low steps. Open any step in Build Your Own to edit it in the arsenal.</p>
@@ -1106,7 +1135,13 @@ function renderWeaponPage() {
       <div class="chips ladder-bar" role="group" aria-label="Forma steps for ${escapeHtml(rec.name)}">${chips}</div>
       <h4 class="ladder-step-title">${escapeHtml(stepLabel)}</h4>
       ${selBuild ? card(selBuild) : ""}
-    </section>`;
+    </section>
+    <div id="weapon-upgrade"></div>`;
+  if (window.WFWave2) {
+    window.WFWave2.mountUpgrade($("weapon-upgrade"), ladder, sel, (b) => /Budget/.test(b.title || "") ? "Budget" : ((b === ladder[ladder.length - 1]) ? "God" : (b.forma.total + " Forma")));
+    window.WFWave2.enhanceBuildDom(root);
+  }
+  if (window.WFImages) window.WFImages.bind(root);
 }
 
 const ACTIVITY_COMPANIONS = [
@@ -1144,6 +1179,7 @@ function renderCompanions() {
     lastLetter = letter;
     const kindLabel = r.reference ? "Activity companion" : (r.kind === "companionWeapon" ? "Companion weapon" : "Companion");
     return `${head}<a class="frame-row" href="#companion/${slugify(r.name)}">
+      ${window.WFImages ? window.WFImages.html(r.name) : ""}
       <span class="frame-name">${escapeHtml(r.name)}</span>
       <span class="frame-tiers muted">${kindLabel}${r.ladder.length ? " · God · Budget" : ""}</span>
     </a>`;
@@ -1177,7 +1213,7 @@ function renderCompanionPage() {
       links.push(`<a class="search-hit" href="#all-round"><span>Best All-Round</span></a>`);
     }
     root.innerHTML = `<p><a class="back" href="#companions">Back to Companions</a></p>
-      <div class="frame-head"><h2>${escapeHtml(rec.name)}</h2>${pinButton({ id: "companion:" + slug, title: rec.name, href: "#companion/" + slug, kind: "companion" })}</div>
+      <div class="frame-head">${window.WFImages ? window.WFImages.html(rec.name, "wf-thumb wf-thumb-lg") : ""}<h2>${escapeHtml(rec.name)}</h2><button type="button" class="farm-pill" data-farm-item="${escapeHtml(rec.name)}" data-farm-kind="companion">Where to Farm</button>${pinButton({ id: "companion:" + slug, title: rec.name, href: "#companion/" + slug, kind: "companion" })}</div>
       <p class="lead">${escapeHtml(note)}</p>
       <div class="search-list">${links.join("") || "<p class='muted'>No activity card currently lists this companion.</p>"}</div>`;
     return;
@@ -1201,8 +1237,10 @@ function renderCompanionPage() {
   }).join("");
   root.innerHTML = `<p><a class="back" href="#companions">Back to Companions</a></p>
     <div class="frame-head">
+      ${window.WFImages ? window.WFImages.html(rec.name, "wf-thumb wf-thumb-lg") : ""}
       <h2>${escapeHtml(rec.name)}</h2>
       ${statusPill({ status: rec.status || PENDING })}
+      <button type="button" class="farm-pill" data-farm-item="${escapeHtml(rec.name)}" data-farm-kind="companion">Where to Farm</button>
       ${pinButton({ id: "companion:" + slug, title: rec.name, href: "#companion/" + slug, kind: "companion" })}
     </div>
     <p class="lead">Riven-free builds for ${escapeHtml(rec.name)} at every Forma step, from 0 Forma up to the God build. Companion bodies and claws stay on this ladder page. Build Your Own still covers Warframes and weapons.</p>
@@ -1211,7 +1249,13 @@ function renderCompanionPage() {
       <div class="chips ladder-bar" role="group" aria-label="Forma steps for ${escapeHtml(rec.name)}">${chips}</div>
       <h4 class="ladder-step-title">${escapeHtml(stepLabel)}</h4>
       ${selBuild ? card(selBuild) : ""}
-    </section>`;
+    </section>
+    <div id="companion-upgrade"></div>`;
+  if (window.WFWave2) {
+    window.WFWave2.mountUpgrade($("companion-upgrade"), ladder, sel, (b) => /Budget/.test(b.title || "") ? "Budget" : ((b === ladder[ladder.length - 1]) ? "God" : (b.forma.total + " Forma")));
+    window.WFWave2.enhanceBuildDom(root);
+  }
+  if (window.WFImages) window.WFImages.bind(root);
 }
 
 /* ---------- activities ---------- */
@@ -1392,13 +1436,22 @@ function render() {
   else if (state.view === "weekly") renderWeekly();
   else if (state.view === "saved") renderSaved();
   else if (state.view === "issues") renderIssuesPage();
+  else if (state.view === "farming" && window.WFWave2) window.WFWave2.renderFarming({ jump: state.farmingSlug, q: state.farmingSlug ? "" : undefined });
+  else if (state.view === "mechanics" && window.WFWave2) window.WFWave2.renderMechanics({ jump: state.mechanicsSlug });
+  else if (state.view === "live" && window.WFLive) window.WFLive.renderLivePage();
   else if (state.view === "find-by-mod" && window.WFMods) window.WFMods.render({ rebuild: true });
   else if (state.view === "editor" && window.WFMods) window.WFMods.render();
+  if (window.WFWave2 && (state.view === "activities" || state.view === "weekly" || state.view === "all-round" || state.view === "events" || state.view === "find-by-mod")) {
+    window.WFWave2.enhanceBuildDom(document.getElementById("main"));
+  }
+  if (window.WFImages) window.WFImages.bind(document);
 }
 
 async function init() {
   try {
     if (window.WFUI) await window.WFUI.load();
+    if (window.WFImages) await window.WFImages.load();
+    if (window.WFWave2) await window.WFWave2.load();
     const res = await fetch("builds.json", { cache: "no-store" });
     if (!res.ok) throw new Error("Could not load builds.json (" + res.status + ")");
     state.data = await res.json();
@@ -1415,7 +1468,11 @@ async function init() {
     }
   } catch (err) { state.events = null; }
   UI().bindModals();
-  if (window.WFLive) await window.WFLive.load();
+  if (window.WFWave2) window.WFWave2.bind();
+  if (window.WFLive) {
+    window.WFLive.bind();
+    await window.WFLive.load();
+  }
   readRoute();
   const evFilters = $("events-filters");
   if (evFilters) {
@@ -1484,7 +1541,7 @@ async function init() {
     }
     const az = event.target.closest("[data-az]");
     if (az) {
-      const prefix = { warframes: "wf-letter-", weapons: "wp-letter-", companions: "cp-letter-", activities: "ac-letter-" }[az.dataset.azList];
+      const prefix = { warframes: "wf-letter-", weapons: "wp-letter-", companions: "cp-letter-", activities: "ac-letter-", farming: "fm-letter-" }[az.dataset.azList];
       const target = prefix ? document.getElementById(prefix + az.dataset.az) : null;
       if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
       return;

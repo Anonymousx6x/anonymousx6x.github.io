@@ -628,7 +628,7 @@
     const mods = b.mods.map((m, i) => {
       let p = slotPlans[i];
       if (!p || p.mod !== m) p = slotPlans.find((q) => q.mod === m) || null;
-      return `<li>${i + 1}. ${esc(m)}${rankSuffix(p)}</li>`;
+      return `<li>${i + 1}. <button type="button" class="mod-chip" data-mod-detail="${esc(m)}" data-mod-kind="mod">${esc(m)}</button>${rankSuffix(p)} <button type="button" class="farm-pill" data-farm-item="${esc(m)}" data-farm-kind="mod">Where to Farm</button></li>`;
     }).join("");
     const needs = [sup, b.kind === "warframe" ? "Exilus Warframe Adapter" : "Exilus Weapon Adapter"].concat(b.kind !== "warframe" ? [KIND_LABEL[b.kind] + " Arcane Adapter"] : []);
     return `<article class="bcard">
@@ -638,11 +638,11 @@
       </div>
       <span class="pill pending">${esc(window.WFUI && window.WFUI.statusLabel ? window.WFUI.statusLabel(b) : (b.status || STATUS))}</span>
       <dl class="kv">
-        <dt>${esc(b.kind === "warframe" ? "Frame" : "Weapon")}</dt><dd>${esc(b.item)}</dd>
-        ${b.top ? `<dt>${b.kind === "warframe" ? "Aura" : "Stance"}</dt><dd>${esc(b.top)}${rankSuffix(planByKey.top)}</dd>` : ""}
-        <dt>Exilus</dt><dd>${esc(b.exilus)}${rankSuffix(planByKey.exilus)}</dd>
-        <dt>Arcane${b.arcanes.length > 1 ? "s" : ""}</dt><dd class="arcane-line">${esc((b.arcanes || []).filter(Boolean).join(", ") || "none listed")}</dd>
-        ${b.helminth ? `<dt>Helminth</dt><dd>${esc(b.helminth)}</dd>` : ""}
+        <dt>${esc(b.kind === "warframe" ? "Frame" : "Weapon")}</dt><dd><button type="button" class="item-chip" data-farm-item="${esc(b.item)}" data-farm-kind="${esc(b.kind)}">${esc(b.item)}</button> <button type="button" class="farm-pill" data-farm-item="${esc(b.item)}" data-farm-kind="${esc(b.kind)}">Where to Farm</button></dd>
+        ${b.top ? `<dt>${b.kind === "warframe" ? "Aura" : "Stance"}</dt><dd><button type="button" class="mod-chip" data-mod-detail="${esc(b.top)}" data-mod-kind="mod">${esc(b.top)}</button>${rankSuffix(planByKey.top)}</dd>` : ""}
+        <dt>Exilus</dt><dd><button type="button" class="mod-chip" data-mod-detail="${esc(b.exilus)}" data-mod-kind="mod">${esc(b.exilus)}</button>${rankSuffix(planByKey.exilus)}</dd>
+        <dt>Arcane${b.arcanes.length > 1 ? "s" : ""}</dt><dd class="arcane-line">${(b.arcanes || []).filter(Boolean).map((a) => `<button type="button" class="mod-chip" data-mod-detail="${esc(a)}" data-mod-kind="arcane">${esc(a)}</button>`).join(" ") || "none listed"}</dd>
+        ${b.helminth ? `<dt>Helminth</dt><dd>${esc(b.helminth)} <button type="button" class="farm-pill" data-farm-item="${esc(String(b.helminth).split(/\s+over\s+/i)[0].replace(/\.$/, "").trim())}" data-farm-kind="helminth">Where to Farm</button></dd>` : ""}
         <dt>Capacity</dt><dd>${f.remaining} spare after Forma${f.capacity ? ` (${f.capacity} capacity${f.rank ? ` at rank ${f.rank}` : ""})` : ""}</dd>
         <dt>Needs</dt><dd>${esc(needs.join(", "))}</dd>
       </dl>
