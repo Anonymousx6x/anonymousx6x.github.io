@@ -804,7 +804,7 @@ function renderFramePage() {
     root.innerHTML = `<p><a class="back" href="#warframes">Back to Warframes</a></p><p class="error">That Warframe was not found.</p>`;
     return;
   }
-  if (!window.WFMods || !window.WFMods.buildCard) {
+  if (!window.WFMods || !window.WFMods.buildCard || !(window.WFMods.state && window.WFMods.state.ready)) {
     root.innerHTML = `<p><a class="back" href="#warframes">Back to Warframes</a></p><p class="muted">Loading build data…</p>`;
     return;
   }
@@ -959,7 +959,7 @@ function renderWeaponPage() {
     root.innerHTML = `<p><a class="back" href="#weapons">Back to Weapons</a></p><p class="error">That weapon was not found.</p>`;
     return;
   }
-  if (!window.WFMods || !window.WFMods.buildCard) {
+  if (!window.WFMods || !window.WFMods.buildCard || !(window.WFMods.state && window.WFMods.state.ready)) {
     root.innerHTML = `<p><a class="back" href="#weapons">Back to Weapons</a></p><p class="muted">Loading build data…</p>`;
     return;
   }
@@ -1262,7 +1262,9 @@ async function init() {
     window.scrollTo(0, 0);
   });
   render();
-  if (window.WFMods) window.WFMods.init(state.data);
+  if (window.WFMods) {
+    Promise.resolve(window.WFMods.init(state.data)).then(() => render());
+  }
 }
 
 init();
