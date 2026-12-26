@@ -748,9 +748,17 @@ function renderHomeResults() {
   if (window.WFImages) window.WFImages.bind(document);
 }
 
+function hideSearchDrop() {
+  const drop = $("global-search-drop");
+  if (drop) drop.classList.add("hidden");
+}
+
 function jumpTopSearch() {
   const hits = searchHits(state.homeQ || "");
-  if (hits[0]) go(hits[0].href);
+  if (hits[0]) {
+    hideSearchDrop();
+    go(hits[0].href);
+  }
 }
 
 const SAVED_KEY = "wf-loadouts-saved-v1";
@@ -1641,6 +1649,7 @@ async function init() {
     }
   });
   window.addEventListener("hashchange", () => {
+    hideSearchDrop();
     readRoute();
     render();
     $("main").focus({ preventScroll: true });

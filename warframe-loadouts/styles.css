@@ -1190,8 +1190,41 @@ a.card { text-decoration: none; }
   border-radius: var(--radius);
   background: var(--surface);
 }
+.farm-card { scroll-margin-top: 120px; }
 .farm-card-head { display: flex; gap: 12px; align-items: center; margin-bottom: 8px; }
 .farm-card-head h3, .mech-card h3, .calc-card h3 { margin: 0; }
+.farm-card-target { outline: 2px solid var(--gold); box-shadow: var(--sel-glow); }
+.farm-best {
+  margin: 8px 0 12px;
+  padding: 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(143, 227, 245, 0.10), rgba(19, 24, 56, 0.4));
+}
+.farm-best-head, .farm-alt-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.farm-badge, .farm-rank {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+.farm-badge { background: var(--sel-bg); color: #fff; box-shadow: var(--sel-glow); }
+.farm-rank { background: var(--surface-2); color: var(--gold); border: 1px solid var(--line-strong); }
+.farm-node, .farm-alt-label { font-weight: 700; }
+.farm-method { margin: 8px 0 6px; font-weight: 600; }
+.farm-alts-title { margin: 4px 0 8px; }
+.farm-alts { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 8px; }
+.farm-alt {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg-elev);
+}
+.farm-alt p { margin: 4px 0 0; }
 .farm-loot-row, .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .farm-loot, .mod-chip, .item-chip, .farm-pill {
   display: inline-flex;

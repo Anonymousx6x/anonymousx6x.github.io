@@ -35,15 +35,45 @@
     reset: ["daily reset", "weekly reset", "live timers"],
     farming: ["farming", "resource farming"],
     argon: ["argon crystals", "argon"],
+    "argon crystals": ["argon crystals", "argon"],
     "orokin cell": ["orokin cells", "orokin cell"],
+    "orokin cells": ["orokin cells", "orokin cell", "cells"],
+    cells: ["orokin cells", "cells"],
+    orokin: ["orokin cells", "orokin"],
     endo: ["endo"],
     kuva: ["kuva"],
     lanthorn: ["entrati lanthorns", "lanthorn"],
+    lanthorns: ["entrati lanthorns", "lanthorns"],
+    "entrati lanthorn": ["entrati lanthorns"],
+    "entrati lanthorns": ["entrati lanthorns"],
     plastids: ["plastids"],
+    plastid: ["plastids"],
     credits: ["credits"],
+    credit: ["credits"],
     forma: ["forma"],
     tellurium: ["tellurium"],
     oxium: ["oxium"],
+    polymer: ["polymer bundles", "polymer"],
+    "polymer bundles": ["polymer bundles"],
+    "neural sensors": ["neural sensors"],
+    neurodes: ["neurodes"],
+    cryotic: ["cryotic"],
+    "mutagen samples": ["mutagen samples"],
+    gallium: ["gallium"],
+    "control modules": ["control modules"],
+    aya: ["aya"],
+    relics: ["relics"],
+    relic: ["relics"],
+    "void traces": ["void traces"],
+    "steel essence": ["steel essence"],
+    "vitus essence": ["vitus essence"],
+    "pathos clamps": ["pathos clamps"],
+    holokeys: ["corrupted holokeys"],
+    "riven slivers": ["riven slivers"],
+    "archon shards": ["archon shards"],
+    vosfor: ["vosfor"],
+    voidplumes: ["voidplumes"],
+    "chimeric distillate": ["chimeric distillate"],
     mechanics: ["mechanics", "armor", "toxin"]
   };
 
@@ -183,7 +213,15 @@
     add(index, { group: "Pages", title: "Farming", subtitle: "Resource farming cards", href: "#farming", aliases: ["farming", "farm", "resources"] });
     add(index, { group: "Mechanics", title: "Mechanics", subtitle: "Armor, Toxin, shield gating, Overguard, broken synergies", href: "#mechanics", aliases: ["mechanics", "armor", "toxin", "shield gating", "overguard"] });
     ((extra.farming && extra.farming.resources) || []).forEach((r) => {
-      add(index, { group: "Farming", title: r.name, subtitle: r.fastest || "Farming card", href: "#farming/" + r.id, aliases: [r.name, ...(r.aliases || []), r.category] });
+      const bestMethod = (r.best && (r.best.method || r.best.node)) || r.fastest || "Farming card";
+      const altBits = (r.alternatives || []).map((a) => [a.label, a.method, a.note, a.node, a.planet, a.mission].filter(Boolean).join(" "));
+      add(index, {
+        group: "Farming",
+        title: r.name,
+        subtitle: bestMethod,
+        href: "#farming/" + r.id,
+        aliases: [r.name, r.id, String(r.id || "").replace(/-/g, " "), ...(r.aliases || []), r.category, bestMethod, r.fastest, r.tips, ...altBits]
+      });
     });
     ((extra.mechanics && extra.mechanics.playbooks) || []).forEach((p) => {
       add(index, { group: "Mechanics", title: p.title, subtitle: p.summary || "Mechanics playbook", href: "#mechanics/" + p.id, aliases: [p.title, ...(p.aliases || [])] });
