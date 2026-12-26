@@ -61,6 +61,68 @@
     }) || null;
   }
 
+  function farmBest(r) {
+    if (r && r.best && (r.best.method || r.best.node)) return r.best;
+    return {
+      rank: 1,
+      label: "#1 Most Efficient",
+      method: (r && r.fastest) || "",
+      why: (r && r.steelPath) || "",
+      steelPath: (r && r.steelPath) || ""
+    };
+  }
+
+  function farmAlts(r) {
+    if (r && Array.isArray(r.alternatives) && r.alternatives.length) return r.alternatives;
+    return [];
+  }
+
+  function farmHay(r) {
+    const best = farmBest(r);
+    const alts = farmAlts(r);
+    return [
+      r.name, r.category, r.fastest, r.steelPath, r.tips,
+      best.label, best.node, best.planet, best.mission, best.method, best.why, best.steelPath,
+      ...alts.map((a) => [a.label, a.node, a.planet, a.mission, a.method, a.note].join(" ")),
+      ...(r.aliases || [])
+    ].join(" ").toLowerCase();
+  }
+
+  function bestBlock(r) {
+    const best = farmBest(r);
+    const nodeLine = [best.node, best.planet].filter(Boolean).join(", ");
+    const mission = best.mission ? ` · ${esc(best.mission)}` : "";
+    return `<section class="farm-best">
+      <div class="farm-best-head">
+        <span class="farm-badge">${esc(best.label || "#1 Most Efficient")}</span>
+        ${nodeLine ? `<span class="farm-node">${esc(nodeLine)}${mission}</span>` : ""}
+      </div>
+      <p class="farm-method">${esc(best.method || r.fastest || "")}</p>
+      ${best.why ? `<p>${esc(best.why)}</p>` : ""}
+      <p class="muted"><b>Steel Path vs Normal:</b> ${esc(best.steelPath || r.steelPath || "")}</p>
+    </section>`;
+  }
+
+  function altList(r) {
+    const alts = farmAlts(r);
+    if (!alts.length) {
+      if (!r.fastest && !r.steelPath) return "";
+      return `<dl class="kv">
+        <dt>Fastest node / method</dt><dd>${esc(r.fastest || "")}</dd>
+        <dt>Steel Path vs Normal</dt><dd>${esc(r.steelPath || "")}</dd>
+      </dl>`;
+    }
+    return `<ol class="farm-alts">${alts.map((a, i) => {
+      const rank = a.rank || (i + 2);
+      const nodeLine = [a.node, a.planet].filter(Boolean).join(", ");
+      return `<li class="farm-alt">
+        <div class="farm-alt-head"><span class="farm-rank">#${esc(rank)}</span><span class="farm-alt-label">${esc(a.label || "Backup")}</span></div>
+        <p class="farm-method">${esc(a.method || nodeLine)}</p>
+        ${a.note ? `<p class="muted">${esc(a.note)}</p>` : ""}
+      </li>`;
+    }).join("")}</ol>`;
+  }
+
   function lootLinks(ids) {
     const frames = (state.farming && state.farming.lootFrames) || [];
     return (ids || []).map((id) => frames.find((f) => f.id === id)).filter(Boolean).map((f) =>
@@ -77,11 +139,11 @@
           <h3>${esc(r.name)}</h3>
         </div>
       </div>
-      <dl class="kv">
-        <dt>Fastest node / method</dt><dd>${esc(r.fastest)}</dd>
-        <dt>Steel Path vs Normal</dt><dd>${esc(r.steelPath)}</dd>
-        <dt>Pro tips / boosters</dt><dd>${esc(r.tips)}</dd>
-      </dl>
+      ${bestBlock(r)}
+      <p class="muted farm-alts-title">Backup choices</p>
+      ${altList(r)}
+      <p class="muted" style="margin:10px 0 6px">Pro tips / boosters</p>
+      <p>${esc(r.tips || "")}</p>
       <p class="muted" style="margin:10px 0 6px">Best loot frame / squad synergy</p>
       <div class="farm-loot-row">${lootLinks(r.loot) || "<span class='muted'>No loot frame is required for this farm.</span>"}</div>
     </article>`;
@@ -99,8 +161,7 @@
     const shown = (data.resources || []).filter((r) => {
       if (cat && r.category !== cat) return false;
       if (!needle) return true;
-      const hay = [r.name, r.category, r.fastest, r.tips, ...(r.aliases || [])].join(" ").toLowerCase();
-      return hay.includes(needle);
+      return farmHay(r).includes(needle);
     }).sort((a, b) => a.name.localeCompare(b.name));
     const pills = [`<button type="button" class="chip" data-farm-cat="" aria-pressed="${cat ? "false" : "true"}">All</button>`]
       .concat((data.categories || []).map((c) => `<button type="button" class="chip" data-farm-cat="${esc(c)}" aria-pressed="${cat === c ? "true" : "false"}">${esc(c)}</button>`))
@@ -124,8 +185,20 @@
       <div class="farm-grid">${cards || "<p class='muted'>No resources match that filter.</p>"}</div>`;
     const jump = opts && opts.jump;
     if (jump) {
-      const target = document.getElementById("farm-" + jump);
-      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      const go = () => {
+        const target = document.getElementById("farm-" + jump);
+        if (!target) return;
+        target.classList.add("farm-card-target");
+        const header = document.getElementById("top-bar");
+        const offset = (header ? header.getBoundingClientRect().height : 88) + 10;
+        const top = window.scrollY + target.getBoundingClientRect().top - offset;
+        window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+      };
+      requestAnimationFrame(() => {
+        setTimeout(go, 40);
+        setTimeout(go, 220);
+        setTimeout(go, 520);
+      });
     }
     if (window.WFImages) window.WFImages.bind(rootEl);
   }
@@ -290,11 +363,11 @@
     const drop = lookupDrop(name);
     const title = (farm && farm.name) || (drop && drop.name) || name;
     const sources = (drop && drop.sources) || [];
-    const farmBlock = farm ? `<dl class="kv">
-        <dt>Fastest node / method</dt><dd>${esc(farm.fastest)}</dd>
-        <dt>Steel Path vs Normal</dt><dd>${esc(farm.steelPath)}</dd>
-        <dt>Pro tips / boosters</dt><dd>${esc(farm.tips)}</dd>
-      </dl>
+    const farmBlock = farm ? `${bestBlock(farm)}
+      <p class="muted farm-alts-title">Backup choices</p>
+      ${altList(farm)}
+      <p class="muted">Pro tips / boosters</p>
+      <p>${esc(farm.tips || "")}</p>
       <p><a class="act" href="${esc(farmHref(farm.id))}">Open farming card</a></p>` : "";
     const src = sources.length
       ? `<ul class="modlist">${sources.map((s) => `<li><b>${esc(s.place)}</b> — ${esc(s.detail || s.kind || "")}${s.rotation ? " · rotation " + esc(s.rotation) : ""}</li>`).join("")}</ul>`
@@ -302,7 +375,7 @@
     openDrawer(`<h3 id="drawer-title">Where to Farm: ${esc(title)}</h3>
       ${img(title, "wf-thumb wf-thumb-lg")}
       ${farmBlock}
-      <p class="muted">Fastest path: ${esc((drop && drop.fastest) || (farm && farm.fastest) || "See sources")}</p>
+      <p class="muted">Fastest path: ${esc((drop && drop.fastest) || (farm && ((farm.best && farm.best.method) || farm.fastest)) || "See sources")}</p>
       ${src}
       ${drop && drop.href ? `<p><a class="act" href="${esc(drop.href)}">Open in this app</a></p>` : ""}`);
   }
