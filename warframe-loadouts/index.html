@@ -12,26 +12,32 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <div class="shell">
-    <header class="masthead">
-      <div class="brand">
-        <div class="kicker">Arsenal reference</div>
-        <h1><a class="brand-link" href="#home">Warframe Loadouts</a></h1>
+    <header class="masthead" id="top-bar">
+      <div class="topbar-row">
+        <a class="brand-link brand-mini" href="#home">Warframe Loadouts</a>
+        <form class="global-search" id="global-search-form" role="search">
+          <label class="hidden" for="global-search-input">Search anything</label>
+          <input class="search global-search-input" id="global-search-input" type="search" placeholder="Search anything..." autocomplete="off" spellcheck="false" enterkeyhint="go">
+          <div class="search-drop hidden" id="global-search-drop" role="listbox" aria-label="Search results"></div>
+        </form>
+        <div class="meta-row">
+          <span class="pill" id="patch-pill">Patch</span>
+          <button type="button" class="act slim-act" data-open-help>Help</button>
+        </div>
       </div>
-      <div class="meta-row">
-        <span class="pill" id="patch-pill">Patch</span>
-        <span class="pill pending" id="status-pill">Not yet team-reviewed</span>
-        <button type="button" class="act" data-open-help>How to use this app</button>
-        <button type="button" class="act" data-open-issues>Known Issues</button>
-      </div>
+      <nav class="topnav" aria-label="Sections">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#warframes" data-nav="warframes">Warframes</a>
+        <a href="#weapons" data-nav="weapons">Weapons</a>
+        <a href="#companions" data-nav="companions">Companions</a>
+        <a href="#activities" data-nav="activities">Activities</a>
+        <a href="#events" data-nav="events">Events</a>
+        <a href="#weekly" data-nav="weekly">This Week</a>
+        <a href="#find-by-mod" data-nav="find-by-mod">Find by Mod</a>
+        <a href="#issues" data-nav="issues">Known Issues</a>
+        <a href="#saved" data-nav="saved">Saved</a>
+      </nav>
     </header>
-
-    <nav class="topnav" aria-label="Sections">
-      <a href="#home" data-nav="home">Home</a>
-      <a href="#warframes" data-nav="warframes">Warframes</a>
-      <a href="#weapons" data-nav="weapons">Weapons</a>
-      <a href="#activities" data-nav="activities">Activities</a>
-      <a href="#events" data-nav="events">Events</a>
-    </nav>
 
     <p class="error hidden" id="boot-error"></p>
 
@@ -40,24 +46,24 @@
         <div class="hero">
           <div class="hero-emblem" aria-hidden="true"></div>
           <h2 class="hero-title">Find a build</h2>
-          <p class="lead hero-lead">Riven-free loadouts for every Warframe and the activities that need them, each marked Not yet team-reviewed or Team-reviewed.</p>
-          <form class="home-search" id="home-search-form" role="search">
-            <label class="hidden" for="home-search-input">Search Warframes, activities, events, and builds</label>
-            <input class="search home-search-input" id="home-search-input" type="search" placeholder="Search a Warframe, activity, event, or build" autocomplete="off" spellcheck="false">
-            <button type="submit" class="act primary home-search-btn">Search</button>
-          </form>
-          <div id="home-results" aria-live="polite"></div>
+          <p class="lead hero-lead">Riven-free loadouts from 0 Forma up to God, plus the activities that need them.</p>
         </div>
+        <div id="home-live"></div>
         <div class="cat-grid">
           <a class="card cat-card" href="#warframes">
             <span class="group-tag">Library</span>
             <h3>Warframes</h3>
-            <p>Every Warframe A to Z, each with a Forma ladder on its own page: a build at every Forma count, from 0 up to its God build.</p>
+            <p>Every Warframe A to Z, each with a Forma ladder from 0 Forma up to God.</p>
           </a>
           <a class="card cat-card" href="#weapons">
             <span class="group-tag">Library</span>
             <h3>Weapons</h3>
-            <p>Every weapon with a full Forma ladder, A to Z, each on its own page: a build at every Forma count, from 0 up to its God build.</p>
+            <p>Every weapon with a full Forma ladder, from 0 Forma up to God.</p>
+          </a>
+          <a class="card cat-card" href="#companions">
+            <span class="group-tag">Library</span>
+            <h3>Companions</h3>
+            <p>Panzer, Venari, and Venari Prime ladders, plus Nautilus Prime, Diriga, and Vasca Kavat from activity builds.</p>
           </a>
           <a class="card cat-card" href="#activities">
             <span class="group-tag">Modes</span>
@@ -69,11 +75,24 @@
             <h3>Events</h3>
             <p>What each returning event is, how it works, what is worth farming, and the loadout that fits.</p>
           </a>
+          <a class="card cat-card" href="#weekly">
+            <span class="group-tag">Reset</span>
+            <h3>This Week</h3>
+            <p>Live timers, weekly notes, and the top fitting builds for each reset.</p>
+          </a>
         </div>
         <div class="cat-row">
           <a class="cat-quiet" href="#all-round">Best All-Round: the Uriel loadout</a>
-          <a class="cat-quiet" href="#weekly">This Week: weekly reset notes and fitting builds</a>
+          <a class="cat-quiet" href="#find-by-mod">Find by Mod / Arcane / Helminth</a>
+          <a class="cat-quiet" href="#issues">Known Issues: in-game bugs and exploits</a>
+          <a class="cat-quiet" href="#editor">Build Your Own</a>
         </div>
+      </section>
+
+      <section class="panel" id="panel-search" aria-label="Search">
+        <h2 class="section-title">Search</h2>
+        <p class="lead">Search Warframes, weapons, companions, ladder steps, mods, arcanes, Helminth, activities, events, This Week, and Known Issues.</p>
+        <div id="search-page-results"></div>
       </section>
 
       <section class="panel" id="panel-warframes" aria-label="Warframes">
@@ -92,9 +111,18 @@
         <div id="weapon-root"><p class="muted">Loading…</p></div>
       </section>
 
+      <section class="panel" id="panel-companions" aria-label="Companions">
+        <div id="companions-root"><p class="muted">Loading…</p></div>
+      </section>
+
+      <section class="panel" id="panel-companion" aria-label="Companion builds">
+        <div id="companion-root"><p class="muted">Loading…</p></div>
+      </section>
+
       <section class="panel" id="panel-activities" aria-label="Activities">
         <div id="activity-browse">
-          <p class="lead">One card per activity. Open a card to see its filled loadout and the riven-free Quick Builds that fit, each marked Not yet team-reviewed or Team-reviewed.</p>
+          <p class="lead">One card per activity. Open a card to see its filled loadout and the riven-free Quick Builds that fit.</p>
+          <div id="activity-tools"></div>
           <div id="activity-groups" style="margin-top:16px"></div>
         </div>
         <div id="activity-detail" class="hidden"></div>
@@ -106,12 +134,27 @@
       </section>
 
       <section class="panel" id="panel-weekly" aria-label="This Week">
+        <div id="weekly-live"></div>
         <div id="weekly-root"></div>
       </section>
 
       <section class="panel" id="panel-events" aria-label="Events">
         <div id="events-filters"></div>
         <div id="events-root"><p class="muted">Loading…</p></div>
+      </section>
+
+      <section class="panel" id="panel-find" aria-label="Find by Mod">
+        <h2 class="section-title">Find by Mod / Arcane / Helminth</h2>
+        <p class="lead">Filter library builds by mod, arcane, Helminth ability, mode, and Forma count.</p>
+        <div id="quick-builds-root"><p class="muted">Loading mod data…</p></div>
+      </section>
+
+      <section class="panel" id="panel-saved" aria-label="Saved">
+        <div id="saved-root"></div>
+      </section>
+
+      <section class="panel" id="panel-issues" aria-label="Known Issues">
+        <div id="issues-root"></div>
       </section>
 
       <section class="panel" id="panel-editor" aria-label="Build Your Own">
@@ -127,6 +170,13 @@
     </footer>
   </div>
 
+  <nav class="bottom-nav" aria-label="Phone shortcuts">
+    <a href="#home" data-bottom="home">Home</a>
+    <a href="#search" data-bottom="search">Search</a>
+    <a href="#weekly" data-bottom="weekly">This Week</a>
+    <a href="#saved" data-bottom="saved">Saved</a>
+  </nav>
+
   <div class="modal-overlay" id="app-modal" hidden role="dialog" aria-modal="true" aria-hidden="true">
     <div class="modal" role="document">
       <button type="button" class="modal-close act" data-close-modal aria-label="Close">Close</button>
@@ -138,6 +188,8 @@
   <script src="alternates.js" defer></script>
   <script src="extras.js" defer></script>
   <script src="events.js" defer></script>
+  <script src="search.js" defer></script>
+  <script src="live.js" defer></script>
   <script src="modscreen.js" defer></script>
   <script src="app.js" defer></script>
 </body>

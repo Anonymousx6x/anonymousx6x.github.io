@@ -1,0 +1,282 @@
+/* Universal instant search for Warframe Loadouts. */
+(function (root) {
+  "use strict";
+
+  const ALIASES = {
+    sp: ["steel path"],
+    "steel path": ["steel path", "steel-path"],
+    eda: ["deep archimedea", "eda"],
+    eta: ["temporal archimedea", "eta"],
+    eso: ["elite sanctuary onslaught", "eso"],
+    "level cap": ["steel path", "level cap", "endurance"],
+    "this week": ["this week", "weekly"],
+    weekly: ["this week", "weekly"],
+    baro: ["baro", "baro ki teer", "baro ki'teer"],
+    "known issues": ["known issues", "issues"],
+    bugs: ["known issues", "bugs"],
+    exploits: ["known issues", "exploits"],
+    issues: ["known issues"],
+    byo: ["build your own", "editor"],
+    "build your own": ["build your own", "editor"],
+    "find by mod": ["find by mod", "quick builds"],
+    companions: ["companions"],
+    panzer: ["panzer vulpaphyla", "panzer"],
+    venari: ["venari", "venari prime"]
+  };
+
+  function slugify(text) {
+    return String(text || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  }
+
+  function norm(text) {
+    return String(text || "")
+      .toLowerCase()
+      .replace(/['’]/g, "")
+      .replace(/[^a-z0-9]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function compact(text) {
+    return norm(text).replace(/\s+/g, "");
+  }
+
+  function levenshtein(a, b) {
+    if (a === b) return 0;
+    if (!a.length) return b.length;
+    if (!b.length) return a.length;
+    if (Math.abs(a.length - b.length) > 2) return 99;
+    const prev = new Array(b.length + 1);
+    const cur = new Array(b.length + 1);
+    for (let j = 0; j <= b.length; j++) prev[j] = j;
+    for (let i = 1; i <= a.length; i++) {
+      cur[0] = i;
+      for (let j = 1; j <= b.length; j++) {
+        const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+      }
+      for (let j = 0; j <= b.length; j++) prev[j] = cur[j];
+    }
+    return prev[b.length];
+  }
+
+  function expandQuery(q) {
+    const n = norm(q);
+    const extra = ALIASES[n] || [];
+    return [n, compact(q), ...extra.map(norm), ...extra.map(compact)].filter(Boolean);
+  }
+
+  function tokenFuzzy(query, target) {
+    const qt = norm(query).split(" ").filter(Boolean);
+    const tt = norm(target).split(" ").filter(Boolean);
+    if (!qt.length || !tt.length) return 99;
+    let worst = 0;
+    for (const q of qt) {
+      let best = 99;
+      for (const t of tt) {
+        if (t.includes(q) || q.includes(t)) best = Math.min(best, 0);
+        else best = Math.min(best, levenshtein(q, t));
+      }
+      worst = Math.max(worst, best);
+    }
+    return worst;
+  }
+
+  function scoreEntry(query, entry) {
+    const variants = expandQuery(query);
+    const hay = entry.hay;
+    const hayC = entry.compact;
+    const qCompact = compact(query);
+    const short = qCompact.length <= 3;
+    let best = 0;
+    for (const v of variants) {
+      if (!v) continue;
+      const vc = compact(v);
+      if (hay === v || hayC === vc || norm(entry.title) === v || compact(entry.title) === vc) best = Math.max(best, 140);
+      else if ((entry.aliases || []).some((a) => norm(a) === v || compact(a) === vc)) best = Math.max(best, 135);
+      else if (norm(entry.title).startsWith(v) || compact(entry.title).startsWith(vc)) best = Math.max(best, 110);
+      else if (!short && (hay.startsWith(v) || hayC.startsWith(vc))) best = Math.max(best, 100);
+      else if (!short && (hay.includes(" " + v) || hay.startsWith(v + " ") || hay.includes(v) || hayC.includes(vc))) best = Math.max(best, 80);
+      else if (!short) {
+        const dist = Math.min(levenshtein(vc, compact(entry.title)), tokenFuzzy(v, entry.title));
+        if (dist <= 1) best = Math.max(best, 70 - dist * 5);
+        else if (dist === 2 && vc.length >= 5) best = Math.max(best, 55);
+      }
+    }
+    const tokens = norm(query).split(" ").filter(Boolean);
+    if (tokens.length > 1 && tokens.every((t) => hay.includes(t) || hayC.includes(t))) {
+      best = Math.max(best, 90);
+    }
+    if (entry.step && tokens.some((t) => entry.step.includes(t) || t === "forma" || t === "god" || t === "budget")) {
+      best += 8;
+    }
+    const groupBoost = { Warframes: 12, Weapons: 12, Companions: 14, Activities: 10, Pages: 10, Events: 8, "Ladder steps": 4, Mods: 0, Arcanes: 2, Helminth: 2, "Known Issues": 3 };
+    if (best) best += groupBoost[entry.group] || 0;
+    return best;
+  }
+
+  function add(index, entry) {
+    const hay = norm([entry.title, entry.subtitle, ...(entry.aliases || [])].join(" "));
+    index.push({
+      ...entry,
+      hay,
+      compact: hay.replace(/\s+/g, "")
+    });
+  }
+
+  function stepSlugForFrame(rec, buildsById, index) {
+    const ids = rec.ladder || [];
+    const id = ids[index];
+    const build = buildsById[id];
+    if (index === ids.length - 1) return "god";
+    if (id === rec.best || /budget/i.test((build && build.title) || "")) return "budget";
+    const n = build && build.forma ? build.forma.total : index;
+    return n + "-forma";
+  }
+
+  function stepSlugForLadder(ladder, index) {
+    const b = ladder[index];
+    if (index === ladder.length - 1) return "god";
+    if (/budget/i.test((b && b.title) || "")) return "budget";
+    const n = b && b.forma ? b.forma.total : index;
+    return n + "-forma";
+  }
+
+  function buildIndex(data, events, issues) {
+    const index = [];
+    const builds = data.quickBuilds || [];
+    const byId = {};
+    builds.forEach((b) => { byId[b.id] = b; });
+
+    add(index, { group: "Pages", title: "This Week", subtitle: "Weekly resets and fitting builds", href: "#weekly", aliases: ["this week", "weekly", "reset"] });
+    add(index, { group: "Pages", title: "Known Issues", subtitle: "In-game Warframe bugs, exploits, and broken interactions", href: "#issues", aliases: ["known issues", "bugs", "exploits", "issues"] });
+    add(index, { group: "Pages", title: "Best All-Round", subtitle: "Uriel loadout", href: "#all-round", aliases: ["best all round", "all round", "uriel"] });
+    add(index, { group: "Pages", title: "Build Your Own", subtitle: "Arsenal editor", href: "#editor", aliases: ["build your own", "editor", "arsenal"] });
+    add(index, { group: "Pages", title: "Find by Mod / Arcane / Helminth", subtitle: "Filter builds by mod, arcane, Helminth, mode, and Forma", href: "#find-by-mod", aliases: ["find by mod", "quick builds", "helminth"] });
+    add(index, { group: "Pages", title: "Saved", subtitle: "Pinned and recently viewed builds", href: "#saved", aliases: ["saved", "favorites", "recent"] });
+    add(index, { group: "Pages", title: "Companions", subtitle: "Companion Forma ladders", href: "#companions", aliases: ["companions", "pets"] });
+    add(index, { group: "Activities", title: "Steel Path", subtitle: "Level cap and general Steel Path", href: "#activities/steel-path", aliases: ["sp", "steel path", "level cap"] });
+    add(index, { group: "Activities", title: "Deep Archimedea", subtitle: "EDA", href: "#activities/deep-archimedea", aliases: ["eda", "deep archimedea"] });
+    add(index, { group: "Activities", title: "Temporal Archimedea", subtitle: "ETA", href: "#activities/temporal-archimedea", aliases: ["eta", "temporal archimedea"] });
+    add(index, { group: "Activities", title: "Elite Sanctuary Onslaught", subtitle: "ESO", href: "#activities/elite-sanctuary-onslaught", aliases: ["eso", "elite sanctuary onslaught"] });
+    add(index, { group: "Pages", title: "Baro Ki'Teer", subtitle: "This Week vendor notes and live inventory", href: "#weekly", aliases: ["baro", "baro kiteer"] });
+
+    (data.frames || []).forEach((f) => {
+      const slug = slugify(f.name);
+      add(index, { group: "Warframes", title: f.name, subtitle: "Warframe ladder", href: "#warframe/" + slug, aliases: [f.name, f.name.replace(/ Prime$/, "")] });
+      (f.ladder || []).forEach((id, i) => {
+        const b = byId[id];
+        const step = stepSlugForFrame(f, byId, i);
+        const label = step === "god" ? "God" : step === "budget" ? "Budget" : step.replace("-", " ");
+        add(index, {
+          group: "Ladder steps",
+          title: f.name + " · " + label,
+          subtitle: "Warframe step",
+          href: "#warframe/" + slug + "/" + step,
+          aliases: [f.name, label, step, (b && b.title) || ""],
+          step
+        });
+      });
+    });
+
+    const weaponFams = new Map();
+    const companionFams = new Map();
+    builds.forEach((b) => {
+      if (b.ladder == null) return;
+      if (b.kind === "companion" || b.kind === "companionWeapon") {
+        if (!companionFams.has(b.item)) companionFams.set(b.item, []);
+        companionFams.get(b.item).push(b);
+      } else if (b.kind !== "warframe") {
+        if (!weaponFams.has(b.item)) weaponFams.set(b.item, []);
+        weaponFams.get(b.item).push(b);
+      }
+    });
+    weaponFams.forEach((steps, name) => {
+      const ladder = steps.slice().sort((a, b) => a.forma.total - b.forma.total);
+      const slug = slugify(name);
+      add(index, { group: "Weapons", title: name, subtitle: "Weapon ladder", href: "#weapon/" + slug, aliases: [name] });
+      ladder.forEach((b, i) => {
+        const step = stepSlugForLadder(ladder, i);
+        const label = step === "god" ? "God" : step === "budget" ? "Budget" : step.replace("-", " ");
+        add(index, { group: "Ladder steps", title: name + " · " + label, subtitle: "Weapon step", href: "#weapon/" + slug + "/" + step, aliases: [name, label, b.title], step });
+      });
+    });
+    companionFams.forEach((steps, name) => {
+      const ladder = steps.slice().sort((a, b) => a.forma.total - b.forma.total);
+      const slug = slugify(name);
+      add(index, { group: "Companions", title: name, subtitle: "Companion ladder", href: "#companion/" + slug, aliases: [name, name.replace(" Vulpaphyla", ""), name.replace(" Prime", "")] });
+      ladder.forEach((b, i) => {
+        const step = stepSlugForLadder(ladder, i);
+        const label = step === "god" ? "God" : step === "budget" ? "Budget" : step.replace("-", " ");
+        add(index, { group: "Ladder steps", title: name + " · " + label, subtitle: "Companion step", href: "#companion/" + slug + "/" + step, aliases: [name, label, b.title], step });
+      });
+    });
+
+    ["Nautilus Prime", "Diriga", "Vasca Kavat"].forEach((name) => {
+      add(index, { group: "Companions", title: name, subtitle: "Used on activity builds", href: "#companion/" + slugify(name), aliases: [name] });
+    });
+
+    const mods = new Set();
+    const arcanes = new Set();
+    const helminths = new Set();
+    builds.forEach((b) => {
+      (b.mods || []).forEach((m) => { if (m) mods.add(m); });
+      if (b.top) mods.add(b.top);
+      if (b.exilus) mods.add(b.exilus);
+      (b.arcanes || []).forEach((a) => { if (a) arcanes.add(a); });
+      if (b.helminth) helminths.add(String(b.helminth).split(/\s+over\s+/i)[0].replace(/\.$/, "").trim());
+    });
+    mods.forEach((name) => add(index, { group: "Mods", title: name, subtitle: "Find builds that use this mod", href: "#find-by-mod?q=" + encodeURIComponent(name), aliases: [name] }));
+    arcanes.forEach((name) => add(index, { group: "Arcanes", title: name, subtitle: "Find builds that use this arcane", href: "#find-by-mod?arcane=" + encodeURIComponent(name), aliases: [name, name.replace(/^Arcane /, "")] }));
+    helminths.forEach((name) => { if (name) add(index, { group: "Helminth", title: name, subtitle: "Find builds that subsume this ability", href: "#find-by-mod?helminth=" + encodeURIComponent(name), aliases: [name] }); });
+
+    (data.activities || []).forEach((a) => {
+      add(index, { group: "Activities", title: a.name, subtitle: a.group || "Activity", href: "#activities/" + a.id, aliases: [a.name, a.group, a.summary] });
+      (a.subActivities || []).forEach((s) => {
+        add(index, { group: "Activities", title: s.name, subtitle: a.name, href: "#activities/" + a.id + "/" + s.id, aliases: [s.name, a.name] });
+      });
+    });
+
+    ((events && events.events) || []).forEach((e) => {
+      add(index, { group: "Events", title: e.name, subtitle: e.kind || "Event", href: "#events?q=" + encodeURIComponent(e.name), aliases: [e.name, e.kind, e.group] });
+    });
+
+    ((issues && issues.items) || []).forEach((it) => {
+      add(index, { group: "Known Issues", title: it.title, subtitle: it.status || "Issue", href: "#issues", aliases: [it.title, it.summary, ...(it.affected || []), ...(it.symptoms || [])] });
+    });
+
+    return index;
+  }
+
+  function search(index, query, limit) {
+    const q = String(query || "").trim();
+    if (!q) return [];
+    const scored = [];
+    for (const entry of index) {
+      const score = scoreEntry(q, entry);
+      if (score >= 55) scored.push({ entry, score });
+    }
+    scored.sort((a, b) => b.score - a.score || a.entry.title.localeCompare(b.entry.title));
+    const seen = new Set();
+    const out = [];
+    for (const row of scored) {
+      const key = row.entry.href + "|" + row.entry.title;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push(row.entry);
+      if (out.length >= (limit || 40)) break;
+    }
+    return out;
+  }
+
+  function groupResults(results) {
+    const map = new Map();
+    results.forEach((r) => {
+      if (!map.has(r.group)) map.set(r.group, []);
+      map.get(r.group).push(r);
+    });
+    return [...map.entries()].map(([group, items]) => ({ group, items }));
+  }
+
+  root.WFSearch = { buildIndex, search, groupResults, slugify, norm, compact };
+})(typeof window !== "undefined" ? window : globalThis);

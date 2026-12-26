@@ -1,8 +1,8 @@
 /* Shared search, filters, hash, shards, guides, and dialogs for Warframe Loadouts v2. */
 (function (root) {
   "use strict";
-  const TAB_IDS = ["home", "warframes", "frame", "weapons", "weapon", "activities", "events", "all-round", "weekly", "editor"];
-  const LEGACY_TABS = { "quick-builds": "warframes", "builder": "editor", "mods": "editor" };
+  const TAB_IDS = ["home", "search", "warframes", "frame", "weapons", "weapon", "companions", "companion", "activities", "events", "all-round", "weekly", "editor", "find-by-mod", "saved", "issues"];
+  const LEGACY_TABS = { "quick-builds": "find-by-mod", "builder": "editor", "mods": "editor" };
   const filtersByTab = {};
   let shardData = null;
   let guides = { builds: {} };
@@ -38,7 +38,11 @@
       activityId: tab === "activities" ? (parts[1] || null) : null,
       subId: tab === "activities" ? (parts[2] || null) : null,
       frameSlug: tab === "frame" ? (parts[1] || null) : null,
+      frameStep: tab === "frame" ? (parts[2] || null) : null,
       weaponSlug: tab === "weapon" ? (parts[1] || null) : null,
+      weaponStep: tab === "weapon" ? (parts[2] || null) : null,
+      companionSlug: tab === "companion" ? (parts[1] || null) : null,
+      companionStep: tab === "companion" ? (parts[2] || null) : null,
       filters
     };
   }
@@ -47,8 +51,9 @@
     if (LEGACY_TABS[tab]) tab = LEGACY_TABS[tab];
     let path;
     if (tab === "home") path = "home";
-    else if (tab === "frame") path = "warframe/" + (activityId || "");
-    else if (tab === "weapon") path = "weapon/" + (activityId || "");
+    else if (tab === "frame") path = "warframe/" + (activityId || "") + (subId ? "/" + subId : "");
+    else if (tab === "weapon") path = "weapon/" + (activityId || "") + (subId ? "/" + subId : "");
+    else if (tab === "companion") path = "companion/" + (activityId || "") + (subId ? "/" + subId : "");
     else {
       path = tab;
       if (tab === "activities" && activityId) {
@@ -56,7 +61,7 @@
         if (subId) path += "/" + subId;
       }
     }
-    const f = filtersByTab[tab] || {};
+    const f = (tab === "find-by-mod" ? (filtersByTab["quick-builds"] || filtersByTab[tab]) : filtersByTab[tab]) || {};
     const qs = new URLSearchParams();
     Object.keys(f).sort().forEach((k) => { if (f[k]) qs.set(k, f[k]); });
     const q = qs.toString();
@@ -150,6 +155,11 @@
     if (f.incarnon === "1" && !/incarnon/i.test((b.title || "") + " " + (b.item || ""))) return false;
     if (f.incarnon === "0" && /incarnon/i.test((b.title || "") + " " + (b.item || ""))) return false;
     if (f.arcane && !(b.arcanes || []).includes(f.arcane)) return false;
+    if (f.mod) {
+      const want = f.mod.toLowerCase();
+      const bag = [b.top, b.exilus, ...(b.mods || [])].join(" ").toLowerCase();
+      if (!bag.includes(want)) return false;
+    }
     if (f.shard) {
       const shards = b.shards || [];
       if (!shards.some((s) => s.color === f.shard)) return false;
@@ -555,7 +565,7 @@
   function renderHelp() {
     return `<h3 id="help-title">How to use this app</h3>
       <h4>Finding a build</h4>
-      <p>The home page is a search box and three doors. Search finds Warframes, activities, events, and builds by name. Warframes opens the library A to Z: every Warframe has its own page with a Forma ladder, a build at every Forma count from 0 up to its God build, with the Budget build anchoring the low steps, each with a computed Forma total and where every Forma goes. Activities holds one card per game mode, with its filled loadout and the riven-free Quick Builds that fit. Events lists recurring and returning events (Plague Star, Dog Days, Belly of the Beast, Thermia Fractures, Star Days, Nights of Naberus and more), with what each one is, how it works, what is worth farming, and a loadout. Dog Days shows the forced Soaktron and Noodletron gear instead of a build. Best All-Round and This Week sit quietly under the three doors on the home page. Each build is marked Not yet team-reviewed until it is Team-reviewed. Team-reviewed means the review team agreed on the build. Best All-Round lists a Uriel loadout for general Steel Path. Steel Path (General) lists a Team-reviewed Vauban Prime loadout. The overall rating is AT RISK.</p>
+      <p>The sticky search box finds Warframes, weapons, companions, ladder steps, mods, arcanes, Helminth, activities, events, This Week, Known Issues, Best All-Round, and Build Your Own. Home opens Warframes, Weapons, Companions, Activities, Events, and This Week. Each Warframe, weapon, and companion ladder page has a step switcher from 0 Forma through Budget and later Forma counts up to God, and the chosen step stays in the page link. Find by Mod filters the library by mod, arcane, Helminth, mode, and Forma. Known Issues tracks in-game Warframe bugs, unintended interactions, and exploits. Each build is marked Not yet team-reviewed until it is Team-reviewed.</p>
       <h4>Build Your Own arsenal</h4>
       <p>Every build has an Open in Build Your Own button. It opens the arsenal editor loaded with that build. Use the slot buttons to edit the Warframe, primary, secondary, or melee, then tap a slot to place a mod, set a polarity, or load a recommended Quick Build. Capacity is the bar at the top. Warframes also have two arcane slots and five Archon Shard slots. Guns and melee have a weapon arcane slot (a weapon Arcane Adapter is required in game). Your setup is saved in this browser only.</p>
       <h4>Forma warning</h4>
@@ -563,7 +573,7 @@
       <h4>Apply Forma</h4>
       <p>Apply these Forma, or Auto Forma, places the fewest-Forma plan on the slots. Remove all Forma returns the built-in polarities. After the first Forma you can swap polarities between slots for free.</p>
       <h4>Search and filters</h4>
-      <p>Search on the home page is the main finder. Inside Warframes there is one quiet refinement, review status (Not yet team-reviewed or Team-reviewed). Events keeps its own search box and group filter. Page links carry the view and any Events filters, so you can share or bookmark them.</p>
+      <p>Search in the top bar is the main finder. Warframes, Weapons, Companions, and Activities also have a local filter and an A to Z jump bar. Events keeps its own search box and group filter. Page links carry the view, ladder step, and filters, so you can share or bookmark them.</p>
       <h4>Saving</h4>
       <p>The arsenal editor writes to local storage in this browser (key wf-modscreen-v2). Nothing is uploaded. Clearing site data, or another browser, starts a fresh setup.</p>`;
   }
@@ -571,18 +581,91 @@
   function hasIssues() {
     return !!(issues.items && issues.items.length);
   }
-  function renderIssues() {
-    const items = issues.items || [];
-    const rows = items.map((it) => {
-      const plan = it.status === "Fix planned" && it.plan ? `<p class="issue-plan">${esc(it.plan)}</p>` : "";
-      return `<article class="issue-card">
-        <div class="issue-head"><h4>${esc(it.title)}</h4><span class="pill status-${esc(it.status).toLowerCase().replace(/\s+/g, "-")}">${esc(it.status)}</span></div>
-        <p>${esc(it.detail)}</p>${plan}</article>`;
-    }).join("");
-    return `<h3 id="issues-title">${esc(issues.title || "Known Issues")}</h3>
-      <p>${esc(issues.intro || "")}</p>
-      <div class="issue-list">${rows}</div>`;
+  const ISSUE_TYPES = [
+    { id: "", label: "All" },
+    { id: "bug", label: "In-Game Bugs" },
+    { id: "exploit", label: "Unintended / Exploits" },
+    { id: "interaction", label: "Broken Interactions" }
+  ];
+  const ISSUE_STATUS = [
+    { id: "", label: "All" },
+    { id: "live", label: "Live Now" },
+    { id: "watch", label: "Watch" },
+    { id: "patched", label: "Patched" }
+  ];
+  const ISSUE_AREAS = [
+    { id: "warframes", label: "Warframes" },
+    { id: "weapons", label: "Weapons" },
+    { id: "companions", label: "Companions" },
+    { id: "mods", label: "Mods & Arcanes" },
+    { id: "missions", label: "Missions & Systems" }
+  ];
+  const ISSUE_TYPE_LABEL = { bug: "In-Game Bug", exploit: "Unintended / Exploit", interaction: "Broken Interaction" };
+  const ISSUE_STATUS_LABEL = { live: "Live Now", watch: "Watch", patched: "Patched" };
+
+  function issueHay(it) {
+    return [it.title, it.summary, it.detail, it.impact_on_builds, it.patch, it.category, it.status, it.area, ...(it.affected || []), ...(it.symptoms || [])].join(" ").toLowerCase();
   }
+
+  function issueHref(name, frames, weapons, companions) {
+    const slug = String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    if ((frames || []).some((f) => String(f.name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") === slug)) return "#warframe/" + slug;
+    if ((weapons || []).some((w) => String(w || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") === slug)) return "#weapon/" + slug;
+    if ((companions || []).some((c) => String(c || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") === slug)) return "#companion/" + slug;
+    return "";
+  }
+
+  function renderIssues(opts) {
+    opts = opts || {};
+    const f = opts.filters || {};
+    const q = String(f.q || "").trim().toLowerCase();
+    const items = (issues.items || []).filter((it) => {
+      if (f.type && it.category !== f.type) return false;
+      if (f.status && it.status !== f.status) return false;
+      if (q && !issueHay(it).includes(q)) return false;
+      return true;
+    });
+    const typePills = ISSUE_TYPES.map((t) => `<button type="button" class="chip" data-issue-type="${esc(t.id)}" aria-pressed="${(f.type || "") === t.id ? "true" : "false"}">${esc(t.label)}</button>`).join("");
+    const statusPills = ISSUE_STATUS.map((t) => `<button type="button" class="chip" data-issue-status="${esc(t.id)}" aria-pressed="${(f.status || "") === t.id ? "true" : "false"}">${esc(t.label)}</button>`).join("");
+    const groups = ISSUE_AREAS.map((area) => {
+      const rows = items.filter((it) => it.area === area.id);
+      if (!rows.length) return "";
+      const cards = rows.map((it) => {
+        const affected = (it.affected || []).map((name) => {
+          const href = issueHref(name, opts.frames, opts.weapons, opts.companions);
+          return href ? `<a class="issue-affected" href="${esc(href)}">${esc(name)}</a>` : `<span class="issue-affected">${esc(name)}</span>`;
+        }).join("");
+        return `<article class="issue-card">
+          <div class="issue-head">
+            <h4>${esc(it.title)}</h4>
+            <div class="issue-badges">
+              <span class="pill issue-status issue-${esc(it.status)}">${esc(ISSUE_STATUS_LABEL[it.status] || it.status)}</span>
+              <span class="pill">${esc(ISSUE_TYPE_LABEL[it.category] || it.category)}</span>
+              <span class="pill">${esc(it.patch || "")}</span>
+            </div>
+          </div>
+          <p class="issue-kicker">Affected</p>
+          <div class="issue-affected-row">${affected || "<span class='muted'>Not listed</span>"}</div>
+          <p class="issue-kicker">What Happens</p>
+          <p>${esc(it.summary || it.detail || "")}</p>
+          <p class="issue-kicker">Impact on Builds</p>
+          <p>${esc(it.impact_on_builds || "")}</p>
+          ${it.source ? `<p class="muted small">Source: <a href="${esc(it.source)}" target="_blank" rel="noopener noreferrer">${esc(it.source)}</a></p>` : ""}
+        </article>`;
+      }).join("");
+      return `<section class="issue-group"><h3 class="section-title">${esc(area.label)} <span class="muted">(${rows.length})</span></h3><div class="issue-list">${cards}</div></section>`;
+    }).join("");
+    return `<h2 class="section-title" id="issues-title">${esc(issues.title || "Known Issues")}</h2>
+      <p class="lead">${esc(issues.intro || "In-game Warframe bugs, unintended interactions, and exploits. This list tracks the game, not website glitches.")}</p>
+      <p class="muted small">Patch ${esc(issues.patch || "")}. Updated ${esc(issues.updated || "")}. ${issues.source ? `Source: <a href="${esc(issues.source)}" target="_blank" rel="noopener noreferrer">${esc(issues.sourceTitle || "Known Issues")}</a>.` : ""}</p>
+      <label class="hidden" for="issues-search">Search known issues</label>
+      <input class="search" id="issues-search" data-issue-q type="search" placeholder="Search Warframe, weapon, mod, arcane, mission, or symptom" value="${esc(f.q || "")}" autocomplete="off">
+      <div class="chips issue-pills" aria-label="Filter by type">${typePills}</div>
+      <div class="chips issue-pills" aria-label="Filter by status">${statusPills}</div>
+      ${groups || `<p class="muted" data-no-results>No known issues match that search.</p>`}`;
+  }
+
+  function getIssues() { return issues; }
 
   /* ---------- dialogs ---------- */
   function openModal(id, html, labelId) {
@@ -927,7 +1010,7 @@
     modeTags, matchBuild, matchActivity, matchText, select, chip, filterBar, bindFilterBar, syncFilterMeta, formaValue, hasAny,
     bonusList, bonusById, emptyShards, formatShard, shardTotals, shardIneligible, formatSource, shardColors: () => (shardData && shardData.colors) || [],
     shardSource: () => (shardData && shardData.source) || "https://wiki.warframe.com/w/Archon_Shard",
-    getGuide, renderGuideBody, renderActivityGuide, renderHelp, renderIssues, hasIssues, isHeldLoadout, isFilledLoadout,
+    getGuide, renderGuideBody, renderActivityGuide, renderHelp, renderIssues, hasIssues, getIssues, isHeldLoadout, isFilledLoadout,
     openModal, closeModal, bindModals, esc, ensureWideFiltersOpen, isWideFilters, contextFor, scoreBuild, assembleKit, assembleLoadout, emptyLoadout, vehicleSlotNames, pickBestKit, listFittingKits, listTeamReviewedFits, fitReason, exactTags, alsoTagSet, allModeTags, statusLabel, STATUS_PENDING, STATUS_AGREED, modeNote, emptyModeReason, emptyModeCite, dateValue, shareWriteup, formatSource, formatBestRiven, looksLikePath
   };
   root.WFUI = api;
