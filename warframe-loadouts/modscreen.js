@@ -3,6 +3,15 @@
   "use strict";
   const E = window.WFEngine;
   const STATUS = "Not yet team-reviewed";
+  const STATUS_AGREED = "Team-reviewed";
+  function statusText(b) {
+    return window.WFUI && window.WFUI.statusLabel ? window.WFUI.statusLabel(b) : ((b && b.status) || STATUS);
+  }
+  function statusPillHtml(b) {
+    const st = statusText(b);
+    const cls = st === STATUS_AGREED ? "pill status-team-reviewed" : "pill pending";
+    return `<span class="${cls}">${esc(st)}</span>`;
+  }
   const KIND_LABEL = { warframe: "Warframe", primary: "Primary", secondary: "Secondary", melee: "Melee", companion: "Companion", companionWeapon: "Companion weapon" };
   const SLOT_KINDS = ["warframe", "primary", "secondary", "melee"];
   const S = {
@@ -566,7 +575,7 @@
       <div class="mod-grid">${S.cfg.slots.map((s, i) => modCard("s" + i, s, r.ev.slots[i])).join("")}</div>`;
     const problems = r.problems.length ? `<ul class="warn-list probs">${r.problems.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : "";
     const srcLabel = (S.loadedBuild && window.WFUI && window.WFUI.formatSource) ? window.WFUI.formatSource(S.loadedBuild.source) : "";
-    const lb = S.loadedBuild ? `<div class="loaded">Loaded: <b>${esc(S.loadedBuild.title)}</b> <span class="pill pending">${esc(window.WFUI && window.WFUI.statusLabel ? window.WFUI.statusLabel(S.loadedBuild) : STATUS)}</span> <span class="muted">${esc(S.loadedBuild.date)}${srcLabel ? " \u00B7 " + esc(srcLabel) : ""}</span> <button type="button" class="act" data-guide-build="${esc(S.loadedBuild.id)}">How to use this build</button></div>` : "";
+    const lb = S.loadedBuild ? `<div class="loaded">Loaded: <b>${esc(S.loadedBuild.title)}</b> ${statusPillHtml(S.loadedBuild)} <span class="muted">${esc(S.loadedBuild.date)}${srcLabel ? " \u00B7 " + esc(srcLabel) : ""}</span> <button type="button" class="act" data-guide-build="${esc(S.loadedBuild.id)}">How to use this build</button></div>` : "";
     root.innerHTML = `
       <div class="arsenal">
         ${slotBar()}
@@ -636,7 +645,7 @@
         <div><span class="group-tag">${esc(KIND_LABEL[b.kind] || b.kind)} \u00B7 ${esc(b.date)}</span><h3>${esc(b.title)}</h3><p class="muted">${esc(b.activity)}</p></div>
         <div class="forma-total" aria-label="Total Forma ${f.total}"><span class="ft-num">${f.total}</span><span class="ft-lab">Forma total</span>${f.umbra ? `<span class="ft-sub">${f.regular} Forma + ${f.umbra} Umbra</span>` : ""}</div>
       </div>
-      <span class="pill pending">${esc(window.WFUI && window.WFUI.statusLabel ? window.WFUI.statusLabel(b) : (b.status || STATUS))}</span>
+      ${statusPillHtml(b)}
       <dl class="kv">
         <dt>${esc(b.kind === "warframe" ? "Frame" : "Weapon")}</dt><dd><button type="button" class="item-chip" data-farm-item="${esc(b.item)}" data-farm-kind="${esc(b.kind)}">${esc(b.item)}</button> <button type="button" class="farm-pill" data-farm-item="${esc(b.item)}" data-farm-kind="${esc(b.kind)}">Where to Farm</button></dd>
         ${b.top ? `<dt>${b.kind === "warframe" ? "Aura" : "Stance"}</dt><dd><button type="button" class="mod-chip" data-mod-detail="${esc(b.top)}" data-mod-kind="mod">${esc(b.top)}</button>${rankSuffix(planByKey.top)}</dd>` : ""}
