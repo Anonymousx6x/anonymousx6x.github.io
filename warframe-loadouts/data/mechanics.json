@@ -1,0 +1,177 @@
+{
+  "meta": {
+    "title": "Mechanics & Broken Synergies",
+    "patch": "Hotfix 45.0.5.1",
+    "updated": "2026-12-26",
+    "armorFormula": "Damage reduction = 90% * sqrt(armor / 2700), capped at 90%. At 2700 armor the target has 90% DR.",
+    "eximus9999": {
+      "overguard": 12418719.93,
+      "health": 14660000
+    }
+  },
+  "playbooks": [
+    {
+      "id": "armor",
+      "title": "Armor Scaling & Stripping",
+      "aliases": [
+        "armor",
+        "armor strip",
+        "corrosive",
+        "heat strip",
+        "jade shadows",
+        "pillage",
+        "terrify",
+        "unairu"
+      ],
+      "summary": "After Jade Shadows, armor damage reduction uses a square-root curve: 90% * sqrt(armor / 2700). 2700 armor is the 90% cap.",
+      "body": [
+        "A fully armored target at 2700 armor takes 90% less health damage. Below that, DR falls with the square root, so the last points of armor still matter but stripping half the armor is a huge damage gain.",
+        "Worked example: 50% Heat strip on 2700 armor leaves 1350 armor. DR = 90% * sqrt(1350/2700) = 63.64%.",
+        "Worked example: 10 Corrosive stacks strip 80% armor, leaving 540. DR = 90% * sqrt(540/2700) = 40.25%.",
+        "Heat armor strip is 50% at full Heat stacks and is the simple weapon answer. Corrosive reaches 80% at 10 stacks (more with Emerald shards). Ability strips such as Pillage, Terrify, and Unairu Caustic Strike can fully strip if you meet their Strength or setup checks.",
+        "Do not mix two half-strips and assume they add in a straight line. Recalculate remaining armor, then plug it into the square-root formula."
+      ],
+      "builds": [
+        {
+          "label": "Saryn Prime",
+          "href": "#warframe/saryn-prime"
+        },
+        {
+          "label": "Hydroid Prime",
+          "href": "#warframe/hydroid-prime"
+        },
+        {
+          "label": "Steel Path",
+          "href": "#activities/steel-path"
+        }
+      ]
+    },
+    {
+      "id": "toxin",
+      "title": "Toxin Survival",
+      "aliases": [
+        "toxin",
+        "toxin proc",
+        "shield gate toxin",
+        "gas city"
+      ],
+      "summary": "Toxin bypasses shields. Shield gating does not save you from a Toxin proc or a Toxin Eximus.",
+      "body": [
+        "If the damage type is Toxin, it hits health directly. A full shield bar is not a buffer.",
+        "Real answers: Rolling Guard to cleanse and grant brief immunity, Arcane Resistance, status immunity windows, Overguard, health tanking with Adaptation, and Vazarin Protective Sling for a squad save.",
+        "On Infested, Gas City, and some Archon fights, build as if shields are already gone. Bring health, armor or DR, and a cleanse.",
+        "Never tell a new player to 'just shield gate' a Toxin proc. That advice is how people die in one tick."
+      ],
+      "builds": [
+        {
+          "label": "Cyte-09",
+          "href": "#warframe/cyte-09"
+        },
+        {
+          "label": "Rolling Guard builds",
+          "href": "#find-by-mod?q=Rolling%20Guard"
+        },
+        {
+          "label": "Infested / Survival",
+          "href": "#activities/survival"
+        }
+      ]
+    },
+    {
+      "id": "shield-gating",
+      "title": "Shield Gating & Survival in the Gaps",
+      "aliases": [
+        "shield gate",
+        "shield gating",
+        "brief respite",
+        "augur",
+        "catalyzing shields"
+      ],
+      "summary": "When shields break, you get a short invulnerability window. Recast a shield restore before the next hit lands.",
+      "body": [
+        "Shield gating is a timing tool for health-fragile casters. It is not immunity, and it does nothing against Toxin.",
+        "The loop is: shields break, gate starts, you restore shields with Brief Respite, Augur mods, or an ability, then you can gate again.",
+        "If you cannot recast in time, you need health, Overguard, or Rolling Guard as the backup. Level-cap Eximus will punish a missed gate.",
+        "Catalyzing Shields and similar tools change the gate math. Read the current mod text in the drawer before you copy a video from an older patch."
+      ],
+      "builds": [
+        {
+          "label": "Saryn Prime",
+          "href": "#warframe/saryn-prime"
+        },
+        {
+          "label": "Find Brief Respite",
+          "href": "#find-by-mod?q=Brief%20Respite"
+        }
+      ]
+    },
+    {
+      "id": "overguard",
+      "title": "Overguard & Level-Cap Eximus Stripping",
+      "aliases": [
+        "overguard",
+        "eximus",
+        "magnetic",
+        "level cap",
+        "9999",
+        "fortifier"
+      ],
+      "summary": "Level 9999 Eximus units carry about 12,418,719.93 Overguard and 14,660,000 Health. Overguard must die before health damage matters.",
+      "body": [
+        "Overguard is a separate bar. Crowd control and many status effects do not apply until Overguard is gone.",
+        "Magnetic procs increase damage to Overguard. That is why Magnetic is the default Eximus element on many Steel Path guns.",
+        "Secondary Fortifier and similar Overguard tools exist for weapons that cannot stack Magnetic well. Viral, Heat, and Electric still matter after Overguard drops, because they scale on health.",
+        "Use the calculator on this page: enter remaining armor after strip, then compare Overguard and health pools at level 9999."
+      ],
+      "builds": [
+        {
+          "label": "Steel Path",
+          "href": "#activities/steel-path"
+        },
+        {
+          "label": "Torid",
+          "href": "#weapon/torid"
+        },
+        {
+          "label": "Laetum",
+          "href": "#weapon/laetum"
+        }
+      ]
+    },
+    {
+      "id": "broken-synergies",
+      "title": "Active Unpatched Broken Synergies",
+      "aliases": [
+        "melee influence",
+        "acid shells",
+        "cyte-09",
+        "breach surge",
+        "nourish",
+        "shock trooper",
+        "broken"
+      ],
+      "summary": "These interactions are live on Hotfix 45.0.5.1. They are strong, and some are also tracked on the Known Issues tab.",
+      "body": [
+        "Melee Influence spreads the melee's status to nearby enemies. Pair it with a primer or a high-status melee and the room takes the same proc.",
+        "Acid Shells still scales with the weapon's elemental damage in ways that over-perform on clustered Infested and some bosses. Check Known Issues if a hotfix lands.",
+        "Cyte-09 Seek / Resupply / Evade can shoot through some walls and geometry. That is why Cyte-09 ladders in this app lean on Neutralizer line of sight and Evade repositioning rather than standing still.",
+        "Breach Surge, Nourish, and Shock Trooper still multiply weapon damage in ways that stack with Roar-style faction buffs. This app's God steps that subsume Roar or Nourish are built around that, not around a riven.",
+        "If a synergy is listed as patched on Known Issues, stop using the old loop. This playbook only lists interactions that are still active."
+      ],
+      "builds": [
+        {
+          "label": "Cyte-09",
+          "href": "#warframe/cyte-09"
+        },
+        {
+          "label": "Melee Influence",
+          "href": "#find-by-mod?arcane=Melee%20Influence"
+        },
+        {
+          "label": "Known Issues",
+          "href": "#issues"
+        }
+      ]
+    }
+  ]
+}

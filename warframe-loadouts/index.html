@@ -33,6 +33,9 @@
         <a href="#activities" data-nav="activities">Activities</a>
         <a href="#events" data-nav="events">Events</a>
         <a href="#weekly" data-nav="weekly">This Week</a>
+        <a href="#live" data-nav="live">Live Timers</a>
+        <a href="#farming" data-nav="farming">Farming</a>
+        <a href="#mechanics" data-nav="mechanics">Mechanics</a>
         <a href="#find-by-mod" data-nav="find-by-mod">Find by Mod</a>
         <a href="#issues" data-nav="issues">Known Issues</a>
         <a href="#saved" data-nav="saved">Saved</a>
@@ -80,11 +83,27 @@
             <h3>This Week</h3>
             <p>Live timers, weekly notes, and the top fitting builds for each reset.</p>
           </a>
+          <a class="card cat-card" href="#live">
+            <span class="group-tag">Timers</span>
+            <h3>Live Timers</h3>
+            <p>Cetus, Earth, Vallis, Deimos, Duviri, resets, Baro, fissures, Sortie, and Archon Hunt.</p>
+          </a>
+          <a class="card cat-card" href="#farming">
+            <span class="group-tag">Farm</span>
+            <h3>Farming</h3>
+            <p>Fastest nodes for Orokin Cells, Argon, Endo, Kuva, relics, and Update 45 Tau materials.</p>
+          </a>
+          <a class="card cat-card" href="#mechanics">
+            <span class="group-tag">Playbook</span>
+            <h3>Mechanics</h3>
+            <p>Armor, Toxin, shield gating, Overguard, and the synergies that still work.</p>
+          </a>
         </div>
         <div class="cat-row">
           <a class="cat-quiet" href="#all-round">Best All-Round: the Uriel loadout</a>
           <a class="cat-quiet" href="#find-by-mod">Find by Mod / Arcane / Helminth</a>
           <a class="cat-quiet" href="#issues">Known Issues: in-game bugs and exploits</a>
+          <a class="cat-quiet" href="#live">Live Timers</a>
           <a class="cat-quiet" href="#editor">Build Your Own</a>
         </div>
       </section>
@@ -157,6 +176,18 @@
         <div id="issues-root"></div>
       </section>
 
+      <section class="panel" id="panel-farming" aria-label="Farming">
+        <div id="farming-root"><p class="muted">Loading…</p></div>
+      </section>
+
+      <section class="panel" id="panel-mechanics" aria-label="Mechanics">
+        <div id="mechanics-root"><p class="muted">Loading…</p></div>
+      </section>
+
+      <section class="panel" id="panel-live" aria-label="Live Timers">
+        <div id="live-root"><p class="muted">Loading…</p></div>
+      </section>
+
       <section class="panel" id="panel-editor" aria-label="Build Your Own">
         <h2 class="section-title">Build Your Own</h2>
         <p class="lead">The in-game style arsenal. It opens here loaded with the build you picked. Switch slots to edit the Warframe and each weapon. Watch capacity, and see how many Forma you need when you run out. Missing a mod? Mark it as not owned and the app proposes alternatives and retunes the whole build around your pick.</p>
@@ -184,12 +215,21 @@
     </div>
   </div>
 
+  <div class="drawer-overlay" id="farm-drawer" hidden role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="drawer-title">
+    <div class="drawer" role="document">
+      <button type="button" class="modal-close act" data-close-drawer aria-label="Close">Close</button>
+      <div class="drawer-body"></div>
+    </div>
+  </div>
+
   <script src="engine.js" defer></script>
   <script src="alternates.js" defer></script>
   <script src="extras.js" defer></script>
   <script src="events.js" defer></script>
   <script src="search.js" defer></script>
+  <script src="images.js" defer></script>
   <script src="live.js" defer></script>
+  <script src="wave2.js" defer></script>
   <script src="modscreen.js" defer></script>
   <script src="app.js" defer></script>
 </body>

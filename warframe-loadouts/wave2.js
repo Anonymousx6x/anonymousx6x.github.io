@@ -1,0 +1,498 @@
+/* Wave 2: farming, where-to-farm, upgrade diff, mod drawer, mechanics calculator. */
+(function (root) {
+  "use strict";
+
+  const state = {
+    farming: null,
+    mechanics: null,
+    drops: null,
+    farmQ: "",
+    farmCat: "",
+    mechQ: "",
+    fissureFilter: { path: "", tier: "" }
+  };
+
+  const esc = (t) => String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const $ = (id) => document.getElementById(id);
+
+  function slugify(text) {
+    return String(text || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  }
+
+  async function loadJson(url) {
+    const res = await fetch(url, { cache: "no-store" });
+    if (!res.ok) throw new Error(url + " " + res.status);
+    return res.json();
+  }
+
+  async function load() {
+    const [farming, mechanics, drops] = await Promise.all([
+      loadJson("data/farming.json").catch(() => ({ resources: [], categories: [], lootFrames: [] })),
+      loadJson("data/mechanics.json").catch(() => ({ playbooks: [] })),
+      loadJson("data/drops.json").catch(() => ({ items: {}, stats: { mods: {}, arcanes: {} } }))
+    ]);
+    state.farming = farming;
+    state.mechanics = mechanics;
+    state.drops = drops;
+    return state;
+  }
+
+  function img(name, cls) {
+    return window.WFImages ? window.WFImages.html(name, cls) : "";
+  }
+
+  function farmHref(id) {
+    return "#farming/" + id;
+  }
+
+  function lookupDrop(name) {
+    const items = (state.drops && state.drops.items) || {};
+    if (items[name]) return items[name];
+    const key = Object.keys(items).find((k) => k.toLowerCase() === String(name || "").toLowerCase());
+    return key ? items[key] : null;
+  }
+
+  function lookupFarm(query) {
+    const q = String(query || "").toLowerCase().trim();
+    if (!q) return null;
+    return ((state.farming && state.farming.resources) || []).find((r) => {
+      if (r.id === q || r.name.toLowerCase() === q) return true;
+      return (r.aliases || []).some((a) => a === q || q.includes(a) || a.includes(q));
+    }) || null;
+  }
+
+  function lootLinks(ids) {
+    const frames = (state.farming && state.farming.lootFrames) || [];
+    return (ids || []).map((id) => frames.find((f) => f.id === id)).filter(Boolean).map((f) =>
+      `<a class="farm-loot" href="${esc(f.href)}">${img(f.name, "wf-thumb wf-thumb-sm")}<span>${esc(f.name)}</span><span class="muted small">${esc(f.role)}</span></a>`
+    ).join("");
+  }
+
+  function resourceCard(r) {
+    return `<article class="farm-card" id="farm-${esc(r.id)}" data-farm-card="${esc(r.id)}">
+      <div class="farm-card-head">
+        ${img(r.image || r.name, "wf-thumb wf-thumb-lg")}
+        <div>
+          <span class="group-tag">${esc(r.category)}</span>
+          <h3>${esc(r.name)}</h3>
+        </div>
+      </div>
+      <dl class="kv">
+        <dt>Fastest node / method</dt><dd>${esc(r.fastest)}</dd>
+        <dt>Steel Path vs Normal</dt><dd>${esc(r.steelPath)}</dd>
+        <dt>Pro tips / boosters</dt><dd>${esc(r.tips)}</dd>
+      </dl>
+      <p class="muted" style="margin:10px 0 6px">Best loot frame / squad synergy</p>
+      <div class="farm-loot-row">${lootLinks(r.loot) || "<span class='muted'>No loot frame is required for this farm.</span>"}</div>
+    </article>`;
+  }
+
+  function renderFarming(opts) {
+    const rootEl = $("farming-root");
+    if (!rootEl) return;
+    const data = state.farming || { resources: [], categories: [] };
+    const q = (opts && opts.q != null ? opts.q : state.farmQ) || "";
+    const cat = (opts && opts.cat != null ? opts.cat : state.farmCat) || "";
+    state.farmQ = q;
+    state.farmCat = cat;
+    const needle = q.toLowerCase().trim();
+    const shown = (data.resources || []).filter((r) => {
+      if (cat && r.category !== cat) return false;
+      if (!needle) return true;
+      const hay = [r.name, r.category, r.fastest, r.tips, ...(r.aliases || [])].join(" ").toLowerCase();
+      return hay.includes(needle);
+    }).sort((a, b) => a.name.localeCompare(b.name));
+    const pills = [`<button type="button" class="chip" data-farm-cat="" aria-pressed="${cat ? "false" : "true"}">All</button>`]
+      .concat((data.categories || []).map((c) => `<button type="button" class="chip" data-farm-cat="${esc(c)}" aria-pressed="${cat === c ? "true" : "false"}">${esc(c)}</button>`))
+      .join("");
+    const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map((ch) =>
+      `<button type="button" class="az-btn" data-az="${ch}" data-az-list="farming">${ch}</button>`).join("");
+    let last = "";
+    const cards = shown.map((r) => {
+      const letter = r.name.charAt(0).toUpperCase();
+      const head = letter !== last ? `<h3 class="frame-letter" id="fm-letter-${esc(letter)}">${esc(letter)}</h3>` : "";
+      last = letter;
+      return head + resourceCard(r);
+    }).join("");
+    rootEl.innerHTML = `<h2 class="section-title">Resource Farming</h2>
+      <p class="lead">${esc((data.meta && data.meta.note) || "Where to farm the materials builds actually spend.")}</p>
+      <div class="list-tools">
+        <input class="search" id="farming-search" data-farm-q type="search" placeholder="Search resources, aliases, nodes" value="${esc(q)}" autocomplete="off">
+        <div class="chips">${pills}</div>
+        <div class="az-bar" aria-label="Jump A to Z">${letters}</div>
+      </div>
+      <div class="farm-grid">${cards || "<p class='muted'>No resources match that filter.</p>"}</div>`;
+    const jump = opts && opts.jump;
+    if (jump) {
+      const target = document.getElementById("farm-" + jump);
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    if (window.WFImages) window.WFImages.bind(rootEl);
+  }
+
+  function renderMechanics(opts) {
+    const rootEl = $("mechanics-root");
+    if (!rootEl) return;
+    const data = state.mechanics || { playbooks: [] };
+    const q = ((opts && opts.q != null ? opts.q : state.mechQ) || "").toLowerCase().trim();
+    state.mechQ = q;
+    const books = (data.playbooks || []).filter((p) => {
+      if (!q) return true;
+      return [p.title, p.summary, ...(p.aliases || []), ...(p.body || [])].join(" ").toLowerCase().includes(q);
+    });
+    const cards = books.map((p) => `<article class="mech-card" id="mech-${esc(p.id)}">
+      <h3>${esc(p.title)}</h3>
+      <p>${esc(p.summary)}</p>
+      ${(p.body || []).map((line) => `<p class="muted">${esc(line)}</p>`).join("")}
+      <div class="farm-loot-row">${(p.builds || []).map((b) => `<a class="act" href="${esc(b.href)}">${esc(b.label)}</a>`).join("")}</div>
+    </article>`).join("");
+    rootEl.innerHTML = `<h2 class="section-title">Mechanics & Broken Synergies</h2>
+      <p class="lead">Plain-English playbooks for Update 45 armor, Toxin, shield gating, Overguard, and the synergies that still work.</p>
+      <input class="search" id="mechanics-search" data-mech-q type="search" placeholder="Search mechanics" value="${esc(state.mechQ)}" autocomplete="off">
+      ${calculatorHtml()}
+      <div class="mech-grid">${cards || "<p class='muted'>No mechanics match that search.</p>"}</div>`;
+    bindCalculator(rootEl);
+    const jump = opts && opts.jump;
+    if (jump) {
+      const target = document.getElementById("mech-" + jump) || document.getElementById("armor-calc");
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  function armorDR(armor) {
+    const a = Math.max(0, Number(armor) || 0);
+    if (a <= 0) return 0;
+    return 0.9 * Math.sqrt(a / 2700);
+  }
+
+  function pct(n) {
+    return (n * 100).toFixed(2) + "%";
+  }
+
+  function calculatorHtml() {
+    const heatArmor = 1350;
+    const corrArmor = 540;
+    return `<section class="calc-card" id="armor-calc">
+      <h3>Live Armor & Eximus Breakpoint Calculator</h3>
+      <p class="muted">Jade Shadows formula: damage reduction = 90% × √(armor / 2700). Level 9999 Eximus reference: 12,418,719.93 Overguard and 14,660,000 Health.</p>
+      <div class="calc-grid">
+        <label>Base armor <input class="search" id="calc-armor" type="number" min="0" step="1" value="2700"></label>
+        <label>Strip % <input class="search" id="calc-strip" type="number" min="0" max="100" step="1" value="50"></label>
+      </div>
+      <p class="calc-out" id="calc-out"></p>
+      <ul class="modlist">
+        <li>50% Heat strip = ${heatArmor.toLocaleString()} armor = <b data-heat-dr>${pct(armorDR(heatArmor))}</b> DR</li>
+        <li>10 Corrosive stacks = ${corrArmor.toLocaleString()} armor = <b data-corr-dr>${pct(armorDR(corrArmor))}</b> DR</li>
+        <li>Level 9999 Eximus Overguard: <b>12,418,719.93</b></li>
+        <li>Level 9999 Eximus Health: <b>14,660,000</b></li>
+      </ul>
+    </section>`;
+  }
+
+  function bindCalculator(rootEl) {
+    const armorEl = rootEl.querySelector("#calc-armor");
+    const stripEl = rootEl.querySelector("#calc-strip");
+    const out = rootEl.querySelector("#calc-out");
+    if (!armorEl || !stripEl || !out) return;
+    const run = () => {
+      const base = Math.max(0, Number(armorEl.value) || 0);
+      const strip = Math.min(100, Math.max(0, Number(stripEl.value) || 0));
+      const remain = base * (1 - strip / 100);
+      out.innerHTML = `Remaining armor <b>${remain.toLocaleString(undefined, { maximumFractionDigits: 2 })}</b> · Damage reduction <b data-calc-dr>${pct(armorDR(remain))}</b>`;
+    };
+    armorEl.addEventListener("input", run);
+    stripEl.addEventListener("input", run);
+    run();
+  }
+
+  function farmButton(name, kind) {
+    if (!name) return "";
+    return `<button type="button" class="farm-pill" data-farm-item="${esc(name)}" data-farm-kind="${esc(kind || "")}">Where to Farm</button>`;
+  }
+
+  function modChip(name, kind) {
+    if (!name) return "";
+    const k = kind || "mod";
+    return `<button type="button" class="mod-chip" data-mod-detail="${esc(name)}" data-mod-kind="${esc(k)}">${img(name, "wf-thumb wf-thumb-xs")}<span>${esc(name)}</span></button>`;
+  }
+
+  function itemChip(name, kind) {
+    if (!name) return "";
+    return `<button type="button" class="item-chip" data-farm-item="${esc(name)}" data-farm-kind="${esc(kind || "item")}">${img(name, "wf-thumb wf-thumb-xs")}<span>${esc(name)}</span></button>`;
+  }
+
+  function enhanceBuildDom(rootEl) {
+    if (!rootEl) return;
+    rootEl.querySelectorAll(".bcard, .loadout-slot, .build").forEach((card) => {
+      if (card.dataset.wave2 === "1") return;
+      card.dataset.wave2 = "1";
+      card.querySelectorAll(".modlist li").forEach((li) => {
+        if (li.querySelector("[data-mod-detail]")) return;
+        const raw = li.textContent.replace(/^\d+\.\s*/, "").replace(/\s*Where to Farm\s*$/, "").trim();
+        const text = raw.replace(/\s*\(rank \d+ of \d+\)\s*$/, "").trim();
+        if (!text) return;
+        const rank = (raw.match(/\(rank \d+ of \d+\)/) || [""])[0];
+        li.innerHTML = `${modChip(text, "mod")} ${rank ? `<span class="muted small">${esc(rank)}</span>` : ""} ${farmButton(text, "mod")}`;
+      });
+      card.querySelectorAll("dd").forEach((dd) => {
+        const dt = dd.previousElementSibling;
+        const label = dt ? dt.textContent : "";
+        const value = dd.textContent.trim();
+        if (!value || value === "none listed") return;
+        if (/^(Frame|Weapon|Aura|Stance|Exilus)$/i.test(label)) {
+          const kind = /frame/i.test(label) ? "warframe" : /aura|stance|exilus/i.test(label) ? "mod" : "item";
+          dd.innerHTML = kind === "mod" ? `${modChip(value, "mod")} ${farmButton(value, "mod")}` : `${itemChip(value, kind)} ${farmButton(value, kind)}`;
+        } else if (/^Arcane/i.test(label)) {
+          dd.innerHTML = value.split(/\s*,\s*/).map((n) => `${modChip(n, "arcane")} ${farmButton(n, "arcane")}`).join(" ");
+        } else if (/^Helminth$/i.test(label)) {
+          const donor = value.split(/\s+over\s+/i)[0].replace(/\.$/, "").trim();
+          dd.innerHTML = `${esc(value)} ${farmButton(donor, "helminth")}`;
+        }
+      });
+      card.querySelectorAll(".kit-shards, .arcane-line").forEach((p) => {
+        const text = p.textContent || "";
+        if (/^Arcanes:/i.test(text)) {
+          const names = text.replace(/^Arcanes:\s*/i, "").split(/\s*,\s*/).filter(Boolean);
+          p.innerHTML = `Arcanes: ${names.map((n) => `${modChip(n, "arcane")} ${farmButton(n, "arcane")}`).join(" ")}`;
+        }
+      });
+    });
+    if (window.WFImages) window.WFImages.bind(rootEl);
+  }
+
+  function polarName(p) {
+    return { V: "Madurai", D: "Vazarin", "-": "Naramon", "=": "Zenurik", R: "Unairu", Y: "Penjaga", U: "Umbra", "*": "Universal" }[p] || (p || "none");
+  }
+
+  function openDrawer(html) {
+    const overlay = $("farm-drawer");
+    const body = overlay && overlay.querySelector(".drawer-body");
+    if (!overlay || !body) return;
+    body.innerHTML = html;
+    overlay.hidden = false;
+    overlay.setAttribute("aria-hidden", "false");
+    document.body.classList.add("drawer-open");
+    if (window.WFImages) window.WFImages.bind(overlay);
+    const close = overlay.querySelector("[data-close-drawer]");
+    if (close) close.focus();
+  }
+
+  function closeDrawer() {
+    const overlay = $("farm-drawer");
+    if (!overlay) return;
+    overlay.hidden = true;
+    overlay.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("drawer-open");
+  }
+
+  function farmDrawer(name) {
+    const farm = lookupFarm(name);
+    const drop = lookupDrop(name);
+    const title = (farm && farm.name) || (drop && drop.name) || name;
+    const sources = (drop && drop.sources) || [];
+    const farmBlock = farm ? `<dl class="kv">
+        <dt>Fastest node / method</dt><dd>${esc(farm.fastest)}</dd>
+        <dt>Steel Path vs Normal</dt><dd>${esc(farm.steelPath)}</dd>
+        <dt>Pro tips / boosters</dt><dd>${esc(farm.tips)}</dd>
+      </dl>
+      <p><a class="act" href="${esc(farmHref(farm.id))}">Open farming card</a></p>` : "";
+    const src = sources.length
+      ? `<ul class="modlist">${sources.map((s) => `<li><b>${esc(s.place)}</b> — ${esc(s.detail || s.kind || "")}${s.rotation ? " · rotation " + esc(s.rotation) : ""}</li>`).join("")}</ul>`
+      : `<p class="muted">No drop table row is stored for this name yet. Use the Codex, Market, or the farming card if this is a resource.</p>`;
+    openDrawer(`<h3 id="drawer-title">Where to Farm: ${esc(title)}</h3>
+      ${img(title, "wf-thumb wf-thumb-lg")}
+      ${farmBlock}
+      <p class="muted">Fastest path: ${esc((drop && drop.fastest) || (farm && farm.fastest) || "See sources")}</p>
+      ${src}
+      ${drop && drop.href ? `<p><a class="act" href="${esc(drop.href)}">Open in this app</a></p>` : ""}`);
+  }
+
+  function drainAt(base, rank) {
+    const b = Number(base);
+    if (!Number.isFinite(b)) return null;
+    return b + Number(rank || 0);
+  }
+
+  function capacityLine(base, maxRank) {
+    const atMax = drainAt(base, maxRank);
+    if (atMax == null) return "n/a";
+    if (Number(base) < 0) return Math.abs(atMax) + " capacity granted at rank " + maxRank;
+    return atMax + " drain at rank " + maxRank;
+  }
+
+  function modDrawer(name, kind) {
+    const stats = ((state.drops && state.drops.stats) || {})[kind === "arcane" ? "arcanes" : "mods"] || {};
+    const rec = stats[name] || {};
+    const drop = lookupDrop(name);
+    const maxRank = rec.maxRank != null ? rec.maxRank : ((rec.ranks || []).length ? rec.ranks.length - 1 : 0);
+    const base = rec.baseDrain;
+    const maxDrain = base != null ? drainAt(base, maxRank) : null;
+    const ranks = (rec.ranks || []).map((r) => `<li>Rank ${r.rank}: ${esc((r.text || "").replace(/\\n/g, " "))}</li>`).join("");
+    const findHref = kind === "arcane"
+      ? "#find-by-mod?arcane=" + encodeURIComponent(name)
+      : "#find-by-mod?q=" + encodeURIComponent(name);
+    openDrawer(`<h3 id="drawer-title">${esc(name)}</h3>
+      ${img(name, "wf-thumb wf-thumb-lg")}
+      <dl class="kv">
+        <dt>Type</dt><dd>${esc(rec.type || kind)}</dd>
+        ${kind !== "arcane" ? `<dt>Polarity</dt><dd>${esc(polarName(rec.polarity))} (${esc(rec.polarity || "none")})</dd>
+        <dt>${Number(base) < 0 ? "Base capacity bonus" : "Base drain"}</dt><dd>${esc(base != null ? Math.abs(base) : "n/a")}</dd>
+        <dt>Max rank</dt><dd>${esc(maxRank)}</dd>
+        <dt>${Number(base) < 0 ? "Max capacity bonus" : "Max drain"}</dt><dd>${esc(capacityLine(base, maxRank))}</dd>
+        <dt>Capacity math</dt><dd>${Number(base) < 0 ? "Aura and stance mods grant capacity. Matching polarity doubles the bonus. Opposite polarity keeps 80% of the bonus." : "Matching polarity halves drain (round up). Opposite polarity raises drain by 25% (round up). Drain at rank R is base + R."}</dd>` : ""}
+        <dt>Rarity</dt><dd>${esc(rec.rarity || "n/a")}</dd>
+      </dl>
+      <p>${esc(rec.description || "")}</p>
+      ${ranks ? `<p class="muted">Rank-by-rank stats</p><ul class="modlist">${ranks}</ul>` : ""}
+      <p class="muted">Where to farm</p>
+      <p>${esc((drop && drop.fastest) || "See sources")}</p>
+      <ul class="modlist">${((drop && drop.sources) || []).map((s) => `<li><b>${esc(s.place)}</b> — ${esc(s.detail || "")}</li>`).join("")}</ul>
+      <p class="kit-actions">
+        <button type="button" class="act" data-farm-item="${esc(name)}" data-farm-kind="${esc(kind)}">Where to Farm</button>
+        <a class="act" href="${esc(findHref)}">See all builds using this ${kind === "arcane" ? "arcane" : "mod"}</a>
+      </p>`);
+  }
+
+  function namesOf(build) {
+    const mods = [];
+    if (build.top) mods.push(build.top);
+    if (build.exilus) mods.push(build.exilus);
+    (build.mods || []).forEach((m) => { if (m) mods.push(m); });
+    return mods;
+  }
+
+  function upgradeHtml(prev, next, label) {
+    if (!prev || !next) return "";
+    const a = new Set(namesOf(prev));
+    const b = new Set(namesOf(next));
+    const added = [...b].filter((m) => !a.has(m));
+    const removed = [...a].filter((m) => !b.has(m));
+    const kept = [...b].filter((m) => a.has(m));
+    const formaA = (prev.forma && prev.forma.total) || 0;
+    const formaB = (next.forma && next.forma.total) || 0;
+    const stepsA = ((prev.forma && prev.forma.steps) || []).map((s) => (s.mod || s.slot) + ":" + (s.pol || ""));
+    const stepsB = ((next.forma && next.forma.steps) || []).map((s) => (s.mod || s.slot) + ":" + (s.pol || ""));
+    const newPol = stepsB.filter((s) => !stepsA.includes(s));
+    const arcA = new Set((prev.arcanes || []).filter(Boolean));
+    const arcB = (next.arcanes || []).filter(Boolean);
+    const newArcs = arcB.filter((x) => !arcA.has(x));
+    const shardA = JSON.stringify(prev.shards || []);
+    const shardB = JSON.stringify(next.shards || []);
+    const why = [];
+    if (added.length) why.push("New mods raise the stats this step is missing.");
+    if (formaB > formaA) why.push("Extra Forma pays for the higher-drain mods.");
+    if (newArcs.length) why.push("New arcanes are the jump in damage or energy.");
+    if (shardA !== shardB) why.push("Archon Shards change at this step.");
+    if (next.helminth && next.helminth !== prev.helminth) why.push("Helminth changes to " + next.helminth + ".");
+    return `<section class="upgrade-panel" data-upgrade-panel>
+      <h3 class="section-title">Compare Steps / What to Farm Next</h3>
+      <p class="lead">${esc(label)}. Farm the new mods and arcanes before you spend the Forma.</p>
+      <div class="upgrade-grid">
+        <article class="upgrade-col"><h4>${esc(prev.title || "Previous")}</h4><p class="muted">${formaA} Forma</p></article>
+        <article class="upgrade-col"><h4>${esc(next.title || "Next")}</h4><p class="muted">${formaB} Forma</p></article>
+      </div>
+      <p><b>Mods added</b></p>
+      <div class="chip-row">${added.map((m) => modChip(m, "mod") + farmButton(m, "mod")).join("") || "<span class='muted'>None</span>"}</div>
+      <p><b>Mods removed</b></p>
+      <div class="chip-row">${removed.map((m) => modChip(m, "mod")).join("") || "<span class='muted'>None</span>"}</div>
+      <p><b>Mods kept</b></p>
+      <p class="muted">${esc(kept.join(", ") || "None")}</p>
+      <p><b>Forma & polarity additions</b></p>
+      <p>${formaB - formaA} Forma this step. ${newPol.length ? esc(newPol.join(", ")) : "No new polarity rows."}</p>
+      <p><b>Arcane & Archon Shard upgrades</b></p>
+      <div class="chip-row">${newArcs.map((m) => modChip(m, "arcane") + farmButton(m, "arcane")).join("") || "<span class='muted'>No new arcanes</span>"}</div>
+      <p class="muted">${shardA !== shardB ? "Shards change on this step: " + esc((next.shards || []).map((s) => (s.tau ? "Tauforged " : "") + s.color + " " + s.bonus).join("; ")) : "Shards stay the same."}</p>
+      <p><b>Why this upgrade matters</b></p>
+      <p>${esc(why.join(" ") || "This step is a capacity or rank cleanup toward the next Forma count.")}</p>
+    </section>`;
+  }
+
+  function mountUpgrade(rootEl, ladder, selectedIndex, labelFor) {
+    if (!rootEl || !ladder || ladder.length < 2) return;
+    const wrap = document.createElement("div");
+    wrap.className = "upgrade-wrap";
+    const pairs = [];
+    for (let i = 0; i < ladder.length - 1; i++) {
+      const from = labelFor(ladder[i], i);
+      const to = labelFor(ladder[i + 1], i + 1);
+      pairs.push({ i, label: from + " → " + to });
+    }
+    const current = Math.min(selectedIndex, ladder.length - 2);
+    wrap.innerHTML = `<div class="chips" role="group" aria-label="Upgrade comparisons">${pairs.map((p) =>
+      `<button type="button" class="chip" data-upgrade-pair="${p.i}" aria-pressed="${p.i === current ? "true" : "false"}">${esc(p.label)}</button>`
+    ).join("")}</div>
+    <div id="upgrade-body">${upgradeHtml(ladder[current], ladder[current + 1], pairs[current].label)}</div>`;
+    rootEl.appendChild(wrap);
+    wrap.addEventListener("click", (event) => {
+      const btn = event.target.closest("[data-upgrade-pair]");
+      if (!btn) return;
+      const i = Number(btn.dataset.upgradePair) || 0;
+      wrap.querySelectorAll("[data-upgrade-pair]").forEach((el) => el.setAttribute("aria-pressed", el === btn ? "true" : "false"));
+      const body = wrap.querySelector("#upgrade-body");
+      if (body) body.innerHTML = upgradeHtml(ladder[i], ladder[i + 1], pairs[i].label);
+      enhanceBuildDom(wrap);
+      if (window.WFImages) window.WFImages.bind(wrap);
+    });
+    enhanceBuildDom(wrap);
+  }
+
+  function bind() {
+    document.body.addEventListener("click", (event) => {
+      if (event.target.closest("[data-close-drawer]")) {
+        closeDrawer();
+        return;
+      }
+      if (event.target.id === "farm-drawer") {
+        closeDrawer();
+        return;
+      }
+      const farmCat = event.target.closest("[data-farm-cat]");
+      if (farmCat) {
+        state.farmCat = farmCat.dataset.farmCat || "";
+        renderFarming();
+        return;
+      }
+      const farmItem = event.target.closest("[data-farm-item]");
+      if (farmItem) {
+        event.preventDefault();
+        farmDrawer(farmItem.dataset.farmItem);
+        return;
+      }
+      const mod = event.target.closest("[data-mod-detail]");
+      if (mod) {
+        event.preventDefault();
+        modDrawer(mod.dataset.modDetail, mod.dataset.modKind || "mod");
+        return;
+      }
+      const az = event.target.closest("[data-az-list='farming']");
+      if (az) {
+        const target = document.getElementById("fm-letter-" + az.dataset.az);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+    document.body.addEventListener("input", (event) => {
+      if (event.target.matches("[data-farm-q]")) {
+        const pos = event.target.selectionStart;
+        state.farmQ = event.target.value;
+        renderFarming();
+        const again = $("farming-search");
+        if (again) { again.focus(); try { again.setSelectionRange(pos, pos); } catch (e) { /* */ } }
+      }
+      if (event.target.matches("[data-mech-q]")) {
+        const pos = event.target.selectionStart;
+        state.mechQ = event.target.value;
+        renderMechanics();
+        const again = $("mechanics-search");
+        if (again) { again.focus(); try { again.setSelectionRange(pos, pos); } catch (e) { /* */ } }
+      }
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeDrawer();
+    });
+  }
+
+  root.WFWave2 = {
+    load, state, renderFarming, renderMechanics, enhanceBuildDom, mountUpgrade,
+    farmDrawer, modDrawer, closeDrawer, bind, armorDR, lookupFarm, slugify, calculatorHtml
+  };
+})(typeof window !== "undefined" ? window : globalThis);

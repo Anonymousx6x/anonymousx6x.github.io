@@ -21,7 +21,30 @@
     "find by mod": ["find by mod", "quick builds"],
     companions: ["companions"],
     panzer: ["panzer vulpaphyla", "panzer"],
-    venari: ["venari", "venari prime"]
+    venari: ["venari", "venari prime"],
+    live: ["live timers", "live", "timers"],
+    timers: ["live timers", "timers"],
+    cycles: ["live timers", "cycles"],
+    cetus: ["cetus", "plains of eidolon", "live timers"],
+    eidolon: ["eidolon", "cetus", "live timers"],
+    night: ["night", "cetus", "earth", "live timers"],
+    vallis: ["orb vallis", "vallis", "live timers"],
+    deimos: ["cambion drift", "deimos", "live timers"],
+    duviri: ["duviri", "live timers"],
+    fissures: ["void fissures", "fissures", "live timers"],
+    reset: ["daily reset", "weekly reset", "live timers"],
+    farming: ["farming", "resource farming"],
+    argon: ["argon crystals", "argon"],
+    "orokin cell": ["orokin cells", "orokin cell"],
+    endo: ["endo"],
+    kuva: ["kuva"],
+    lanthorn: ["entrati lanthorns", "lanthorn"],
+    plastids: ["plastids"],
+    credits: ["credits"],
+    forma: ["forma"],
+    tellurium: ["tellurium"],
+    oxium: ["oxium"],
+    mechanics: ["mechanics", "armor", "toxin"]
   };
 
   function slugify(text) {
@@ -110,7 +133,7 @@
     if (entry.step && tokens.some((t) => entry.step.includes(t) || t === "forma" || t === "god" || t === "budget")) {
       best += 8;
     }
-    const groupBoost = { Warframes: 12, Weapons: 12, Companions: 14, Activities: 10, Pages: 10, Events: 8, "Ladder steps": 4, Mods: 0, Arcanes: 2, Helminth: 2, "Known Issues": 3 };
+    const groupBoost = { Warframes: 12, Weapons: 12, Companions: 14, Activities: 10, Pages: 10, Events: 8, "Ladder steps": 4, Mods: 0, Arcanes: 2, Helminth: 2, "Known Issues": 3, Farming: 16, Mechanics: 12, "Live Timers": 14 };
     if (best) best += groupBoost[entry.group] || 0;
     return best;
   }
@@ -142,8 +165,9 @@
     return n + "-forma";
   }
 
-  function buildIndex(data, events, issues) {
+  function buildIndex(data, events, issues, extra) {
     const index = [];
+    extra = extra || {};
     const builds = data.quickBuilds || [];
     const byId = {};
     builds.forEach((b) => { byId[b.id] = b; });
@@ -155,6 +179,15 @@
     add(index, { group: "Pages", title: "Find by Mod / Arcane / Helminth", subtitle: "Filter builds by mod, arcane, Helminth, mode, and Forma", href: "#find-by-mod", aliases: ["find by mod", "quick builds", "helminth"] });
     add(index, { group: "Pages", title: "Saved", subtitle: "Pinned and recently viewed builds", href: "#saved", aliases: ["saved", "favorites", "recent"] });
     add(index, { group: "Pages", title: "Companions", subtitle: "Companion Forma ladders", href: "#companions", aliases: ["companions", "pets"] });
+    add(index, { group: "Live Timers", title: "Live Timers", subtitle: "Cycles, resets, Baro, fissures, Sortie, Archon Hunt", href: "#live", aliases: ["live", "timers", "cycles", "cetus", "eidolon", "night", "vallis", "deimos", "duviri", "fissures", "baro", "sortie", "archon", "reset", "live timers"] });
+    add(index, { group: "Pages", title: "Farming", subtitle: "Resource farming cards", href: "#farming", aliases: ["farming", "farm", "resources"] });
+    add(index, { group: "Mechanics", title: "Mechanics", subtitle: "Armor, Toxin, shield gating, Overguard, broken synergies", href: "#mechanics", aliases: ["mechanics", "armor", "toxin", "shield gating", "overguard"] });
+    ((extra.farming && extra.farming.resources) || []).forEach((r) => {
+      add(index, { group: "Farming", title: r.name, subtitle: r.fastest || "Farming card", href: "#farming/" + r.id, aliases: [r.name, ...(r.aliases || []), r.category] });
+    });
+    ((extra.mechanics && extra.mechanics.playbooks) || []).forEach((p) => {
+      add(index, { group: "Mechanics", title: p.title, subtitle: p.summary || "Mechanics playbook", href: "#mechanics/" + p.id, aliases: [p.title, ...(p.aliases || [])] });
+    });
     add(index, { group: "Activities", title: "Steel Path", subtitle: "Level cap and general Steel Path", href: "#activities/steel-path", aliases: ["sp", "steel path", "level cap"] });
     add(index, { group: "Activities", title: "Deep Archimedea", subtitle: "EDA", href: "#activities/deep-archimedea", aliases: ["eda", "deep archimedea"] });
     add(index, { group: "Activities", title: "Temporal Archimedea", subtitle: "ETA", href: "#activities/temporal-archimedea", aliases: ["eta", "temporal archimedea"] });

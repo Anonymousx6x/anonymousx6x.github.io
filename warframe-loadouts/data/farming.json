@@ -1,0 +1,836 @@
+{
+  "meta": {
+    "title": "Resource Farming",
+    "patch": "Hotfix 45.0.5.1",
+    "updated": "2026-12-26",
+    "note": "Fastest nodes and methods for the materials this app's builds actually spend. Loot-frame links open this app's own Nekros, Khora, Hydroid, Nova (Speedva), and Panzer pages."
+  },
+  "categories": [
+    "Core Resources",
+    "Rare & Boss Drops",
+    "Endo / Credits / Kuva",
+    "Relics / Aya / Forma",
+    "Open World",
+    "Endgame / Steel Path / Tau"
+  ],
+  "lootFrames": [
+    {
+      "id": "nekros",
+      "name": "Nekros",
+      "href": "#warframe/nekros",
+      "role": "Desecrate extra loot rolls on corpses"
+    },
+    {
+      "id": "nekros-prime",
+      "name": "Nekros Prime",
+      "href": "#warframe/nekros-prime",
+      "role": "Same Desecrate farm with Prime stats"
+    },
+    {
+      "id": "khora",
+      "name": "Khora",
+      "href": "#warframe/khora",
+      "role": "Pilfering Strangledome extra drops"
+    },
+    {
+      "id": "khora-prime",
+      "name": "Khora Prime",
+      "href": "#warframe/khora-prime",
+      "role": "Pilfering Strangledome on the Prime"
+    },
+    {
+      "id": "hydroid",
+      "name": "Hydroid",
+      "href": "#warframe/hydroid",
+      "role": "Pilfering Swarm tentacle loot"
+    },
+    {
+      "id": "hydroid-prime",
+      "name": "Hydroid Prime",
+      "href": "#warframe/hydroid-prime",
+      "role": "Pilfering Swarm on the Prime"
+    },
+    {
+      "id": "nova",
+      "name": "Nova",
+      "href": "#warframe/nova",
+      "role": "Speedva: negative Duration Molecular Prime for faster spawns"
+    },
+    {
+      "id": "nova-prime",
+      "name": "Nova Prime",
+      "href": "#warframe/nova-prime",
+      "role": "Speedva on Nova Prime"
+    },
+    {
+      "id": "panzer",
+      "name": "Panzer Vulpaphyla",
+      "href": "#companion/panzer-vulpaphyla",
+      "role": "Fetch vacuum and Viral spreading"
+    }
+  ],
+  "resources": [
+    {
+      "id": "orokin-cell",
+      "name": "Orokin Cells",
+      "category": "Rare & Boss Drops",
+      "aliases": [
+        "orokin cell",
+        "orokin cells",
+        "cells"
+      ],
+      "fastest": "Helene, Saturn (Defense) or Gabii, Ceres (Survival). Stay for rotation C on Helene.",
+      "steelPath": "Steel Path Helene is the usual late-game cell farm. Enemy density and extra rolls matter more than the Steel Path resource booster.",
+      "loot": [
+        "nekros",
+        "khora",
+        "nova",
+        "panzer"
+      ],
+      "tips": "Bring a Resource Drop Chance Booster and a Resource Booster. Nekros Desecrate plus a Speedva Nova is the classic squad. Cells also drop from bosses, but Helene is faster per hour.",
+      "image": "Orokin Cell"
+    },
+    {
+      "id": "argon-crystal",
+      "name": "Argon Crystals",
+      "category": "Rare & Boss Drops",
+      "aliases": [
+        "argon",
+        "argon crystal",
+        "argon crystals"
+      ],
+      "fastest": "Hepit, Void (Capture) for a fast extract, or Mot, Void (Survival) if you need a pile.",
+      "steelPath": "Steel Path Void Survival raises enemy level, not Argon count. Farm Normal Hepit unless you also want Steel Essence.",
+      "loot": [
+        "nekros",
+        "nova",
+        "panzer"
+      ],
+      "tips": "Argon decays after 24 hours (half remaining each day). Farm only what you will spend today. Resource Drop Chance Booster helps. Argon does not drop outside the Void.",
+      "image": "Argon Crystal"
+    },
+    {
+      "id": "plastids",
+      "name": "Plastids",
+      "category": "Core Resources",
+      "aliases": [
+        "plastid",
+        "plastids"
+      ],
+      "fastest": "Ophelia, Uranus (Survival) or Piscinas, Saturn (Survival). Dark Sector nodes pay extra.",
+      "steelPath": "Steel Path Ophelia is fine if you also want Steel Essence. For Plastids alone, a long Normal Survival with Nekros is enough.",
+      "loot": [
+        "nekros",
+        "hydroid",
+        "khora",
+        "nova"
+      ],
+      "tips": "Resource Booster doubles the pickup. Stay in Survival past 10-15 minutes so drop tables warm up.",
+      "image": "Plastids"
+    },
+    {
+      "id": "polymer-bundle",
+      "name": "Polymer Bundles",
+      "category": "Core Resources",
+      "aliases": [
+        "polymer",
+        "polymer bundle",
+        "polymer bundles"
+      ],
+      "fastest": "Ophelia, Uranus (Survival) or Elara, Jupiter (Survival).",
+      "steelPath": "Steel Path is optional. Polymer is a common Survival drop; boosters and Nekros matter more than Steel Path.",
+      "loot": [
+        "nekros",
+        "hydroid",
+        "nova"
+      ],
+      "tips": "Uranus Survival covers Polymer, Plastids, and Tellurium in one run.",
+      "image": "Polymer Bundle"
+    },
+    {
+      "id": "neural-sensors",
+      "name": "Neural Sensors",
+      "category": "Rare & Boss Drops",
+      "aliases": [
+        "neural sensor",
+        "neural sensors",
+        "neural"
+      ],
+      "fastest": "Themisto, Jupiter (Assassination of Alad V) for targeted runs, or Cameria, Jupiter for longer Survival.",
+      "steelPath": "Steel Path Alad V is slower than a dedicated Survival farm unless you also want the extra Steel Essence.",
+      "loot": [
+        "nekros",
+        "nova"
+      ],
+      "tips": "Alad V drops Neural Sensors as a mission reward. Repeat Themisto if you only need a handful.",
+      "image": "Neural Sensors"
+    },
+    {
+      "id": "neurodes",
+      "name": "Neurodes",
+      "category": "Rare & Boss Drops",
+      "aliases": [
+        "neurode",
+        "neurodes"
+      ],
+      "fastest": "Tikal, Earth (Dark Sector Excavation) or Coba, Earth (Dark Sector Defense). Cambion Drift also drops them.",
+      "steelPath": "Steel Path Earth is overkill for Neurodes. Use Normal Dark Sectors with a Resource Drop Chance Booster.",
+      "loot": [
+        "nekros",
+        "khora",
+        "panzer"
+      ],
+      "tips": "Earth is the dedicated Neurode planet. Excavation plus a loot frame beats random Star Chart nodes.",
+      "image": "Neurodes"
+    },
+    {
+      "id": "tellurium",
+      "name": "Tellurium",
+      "category": "Rare & Boss Drops",
+      "aliases": [
+        "tellurium"
+      ],
+      "fastest": "Ophelia, Uranus (Survival) \u2014 underwater tiles and Archwing pockets both drop Tellurium. Caelus, Uranus is the Archwing intercept backup.",
+      "steelPath": "Steel Path Ophelia works. Tellurium is rare; stay long and use a Resource Drop Chance Booster.",
+      "loot": [
+        "nekros",
+        "hydroid",
+        "nova"
+      ],
+      "tips": "Railjack and Archwing missions also drop Tellurium. Uranus Survival is still the simplest node.",
+      "image": "Tellurium"
+    },
+    {
+      "id": "oxium",
+      "name": "Oxium",
+      "category": "Core Resources",
+      "aliases": [
+        "oxium"
+      ],
+      "fastest": "Io, Jupiter (Defense). Kill Oxium Ospreys before they self-destruct.",
+      "steelPath": "Steel Path Io raises Osprey level. The bottleneck is still catching Ospreys, so bring crowd control.",
+      "loot": [
+        "nekros",
+        "nova"
+      ],
+      "tips": "Do not let Oxium Ospreys explode. A grouping frame or a wide melee slam keeps the drop.",
+      "image": "Oxium"
+    },
+    {
+      "id": "cryotic",
+      "name": "Cryotic",
+      "category": "Core Resources",
+      "aliases": [
+        "cryotic"
+      ],
+      "fastest": "Hieracon, Pluto (Excavation) or Despina, Neptune (Excavation). Stay for extractor count, not a short Capture.",
+      "steelPath": "Steel Path Excavation is slower to extract. Farm Normal Hieracon unless you also want Steel Essence.",
+      "loot": [
+        "nekros",
+        "nova"
+      ],
+      "tips": "Each extractor pays Cryotic. Defend extractors and keep power cores moving. A Resource Booster applies.",
+      "image": "Cryotic"
+    },
+    {
+      "id": "mutagen-sample",
+      "name": "Mutagen Samples",
+      "category": "Core Resources",
+      "aliases": [
+        "mutagen",
+        "mutagen sample",
+        "mutagen samples"
+      ],
+      "fastest": "Oestrus, Eris (Infested Salvage / Survival) or Akkad, Eris (Dark Sector Defense).",
+      "steelPath": "Steel Path Eris is optional. Infested density plus Nekros is the real multiplier.",
+      "loot": [
+        "nekros",
+        "hydroid",
+        "khora"
+      ],
+      "tips": "Mutagen Samples are Infested drops. Stay in a long Defense or Survival rather than Capture.",
+      "image": "Mutagen Sample"
+    },
+    {
+      "id": "alloy-plate",
+      "name": "Alloy Plate",
+      "category": "Core Resources",
+      "aliases": [
+        "alloy",
+        "alloy plate"
+      ],
+      "fastest": "Tessera, Venus (Defense) or Mariana, Earth.",
+      "steelPath": "Steel Path is unnecessary. Early Venus Defense already floods Alloy Plate.",
+      "loot": [
+        "nekros",
+        "nova"
+      ],
+      "tips": "Tessera also drops Salvage and Circuits, so one Venus Defense covers three commons.",
+      "image": "Alloy Plate"
+    },
+    {
+      "id": "ferrite",
+      "name": "Ferrite",
+      "category": "Core Resources",
+      "aliases": [
+        "ferrite"
+      ],
+      "fastest": "Everest, Earth (Excavation) or Lith, Earth (Defense).",
+      "steelPath": "Steel Path Earth is not needed for Ferrite.",
+      "loot": [
+        "nekros"
+      ],
+      "tips": "Earth and Mercury both drop Ferrite. Dark Sector Coba/Tikal also pay well.",
+      "image": "Ferrite"
+    },
+    {
+      "id": "nano-spores",
+      "name": "Nano Spores",
+      "category": "Core Resources",
+      "aliases": [
+        "nano spore",
+        "nano spores",
+        "nanospores"
+      ],
+      "fastest": "Piscinas, Saturn (Survival) or Akkad, Eris.",
+      "steelPath": "Steel Path optional. Infested and Saturn Survival both print Nano Spores.",
+      "loot": [
+        "nekros",
+        "hydroid"
+      ],
+      "tips": "A Resource Booster is the biggest single upgrade for Nano Spores.",
+      "image": "Nano Spores"
+    },
+    {
+      "id": "rubedo",
+      "name": "Rubedo",
+      "category": "Core Resources",
+      "aliases": [
+        "rubedo"
+      ],
+      "fastest": "Coba, Earth (Dark Sector Defense) or Wahiba, Mars.",
+      "steelPath": "Steel Path optional.",
+      "loot": [
+        "nekros",
+        "nova"
+      ],
+      "tips": "Earth Dark Sectors are the usual Rubedo farm.",
+      "image": "Rubedo"
+    },
+    {
+      "id": "salvage",
+      "name": "Salvage",
+      "category": "Core Resources",
+      "aliases": [
+        "salvage"
+      ],
+      "fastest": "Tessera, Venus (Defense).",
+      "steelPath": "Steel Path optional.",
+      "loot": [
+        "nekros"
+      ],
+      "tips": "Venus is the Salvage planet. Tessera Defense is the simple node.",
+      "image": "Salvage"
+    },
+    {
+      "id": "circuits",
+      "name": "Circuits",
+      "category": "Core Resources",
+      "aliases": [
+        "circuit",
+        "circuits"
+      ],
+      "fastest": "Tessera, Venus (Defense) or Cambria, Earth Spy if you also want other Earth loot.",
+      "steelPath": "Steel Path optional.",
+      "loot": [
+        "nekros"
+      ],
+      "tips": "Do not confuse Circuits the resource with The Circuit game mode in Duviri.",
+      "image": "Circuits"
+    },
+    {
+      "id": "morphics",
+      "name": "Morphics",
+      "category": "Core Resources",
+      "aliases": [
+        "morphic",
+        "morphics"
+      ],
+      "fastest": "Spear, Mars (Defense) or War, Mars (Assassination).",
+      "steelPath": "Steel Path optional.",
+      "loot": [
+        "nekros",
+        "nova"
+      ],
+      "tips": "Mars and Europa both drop Morphics. Spear Defense is the steady farm.",
+      "image": "Morphics"
+    },
+    {
+      "id": "gallium",
+      "name": "Gallium",
+      "category": "Core Resources",
+      "aliases": [
+        "gallium"
+      ],
+      "fastest": "Wahiba, Mars (Survival) or Ur, Uranus.",
+      "steelPath": "Steel Path optional.",
+      "loot": [
+        "nekros",
+        "nova"
+      ],
+      "tips": "Mars Survival is the classic Gallium node.",
+      "image": "Gallium"
+    },
+    {
+      "id": "control-module",
+      "name": "Control Modules",
+      "category": "Core Resources",
+      "aliases": [
+        "control module",
+        "control modules"
+      ],
+      "fastest": "Triton, Neptune or Outer Terminus, Pluto (Defense). Naeglar, Eris also works.",
+      "steelPath": "Steel Path optional.",
+      "loot": [
+        "nekros",
+        "nova"
+      ],
+      "tips": "Control Modules are a Corpus/Outer planet drop. Defense rotations beat Capture.",
+      "image": "Control Module"
+    },
+    {
+      "id": "kuva",
+      "name": "Kuva",
+      "category": "Endo / Credits / Kuva",
+      "aliases": [
+        "kuva"
+      ],
+      "fastest": "Kuva Siphon or Kuva Flood missions, then extract the Kuva clouds. Requiem relics and Kuva Survival also pay.",
+      "steelPath": "Steel Path Kuva Survival is a strong late farm. Siphons stay efficient on Normal.",
+      "loot": [
+        "nekros",
+        "nova"
+      ],
+      "tips": "A Smeeta or Chesa can help, but the Siphon itself is the source. Bring a Kuva weapon if you are also farming liches.",
+      "image": "Kuva"
+    },
+    {
+      "id": "endo",
+      "name": "Endo",
+      "category": "Endo / Credits / Kuva",
+      "aliases": [
+        "endo"
+      ],
+      "fastest": "Vodyanoi, Sedna (Arena / Rathuum) with a full squad. Dissolve spare mods. Arbitrations and Railjack also pay Endo.",
+      "steelPath": "Steel Path Arena is not required. Rathuum Endo scales with the Arena mission, not Steel Path.",
+      "loot": [
+        "nekros"
+      ],
+      "tips": "Ayatan sculptures plus stars are the other big Endo source. Maroo weekly Ayatan hunt is free Endo.",
+      "image": "Endo"
+    },
+    {
+      "id": "credits",
+      "name": "Credits",
+      "category": "Endo / Credits / Kuva",
+      "aliases": [
+        "credits",
+        "credit",
+        "index"
+      ],
+      "fastest": "The Index, Neptune. High-risk Index with a Credit Booster is the standard farm. Profit-Taker and Railjack also pay.",
+      "steelPath": "Steel Path is not the Credit farm. Index and Profit-Taker are.",
+      "loot": [
+        "nova"
+      ],
+      "tips": "A Credit Booster doubles Index payout. First daily win bonus still matters for smaller accounts.",
+      "image": "Credits"
+    },
+    {
+      "id": "forma",
+      "name": "Forma",
+      "category": "Relics / Aya / Forma",
+      "aliases": [
+        "forma"
+      ],
+      "fastest": "Void Fissures: Forma blueprints are a common relic reward. Craft in the Foundry (24h) or rush.",
+      "steelPath": "Steel Path Fissures add Steel Essence on top of relic rewards. For Forma alone, any fissure works.",
+      "loot": [
+        "nova"
+      ],
+      "tips": "Keep a stock of spare relics. Nightwave and gifts also hand out Forma. Omni Forma and Stance Forma are separate crafts.",
+      "image": "Forma"
+    },
+    {
+      "id": "aya",
+      "name": "Aya",
+      "category": "Relics / Aya / Forma",
+      "aliases": [
+        "aya"
+      ],
+      "fastest": "Open-world and hub bounties: Cetus, Fortuna, Necralisk, Zariman, and 1999. Prime Resurgence is when Aya is spent, not farmed.",
+      "steelPath": "Steel Path bounties pay more standing, not always more Aya. Check the bounty reward table before you launch.",
+      "loot": [
+        "nekros",
+        "nova"
+      ],
+      "tips": "Aya buys Prime Resurgence relics from Varzia. Farm Aya before the vault you want leaves.",
+      "image": "Aya"
+    },
+    {
+      "id": "relics",
+      "name": "Relics",
+      "category": "Relics / Aya / Forma",
+      "aliases": [
+        "relic",
+        "relics",
+        "void relic",
+        "lith",
+        "meso",
+        "neo",
+        "axi"
+      ],
+      "fastest": "Hepit, Void (Capture) for Lith. Ukko, Void or Lua for Meso. Disruption and high-level Survival for Neo/Axi. Bounties fill gaps.",
+      "steelPath": "Steel Path Disruption and Survival are strong Axi farms and also drop Steel Essence.",
+      "loot": [
+        "nekros",
+        "nova"
+      ],
+      "tips": "Refine relics with Void Traces before cracking if you need the rare part. Capture fissures are the fastest crack.",
+      "image": "Relics"
+    },
+    {
+      "id": "void-traces",
+      "name": "Void Traces",
+      "category": "Relics / Aya / Forma",
+      "aliases": [
+        "void traces",
+        "traces"
+      ],
+      "fastest": "Any Void Fissure. Capture fissures (Hepit) are the fastest traces per minute.",
+      "steelPath": "Steel Path fissures still drop traces and add Steel Essence.",
+      "loot": [
+        "nova"
+      ],
+      "tips": "A Resource Booster does not double Void Traces. Speed and fissure count do. Stay in endless fissures if you need a large pile.",
+      "image": "Void Traces"
+    },
+    {
+      "id": "steel-essence",
+      "name": "Steel Essence",
+      "category": "Endgame / Steel Path / Tau",
+      "aliases": [
+        "steel essence",
+        "essence"
+      ],
+      "fastest": "Steel Path missions. Acolytes drop Steel Essence. Daily Steel Path incursions are the efficient loop.",
+      "steelPath": "Steel Essence only drops on The Steel Path. Normal star chart does not pay it.",
+      "loot": [
+        "nova"
+      ],
+      "tips": "Spend Steel Essence at Teshin. Acolytes spawn on a timer in Steel Path endless missions.",
+      "image": "Steel Essence"
+    },
+    {
+      "id": "vitus-essence",
+      "name": "Vitus Essence",
+      "category": "Endgame / Steel Path / Tau",
+      "aliases": [
+        "vitus",
+        "vitus essence"
+      ],
+      "fastest": "Arbitrations. Rotation rewards and Arbitration drones.",
+      "steelPath": "Arbitrations are already high level. Steel Path is a separate system.",
+      "loot": [
+        "nekros"
+      ],
+      "tips": "Spend Vitus at the Arbitration vendor for Adaptation, Rolling Guard, and cosmetics.",
+      "image": "Vitus Essence"
+    },
+    {
+      "id": "entrati-lanthorn",
+      "name": "Entrati Lanthorns",
+      "category": "Open World",
+      "aliases": [
+        "lanthorn",
+        "lanthorns",
+        "entrati lanthorn",
+        "entrati lanthorns"
+      ],
+      "fastest": "Isolation Vaults on the Cambion Drift, then Albrecht's Laboratories.",
+      "steelPath": "Steel Path Deimos raises enemy level. Vaults remain the Lanthorn source.",
+      "loot": [
+        "nekros",
+        "panzer"
+      ],
+      "tips": "Lanthorns open Isolation Vaults. Farm extra vaults when you need Necramech or Cavia materials.",
+      "image": "Entrati Lanthorn"
+    },
+    {
+      "id": "pathos-clamp",
+      "name": "Pathos Clamps",
+      "category": "Endgame / Steel Path / Tau",
+      "aliases": [
+        "pathos",
+        "pathos clamp",
+        "pathos clamps"
+      ],
+      "fastest": "Duviri: The Duviri Experience, The Lone Story, or The Circuit. Clamps drop from Orowyrm and decree progress.",
+      "steelPath": "Steel Path Circuit is a different reward track (Incarnon). Pathos Clamps come from Duviri runs.",
+      "loot": [
+        "nova"
+      ],
+      "tips": "Spend Pathos Clamps at Acrithis. Full Experience runs pay more clamps than a short Lone Story.",
+      "image": "Pathos Clamp"
+    },
+    {
+      "id": "corrupted-holokey",
+      "name": "Corrupted Holokeys",
+      "category": "Endgame / Steel Path / Tau",
+      "aliases": [
+        "holokey",
+        "holokeys",
+        "corrupted holokey",
+        "corrupted holokeys"
+      ],
+      "fastest": "Railjack Void Storms. Crack a relic inside a Void Storm to roll Holokeys.",
+      "steelPath": "Steel Path Void Storms are optional. Any Void Storm that completes the relic crack can drop Holokeys.",
+      "loot": [
+        "nova"
+      ],
+      "tips": "Holokeys buy Tenet weapons from Ergo Glast. Run Void Storms, not ordinary Railjack, when you need keys.",
+      "image": "Corrupted Holokey"
+    },
+    {
+      "id": "riven-sliver",
+      "name": "Riven Slivers",
+      "category": "Endgame / Steel Path / Tau",
+      "aliases": [
+        "riven sliver",
+        "riven slivers",
+        "slivers"
+      ],
+      "fastest": "Steel Path missions and Palladino transmutation in Iron Wake. Sorties and Arbitrations also feed Rivens.",
+      "steelPath": "Steel Path is the dedicated Sliver farm. Acolytes and Steel Path endless missions both contribute.",
+      "loot": [
+        "nova"
+      ],
+      "tips": "Palladino turns Slivers into Rivens. Keep a pile before you transmute.",
+      "image": "Riven Sliver"
+    },
+    {
+      "id": "archon-shard",
+      "name": "Archon Shards",
+      "category": "Endgame / Steel Path / Tau",
+      "aliases": [
+        "archon shard",
+        "archon shards",
+        "shard",
+        "shards"
+      ],
+      "fastest": "Weekly Archon Hunt. Netracells and Deep Archimedea also award shards.",
+      "steelPath": "Archon Hunts have a Steel Path version with tougher modifiers. The shard is still the weekly prize.",
+      "loot": [],
+      "tips": "One Hunt per week per account. Netracells are the extra weekly shard source after you unlock them.",
+      "image": "Crimson Archon Shard"
+    },
+    {
+      "id": "focus",
+      "name": "Focus",
+      "category": "Endgame / Steel Path / Tau",
+      "aliases": [
+        "focus",
+        "focus farm",
+        "eso"
+      ],
+      "fastest": "Elite Sanctuary Onslaught with a Focus lens on a nuke frame. Eidolon hunts and Lua Thrax units also pay Focus.",
+      "steelPath": "Steel Path ESO is not required. Lenses and affinity share are the Focus multipliers.",
+      "loot": [
+        "nova"
+      ],
+      "tips": "Put a Greater or Eidolon lens on the frame that actually earns the affinity. Daily Focus cap still applies.",
+      "image": "Focus"
+    },
+    {
+      "id": "vosfor",
+      "name": "Vosfor",
+      "category": "Endgame / Steel Path / Tau",
+      "aliases": [
+        "vosfor"
+      ],
+      "fastest": "Zariman missions and bounties. Void Cascade is the usual Vosfor farm. Spend Vosfor at Cavalero for arcanes.",
+      "steelPath": "Steel Path Zariman pays more Vosfor and Steel Essence together.",
+      "loot": [
+        "nekros",
+        "nova"
+      ],
+      "tips": "Dissolve spare arcanes into Vosfor, then buy the arcane you actually need.",
+      "image": "Vosfor"
+    },
+    {
+      "id": "voidplume",
+      "name": "Voidplumes",
+      "category": "Open World",
+      "aliases": [
+        "voidplume",
+        "voidplumes",
+        "plume",
+        "plumes"
+      ],
+      "fastest": "Zariman missions. Quills, Downs, Crests, Pinions, and Vanes spawn as pickups and bounty rewards.",
+      "steelPath": "Steel Path Zariman raises density. Bring a loot radar or just sweep the tileset.",
+      "loot": [
+        "panzer"
+      ],
+      "tips": "Each Voidplume type feeds a different Zariman vendor rank. Grab every plume you see.",
+      "image": "Voidplume Quill"
+    },
+    {
+      "id": "chimeric-distillate",
+      "name": "Chimeric Distillate",
+      "category": "Endgame / Steel Path / Tau",
+      "aliases": [
+        "chimeric",
+        "chimeric distillate",
+        "distillate"
+      ],
+      "fastest": "Fornax missions and bounties. Hotfix 45.0.5 raised enemy drop rate and added a waypoint like Argon.",
+      "steelPath": "Tau Steel Path Fornax is 170-175. Distillate still drops from enemies and containers; Steel Path is for players who already live there.",
+      "loot": [
+        "nekros",
+        "nova"
+      ],
+      "tips": "Rank 5 Fornax Alliance asks for 100 Chimeric Distillate. Kill enemies now that the drop rate was buffed, and loot marked containers.",
+      "image": "Chimeric Distillate"
+    },
+    {
+      "id": "sentient-vitalizer",
+      "name": "Sentient Vitalizer",
+      "category": "Endgame / Steel Path / Tau",
+      "aliases": [
+        "sentient vitalizer",
+        "vitalizer"
+      ],
+      "fastest": "Fornax missions and bounties. Drops from enemies, crates, and containers.",
+      "steelPath": "Tau Steel Path is optional. Check the node hover for the resource bias.",
+      "loot": [
+        "nekros"
+      ],
+      "tips": "Used for Fornax Alliance Rank 1. Sweep containers while you farm Distillate.",
+      "image": "Sentient Vitalizer"
+    },
+    {
+      "id": "universal-amniotika",
+      "name": "Universal Amniotika",
+      "category": "Endgame / Steel Path / Tau",
+      "aliases": [
+        "amniotika",
+        "universal amniotika"
+      ],
+      "fastest": "Manifold 90-BF area missions and bounties on Fornax.",
+      "steelPath": "Tau Steel Path optional.",
+      "loot": [
+        "nekros"
+      ],
+      "tips": "Fornax Alliance Rank 4 sacrifice material. Hover the Fornax node to confirm the drop bias.",
+      "image": "Universal Amniotika"
+    },
+    {
+      "id": "lastbloom-signet",
+      "name": "Lastbloom Signet",
+      "category": "Endgame / Steel Path / Tau",
+      "aliases": [
+        "lastbloom",
+        "lastbloom signet",
+        "signet"
+      ],
+      "fastest": "New Caradosi and Lastbloom Lounge area missions and bounties.",
+      "steelPath": "Tau Steel Path optional.",
+      "loot": [
+        "nekros"
+      ],
+      "tips": "Fornax Alliance Rank 2 material. Lounge and Caradosi nodes are the biased farms.",
+      "image": "Lastbloom Signet"
+    },
+    {
+      "id": "hydraulystic-fluid",
+      "name": "Hydraulystic Fluid",
+      "category": "Endgame / Steel Path / Tau",
+      "aliases": [
+        "hydraulystic",
+        "hydraulystic fluid"
+      ],
+      "fastest": "Fornax missions and bounties. Enemy and container drops.",
+      "steelPath": "Tau Steel Path optional.",
+      "loot": [
+        "nekros"
+      ],
+      "tips": "Fornax Alliance Rank 3 material. Farm it on the nodes that list it in Navigation.",
+      "image": "Hydraulystic Fluid"
+    },
+    {
+      "id": "chips",
+      "name": "Chips",
+      "category": "Endgame / Steel Path / Tau",
+      "aliases": [
+        "chips",
+        "chip"
+      ],
+      "fastest": "Ringway driving: 1,000 Chips per pickup. Portau wins and Three-Eyed Jesters also pay.",
+      "steelPath": "Chips are a Fornax currency, not a Steel Path drop.",
+      "loot": [],
+      "tips": "A Ringway drive can net around 10,000-12,000 Chips. Portau costs 10,000 to enter and pays 20,000 on a win.",
+      "image": "Chips"
+    },
+    {
+      "id": "hive-drowned-core",
+      "name": "Hive-Drowned Core",
+      "category": "Endgame / Steel Path / Tau",
+      "aliases": [
+        "hive-drowned",
+        "hive drowned core",
+        "hive-drowned core"
+      ],
+      "fastest": "Fornax Black Rain. Kill Vulchies and hive-drowned enemies while the rain is up.",
+      "steelPath": "Tau Steel Path Black Rain is higher level. Cores still only drop during the rain event.",
+      "loot": [
+        "nekros",
+        "nova"
+      ],
+      "tips": "Rank 5 Fornax Alliance needs 1,000 Hive-Drowned Cores. Stay for the rain instead of extracting early.",
+      "image": "Hive-Drowned Core"
+    },
+    {
+      "id": "distilled-lashali",
+      "name": "Distilled Lashali",
+      "category": "Endgame / Steel Path / Tau",
+      "aliases": [
+        "lashali",
+        "distilled lashali"
+      ],
+      "fastest": "Perita missions. Guaranteed end-of-mission reward, plus enemy drops. Ancient Thumper assassination pays extra.",
+      "steelPath": "Steel Path Ancient Thumper guarantees a Vespidae Lashalus and more Lashali.",
+      "loot": [
+        "nekros"
+      ],
+      "tips": "Spend Lashali on Aya bundles from Catulast and on Natahgasa wares after Fornax Rank 5.",
+      "image": "Distilled Lashali"
+    },
+    {
+      "id": "rare-specimen",
+      "name": "Rare Specimens",
+      "category": "Endgame / Steel Path / Tau",
+      "aliases": [
+        "rare specimen",
+        "rare specimens",
+        "lashalus",
+        "vespidae"
+      ],
+      "fastest": "Perita missions: glowing larvae, Sandstorm Commanders, Sump Cataphracts, and Ancient Thumper.",
+      "steelPath": "Steel Path Ancient Thumper guarantees Vespidae Lashalus, the fastest Cleaving Glaive standing farm.",
+      "loot": [],
+      "tips": "Turn specimens in to Catulast at the World-Seeder Oasis. Vespidae Lashalus is worth 5,000 standing.",
+      "image": "Distilled Lashali"
+    }
+  ]
+}
