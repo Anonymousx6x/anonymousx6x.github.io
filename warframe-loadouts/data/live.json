@@ -1,0 +1,467 @@
+{
+  "source": "https://api.warframe.com/cdn/worldState.php",
+  "fetchedAt": "2026-12-26T07:24:24.517Z",
+  "worldTime": "2026-12-26T07:24:24.515Z",
+  "buildLabel": "2026.12.18.12.51/X8qwAlWpFbbd0cEx6CFZFw",
+  "version": "2026.12.18.12.51",
+  "sortie": {
+    "boss": "Corrupted Vor",
+    "bossId": "SORTIE_BOSS_CORRUPTED_VOR",
+    "activation": "2026-12-25T17:00:00.000Z",
+    "expiry": "2026-12-26T17:00:00.000Z",
+    "href": "#activities/sortie",
+    "missions": [
+      {
+        "mission": "Exterminate",
+        "modifier": "Augmented Enemy Armor",
+        "node": "Taranis (Void)"
+      },
+      {
+        "mission": "Mobile Defense",
+        "modifier": "Energy Reduction",
+        "node": "Ani (Void)"
+      },
+      {
+        "mission": "Defense",
+        "modifier": "Eximus Stronghold",
+        "node": "Mot (Void)"
+      }
+    ]
+  },
+  "archonHunt": {
+    "archon": "Archon Amar",
+    "bossId": "SORTIE_BOSS_AMAR",
+    "activation": "2026-12-21T00:00:00.000Z",
+    "expiry": "2026-12-28T00:00:00.000Z",
+    "href": "#activities/archon-hunt",
+    "missions": [
+      {
+        "mission": "Mobile Defense",
+        "node": "Augustus (Mars)"
+      },
+      {
+        "mission": "Defense",
+        "node": "Tharsis (Mars)"
+      },
+      {
+        "mission": "Assassination",
+        "node": "War (Mars)"
+      }
+    ]
+  },
+  "baro": {
+    "name": "Baro Ki'Teer",
+    "here": true,
+    "status": "Here now",
+    "relay": "Kronia Relay (Saturn)",
+    "node": "SaturnHUB",
+    "activation": "2026-12-25T14:00:00.000Z",
+    "expiry": "2026-12-27T14:00:00.000Z",
+    "href": "#weekly",
+    "inventory": [
+      {
+        "name": "Solstice Tn Armor Curve A",
+        "ducats": 275,
+        "credits": 200000
+      },
+      {
+        "name": "Solstice Baro Cape",
+        "ducats": 425,
+        "credits": 200000
+      },
+      {
+        "name": "Plushy Desert Skate",
+        "ducats": 125,
+        "credits": 100000
+      },
+      {
+        "name": "Plushy Sun Monster Common",
+        "ducats": 150,
+        "credits": 125000
+      },
+      {
+        "name": "Plushy Moon Monster Common",
+        "ducats": 150,
+        "credits": 125000
+      },
+      {
+        "name": "Plushy Baro",
+        "ducats": 100,
+        "credits": 125000
+      },
+      {
+        "name": "Plushy Inaros",
+        "ducats": 120,
+        "credits": 90000
+      },
+      {
+        "name": "Plushy Necra Loid",
+        "ducats": 140,
+        "credits": 130000
+      },
+      {
+        "name": "Weapon Melee Faction Damage Grineer Expert",
+        "ducats": 350,
+        "credits": 140000
+      },
+      {
+        "name": "Weapon Melee Range Inc Mod Expert",
+        "ducats": 300,
+        "credits": 220000
+      },
+      {
+        "name": "Weapon Crit Chance Mod Beginner Expert",
+        "ducats": 400,
+        "credits": 220000
+      },
+      {
+        "name": "Weapon Pistol Convert Ammo Mod Expert",
+        "ducats": 400,
+        "credits": 140000
+      },
+      {
+        "name": "Weapon Pistol Faction Damage Infested Expert",
+        "ducats": 350,
+        "credits": 140000
+      },
+      {
+        "name": "Weapon Pistol Faction Damage Grineer Expert",
+        "ducats": 350,
+        "credits": 140000
+      },
+      {
+        "name": "Weapon Event Slash Damage Mod",
+        "ducats": 375,
+        "credits": 150000
+      },
+      {
+        "name": "Weapon Damage Amount Mod Expert",
+        "ducats": 300,
+        "credits": 110000
+      },
+      {
+        "name": "Weapon Reload Speed Mod Expert",
+        "ducats": 375,
+        "credits": 120000
+      },
+      {
+        "name": "Weapon Rifle Convert Ammo Mod Expert",
+        "ducats": 400,
+        "credits": 140000
+      },
+      {
+        "name": "Elect Event Shotgun Mod",
+        "ducats": 300,
+        "credits": 150000
+      },
+      {
+        "name": "Weapon Electricity Damage Mod Expert",
+        "ducats": 350,
+        "credits": 200000
+      },
+      {
+        "name": "Weapon Freeze Damage Mod Expert",
+        "ducats": 350,
+        "credits": 125000
+      },
+      {
+        "name": "VTHorn Skull Scarf",
+        "ducats": 250,
+        "credits": 300000
+      },
+      {
+        "name": "T 4Void Projection PBronze",
+        "ducats": 50,
+        "credits": 45000
+      },
+      {
+        "name": "d Weapon Faction Damage Grineer",
+        "ducats": 400,
+        "credits": 140000
+      }
+    ]
+  },
+  "primeResurgence": {
+    "activation": "2026-11-26T19:00:00.000Z",
+    "expiry": "2027-01-07T19:20:00.000Z",
+    "href": "#weekly",
+    "featured": [
+      "Sevagoth Prime",
+      "Sevagoth Hydroid Prime",
+      "Hydroid Prime",
+      "Sevagoth Prime",
+      "Nautilus Prime",
+      "Navic Prime Sent Accessories",
+      "Hydroid Prime Bobble Head",
+      "Sevagoth Prime Bobble Head",
+      "Hydroid Prime",
+      "Spritsail Prime Armor Set"
+    ]
+  },
+  "circuit": {
+    "activation": "2026-12-21T00:00:00.000Z",
+    "expiry": "2026-12-28T00:00:00.000Z",
+    "href": "#activities/duviri-circuit",
+    "normal": [
+      "Saryn",
+      "Vauban",
+      "Nova"
+    ],
+    "steelPath": [
+      "Dera",
+      "Cestra",
+      "Okina",
+      "Sybaris",
+      "Sicarus"
+    ]
+  },
+  "fissures": [],
+  "voidStorms": [],
+  "archimedea": [
+    {
+      "name": "Deep Archimedea",
+      "type": "CT_LAB",
+      "activation": "2026-12-21T00:00:00.000Z",
+      "expiry": "2026-12-28T00:00:00.000Z",
+      "href": "#activities/deep-archimedea",
+      "missions": [
+        {
+          "faction": "The Murmur",
+          "mission": "Disruption",
+          "deviations": [
+            "Engorged Gruzzlings",
+            "Engorged Gruzzlings"
+          ],
+          "risks": [
+            "Vampyric Liminus",
+            "Myopic Munitions"
+          ]
+        },
+        {
+          "faction": "The Murmur",
+          "mission": "Defense",
+          "deviations": [
+            "Disruptive Sounds",
+            "Disruptive Sounds"
+          ],
+          "risks": [
+            "Commanding Culverins",
+            "EMP Black Hole"
+          ]
+        },
+        {
+          "faction": "The Murmur",
+          "mission": "Exterminate",
+          "deviations": [
+            "Fissure Cascade",
+            "Fissure Cascade"
+          ],
+          "risks": [
+            "Explosive Potential",
+            "Fortified Foes"
+          ]
+        }
+      ],
+      "personal": [
+        "Secondary Wounds",
+        "Untreatable",
+        "Hypersensitive",
+        "Energy Exhaustion"
+      ]
+    },
+    {
+      "name": "Temporal Archimedea",
+      "type": "CT_HEX",
+      "activation": "2026-12-21T00:00:00.000Z",
+      "expiry": "2026-12-28T00:00:00.000Z",
+      "href": "#activities/temporal-archimedea",
+      "missions": [
+        {
+          "faction": "FC_SCALDRA",
+          "mission": "Survival",
+          "deviations": [
+            "Sporogenesis",
+            "Sporogenesis"
+          ],
+          "risks": [
+            "Heavy Warfare",
+            "Beyond The Wall"
+          ]
+        },
+        {
+          "faction": "Techrot",
+          "mission": "Legacyte Harvest",
+          "deviations": [
+            "Parallel Evolution",
+            "Parallel Evolution"
+          ],
+          "risks": [
+            "Miasmite Swarm",
+            "Entanglement"
+          ]
+        },
+        {
+          "faction": "FC_SCALDRA",
+          "mission": "Defense",
+          "deviations": [
+            "Miasmite Mash",
+            "Miasmite Mash"
+          ],
+          "risks": [
+            "Jade Spirits",
+            "Balloonfest"
+          ]
+        }
+      ],
+      "personal": [
+        "Infected Wounds",
+        "Dull Blades",
+        "Constricted",
+        "Ammo Deficit"
+      ]
+    }
+  ],
+  "descendia": {
+    "activation": "2026-12-21T00:00:00.000Z",
+    "expiry": "2026-12-28T00:00:00.000Z",
+    "href": "#activities/the-descendia",
+    "floors": [
+      {
+        "floor": 1,
+        "type": "Mobile Interception",
+        "challenge": "Sentients"
+      },
+      {
+        "floor": 2,
+        "type": "Special challenge",
+        "challenge": "Horse Combat Only"
+      },
+      {
+        "floor": 3,
+        "type": "Exterminate",
+        "challenge": "Arbitration Drones"
+      },
+      {
+        "floor": 4,
+        "type": "Plunder Roulette",
+        "challenge": "Basic Mimics"
+      },
+      {
+        "floor": 5,
+        "type": "Capture",
+        "challenge": "Security Spin"
+      },
+      {
+        "floor": 6,
+        "type": "DT_SHRINE_DEFENSE",
+        "challenge": "Jade Guardian"
+      },
+      {
+        "floor": 7,
+        "type": "Protoframe room",
+        "challenge": "Wisp"
+      },
+      {
+        "floor": 8,
+        "type": "Volatile",
+        "challenge": "Hard Shell"
+      },
+      {
+        "floor": 9,
+        "type": "Hive",
+        "challenge": "Ranged Arcadia Only"
+      },
+      {
+        "floor": 10,
+        "type": "Mobile Interception",
+        "challenge": "Sunlight"
+      },
+      {
+        "floor": 11,
+        "type": "Targeted Elimination",
+        "challenge": "Fire And Ice"
+      },
+      {
+        "floor": 12,
+        "type": "Exterminate",
+        "challenge": "Mine Field"
+      },
+      {
+        "floor": 13,
+        "type": "DT_LOOT",
+        "challenge": "Basic Loot"
+      },
+      {
+        "floor": 14,
+        "type": "Protoframe room",
+        "challenge": "Harrow"
+      },
+      {
+        "floor": 15,
+        "type": "Destroy Hologlobes",
+        "challenge": "NC_Void Aberration"
+      },
+      {
+        "floor": 16,
+        "type": "Special challenge",
+        "challenge": "Horse Combat Only"
+      },
+      {
+        "floor": 17,
+        "type": "DT_SHRINE_DEFENSE",
+        "challenge": "Manics"
+      },
+      {
+        "floor": 18,
+        "type": "Alchemy",
+        "challenge": "Very Toxic"
+      },
+      {
+        "floor": 19,
+        "type": "Assassination",
+        "challenge": "Octopede"
+      },
+      {
+        "floor": 20,
+        "type": "Mobile Interception",
+        "challenge": "Unseen Foes"
+      },
+      {
+        "floor": 21,
+        "type": "Protoframe room",
+        "challenge": "Devil"
+      }
+    ]
+  },
+  "cycles": {
+    "cetus": {
+      "place": "Plains of Eidolon / Cetus",
+      "state": "Night",
+      "next": "Day",
+      "expiry": "2026-12-26T07:37:40.000Z",
+      "bountyExpiry": "2026-12-26T07:37:40.000Z",
+      "href": "#activities"
+    },
+    "vallis": {
+      "place": "Orb Vallis",
+      "state": "Warm",
+      "next": "Cold",
+      "expiry": "2026-12-26T07:26:48.000Z",
+      "href": "#activities"
+    },
+    "cambion": {
+      "place": "Cambion Drift",
+      "state": "Vome",
+      "next": "Fass",
+      "expiry": "2026-12-26T07:37:40.000Z",
+      "href": "#activities"
+    },
+    "duviri": {
+      "place": "Duviri",
+      "state": "Envy",
+      "next": "Sorrow",
+      "expiry": "2026-12-26T08:00:52.000Z",
+      "href": "#activities/duviri-circuit"
+    }
+  }
+}

@@ -15,9 +15,17 @@ const state = {
   frameSlug: null,
   frameStatus: "",
   frameStep: {},
+  frameStepSlug: null,
   weaponSlug: null,
   weaponStep: {},
-  homeQ: ""
+  weaponStepSlug: null,
+  companionSlug: null,
+  companionStep: {},
+  companionStepSlug: null,
+  homeQ: "",
+  listQ: { warframes: "", weapons: "", companions: "", activities: "" },
+  issueFilters: { q: "", type: "", status: "" },
+  searchIndex: null
 };
 
 const $ = (id) => document.getElementById(id);
@@ -298,6 +306,8 @@ function renderLoadoutCard(kit, { expanded, ctx } = {}) {
 
 function renderSuggestedKit(activity, weeklyItem, opts) {
   opts = opts || {};
+  const kitLimit = opts.limit == null ? 0 : opts.limit;
+  const kitKey = opts.kitKey || "";
   const builds = state.data.quickBuilds || [];
   let list = builds;
   if (opts.frameName) {
@@ -343,23 +353,36 @@ function renderSuggestedKit(activity, weeklyItem, opts) {
   const groups = listed.groups;
   const cards = [];
   let index = 0;
+  const collapsed = !!opts.collapsed;
   const addGroup = (title, kits) => {
     if (!kits.length) return;
     cards.push(`<h4 class="kit-group-title">${escapeHtml(title)}</h4>`);
     kits.forEach((kit) => {
-      cards.push(renderLoadoutCard(kit, { expanded: index === 0, ctx }));
+      cards.push(renderLoadoutCard(kit, { expanded: collapsed ? false : index === 0, ctx }));
       index += 1;
     });
   };
-  addGroup("Tagged for this mode", groups.exact);
-  addGroup("Also fits", groups.also);
-  addGroup("Related mode", groups.related);
-  return `${alsoReviewed}<section class="suggested-kit" data-kit="${escapeHtml(listed.reason)}" data-count="${listed.kits.length}">
+  const take = (arr, n) => (n > 0 ? arr.slice(0, n) : arr);
+  let remain = kitLimit;
+  const exactShown = kitLimit ? take(groups.exact, remain) : groups.exact;
+  remain = kitLimit ? Math.max(0, remain - exactShown.length) : 0;
+  const alsoShown = kitLimit ? take(groups.also, remain) : groups.also;
+  remain = kitLimit ? Math.max(0, remain - alsoShown.length) : 0;
+  const relatedShown = kitLimit ? take(groups.related, remain) : groups.related;
+  addGroup("Tagged for this mode", exactShown);
+  addGroup("Also fits", alsoShown);
+  addGroup("Related mode", relatedShown);
+  const hidden = kitLimit ? Math.max(0, listed.kits.length - kitLimit) : 0;
+  const more = hidden
+    ? `<p class="kit-actions"><button type="button" class="act" data-see-all-kits="${escapeHtml(kitKey)}">See all (${listed.kits.length})</button></p>`
+    : "";
+  return `${alsoReviewed}<section class="suggested-kit" data-kit="${escapeHtml(listed.reason)}" data-count="${listed.kits.length}" data-kit-key="${escapeHtml(kitKey)}">
     <div class="kit-head"><h3>Best builds the app has</h3></div>
     ${allControls}
     <p class="kit-intro">${escapeHtml(kitGroupIntro(ctx, groups))}</p>
     ${renderModeNote(note)}
     ${cards.join("")}
+    ${more}
   </section>`;
 }
 
@@ -607,21 +630,24 @@ function renderDetail(activity, found) {
 
 function allRoundFound() {
   const all = state.data.allRound;
-  return { title: "Best All-Round", flags: [], summary: all.summary, build: all.build, activity: findActivity("steel-path") || { group: "Steel Path", name: "Steel Path", id: "steel-path" } };
+  return { title: "Best All-Round", flags: [], summary: all.summary, build: all.build, activity: { group: "Best All-Round", name: "Best All-Round", id: "all-round" } };
 }
 
 function activityCard(item) {
   const flags = (item.flags || []).map((flag) => `<span class="flag">${escapeHtml(flag)}</span>`).join("");
   const count = item.subActivities ? `<span class="muted">${item.subActivities.length} sub-cards</span>` : "";
   const pill = isFilledLoadout(item.build) ? statusPill(item.build) : "";
-  return `<a class="card" href="#activities/${item.id}">
-    <span class="group-tag">${escapeHtml(item.group)}</span>
-    <h3>${escapeHtml(item.name)}</h3>
-    <p>${escapeHtml(item.summary || "")}</p>
-    ${pill}
-    ${count}
-    <div class="flags">${flags}</div>
-  </a>`;
+  return `<article class="card">
+    <a class="card-link" href="#activities/${item.id}">
+      <span class="group-tag">${escapeHtml(item.group)}</span>
+      <h3>${escapeHtml(item.name)}</h3>
+      <p>${escapeHtml(item.summary || "")}</p>
+      ${pill}
+      ${count}
+      <div class="flags">${flags}</div>
+    </a>
+    ${pinButton({ id: "activity:" + item.id, title: item.name, href: "#activities/" + item.id, kind: "activity" })}
+  </article>`;
 }
 
 
@@ -629,17 +655,28 @@ function activityCard(item) {
 
 const VIEW_PANEL = {
   home: "panel-home",
+  search: "panel-search",
   warframes: "panel-warframes",
   frame: "panel-frame",
   weapons: "panel-weapons",
   weapon: "panel-weapon",
+  companions: "panel-companions",
+  companion: "panel-companion",
   activities: "panel-activities",
   events: "panel-events",
   "all-round": "panel-all-round",
   weekly: "panel-weekly",
-  editor: "panel-editor"
+  editor: "panel-editor",
+  "find-by-mod": "panel-find",
+  saved: "panel-saved",
+  issues: "panel-issues"
 };
-const VIEW_NAV = { home: "home", warframes: "warframes", frame: "warframes", weapons: "weapons", weapon: "weapons", activities: "activities", events: "events" };
+const VIEW_NAV = {
+  home: "home", search: "home", warframes: "warframes", frame: "warframes",
+  weapons: "weapons", weapon: "weapons", companions: "companions", companion: "companions",
+  activities: "activities", events: "events", weekly: "weekly", "find-by-mod": "find-by-mod",
+  saved: "saved", issues: "issues", "all-round": "home", editor: "home"
+};
 
 function readRoute() {
   const h = UI().parseHash();
@@ -647,8 +684,16 @@ function readRoute() {
   state.activityId = h.activityId;
   state.subId = h.subId;
   state.frameSlug = h.frameSlug;
+  state.frameStepSlug = h.frameStep;
   state.weaponSlug = h.weaponSlug;
+  state.weaponStepSlug = h.weaponStep;
+  state.companionSlug = h.companionSlug;
+  state.companionStepSlug = h.companionStep;
   if (h.tab === "warframes") state.frameStatus = h.filters.status || "";
+  if (h.tab === "find-by-mod") {
+    UI().setFilters("quick-builds", h.filters || {});
+    UI().setFilters("find-by-mod", h.filters || {});
+  }
 }
 
 function go(hash) {
@@ -658,51 +703,112 @@ function go(hash) {
 
 /* ---------- home ---------- */
 
-function homeMatches(q) {
-  const needle = q.trim().toLowerCase();
-  if (!needle) return null;
-  const frames = (state.data.frames || [])
-    .filter((f) => f.name.toLowerCase().includes(needle))
-    .slice(0, 8);
-  const activities = (state.data.activities || [])
-    .filter((a) => [a.name, a.summary, a.group].join(" ").toLowerCase().includes(needle))
-    .slice(0, 8);
-  const events = ((state.events && state.events.events) || [])
-    .filter((e) => [e.name, e.summary, e.kind, e.group].join(" ").toLowerCase().includes(needle))
-    .slice(0, 8);
-  const builds = (state.data.quickBuilds || [])
-    .filter((b) => !b.ladder && [b.title, b.item, b.activity].join(" ").toLowerCase().includes(needle))
-    .slice(0, 8);
-  return { frames, activities, events, builds };
+function ensureSearchIndex() {
+  if (state.searchIndex || !window.WFSearch || !state.data) return state.searchIndex;
+  state.searchIndex = window.WFSearch.buildIndex(state.data, state.events, UI().getIssues ? UI().getIssues() : { items: [] });
+  return state.searchIndex;
+}
+
+function searchHits(q) {
+  const index = ensureSearchIndex();
+  if (!index || !window.WFSearch) return [];
+  return window.WFSearch.search(index, q, 36);
+}
+
+function renderSearchHtml(q) {
+  const results = searchHits(q);
+  if (!String(q || "").trim()) return "";
+  if (!results.length) return `<p class="muted home-none">Nothing matches that yet. Try a Warframe, weapon, companion, mod, activity, or This Week.</p>`;
+  const groups = window.WFSearch.groupResults(results);
+  return `<div class="search-results">${groups.map((g) => `<h3 class="search-group">${escapeHtml(g.group)}</h3><ul class="search-list">${g.items.map((item) =>
+    `<li><a class="search-hit" href="${escapeHtml(item.href)}"><span>${escapeHtml(item.title)}</span><span class="muted small">${escapeHtml(item.subtitle || "")}</span></a></li>`
+  ).join("")}</ul>`).join("")}</div>`;
 }
 
 function renderHomeResults() {
-  const box = $("home-results");
-  if (!box) return;
-  const found = homeMatches(state.homeQ || "");
-  if (!found) { box.innerHTML = ""; return; }
-  const total = found.frames.length + found.activities.length + found.events.length + found.builds.length;
-  if (!total) {
-    box.innerHTML = `<p class="muted home-none">Nothing in the library matches that yet. Try a Warframe name, an activity like Netracells, or an event like Plague Star.</p>`;
-    return;
+  const drop = $("global-search-drop");
+  const page = $("search-page-results");
+  const html = renderSearchHtml(state.homeQ || "");
+  if (drop) {
+    drop.innerHTML = html;
+    drop.classList.toggle("hidden", !html);
   }
-  const group = (title, items) => items.length
-    ? `<h3 class="search-group">${escapeHtml(title)}</h3><ul class="search-list">${items.join("")}</ul>`
-    : "";
-  const frameItems = found.frames.map((f) =>
-    `<li><a class="search-hit" href="#warframe/${slugify(f.name)}"><span>${escapeHtml(f.name)}</span>${statusPill({ status: f.status })}</a></li>`);
-  const actItems = found.activities.map((a) =>
-    `<li><a class="search-hit" href="#activities/${escapeHtml(a.id)}"><span>${escapeHtml(a.name)}</span><span class="muted small">${escapeHtml(a.group || "")}</span></a></li>`);
-  const eventItems = found.events.map((e) =>
-    `<li><button type="button" class="search-hit as-btn" data-event-q="${escapeHtml(e.name)}"><span>${escapeHtml(e.name)}</span><span class="muted small">Event</span></button></li>`);
-  const buildItems = found.builds.map((b) => {
-    const rec = (state.data.frames || []).find((f) => f.name === b.item);
-    if (b.kind === "warframe" && rec) {
-      return `<li><a class="search-hit" href="#warframe/${slugify(rec.name)}"><span>${escapeHtml(b.title)}</span><span class="muted small">${escapeHtml(b.activity || "")}</span></a></li>`;
-    }
-    return `<li><button type="button" class="search-hit as-btn" data-openbuild="${escapeHtml(b.id)}"><span>${escapeHtml(b.title)}</span><span class="muted small">Open in Build Your Own</span></button></li>`;
-  });
-  box.innerHTML = `<div class="search-results">${group("Warframes", frameItems)}${group("Activities", actItems)}${group("Events", eventItems)}${group("Builds", buildItems)}</div>`;
+  if (page) page.innerHTML = html || `<p class="muted">Type a name, alias, mod, or activity.</p>`;
+}
+
+function jumpTopSearch() {
+  const hits = searchHits(state.homeQ || "");
+  if (hits[0]) go(hits[0].href);
+}
+
+const SAVED_KEY = "wf-loadouts-saved-v1";
+const RECENT_KEY = "wf-loadouts-recent-v1";
+
+function readStore(key) {
+  try { return JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) { return []; }
+}
+function writeStore(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* private mode */ }
+}
+function savedList() { return readStore(SAVED_KEY); }
+function recentList() { return readStore(RECENT_KEY); }
+function isSaved(id) { return savedList().some((x) => x.id === id); }
+function toggleSaved(item) {
+  const list = savedList();
+  const next = list.some((x) => x.id === item.id) ? list.filter((x) => x.id !== item.id) : [item, ...list].slice(0, 80);
+  writeStore(SAVED_KEY, next);
+}
+function trackRecent(item) {
+  if (!item || !item.id) return;
+  const next = [item, ...recentList().filter((x) => x.id !== item.id)].slice(0, 24);
+  writeStore(RECENT_KEY, next);
+}
+function pinButton(item) {
+  const on = isSaved(item.id);
+  return `<button type="button" class="act pin-btn" data-pin="${escapeHtml(item.id)}" data-pin-title="${escapeHtml(item.title)}" data-pin-href="${escapeHtml(item.href)}" data-pin-kind="${escapeHtml(item.kind)}" aria-pressed="${on ? "true" : "false"}">${on ? "Saved" : "Save"}</button>`;
+}
+
+function listTools(kind, placeholder) {
+  const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map((ch) =>
+    `<button type="button" class="az-btn" data-az="${ch}" data-az-list="${kind}">${ch}</button>`).join("");
+  return `<div class="list-tools">
+    <input class="search" data-list-filter="${kind}" type="search" placeholder="${escapeHtml(placeholder)}" value="${escapeHtml(state.listQ[kind] || "")}" autocomplete="off">
+    <div class="az-bar" aria-label="Jump A to Z">${letters}</div>
+  </div>`;
+}
+
+function matchesList(name, q) {
+  if (!q) return true;
+  const n = window.WFSearch ? window.WFSearch.norm(name) : String(name).toLowerCase();
+  const needle = window.WFSearch ? window.WFSearch.norm(q) : String(q).toLowerCase();
+  return n.includes(needle) || n.replace(/\s+/g, "").includes(needle.replace(/\s+/g, ""));
+}
+
+function sharedStatus(items) {
+  const set = new Set((items || []).map((x) => x.status || PENDING));
+  return set.size <= 1;
+}
+
+function stepSlugFromBuild(build, index, top, bestId) {
+  if (index === top) return "god";
+  if ((bestId && build && build.id === bestId) || /budget/i.test((build && build.title) || "")) return "budget";
+  const n = build && build.forma ? build.forma.total : index;
+  return n + "-forma";
+}
+
+function resolveStepIndex(slug, ladder, builds, bestId) {
+  if (!slug) return ladder.length - 1;
+  const want = String(slug).toLowerCase();
+  for (let i = 0; i < ladder.length; i++) {
+    const build = typeof ladder[i] === "string" ? builds(ladder[i]) : ladder[i];
+    if (stepSlugFromBuild(build, i, ladder.length - 1, bestId) === want) return i;
+  }
+  if (want === "0-forma" || want === "0") return 0;
+  return ladder.length - 1;
+}
+
+function ladderHref(kind, slug, step) {
+  return "#" + kind + "/" + slug + (step ? "/" + step : "");
 }
 
 /* ---------- warframes library ---------- */
@@ -714,21 +820,23 @@ function renderWarframes() {
   const statuses = ["", "Team-reviewed", "Not yet team-reviewed"];
   const chips = `<div class="chips refine-row" aria-label="Refine by review status">${statuses.map((s) =>
     `<button type="button" class="chip" data-frame-status="${escapeHtml(s)}" aria-pressed="${state.frameStatus === s ? "true" : "false"}">${s || "All"}</button>`).join("")}</div>`;
-  const shown = frames.filter((f) => !state.frameStatus || f.status === state.frameStatus);
+  const shown = frames.filter((f) => (!state.frameStatus || f.status === state.frameStatus) && matchesList(f.name, state.listQ.warframes));
+  const hideStatus = sharedStatus(frames);
   let lastLetter = "";
   const rows = shown.map((f) => {
     const letter = f.name.charAt(0).toUpperCase();
-    const head = letter !== lastLetter ? `<h3 class="frame-letter">${escapeHtml(letter)}</h3>` : "";
+    const head = letter !== lastLetter ? `<h3 class="frame-letter" id="wf-letter-${escapeHtml(letter)}">${escapeHtml(letter)}</h3>` : "";
     lastLetter = letter;
     return `${head}<a class="frame-row" href="#warframe/${slugify(f.name)}">
       <span class="frame-name">${escapeHtml(f.name)}</span>
       <span class="frame-tiers muted">God · Budget</span>
-      ${statusPill({ status: f.status })}
+      ${hideStatus ? "" : statusPill({ status: f.status })}
     </a>`;
   }).join("");
   root.innerHTML = `<p class="lead">Every Warframe, A to Z. Open one for its Forma ladder, from 0 Forma up to its God build.</p>
-    ${chips}
-    <div class="frame-list">${rows || noResults("No Warframes carry that review status yet.")}</div>
+    ${listTools("warframes", "Filter Warframes")}
+    ${hideStatus ? "" : chips}
+    <div class="frame-list">${rows || noResults("No Warframes match that filter.")}</div>
     `;
 }
 
@@ -813,16 +921,20 @@ function renderFramePage() {
   const card = window.WFMods.buildCard;
   const ladderIds = (rec.ladder && rec.ladder.length) ? rec.ladder : [rec.best, rec.god].filter(Boolean);
   const topStep = ladderIds.length - 1;
-  let sel = state.frameStep[slugify(rec.name)];
-  if (sel == null || sel > topStep) sel = topStep;
+  const slug = slugify(rec.name);
+  let sel = resolveStepIndex(state.frameStepSlug, ladderIds, buildById, rec.best);
+  state.frameStep[slug] = sel;
   const selId = ladderIds[sel];
   const selBuild = buildById(selId);
   const stepLabel = sel === topStep ? "God build"
-    : (selId === rec.best ? `${sel} Forma · Budget build` : `${sel} Forma build`);
+    : (selId === rec.best ? `${selBuild && selBuild.forma ? selBuild.forma.total : sel} Forma · Budget build` : `${selBuild && selBuild.forma ? selBuild.forma.total : sel} Forma build`);
   const chips = ladderIds.map((id, k) => {
-    const label = k === topStep ? "God" : (id === rec.best ? `${k} · Budget` : String(k));
-    return `<button type="button" class="chip" data-ladder-step="${k}" aria-pressed="${k === sel ? "true" : "false"}">${label}</button>`;
+    const b = buildById(id);
+    const step = stepSlugFromBuild(b, k, topStep, rec.best);
+    const label = k === topStep ? "God" : (id === rec.best ? "Budget" : ((b && b.forma ? b.forma.total : k) + " Forma"));
+    return `<a class="chip" href="${ladderHref("warframe", slug, step)}" data-ladder-step="${k}" aria-pressed="${k === sel ? "true" : "false"}">${label}</a>`;
   }).join("");
+  trackRecent({ id: "warframe:" + slug, title: rec.name, href: ladderHref("warframe", slug, stepSlugFromBuild(selBuild, sel, topStep, rec.best)), kind: "warframe" });
   const shownIds = new Set(ladderIds);
   const all = state.data.quickBuilds || [];
   const wfExtras = all.filter((b) => !shownIds.has(b.id) && b.kind === "warframe" && b.item === rec.name);
@@ -855,6 +967,7 @@ function renderFramePage() {
     <div class="frame-head">
       <h2>${escapeHtml(rec.name)}</h2>
       ${statusPill({ status: rec.status })}
+      ${pinButton({ id: "warframe:" + slug, title: rec.name, href: "#warframe/" + slug, kind: "warframe" })}
     </div>
     <p class="lead">Riven-free builds for ${escapeHtml(rec.name)} at every Forma step, from 0 Forma up to the God build. The Budget build anchors the low steps. Open any step in Build Your Own to edit it in the arsenal.</p>
     <section class="frame-tier">
@@ -932,21 +1045,23 @@ function vehicleBuild(kind) {
 function renderWeapons() {
   const root = $("weapons-root");
   if (!root) return;
-  const recs = weaponRecords();
+  const recs = weaponRecords().filter((r) => matchesList(r.name, state.listQ.weapons));
+  const hideStatus = sharedStatus(weaponRecords());
   let lastLetter = "";
   const rows = recs.map((r) => {
     const letter = r.name.charAt(0).toUpperCase();
-    const head = letter !== lastLetter ? `<h3 class="frame-letter">${escapeHtml(letter)}</h3>` : "";
+    const head = letter !== lastLetter ? `<h3 class="frame-letter" id="wp-letter-${escapeHtml(letter)}">${escapeHtml(letter)}</h3>` : "";
     lastLetter = letter;
     const kindLabel = r.kind === "primary" ? "Primary" : r.kind === "secondary" ? "Secondary" : "Melee";
     return `${head}<a class="frame-row" href="#weapon/${slugify(r.name)}">
       <span class="frame-name">${escapeHtml(r.name)}</span>
       <span class="frame-tiers muted">${kindLabel} · God · Budget</span>
-      ${statusPill({ status: r.status })}
+      ${hideStatus ? "" : statusPill({ status: r.status })}
     </a>`;
   }).join("");
   root.innerHTML = `<p class="lead">Every weapon with a full Forma ladder, A to Z. Open one for its ladder, from 0 Forma up to its God build.</p>
-    <div class="frame-list">${rows || noResults("No weapon ladders yet.")}</div>`;
+    ${listTools("weapons", "Filter weapons")}
+    <div class="frame-list">${rows || noResults("No weapons match that filter.")}</div>`;
 }
 
 /* ---------- one weapon's page ---------- */
@@ -966,22 +1081,131 @@ function renderWeaponPage() {
   const card = window.WFMods.buildCard;
   const ladder = rec.ladder;
   const topStep = ladder.length - 1;
-  let sel = state.weaponStep[slugify(rec.name)];
-  if (sel == null || sel > topStep) sel = topStep;
+  const slug = slugify(rec.name);
+  let sel = resolveStepIndex(state.weaponStepSlug, ladder, null, null);
+  state.weaponStep[slug] = sel;
   const selBuild = ladder[sel];
   const isBudget = (b) => /Budget/.test(b.title || "");
   const stepLabel = sel === topStep ? "God build"
     : (isBudget(selBuild) ? `${selBuild.forma.total} Forma · Budget build` : `${selBuild.forma.total} Forma build`);
   const chips = ladder.map((b, k) => {
-    const label = k === topStep ? "God" : (isBudget(b) ? `${b.forma.total} · Budget` : String(b.forma.total));
-    return `<button type="button" class="chip" data-weapon-step="${k}" aria-pressed="${k === sel ? "true" : "false"}">${label}</button>`;
+    const step = stepSlugFromBuild(b, k, topStep, null);
+    const label = k === topStep ? "God" : (isBudget(b) ? "Budget" : (b.forma.total + " Forma"));
+    return `<a class="chip" href="${ladderHref("weapon", slug, step)}" data-weapon-step="${k}" aria-pressed="${k === sel ? "true" : "false"}">${label}</a>`;
   }).join("");
+  trackRecent({ id: "weapon:" + slug, title: rec.name, href: ladderHref("weapon", slug, stepSlugFromBuild(selBuild, sel, topStep, null)), kind: "weapon" });
   root.innerHTML = `<p><a class="back" href="#weapons">Back to Weapons</a></p>
     <div class="frame-head">
       <h2>${escapeHtml(rec.name)}</h2>
       ${statusPill({ status: rec.status })}
+      ${pinButton({ id: "weapon:" + slug, title: rec.name, href: "#weapon/" + slug, kind: "weapon" })}
     </div>
     <p class="lead">Riven-free builds for ${escapeHtml(rec.name)} at every Forma step, from 0 Forma up to the God build. The Budget build anchors the low steps. Open any step in Build Your Own to edit it in the arsenal.</p>
+    <section class="frame-tier">
+      <h3 class="section-title">Forma ladder</h3>
+      <div class="chips ladder-bar" role="group" aria-label="Forma steps for ${escapeHtml(rec.name)}">${chips}</div>
+      <h4 class="ladder-step-title">${escapeHtml(stepLabel)}</h4>
+      ${selBuild ? card(selBuild) : ""}
+    </section>`;
+}
+
+const ACTIVITY_COMPANIONS = [
+  { name: "Nautilus Prime", note: "Best All-Round and Steel Path activity cards use Nautilus Prime. This companion does not have its own Forma ladder in the library yet." },
+  { name: "Diriga", note: "Elite Sanctuary Onslaught uses Diriga. This companion does not have its own Forma ladder in the library yet." },
+  { name: "Vasca Kavat", note: "The Guilty activity card uses Vasca Kavat. This companion does not have its own Forma ladder in the library yet." }
+];
+
+function companionCatalog() {
+  const ladders = companionRecords().map((r) => ({
+    name: r.name,
+    kind: r.kind,
+    ladder: r.ladder,
+    status: r.ladder.every((b) => b.status === "Team-reviewed") ? "Team-reviewed" : PENDING,
+    reference: false
+  }));
+  const extra = ACTIVITY_COMPANIONS.filter((c) => !ladders.some((r) => r.name === c.name)).map((c) => ({
+    name: c.name, kind: "companion", ladder: [], status: PENDING, reference: true, note: c.note
+  }));
+  return [...ladders, ...extra].sort((a, b) => a.name.localeCompare(b.name));
+}
+
+function companionCatalogRecord(slug) {
+  return companionCatalog().find((r) => slugify(r.name) === slug) || companionRecord(slug);
+}
+
+function renderCompanions() {
+  const root = $("companions-root");
+  if (!root) return;
+  const recs = companionCatalog().filter((r) => matchesList(r.name, state.listQ.companions));
+  let lastLetter = "";
+  const rows = recs.map((r) => {
+    const letter = r.name.charAt(0).toUpperCase();
+    const head = letter !== lastLetter ? `<h3 class="frame-letter" id="cp-letter-${escapeHtml(letter)}">${escapeHtml(letter)}</h3>` : "";
+    lastLetter = letter;
+    const kindLabel = r.reference ? "Activity companion" : (r.kind === "companionWeapon" ? "Companion weapon" : "Companion");
+    return `${head}<a class="frame-row" href="#companion/${slugify(r.name)}">
+      <span class="frame-name">${escapeHtml(r.name)}</span>
+      <span class="frame-tiers muted">${kindLabel}${r.ladder.length ? " · God · Budget" : ""}</span>
+    </a>`;
+  }).join("");
+  root.innerHTML = `<p class="lead">Companion ladders for Panzer Vulpaphyla, Venari, Venari Prime, and their claws, plus the activity companions Nautilus Prime, Diriga, and Vasca Kavat.</p>
+    ${listTools("companions", "Filter companions")}
+    <div class="frame-list">${rows || noResults("No companions match that filter.")}</div>`;
+}
+
+function renderCompanionPage() {
+  const root = $("companion-root");
+  if (!root) return;
+  const rec = companionCatalogRecord(state.companionSlug);
+  if (!rec) {
+    root.innerHTML = `<p><a class="back" href="#companions">Back to Companions</a></p><p class="error">That companion was not found.</p>`;
+    return;
+  }
+  const slug = slugify(rec.name);
+  trackRecent({ id: "companion:" + slug, title: rec.name, href: "#companion/" + slug, kind: "companion" });
+  if (!rec.ladder || !rec.ladder.length) {
+    const note = (ACTIVITY_COMPANIONS.find((c) => c.name === rec.name) || {}).note || "This companion appears on activity cards.";
+    const links = [];
+    (state.data.activities || []).forEach((a) => {
+      const hit = (build) => build && build.companion && build.companion.name === rec.name;
+      if (hit(a.build)) links.push(`<a class="search-hit" href="#activities/${escapeHtml(a.id)}"><span>${escapeHtml(a.name)}</span></a>`);
+      (a.subActivities || []).forEach((s) => {
+        if (hit(s.build)) links.push(`<a class="search-hit" href="#activities/${escapeHtml(a.id)}/${escapeHtml(s.id)}"><span>${escapeHtml(a.name)} · ${escapeHtml(s.name)}</span></a>`);
+      });
+    });
+    if (state.data.allRound && state.data.allRound.build && state.data.allRound.build.companion && state.data.allRound.build.companion.name === rec.name) {
+      links.push(`<a class="search-hit" href="#all-round"><span>Best All-Round</span></a>`);
+    }
+    root.innerHTML = `<p><a class="back" href="#companions">Back to Companions</a></p>
+      <div class="frame-head"><h2>${escapeHtml(rec.name)}</h2>${pinButton({ id: "companion:" + slug, title: rec.name, href: "#companion/" + slug, kind: "companion" })}</div>
+      <p class="lead">${escapeHtml(note)}</p>
+      <div class="search-list">${links.join("") || "<p class='muted'>No activity card currently lists this companion.</p>"}</div>`;
+    return;
+  }
+  if (!window.WFMods || !window.WFMods.buildCard || !(window.WFMods.state && window.WFMods.state.ready)) {
+    root.innerHTML = `<p><a class="back" href="#companions">Back to Companions</a></p><p class="muted">Loading build data…</p>`;
+    return;
+  }
+  const card = window.WFMods.buildCard;
+  const ladder = rec.ladder;
+  const topStep = ladder.length - 1;
+  let sel = resolveStepIndex(state.companionStepSlug, ladder, null, null);
+  const selBuild = ladder[sel];
+  const isBudget = (b) => /Budget/.test(b.title || "");
+  const stepLabel = sel === topStep ? "God build"
+    : (isBudget(selBuild) ? `${selBuild.forma.total} Forma · Budget build` : `${selBuild.forma.total} Forma build`);
+  const chips = ladder.map((b, k) => {
+    const step = stepSlugFromBuild(b, k, topStep, null);
+    const label = k === topStep ? "God" : (isBudget(b) ? "Budget" : (b.forma.total + " Forma"));
+    return `<a class="chip" href="${ladderHref("companion", slug, step)}" aria-pressed="${k === sel ? "true" : "false"}">${label}</a>`;
+  }).join("");
+  root.innerHTML = `<p><a class="back" href="#companions">Back to Companions</a></p>
+    <div class="frame-head">
+      <h2>${escapeHtml(rec.name)}</h2>
+      ${statusPill({ status: rec.status || PENDING })}
+      ${pinButton({ id: "companion:" + slug, title: rec.name, href: "#companion/" + slug, kind: "companion" })}
+    </div>
+    <p class="lead">Riven-free builds for ${escapeHtml(rec.name)} at every Forma step, from 0 Forma up to the God build. Companion bodies and claws stay on this ladder page. Build Your Own still covers Warframes and weapons.</p>
     <section class="frame-tier">
       <h3 class="section-title">Forma ladder</h3>
       <div class="chips ladder-bar" role="group" aria-label="Forma steps for ${escapeHtml(rec.name)}">${chips}</div>
@@ -1009,20 +1233,24 @@ function renderActivities() {
       return;
     }
     detail.innerHTML = renderDetail(activity, found);
+    trackRecent({ id: "activity:" + activity.id + (state.subId ? "/" + state.subId : ""), title: found.title, href: "#activities/" + activity.id + (state.subId ? "/" + state.subId : ""), kind: "activity" });
     return;
   }
 
   browse.classList.remove("hidden");
   detail.classList.add("hidden");
   if (!groupsHost) return;
-  const all = state.data.activities || [];
+  const tools = $("activity-tools");
+  if (tools) tools.innerHTML = listTools("activities", "Filter activities");
+  const all = (state.data.activities || []).filter((a) => matchesList(a.name + " " + (a.group || ""), state.listQ.activities));
   const groupNames = [...(state.data.groups || [])];
   all.forEach((a) => { if (a.group && !groupNames.includes(a.group)) groupNames.push(a.group); });
   groupsHost.innerHTML = groupNames.map((g) => {
     const items = all.filter((a) => a.group === g);
     if (!items.length) return "";
-    return `<h3 class="section-title act-group-title">${escapeHtml(g)}</h3><div class="grid">${items.map(activityCard).join("")}</div>`;
-  }).join("");
+    const letter = g.charAt(0).toUpperCase();
+    return `<h3 class="section-title act-group-title" id="ac-letter-${escapeHtml(letter)}">${escapeHtml(g)}</h3><div class="grid">${items.map(activityCard).join("")}</div>`;
+  }).join("") || noResults("No activities match that filter.");
 }
 
 /* ---------- all-round and weekly ---------- */
@@ -1040,7 +1268,8 @@ function renderWeekly() {
   const cards = (weekly.items || []).map((item) => {
     const act = item.activityId ? findActivity(item.activityId) : null;
     const body = `<span class="group-tag">This week</span><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.detail)}</p>`;
-    const kit = renderSuggestedKit(act, item);
+    const expanded = !!(state.weekExpand && state.weekExpand[item.title]);
+    const kit = renderSuggestedKit(act, item, expanded ? { collapsed: true, kitKey: item.title } : { limit: 3, collapsed: true, kitKey: item.title });
     const open = item.activityId
       ? `<p class="kit-actions"><button type="button" class="act" data-open="${escapeHtml(item.activityId)}">Open activity card</button></p>`
       : "";
@@ -1049,6 +1278,33 @@ function renderWeekly() {
   root.innerHTML = `
     <p class="lead">${escapeHtml(weekly.label)}. Resets ${escapeHtml(weekly.resets)}. ${escapeHtml(weekly.note)}</p>
     <div class="week-grid">${cards}</div>`;
+}
+
+function renderSaved() {
+  const root = $("saved-root");
+  if (!root) return;
+  const saved = savedList();
+  const recent = recentList();
+  const row = (item) => `<a class="search-hit" href="${escapeHtml(item.href)}"><span>${escapeHtml(item.title)}</span><span class="muted small">${escapeHtml(item.kind || "")}</span></a>`;
+  root.innerHTML = `<h2 class="section-title">Saved</h2>
+    <p class="lead">Pinned builds stay in this browser. Recently viewed pages are listed under them.</p>
+    <h3 class="section-title">Pinned</h3>
+    <div class="search-list">${saved.length ? saved.map(row).join("") : "<p class='muted'>Nothing pinned yet. Use Save on a Warframe, weapon, companion, or activity.</p>"}</div>
+    <h3 class="section-title" style="margin-top:22px">Recently viewed</h3>
+    <div class="search-list">${recent.length ? recent.map(row).join("") : "<p class='muted'>Open a ladder or activity and it will show up here.</p>"}</div>`;
+}
+
+function renderIssuesPage() {
+  const root = $("issues-root");
+  if (!root || !UI().renderIssues) return;
+  const weapons = weaponRecords().map((r) => r.name);
+  const companions = companionCatalog().map((r) => r.name);
+  root.innerHTML = UI().renderIssues({
+    filters: state.issueFilters,
+    frames: state.data.frames || [],
+    weapons,
+    companions
+  });
 }
 
 function renderEvents(opts) {
@@ -1099,11 +1355,8 @@ function openGuideForActivity(activityId) {
 /* ---------- render dispatch ---------- */
 
 function render() {
-  const issuesBtn = document.querySelector("[data-open-issues]");
-  if (issuesBtn) issuesBtn.classList.toggle("hidden", !(window.WFUI && window.WFUI.hasIssues && window.WFUI.hasIssues()));
   if (state.data) {
     $("patch-pill").textContent = "Patch " + (state.data.meta.patch || "");
-    $("status-pill").textContent = state.data.meta.status || PENDING;
     $("footer-disclaimer").textContent = state.data.meta.disclaimer;
   }
   document.querySelectorAll(".panel").forEach((panel) => {
@@ -1115,16 +1368,31 @@ function render() {
     if (on) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
   });
+  document.querySelectorAll("[data-bottom]").forEach((a) => {
+    const key = a.dataset.bottom;
+    const on = key === "home" ? (state.view === "home" || state.view === "search")
+      : key === "search" ? state.view === "search"
+      : key === "weekly" ? state.view === "weekly"
+      : key === "saved" ? state.view === "saved"
+      : false;
+    a.classList.toggle("on", on);
+  });
   if (!state.data) return;
-  if (state.view === "home") renderHomeResults();
+  if (window.WFLive) window.WFLive.mount(["home-live", "weekly-live"], state.data.weekly);
+  if (state.view === "home" || state.view === "search") renderHomeResults();
   else if (state.view === "warframes") renderWarframes();
   else if (state.view === "frame") renderFramePage();
   else if (state.view === "weapons") renderWeapons();
   else if (state.view === "weapon") renderWeaponPage();
+  else if (state.view === "companions") renderCompanions();
+  else if (state.view === "companion") renderCompanionPage();
   else if (state.view === "activities") renderActivities();
   else if (state.view === "events") renderEvents();
   else if (state.view === "all-round") renderAllRound();
   else if (state.view === "weekly") renderWeekly();
+  else if (state.view === "saved") renderSaved();
+  else if (state.view === "issues") renderIssuesPage();
+  else if (state.view === "find-by-mod" && window.WFMods) window.WFMods.render({ rebuild: true });
   else if (state.view === "editor" && window.WFMods) window.WFMods.render();
 }
 
@@ -1147,6 +1415,7 @@ async function init() {
     }
   } catch (err) { state.events = null; }
   UI().bindModals();
+  if (window.WFLive) await window.WFLive.load();
   readRoute();
   const evFilters = $("events-filters");
   if (evFilters) {
@@ -1155,28 +1424,69 @@ async function init() {
       if (state.view === "events") renderEvents({ rebuild: src !== "input" });
     });
   }
-  const searchForm = $("home-search-form");
-  const searchInput = $("home-search-input");
+  const searchForm = $("global-search-form");
+  const searchInput = $("global-search-input");
   if (searchForm && searchInput) {
     searchForm.addEventListener("submit", (event) => {
       event.preventDefault();
       state.homeQ = searchInput.value;
-      renderHomeResults();
-      const box = $("home-results");
-      if (box) box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      jumpTopSearch();
     });
     searchInput.addEventListener("input", () => {
       state.homeQ = searchInput.value;
       renderHomeResults();
     });
+    searchInput.addEventListener("focus", () => {
+      if (state.homeQ) renderHomeResults();
+    });
   }
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest(".global-search")) {
+      const drop = $("global-search-drop");
+      if (drop) drop.classList.add("hidden");
+    }
+  });
   document.body.addEventListener("click", (event) => {
     if (event.target.closest("[data-open-help]")) {
       UI().openModal("app-modal", UI().renderHelp(), "help-title");
       return;
     }
     if (event.target.closest("[data-open-issues]")) {
-      UI().openModal("app-modal", UI().renderIssues(), "issues-title");
+      go("#issues");
+      return;
+    }
+    const pin = event.target.closest("[data-pin]");
+    if (pin) {
+      event.preventDefault();
+      event.stopPropagation();
+      toggleSaved({ id: pin.dataset.pin, title: pin.dataset.pinTitle, href: pin.dataset.pinHref, kind: pin.dataset.pinKind });
+      render();
+      return;
+    }
+    const seeAll = event.target.closest("[data-see-all-kits]");
+    if (seeAll) {
+      state.weekExpand = state.weekExpand || {};
+      state.weekExpand[seeAll.dataset.seeAllKits] = true;
+      renderWeekly();
+      return;
+    }
+    const issueType = event.target.closest("[data-issue-type]");
+    if (issueType) {
+      state.issueFilters.type = issueType.dataset.issueType || "";
+      renderIssuesPage();
+      return;
+    }
+    const issueStatus = event.target.closest("[data-issue-status]");
+    if (issueStatus) {
+      state.issueFilters.status = issueStatus.dataset.issueStatus || "";
+      renderIssuesPage();
+      return;
+    }
+    const az = event.target.closest("[data-az]");
+    if (az) {
+      const prefix = { warframes: "wf-letter-", weapons: "wp-letter-", companions: "cp-letter-", activities: "ac-letter-" }[az.dataset.azList];
+      const target = prefix ? document.getElementById(prefix + az.dataset.az) : null;
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }
     const gb = event.target.closest("[data-guide-build]");
@@ -1197,13 +1507,13 @@ async function init() {
       return;
     }
     const ls = event.target.closest("[data-ladder-step]");
-    if (ls && state.frameSlug) {
+    if (ls && state.frameSlug && ls.tagName === "BUTTON") {
       state.frameStep[state.frameSlug] = parseInt(ls.dataset.ladderStep, 10) || 0;
       renderFramePage();
       return;
     }
     const ws = event.target.closest("[data-weapon-step]");
-    if (ws && state.weaponSlug) {
+    if (ws && state.weaponSlug && ws.tagName === "BUTTON") {
       state.weaponStep[state.weaponSlug] = parseInt(ws.dataset.weaponStep, 10) || 0;
       renderWeaponPage();
       return;
@@ -1255,11 +1565,33 @@ async function init() {
     else if (event.key === "ArrowDown") list[Math.min(list.length - 1, index + 1)].focus();
     else list[Math.max(0, index - 1)].focus();
   });
+  document.body.addEventListener("input", (event) => {
+    const list = event.target.closest("[data-list-filter]");
+    if (list) {
+      state.listQ[list.dataset.listFilter] = list.value;
+      const pos = list.selectionStart;
+      render();
+      const again = document.querySelector(`[data-list-filter="${list.dataset.listFilter}"]`);
+      if (again) { again.focus(); try { again.setSelectionRange(pos, pos); } catch (e) { /* */ } }
+      return;
+    }
+    if (event.target.matches("[data-issue-q]")) {
+      state.issueFilters.q = event.target.value;
+      const pos = event.target.selectionStart;
+      renderIssuesPage();
+      const again = $("issues-search");
+      if (again) { again.focus(); try { again.setSelectionRange(pos, pos); } catch (e) { /* */ } }
+    }
+  });
   window.addEventListener("hashchange", () => {
     readRoute();
     render();
     $("main").focus({ preventScroll: true });
     window.scrollTo(0, 0);
+    if (state.view === "search") {
+      const input = $("global-search-input");
+      if (input) input.focus();
+    }
   });
   render();
   if (window.WFMods) {

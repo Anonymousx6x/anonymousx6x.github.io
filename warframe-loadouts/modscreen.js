@@ -3,8 +3,8 @@
   "use strict";
   const E = window.WFEngine;
   const STATUS = "Not yet team-reviewed";
-  const KIND_LABEL = { warframe: "Warframe", primary: "Primary", secondary: "Secondary", melee: "Melee" };
-  const SLOT_KINDS = Object.keys(KIND_LABEL);
+  const KIND_LABEL = { warframe: "Warframe", primary: "Primary", secondary: "Secondary", melee: "Melee", companion: "Companion", companionWeapon: "Companion weapon" };
+  const SLOT_KINDS = ["warframe", "primary", "secondary", "melee"];
   const S = {
     game: null, builds: null, mods: {}, items: {}, pools: {},
     cfg: null, innate: null, item: null, selected: "s0", panel: "mods", search: "", polFilter: "", showAll: false,
@@ -572,7 +572,7 @@
         ${slotBar()}
         <div class="ars-bar">
           <div class="field inline"><label for="ms-kind">Slot</label>
-            <select id="ms-kind" class="select">${Object.keys(KIND_LABEL).map((x) => `<option value="${x}" ${x === k ? "selected" : ""}>${KIND_LABEL[x]}</option>`).join("")}</select></div>
+            <select id="ms-kind" class="select">${SLOT_KINDS.map((x) => `<option value="${x}" ${x === k ? "selected" : ""}>${KIND_LABEL[x]}</option>`).join("")}</select></div>
           <div class="field inline grow"><label for="ms-item">${KIND_LABEL[k]}</label>
             <input id="ms-item" class="search" list="ms-items" value="${esc(S.cfg.item)}" autocomplete="off" spellcheck="false">
             <datalist id="ms-items">${itemsOfKind.map((i) => `<option value="${esc(i.n)}"></option>`).join("")}</datalist></div>
@@ -633,7 +633,7 @@
     const needs = [sup, b.kind === "warframe" ? "Exilus Warframe Adapter" : "Exilus Weapon Adapter"].concat(b.kind !== "warframe" ? [KIND_LABEL[b.kind] + " Arcane Adapter"] : []);
     return `<article class="bcard">
       <div class="bc-head">
-        <div><span class="group-tag">${esc(KIND_LABEL[b.kind])} \u00B7 ${esc(b.date)}</span><h3>${esc(b.title)}</h3><p class="muted">${esc(b.activity)}</p></div>
+        <div><span class="group-tag">${esc(KIND_LABEL[b.kind] || b.kind)} \u00B7 ${esc(b.date)}</span><h3>${esc(b.title)}</h3><p class="muted">${esc(b.activity)}</p></div>
         <div class="forma-total" aria-label="Total Forma ${f.total}"><span class="ft-num">${f.total}</span><span class="ft-lab">Forma total</span>${f.umbra ? `<span class="ft-sub">${f.regular} Forma + ${f.umbra} Umbra</span>` : ""}</div>
       </div>
       <span class="pill pending">${esc(window.WFUI && window.WFUI.statusLabel ? window.WFUI.statusLabel(b) : (b.status || STATUS))}</span>
@@ -672,34 +672,40 @@
     const helms = uniqueSorted(list.map((b) => (b.helminth || "").split(/\s+over\s+/)[0].trim()));
     const arcanes = uniqueSorted(list.flatMap((b) => b.arcanes || []));
     const shardColors = (UI && UI.shardColors()) || ["Crimson", "Amber", "Azure", "Violet", "Topaz", "Emerald"];
+    const mods = uniqueSorted(list.flatMap((b) => [b.top, b.exilus, ...(b.mods || [])]));
     const controls = [
       UI.select("frame", f.frame || "", frames, "Any Warframe", "Warframe"),
       UI.select("cat", f.cat || "", [{ value: "frame", label: "Warframe" }, { value: "weapon", label: "Weapon" }], "Any category", "Item category"),
-      UI.select("kind", f.kind || f.weapon || "", [{ value: "primary", label: "Primary" }, { value: "secondary", label: "Secondary" }, { value: "melee", label: "Melee" }], "Any slot", "Weapon type"),
+      UI.select("kind", f.kind || f.weapon || "", [{ value: "primary", label: "Primary" }, { value: "secondary", label: "Secondary" }, { value: "melee", label: "Melee" }, { value: "companion", label: "Companion" }], "Any slot", "Weapon type"),
       UI.select("type", f.type || "", types, "Any subtype", "Subtype"),
       UI.select("mode", f.mode || "", modes, "Any mode", "Game mode"),
       UI.select("forma", UI.formaValue(f), [{ value: "le2", label: "2 or fewer" }, { value: "3-4", label: "3 to 4" }, { value: "ge5", label: "5 or more" }], "Any Forma count", "Forma"),
       UI.select("helminth", f.helminth || "", helms, "Any Helminth", "Helminth"),
       UI.select("incarnon", f.incarnon || "", [{ value: "1", label: "Incarnon only" }, { value: "0", label: "No Incarnon" }], "Any", "Incarnon"),
+      UI.select("mod", f.mod || "", mods, "Any mod", "Mod"),
       UI.select("arcane", f.arcane || "", arcanes, "Any arcane", "Arcane"),
       UI.select("shard", f.shard || "", shardColors, "Any shard color", "Shard color"),
       UI.select("status", f.status || "", [{ value: "Not yet team-reviewed", label: "Not yet team-reviewed" }, { value: "Team-reviewed", label: "Team-reviewed" }], "Any review status", "Review status")
     ].join("");
     const bar = UI.filterBar({
-      label: "Search Quick Builds",
+      label: "Search builds by mod, arcane, or Helminth",
       searchId: "quick-builds-search",
-      placeholder: "Search Quick Builds",
+      placeholder: "Search a mod, arcane, Helminth, or build",
       filters: f,
       shown: matched.length,
       total: list.length,
       controls
     });
+    const hasFilter = !!(f.q || f.frame || f.cat || f.kind || f.weapon || f.type || f.mode || f.forma || f.formaMax || f.formaMin || f.helminth || f.incarnon || f.mod || f.arcane || f.shard || f.status);
+    const shownList = hasFilter ? matched : [];
     const groups = Object.keys(KIND_LABEL).map((k) => {
-      const items = matched.filter((b) => b.kind === k);
+      const items = shownList.filter((b) => b.kind === k);
       return items.length ? `<h2 class="section-title" style="margin:22px 0 10px">${KIND_LABEL[k]} (${items.length})</h2><div class="bgrid">${items.map(buildCard).join("")}</div>` : "";
     }).join("");
-    const empty = matched.length ? "" : `<p class="muted" data-no-results>No Quick Builds match that filter.</p>`;
-    const body = `<p class="lead">${list.length} Quick Builds that fit the rules. Each shows its total Forma and where it goes, worked out by this app from wiki mod data. Each card is marked Not yet team-reviewed or Team-reviewed.</p>
+    const empty = !hasFilter
+      ? `<p class="muted">Pick a mod, arcane, Helminth ability, mode, or Forma count to list matching builds.</p>`
+      : (shownList.length ? "" : `<p class="muted" data-no-results>No Quick Builds match that filter.</p>`);
+    const body = `<p class="lead">${list.length} Quick Builds that fit the rules. Filter by mod, arcane, Helminth, mode, and Forma. Each card is marked Not yet team-reviewed or Team-reviewed.</p>
       ${bar}
       ${empty}${groups}
 `;
@@ -714,7 +720,7 @@
     root.innerHTML = body.replace(empty + groups, `<div data-qb-body>${empty}${groups}</div>`);
     if (!root.dataset.bound) {
       UI.bindFilterBar(root, "quick-builds", (nf, src) => {
-        UI.writeHash("quick-builds");
+        UI.writeHash("find-by-mod");
         renderQuickBuilds({ keepBar: src === "input" });
       });
       root.dataset.bound = "1";
