@@ -2,7 +2,7 @@
  "meta": {
   "title": "Resource Farming",
   "patch": "Hotfix 45.0.5.1",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "note": "Ranked multi-choice farms for the materials this app's builds actually spend. Each card shows the #1 most efficient farm plus 2 to 3 backup choices. Loot-frame links open this app's own Nekros, Khora, Hydroid, Nova (Speedva), and Panzer pages."
  },
  "categories": [
@@ -11,6 +11,7 @@
   "Endo / Credits / Kuva",
   "Relics / Aya / Forma",
   "Open World",
+  "Fishing",
   "Endgame / Steel Path / Tau"
  ],
  "lootFrames": [
@@ -2709,7 +2710,7 @@
    "aliases": [
     "35mm film"
    ],
-   "fastest": "1999 (H\u00f6llvania) \u2014 For the documentarian who sees the world through a unique lens, extra film is always a win.",
+   "fastest": "1999 (Höllvania) — For the documentarian who sees the world through a unique lens, extra film is always a win.",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -2717,7 +2718,7 @@
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "1999 (H\u00f6llvania)",
+    "method": "1999 (Höllvania)",
     "why": "For the documentarian who sees the world through a unique lens, extra film is always a win."
    },
    "alternatives": []
@@ -2729,7 +2730,7 @@
    "aliases": [
     "adramal alloy"
    ],
-   "fastest": "Otak in the Necralisk on Deimos \u2014 Blueprint sold by Otak in the Necralisk on Deimos \u2014 refine it in the Foundry from the raw material",
+   "fastest": "Otak in the Necralisk on Deimos — Blueprint sold by Otak in the Necralisk on Deimos — refine it in the Foundry from the raw material",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -2738,7 +2739,7 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Otak in the Necralisk on Deimos",
-    "why": "Blueprint sold by Otak in the Necralisk on Deimos \u2014 refine it in the Foundry from the raw material"
+    "why": "Blueprint sold by Otak in the Necralisk on Deimos — refine it in the Foundry from the raw material"
    },
    "alternatives": []
   },
@@ -2749,7 +2750,7 @@
    "aliases": [
     "adramalium"
    ],
-   "fastest": "Cambion Drift (Deimos) from Yellow Mining Lesions, Spitia Infested Cysts, and Rolizor Infested Cysts. \u2014 Sinewy and metallic, possessed of great elastic strength.",
+   "fastest": "Cambion Drift (Deimos) from Yellow Mining Lesions, Spitia Infested Cysts, and Rolizor Infested Cysts. — Sinewy and metallic, possessed of great elastic strength.",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -2769,7 +2770,7 @@
    "aliases": [
     "advances debt-bond"
    ],
-   "fastest": "Venus / Orb Vallis \u2014 Level 30 - 50 Orb Vallis Bounty rotation A, Common 33.33%",
+   "fastest": "Venus / Orb Vallis — Level 30 - 50 Orb Vallis Bounty rotation A, Common 33.33%",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -2812,7 +2813,7 @@
    "aliases": [
     "aggristone"
    ],
-   "fastest": "Duviri Full Experience \u2014 Common 38.72% from this enemy",
+   "fastest": "Duviri Full Experience — Common 38.72% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -2855,7 +2856,7 @@
    "aliases": [
     "amarast"
    ],
-   "fastest": "Orb Vallis (Venus) from Blue Mining Veins and Resource Containers \u2014 A violet gem that forms from the crystallization of byproducts expelled from the Weeping Towers.",
+   "fastest": "Orb Vallis (Venus) from Blue Mining Veins and Resource Containers — A violet gem that forms from the crystallization of byproducts expelled from the Weeping Towers.",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -2875,7 +2876,7 @@
    "aliases": [
     "animo nav beacon"
    ],
-   "fastest": "Ambulas (Pluto) \u2014 Drops from the Ambulas boss on Hades, Pluto \u2014 spent to run the Ambulas Reborn event shop when it returns",
+   "fastest": "Ambulas (Pluto) — Drops from the Ambulas boss on Hades, Pluto — spent to run the Ambulas Reborn event shop when it returns",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -2888,7 +2889,7 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Ambulas (Pluto)",
-    "why": "Drops from the Ambulas boss on Hades, Pluto \u2014 spent to run the Ambulas Reborn event shop when it returns"
+    "why": "Drops from the Ambulas boss on Hades, Pluto — spent to run the Ambulas Reborn event shop when it returns"
    },
    "alternatives": []
   },
@@ -2899,7 +2900,7 @@
    "aliases": [
     "anomaly shard"
    ],
-   "fastest": "Murex ships found in Veil Proxima nodes marked with a special flashing icon (Railjack) \u2014 A shard ripped from a Sentient Anomaly in the Veil Proxima.",
+   "fastest": "Murex ships found in Veil Proxima nodes marked with a special flashing icon (Railjack) — A shard ripped from a Sentient Anomaly in the Veil Proxima.",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -2919,7 +2920,7 @@
    "aliases": [
     "argon burger meal"
    ],
-   "fastest": "1999 (H\u00f6llvania) \u2014 Burgers so tasty they always disappear!\n\nLocation: 1999 (H\u00f6llvania).",
+   "fastest": "1999 (Höllvania) — Burgers so tasty they always disappear!\n\nLocation: 1999 (Höllvania).",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -2927,8 +2928,8 @@
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "1999 (H\u00f6llvania)",
-    "why": "Burgers so tasty they always disappear!\n\nLocation: 1999 (H\u00f6llvania)."
+    "method": "1999 (Höllvania)",
+    "why": "Burgers so tasty they always disappear!\n\nLocation: 1999 (Höllvania)."
    },
    "alternatives": []
   },
@@ -2939,7 +2940,7 @@
    "aliases": [
     "asterite"
    ],
-   "fastest": "Mature Membroid \u2014 Level 76 - 100 \u2014 Uncommon 17.78%",
+   "fastest": "Mature Membroid — Level 76 - 100 — Uncommon 17.78%",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -2952,14 +2953,14 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Mature Membroid",
-    "why": "Level 76 - 100 \u2014 Uncommon 17.78%"
+    "why": "Level 76 - 100 — Uncommon 17.78%"
    },
    "alternatives": [
     {
      "rank": 2,
      "label": "Alternative",
      "method": "Rare Orokin Storage Container",
-     "note": "Level 76 - 100 \u2014 Uncommon 17.78%"
+     "note": "Level 76 - 100 — Uncommon 17.78%"
     },
     {
      "rank": 3,
@@ -2983,7 +2984,7 @@
     "atmo system",
     "atmo systems"
    ],
-   "fastest": "Vox Solaris, Agent \u2014 Common 100% from this enemy",
+   "fastest": "Vox Solaris, Agent — Common 100% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -3027,7 +3028,7 @@
     "aucrux capacitor",
     "aucrux capacitors"
    ],
-   "fastest": "Reinforced Grineer Storage Container \u2014 Rare 8.04% from this enemy",
+   "fastest": "Reinforced Grineer Storage Container — Rare 8.04% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -3070,7 +3071,7 @@
    "aliases": [
     "auron"
    ],
-   "fastest": "Narmer Thumper Doma \u2014 Rare 33.36% from this enemy",
+   "fastest": "Narmer Thumper Doma — Rare 33.36% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -3113,7 +3114,7 @@
    "aliases": [
     "auroxium alloy"
    ],
-   "fastest": "Old Man Suumbaat in Cetus on Earth \u2014 Blueprint sold by Old Man Suumbaat in Cetus on Earth \u2014 refine it in the Foundry from the raw material",
+   "fastest": "Old Man Suumbaat in Cetus on Earth — Blueprint sold by Old Man Suumbaat in Cetus on Earth — refine it in the Foundry from the raw material",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -3122,7 +3123,7 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Old Man Suumbaat in Cetus on Earth",
-    "why": "Blueprint sold by Old Man Suumbaat in Cetus on Earth \u2014 refine it in the Foundry from the raw material"
+    "why": "Blueprint sold by Old Man Suumbaat in Cetus on Earth — refine it in the Foundry from the raw material"
    },
    "alternatives": []
   },
@@ -3133,7 +3134,7 @@
    "aliases": [
     "axidite"
    ],
-   "fastest": "Orb Vallis (Venus) from Red Mining Veins and Resource Containers \u2014 A sediment that formed from sulfuric rain that became trapped under the ice.",
+   "fastest": "Orb Vallis (Venus) from Red Mining Veins and Resource Containers — A sediment that formed from sulfuric rain that became trapped under the ice.",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -3153,7 +3154,7 @@
    "aliases": [
     "axidrol alloy"
    ],
-   "fastest": "Smokefinger in Fortuna on Venus \u2014 Blueprint sold by Smokefinger in Fortuna on Venus \u2014 refine it in the Foundry from the raw material",
+   "fastest": "Smokefinger in Fortuna on Venus — Blueprint sold by Smokefinger in Fortuna on Venus — refine it in the Foundry from the raw material",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -3162,7 +3163,7 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Smokefinger in Fortuna on Venus",
-    "why": "Blueprint sold by Smokefinger in Fortuna on Venus \u2014 refine it in the Foundry from the raw material"
+    "why": "Blueprint sold by Smokefinger in Fortuna on Venus — refine it in the Foundry from the raw material"
    },
    "alternatives": []
   },
@@ -3173,7 +3174,7 @@
    "aliases": [
     "azurite"
    ],
-   "fastest": "Narmer Thumper Doma \u2014 Rare 33.36% from this enemy",
+   "fastest": "Narmer Thumper Doma — Rare 33.36% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -3216,7 +3217,7 @@
    "aliases": [
     "bapholite"
    ],
-   "fastest": "Cambion Drift (Deimos) from Yellow Mining Lesions, Rolizor Infested Cysts, and Bonus Vaults in Isolation Vault Bounties. \u2014 Malleable, owing to ingrown veins of Infestation protein.",
+   "fastest": "Cambion Drift (Deimos) from Yellow Mining Lesions, Rolizor Infested Cysts, and Bonus Vaults in Isolation Vault Bounties. — Malleable, owing to ingrown veins of Infestation protein.",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -3237,7 +3238,7 @@
     "beating heartstring",
     "beating heartstrings"
    ],
-   "fastest": "Stage Defense missions in H\u00f6llvania. \u2014 These curious Techrot growths still quivered in sympathy with Temple\u2019s music long after the gig was over.",
+   "fastest": "Stage Defense missions in Höllvania. — These curious Techrot growths still quivered in sympathy with Temple’s music long after the gig was over.",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -3245,8 +3246,8 @@
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Stage Defense missions in H\u00f6llvania.",
-    "why": "These curious Techrot growths still quivered in sympathy with Temple\u2019s music long after the gig was over."
+    "method": "Stage Defense missions in Höllvania.",
+    "why": "These curious Techrot growths still quivered in sympathy with Temple’s music long after the gig was over."
    },
    "alternatives": []
   },
@@ -3257,7 +3258,7 @@
    "aliases": [
     "bellow voca"
    ],
-   "fastest": "Deimos / Albrecht's Laboratories \u2014 Level  95 - 100 Entrati Lab Bounty rotation C, Uncommon 13.16%",
+   "fastest": "Deimos / Albrecht's Laboratories — Level  95 - 100 Entrati Lab Bounty rotation C, Uncommon 13.16%",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -3300,7 +3301,7 @@
    "aliases": [
     "benign infested tumor"
    ],
-   "fastest": "Open World Fishing \u2014 Fish part \u2014 catch the fish that carries it in its home open world and dismantle the catch at the fishing vendor for parts",
+   "fastest": "Open World Fishing — Fish part — catch the fish that carries it in its home open world and dismantle the catch at the fishing vendor for parts",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -3309,7 +3310,7 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Open World Fishing",
-    "why": "Fish part \u2014 catch the fish that carries it in its home open world and dismantle the catch at the fishing vendor for parts"
+    "why": "Fish part — catch the fish that carries it in its home open world and dismantle the catch at the fishing vendor for parts"
    },
    "alternatives": []
   },
@@ -3320,7 +3321,7 @@
    "aliases": [
     "big bytes pizza"
    ],
-   "fastest": "H\u00f6llvania \u2014 Level  105 - 110 WF1999 Bounty rotation C, Rare 4%",
+   "fastest": "Höllvania — Level  105 - 110 WF1999 Bounty rotation C, Rare 4%",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -3332,15 +3333,15 @@
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "H\u00f6llvania",
+    "method": "Höllvania",
     "why": "Level  105 - 110 WF1999 Bounty rotation C, Rare 4%"
    },
    "alternatives": [
     {
      "rank": 2,
      "label": "Alternative",
-     "method": "H\u00f6llvania",
-     "note": "Level  105 - 110 WF1999 Bounty \u2014 Rare 4%"
+     "method": "Höllvania",
+     "note": "Level  105 - 110 WF1999 Bounty — Rare 4%"
     }
    ]
   },
@@ -3351,7 +3352,7 @@
    "aliases": [
     "bioplasma"
    ],
-   "fastest": "H\u00f6llvania (1999) \u2014 Alchemy ingredient gathered in H\u00f6llvania missions (Warframe: 1999)",
+   "fastest": "Höllvania (1999) — Alchemy ingredient gathered in Höllvania missions (Warframe: 1999)",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -3359,8 +3360,8 @@
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "H\u00f6llvania (1999)",
-    "why": "Alchemy ingredient gathered in H\u00f6llvania missions (Warframe: 1999)"
+    "method": "Höllvania (1999)",
+    "why": "Alchemy ingredient gathered in Höllvania missions (Warframe: 1999)"
    },
    "alternatives": []
   },
@@ -3371,7 +3372,7 @@
    "aliases": [
     "bonewidow capsule"
    ],
-   "fastest": "Necraloid (Loid) \u2014 Built from the blueprint sold by Loid (Necraloid) \u2014 3,500 Standing at Clearance: Modus; needs a Damaged Necramech part, which drops in Isolation Vaults",
+   "fastest": "Necraloid (Loid) — Built from the blueprint sold by Loid (Necraloid) — 3,500 Standing at Clearance: Modus; needs a Damaged Necramech part, which drops in Isolation Vaults",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -3380,7 +3381,7 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Necraloid (Loid)",
-    "why": "Built from the blueprint sold by Loid (Necraloid) \u2014 3,500 Standing at Clearance: Modus; needs a Damaged Necramech part, which drops in Isolation Vaults"
+    "why": "Built from the blueprint sold by Loid (Necraloid) — 3,500 Standing at Clearance: Modus; needs a Damaged Necramech part, which drops in Isolation Vaults"
    },
    "alternatives": []
   },
@@ -3391,7 +3392,7 @@
    "aliases": [
     "bonewidow casing"
    ],
-   "fastest": "Necraloid (Loid) \u2014 Built from the blueprint sold by Loid (Necraloid) \u2014 3,500 Standing at Clearance: Modus; needs a Damaged Necramech part, which drops in Isolation Vaults",
+   "fastest": "Necraloid (Loid) — Built from the blueprint sold by Loid (Necraloid) — 3,500 Standing at Clearance: Modus; needs a Damaged Necramech part, which drops in Isolation Vaults",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -3400,7 +3401,7 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Necraloid (Loid)",
-    "why": "Built from the blueprint sold by Loid (Necraloid) \u2014 3,500 Standing at Clearance: Modus; needs a Damaged Necramech part, which drops in Isolation Vaults"
+    "why": "Built from the blueprint sold by Loid (Necraloid) — 3,500 Standing at Clearance: Modus; needs a Damaged Necramech part, which drops in Isolation Vaults"
    },
    "alternatives": []
   },
@@ -3411,7 +3412,7 @@
    "aliases": [
     "bonewidow engine"
    ],
-   "fastest": "Necraloid (Loid) \u2014 Built from the blueprint sold by Loid (Necraloid) \u2014 3,500 Standing at Clearance: Modus; needs a Damaged Necramech part, which drops in Isolation Vaults",
+   "fastest": "Necraloid (Loid) — Built from the blueprint sold by Loid (Necraloid) — 3,500 Standing at Clearance: Modus; needs a Damaged Necramech part, which drops in Isolation Vaults",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -3420,7 +3421,7 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Necraloid (Loid)",
-    "why": "Built from the blueprint sold by Loid (Necraloid) \u2014 3,500 Standing at Clearance: Modus; needs a Damaged Necramech part, which drops in Isolation Vaults"
+    "why": "Built from the blueprint sold by Loid (Necraloid) — 3,500 Standing at Clearance: Modus; needs a Damaged Necramech part, which drops in Isolation Vaults"
    },
    "alternatives": []
   },
@@ -3431,7 +3432,7 @@
    "aliases": [
     "bonewidow weapon pod"
    ],
-   "fastest": "Necraloid (Loid) \u2014 Built from the blueprint sold by Loid (Necraloid) \u2014 3,500 Standing at Clearance: Modus; needs a Damaged Necramech part, which drops in Isolation Vaults",
+   "fastest": "Necraloid (Loid) — Built from the blueprint sold by Loid (Necraloid) — 3,500 Standing at Clearance: Modus; needs a Damaged Necramech part, which drops in Isolation Vaults",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -3440,7 +3441,7 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Necraloid (Loid)",
-    "why": "Built from the blueprint sold by Loid (Necraloid) \u2014 3,500 Standing at Clearance: Modus; needs a Damaged Necramech part, which drops in Isolation Vaults"
+    "why": "Built from the blueprint sold by Loid (Necraloid) — 3,500 Standing at Clearance: Modus; needs a Damaged Necramech part, which drops in Isolation Vaults"
    },
    "alternatives": []
   },
@@ -3451,7 +3452,7 @@
    "aliases": [
     "bracoid"
    ],
-   "fastest": "H\u00f6llvania (1999) \u2014 Alchemy ingredient gathered in H\u00f6llvania missions (Warframe: 1999)",
+   "fastest": "Höllvania (1999) — Alchemy ingredient gathered in Höllvania missions (Warframe: 1999)",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -3459,8 +3460,8 @@
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "H\u00f6llvania (1999)",
-    "why": "Alchemy ingredient gathered in H\u00f6llvania missions (Warframe: 1999)"
+    "method": "Höllvania (1999)",
+    "why": "Alchemy ingredient gathered in Höllvania missions (Warframe: 1999)"
    },
    "alternatives": []
   },
@@ -3471,7 +3472,7 @@
    "aliases": [
     "breath of the eidolon"
    ],
-   "fastest": "Earth / Cetus \u2014 Level 100 - 100 Cetus Bounty rotation A, Common 50%",
+   "fastest": "Earth / Cetus — Level 100 - 100 Cetus Bounty rotation A, Common 50%",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -3515,7 +3516,7 @@
     "cabochon embolo",
     "cabochon embolos"
    ],
-   "fastest": "Otak in the Necralisk on Deimos \u2014 Blueprint sold by Otak in the Necralisk on Deimos \u2014 refine it in the Foundry from the raw material",
+   "fastest": "Otak in the Necralisk on Deimos — Blueprint sold by Otak in the Necralisk on Deimos — refine it in the Foundry from the raw material",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -3524,7 +3525,7 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Otak in the Necralisk on Deimos",
-    "why": "Blueprint sold by Otak in the Necralisk on Deimos \u2014 refine it in the Foundry from the raw material"
+    "why": "Blueprint sold by Otak in the Necralisk on Deimos — refine it in the Foundry from the raw material"
    },
    "alternatives": []
   },
@@ -3535,7 +3536,7 @@
    "aliases": [
     "calda toroid"
    ],
-   "fastest": "Narmer Scyto Raknoid \u2014 Common 20% from this enemy",
+   "fastest": "Narmer Scyto Raknoid — Common 20% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -3579,7 +3580,7 @@
     "carbide",
     "carbides"
    ],
-   "fastest": "Common Grineer Storage Container \u2014 Common 100% from this enemy",
+   "fastest": "Common Grineer Storage Container — Common 100% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -3622,7 +3623,7 @@
    "aliases": [
     "cephalite resonance"
    ],
-   "fastest": "Nightwave: The Glassmaker (retired) \u2014 Retired event currency from Nightwave Series 3: The Glassmaker \u2014 no longer earned",
+   "fastest": "Nightwave: The Glassmaker (retired) — Retired event currency from Nightwave Series 3: The Glassmaker — no longer earned",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -3631,7 +3632,7 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Nightwave: The Glassmaker (retired)",
-    "why": "Retired event currency from Nightwave Series 3: The Glassmaker \u2014 no longer earned"
+    "why": "Retired event currency from Nightwave Series 3: The Glassmaker — no longer earned"
    },
    "alternatives": []
   },
@@ -3642,7 +3643,7 @@
    "aliases": [
     "cerulean fungus extract"
    ],
-   "fastest": "H\u00f6llvania (1999) \u2014 Alchemy ingredient gathered in H\u00f6llvania missions (Warframe: 1999)",
+   "fastest": "Höllvania (1999) — Alchemy ingredient gathered in Höllvania missions (Warframe: 1999)",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -3650,8 +3651,8 @@
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "H\u00f6llvania (1999)",
-    "why": "Alchemy ingredient gathered in H\u00f6llvania missions (Warframe: 1999)"
+    "method": "Höllvania (1999)",
+    "why": "Alchemy ingredient gathered in Höllvania missions (Warframe: 1999)"
    },
    "alternatives": []
   },
@@ -3662,7 +3663,7 @@
    "aliases": [
     "cetus wisp"
    ],
-   "fastest": "Operational Supply, Neutral \u2014 Common 100% from this enemy",
+   "fastest": "Operational Supply, Neutral — Common 100% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -3705,7 +3706,7 @@
    "aliases": [
     "charamote sagan module"
    ],
-   "fastest": "Exploiter Orb \u2014 Uncommon 50.01% from this enemy",
+   "fastest": "Exploiter Orb — Uncommon 50.01% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -3729,7 +3730,7 @@
    "aliases": [
     "cheddar crowns cereal"
    ],
-   "fastest": "H\u00f6llvania \u2014 Level  95 - 100 WF1999 Bounty rotation C, Uncommon 11.76%",
+   "fastest": "Höllvania — Level  95 - 100 WF1999 Bounty rotation C, Uncommon 11.76%",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -3741,15 +3742,15 @@
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "H\u00f6llvania",
+    "method": "Höllvania",
     "why": "Level  95 - 100 WF1999 Bounty rotation C, Uncommon 11.76%"
    },
    "alternatives": [
     {
      "rank": 2,
      "label": "Alternative",
-     "method": "H\u00f6llvania",
-     "note": "Level  95 - 100 WF1999 Bounty \u2014 Uncommon 11.76%"
+     "method": "Höllvania",
+     "note": "Level  95 - 100 WF1999 Bounty — Uncommon 11.76%"
     }
    ]
   },
@@ -3760,7 +3761,7 @@
    "aliases": [
     "chuggin' along sixpack"
    ],
-   "fastest": "H\u00f6llvania \u2014 Level  75 - 80 WF1999 Bounty rotation C, Uncommon 15.56%",
+   "fastest": "Höllvania — Level  75 - 80 WF1999 Bounty rotation C, Uncommon 15.56%",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -3772,15 +3773,15 @@
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "H\u00f6llvania",
+    "method": "Höllvania",
     "why": "Level  75 - 80 WF1999 Bounty rotation C, Uncommon 15.56%"
    },
    "alternatives": [
     {
      "rank": 2,
      "label": "Alternative",
-     "method": "H\u00f6llvania",
-     "note": "Level  75 - 80 WF1999 Bounty \u2014 Uncommon 15.56%"
+     "method": "Höllvania",
+     "note": "Level  75 - 80 WF1999 Bounty — Uncommon 15.56%"
     }
    ]
   },
@@ -3791,7 +3792,7 @@
    "aliases": [
     "condroc wing"
    ],
-   "fastest": "Common Condroc \u2014 Common 100% from this enemy",
+   "fastest": "Common Condroc — Common 100% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -3834,7 +3835,7 @@
    "aliases": [
     "connla sprout"
    ],
-   "fastest": "Duviri Circuit \u2014 Rare 100%",
+   "fastest": "Duviri Circuit — Rare 100%",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -3878,7 +3879,7 @@
     "copernic",
     "copernics"
    ],
-   "fastest": "Lua \u2014 A cell of encapsulated Void energy.",
+   "fastest": "Lua — A cell of encapsulated Void energy.",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -3898,7 +3899,7 @@
    "aliases": [
     "coprite alloy"
    ],
-   "fastest": "Tusk Thumper Doma \u2014 Rare 33.36% from this enemy",
+   "fastest": "Tusk Thumper Doma — Rare 33.36% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -3941,7 +3942,7 @@
    "aliases": [
     "coprun"
    ],
-   "fastest": "Plains of Eidolon (Earth) from Red Mining Veins \u2014 A soft, malleable metal.",
+   "fastest": "Plains of Eidolon (Earth) from Red Mining Veins — A soft, malleable metal.",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -3961,7 +3962,7 @@
    "aliases": [
     "cortege barrel"
    ],
-   "fastest": "Necraloid (Loid) \u2014 Built from the blueprint sold by Loid (Necraloid) \u2014 4,000 Standing at Clearance: Modus",
+   "fastest": "Necraloid (Loid) — Built from the blueprint sold by Loid (Necraloid) — 4,000 Standing at Clearance: Modus",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -3970,7 +3971,7 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Necraloid (Loid)",
-    "why": "Built from the blueprint sold by Loid (Necraloid) \u2014 4,000 Standing at Clearance: Modus"
+    "why": "Built from the blueprint sold by Loid (Necraloid) — 4,000 Standing at Clearance: Modus"
    },
    "alternatives": []
   },
@@ -3981,7 +3982,7 @@
    "aliases": [
     "cortege receiver"
    ],
-   "fastest": "Necraloid (Loid) \u2014 Built from the blueprint sold by Loid (Necraloid) \u2014 4,000 Standing at Clearance: Modus",
+   "fastest": "Necraloid (Loid) — Built from the blueprint sold by Loid (Necraloid) — 4,000 Standing at Clearance: Modus",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -3990,7 +3991,7 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Necraloid (Loid)",
-    "why": "Built from the blueprint sold by Loid (Necraloid) \u2014 4,000 Standing at Clearance: Modus"
+    "why": "Built from the blueprint sold by Loid (Necraloid) — 4,000 Standing at Clearance: Modus"
    },
    "alternatives": []
   },
@@ -4001,7 +4002,7 @@
    "aliases": [
     "cortege stock"
    ],
-   "fastest": "Necraloid (Loid) \u2014 Built from the blueprint sold by Loid (Necraloid) \u2014 4,000 Standing at Clearance: Modus",
+   "fastest": "Necraloid (Loid) — Built from the blueprint sold by Loid (Necraloid) — 4,000 Standing at Clearance: Modus",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -4010,7 +4011,7 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Necraloid (Loid)",
-    "why": "Built from the blueprint sold by Loid (Necraloid) \u2014 4,000 Standing at Clearance: Modus"
+    "why": "Built from the blueprint sold by Loid (Necraloid) — 4,000 Standing at Clearance: Modus"
    },
    "alternatives": []
   },
@@ -4021,7 +4022,7 @@
    "aliases": [
     "cortichrome"
    ],
-   "fastest": "Juggernaut Behemoth \u2014 Common 100% from this enemy",
+   "fastest": "Juggernaut Behemoth — Common 100% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -4045,7 +4046,7 @@
    "aliases": [
     "cranial foremount"
    ],
-   "fastest": "Open World Fishing \u2014 Fish part \u2014 catch the fish that carries it in its home open world and dismantle the catch at the fishing vendor for parts",
+   "fastest": "Open World Fishing — Fish part — catch the fish that carries it in its home open world and dismantle the catch at the fishing vendor for parts",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -4054,7 +4055,7 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Open World Fishing",
-    "why": "Fish part \u2014 catch the fish that carries it in its home open world and dismantle the catch at the fishing vendor for parts"
+    "why": "Fish part — catch the fish that carries it in its home open world and dismantle the catch at the fishing vendor for parts"
    },
    "alternatives": []
   },
@@ -4065,7 +4066,7 @@
    "aliases": [
     "crimzian"
    ],
-   "fastest": "Narmer Thumper Doma \u2014 Rare 33.36% from this enemy",
+   "fastest": "Narmer Thumper Doma — Rare 33.36% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -4108,7 +4109,7 @@
    "aliases": [
     "crisma toroid"
    ],
-   "fastest": "Profit-Taker Orb (Orb Vallis) \u2014 Guaranteed drop from the Profit-Taker Orb, Phase 4 of its heist in the Orb Vallis",
+   "fastest": "Profit-Taker Orb (Orb Vallis) — Guaranteed drop from the Profit-Taker Orb, Phase 4 of its heist in the Orb Vallis",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -4132,7 +4133,7 @@
    "aliases": [
     "cryptographic alu"
    ],
-   "fastest": "Corpus Archwing units on Jupiter and Neptune when a Razorback Armada is active \u2014 Excess circuitry disposed of during the Razorback manufacturing process, these components only appear in the vicinity of high level outer-orbit Corpus facilities after a Razorback Armada has been launched.",
+   "fastest": "Corpus Archwing units on Jupiter and Neptune when a Razorback Armada is active — Excess circuitry disposed of during the Razorback manufacturing process, these components only appear in the vicinity of high level outer-orbit Corpus facilities after a Razorback Armada has been launched.",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -4153,7 +4154,7 @@
     "cubic diode",
     "cubic diodes"
    ],
-   "fastest": "Common Grineer Storage Container \u2014 Common 100% from this enemy",
+   "fastest": "Common Grineer Storage Container — Common 100% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -4196,7 +4197,7 @@
    "aliases": [
     "curse of hearing"
    ],
-   "fastest": "Effervo (Deimos) during Operation Gargoyle's Cry \u2014 This curse contains knowledge that will help Fibonacci prevent enemies from breaking free of The Sanctum.",
+   "fastest": "Effervo (Deimos) during Operation Gargoyle's Cry — This curse contains knowledge that will help Fibonacci prevent enemies from breaking free of The Sanctum.",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -4216,7 +4217,7 @@
    "aliases": [
     "curse of knowing"
    ],
-   "fastest": "Effervo (Deimos) during Operation Gargoyle's Cry \u2014 This curse contains knowledge that will help Fibonacci prevent enemies from breaking free of The Sanctum.",
+   "fastest": "Effervo (Deimos) during Operation Gargoyle's Cry — This curse contains knowledge that will help Fibonacci prevent enemies from breaking free of The Sanctum.",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -4236,7 +4237,7 @@
    "aliases": [
     "curse of seeing"
    ],
-   "fastest": "Effervo (Deimos) during Operation Gargoyle's Cry \u2014 This curse contains knowledge that will help Fibonacci prevent enemies from breaking free of The Sanctum.",
+   "fastest": "Effervo (Deimos) during Operation Gargoyle's Cry — This curse contains knowledge that will help Fibonacci prevent enemies from breaking free of The Sanctum.",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -4256,7 +4257,7 @@
    "aliases": [
     "dagonic"
    ],
-   "fastest": "Cambion Drift (Deimos) from Blue Mining Lesions, Sagiant Entrati Casket, and Bonus Vaults in Isolation Vault Bounties. \u2014 Rivulets of Exocrine fluid, hardened over passing centuries.",
+   "fastest": "Cambion Drift (Deimos) from Blue Mining Lesions, Sagiant Entrati Casket, and Bonus Vaults in Isolation Vault Bounties. — Rivulets of Exocrine fluid, hardened over passing centuries.",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -4276,7 +4277,7 @@
    "aliases": [
     "damaged necramech casing"
    ],
-   "fastest": "Entrati (Father), Neutral \u2014 Common 100% from this enemy",
+   "fastest": "Entrati (Father), Neutral — Common 100% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -4307,7 +4308,7 @@
    "aliases": [
     "damaged necramech engine"
    ],
-   "fastest": "Entrati (Father), Neutral \u2014 Common 100% from this enemy",
+   "fastest": "Entrati (Father), Neutral — Common 100% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -4338,7 +4339,7 @@
    "aliases": [
     "damaged necramech pod"
    ],
-   "fastest": "Entrati (Father), Neutral \u2014 Common 100% from this enemy",
+   "fastest": "Entrati (Father), Neutral — Common 100% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -4369,7 +4370,7 @@
    "aliases": [
     "damaged necramech weapon barrel"
    ],
-   "fastest": "NecraLoid (Loid), Clearance Agnesis \u2014 Common 100% from this enemy",
+   "fastest": "NecraLoid (Loid), Clearance Agnesis — Common 100% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -4412,7 +4413,7 @@
    "aliases": [
     "damaged necramech weapon pod"
    ],
-   "fastest": "Entrati (Father), Neutral \u2014 Common 100% from this enemy",
+   "fastest": "Entrati (Father), Neutral — Common 100% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -4443,7 +4444,7 @@
    "aliases": [
     "damaged necramech weapon receiver"
    ],
-   "fastest": "NecraLoid (Loid), Clearance Agnesis \u2014 Common 100% from this enemy",
+   "fastest": "NecraLoid (Loid), Clearance Agnesis — Common 100% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -4486,7 +4487,7 @@
    "aliases": [
     "damaged necramech weapon stock"
    ],
-   "fastest": "NecraLoid (Loid), Clearance Agnesis \u2014 Common 100% from this enemy",
+   "fastest": "NecraLoid (Loid), Clearance Agnesis — Common 100% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -4529,7 +4530,7 @@
    "aliases": [
     "daughter token"
    ],
-   "fastest": "Necralisk (Entrati family) \u2014 Earned from Daughter in the Necralisk, trading in fish and fish parts from the Cambion Drift",
+   "fastest": "Necralisk (Entrati family) — Earned from Daughter in the Necralisk, trading in fish and fish parts from the Cambion Drift",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -4549,7 +4550,7 @@
    "aliases": [
     "detonite ampule"
    ],
-   "fastest": "Earth / Cervantes \u2014 Caches rotation B, Uncommon 12.18%",
+   "fastest": "Earth / Cervantes — Caches rotation B, Uncommon 12.18%",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -4573,7 +4574,7 @@
    "aliases": [
     "detonite injector"
    ],
-   "fastest": "Rare Grineer Storage Container \u2014 Common 100% from this enemy",
+   "fastest": "Rare Grineer Storage Container — Common 100% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -4604,7 +4605,7 @@
    "aliases": [
     "devar"
    ],
-   "fastest": "Narmer Thumper Doma \u2014 Rare 33.36% from this enemy",
+   "fastest": "Narmer Thumper Doma — Rare 33.36% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -4647,7 +4648,7 @@
    "aliases": [
     "devolved namalon"
    ],
-   "fastest": "Otak in the Necralisk on Deimos \u2014 Blueprint sold by Otak in the Necralisk on Deimos \u2014 refine it in the Foundry from the raw material",
+   "fastest": "Otak in the Necralisk on Deimos — Blueprint sold by Otak in the Necralisk on Deimos — refine it in the Foundry from the raw material",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -4656,7 +4657,7 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Otak in the Necralisk on Deimos",
-    "why": "Blueprint sold by Otak in the Necralisk on Deimos \u2014 refine it in the Foundry from the raw material"
+    "why": "Blueprint sold by Otak in the Necralisk on Deimos — refine it in the Foundry from the raw material"
    },
    "alternatives": []
   },
@@ -4667,7 +4668,7 @@
    "aliases": [
     "dracroot"
    ],
-   "fastest": "Duviri Circuit \u2014 Legendary 25%",
+   "fastest": "Duviri Circuit — Legendary 25%",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -4710,7 +4711,7 @@
    "aliases": [
     "dusklight sarracenia"
    ],
-   "fastest": "Obtained by using a Codex Scanner on Dusklight Sarracenia plants growing in Grineer Shipyards found commonly on Ceres \u2014 This robust, carnivorous plant has adapted to conditions in polluted waters.",
+   "fastest": "Obtained by using a Codex Scanner on Dusklight Sarracenia plants growing in Grineer Shipyards found commonly on Ceres — This robust, carnivorous plant has adapted to conditions in polluted waters.",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -4730,7 +4731,7 @@
    "aliases": [
     "echo voca"
    ],
-   "fastest": "Deimos / Albrecht's Laboratories \u2014 Level  115 - 120 Entrati Lab Bounty rotation C, Uncommon 14.71%",
+   "fastest": "Deimos / Albrecht's Laboratories — Level  115 - 120 Entrati Lab Bounty rotation C, Uncommon 14.71%",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -4761,7 +4762,7 @@
    "aliases": [
     "eevani"
    ],
-   "fastest": "Duviri Circuit \u2014 Rare 100%",
+   "fastest": "Duviri Circuit — Rare 100%",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -4804,7 +4805,7 @@
    "aliases": [
     "efervon sample"
    ],
-   "fastest": "H\u00f6llvania \u2014 Level  55 - 60 WF1999 Bounty \u2014 Uncommon 14.63%",
+   "fastest": "Höllvania — Level  55 - 60 WF1999 Bounty — Uncommon 14.63%",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -4816,15 +4817,15 @@
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "H\u00f6llvania",
-    "why": "Level  55 - 60 WF1999 Bounty \u2014 Uncommon 14.63%"
+    "method": "Höllvania",
+    "why": "Level  55 - 60 WF1999 Bounty — Uncommon 14.63%"
    },
    "alternatives": [
     {
      "rank": 2,
      "label": "Alternative",
-     "method": "H\u00f6llvania",
-     "note": "Level  105 - 110 WF1999 Bounty \u2014 Uncommon 14%"
+     "method": "Höllvania",
+     "note": "Level  105 - 110 WF1999 Bounty — Uncommon 14%"
     }
    ]
   },
@@ -4835,7 +4836,7 @@
    "aliases": [
     "eidolon shard"
    ],
-   "fastest": "Elite Sanctuary Onslaught \u2014 Uncommon 12.65% from this enemy",
+   "fastest": "Elite Sanctuary Onslaught — Uncommon 12.65% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -4867,7 +4868,7 @@
     "embolo",
     "embolos"
    ],
-   "fastest": "Cambion Drift (Deimos) from Blue Mining Lesions. This Rare Gem can only be mined by the Advanced Nosam Cutter or Sunpoint Plasma Drill. \u2014 This rare gem forms in a clotted mass within the Infestation.",
+   "fastest": "Cambion Drift (Deimos) from Blue Mining Lesions. This Rare Gem can only be mined by the Advanced Nosam Cutter or Sunpoint Plasma Drill. — This rare gem forms in a clotted mass within the Infestation.",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -4887,7 +4888,7 @@
    "aliases": [
     "enigma gyrum"
    ],
-   "fastest": "Earned by completing Enigmas in The Duviri Experience \u2014 A token celebrating the successful solution of a Duviri Enigma.",
+   "fastest": "Earned by completing Enigmas in The Duviri Experience — A token celebrating the successful solution of a Duviri Enigma.",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -4908,7 +4909,7 @@
     "entrati obol",
     "entrati obols"
    ],
-   "fastest": "Deimos / Cambire \u2014 Alchemy rotation A, Uncommon 14.29%",
+   "fastest": "Deimos / Cambire — Alchemy rotation A, Uncommon 14.29%",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -4951,7 +4952,7 @@
    "aliases": [
     "esher devar"
    ],
-   "fastest": "Old Man Suumbaat in Cetus on Earth \u2014 Blueprint sold by Old Man Suumbaat in Cetus on Earth \u2014 refine it in the Foundry from the raw material",
+   "fastest": "Old Man Suumbaat in Cetus on Earth — Blueprint sold by Old Man Suumbaat in Cetus on Earth — refine it in the Foundry from the raw material",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -4960,7 +4961,7 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Old Man Suumbaat in Cetus on Earth",
-    "why": "Blueprint sold by Old Man Suumbaat in Cetus on Earth \u2014 refine it in the Foundry from the raw material"
+    "why": "Blueprint sold by Old Man Suumbaat in Cetus on Earth — refine it in the Foundry from the raw material"
    },
    "alternatives": []
   },
@@ -4971,7 +4972,7 @@
    "aliases": [
     "exceptional sentient core"
    ],
-   "fastest": "Eidolons found roaming the Plains of Eidolon on Earth at night \u2014 A coveted sample of Sentient internal anatomy.",
+   "fastest": "Eidolons found roaming the Plains of Eidolon on Earth at night — A coveted sample of Sentient internal anatomy.",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -4991,7 +4992,7 @@
    "aliases": [
     "exemplar granum crown"
    ],
-   "fastest": "Exemplar Granum Crown Cache \u2014 Common 100% from this enemy",
+   "fastest": "Exemplar Granum Crown Cache — Common 100% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -5022,7 +5023,7 @@
    "aliases": [
     "experimental arc-relay"
    ],
-   "fastest": "Experimental Arc-Relay Reserve \u2014 Common 100% from this enemy",
+   "fastest": "Experimental Arc-Relay Reserve — Common 100% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -5041,19 +5042,19 @@
     {
      "rank": 2,
      "label": "Alternative",
-     "method": "H\u00f6llvania / Antivirus Bounty",
+     "method": "Höllvania / Antivirus Bounty",
      "note": "Exterminate Uncommon 14.29%"
     },
     {
      "rank": 3,
      "label": "Alternative",
-     "method": "H\u00f6llvania / Exterminate: Scaldra",
+     "method": "Höllvania / Exterminate: Scaldra",
      "note": "Exterminate Uncommon 14.29%"
     },
     {
      "rank": 4,
      "label": "Alternative",
-     "method": "H\u00f6llvania / Exterminate: Techrot",
+     "method": "Höllvania / Exterminate: Techrot",
      "note": "Exterminate Uncommon 14.29%"
     }
    ]
@@ -5065,7 +5066,7 @@
    "aliases": [
     "familial debt-bond"
    ],
-   "fastest": "Venus / Orb Vallis \u2014 Level 100 - 100 Orb Vallis Bounty rotation A, Common 33.33%",
+   "fastest": "Venus / Orb Vallis — Level 100 - 100 Orb Vallis Bounty rotation A, Common 33.33%",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -5108,7 +5109,7 @@
    "aliases": [
     "fate pearl"
    ],
-   "fastest": "Saya's Visions on Earth \u2014 Retrieved from the shores of a sacred fate dream.",
+   "fastest": "Saya's Visions on Earth — Retrieved from the shores of a sacred fate dream.",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -5128,7 +5129,7 @@
    "aliases": [
     "father token"
    ],
-   "fastest": "Necralisk (Entrati family) \u2014 Earned from Father in the Necralisk, trading in Cambion Drift resources",
+   "fastest": "Necralisk (Entrati family) — Earned from Father in the Necralisk, trading in Cambion Drift resources",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -5149,7 +5150,7 @@
     "ferro",
     "ferros"
    ],
-   "fastest": "Narmer Thumper Doma \u2014 Rare 33.36% from this enemy",
+   "fastest": "Narmer Thumper Doma — Rare 33.36% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -5192,7 +5193,7 @@
    "aliases": [
     "fersteel alloy"
    ],
-   "fastest": "Old Man Suumbaat in Cetus on Earth \u2014 Blueprint sold by Old Man Suumbaat in Cetus on Earth \u2014 refine it in the Foundry from the raw material",
+   "fastest": "Old Man Suumbaat in Cetus on Earth — Blueprint sold by Old Man Suumbaat in Cetus on Earth — refine it in the Foundry from the raw material",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -5201,7 +5202,7 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Old Man Suumbaat in Cetus on Earth",
-    "why": "Blueprint sold by Old Man Suumbaat in Cetus on Earth \u2014 refine it in the Foundry from the raw material"
+    "why": "Blueprint sold by Old Man Suumbaat in Cetus on Earth — refine it in the Foundry from the raw material"
    },
    "alternatives": []
   },
@@ -5212,7 +5213,7 @@
    "aliases": [
     "fieldron"
    ],
-   "fastest": "Rare Corpus Storage Container \u2014 Common 100% from this enemy",
+   "fastest": "Rare Corpus Storage Container — Common 100% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -5243,7 +5244,7 @@
    "aliases": [
     "fieldron sample"
    ],
-   "fastest": "Venus, Mars, Jupiter, Europa, Neptune, and Pluto \u2014 This destroyed Fieldron could further research into super-heated containment fields.",
+   "fastest": "Venus, Mars, Jupiter, Europa, Neptune, and Pluto — This destroyed Fieldron could further research into super-heated containment fields.",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -5263,7 +5264,7 @@
    "aliases": [
     "flawless sentient core"
    ],
-   "fastest": "Earned by capturing Eidolons found roaming the Plains of Eidolon on Earth at night \u2014 A Sentient Core of this quality and condition has rarely been found.",
+   "fastest": "Earned by capturing Eidolons found roaming the Plains of Eidolon on Earth at night — A Sentient Core of this quality and condition has rarely been found.",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -5284,7 +5285,7 @@
     "fresnel",
     "fresnels"
    ],
-   "fastest": "Railjack Missions \u2014 Railjack salvage \u2014 recovered from wreckage and enemies in Railjack (Empyrean) missions",
+   "fastest": "Railjack Missions — Railjack salvage — recovered from wreckage and enemies in Railjack (Empyrean) missions",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -5293,7 +5294,7 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Railjack Missions",
-    "why": "Railjack salvage \u2014 recovered from wreckage and enemies in Railjack (Empyrean) missions"
+    "why": "Railjack salvage — recovered from wreckage and enemies in Railjack (Empyrean) missions"
    },
    "alternatives": []
   },
@@ -5304,7 +5305,7 @@
    "aliases": [
     "frostcap"
    ],
-   "fastest": "Orb Vallis (Venus) \u2014 A mushroom that grows in the Orb Vallis on Venus \u2014 gathered in the open world (engineered by the Orokin to convert airborne chemicals into breathable air)",
+   "fastest": "Orb Vallis (Venus) — A mushroom that grows in the Orb Vallis on Venus — gathered in the open world (engineered by the Orokin to convert airborne chemicals into breathable air)",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -5313,7 +5314,7 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Orb Vallis (Venus)",
-    "why": "A mushroom that grows in the Orb Vallis on Venus \u2014 gathered in the open world (engineered by the Orokin to convert airborne chemicals into breathable air)"
+    "why": "A mushroom that grows in the Orb Vallis on Venus — gathered in the open world (engineered by the Orokin to convert airborne chemicals into breathable air)"
    },
    "alternatives": []
   },
@@ -5324,7 +5325,7 @@
    "aliases": [
     "frostleaf"
    ],
-   "fastest": "Obtained by using a Codex Scanner on Frostleaf plants that grow on Venus, Neptune, and Pluto \u2014 This resilient plant provides a natural food source in frigid areas of the Origin system.",
+   "fastest": "Obtained by using a Codex Scanner on Frostleaf plants that grow on Venus, Neptune, and Pluto — This resilient plant provides a natural food source in frigid areas of the Origin system.",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -5345,7 +5346,7 @@
     "gallos rod",
     "gallos rods"
    ],
-   "fastest": "Reinforced Grineer Storage Container \u2014 Uncommon 88.44% from this enemy",
+   "fastest": "Reinforced Grineer Storage Container — Uncommon 88.44% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -5388,7 +5389,7 @@
    "aliases": [
     "ganglion"
    ],
-   "fastest": "Deimos / Cambion Drift \u2014 Level 5 - 15 Cambion Drift Bounty rotation A, Common 33.33%",
+   "fastest": "Deimos / Cambion Drift — Level 5 - 15 Cambion Drift Bounty rotation A, Common 33.33%",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -5425,7 +5426,7 @@
    "aliases": [
     "ghost brush extract"
    ],
-   "fastest": "H\u00f6llvania (1999) \u2014 Alchemy ingredient gathered in H\u00f6llvania missions (Warframe: 1999)",
+   "fastest": "Höllvania (1999) — Alchemy ingredient gathered in Höllvania missions (Warframe: 1999)",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -5433,8 +5434,8 @@
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "H\u00f6llvania (1999)",
-    "why": "Alchemy ingredient gathered in H\u00f6llvania missions (Warframe: 1999)"
+    "method": "Höllvania (1999)",
+    "why": "Alchemy ingredient gathered in Höllvania missions (Warframe: 1999)"
    },
    "alternatives": []
   },
@@ -5445,7 +5446,7 @@
    "aliases": [
     "goblite"
    ],
-   "fastest": "Solaris United (Smokefinger), Old Mate \u2014 Common 100% from this enemy",
+   "fastest": "Solaris United (Smokefinger), Old Mate — Common 100% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -5476,7 +5477,7 @@
    "aliases": [
     "gorgaricus spore"
    ],
-   "fastest": "Venus / Orb Vallis \u2014 Level 10 - 30 Orb Vallis Bounty rotation C, Uncommon 25%",
+   "fastest": "Venus / Orb Vallis — Level 10 - 30 Orb Vallis Bounty rotation C, Uncommon 25%",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -5519,7 +5520,7 @@
    "aliases": [
     "grandmother token"
    ],
-   "fastest": "Necralisk (Entrati family) \u2014 Earned from Grandmother in the Necralisk by trading in the other Entrati family tokens",
+   "fastest": "Necralisk (Entrati family) — Earned from Grandmother in the Necralisk by trading in the other Entrati family tokens",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -5539,7 +5540,7 @@
    "aliases": [
     "granum crown"
    ],
-   "fastest": "Exemplar Granum Crown Cache \u2014 Common 100% from this enemy",
+   "fastest": "Exemplar Granum Crown Cache — Common 100% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -5582,7 +5583,7 @@
    "aliases": [
     "grokdrul"
    ],
-   "fastest": "Grokdrul Drum \u2014 Common 100% from this enemy",
+   "fastest": "Grokdrul Drum — Common 100% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -5625,7 +5626,7 @@
    "aliases": [
     "grotesque splinter"
    ],
-   "fastest": "Effervo (Deimos) during Operation Gargoyle's Cry \u2014 A foreboding fragment of the vast Indifference.",
+   "fastest": "Effervo (Deimos) during Operation Gargoyle's Cry — A foreboding fragment of the vast Indifference.",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -5646,7 +5647,7 @@
     "gyromag system",
     "gyromag systems"
    ],
-   "fastest": "Vox Solaris, Operative \u2014 Common 100% from this enemy",
+   "fastest": "Vox Solaris, Operative — Common 100% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -5689,7 +5690,7 @@
    "aliases": [
     "heart noctrul"
    ],
-   "fastest": "Smokefinger in Fortuna on Venus \u2014 Blueprint sold by Smokefinger in Fortuna on Venus \u2014 refine it in the Foundry from the raw material",
+   "fastest": "Smokefinger in Fortuna on Venus — Blueprint sold by Smokefinger in Fortuna on Venus — refine it in the Foundry from the raw material",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -5698,7 +5699,7 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Smokefinger in Fortuna on Venus",
-    "why": "Blueprint sold by Smokefinger in Fortuna on Venus \u2014 refine it in the Foundry from the raw material"
+    "why": "Blueprint sold by Smokefinger in Fortuna on Venus — refine it in the Foundry from the raw material"
    },
    "alternatives": []
   },
@@ -5709,7 +5710,7 @@
    "aliases": [
     "heart nyth"
    ],
-   "fastest": "Operational Supply, Neutral \u2014 Common 100% from this enemy",
+   "fastest": "Operational Supply, Neutral — Common 100% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -5740,7 +5741,7 @@
    "aliases": [
     "heciphron"
    ],
-   "fastest": "Cambion Drift (Deimos) from Blue Mining Lesions. \u2014 Aggregates in the neo-lymph systems of Infested masses.",
+   "fastest": "Cambion Drift (Deimos) from Blue Mining Lesions. — Aggregates in the neo-lymph systems of Infested masses.",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -5760,7 +5761,7 @@
    "aliases": [
     "hespazym alloy"
    ],
-   "fastest": "Smokefinger in Fortuna on Venus \u2014 Blueprint sold by Smokefinger in Fortuna on Venus \u2014 refine it in the Foundry from the raw material",
+   "fastest": "Smokefinger in Fortuna on Venus — Blueprint sold by Smokefinger in Fortuna on Venus — refine it in the Foundry from the raw material",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -5769,7 +5770,7 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Smokefinger in Fortuna on Venus",
-    "why": "Blueprint sold by Smokefinger in Fortuna on Venus \u2014 refine it in the Foundry from the raw material"
+    "why": "Blueprint sold by Smokefinger in Fortuna on Venus — refine it in the Foundry from the raw material"
    },
    "alternatives": []
   },
@@ -5780,7 +5781,7 @@
    "aliases": [
     "hesperon"
    ],
-   "fastest": "Orb Vallis (Venus) from Red Mining Veins and Resource Containers \u2014 Clay that strengthens into extremely durable stone when brought to temperatures below zero.",
+   "fastest": "Orb Vallis (Venus) from Red Mining Veins and Resource Containers — Clay that strengthens into extremely durable stone when brought to temperatures below zero.",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -5800,7 +5801,7 @@
    "aliases": [
     "hexenon"
    ],
-   "fastest": "Jupiter / Ganymede \u2014 Disruption rotation C, Uncommon 30%",
+   "fastest": "Jupiter / Ganymede — Disruption rotation C, Uncommon 30%",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -5838,12 +5839,12 @@
   },
   {
    "id": "h-llvanian-pitchweave-fragment",
-   "name": "H\u00f6Llvanian Pitchweave Fragment",
+   "name": "HöLlvanian Pitchweave Fragment",
    "category": "Rare & Boss Drops",
    "aliases": [
-    "h\u00f6llvanian pitchweave fragment"
+    "höllvanian pitchweave fragment"
    ],
-   "fastest": "H\u00f6llvania \u2014 Level  65 - 70 WF1999 Bounty \u2014 Uncommon 18.6%",
+   "fastest": "Höllvania — Level  65 - 70 WF1999 Bounty — Uncommon 18.6%",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -5851,25 +5852,25 @@
     "panzer"
    ],
    "tips": "",
-   "image": "H\u00f6Llvanian Pitchweave Fragment",
+   "image": "HöLlvanian Pitchweave Fragment",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "H\u00f6llvania",
-    "why": "Level  65 - 70 WF1999 Bounty \u2014 Uncommon 18.6%"
+    "method": "Höllvania",
+    "why": "Level  65 - 70 WF1999 Bounty — Uncommon 18.6%"
    },
    "alternatives": [
     {
      "rank": 2,
      "label": "Alternative",
-     "method": "H\u00f6llvania",
-     "note": "Level  55 - 60 WF1999 Bounty \u2014 Uncommon 12.2%"
+     "method": "Höllvania",
+     "note": "Level  55 - 60 WF1999 Bounty — Uncommon 12.2%"
     },
     {
      "rank": 3,
      "label": "Alternative",
-     "method": "H\u00f6llvania",
-     "note": "Level  105 - 110 WF1999 Bounty \u2014 Uncommon 12%"
+     "method": "Höllvania",
+     "note": "Level  105 - 110 WF1999 Bounty — Uncommon 12%"
     }
    ]
   },
@@ -5880,7 +5881,7 @@
    "aliases": [
     "intact sentient core"
    ],
-   "fastest": "Eidolon Vomvalyst \u2014 Common 100% from this enemy",
+   "fastest": "Eidolon Vomvalyst — Common 100% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -5923,7 +5924,7 @@
    "aliases": [
     "iradite"
    ],
-   "fastest": "Iradite Formation \u2014 Common 100% from this enemy",
+   "fastest": "Iradite Formation — Common 100% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -5967,7 +5968,7 @@
     "iso",
     "isos"
    ],
-   "fastest": "Reinforced Grineer Storage Container \u2014 Uncommon 88.44% from this enemy",
+   "fastest": "Reinforced Grineer Storage Container — Uncommon 88.44% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -6010,7 +6011,7 @@
    "aliases": [
     "javlok capacitor"
    ],
-   "fastest": "Prosecutors (Ceres) \u2014 Drops from Grineer Prosecutors on Ceres",
+   "fastest": "Prosecutors (Ceres) — Drops from Grineer Prosecutors on Ceres",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -6035,7 +6036,7 @@
     "kessler",
     "kesslers"
    ],
-   "fastest": "Railjack Missions \u2014 Railjack salvage \u2014 recovered from wreckage and enemies in Railjack (Empyrean) missions",
+   "fastest": "Railjack Missions — Railjack salvage — recovered from wreckage and enemies in Railjack (Empyrean) missions",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -6044,7 +6045,7 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Railjack Missions",
-    "why": "Railjack salvage \u2014 recovered from wreckage and enemies in Railjack (Empyrean) missions"
+    "why": "Railjack salvage — recovered from wreckage and enemies in Railjack (Empyrean) missions"
    },
    "alternatives": []
   },
@@ -6056,7 +6057,7 @@
     "komm",
     "komms"
    ],
-   "fastest": "Reinforced Grineer Storage Container \u2014 Rare 8.04% from this enemy",
+   "fastest": "Reinforced Grineer Storage Container — Rare 8.04% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -6099,7 +6100,7 @@
    "aliases": [
     "kovnik"
    ],
-   "fastest": "Duviri Circuit \u2014 Uncommon 22%",
+   "fastest": "Duviri Circuit — Uncommon 22%",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -6142,7 +6143,7 @@
    "aliases": [
     "kuaka spinal claw"
    ],
-   "fastest": "Ashen Kuaka \u2014 Common 100% from this enemy",
+   "fastest": "Ashen Kuaka — Common 100% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -6185,7 +6186,7 @@
    "aliases": [
     "kullervo's bane"
    ],
-   "fastest": "Kullervo's Hold \u2014 Common 40% from this enemy",
+   "fastest": "Kullervo's Hold — Common 40% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -6217,7 +6218,7 @@
     "lamentu",
     "lamentus"
    ],
-   "fastest": "Dax Arcus \u2014 Common 65% from this enemy",
+   "fastest": "Dax Arcus — Common 65% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -6260,7 +6261,7 @@
    "aliases": [
     "lazulite toroid"
    ],
-   "fastest": "Exploiter Orb (Orb Vallis) \u2014 Guaranteed drop from the Exploiter Orb in the Orb Vallis (Deck 12 / Temple of Profit)",
+   "fastest": "Exploiter Orb (Orb Vallis) — Guaranteed drop from the Exploiter Orb in the Orb Vallis (Deck 12 / Temple of Profit)",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -6284,7 +6285,7 @@
    "aliases": [
     "longwinder lathe coagulant"
    ],
-   "fastest": "Exploiter Orb \u2014 Uncommon 50.01% from this enemy",
+   "fastest": "Exploiter Orb — Uncommon 50.01% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -6308,7 +6309,7 @@
    "aliases": [
     "lucent teroglobe"
    ],
-   "fastest": "Deimos / Cambion Drift \u2014 Level 5 - 15 Cambion Drift Bounty rotation C, Common 33.33%",
+   "fastest": "Deimos / Cambion Drift — Level 5 - 15 Cambion Drift Bounty rotation C, Common 33.33%",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -6345,7 +6346,7 @@
    "aliases": [
     "lunar pitcher"
    ],
-   "fastest": "Obtained by using a Codex Scanner on Lunar Pitcher plants that grow on Lua \u2014 This carnivorous plant can be found growing in the wilderness on Lua.",
+   "fastest": "Obtained by using a Codex Scanner on Lunar Pitcher plants that grow on Lua — This carnivorous plant can be found growing in the wilderness on Lua.",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -6365,7 +6366,7 @@
    "aliases": [
     "mandachord"
    ],
-   "fastest": "Octavia's Anthem \u2014 Octavia's instrument \u2014 it comes with Octavia, whose quest is Octavia's Anthem",
+   "fastest": "Octavia's Anthem — Octavia's instrument — it comes with Octavia, whose quest is Octavia's Anthem",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -6374,7 +6375,7 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Octavia's Anthem",
-    "why": "Octavia's instrument \u2014 it comes with Octavia, whose quest is Octavia's Anthem"
+    "why": "Octavia's instrument — it comes with Octavia, whose quest is Octavia's Anthem"
    },
    "alternatives": []
   },
@@ -6385,7 +6386,7 @@
    "aliases": [
     "maprico"
    ],
-   "fastest": "Narmer Thumper Doma \u2014 Uncommon 50% from this enemy",
+   "fastest": "Narmer Thumper Doma — Uncommon 50% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -6429,7 +6430,7 @@
     "marquise verido",
     "marquise veridos"
    ],
-   "fastest": "Old Man Suumbaat in Cetus on Earth \u2014 Blueprint sold by Old Man Suumbaat in Cetus on Earth \u2014 refine it in the Foundry from the raw material",
+   "fastest": "Old Man Suumbaat in Cetus on Earth — Blueprint sold by Old Man Suumbaat in Cetus on Earth — refine it in the Foundry from the raw material",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -6438,7 +6439,7 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Old Man Suumbaat in Cetus on Earth",
-    "why": "Blueprint sold by Old Man Suumbaat in Cetus on Earth \u2014 refine it in the Foundry from the raw material"
+    "why": "Blueprint sold by Old Man Suumbaat in Cetus on Earth — refine it in the Foundry from the raw material"
    },
    "alternatives": []
   },
@@ -6449,7 +6450,7 @@
    "aliases": [
     "maw fang"
    ],
-   "fastest": "Maw Feeding in The Duviri Experience \u2014 Looks like someone got carried away during a delicious meal.",
+   "fastest": "Maw Feeding in The Duviri Experience — Looks like someone got carried away during a delicious meal.",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -6470,7 +6471,7 @@
     "mawfish bone",
     "mawfish bones"
    ],
-   "fastest": "Narmer Thumper Doma \u2014 Rare 33.36% from this enemy",
+   "fastest": "Narmer Thumper Doma — Rare 33.36% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -6513,7 +6514,7 @@
    "aliases": [
     "medical debt-bond"
    ],
-   "fastest": "Venus / Orb Vallis \u2014 Level 20 - 40 Orb Vallis Bounty rotation A, Common 37.5%",
+   "fastest": "Venus / Orb Vallis — Level 20 - 40 Orb Vallis Bounty rotation A, Common 37.5%",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -6556,7 +6557,7 @@
    "aliases": [
     "mood crystal"
    ],
-   "fastest": "H\u00f6llvania \u2014 Level  85 - 90 WF1999 Bounty rotation C, Uncommon 11.11%",
+   "fastest": "Höllvania — Level  85 - 90 WF1999 Bounty rotation C, Uncommon 11.11%",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -6568,15 +6569,15 @@
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "H\u00f6llvania",
+    "method": "Höllvania",
     "why": "Level  85 - 90 WF1999 Bounty rotation C, Uncommon 11.11%"
    },
    "alternatives": [
     {
      "rank": 2,
      "label": "Alternative",
-     "method": "H\u00f6llvania",
-     "note": "Level  85 - 90 WF1999 Bounty \u2014 Uncommon 11.11%"
+     "method": "Höllvania",
+     "note": "Level  85 - 90 WF1999 Bounty — Uncommon 11.11%"
     }
    ]
   },
@@ -6587,7 +6588,7 @@
    "aliases": [
     "moonlight dragonlily"
    ],
-   "fastest": "Obtained by using a Codex Scanner on Moonlight Dragonlily plants that grow on Earth \u2014 This uncommon plant can only be found at night.",
+   "fastest": "Obtained by using a Codex Scanner on Moonlight Dragonlily plants that grow on Earth — This uncommon plant can only be found at night.",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -6607,7 +6608,7 @@
    "aliases": [
     "moonlight jadeleaf"
    ],
-   "fastest": "Obtained by using a Codex Scanner on Moonlight Jadeleaf plants that grow on Earth \u2014 This rare plant can only be found at night.",
+   "fastest": "Obtained by using a Codex Scanner on Moonlight Jadeleaf plants that grow on Earth — This rare plant can only be found at night.",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -6627,7 +6628,7 @@
    "aliases": [
     "moonlight threshcone"
    ],
-   "fastest": "Obtained by using a Codex Scanner on Moonlight Threshcone plants that grow on Earth \u2014 This common plant can only be found at night.",
+   "fastest": "Obtained by using a Codex Scanner on Moonlight Threshcone plants that grow on Earth — This common plant can only be found at night.",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -6647,7 +6648,7 @@
    "aliases": [
     "morgha barrel"
    ],
-   "fastest": "Necraloid (Loid) \u2014 Built from the blueprint sold by Loid (Necraloid) \u2014 4,000 Standing at Clearance: Modus",
+   "fastest": "Necraloid (Loid) — Built from the blueprint sold by Loid (Necraloid) — 4,000 Standing at Clearance: Modus",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -6656,7 +6657,7 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Necraloid (Loid)",
-    "why": "Built from the blueprint sold by Loid (Necraloid) \u2014 4,000 Standing at Clearance: Modus"
+    "why": "Built from the blueprint sold by Loid (Necraloid) — 4,000 Standing at Clearance: Modus"
    },
    "alternatives": []
   },
@@ -6667,7 +6668,7 @@
    "aliases": [
     "morgha receiver"
    ],
-   "fastest": "Necraloid (Loid) \u2014 Built from the blueprint sold by Loid (Necraloid) \u2014 4,000 Standing at Clearance: Modus",
+   "fastest": "Necraloid (Loid) — Built from the blueprint sold by Loid (Necraloid) — 4,000 Standing at Clearance: Modus",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -6676,7 +6677,7 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Necraloid (Loid)",
-    "why": "Built from the blueprint sold by Loid (Necraloid) \u2014 4,000 Standing at Clearance: Modus"
+    "why": "Built from the blueprint sold by Loid (Necraloid) — 4,000 Standing at Clearance: Modus"
    },
    "alternatives": []
   },
@@ -6687,7 +6688,7 @@
    "aliases": [
     "morgha stock"
    ],
-   "fastest": "Necraloid (Loid) \u2014 Built from the blueprint sold by Loid (Necraloid) \u2014 4,000 Standing at Clearance: Modus",
+   "fastest": "Necraloid (Loid) — Built from the blueprint sold by Loid (Necraloid) — 4,000 Standing at Clearance: Modus",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -6696,7 +6697,7 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Necraloid (Loid)",
-    "why": "Built from the blueprint sold by Loid (Necraloid) \u2014 4,000 Standing at Clearance: Modus"
+    "why": "Built from the blueprint sold by Loid (Necraloid) — 4,000 Standing at Clearance: Modus"
    },
    "alternatives": []
   },
@@ -6707,7 +6708,7 @@
    "aliases": [
     "mortus horn"
    ],
-   "fastest": "Narmer Thumper Doma \u2014 Rare 33.36% from this enemy",
+   "fastest": "Narmer Thumper Doma — Rare 33.36% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -6750,7 +6751,7 @@
    "aliases": [
     "mother token"
    ],
-   "fastest": "Necralisk (Entrati family) \u2014 Earned from Bounties run for Mother in the Cambion Drift (Necralisk)",
+   "fastest": "Necralisk (Entrati family) — Earned from Bounties run for Mother in the Cambion Drift (Necralisk)",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -6771,7 +6772,7 @@
     "mutagen mas",
     "mutagen mass"
    ],
-   "fastest": "Hallowed Flame Endurance Caches \u2014 rotation B, Uncommon 11.06%",
+   "fastest": "Hallowed Flame Endurance Caches — rotation B, Uncommon 11.06%",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -6802,7 +6803,7 @@
    "aliases": [
     "mytocardia spore"
    ],
-   "fastest": "Venus / Orb Vallis \u2014 Level 10 - 30 Orb Vallis Bounty rotation A, Uncommon 25%",
+   "fastest": "Venus / Orb Vallis — Level 10 - 30 Orb Vallis Bounty rotation A, Uncommon 25%",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -6845,7 +6846,7 @@
    "aliases": [
     "nacreous pebble"
    ],
-   "fastest": "Maw Feeding in The Duviri Experience \u2014 Collectors like to marvel at the peculiar origin of Nacreous Pebbles.",
+   "fastest": "Maw Feeding in The Duviri Experience — Collectors like to marvel at the peculiar origin of Nacreous Pebbles.",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -6865,7 +6866,7 @@
    "aliases": [
     "namalon"
    ],
-   "fastest": "Cambion Drift (Deimos) from Yellow Mining Lesions and Bonus Vaults in Isolation Vault Bounties. \u2014 Infested mineral deposits mimicking the form of living organs.",
+   "fastest": "Cambion Drift (Deimos) from Yellow Mining Lesions and Bonus Vaults in Isolation Vault Bounties. — Infested mineral deposits mimicking the form of living organs.",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -6885,7 +6886,7 @@
    "aliases": [
     "narmer isoplast"
    ],
-   "fastest": "Earth / Cetus \u2014 Level 50 - 70 Cetus Bounty rotation A, Common 33.33%",
+   "fastest": "Earth / Cetus — Level 50 - 70 Cetus Bounty rotation A, Common 33.33%",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -6928,7 +6929,7 @@
    "aliases": [
     "necracoil"
    ],
-   "fastest": "Deimos / Cambire \u2014 Alchemy rotation A, Rare 9.52%",
+   "fastest": "Deimos / Cambire — Alchemy rotation A, Rare 9.52%",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -6971,7 +6972,7 @@
    "aliases": [
     "necrathene"
    ],
-   "fastest": "Cambion Drift (Deimos) from Blue Mining Lesions and Requiem Obelisks. \u2014 Impacted within Infested husks, preserved for millennia.",
+   "fastest": "Cambion Drift (Deimos) from Blue Mining Lesions and Requiem Obelisks. — Impacted within Infested husks, preserved for millennia.",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -6991,7 +6992,7 @@
    "aliases": [
     "nistlepod"
    ],
-   "fastest": "Narmer Thumper Doma \u2014 Rare 33.36% from this enemy",
+   "fastest": "Narmer Thumper Doma — Rare 33.36% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -7034,7 +7035,7 @@
    "aliases": [
     "nitain extract"
    ],
-   "fastest": "Zealoid Prelate \u2014 Rare 13% from this enemy",
+   "fastest": "Zealoid Prelate — Rare 13% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -7077,7 +7078,7 @@
    "aliases": [
     "noctrul"
    ],
-   "fastest": "Orb Vallis (Venus) from Blue Mining Veins and Resource Containers \u2014 A black gemstone, with iridescent blue impurities.",
+   "fastest": "Orb Vallis (Venus) from Blue Mining Veins and Resource Containers — A black gemstone, with iridescent blue impurities.",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -7098,7 +7099,7 @@
     "nullstone",
     "nullstones"
    ],
-   "fastest": "Earth / Bendar Cluster \u2014 Skirmish Rare 7.14%",
+   "fastest": "Earth / Bendar Cluster — Skirmish Rare 7.14%",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -7141,7 +7142,7 @@
    "aliases": [
     "nyth"
    ],
-   "fastest": "Operational Supply, Neutral \u2014 Common 100% from this enemy",
+   "fastest": "Operational Supply, Neutral — Common 100% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -7184,7 +7185,7 @@
    "aliases": [
     "ocular stem-root"
    ],
-   "fastest": "Open World Fishing \u2014 Fish part \u2014 catch the fish that carries it in its home open world and dismantle the catch at the fishing vendor for parts",
+   "fastest": "Open World Fishing — Fish part — catch the fish that carries it in its home open world and dismantle the catch at the fishing vendor for parts",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -7193,7 +7194,7 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Open World Fishing",
-    "why": "Fish part \u2014 catch the fish that carries it in its home open world and dismantle the catch at the fishing vendor for parts"
+    "why": "Fish part — catch the fish that carries it in its home open world and dismantle the catch at the fishing vendor for parts"
    },
    "alternatives": []
   },
@@ -7204,7 +7205,7 @@
    "aliases": [
     "on-lyne cd"
    ],
-   "fastest": "H\u00f6llvania \u2014 Level  65 - 70 WF1999 Bounty rotation C, Uncommon 13.95%",
+   "fastest": "Höllvania — Level  65 - 70 WF1999 Bounty rotation C, Uncommon 13.95%",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -7216,15 +7217,15 @@
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "H\u00f6llvania",
+    "method": "Höllvania",
     "why": "Level  65 - 70 WF1999 Bounty rotation C, Uncommon 13.95%"
    },
    "alternatives": [
     {
      "rank": 2,
      "label": "Alternative",
-     "method": "H\u00f6llvania",
-     "note": "Level  65 - 70 WF1999 Bounty \u2014 Uncommon 13.95%"
+     "method": "Höllvania",
+     "note": "Level  65 - 70 WF1999 Bounty — Uncommon 13.95%"
     }
    ]
   },
@@ -7235,7 +7236,7 @@
    "aliases": [
     "orokin animus matrix"
    ],
-   "fastest": "Deimos / Cambion Drift \u2014 Level 50 - 60 Arcana Isolation Vault rotation A, Rare 3%",
+   "fastest": "Deimos / Cambion Drift — Level 50 - 60 Arcana Isolation Vault rotation A, Rare 3%",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -7278,7 +7279,7 @@
    "aliases": [
     "orokin ballistics matrix"
    ],
-   "fastest": "Deimos / Cambion Drift \u2014 Level 30 - 40 Arcana Isolation Vault rotation A, Rare 7.5%",
+   "fastest": "Deimos / Cambion Drift — Level 30 - 40 Arcana Isolation Vault rotation A, Rare 7.5%",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -7322,7 +7323,7 @@
     "orokin ducat",
     "orokin ducats"
    ],
-   "fastest": "Relay Ducat Kiosks \u2014 Currency \u2014 sell Prime blueprints and crafted Prime parts at the Ducat Kiosks in any Relay concourse to earn Ducats for Baro Ki'Teer",
+   "fastest": "Relay Ducat Kiosks — Currency — sell Prime blueprints and crafted Prime parts at the Ducat Kiosks in any Relay concourse to earn Ducats for Baro Ki'Teer",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -7331,7 +7332,7 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Relay Ducat Kiosks",
-    "why": "Currency \u2014 sell Prime blueprints and crafted Prime parts at the Ducat Kiosks in any Relay concourse to earn Ducats for Baro Ki'Teer"
+    "why": "Currency — sell Prime blueprints and crafted Prime parts at the Ducat Kiosks in any Relay concourse to earn Ducats for Baro Ki'Teer"
    },
    "alternatives": []
   },
@@ -7342,7 +7343,7 @@
    "aliases": [
     "orokin monitor"
    ],
-   "fastest": "Orb Vallis (Venus) \u2014 Orokin devices found on the surface of Venus in the Orb Vallis, where the floating glaciers impact",
+   "fastest": "Orb Vallis (Venus) — Orokin devices found on the surface of Venus in the Orb Vallis, where the floating glaciers impact",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -7362,7 +7363,7 @@
    "aliases": [
     "orokin orientation matrix"
    ],
-   "fastest": "Deimos / Cambion Drift \u2014 Level 30 - 40 Arcana Isolation Vault rotation A, Uncommon 12.5%",
+   "fastest": "Deimos / Cambion Drift — Level 30 - 40 Arcana Isolation Vault rotation A, Uncommon 12.5%",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -7405,7 +7406,7 @@
    "aliases": [
     "otak token"
    ],
-   "fastest": "Necralisk (Entrati family) \u2014 Earned from Otak in the Necralisk, trading in mined gems and minerals from the Cambion Drift",
+   "fastest": "Necralisk (Entrati family) — Earned from Otak in the Necralisk, trading in mined gems and minerals from the Cambion Drift",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -7425,7 +7426,7 @@
    "aliases": [
     "parasitic tethermaw"
    ],
-   "fastest": "Open World Fishing \u2014 Fish part \u2014 catch the fish that carries it in its home open world and dismantle the catch at the fishing vendor for parts",
+   "fastest": "Open World Fishing — Fish part — catch the fish that carries it in its home open world and dismantle the catch at the fishing vendor for parts",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -7434,7 +7435,7 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Open World Fishing",
-    "why": "Fish part \u2014 catch the fish that carries it in its home open world and dismantle the catch at the fishing vendor for parts"
+    "why": "Fish part — catch the fish that carries it in its home open world and dismantle the catch at the fishing vendor for parts"
    },
    "alternatives": []
   },
@@ -7445,7 +7446,7 @@
    "aliases": [
     "phasmin"
    ],
-   "fastest": "Orb Vallis (Venus) from Blue Mining Veins and Resource Containers \u2014 An eerily green gem found encased in metallic shards.",
+   "fastest": "Orb Vallis (Venus) from Blue Mining Veins and Resource Containers — An eerily green gem found encased in metallic shards.",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -7465,7 +7466,7 @@
    "aliases": [
     "purified heciphron"
    ],
-   "fastest": "Otak in the Necralisk on Deimos \u2014 Blueprint sold by Otak in the Necralisk on Deimos \u2014 refine it in the Foundry from the raw material",
+   "fastest": "Otak in the Necralisk on Deimos — Blueprint sold by Otak in the Necralisk on Deimos — refine it in the Foundry from the raw material",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -7474,7 +7475,7 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Otak in the Necralisk on Deimos",
-    "why": "Blueprint sold by Otak in the Necralisk on Deimos \u2014 refine it in the Foundry from the raw material"
+    "why": "Blueprint sold by Otak in the Necralisk on Deimos — refine it in the Foundry from the raw material"
    },
    "alternatives": []
   },
@@ -7486,7 +7487,7 @@
     "pustrel",
     "pustrels"
    ],
-   "fastest": "Eris \u2014 A parasitic growth that often infects Eximus units operating in Infested environs.",
+   "fastest": "Eris — A parasitic growth that often infects Eximus units operating in Infested environs.",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -7506,7 +7507,7 @@
    "aliases": [
     "pustulite"
    ],
-   "fastest": "Deimos / Cambion Drift \u2014 Level 5 - 15 Cambion Drift Bounty rotation B, Common 33.33%",
+   "fastest": "Deimos / Cambion Drift — Level 5 - 15 Cambion Drift Bounty rotation B, Common 33.33%",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -7543,7 +7544,7 @@
    "aliases": [
     "pyrol"
    ],
-   "fastest": "Narmer Thumper Doma \u2014 Rare 33.36% from this enemy",
+   "fastest": "Narmer Thumper Doma — Rare 33.36% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -7586,7 +7587,7 @@
    "aliases": [
     "pyrus essence"
    ],
-   "fastest": "The Pyrus Project (retired) \u2014 Retired event resource from The Pyrus Project (2018) \u2014 carried by Essence Carriers on Earth, Mercury, Saturn and Ceres during the event",
+   "fastest": "The Pyrus Project (retired) — Retired event resource from The Pyrus Project (2018) — carried by Essence Carriers on Earth, Mercury, Saturn and Ceres during the event",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -7595,7 +7596,7 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "The Pyrus Project (retired)",
-    "why": "Retired event resource from The Pyrus Project (2018) \u2014 carried by Essence Carriers on Earth, Mercury, Saturn and Ceres during the event"
+    "why": "Retired event resource from The Pyrus Project (2018) — carried by Essence Carriers on Earth, Mercury, Saturn and Ceres during the event"
    },
    "alternatives": []
   },
@@ -7606,7 +7607,7 @@
    "aliases": [
     "radian sentirum"
    ],
-   "fastest": "Operational Supply, Neutral \u2014 Common 100% from this enemy",
+   "fastest": "Operational Supply, Neutral — Common 100% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -7637,7 +7638,7 @@
    "aliases": [
     "radiant zodian"
    ],
-   "fastest": "Smokefinger in Fortuna on Venus \u2014 Blueprint sold by Smokefinger in Fortuna on Venus \u2014 refine it in the Foundry from the raw material",
+   "fastest": "Smokefinger in Fortuna on Venus — Blueprint sold by Smokefinger in Fortuna on Venus — refine it in the Foundry from the raw material",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -7646,7 +7647,7 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Smokefinger in Fortuna on Venus",
-    "why": "Blueprint sold by Smokefinger in Fortuna on Venus \u2014 refine it in the Foundry from the raw material"
+    "why": "Blueprint sold by Smokefinger in Fortuna on Venus — refine it in the Foundry from the raw material"
    },
    "alternatives": []
   },
@@ -7657,7 +7658,7 @@
    "aliases": [
     "relay strut component"
    ],
-   "fastest": "The Pyrus Project (retired) \u2014 Retired event component from The Pyrus Project (2018) \u2014 crafted from the event blueprint using Trembera Essence",
+   "fastest": "The Pyrus Project (retired) — Retired event component from The Pyrus Project (2018) — crafted from the event blueprint using Trembera Essence",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -7666,7 +7667,7 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "The Pyrus Project (retired)",
-    "why": "Retired event component from The Pyrus Project (2018) \u2014 crafted from the event blueprint using Trembera Essence"
+    "why": "Retired event component from The Pyrus Project (2018) — crafted from the event blueprint using Trembera Essence"
    },
    "alternatives": []
   },
@@ -7678,7 +7679,7 @@
     "repeller system",
     "repeller systems"
    ],
-   "fastest": "Vox Solaris, Hand \u2014 Common 100% from this enemy",
+   "fastest": "Vox Solaris, Hand — Common 100% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -7721,7 +7722,7 @@
    "aliases": [
     "riven transmuter"
    ],
-   "fastest": "The Icebind: Crested Frozen Chests \u2014 rotation A, Rare 5%",
+   "fastest": "The Icebind: Crested Frozen Chests — rotation A, Rare 5%",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -7752,7 +7753,7 @@
    "aliases": [
     "ruk's claw"
    ],
-   "fastest": "Obtained by using a Codex Scanner on Ruk's Claw plants that grow on Mars \u2014 This plant was introduced to arid regions across the Origin System, for its ability to collect moisture in harsh environments.",
+   "fastest": "Obtained by using a Codex Scanner on Ruk's Claw plants that grow on Mars — This plant was introduced to arid regions across the Origin System, for its ability to collect moisture in harsh environments.",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -7772,7 +7773,7 @@
    "aliases": [
     "rune marrow"
    ],
-   "fastest": "Corrupted Jackal \u2014 Common 100% from this enemy",
+   "fastest": "Corrupted Jackal — Common 100% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -7803,7 +7804,7 @@
    "aliases": [
     "saggen pearl"
    ],
-   "fastest": "Duviri Full Experience \u2014 Common 38.72% from this enemy",
+   "fastest": "Duviri Full Experience — Common 38.72% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -7846,7 +7847,7 @@
    "aliases": [
     "scintillant"
    ],
-   "fastest": "Deimos / Cambion Drift \u2014 Level 15 - 25 Cambion Drift Bounty rotation A, Uncommon 18.42%",
+   "fastest": "Deimos / Cambion Drift — Level 15 - 25 Cambion Drift Bounty rotation A, Uncommon 18.42%",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -7889,7 +7890,7 @@
    "aliases": [
     "sentirum"
    ],
-   "fastest": "Operational Supply, Neutral \u2014 Common 100% from this enemy",
+   "fastest": "Operational Supply, Neutral — Common 100% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -7932,7 +7933,7 @@
    "aliases": [
     "seriglass shard"
    ],
-   "fastest": "Entrati \u2014 Grandmother \u2014 Common 100%",
+   "fastest": "Entrati — Grandmother — Common 100%",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -7945,7 +7946,7 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Entrati",
-    "why": "Grandmother \u2014 Common 100%"
+    "why": "Grandmother — Common 100%"
    },
    "alternatives": []
   },
@@ -7956,7 +7957,7 @@
    "aliases": [
     "shelter debt-bond"
    ],
-   "fastest": "Venus / Orb Vallis \u2014 Level 10 - 30 Orb Vallis Bounty rotation A, Common 37.5%",
+   "fastest": "Venus / Orb Vallis — Level 10 - 30 Orb Vallis Bounty rotation A, Common 37.5%",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -7999,7 +8000,7 @@
    "aliases": [
     "shrill voca"
    ],
-   "fastest": "Deimos / Albrecht's Laboratories \u2014 Level  65 - 70 Entrati Lab Bounty rotation C, Uncommon 13.56%",
+   "fastest": "Deimos / Albrecht's Laboratories — Level  65 - 70 Entrati Lab Bounty rotation C, Uncommon 13.56%",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -8042,7 +8043,7 @@
    "aliases": [
     "silphsela"
    ],
-   "fastest": "Duviri \u2014 It is traditionally held that to see Silphsela floating in the air heralds an imminent change in the sky.",
+   "fastest": "Duviri — It is traditionally held that to see Silphsela floating in the air heralds an imminent change in the sky.",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -8062,7 +8063,7 @@
    "aliases": [
     "skateweed extract"
    ],
-   "fastest": "H\u00f6llvania (1999) \u2014 Alchemy ingredient gathered in H\u00f6llvania missions (Warframe: 1999)",
+   "fastest": "Höllvania (1999) — Alchemy ingredient gathered in Höllvania missions (Warframe: 1999)",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -8070,8 +8071,8 @@
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "H\u00f6llvania (1999)",
-    "why": "Alchemy ingredient gathered in H\u00f6llvania missions (Warframe: 1999)"
+    "method": "Höllvania (1999)",
+    "why": "Alchemy ingredient gathered in Höllvania missions (Warframe: 1999)"
    },
    "alternatives": []
   },
@@ -8082,7 +8083,7 @@
    "aliases": [
     "sola toroid"
    ],
-   "fastest": "Kyta Raknoid \u2014 Common 20% from this enemy",
+   "fastest": "Kyta Raknoid — Common 20% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -8119,7 +8120,7 @@
    "aliases": [
     "son token"
    ],
-   "fastest": "Necralisk (Entrati family) \u2014 Earned from conservation \u2014 capturing weakened animals in the Cambion Drift for Son",
+   "fastest": "Necralisk (Entrati family) — Earned from conservation — capturing weakened animals in the Cambion Drift for Son",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -8128,7 +8129,7 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Necralisk (Entrati family)",
-    "why": "Earned from conservation \u2014 capturing weakened animals in the Cambion Drift for Son"
+    "why": "Earned from conservation — capturing weakened animals in the Cambion Drift for Son"
    },
    "alternatives": []
   },
@@ -8139,7 +8140,7 @@
    "aliases": [
     "spinal core section"
    ],
-   "fastest": "Open World Fishing \u2014 Fish part \u2014 catch the fish that carries it in its home open world and dismantle the catch at the fishing vendor for parts",
+   "fastest": "Open World Fishing — Fish part — catch the fish that carries it in its home open world and dismantle the catch at the fishing vendor for parts",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -8148,7 +8149,7 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Open World Fishing",
-    "why": "Fish part \u2014 catch the fish that carries it in its home open world and dismantle the catch at the fishing vendor for parts"
+    "why": "Fish part — catch the fish that carries it in its home open world and dismantle the catch at the fishing vendor for parts"
    },
    "alternatives": []
   },
@@ -8159,7 +8160,7 @@
    "aliases": [
     "star amarast"
    ],
-   "fastest": "Smokefinger in Fortuna on Venus \u2014 Blueprint sold by Smokefinger in Fortuna on Venus \u2014 refine it in the Foundry from the raw material",
+   "fastest": "Smokefinger in Fortuna on Venus — Blueprint sold by Smokefinger in Fortuna on Venus — refine it in the Foundry from the raw material",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -8168,7 +8169,7 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Smokefinger in Fortuna on Venus",
-    "why": "Blueprint sold by Smokefinger in Fortuna on Venus \u2014 refine it in the Foundry from the raw material"
+    "why": "Blueprint sold by Smokefinger in Fortuna on Venus — refine it in the Foundry from the raw material"
    },
    "alternatives": []
   },
@@ -8179,7 +8180,7 @@
    "aliases": [
     "star crimzian"
    ],
-   "fastest": "Old Man Suumbaat in Cetus on Earth \u2014 Blueprint sold by Old Man Suumbaat in Cetus on Earth \u2014 refine it in the Foundry from the raw material",
+   "fastest": "Old Man Suumbaat in Cetus on Earth — Blueprint sold by Old Man Suumbaat in Cetus on Earth — refine it in the Foundry from the raw material",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -8188,7 +8189,7 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Old Man Suumbaat in Cetus on Earth",
-    "why": "Blueprint sold by Old Man Suumbaat in Cetus on Earth \u2014 refine it in the Foundry from the raw material"
+    "why": "Blueprint sold by Old Man Suumbaat in Cetus on Earth — refine it in the Foundry from the raw material"
    },
    "alternatives": []
   },
@@ -8199,7 +8200,7 @@
    "aliases": [
     "stela"
    ],
-   "fastest": "Deimos / Albrecht's Laboratories \u2014 Level  95 - 100 Entrati Lab Bounty rotation C, Rare 8.77%",
+   "fastest": "Deimos / Albrecht's Laboratories — Level  95 - 100 Entrati Lab Bounty rotation C, Rare 8.77%",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -8230,7 +8231,7 @@
    "aliases": [
     "stellated necrathene"
    ],
-   "fastest": "Otak in the Necralisk on Deimos \u2014 Blueprint sold by Otak in the Necralisk on Deimos \u2014 refine it in the Foundry from the raw material",
+   "fastest": "Otak in the Necralisk on Deimos — Blueprint sold by Otak in the Necralisk on Deimos — refine it in the Foundry from the raw material",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -8239,7 +8240,7 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Otak in the Necralisk on Deimos",
-    "why": "Blueprint sold by Otak in the Necralisk on Deimos \u2014 refine it in the Foundry from the raw material"
+    "why": "Blueprint sold by Otak in the Necralisk on Deimos — refine it in the Foundry from the raw material"
    },
    "alternatives": []
   },
@@ -8250,7 +8251,7 @@
    "aliases": [
     "sunlight dragonlily"
    ],
-   "fastest": "Obtained by using a Codex Scanner on Sunlight Dragonlily plants that grow on Earth \u2014 This uncommon plant can only be found during the day.",
+   "fastest": "Obtained by using a Codex Scanner on Sunlight Dragonlily plants that grow on Earth — This uncommon plant can only be found during the day.",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -8270,7 +8271,7 @@
    "aliases": [
     "sunlight jadeleaf"
    ],
-   "fastest": "Obtained by using a Codex Scanner on Sunlight Jadeleaf plants that grow on Earth \u2014 This rare plant can only be found during the day.",
+   "fastest": "Obtained by using a Codex Scanner on Sunlight Jadeleaf plants that grow on Earth — This rare plant can only be found during the day.",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -8290,7 +8291,7 @@
    "aliases": [
     "sunlight threshcone"
    ],
-   "fastest": "Obtained by using a Codex Scanner on Sunlight Threshcone plants that grow on Earth \u2014 This common plant can only be found during the day.",
+   "fastest": "Obtained by using a Codex Scanner on Sunlight Threshcone plants that grow on Earth — This common plant can only be found during the day.",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -8310,7 +8311,7 @@
    "aliases": [
     "tasoma extract"
    ],
-   "fastest": "Duviri \u2014 Duviri citizens plagued by nightmares seek Tasoma, because its stalks can be crushed to create juice that invites pleasant dreams.",
+   "fastest": "Duviri — Duviri citizens plagued by nightmares seek Tasoma, because its stalks can be crushed to create juice that invites pleasant dreams.",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -8330,7 +8331,7 @@
    "aliases": [
     "tasoma spore"
    ],
-   "fastest": "Duviri \u2014 A plant gathered across Duviri \u2014 pick Tasoma plants in the Duviri landscape",
+   "fastest": "Duviri — A plant gathered across Duviri — pick Tasoma plants in the Duviri landscape",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -8339,7 +8340,7 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Duviri",
-    "why": "A plant gathered across Duviri \u2014 pick Tasoma plants in the Duviri landscape"
+    "why": "A plant gathered across Duviri — pick Tasoma plants in the Duviri landscape"
    },
    "alternatives": []
   },
@@ -8350,7 +8351,7 @@
    "aliases": [
     "tear azurite"
    ],
-   "fastest": "Old Man Suumbaat in Cetus on Earth \u2014 Blueprint sold by Old Man Suumbaat in Cetus on Earth \u2014 refine it in the Foundry from the raw material",
+   "fastest": "Old Man Suumbaat in Cetus on Earth — Blueprint sold by Old Man Suumbaat in Cetus on Earth — refine it in the Foundry from the raw material",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -8359,7 +8360,7 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Old Man Suumbaat in Cetus on Earth",
-    "why": "Blueprint sold by Old Man Suumbaat in Cetus on Earth \u2014 refine it in the Foundry from the raw material"
+    "why": "Blueprint sold by Old Man Suumbaat in Cetus on Earth — refine it in the Foundry from the raw material"
    },
    "alternatives": []
   },
@@ -8370,7 +8371,7 @@
    "aliases": [
     "techrot chitin"
    ],
-   "fastest": "Proto-Infested Clump \u2014 Common 100% from this enemy",
+   "fastest": "Proto-Infested Clump — Common 100% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -8389,19 +8390,19 @@
     {
      "rank": 2,
      "label": "Alternative",
-     "method": "H\u00f6llvania / Antivirus Bounty",
+     "method": "Höllvania / Antivirus Bounty",
      "note": "Exterminate Uncommon 14.29%"
     },
     {
      "rank": 3,
      "label": "Alternative",
-     "method": "H\u00f6llvania / Exterminate: Scaldra",
+     "method": "Höllvania / Exterminate: Scaldra",
      "note": "Exterminate Uncommon 14.29%"
     },
     {
      "rank": 4,
      "label": "Alternative",
-     "method": "H\u00f6llvania / Exterminate: Techrot",
+     "method": "Höllvania / Exterminate: Techrot",
      "note": "Exterminate Uncommon 14.29%"
     }
    ]
@@ -8413,7 +8414,7 @@
    "aliases": [
     "techrot motherboard"
    ],
-   "fastest": "Techrot Motherboard Cluster \u2014 Common 100% from this enemy",
+   "fastest": "Techrot Motherboard Cluster — Common 100% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -8432,20 +8433,20 @@
     {
      "rank": 2,
      "label": "Alternative",
-     "method": "H\u00f6llvania",
-     "note": "Level  105 - 110 WF1999 Bounty \u2014 Uncommon 10%"
+     "method": "Höllvania",
+     "note": "Level  105 - 110 WF1999 Bounty — Uncommon 10%"
     },
     {
      "rank": 3,
      "label": "Alternative",
-     "method": "H\u00f6llvania",
+     "method": "Höllvania",
      "note": "Level  65 - 70 WF1999 Bounty rotation C, Rare 4.65%"
     },
     {
      "rank": 4,
      "label": "Alternative",
-     "method": "H\u00f6llvania",
-     "note": "Level  65 - 70 WF1999 Bounty \u2014 Rare 4.65%"
+     "method": "Höllvania",
+     "note": "Level  65 - 70 WF1999 Bounty — Rare 4.65%"
     }
    ]
   },
@@ -8456,7 +8457,7 @@
    "aliases": [
     "tempered bapholite"
    ],
-   "fastest": "Otak in the Necralisk on Deimos \u2014 Blueprint sold by Otak in the Necralisk on Deimos \u2014 refine it in the Foundry from the raw material",
+   "fastest": "Otak in the Necralisk on Deimos — Blueprint sold by Otak in the Necralisk on Deimos — refine it in the Foundry from the raw material",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -8465,7 +8466,7 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Otak in the Necralisk on Deimos",
-    "why": "Blueprint sold by Otak in the Necralisk on Deimos \u2014 refine it in the Foundry from the raw material"
+    "why": "Blueprint sold by Otak in the Necralisk on Deimos — refine it in the Foundry from the raw material"
    },
    "alternatives": []
   },
@@ -8476,7 +8477,7 @@
    "aliases": [
     "tepa nodule"
    ],
-   "fastest": "Venus / Orb Vallis \u2014 Level 5 - 15 Orb Vallis Bounty rotation A, Uncommon 18.4%",
+   "fastest": "Venus / Orb Vallis — Level 5 - 15 Orb Vallis Bounty rotation A, Uncommon 18.4%",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -8519,7 +8520,7 @@
    "aliases": [
     "tertium"
    ],
-   "fastest": "Duviri \u2014 Its power lies in its potential.",
+   "fastest": "Duviri — Its power lies in its potential.",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -8539,7 +8540,7 @@
    "aliases": [
     "thaumic distillate"
    ],
-   "fastest": "Otak in the Necralisk on Deimos \u2014 Blueprint sold by Otak in the Necralisk on Deimos \u2014 refine it in the Foundry from the raw material",
+   "fastest": "Otak in the Necralisk on Deimos — Blueprint sold by Otak in the Necralisk on Deimos — refine it in the Foundry from the raw material",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -8548,7 +8549,7 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Otak in the Necralisk on Deimos",
-    "why": "Blueprint sold by Otak in the Necralisk on Deimos \u2014 refine it in the Foundry from the raw material"
+    "why": "Blueprint sold by Otak in the Necralisk on Deimos — refine it in the Foundry from the raw material"
    },
    "alternatives": []
   },
@@ -8559,7 +8560,7 @@
    "aliases": [
     "thaumica"
    ],
-   "fastest": "Cambion Drift (Deimos) from Yellow Mining Lesions, Requiem Obelisks, and Spitia Infested Cysts. \u2014 Can be molded by the Infestation but remains resistant to it.",
+   "fastest": "Cambion Drift (Deimos) from Yellow Mining Lesions, Requiem Obelisks, and Spitia Infested Cysts. — Can be molded by the Infestation but remains resistant to it.",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -8579,7 +8580,7 @@
    "aliases": [
     "the countessa comic"
    ],
-   "fastest": "H\u00f6llvania \u2014 Level  55 - 60 WF1999 Bounty rotation C, Uncommon 14.63%",
+   "fastest": "Höllvania — Level  55 - 60 WF1999 Bounty rotation C, Uncommon 14.63%",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -8591,15 +8592,15 @@
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "H\u00f6llvania",
+    "method": "Höllvania",
     "why": "Level  55 - 60 WF1999 Bounty rotation C, Uncommon 14.63%"
    },
    "alternatives": [
     {
      "rank": 2,
      "label": "Alternative",
-     "method": "H\u00f6llvania",
-     "note": "Level  55 - 60 WF1999 Bounty \u2014 Uncommon 14.63%"
+     "method": "Höllvania",
+     "note": "Level  55 - 60 WF1999 Bounty — Uncommon 14.63%"
     }
    ]
   },
@@ -8610,7 +8611,7 @@
    "aliases": [
     "thermal sludge"
    ],
-   "fastest": "Thermal Sludge Cannister \u2014 Common 100% from this enemy",
+   "fastest": "Thermal Sludge Cannister — Common 100% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -8653,7 +8654,7 @@
    "aliases": [
     "thyst"
    ],
-   "fastest": "Exploiter Orb \u2014 Uncommon 50.01% from this enemy",
+   "fastest": "Exploiter Orb — Uncommon 50.01% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -8677,7 +8678,7 @@
    "aliases": [
     "tiametrite"
    ],
-   "fastest": "Cambion Drift (Deimos) from Blue Mining Lesions, Sagiant Entrati Caskets, and Bonus Vaults in Isolation Vault Bounties. \u2014 Infested neurotransmitters condensed under pressure.",
+   "fastest": "Cambion Drift (Deimos) from Blue Mining Lesions, Sagiant Entrati Caskets, and Bonus Vaults in Isolation Vault Bounties. — Infested neurotransmitters condensed under pressure.",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -8697,7 +8698,7 @@
    "aliases": [
     "ticor plate"
    ],
-   "fastest": "Corpus Ramsled \u2014 Common 37.94% from this enemy",
+   "fastest": "Corpus Ramsled — Common 37.94% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -8740,7 +8741,7 @@
    "aliases": [
     "titanium"
    ],
-   "fastest": "Juvenile Membroid \u2014 Level 76 - 100 \u2014 Common 45.35%",
+   "fastest": "Juvenile Membroid — Level 76 - 100 — Common 45.35%",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -8753,14 +8754,14 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Juvenile Membroid",
-    "why": "Level 76 - 100 \u2014 Common 45.35%"
+    "why": "Level 76 - 100 — Common 45.35%"
    },
    "alternatives": [
     {
      "rank": 2,
      "label": "Alternative",
      "method": "Orokin Storage Container",
-     "note": "Level 76 - 100 \u2014 Common 45.35%"
+     "note": "Level 76 - 100 — Common 45.35%"
     },
     {
      "rank": 3,
@@ -8784,7 +8785,7 @@
     "trachon",
     "trachons"
    ],
-   "fastest": "Railjack Missions \u2014 Railjack salvage \u2014 recovered from wreckage and enemies in Railjack (Empyrean) missions",
+   "fastest": "Railjack Missions — Railjack salvage — recovered from wreckage and enemies in Railjack (Empyrean) missions",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -8793,7 +8794,7 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Railjack Missions",
-    "why": "Railjack salvage \u2014 recovered from wreckage and enemies in Railjack (Empyrean) missions"
+    "why": "Railjack salvage — recovered from wreckage and enemies in Railjack (Empyrean) missions"
    },
    "alternatives": []
   },
@@ -8804,7 +8805,7 @@
    "aliases": [
     "training debt-bond"
    ],
-   "fastest": "Venus / Orb Vallis \u2014 Level 5 - 15 Orb Vallis Bounty rotation A, Common 46%",
+   "fastest": "Venus / Orb Vallis — Level 5 - 15 Orb Vallis Bounty rotation A, Common 46%",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -8847,7 +8848,7 @@
    "aliases": [
     "trapezium xenorhast"
    ],
-   "fastest": "Otak in the Necralisk on Deimos \u2014 Blueprint sold by Otak in the Necralisk on Deimos \u2014 refine it in the Foundry from the raw material",
+   "fastest": "Otak in the Necralisk on Deimos — Blueprint sold by Otak in the Necralisk on Deimos — refine it in the Foundry from the raw material",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -8856,7 +8857,7 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Otak in the Necralisk on Deimos",
-    "why": "Blueprint sold by Otak in the Necralisk on Deimos \u2014 refine it in the Foundry from the raw material"
+    "why": "Blueprint sold by Otak in the Necralisk on Deimos — refine it in the Foundry from the raw material"
    },
    "alternatives": []
   },
@@ -8867,7 +8868,7 @@
    "aliases": [
     "travocyte alloy"
    ],
-   "fastest": "Smokefinger in Fortuna on Venus \u2014 Blueprint sold by Smokefinger in Fortuna on Venus \u2014 refine it in the Foundry from the raw material",
+   "fastest": "Smokefinger in Fortuna on Venus — Blueprint sold by Smokefinger in Fortuna on Venus — refine it in the Foundry from the raw material",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -8876,7 +8877,7 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Smokefinger in Fortuna on Venus",
-    "why": "Blueprint sold by Smokefinger in Fortuna on Venus \u2014 refine it in the Foundry from the raw material"
+    "why": "Blueprint sold by Smokefinger in Fortuna on Venus — refine it in the Foundry from the raw material"
    },
    "alternatives": []
   },
@@ -8887,7 +8888,7 @@
    "aliases": [
     "travoride"
    ],
-   "fastest": "Orb Vallis (Venus) from Red Mining Veins and Resource Containers \u2014 A mineral hardened by the crushing pressure of the Venusian atmosphere.",
+   "fastest": "Orb Vallis (Venus) from Red Mining Veins and Resource Containers — A mineral hardened by the crushing pressure of the Venusian atmosphere.",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -8907,7 +8908,7 @@
    "aliases": [
     "trembera essence"
    ],
-   "fastest": "Enemy Drops \u2014 Drops from enemies in missions (introduced with The Pyrus Project; used to craft Relay Strut Components)",
+   "fastest": "Enemy Drops — Drops from enemies in missions (introduced with The Pyrus Project; used to craft Relay Strut Components)",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -8927,7 +8928,7 @@
    "aliases": [
     "tromyzon entroplasma"
    ],
-   "fastest": "Exploiter Orb \u2014 Uncommon 50.01% from this enemy",
+   "fastest": "Exploiter Orb — Uncommon 50.01% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -8951,7 +8952,7 @@
    "aliases": [
     "ueymag"
    ],
-   "fastest": "Duviri / Endless: Tier 1 \u2014 Hard Rare 4.43%",
+   "fastest": "Duviri / Endless: Tier 1 — Hard Rare 4.43%",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -8994,7 +8995,7 @@
    "aliases": [
     "vega toroid"
    ],
-   "fastest": "Narmer Mite \u2014 Common 100% from this enemy",
+   "fastest": "Narmer Mite — Common 100% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -9037,7 +9038,7 @@
    "aliases": [
     "venerdo alloy"
    ],
-   "fastest": "Smokefinger in Fortuna on Venus \u2014 Blueprint sold by Smokefinger in Fortuna on Venus \u2014 refine it in the Foundry from the raw material",
+   "fastest": "Smokefinger in Fortuna on Venus — Blueprint sold by Smokefinger in Fortuna on Venus — refine it in the Foundry from the raw material",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -9046,7 +9047,7 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Smokefinger in Fortuna on Venus",
-    "why": "Blueprint sold by Smokefinger in Fortuna on Venus \u2014 refine it in the Foundry from the raw material"
+    "why": "Blueprint sold by Smokefinger in Fortuna on Venus — refine it in the Foundry from the raw material"
    },
    "alternatives": []
   },
@@ -9057,7 +9058,7 @@
    "aliases": [
     "venerol"
    ],
-   "fastest": "Orb Vallis (Venus) from Red Mining Veins and Resource Containers \u2014 A precious metal forged from coolant byproducts.",
+   "fastest": "Orb Vallis (Venus) from Red Mining Veins and Resource Containers — A precious metal forged from coolant byproducts.",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -9078,7 +9079,7 @@
     "verido",
     "veridos"
    ],
-   "fastest": "Ostron (Old Man Suumbaat), Kin \u2014 Common 100% from this enemy",
+   "fastest": "Ostron (Old Man Suumbaat), Kin — Common 100% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -9122,7 +9123,7 @@
     "vessel capillarie",
     "vessel capillaries"
    ],
-   "fastest": "Sanctum Anatomica \u2014 Drop from Rogue Gruzzlings and mission rewards in Albrecht's Laboratories (Sanctum Anatomica, Deimos)",
+   "fastest": "Sanctum Anatomica — Drop from Rogue Gruzzlings and mission rewards in Albrecht's Laboratories (Sanctum Anatomica, Deimos)",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -9143,7 +9144,7 @@
     "vestan mos",
     "vestan moss"
    ],
-   "fastest": "Obtained by using a Codex Scanner on Vestan Moss plants that grow on Mercury, Saturn, and Sedna \u2014 One of the few known plant species able to thrive on asteroids in deep space.",
+   "fastest": "Obtained by using a Codex Scanner on Vestan Moss plants that grow on Mercury, Saturn, and Sedna — One of the few known plant species able to thrive on asteroids in deep space.",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -9164,7 +9165,7 @@
     "vestigial mote",
     "vestigial motes"
    ],
-   "fastest": "Ascension (Larunda Relay) \u2014 Earned in Ascension missions (the Jade Shadows game mode) and spent with Ordis in the Larunda Relay",
+   "fastest": "Ascension (Larunda Relay) — Earned in Ascension missions (the Jade Shadows game mode) and spent with Ordis in the Larunda Relay",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -9184,7 +9185,7 @@
    "aliases": [
     "voidgel orb"
    ],
-   "fastest": "Zariman / Halako Perimeter \u2014 Exterminate Rare 9.76%",
+   "fastest": "Zariman / Halako Perimeter — Exterminate Rare 9.76%",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -9227,7 +9228,7 @@
    "aliases": [
     "voidplume crest"
    ],
-   "fastest": "Zariman Ten Zero \u2014 Level  70 - 75 Zariman Bounty rotation C, Uncommon 11.9%",
+   "fastest": "Zariman Ten Zero — Level  70 - 75 Zariman Bounty rotation C, Uncommon 11.9%",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -9247,7 +9248,7 @@
      "rank": 2,
      "label": "Alternative",
      "method": "Zariman Ten Zero",
-     "note": "Level  70 - 75 Zariman Bounty \u2014 Uncommon 11.9%"
+     "note": "Level  70 - 75 Zariman Bounty — Uncommon 11.9%"
     }
    ]
   },
@@ -9258,7 +9259,7 @@
    "aliases": [
     "voidplume down"
    ],
-   "fastest": "Zariman Ten Zero \u2014 Level  50 - 55 Zariman Bounty rotation C, Uncommon 13.04%",
+   "fastest": "Zariman Ten Zero — Level  50 - 55 Zariman Bounty rotation C, Uncommon 13.04%",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -9278,7 +9279,7 @@
      "rank": 2,
      "label": "Alternative",
      "method": "Zariman Ten Zero",
-     "note": "Level  50 - 55 Zariman Bounty \u2014 Uncommon 13.04%"
+     "note": "Level  50 - 55 Zariman Bounty — Uncommon 13.04%"
     }
    ]
   },
@@ -9289,7 +9290,7 @@
    "aliases": [
     "voidplume pinion"
    ],
-   "fastest": "Zariman \u2014 A Void Angel's living feather, ripped out in combat.",
+   "fastest": "Zariman — A Void Angel's living feather, ripped out in combat.",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -9309,7 +9310,7 @@
    "aliases": [
     "voidplume quill"
    ],
-   "fastest": "Zariman \u2014 A symbol of genius, fallen from Void Angels long ago.",
+   "fastest": "Zariman — A symbol of genius, fallen from Void Angels long ago.",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -9329,7 +9330,7 @@
    "aliases": [
     "voidplume vane"
    ],
-   "fastest": "Zariman Ten Zero \u2014 Level  60 - 65 Zariman Bounty rotation C, Uncommon 13.56%",
+   "fastest": "Zariman Ten Zero — Level  60 - 65 Zariman Bounty rotation C, Uncommon 13.56%",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -9349,7 +9350,7 @@
      "rank": 2,
      "label": "Alternative",
      "method": "Zariman Ten Zero",
-     "note": "Level  60 - 65 Zariman Bounty \u2014 Uncommon 13.56%"
+     "note": "Level  60 - 65 Zariman Bounty — Uncommon 13.56%"
     }
    ]
   },
@@ -9360,7 +9361,7 @@
    "aliases": [
     "voidrig capsule"
    ],
-   "fastest": "Necraloid (Loid) \u2014 Built from the blueprint sold by Loid (Necraloid) \u2014 2,000 Standing at Clearance: Agnesis; needs a Damaged Necramech part, which drops in Isolation Vaults (and is sold by Loid for 2,500 Standing)",
+   "fastest": "Necraloid (Loid) — Built from the blueprint sold by Loid (Necraloid) — 2,000 Standing at Clearance: Agnesis; needs a Damaged Necramech part, which drops in Isolation Vaults (and is sold by Loid for 2,500 Standing)",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -9369,7 +9370,7 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Necraloid (Loid)",
-    "why": "Built from the blueprint sold by Loid (Necraloid) \u2014 2,000 Standing at Clearance: Agnesis; needs a Damaged Necramech part, which drops in Isolation Vaults (and is sold by Loid for 2,500 Standing)"
+    "why": "Built from the blueprint sold by Loid (Necraloid) — 2,000 Standing at Clearance: Agnesis; needs a Damaged Necramech part, which drops in Isolation Vaults (and is sold by Loid for 2,500 Standing)"
    },
    "alternatives": []
   },
@@ -9380,7 +9381,7 @@
    "aliases": [
     "voidrig casing"
    ],
-   "fastest": "Necraloid (Loid) \u2014 Built from the blueprint sold by Loid (Necraloid) \u2014 2,000 Standing at Clearance: Agnesis; needs a Damaged Necramech part, which drops in Isolation Vaults (and is sold by Loid for 2,500 Standing)",
+   "fastest": "Necraloid (Loid) — Built from the blueprint sold by Loid (Necraloid) — 2,000 Standing at Clearance: Agnesis; needs a Damaged Necramech part, which drops in Isolation Vaults (and is sold by Loid for 2,500 Standing)",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -9389,7 +9390,7 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Necraloid (Loid)",
-    "why": "Built from the blueprint sold by Loid (Necraloid) \u2014 2,000 Standing at Clearance: Agnesis; needs a Damaged Necramech part, which drops in Isolation Vaults (and is sold by Loid for 2,500 Standing)"
+    "why": "Built from the blueprint sold by Loid (Necraloid) — 2,000 Standing at Clearance: Agnesis; needs a Damaged Necramech part, which drops in Isolation Vaults (and is sold by Loid for 2,500 Standing)"
    },
    "alternatives": []
   },
@@ -9400,7 +9401,7 @@
    "aliases": [
     "voidrig engine"
    ],
-   "fastest": "Necraloid (Loid) \u2014 Built from the blueprint sold by Loid (Necraloid) \u2014 2,000 Standing at Clearance: Agnesis; needs a Damaged Necramech part, which drops in Isolation Vaults (and is sold by Loid for 2,500 Standing)",
+   "fastest": "Necraloid (Loid) — Built from the blueprint sold by Loid (Necraloid) — 2,000 Standing at Clearance: Agnesis; needs a Damaged Necramech part, which drops in Isolation Vaults (and is sold by Loid for 2,500 Standing)",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -9409,7 +9410,7 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Necraloid (Loid)",
-    "why": "Built from the blueprint sold by Loid (Necraloid) \u2014 2,000 Standing at Clearance: Agnesis; needs a Damaged Necramech part, which drops in Isolation Vaults (and is sold by Loid for 2,500 Standing)"
+    "why": "Built from the blueprint sold by Loid (Necraloid) — 2,000 Standing at Clearance: Agnesis; needs a Damaged Necramech part, which drops in Isolation Vaults (and is sold by Loid for 2,500 Standing)"
    },
    "alternatives": []
   },
@@ -9420,7 +9421,7 @@
    "aliases": [
     "voidrig weapon pod"
    ],
-   "fastest": "Necraloid (Loid) \u2014 Built from the blueprint sold by Loid (Necraloid) \u2014 2,000 Standing at Clearance: Agnesis; needs a Damaged Necramech part, which drops in Isolation Vaults (and is sold by Loid for 2,500 Standing)",
+   "fastest": "Necraloid (Loid) — Built from the blueprint sold by Loid (Necraloid) — 2,000 Standing at Clearance: Agnesis; needs a Damaged Necramech part, which drops in Isolation Vaults (and is sold by Loid for 2,500 Standing)",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -9429,7 +9430,7 @@
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Necraloid (Loid)",
-    "why": "Built from the blueprint sold by Loid (Necraloid) \u2014 2,000 Standing at Clearance: Agnesis; needs a Damaged Necramech part, which drops in Isolation Vaults (and is sold by Loid for 2,500 Standing)"
+    "why": "Built from the blueprint sold by Loid (Necraloid) — 2,000 Standing at Clearance: Agnesis; needs a Damaged Necramech part, which drops in Isolation Vaults (and is sold by Loid for 2,500 Standing)"
    },
    "alternatives": []
   },
@@ -9440,7 +9441,7 @@
    "aliases": [
     "xenorhast"
    ],
-   "fastest": "Cambion Drift (Deimos) from Blue Mining Lesions. This Rare Gem can only be mined by the Advanced Nosam Cutter or Sunpoint Plasma Drill. \u2014 A nodule of primordial matter, encysted within Infested flesh.",
+   "fastest": "Cambion Drift (Deimos) from Blue Mining Lesions. This Rare Gem can only be mined by the Advanced Nosam Cutter or Sunpoint Plasma Drill. — A nodule of primordial matter, encysted within Infested flesh.",
    "steelPath": "",
    "loot": [],
    "tips": "",
@@ -9460,7 +9461,7 @@
    "aliases": [
     "yao shrub"
    ],
-   "fastest": "Duviri Circuit \u2014 Legendary 25%",
+   "fastest": "Duviri Circuit — Legendary 25%",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -9503,7 +9504,7 @@
    "aliases": [
     "zenith granum crown"
    ],
-   "fastest": "Zenith Granum Crown Cache \u2014 Common 100% from this enemy",
+   "fastest": "Zenith Granum Crown Cache — Common 100% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -9534,7 +9535,7 @@
    "aliases": [
     "zodian"
    ],
-   "fastest": "Exploiter Orb \u2014 Uncommon 50.01% from this enemy",
+   "fastest": "Exploiter Orb — Uncommon 50.01% from this enemy",
    "steelPath": "",
    "loot": [
     "nekros",
@@ -9548,6 +9549,1563 @@
     "label": "#1 Most Efficient",
     "method": "Exploiter Orb",
     "why": "Uncommon 50.01% from this enemy"
+   },
+   "alternatives": []
+  },
+  {
+   "id": "mawfish",
+   "name": "Mawfish",
+   "category": "Fishing",
+   "aliases": [
+    "mawfish",
+    "plains of eidolon",
+    "cetus",
+    "fish",
+    "mawfish bones",
+    "no bait needed (peppered bait"
+   ],
+   "fastest": "Gara Toht Lake, Plains of Eidolon — Day only. No bait needed (Peppered Bait attracts it with the other common lake fish). Spear: Peram Fishing Spear (the Ebisu counts as a Lanzo and the Spari as a Tulok here).",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Common fish. Cut it at Fisher Hai-Luk in Cetus for Mawfish Bones, plus Fish Meat, Fish Scales and Fish Oil — or trade it in whole for 25 / 35 / 50 Ostron Standing (Small / Medium / Large).",
+   "image": "Mawfish",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Gara Toht Lake, Plains of Eidolon — Day only. No bait needed (Peppered Bait attracts it with the other common lake fish). Spear: Peram Fishing Spear (the Ebisu counts as a Lanzo and the Spari as a Tulok here).",
+    "why": "Its gaping maw allows it to scoop up smaller fish as it swims by them."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "charc-eel",
+   "name": "Charc Eel",
+   "category": "Fishing",
+   "aliases": [
+    "charc eel",
+    "plains of eidolon",
+    "cetus",
+    "fish",
+    "charc electroplax",
+    "no bait needed (peppered bait"
+   ],
+   "fastest": "Gara Toht Lake, Plains of Eidolon — Day and night. No bait needed (Peppered Bait attracts it with the other common lake fish). Spear: Lanzo Fishing Spear (the Ebisu counts as a Lanzo and the Spari as a Tulok here).",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Common fish. Cut it at Fisher Hai-Luk in Cetus for Charc Electroplax, plus Fish Meat, Fish Scales and Fish Oil — or trade it in whole for 25 / 35 / 50 Ostron Standing (Small / Medium / Large).",
+   "image": "Charc Eel",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Gara Toht Lake, Plains of Eidolon — Day and night. No bait needed (Peppered Bait attracts it with the other common lake fish). Spear: Lanzo Fishing Spear (the Ebisu counts as a Lanzo and the Spari as a Tulok here).",
+    "why": "Discharges electricity from luminous glands along its flanks to stun its prey."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "norg",
+   "name": "Norg",
+   "category": "Fishing",
+   "aliases": [
+    "norg",
+    "plains of eidolon",
+    "cetus",
+    "fish",
+    "norg brain",
+    "norg bait"
+   ],
+   "fastest": "Gara Toht Lake, at a fishing hotspot, Plains of Eidolon — Night only. Norg Bait, thrown into the hotspot. Spear: Peram Fishing Spear (the Ebisu counts as a Lanzo and the Spari as a Tulok here).",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Rare fish. Cut it at Fisher Hai-Luk in Cetus for Norg Brain, plus Fish Meat, Fish Scales and Fish Oil — or trade it in whole for 500 / 625 / 1,000 Ostron Standing (Small / Medium / Large).",
+   "image": "Norg",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Gara Toht Lake, at a fishing hotspot, Plains of Eidolon — Night only. Norg Bait, thrown into the hotspot. Spear: Peram Fishing Spear (the Ebisu counts as a Lanzo and the Spari as a Tulok here).",
+    "why": "This fish inhabits the shallows and feeds of crabs and other small crustaceans. When threatened it forces air into its brain to give it the impression of being much bigger than it normally is."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "yogwun",
+   "name": "Yogwun",
+   "category": "Fishing",
+   "aliases": [
+    "yogwun",
+    "plains of eidolon",
+    "cetus",
+    "fish",
+    "yogwun stomach",
+    "no bait needed (peppered bait"
+   ],
+   "fastest": "Ponds across the Plains, Plains of Eidolon — Day only. No bait needed (Peppered Bait attracts it with the other common pond fish). Spear: Lanzo Fishing Spear (the Ebisu counts as a Lanzo and the Spari as a Tulok here).",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Common fish. Cut it at Fisher Hai-Luk in Cetus for Yogwun Stomach, plus Fish Meat, Fish Scales and Fish Oil — or trade it in whole for 25 / 35 / 50 Ostron Standing (Small / Medium / Large).",
+   "image": "Yogwun",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Ponds across the Plains, Plains of Eidolon — Day only. No bait needed (Peppered Bait attracts it with the other common pond fish). Spear: Lanzo Fishing Spear (the Ebisu counts as a Lanzo and the Spari as a Tulok here).",
+    "why": "This slow fish meanders through the waters and is often preyed upon by larger predators."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "khut-khut",
+   "name": "Khut-Khut",
+   "category": "Fishing",
+   "aliases": [
+    "khut-khut",
+    "plains of eidolon",
+    "cetus",
+    "fish",
+    "khut-khut venom sac",
+    "no bait needed (peppered bait"
+   ],
+   "fastest": "Ponds across the Plains, Plains of Eidolon — Day only. No bait needed (Peppered Bait attracts it with the other common pond fish). Spear: Peram Fishing Spear (the Ebisu counts as a Lanzo and the Spari as a Tulok here).",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Common fish. Cut it at Fisher Hai-Luk in Cetus for Khut-Khut Venom Sac, plus Fish Meat, Fish Scales and Fish Oil — or trade it in whole for 25 / 35 / 50 Ostron Standing (Small / Medium / Large).",
+   "image": "Khut-Khut",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Ponds across the Plains, Plains of Eidolon — Day only. No bait needed (Peppered Bait attracts it with the other common pond fish). Spear: Peram Fishing Spear (the Ebisu counts as a Lanzo and the Spari as a Tulok here).",
+    "why": "A poisonous fish protected by a hardened carapace around its skull."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "mortus-lungfish",
+   "name": "Mortus Lungfish",
+   "category": "Fishing",
+   "aliases": [
+    "mortus lungfish",
+    "plains of eidolon",
+    "cetus",
+    "fish",
+    "mortus horn",
+    "no bait"
+   ],
+   "fastest": "Ponds across the Plains, Plains of Eidolon — Day and night, far more common at night. No bait needed. Spear: Peram Fishing Spear (the Ebisu counts as a Lanzo and the Spari as a Tulok here).",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Uncommon fish. Cut it at Fisher Hai-Luk in Cetus for Mortus Horn, plus Fish Meat, Fish Scales and Fish Oil — or trade it in whole for 100 / 125 / 200 Ostron Standing (Small / Medium / Large).",
+   "image": "Mortus Lungfish",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Ponds across the Plains, Plains of Eidolon — Day and night, far more common at night. No bait needed. Spear: Peram Fishing Spear (the Ebisu counts as a Lanzo and the Spari as a Tulok here).",
+    "why": "Displays blood-spattered pattern on its scales and has its ribs exposed through open cavities along both flanks. When predators approach it lies still at the bottom of the sand banks, disguised as a carcass in hopes of being ignored."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "cuthol",
+   "name": "Cuthol",
+   "category": "Fishing",
+   "aliases": [
+    "cuthol",
+    "plains of eidolon",
+    "cetus",
+    "fish",
+    "cuthol tendrils",
+    "cuthol bait"
+   ],
+   "fastest": "Ponds across the Plains, at a fishing hotspot, Plains of Eidolon — Night only. Cuthol Bait, thrown into the hotspot. Spear: Lanzo Fishing Spear (the Ebisu counts as a Lanzo and the Spari as a Tulok here).",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Rare fish. Cut it at Fisher Hai-Luk in Cetus for Cuthol Tendrils, plus Fish Meat, Fish Scales and Fish Oil — or trade it in whole for 500 / 625 / 1,000 Ostron Standing (Small / Medium / Large).",
+   "image": "Cuthol",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Ponds across the Plains, at a fishing hotspot, Plains of Eidolon — Night only. Cuthol Bait, thrown into the hotspot. Spear: Lanzo Fishing Spear (the Ebisu counts as a Lanzo and the Spari as a Tulok here).",
+    "why": "A grotesque crustacean that produces a potent, paralyzing toxin from its tentacles."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "goopolla",
+   "name": "Goopolla",
+   "category": "Fishing",
+   "aliases": [
+    "goopolla",
+    "plains of eidolon",
+    "cetus",
+    "fish",
+    "goopolla spleen",
+    "no bait needed (peppered bait"
+   ],
+   "fastest": "Ocean coast, on either side of the Cetus gate, Plains of Eidolon — Day and night. No bait needed (Peppered Bait attracts it with the other common ocean fish). Spear: Lanzo Fishing Spear (the Ebisu counts as a Lanzo and the Spari as a Tulok here).",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Common fish. Cut it at Fisher Hai-Luk in Cetus for Goopolla Spleen, plus Fish Meat, Fish Scales and Fish Oil — or trade it in whole for 25 / 35 / 50 Ostron Standing (Small / Medium / Large).",
+   "image": "Goopolla",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Ocean coast, on either side of the Cetus gate, Plains of Eidolon — Day and night. No bait needed (Peppered Bait attracts it with the other common ocean fish). Spear: Lanzo Fishing Spear (the Ebisu counts as a Lanzo and the Spari as a Tulok here).",
+    "why": "A predatory fish that is attracted to the scent of blood."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "tralok",
+   "name": "Tralok",
+   "category": "Fishing",
+   "aliases": [
+    "tralok",
+    "plains of eidolon",
+    "cetus",
+    "fish",
+    "tralok eyes",
+    "no bait needed (peppered bait"
+   ],
+   "fastest": "Ocean coast, on either side of the Cetus gate, Plains of Eidolon — Day only. No bait needed (Peppered Bait attracts it with the other common ocean fish). Spear: Tulok Fishing Spear (the Ebisu counts as a Lanzo and the Spari as a Tulok here).",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Uncommon fish. Cut it at Fisher Hai-Luk in Cetus for Tralok Eyes, plus Fish Meat, Fish Scales and Fish Oil — or trade it in whole for 100 / 125 / 200 Ostron Standing (Small / Medium / Large).",
+   "image": "Tralok",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Ocean coast, on either side of the Cetus gate, Plains of Eidolon — Day only. No bait needed (Peppered Bait attracts it with the other common ocean fish). Spear: Tulok Fishing Spear (the Ebisu counts as a Lanzo and the Spari as a Tulok here).",
+    "why": "Strong, predatory fish with eyes that can pierce the darkest shadows."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "sharrac",
+   "name": "Sharrac",
+   "category": "Fishing",
+   "aliases": [
+    "sharrac",
+    "plains of eidolon",
+    "cetus",
+    "fish",
+    "sharrac teeth",
+    "twilight bait"
+   ],
+   "fastest": "Ocean coast, on either side of the Cetus gate, Plains of Eidolon — Day and night. Twilight Bait, thrown into the water. Spear: Lanzo Fishing Spear (the Ebisu counts as a Lanzo and the Spari as a Tulok here).",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Uncommon fish. Cut it at Fisher Hai-Luk in Cetus for Sharrac Teeth, plus Fish Meat, Fish Scales and Fish Oil — or trade it in whole for 100 / 125 / 200 Ostron Standing (Small / Medium / Large).",
+   "image": "Sharrac",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Ocean coast, on either side of the Cetus gate, Plains of Eidolon — Day and night. Twilight Bait, thrown into the water. Spear: Lanzo Fishing Spear (the Ebisu counts as a Lanzo and the Spari as a Tulok here).",
+    "why": "While rarely venturing from the deepest waters of the plains, the Sharrac is a fearsome predator who will prey on unwary Ostrons swimming alone."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "karkina",
+   "name": "Karkina",
+   "category": "Fishing",
+   "aliases": [
+    "karkina",
+    "plains of eidolon",
+    "cetus",
+    "fish",
+    "karkina antenna",
+    "twilight bait"
+   ],
+   "fastest": "Ocean coast, on either side of the Cetus gate, Plains of Eidolon — Day and night. Twilight Bait, thrown into the water. Spear: Lanzo Fishing Spear (the Ebisu counts as a Lanzo and the Spari as a Tulok here).",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Uncommon fish. Cut it at Fisher Hai-Luk in Cetus for Karkina Antenna, plus Fish Meat, Fish Scales and Fish Oil — or trade it in whole for 100 / 125 / 200 Ostron Standing (Small / Medium / Large).",
+   "image": "Karkina",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Ocean coast, on either side of the Cetus gate, Plains of Eidolon — Day and night. Twilight Bait, thrown into the water. Spear: Lanzo Fishing Spear (the Ebisu counts as a Lanzo and the Spari as a Tulok here).",
+    "why": "A crustacean that hunts during the twilight hours."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "murkray",
+   "name": "Murkray",
+   "category": "Fishing",
+   "aliases": [
+    "murkray",
+    "plains of eidolon",
+    "cetus",
+    "fish",
+    "murkray liver",
+    "murkray bait"
+   ],
+   "fastest": "Ocean coast, at a fishing hotspot, Plains of Eidolon — Day and night. Murkray Bait, thrown into the hotspot. Spear: Lanzo Fishing Spear (the Ebisu counts as a Lanzo and the Spari as a Tulok here).",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Rare fish. Cut it at Fisher Hai-Luk in Cetus for Murkray Liver, plus Fish Meat, Fish Scales and Fish Oil — or trade it in whole for 500 / 625 / 1,000 Ostron Standing (Small / Medium / Large).",
+   "image": "Murkray",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Ocean coast, at a fishing hotspot, Plains of Eidolon — Day and night. Murkray Bait, thrown into the hotspot. Spear: Lanzo Fishing Spear (the Ebisu counts as a Lanzo and the Spari as a Tulok here).",
+    "why": "A cunning hunter that hides within the mud at the bottom of the ocean and ambushes passing prey."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "glappid",
+   "name": "Glappid",
+   "category": "Fishing",
+   "aliases": [
+    "glappid",
+    "plains of eidolon",
+    "cetus",
+    "fish",
+    "seram beetle shell",
+    "glappid bait"
+   ],
+   "fastest": "Ocean coast, at a fishing hotspot, Plains of Eidolon — Night only. Glappid Bait, thrown into the hotspot. Spear: Peram Fishing Spear (the Ebisu counts as a Lanzo and the Spari as a Tulok here).",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Legendary fish. Cut it at Fisher Hai-Luk in Cetus for Seram Beetle Shell, plus Fish Meat, Fish Scales and Fish Oil — or trade it in whole for 1,200 / 1,500 / 2,000 Ostron Standing (Small / Medium / Large).",
+   "image": "Glappid",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Ocean coast, at a fishing hotspot, Plains of Eidolon — Night only. Glappid Bait, thrown into the hotspot. Spear: Peram Fishing Spear (the Ebisu counts as a Lanzo and the Spari as a Tulok here).",
+    "why": "The Glappid is a scavenger that feasts on the remains of dead fish. It has formed a symbiotic bond with the Seram Beetle which extracts and feeds upon any toxins ingested by the Glappid."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "echowinder",
+   "name": "Echowinder",
+   "category": "Fishing",
+   "aliases": [
+    "echowinder",
+    "orb vallis",
+    "fortuna",
+    "servofish",
+    "fish",
+    "echowinder anoscopic sensor"
+   ],
+   "fastest": "Coolant Reservoir lake, west of Fortuna, Orb Vallis — Warm weather. Servofish spawn with no bait; broad-Spectrum Bait raises its spawn rate. Spear: Shockprod or Stunna (shock spear — Cetus spears damage servofish and cut the reward).",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Common servofish. Dismantle it at The Business in Fortuna for Scrap and Echowinder Anoscopic Sensor — or trade it in whole for 35 / 45 / 70 Solaris United Standing (Basic / Adorned / Magnificent).",
+   "image": "Echowinder",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Coolant Reservoir lake, west of Fortuna, Orb Vallis — Warm weather. Servofish spawn with no bait; broad-Spectrum Bait raises its spawn rate. Spear: Shockprod or Stunna (shock spear — Cetus spears damage servofish and cut the reward).",
+    "why": "Used to record visual data in the aqua systems and transmits the telemetrics to the Research Station. It can be found in the lake on Venus."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "kriller",
+   "name": "Kriller",
+   "category": "Fishing",
+   "aliases": [
+    "kriller",
+    "orb vallis",
+    "fortuna",
+    "servofish",
+    "fish",
+    "kriller thermal laser"
+   ],
+   "fastest": "Coolant Reservoir lake, west of Fortuna, Orb Vallis — Warm weather. Servofish spawn with no bait; kriller Bait raises its spawn rate. Spear: Shockprod or Stunna (shock spear — Cetus spears damage servofish and cut the reward).",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Uncommon servofish. Dismantle it at The Business in Fortuna for Scrap and Kriller Thermal Laser — or trade it in whole for 45 / 60 / 100 Solaris United Standing (Basic / Adorned / Magnificent).",
+   "image": "Kriller",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Coolant Reservoir lake, west of Fortuna, Orb Vallis — Warm weather. Servofish spawn with no bait; kriller Bait raises its spawn rate. Spear: Shockprod or Stunna (shock spear — Cetus spears damage servofish and cut the reward).",
+    "why": "Identifies organic threats to Corpus operations in the Aqua Systems and eliminates them. It can be found in the lake on Venus."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "longwinder",
+   "name": "Longwinder",
+   "category": "Fishing",
+   "aliases": [
+    "longwinder",
+    "orb vallis",
+    "fortuna",
+    "servofish",
+    "fish",
+    "longwinder lathe coagulant"
+   ],
+   "fastest": "Coolant Reservoir lake, at a fishing hotspot, Orb Vallis — Warm weather. Servofish spawn with no bait; longwinder Bait raises its spawn rate. Spear: Shockprod or Stunna (shock spear — Cetus spears damage servofish and cut the reward).",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Rare servofish. Dismantle it at The Business in Fortuna for Scrap and Longwinder Lathe Coagulant — or trade it in whole for 200 / 300 / 500 Solaris United Standing (Basic / Adorned / Magnificent).",
+   "image": "Longwinder",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Coolant Reservoir lake, at a fishing hotspot, Orb Vallis — Warm weather. Servofish spawn with no bait; longwinder Bait raises its spawn rate. Spear: Shockprod or Stunna (shock spear — Cetus spears damage servofish and cut the reward).",
+    "why": "Repairs leaks and clear blockages within the aqua systems. It can be found in the lake on Venus."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "sapcaddy",
+   "name": "Sapcaddy",
+   "category": "Fishing",
+   "aliases": [
+    "sapcaddy",
+    "orb vallis",
+    "fortuna",
+    "servofish",
+    "fish",
+    "sapcaddy venedo case"
+   ],
+   "fastest": "Coolant Reservoir lake, west of Fortuna, Orb Vallis — Cold weather. Servofish spawn with no bait; broad-Spectrum Bait raises its spawn rate. Spear: Shockprod or Stunna (shock spear — Cetus spears damage servofish and cut the reward).",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Common servofish. Dismantle it at The Business in Fortuna for Scrap and Sapcaddy Venedo Case — or trade it in whole for 35 / 45 / 70 Solaris United Standing (Basic / Adorned / Magnificent).",
+   "image": "Sapcaddy",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Coolant Reservoir lake, west of Fortuna, Orb Vallis — Cold weather. Servofish spawn with no bait; broad-Spectrum Bait raises its spawn rate. Spear: Shockprod or Stunna (shock spear — Cetus spears damage servofish and cut the reward).",
+    "why": "Collects fluid samples in the aqua system for the Research Station. It can be found in lakes around Venus."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "eye-eye",
+   "name": "Eye-Eye",
+   "category": "Fishing",
+   "aliases": [
+    "eye-eye",
+    "orb vallis",
+    "fortuna",
+    "servofish",
+    "fish",
+    "eye-eye rotoblade"
+   ],
+   "fastest": "Ponds across the Vallis, Orb Vallis — Warm weather. Servofish spawn with no bait; narrow-Spectrum Bait raises its spawn rate. Spear: Shockprod or Stunna (shock spear — Cetus spears damage servofish and cut the reward).",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Uncommon servofish. Dismantle it at The Business in Fortuna for Scrap and Eye-Eye Rotoblade — or trade it in whole for 45 / 60 / 100 Solaris United Standing (Basic / Adorned / Magnificent).",
+   "image": "Eye-Eye",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Ponds across the Vallis, Orb Vallis — Warm weather. Servofish spawn with no bait; narrow-Spectrum Bait raises its spawn rate. Spear: Shockprod or Stunna (shock spear — Cetus spears damage servofish and cut the reward).",
+    "why": "A surveillance drone that monitors any activity that disturbs the waters. It can be found in ponds around Venus."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "brickie",
+   "name": "Brickie",
+   "category": "Fishing",
+   "aliases": [
+    "brickie",
+    "orb vallis",
+    "fortuna",
+    "servofish",
+    "fish",
+    "brickie muon battery"
+   ],
+   "fastest": "Ponds and rivers across the Vallis, Orb Vallis — Warm weather. Servofish spawn with no bait; broad-Spectrum Bait raises its spawn rate. Spear: Shockprod or Stunna (shock spear — Cetus spears damage servofish and cut the reward).",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Common servofish. Dismantle it at The Business in Fortuna for Scrap and Brickie Muon Battery — or trade it in whole for 35 / 45 / 70 Solaris United Standing (Basic / Adorned / Magnificent).",
+   "image": "Brickie",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Ponds and rivers across the Vallis, Orb Vallis — Warm weather. Servofish spawn with no bait; broad-Spectrum Bait raises its spawn rate. Spear: Shockprod or Stunna (shock spear — Cetus spears damage servofish and cut the reward).",
+    "why": "Developed to perform remote construction and maintenance routines. It can be found in ponds around Venus."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "tink",
+   "name": "Tink",
+   "category": "Fishing",
+   "aliases": [
+    "tink",
+    "orb vallis",
+    "fortuna",
+    "servofish",
+    "fish",
+    "tink dissipator coil"
+   ],
+   "fastest": "Ponds and rivers across the Vallis, Orb Vallis — Cold weather. Servofish spawn with no bait; broad-Spectrum Bait raises its spawn rate. Spear: Shockprod or Stunna (shock spear — Cetus spears damage servofish and cut the reward).",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Common servofish. Dismantle it at The Business in Fortuna for Scrap and Tink Dissipator Coil — or trade it in whole for 35 / 45 / 70 Solaris United Standing (Basic / Adorned / Magnificent).",
+   "image": "Tink",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Ponds and rivers across the Vallis, Orb Vallis — Cold weather. Servofish spawn with no bait; broad-Spectrum Bait raises its spawn rate. Spear: Shockprod or Stunna (shock spear — Cetus spears damage servofish and cut the reward).",
+    "why": "Repairs robotics that have broken down in the aqua systems. It can be found in ponds around Venus."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "recaster",
+   "name": "Recaster",
+   "category": "Fishing",
+   "aliases": [
+    "recaster",
+    "orb vallis",
+    "fortuna",
+    "servofish",
+    "fish",
+    "recaster neural relay"
+   ],
+   "fastest": "Ponds across the Vallis, at a fishing hotspot, Orb Vallis — Cold weather. Servofish spawn with no bait; narrow-Spectrum Bait raises its spawn rate. Spear: Shockprod or Stunna (shock spear — Cetus spears damage servofish and cut the reward).",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Uncommon servofish. Dismantle it at The Business in Fortuna for Scrap and Recaster Neural Relay — or trade it in whole for 45 / 60 / 100 Solaris United Standing (Basic / Adorned / Magnificent).",
+   "image": "Recaster",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Ponds across the Vallis, at a fishing hotspot, Orb Vallis — Cold weather. Servofish spawn with no bait; narrow-Spectrum Bait raises its spawn rate. Spear: Shockprod or Stunna (shock spear — Cetus spears damage servofish and cut the reward).",
+    "why": "Facilitates long-distance communication between robotics deployed in the aqua systems. It can be found in the ponds around Venus."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "tromyzon",
+   "name": "Tromyzon",
+   "category": "Fishing",
+   "aliases": [
+    "tromyzon",
+    "orb vallis",
+    "fortuna",
+    "servofish",
+    "fish",
+    "tromyzon entroplasma"
+   ],
+   "fastest": "Ponds across the Vallis, at a fishing hotspot, Orb Vallis — Cold weather. Servofish spawn with no bait; tromyzon Bait raises its spawn rate. Spear: Shockprod or Stunna (shock spear — Cetus spears damage servofish and cut the reward).",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Rare servofish. Dismantle it at The Business in Fortuna for Scrap and Tromyzon Entroplasma — or trade it in whole for 200 / 300 / 500 Solaris United Standing (Basic / Adorned / Magnificent).",
+   "image": "Tromyzon",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Ponds across the Vallis, at a fishing hotspot, Orb Vallis — Cold weather. Servofish spawn with no bait; tromyzon Bait raises its spawn rate. Spear: Shockprod or Stunna (shock spear — Cetus spears damage servofish and cut the reward).",
+    "why": "Programmed to break down chemical byproducts leaked into the aqua system. It can be found in ponds around Venus."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "scrubber",
+   "name": "Scrubber",
+   "category": "Fishing",
+   "aliases": [
+    "scrubber",
+    "orb vallis",
+    "fortuna",
+    "servofish",
+    "fish",
+    "scrubber exa brain"
+   ],
+   "fastest": "Cave pools in the Vallis, Orb Vallis — Warm and cold weather. Servofish spawn with no bait; broad-Spectrum Bait raises its spawn rate. Spear: Shockprod or Stunna (shock spear — Cetus spears damage servofish and cut the reward).",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Common servofish. Dismantle it at The Business in Fortuna for Scrap and Scrubber Exa Brain — or trade it in whole for 35 / 45 / 70 Solaris United Standing (Basic / Adorned / Magnificent).",
+   "image": "Scrubber",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Cave pools in the Vallis, Orb Vallis — Warm and cold weather. Servofish spawn with no bait; broad-Spectrum Bait raises its spawn rate. Spear: Shockprod or Stunna (shock spear — Cetus spears damage servofish and cut the reward).",
+    "why": "Analyzes the growth of microbes dwelling in the aqua systems to monitor toxicity levels. It can be found in cave pools on Venus."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "mirewinder",
+   "name": "Mirewinder",
+   "category": "Fishing",
+   "aliases": [
+    "mirewinder",
+    "orb vallis",
+    "fortuna",
+    "servofish",
+    "fish",
+    "mirewinder parallel biode"
+   ],
+   "fastest": "Cave pools in the Vallis, Orb Vallis — Warm and cold weather. Servofish spawn with no bait; mirewinder Bait raises its spawn rate. Spear: Shockprod or Stunna (shock spear — Cetus spears damage servofish and cut the reward).",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Uncommon servofish. Dismantle it at The Business in Fortuna for Scrap and Mirewinder Parallel Biode — or trade it in whole for 45 / 60 / 100 Solaris United Standing (Basic / Adorned / Magnificent).",
+   "image": "Mirewinder",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Cave pools in the Vallis, Orb Vallis — Warm and cold weather. Servofish spawn with no bait; mirewinder Bait raises its spawn rate. Spear: Shockprod or Stunna (shock spear — Cetus spears damage servofish and cut the reward).",
+    "why": "Surveys the water for impurities. It can be found in cave pools on Venus."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "charamote",
+   "name": "Charamote",
+   "category": "Fishing",
+   "aliases": [
+    "charamote",
+    "orb vallis",
+    "fortuna",
+    "servofish",
+    "fish",
+    "charamote sagan module"
+   ],
+   "fastest": "Cave pools in the Vallis, at a fishing hotspot, Orb Vallis — Warm and cold weather, mostly warm. Servofish spawn with no bait; charamote Bait raises its spawn rate. Spear: Shockprod or Stunna (shock spear — Cetus spears damage servofish and cut the reward).",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Rare servofish. Dismantle it at The Business in Fortuna for Scrap and Charamote Sagan Module — or trade it in whole for 200 / 300 / 500 Solaris United Standing (Basic / Adorned / Magnificent).",
+   "image": "Charamote",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Cave pools in the Vallis, at a fishing hotspot, Orb Vallis — Warm and cold weather, mostly warm. Servofish spawn with no bait; charamote Bait raises its spawn rate. Spear: Shockprod or Stunna (shock spear — Cetus spears damage servofish and cut the reward).",
+    "why": "Its primary function is to reconstruct the bio-material used to regenerate Orokin structures. It can be found in cave pools on Venus."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "synathid",
+   "name": "Synathid",
+   "category": "Fishing",
+   "aliases": [
+    "synathid",
+    "orb vallis",
+    "fortuna",
+    "servofish",
+    "fish",
+    "synathid ecosynth analyzer"
+   ],
+   "fastest": "Cave pools in the Vallis, at a fishing hotspot, Orb Vallis — Warm and cold weather, mostly warm. Servofish spawn with no bait; synathid Bait raises its spawn rate. Spear: Shockprod or Stunna (shock spear — Cetus spears damage servofish and cut the reward).",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Legendary servofish. Dismantle it at The Business in Fortuna for Scrap and Synathid Ecosynth Analyzer — or trade it in whole for 600 / 800 / 1,000 Solaris United Standing (Basic / Adorned / Magnificent).",
+   "image": "Synathid",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Cave pools in the Vallis, at a fishing hotspot, Orb Vallis — Warm and cold weather, mostly warm. Servofish spawn with no bait; synathid Bait raises its spawn rate. Spear: Shockprod or Stunna (shock spear — Cetus spears damage servofish and cut the reward).",
+    "why": "Monitors environmental fluctuations. It can be found in the cave pools on Venus."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "kymaeros",
+   "name": "Kymaeros",
+   "category": "Fishing",
+   "aliases": [
+    "kymaeros",
+    "cambion drift",
+    "deimos",
+    "necralisk",
+    "fish",
+    "saturated muscle mass"
+   ],
+   "fastest": "Surface pools and exocrine, Cambion Drift — Fass and Vome cycles. No bait needed. Spear: Spari or Ebisu (Infested spears pierce the exocrine; other spears only catch Drift fish while airborne).",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Common fish. Drift fish give no Standing whole — cut it at Daughter in the Necralisk for Saturated Muscle Mass, plus Benign Infested Tumor and Ferment Bladder like every Drift fish, or trade catches to Daughter for Daughter Tokens toward Entrati Standing.",
+   "image": "Kymaeros",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Surface pools and exocrine, Cambion Drift — Fass and Vome cycles. No bait needed. Spear: Spari or Ebisu (Infested spears pierce the exocrine; other spears only catch Drift fish while airborne).",
+    "why": "The Infestation has suborned these fish to its own purposes, using them as antibodies to repel the non-Infested. They swim through and above the Exocrine found on Deimos’ surface."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "cryptosuctus",
+   "name": "Cryptosuctus",
+   "category": "Fishing",
+   "aliases": [
+    "cryptosuctus",
+    "cambion drift",
+    "deimos",
+    "necralisk",
+    "fish",
+    "pustulent cognitive nodule"
+   ],
+   "fastest": "Surface pools and exocrine, Cambion Drift — Fass cycle. No bait needed. Spear: Spari or Ebisu (Infested spears pierce the exocrine; other spears only catch Drift fish while airborne).",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Common fish. Drift fish give no Standing whole — cut it at Daughter in the Necralisk for Pustulent Cognitive Nodule, plus Benign Infested Tumor and Ferment Bladder like every Drift fish, or trade catches to Daughter for Daughter Tokens toward Entrati Standing.",
+   "image": "Cryptosuctus",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Surface pools and exocrine, Cambion Drift — Fass cycle. No bait needed. Spear: Spari or Ebisu (Infested spears pierce the exocrine; other spears only catch Drift fish while airborne).",
+    "why": "Formerly Orokin scavengers, these fish succumbed to the Infestation long ago and now greedily feast on floating spores. They are found all over the surface of Deimos."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "lobotriscid",
+   "name": "Lobotriscid",
+   "category": "Fishing",
+   "aliases": [
+    "lobotriscid",
+    "cambion drift",
+    "deimos",
+    "necralisk",
+    "fish",
+    "parasitic tethermaw"
+   ],
+   "fastest": "Surface pools and exocrine, Cambion Drift — Vome cycle. No bait needed. Spear: Spari or Ebisu (Infested spears pierce the exocrine; other spears only catch Drift fish while airborne).",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Common fish. Drift fish give no Standing whole — cut it at Daughter in the Necralisk for Parasitic Tethermaw, plus Benign Infested Tumor and Ferment Bladder like every Drift fish, or trade catches to Daughter for Daughter Tokens toward Entrati Standing.",
+   "image": "Lobotriscid",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Surface pools and exocrine, Cambion Drift — Vome cycle. No bait needed. Spear: Spari or Ebisu (Infested spears pierce the exocrine; other spears only catch Drift fish while airborne).",
+    "why": "A muscular, three-tailed fish, the Lobotriscid trawls through Exocrine vapor across the surface of Deimos when Vome is dominant."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "ostimyr",
+   "name": "Ostimyr",
+   "category": "Fishing",
+   "aliases": [
+    "ostimyr",
+    "cambion drift",
+    "deimos",
+    "necralisk",
+    "fish",
+    "tubercular gill system"
+   ],
+   "fastest": "Surface pools, at a fishing hotspot, Cambion Drift — Fass cycle. Fass Residue, thrown into the hotspot. Spear: Spari or Ebisu (Infested spears pierce the exocrine; other spears only catch Drift fish while airborne).",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Uncommon fish. Drift fish give no Standing whole — cut it at Daughter in the Necralisk for Tubercular Gill System, Saturated Muscle Mass, plus Benign Infested Tumor and Ferment Bladder like every Drift fish, or trade catches to Daughter for Daughter Tokens toward Entrati Standing.",
+   "image": "Ostimyr",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Surface pools, at a fishing hotspot, Cambion Drift — Fass cycle. Fass Residue, thrown into the hotspot. Spear: Spari or Ebisu (Infested spears pierce the exocrine; other spears only catch Drift fish while airborne).",
+    "why": "Crammed with redundant, mutated internal organs, this pungent fish mingles Orokin and Infested ancestry. It is confined to the Exocrine and is only active by the light of the Wyrm Fass."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "glutinox",
+   "name": "Glutinox",
+   "category": "Fishing",
+   "aliases": [
+    "glutinox",
+    "cambion drift",
+    "deimos",
+    "necralisk",
+    "fish",
+    "sporulate sac"
+   ],
+   "fastest": "Surface pools and exocrine, Cambion Drift — Vome cycle. Fass Residue raises its spawn rate. Spear: Spari or Ebisu (Infested spears pierce the exocrine; other spears only catch Drift fish while airborne).",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Uncommon fish. Drift fish give no Standing whole — cut it at Daughter in the Necralisk for Sporulate Sac, plus Benign Infested Tumor and Ferment Bladder like every Drift fish, or trade catches to Daughter for Daughter Tokens toward Entrati Standing.",
+   "image": "Glutinox",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Surface pools and exocrine, Cambion Drift — Vome cycle. Fass Residue raises its spawn rate. Spear: Spari or Ebisu (Infested spears pierce the exocrine; other spears only catch Drift fish while airborne).",
+    "why": "These hefty fish are cannibalistic. They rise by Vome's light to absorb rare gases, retreating when Fass ascends to devour their smaller kin in their lairs."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "aquapulmo",
+   "name": "Aquapulmo",
+   "category": "Fishing",
+   "aliases": [
+    "aquapulmo",
+    "cambion drift",
+    "deimos",
+    "necralisk",
+    "fish",
+    "biotic filter"
+   ],
+   "fastest": "Surface pools, at a fishing hotspot, Cambion Drift — Vome cycle. Processed Fass Residue, thrown into the hotspot. Spear: Spari or Ebisu (Infested spears pierce the exocrine; other spears only catch Drift fish while airborne).",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Rare fish. Drift fish give no Standing whole — cut it at Daughter in the Necralisk for Biotic Filter, Pustulent Cognitive Nodule, Tubercular Gill System, plus Benign Infested Tumor and Ferment Bladder like every Drift fish, or trade catches to Daughter for Daughter Tokens toward Entrati Standing.",
+   "image": "Aquapulmo",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Surface pools, at a fishing hotspot, Cambion Drift — Vome cycle. Processed Fass Residue, thrown into the hotspot. Spear: Spari or Ebisu (Infested spears pierce the exocrine; other spears only catch Drift fish while airborne).",
+    "why": "These fish were purposefully contaminated with the Infestation as an Entrati 'experiment'. They feed off the organic deposits in cave systems."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "flagellocanth",
+   "name": "Flagellocanth",
+   "category": "Fishing",
+   "aliases": [
+    "flagellocanth",
+    "cambion drift",
+    "deimos",
+    "necralisk",
+    "fish",
+    "ocular stem-root"
+   ],
+   "fastest": "Surface pools, at a fishing hotspot, Cambion Drift — Fass and Vome cycles. Processed Fass Residue, thrown into the hotspot. Spear: Spari or Ebisu (Infested spears pierce the exocrine; other spears only catch Drift fish while airborne).",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Rare fish. Drift fish give no Standing whole — cut it at Daughter in the Necralisk for Ocular Stem-Root, plus Benign Infested Tumor and Ferment Bladder like every Drift fish, or trade catches to Daughter for Daughter Tokens toward Entrati Standing.",
+   "image": "Flagellocanth",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Surface pools, at a fishing hotspot, Cambion Drift — Fass and Vome cycles. Processed Fass Residue, thrown into the hotspot. Spear: Spari or Ebisu (Infested spears pierce the exocrine; other spears only catch Drift fish while airborne).",
+    "why": "These specimens were originally parasites, breeding inside the wyrm-guts of Fass and scattered across Deimos in the debris of his explosive demise. They are drawn to his light."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "barbisteo",
+   "name": "Barbisteo",
+   "category": "Fishing",
+   "aliases": [
+    "barbisteo",
+    "cambion drift",
+    "deimos",
+    "necralisk",
+    "fish",
+    "dendrite blastoma"
+   ],
+   "fastest": "Cave pools and exocrine, Cambion Drift — Fass and Vome cycles. No bait needed. Spear: Spari or Ebisu (Infested spears pierce the exocrine; other spears only catch Drift fish while airborne).",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Common fish. Drift fish give no Standing whole — cut it at Daughter in the Necralisk for Dendrite Blastoma, plus Benign Infested Tumor and Ferment Bladder like every Drift fish, or trade catches to Daughter for Daughter Tokens toward Entrati Standing.",
+   "image": "Barbisteo",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Cave pools and exocrine, Cambion Drift — Fass and Vome cycles. No bait needed. Spear: Spari or Ebisu (Infested spears pierce the exocrine; other spears only catch Drift fish while airborne).",
+    "why": "As ravenous as the Infestation itself, this fish feeds on the remains of others. It shuns the light, preferring an enclosed cave environment."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "amniophysi",
+   "name": "Amniophysi",
+   "category": "Fishing",
+   "aliases": [
+    "amniophysi",
+    "cambion drift",
+    "deimos",
+    "necralisk",
+    "fish",
+    "spinal core section"
+   ],
+   "fastest": "Cave pools and exocrine, Cambion Drift — Fass and Vome cycles. No bait needed. Spear: Spari or Ebisu (Infested spears pierce the exocrine; other spears only catch Drift fish while airborne).",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Common fish. Drift fish give no Standing whole — cut it at Daughter in the Necralisk for Spinal Core Section, Dendrite Blastoma, plus Benign Infested Tumor and Ferment Bladder like every Drift fish, or trade catches to Daughter for Daughter Tokens toward Entrati Standing.",
+   "image": "Amniophysi",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Cave pools and exocrine, Cambion Drift — Fass and Vome cycles. No bait needed. Spear: Spari or Ebisu (Infested spears pierce the exocrine; other spears only catch Drift fish while airborne).",
+    "why": "These fish hatch out of translucent pods formed in caverns below the Infested landscape. They hover to feed."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "vitreospina",
+   "name": "Vitreospina",
+   "category": "Fishing",
+   "aliases": [
+    "vitreospina",
+    "cambion drift",
+    "deimos",
+    "necralisk",
+    "fish",
+    "tubercular gill system"
+   ],
+   "fastest": "Cave pools and exocrine, Cambion Drift — Fass and Vome cycles. Fass Residue raises its spawn rate. Spear: Spari or Ebisu (Infested spears pierce the exocrine; other spears only catch Drift fish while airborne).",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Uncommon fish. Drift fish give no Standing whole — cut it at Daughter in the Necralisk for Tubercular Gill System, Spinal Core Section, Dendrite Blastoma, plus Benign Infested Tumor and Ferment Bladder like every Drift fish, or trade catches to Daughter for Daughter Tokens toward Entrati Standing.",
+   "image": "Vitreospina",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Cave pools and exocrine, Cambion Drift — Fass and Vome cycles. Fass Residue raises its spawn rate. Spear: Spari or Ebisu (Infested spears pierce the exocrine; other spears only catch Drift fish while airborne).",
+    "why": "Whatever higher functions this fish once had have been consumed, leaving it a mere automaton of metal and flesh. It ekes out a primitive existence in cave systems."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "duroid",
+   "name": "Duroid",
+   "category": "Fishing",
+   "aliases": [
+    "duroid",
+    "cambion drift",
+    "deimos",
+    "necralisk",
+    "fish",
+    "tubercular gill system"
+   ],
+   "fastest": "Cave pools, at a fishing hotspot, Cambion Drift — Fass and Vome cycles. Vome Residue, thrown into the hotspot. Spear: Spari or Ebisu (Infested spears pierce the exocrine; other spears only catch Drift fish while airborne).",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Rare fish. Drift fish give no Standing whole — cut it at Daughter in the Necralisk for Tubercular Gill System, Biotic Filter, plus Benign Infested Tumor and Ferment Bladder like every Drift fish, or trade catches to Daughter for Daughter Tokens toward Entrati Standing.",
+   "image": "Duroid",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Cave pools, at a fishing hotspot, Cambion Drift — Fass and Vome cycles. Vome Residue, thrown into the hotspot. Spear: Spari or Ebisu (Infested spears pierce the exocrine; other spears only catch Drift fish while airborne).",
+    "why": "A living fossil hearkening back to the Orokin era, this elusive fish hides below the surface of Exocrine pools in the deepest caverns it can find. Unlike Infested fish breeds, it has no ability to hover."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "chondricord",
+   "name": "Chondricord",
+   "category": "Fishing",
+   "aliases": [
+    "chondricord",
+    "cambion drift",
+    "deimos",
+    "necralisk",
+    "fish",
+    "tubercular gill system"
+   ],
+   "fastest": "Cave pools, at a fishing hotspot, Cambion Drift — Fass and Vome cycles. Vome Residue, thrown into the hotspot. Spear: Spari or Ebisu (Infested spears pierce the exocrine; other spears only catch Drift fish while airborne).",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Uncommon fish. Drift fish give no Standing whole — cut it at Daughter in the Necralisk for Tubercular Gill System, Spinal Core Section, plus Benign Infested Tumor and Ferment Bladder like every Drift fish, or trade catches to Daughter for Daughter Tokens toward Entrati Standing.",
+   "image": "Chondricord",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Cave pools, at a fishing hotspot, Cambion Drift — Fass and Vome cycles. Vome Residue, thrown into the hotspot. Spear: Spari or Ebisu (Infested spears pierce the exocrine; other spears only catch Drift fish while airborne).",
+    "why": "A triumph of Orokin bio-engineering, these hardy fish have adapted to the Deimos environment and seem oddly resistant to Infestation. They thrive in cave environments."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "myxostomata",
+   "name": "Myxostomata",
+   "category": "Fishing",
+   "aliases": [
+    "myxostomata",
+    "cambion drift",
+    "deimos",
+    "necralisk",
+    "fish",
+    "tubercular gill system"
+   ],
+   "fastest": "Cave pools, at a fishing hotspot, Cambion Drift — Vome cycle (cave pools can also hold it during Fass). Processed Vome Residue, thrown into the hotspot. Spear: Spari or Ebisu (Infested spears pierce the exocrine; other spears only catch Drift fish while airborne).",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Legendary fish. Drift fish give no Standing whole — cut it at Daughter in the Necralisk for Tubercular Gill System, Cranial Foremount, plus Benign Infested Tumor and Ferment Bladder like every Drift fish, or trade catches to Daughter for Daughter Tokens toward Entrati Standing.",
+   "image": "Myxostomata",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Cave pools, at a fishing hotspot, Cambion Drift — Vome cycle (cave pools can also hold it during Fass). Processed Vome Residue, thrown into the hotspot. Spear: Spari or Ebisu (Infested spears pierce the exocrine; other spears only catch Drift fish while airborne).",
+    "why": "This exceptionally rare breed of fish is almost extinct, as its gilded Orokin flesh has a special savor for predators. It warily conceals itself in caves. "
+   },
+   "alternatives": []
+  },
+  {
+   "id": "lanzo-fishing-spear",
+   "name": "Lanzo Fishing Spear",
+   "category": "Fishing",
+   "aliases": [
+    "lanzo",
+    "lanzo spear",
+    "fishing spear",
+    "spear"
+   ],
+   "fastest": "Blueprint sold by Fisher Hai-Luk in Cetus — 500 Ostron Standing, Neutral rank. Craft it in the Foundry and equip it from the Gear wheel.",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Fishing spear. One spear in the Gear wheel is enough — every owned spear, bait and dye is selectable from the fishing menu at the water.",
+   "image": "Lanzo Fishing Spear",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Blueprint sold by Fisher Hai-Luk in Cetus — 500 Ostron Standing, Neutral rank. Craft it in the Foundry and equip it from the Gear wheel.",
+    "why": "Impact spear. Deals bonus damage to smooth-skinned Plains fish: Charc Eel, Cuthol, Goopolla, Murkray, Sharrac and Yogwun. The Ebisu Spear behaves identically to the Lanzo on the Plains."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "tulok-fishing-spear",
+   "name": "Tulok Fishing Spear",
+   "category": "Fishing",
+   "aliases": [
+    "tulok",
+    "tulok spear",
+    "fishing spear",
+    "spear"
+   ],
+   "fastest": "Blueprint sold by Fisher Hai-Luk in Cetus — 500 Ostron Standing, Neutral rank. Craft it in the Foundry and equip it from the Gear wheel.",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Fishing spear. One spear in the Gear wheel is enough — every owned spear, bait and dye is selectable from the fishing menu at the water.",
+   "image": "Tulok Fishing Spear",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Blueprint sold by Fisher Hai-Luk in Cetus — 500 Ostron Standing, Neutral rank. Craft it in the Foundry and equip it from the Gear wheel.",
+    "why": "Puncture spear. Deals bonus damage to armored fish, and the spear built for the Tralok. The Spari Spear behaves identically to the Tulok on the Plains."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "peram-fishing-spear",
+   "name": "Peram Fishing Spear",
+   "category": "Fishing",
+   "aliases": [
+    "peram",
+    "peram spear",
+    "fishing spear",
+    "spear"
+   ],
+   "fastest": "Blueprint sold by Fisher Hai-Luk in Cetus — 500 Ostron Standing, Neutral rank. Craft it in the Foundry and equip it from the Gear wheel.",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Fishing spear. One spear in the Gear wheel is enough — every owned spear, bait and dye is selectable from the fishing menu at the water.",
+   "image": "Peram Fishing Spear",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Blueprint sold by Fisher Hai-Luk in Cetus — 500 Ostron Standing, Neutral rank. Craft it in the Foundry and equip it from the Gear wheel.",
+    "why": "Slash spear. Deals bonus damage to tough, scaly Plains fish: Glappid, Khut-Khut, Mawfish, Mortus Lungfish and Norg."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "shockprod-fishing-spear",
+   "name": "Shockprod Fishing Spear",
+   "category": "Fishing",
+   "aliases": [
+    "shockprod",
+    "shockprod spear",
+    "fishing spear",
+    "spear"
+   ],
+   "fastest": "Sold by The Business in Fortuna — 500 Solaris United Standing, Neutral rank. Equip it from the Gear wheel.",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Fishing spear. One spear in the Gear wheel is enough — every owned spear, bait and dye is selectable from the fishing menu at the water.",
+   "image": "Shockprod Fishing Spear",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Sold by The Business in Fortuna — 500 Solaris United Standing, Neutral rank. Equip it from the Gear wheel.",
+    "why": "Shock spear for Orb Vallis servofish. Stuns the catch on the shock gauge instead of damaging it, so servofish keep their full Standing value and parts. Cetus spears damage servofish and cut both."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "stunna-fishing-spear",
+   "name": "Stunna Fishing Spear",
+   "category": "Fishing",
+   "aliases": [
+    "stunna",
+    "stunna spear",
+    "fishing spear",
+    "spear"
+   ],
+   "fastest": "Sold by The Business in Fortuna — 5,000 Solaris United Standing, Doer rank, and requires the Shockprod first.",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Fishing spear. One spear in the Gear wheel is enough — every owned spear, bait and dye is selectable from the fishing menu at the water.",
+   "image": "Stunna Fishing Spear",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Sold by The Business in Fortuna — 5,000 Solaris United Standing, Doer rank, and requires the Shockprod first.",
+    "why": "Upgraded shock spear. Widens the catch zone on the shock gauge and its pulse stuns nearby servofish so they do not scatter after a catch."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "spari-spear",
+   "name": "Spari Spear",
+   "category": "Fishing",
+   "aliases": [
+    "spari",
+    "spari spear",
+    "fishing spear",
+    "spear"
+   ],
+   "fastest": "Blueprint sold by Daughter in the Necralisk — 500 Entrati Standing, Neutral rank. Craft it in the Foundry and equip it from the Gear wheel.",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Fishing spear. One spear in the Gear wheel is enough — every owned spear, bait and dye is selectable from the fishing menu at the water.",
+   "image": "Spari Spear",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Blueprint sold by Daughter in the Necralisk — 500 Entrati Standing, Neutral rank. Craft it in the Foundry and equip it from the Gear wheel.",
+    "why": "Infested spear that pierces the Cambion Drift exocrine, so Drift fish can be speared while submerged. On the Plains of Eidolon it behaves identically to the Tulok."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "ebisu-spear",
+   "name": "Ebisu Spear",
+   "category": "Fishing",
+   "aliases": [
+    "ebisu",
+    "ebisu spear",
+    "fishing spear",
+    "spear"
+   ],
+   "fastest": "Blueprint sold by Daughter in the Necralisk — 5,000 Entrati Standing, Family rank. Craft it in the Foundry and equip it from the Gear wheel.",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Fishing spear. One spear in the Gear wheel is enough — every owned spear, bait and dye is selectable from the fishing menu at the water.",
+   "image": "Ebisu Spear",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Blueprint sold by Daughter in the Necralisk — 5,000 Entrati Standing, Family rank. Craft it in the Foundry and equip it from the Gear wheel.",
+    "why": "Infested spear that pierces the Cambion Drift exocrine, and missed throws do not scare Drift fish away. On the Plains of Eidolon it behaves identically to the Lanzo."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "peppered-bait",
+   "name": "Peppered Bait",
+   "category": "Fishing",
+   "aliases": [
+    "peppered",
+    "bait"
+   ],
+   "fastest": "Sold by Fisher Hai-Luk (Cetus) — 50 Ostron Standing, Neutral rank.",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Attracts the common Plains fish: Mawfish, Charc Eel, Khut-Khut, Yogwun, Mortus Lungfish, Goopolla and Tralok. Throw it into the water where you fish; one throw works for up to three minutes.",
+   "image": "Peppered Bait",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Sold by Fisher Hai-Luk (Cetus) — 50 Ostron Standing, Neutral rank.",
+    "why": "Attracts the common Plains fish: Mawfish, Charc Eel, Khut-Khut, Yogwun, Mortus Lungfish, Goopolla and Tralok. Throw it into the water where you fish; one throw works for up to three minutes."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "twilight-bait",
+   "name": "Twilight Bait",
+   "category": "Fishing",
+   "aliases": [
+    "twilight",
+    "bait"
+   ],
+   "fastest": "Sold by Fisher Hai-Luk (Cetus) — 100 Ostron Standing, Offworlder rank.",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Attracts the ocean fish Sharrac and Karkina on the Plains of Eidolon, day and night. Throw it into the water where you fish.",
+   "image": "Twilight Bait",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Sold by Fisher Hai-Luk (Cetus) — 100 Ostron Standing, Offworlder rank.",
+    "why": "Attracts the ocean fish Sharrac and Karkina on the Plains of Eidolon, day and night. Throw it into the water where you fish."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "murkray-bait",
+   "name": "Murkray Bait",
+   "category": "Fishing",
+   "aliases": [
+    "murkray bait",
+    "bait"
+   ],
+   "fastest": "Sold by Fisher Hai-Luk (Cetus) — 200 Ostron Standing, Visitor rank.",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Calls the rare Murkray to ocean hotspots on the Plains of Eidolon, day and night. Throw it into a hotspot.",
+   "image": "Murkray Bait",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Sold by Fisher Hai-Luk (Cetus) — 200 Ostron Standing, Visitor rank.",
+    "why": "Calls the rare Murkray to ocean hotspots on the Plains of Eidolon, day and night. Throw it into a hotspot."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "norg-bait",
+   "name": "Norg Bait",
+   "category": "Fishing",
+   "aliases": [
+    "norg bait",
+    "bait"
+   ],
+   "fastest": "Sold by Fisher Hai-Luk (Cetus) — 300 Ostron Standing, Trusted rank.",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Calls the rare Norg to lake hotspots in Gara Toht Lake at night. Throw it into a hotspot.",
+   "image": "Norg Bait",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Sold by Fisher Hai-Luk (Cetus) — 300 Ostron Standing, Trusted rank.",
+    "why": "Calls the rare Norg to lake hotspots in Gara Toht Lake at night. Throw it into a hotspot."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "cuthol-bait",
+   "name": "Cuthol Bait",
+   "category": "Fishing",
+   "aliases": [
+    "cuthol bait",
+    "bait"
+   ],
+   "fastest": "Sold by Fisher Hai-Luk (Cetus) — 400 Ostron Standing, Surah rank.",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Calls the rare Cuthol to pond hotspots on the Plains of Eidolon at night. Throw it into a hotspot.",
+   "image": "Cuthol Bait",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Sold by Fisher Hai-Luk (Cetus) — 400 Ostron Standing, Surah rank.",
+    "why": "Calls the rare Cuthol to pond hotspots on the Plains of Eidolon at night. Throw it into a hotspot."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "glappid-bait",
+   "name": "Glappid Bait",
+   "category": "Fishing",
+   "aliases": [
+    "glappid bait",
+    "bait"
+   ],
+   "fastest": "Sold by Fisher Hai-Luk (Cetus) — 500 Ostron Standing, Kin rank.",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Calls the legendary Glappid to ocean hotspots on the Plains of Eidolon at night. Throw it into a hotspot.",
+   "image": "Glappid Bait",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Sold by Fisher Hai-Luk (Cetus) — 500 Ostron Standing, Kin rank.",
+    "why": "Calls the legendary Glappid to ocean hotspots on the Plains of Eidolon at night. Throw it into a hotspot."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "luminous-dye",
+   "name": "Luminous Dye",
+   "category": "Fishing",
+   "aliases": [
+    "dye",
+    "luminous"
+   ],
+   "fastest": "Sold by Fisher Hai-Luk (Cetus) — 100 Ostron Standing, Neutral rank.",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Throw it into the water to make every fish in the area glow, so they are easy to spot, above all at night. Sold by Fisher Hai-Luk in Cetus.",
+   "image": "Luminous Dye",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Sold by Fisher Hai-Luk (Cetus) — 100 Ostron Standing, Neutral rank.",
+    "why": "Throw it into the water to make every fish in the area glow, so they are easy to spot, above all at night. Sold by Fisher Hai-Luk in Cetus."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "pharoma",
+   "name": "Pharoma",
+   "category": "Fishing",
+   "aliases": [
+    "pharoma"
+   ],
+   "fastest": "Sold by Fisher Hai-Luk (Cetus) — 100 Ostron Standing, Trusted rank.",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Throw it into the water to calm nearby fish so they do not scatter when a spear misses. Sold by Fisher Hai-Luk in Cetus.",
+   "image": "Pharoma",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Sold by Fisher Hai-Luk (Cetus) — 100 Ostron Standing, Trusted rank.",
+    "why": "Throw it into the water to calm nearby fish so they do not scatter when a spear misses. Sold by Fisher Hai-Luk in Cetus."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "broad-spectrum-bait",
+   "name": "Broad-Spectrum Bait",
+   "category": "Fishing",
+   "aliases": [
+    "broad spectrum",
+    "broadspectrum",
+    "bait"
+   ],
+   "fastest": "Sold by The Business (Fortuna) — 50 Solaris United Standing, Neutral rank.",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Raises spawn rates for the common servofish Sapcaddy, Tink, Brickie, Echowinder and Scrubber in the Orb Vallis. Servofish spawn without bait; bait concentrates the species you want at a hotspot.",
+   "image": "Broad-Spectrum Bait",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Sold by The Business (Fortuna) — 50 Solaris United Standing, Neutral rank.",
+    "why": "Raises spawn rates for the common servofish Sapcaddy, Tink, Brickie, Echowinder and Scrubber in the Orb Vallis. Servofish spawn without bait; bait concentrates the species you want at a hotspot."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "narrow-spectrum-bait",
+   "name": "Narrow-Spectrum Bait",
+   "category": "Fishing",
+   "aliases": [
+    "narrow spectrum",
+    "narrowspectrum",
+    "bait"
+   ],
+   "fastest": "Sold by The Business (Fortuna) — 100 Solaris United Standing, Outworlder rank.",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Raises spawn rates for Eye-Eye in warm weather and Recaster at cold pond hotspots in the Orb Vallis.",
+   "image": "Narrow-Spectrum Bait",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Sold by The Business (Fortuna) — 100 Solaris United Standing, Outworlder rank.",
+    "why": "Raises spawn rates for Eye-Eye in warm weather and Recaster at cold pond hotspots in the Orb Vallis."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "kriller-bait",
+   "name": "Kriller Bait",
+   "category": "Fishing",
+   "aliases": [
+    "kriller bait",
+    "bait"
+   ],
+   "fastest": "Sold by The Business (Fortuna) — 100 Solaris United Standing, Outworlder rank.",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Raises the Kriller spawn rate in the Coolant Reservoir lake during warm weather.",
+   "image": "Kriller Bait",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Sold by The Business (Fortuna) — 100 Solaris United Standing, Outworlder rank.",
+    "why": "Raises the Kriller spawn rate in the Coolant Reservoir lake during warm weather."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "mirewinder-bait",
+   "name": "Mirewinder Bait",
+   "category": "Fishing",
+   "aliases": [
+    "mirewinder bait",
+    "bait"
+   ],
+   "fastest": "Sold by The Business (Fortuna) — 200 Solaris United Standing, Rapscallion rank.",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Raises the Mirewinder spawn rate in Orb Vallis cave pools, in any weather.",
+   "image": "Mirewinder Bait",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Sold by The Business (Fortuna) — 200 Solaris United Standing, Rapscallion rank.",
+    "why": "Raises the Mirewinder spawn rate in Orb Vallis cave pools, in any weather."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "longwinder-bait",
+   "name": "Longwinder Bait",
+   "category": "Fishing",
+   "aliases": [
+    "longwinder bait",
+    "bait"
+   ],
+   "fastest": "Sold by The Business (Fortuna) — 200 Solaris United Standing, Rapscallion rank.",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Raises the rare Longwinder spawn rate at hotspots in the Coolant Reservoir lake during warm weather.",
+   "image": "Longwinder Bait",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Sold by The Business (Fortuna) — 200 Solaris United Standing, Rapscallion rank.",
+    "why": "Raises the rare Longwinder spawn rate at hotspots in the Coolant Reservoir lake during warm weather."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "tromyzon-bait",
+   "name": "Tromyzon Bait",
+   "category": "Fishing",
+   "aliases": [
+    "tromyzon bait",
+    "bait"
+   ],
+   "fastest": "Sold by The Business (Fortuna) — 300 Solaris United Standing, Doer rank.",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Raises the rare Tromyzon spawn rate at pond hotspots during cold weather.",
+   "image": "Tromyzon Bait",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Sold by The Business (Fortuna) — 300 Solaris United Standing, Doer rank.",
+    "why": "Raises the rare Tromyzon spawn rate at pond hotspots during cold weather."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "charamote-bait",
+   "name": "Charamote Bait",
+   "category": "Fishing",
+   "aliases": [
+    "charamote bait",
+    "bait"
+   ],
+   "fastest": "Sold by The Business (Fortuna) — 300 Solaris United Standing, Doer rank.",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Raises the rare Charamote spawn rate at cave hotspots in the Orb Vallis, in any weather.",
+   "image": "Charamote Bait",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Sold by The Business (Fortuna) — 300 Solaris United Standing, Doer rank.",
+    "why": "Raises the rare Charamote spawn rate at cave hotspots in the Orb Vallis, in any weather."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "synathid-bait",
+   "name": "Synathid Bait",
+   "category": "Fishing",
+   "aliases": [
+    "synathid bait",
+    "bait"
+   ],
+   "fastest": "Sold by The Business (Fortuna) — 400 Solaris United Standing, Cove rank.",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Raises the legendary Synathid spawn rate at cave hotspots in the Orb Vallis, in any weather.",
+   "image": "Synathid Bait",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Sold by The Business (Fortuna) — 400 Solaris United Standing, Cove rank.",
+    "why": "Raises the legendary Synathid spawn rate at cave hotspots in the Orb Vallis, in any weather."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "fass-residue",
+   "name": "Fass Residue",
+   "category": "Fishing",
+   "aliases": [
+    "fass residue",
+    "bait"
+   ],
+   "fastest": "Collected free from the ground on the Cambion Drift, where the wyrm Fass fell — it appears while Vome is active.",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Thrown into Drift water like a bait. Attracts Ostimyr at surface hotspots during Fass, and raises spawn rates for Glutinox and Vitreospina.",
+   "image": "Fass Residue",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Collected free from the ground on the Cambion Drift, where the wyrm Fass fell — it appears while Vome is active.",
+    "why": "Thrown into Drift water like a bait. Attracts Ostimyr at surface hotspots during Fass, and raises spawn rates for Glutinox and Vitreospina."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "vome-residue",
+   "name": "Vome Residue",
+   "category": "Fishing",
+   "aliases": [
+    "vome residue",
+    "bait"
+   ],
+   "fastest": "Collected free from the ground on the Cambion Drift, where the wyrm Vome fell — it appears while Fass is active.",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Thrown into Drift water like a bait. Attracts Duroid and Chondricord at cave hotspots in either cycle.",
+   "image": "Vome Residue",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Collected free from the ground on the Cambion Drift, where the wyrm Vome fell — it appears while Fass is active.",
+    "why": "Thrown into Drift water like a bait. Attracts Duroid and Chondricord at cave hotspots in either cycle."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "processed-fass-residue",
+   "name": "Processed Fass Residue",
+   "category": "Fishing",
+   "aliases": [
+    "processed fass",
+    "bait"
+   ],
+   "fastest": "Sold by Daughter in the Necralisk — 300 Entrati Standing, Associate rank.",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Refined bait for the Drift's rare surface fish: Aquapulmo during Vome and Flagellocanth in either cycle. Throw it into a surface hotspot.",
+   "image": "Processed Fass Residue",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Sold by Daughter in the Necralisk — 300 Entrati Standing, Associate rank.",
+    "why": "Refined bait for the Drift's rare surface fish: Aquapulmo during Vome and Flagellocanth in either cycle. Throw it into a surface hotspot."
+   },
+   "alternatives": []
+  },
+  {
+   "id": "processed-vome-residue",
+   "name": "Processed Vome Residue",
+   "category": "Fishing",
+   "aliases": [
+    "processed vome",
+    "bait"
+   ],
+   "fastest": "Sold by Daughter in the Necralisk — 400 Entrati Standing, Friend rank.",
+   "steelPath": "",
+   "loot": [],
+   "tips": "Refined bait for the legendary Myxostomata. Throw it into a cave hotspot during the Vome cycle (cave pools can also hold it during Fass).",
+   "image": "Processed Vome Residue",
+   "best": {
+    "rank": 1,
+    "label": "#1 Most Efficient",
+    "method": "Sold by Daughter in the Necralisk — 400 Entrati Standing, Friend rank.",
+    "why": "Refined bait for the legendary Myxostomata. Throw it into a cave hotspot during the Vome cycle (cave pools can also hold it during Fass)."
    },
    "alternatives": []
   }
