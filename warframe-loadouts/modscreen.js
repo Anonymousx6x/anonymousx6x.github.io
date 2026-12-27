@@ -18,7 +18,7 @@
     game: null, builds: null, mods: {}, items: {}, pools: {},
     cfg: null, innate: null, item: null, selected: "s0", panel: "mods", search: "", polFilter: "", showAll: false,
     loadedBuild: null, ready: false, arcaneNote: "", loadout: { warframe: null, primary: null, secondary: null, melee: null }, quietSave: false,
-    notOwned: {}, notOwnedNames: {}, altPick: {}, preVariant: null, swapOffers: {}, sheet: null,
+    notOwned: {}, notOwnedNames: {}, altPick: {}, preVariant: null, swapOffers: {}, sheet: null, swapNote: "",
     itemNotOwned: {}, itemNotOwnedNames: {}, itemOffers: [], wstats: {}, wabilities: []
   };
   const $ = (id) => document.getElementById(id);
@@ -552,16 +552,28 @@
     return `<ul class="shard-totals" aria-label="Shard bonus totals">${lines.map((l) => `<li>${esc(l.text)}</li>`).join("")}</ul>`;
   }
   /* ---------- mod alternatives (phase 6) ---------- */
-  function markedKeys() {
-    return Object.keys(S.notOwned).filter((key) => {
-      if (!S.notOwned[key]) return false;
-      const e = entry(key);
-      return e && e.mod;
-    });
-  }
   function partOf(ev, key) {
     return key === "top" ? ev.top : key === "exilus" ? ev.exilus : ev.slots[Number(key.slice(1))];
   }
+  /* ---------- Offer eligibility: ONE gate (M-01) ----------
+     Every alternative this editor offers, a mod swap in the sheet or
+     an item substitute, passes through offerEligible(). The not-owned
+     registries are keyed by name because ownership is a fact about
+     the item in the user's inventory, not about a slot: a name marked
+     not owned stays excluded on every path until the user reverses
+     the mark, and reversing it deletes the registry entry outright,
+     so eligibility comes back in full (M-02). No other code filters
+     candidates on its own. */
+  function offerEligible(name, kind) {
+    return kind === "item" ? !S.itemNotOwnedNames[name] : !S.notOwnedNames[name];
+  }
+  function eligibleAlternatives(key, limit) {
+    const A = window.WFAlts;
+    if (!A) return [];
+    return A.rankAlternatives(E, S.game, S.item, S.cfg, key, S.mods, limit || 14)
+      .filter((c) => offerEligible(c.name));
+  }
+
   /* ---------- In-place not-owned replacement ----------
      When a mod is marked not owned, rank the substitutes with the same
      alternatives engine the variant panel uses. Mods the user has marked
@@ -624,6 +636,28 @@
     const tail = part.rel === "match" ? "its symbol matches this slot, so the cost is halved" : slotPol ? "its symbol does not match this slot" : "this slot has no symbol, so it pays full cost";
     return (g.parsed ? cand.name + " gives " + g.text + ". It costs " : cand.name + ": " + g.text + (/[.!?]$/.test(g.text) ? " " : ". ") + "It costs ") + part.drain + " capacity in this slot" + rankNote + ", and " + tail + ".";
   }
+  // The plain loss and gain of a swap (M-04), stated only where the
+  // data supports it: both the marked mod and the candidate must have
+  // a parsed headline stat. Where either side is prose the engine
+  // cannot parse, this returns "" and the offer keeps the honest
+  // "closest swap" framing instead of implying the swap preserves
+  // performance.
+  function deltaLine(key, cand) {
+    const A = window.WFAlts;
+    if (!A) return "";
+    const e = entry(key);
+    const marked = e && S.mods[e.mod];
+    const cm = S.mods[cand.name];
+    if (!marked || !cm) return "";
+    const a = A.primaryOf(marked), b = A.primaryOf(cm);
+    if (!a.stat || !b.stat) return "";
+    const fmt = (p) => (p.value > 0 ? "+" : "") + p.value + (p.unit || "") + " " + p.stat;
+    if (a.stat === b.stat) {
+      if (a.value === b.value) return "Same headline effect as " + marked.n + ": " + fmt(b) + ".";
+      return "Against " + marked.n + " (" + fmt(a) + "), this gives " + fmt(b) + ".";
+    }
+    return "You give up " + marked.n + "'s " + fmt(a) + " and gain " + fmt(b) + ".";
+  }
   function retuneFit(key, name) {
     const A = window.WFAlts;
     if (!A || !A.retune) return null;
@@ -672,19 +706,43 @@
     });
     return found.sort((a, b) => a.at - b.at).map((f) => f.stat);
   }
-  // A mod works against the build when its headline effect penalizes
-  // the holder: a parsed negative main stat, or prose that leads with
-  // what the user loses (Power Donation: "You lose 30% Ability
-  // Strength", its benefit going to squadmates). Such a mod may be
-  // listed as an option with its tradeoff stated; it is never the
-  // recommended pick.
+  // A mod works against the build when ANY of its effect lines
+  // penalizes the holder (M-03), not just its headline stat:
+  //   - a parsed stat line with a negative value, on any line
+  //     (every corrupted mod carries one: Blind Rage's second line is
+  //     "-55% Ability Efficiency"), except a negative Weapon Recoil
+  //     line, which is a benefit (less recoil);
+  //   - a parsed stat line that raises Weapon Recoil (more recoil is
+  //     a penalty stated as a positive number);
+  //   - prose the stat parser cannot read, on any line: the holder
+  //     losing something ("You lose 10 Health on kill", "..., but lose
+  //     90 Shields per hit"), suffering damage, a stated penalty, a
+  //     cost-of clause, or a percentage reduction of one of the
+  //     holder's own stats. Enemy-directed lines are benefits, never
+  //     penalties, and are skipped first.
+  // Such a mod may be listed as an option with its tradeoff stated;
+  // it is never the recommended pick. When no candidate's impact can
+  // be established as clean, no recommendation is offered at all, and
+  // the offer's language stays at "closest swap" everywhere.
   function worksAgainst(name) {
     const A = window.WFAlts;
     const m = S.mods[name];
     if (!m) return false;
-    const p = A ? A.primaryOf(m) : null;
-    if (p && p.value < 0) return true;
-    return /^you lose\b/i.test(String(m.d || "").split("\n")[0].trim());
+    if (A) {
+      const lines = A.statLines(m);
+      if (lines.some((l) => l.value < 0 && !/^weapon recoil\b/i.test(l.stat))) return true;
+      if (lines.some((l) => l.value > 0 && /^weapon recoil\b/i.test(l.stat))) return true;
+    }
+    return String(m.d || "").split("\n").some((raw) => {
+      const t = raw.trim();
+      if (!t || /enem/i.test(t)) return false;
+      return /^you lose\b/i.test(t)
+        || /\bbut (you )?lose\s+\d/i.test(t)
+        || /\bsuffer\s+\d/i.test(t)
+        || /\bpenalt/i.test(t)
+        || /at the cost of/i.test(t)
+        || /\d+(?:\.\d+)?%\s+reduced\s+(range|duration|strength|efficiency|speed)\b/i.test(t);
+    });
   }
   // How close a candidate's effect sits to the marked mod's effect on
   // this build: 0 = it gives a stat the marked mod gives, 1 = it gives
@@ -700,7 +758,7 @@
     if (!A) return [];
     const e = entry(key);
     if (!e || !e.mod) return [];
-    const raw = A.rankAlternatives(E, S.game, S.item, S.cfg, key, S.mods, 14);
+    const raw = eligibleAlternatives(key, 14);
     const markedStats = statsInText(S.mods[e.mod]);
     const buildStats = new Set();
     const collect = (en, k) => { if (en && en.mod && k !== key) statsInText(S.mods[en.mod]).forEach((s) => buildStats.add(s)); };
@@ -708,7 +766,6 @@
     (S.cfg.slots || []).forEach((s, i) => collect(s, "s" + i));
     const all = [];
     raw.forEach((c) => {
-      if (S.notOwnedNames[c.name]) return;
       const fit = fitFor(key, c.name);
       if (fit) { all.push({ ...c, fit }); return; }
       const rt = retuneFit(key, c.name);
@@ -739,33 +796,74 @@
         <p class="swap-why">No swap to offer for this slot right now. The published build stays as it is. Free up capacity somewhere, add Forma, or pick from the full list below.</p></div>`;
     }
     const best = cands[0];
-    const alts = cands.slice(1).map((c) => `<li><button type="button" class="pick" data-act="swap-pick" data-swap="${esc(c.name)}">
+    const bestDelta = deltaLine(key, best);
+    const alts = cands.slice(1).map((c) => { const d = deltaLine(key, c); return `<li><button type="button" class="pick" data-act="swap-pick" data-swap="${esc(c.name)}">
         <span class="pk-top">${glyph(c.pol)}<span class="pk-name">${esc(c.name)}</span><span class="pk-cost">${esc(costText(key, c))}</span></span>
-        <span class="pk-desc muted">${c.against ? "Tradeoff: " : ""}${esc(descText(S.mods[c.name]))}</span>${c.retuned ? `
-        <span class="pk-note muted">Taking it adjusts the Forma plan so the build still fits.</span>` : ""}</button></li>`).join("");
+        <span class="pk-desc muted">${c.against ? "Tradeoff: " : ""}${esc(descText(S.mods[c.name]))}</span>${d ? `
+        <span class="pk-desc muted">${esc(d)}</span>` : ""}${c.retuned ? `
+        <span class="pk-note muted">Taking it adjusts the Forma plan so the build still fits.</span>` : ""}</button></li>`; }).join("");
     return `<div class="swap-offer" role="group" aria-label="Replacement for ${esc(e.mod)}">
       <h4>You do not have ${esc(e.mod)}. The published build stays as it is, and swapping is your choice. Closest swap for this slot:</h4>
       <p class="swap-best"><span class="swap-best-name">${esc(best.name)}</span> ${glyph(best.pol)}</p>
       <p class="swap-why">${esc(whyLine(key, best))}</p>
+      ${bestDelta ? `<p class="swap-why">${esc(bestDelta)}</p>` : ""}
       ${best.retuned ? `<p class="swap-why">Taking it adjusts the Forma plan so the build still fits.</p>` : ""}
       <button type="button" class="act primary" data-act="swap-best">Use ${esc(best.name)} instead</button>
       ${alts ? `<p class="muted small swap-alt-head">Other options:</p><ul class="modpick">${alts}</ul>` : ""}
     </div>`;
   }
-  function swapIn(key, cand) {
+  // Applying a swap revalidates it at the moment of the tap (M-05).
+  // The offer was rendered against an earlier build state, so nothing
+  // from render time is trusted here: ownership is re-checked through
+  // the one eligibility gate, slot legality through the alternatives
+  // engine, capacity by re-running the fit (and the Forma retune)
+  // against the build as it stands now, and the resulting config is
+  // validated whole (duplicates, incompatibilities, item rules). If
+  // anything no longer holds, the swap is refused and the sheet stays
+  // open on a freshly rendered offer.
+  function swapIn(key, candName) {
     const e = entry(key);
-    if (!e || !cand) return;
-    const m = S.mods[cand.name];
-    if (!m) return;
-    if (cand.fit && cand.fit.rtCfg) {
-      S.cfg = cand.fit.rtCfg; // the retuned build: swap plus its Forma plan
-    } else {
-      e.mod = cand.name;
-      e.rank = cand.fit && cand.fit.rank != null && cand.fit.rank < m.r ? cand.fit.rank : null;
+    if (!e || !e.mod || !candName) return false;
+    const m = S.mods[candName];
+    if (!m) return false;
+    if (!offerEligible(candName)) return false;
+    const A = window.WFAlts;
+    if (A && !A.slotLegal(m, key, S.cfg.kind)) return false;
+    // The ranker's other hard rule, re-checked against the build as
+    // it stands now: the candidate must not already be seated in
+    // another slot.
+    const seatedElsewhere = ["top", "exilus"].concat((S.cfg.slots || []).map((_, i) => "s" + i))
+      .some((k) => { if (k === key) return false; const en = entry(k); return en && en.mod === candName; });
+    if (seatedElsewhere) return false;
+    let fit = fitFor(key, candName);
+    let rtCfg = null;
+    if (!fit) {
+      const rt = retuneFit(key, candName);
+      if (rt) { fit = rt; rtCfg = rt.rtCfg; }
     }
+    if (!fit) return false;
+    let next;
+    if (rtCfg) {
+      next = rtCfg; // the retuned build: swap plus its Forma plan
+    } else {
+      next = JSON.parse(JSON.stringify(S.cfg));
+      const ce = key === "top" ? next.top : key === "exilus" ? next.exilus : next.slots[Number(key.slice(1))];
+      if (!ce) return false;
+      ce.mod = candName;
+      ce.rank = fit.rank < m.r ? fit.rank : null;
+    }
+    // The swap must not make the build less legal than it already
+    // was: a problem the loaded build already carries is not the
+    // swap's to answer for, but any NEW problem refuses it.
+    const before = E.validate(S.cfg, S.item, S.mods);
+    const after = E.validate(next, S.item, S.mods);
+    if (after.some((p) => before.indexOf(p) < 0)) return false;
+    S.cfg = next;
     delete S.notOwned[key]; delete S.altPick[key];
+    S.swapNote = "";
     if (S.loadedBuild) S.loadedBuild = { ...S.loadedBuild, title: S.loadedBuild.title.replace(/ \(edited\)$/, "") + " (edited)" };
     save();
+    return true;
   }
 
   /* ---------- One sheet per mod ----------
@@ -792,6 +890,7 @@
     if (S.notOwned[key]) {
       return `<div class="msheet-back" data-act="sheet-close"><div class="msheet" role="dialog" aria-modal="true" aria-label="Swaps for ${esc(m.n)}">
         ${head}
+        ${S.swapNote ? `<p class="warn-list" role="status">${esc(S.swapNote)}</p>` : ""}
         ${swapOfferHtml(key)}
         <div class="msheet-acts"><button type="button" class="act sm" data-act="notown">I do have ${esc(m.n)} after all</button></div>
       </div></div>`;
@@ -872,7 +971,7 @@
     const role = itemRole(kind, name);
     const scored = [];
     (S.game.items || []).forEach((it) => {
-      if (it.k !== kind || it.n === name || S.itemNotOwnedNames[it.n]) return;
+      if (it.k !== kind || it.n === name || !offerEligible(it.n, "item")) return;
       const st = S.wstats[it.n];
       if (role.type === "statstick") {
         if (!st) return;
@@ -917,7 +1016,7 @@
         <span class="pk-top"><span class="pk-name">${esc(c.name)}</span></span>
         <span class="pk-desc muted">${esc(c.short)}</span></button></li>`).join("");
     return `<div class="swap-offer item-offer" role="group" aria-label="Substitute for ${esc(name)}">
-      <h4>You do not have ${esc(name)}. Best substitute for this slot:</h4>
+      <h4>You do not have ${esc(name)}. Closest substitute for this slot:</h4>
       <p class="swap-best"><span class="swap-best-name">${esc(best.name)}</span></p>
       <p class="swap-why">${esc(best.why)}</p>
       <button type="button" class="act primary" data-act="item-swap-best">Use ${esc(best.name)} instead</button>
@@ -927,6 +1026,9 @@
   function itemSwapIn(name) {
     const kind = S.cfg.kind;
     if (!name || !S.items[kind + ":" + name]) return;
+    // Revalidate at apply time (M-05): an item marked not owned since
+    // its offer rendered is never swapped in.
+    if (!offerEligible(name, "item")) return;
     if (setItem(kind, name, true)) {
       delete S.itemNotOwned[kind];
       save();
@@ -1128,8 +1230,12 @@
   /* ---------- events ---------- */
   function placeMod(key, name) {
     const e = entry(key); if (!e) return;
+    const markedName = S.notOwned[key] ? e.mod : "";
     e.mod = name; e.rank = null;
     if (S.notOwned[key]) { delete S.notOwned[key]; delete S.altPick[key]; }
+    // Seating a marked mod by hand from the full list is the user
+    // saying they have it after all: reverse the mark in full (M-02).
+    if (markedName && markedName === name) delete S.notOwnedNames[name];
     save();
   }
   function onClick(ev) {
@@ -1142,6 +1248,7 @@
       // slot (or an arcane/shard slot) keeps the pick-from-the-list flow.
       const se = entry(S.selected);
       S.sheet = se && se.mod ? S.selected : null;
+      S.swapNote = "";
       renderModScreen(); return;
     }
     const pt = t.closest("[data-ptab]"); if (pt) { S.panel = pt.dataset.ptab; renderModScreen(); return; }
@@ -1186,21 +1293,6 @@
       }
       return;
     }
-    const ap = t.closest("[data-altpick]");
-    if (ap && ap.closest("#mods-root")) {
-      const [key, name] = ap.dataset.altpick.split("|");
-      S.altPick[key] = name;
-      save(); renderModScreen(); return;
-    }
-    const an = t.closest("[data-altnext]");
-    if (an && an.closest("#mods-root")) {
-      const key = an.dataset.altnext;
-      let list = window.WFAlts ? window.WFAlts.rankAlternatives(E, S.game, S.item, S.cfg, key, S.mods, 6) : [];
-      list = list.filter((c) => !S.notOwnedNames[c.name]);
-      const i = list.findIndex((c) => c.name === S.altPick[key]);
-      if (list.length) S.altPick[key] = list[(i + 1) % list.length].name;
-      save(); renderModScreen(); return;
-    }
     const act = t.closest("[data-act]");
     if (act && act.closest("#mods-root")) {
       const a = act.dataset.act; const e = entry(S.selected);
@@ -1209,33 +1301,25 @@
       if (a === "apply") applyPlan();
       if (a === "reset") resetForma();
       if (a === "notown" && e && e.mod) {
-        if (S.notOwned[S.selected]) { delete S.notOwned[S.selected]; delete S.altPick[S.selected]; }
+        if (S.notOwned[S.selected]) {
+          // Reversing a mark deletes the registry entry outright, so
+          // the mod is eligible on every path again (M-02).
+          delete S.notOwned[S.selected]; delete S.altPick[S.selected]; delete S.notOwnedNames[e.mod];
+        }
         else { S.notOwned[S.selected] = true; S.notOwnedNames[e.mod] = true; }
         save();
       }
-      if (a === "swap-best" && S.swapOffers && S.swapOffers[S.selected] && S.swapOffers[S.selected].length) swapIn(S.selected, S.swapOffers[S.selected][0]);
-      if (a === "swap-pick") { const c = ((S.swapOffers || {})[S.selected] || []).find((x) => x.name === act.dataset.swap); if (c) swapIn(S.selected, c); }
-      if (a === "swap-best" || a === "swap-pick") S.sheet = null; // taking a swap returns to the board
+      if (a === "swap-best" && S.swapOffers && S.swapOffers[S.selected] && S.swapOffers[S.selected].length) {
+        // swapIn revalidates against the build as it stands now (M-05);
+        // on a refusal the sheet stays open on the refreshed offer.
+        if (swapIn(S.selected, S.swapOffers[S.selected][0].name)) S.sheet = null;
+        else S.swapNote = "That swap no longer fits this build, so the offer below has been refreshed.";
+      }
+      if (a === "swap-pick") { const c = ((S.swapOffers || {})[S.selected] || []).find((x) => x.name === act.dataset.swap); if (c) { if (swapIn(S.selected, c.name)) S.sheet = null; else S.swapNote = "That swap no longer fits this build, so the offer below has been refreshed."; } }
       if (a === "goto-builds") { S.panel = "builds"; setTimeout(() => { const el = document.querySelector("#mods-root .ars-side"); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 0); }
       if (a === "item-notown" && S.cfg.kind !== "warframe") { S.itemNotOwned[S.cfg.kind] = S.cfg.item; S.itemNotOwnedNames[S.cfg.item] = true; save(); }
       if (a === "item-swap-best" && S.itemOffers && S.itemOffers.length) itemSwapIn(S.itemOffers[0].name);
       if (a === "item-swap-pick" && act.dataset.item) itemSwapIn(act.dataset.item);
-      if (a === "alt-top") {
-        markedKeys().forEach((key) => {
-          const list = window.WFAlts ? window.WFAlts.rankAlternatives(E, S.game, S.item, S.cfg, key, S.mods, 6) : [];
-          if (list.length) S.altPick[key] = list[0].name;
-        });
-        save();
-      }
-      if (a === "alt-open" && S.variantInfo && S.variantInfo.retune && S.variantInfo.retune.fits) {
-        S.preVariant = { cfg: JSON.parse(JSON.stringify(S.cfg)), build: S.loadedBuild && S.loadedBuild.id, notOwned: { ...S.notOwned }, altPick: { ...S.altPick } };
-        S.cfg = S.variantInfo.retune.cfg;
-        S.loadedBuild = null;
-        S.notOwned = {}; S.altPick = {};
-        S.selected = "s0";
-        stashCurrent();
-        save();
-      }
       if (a === "alt-restore" && S.preVariant) {
         S.cfg = S.preVariant.cfg;
         S.notOwned = S.preVariant.notOwned || {};
