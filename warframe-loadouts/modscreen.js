@@ -635,6 +635,7 @@
     };
     const slotPlans = Object.keys(planByKey).filter((k) => /^s\d+$/.test(k)).sort().map((k) => planByKey[k]).filter((p) => p.mod);
     const mods = b.mods.map((m, i) => {
+      if (!m) return `<li>${i + 1}. <span class="muted">Empty</span></li>`;
       let p = slotPlans[i];
       if (!p || p.mod !== m) p = slotPlans.find((q) => q.mod === m) || null;
       return `<li>${i + 1}. <button type="button" class="mod-chip" data-mod-detail="${esc(m)}" data-mod-kind="mod">${esc(m)}</button>${rankSuffix(p)} <button type="button" class="farm-pill" data-farm-item="${esc(m)}" data-farm-kind="mod">Where to Farm</button></li>`;

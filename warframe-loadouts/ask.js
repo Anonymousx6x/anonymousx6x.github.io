@@ -44,7 +44,7 @@
             <form id="feedback-form">
               <label for="feedback-input">What is wrong, missing, or worth adding?</label>
               <textarea id="feedback-input" class="search" rows="5" placeholder="Describe the issue or idea. The page you are on is attached automatically." style="width:100%;resize:vertical"></textarea>
-              <p class="muted">Sending opens your email app with your message and the current page filled in, addressed to this site's feedback inbox.</p>
+              <p class="muted">Sending opens your email app with your message and the current page filled in, addressed to this site's feedback inbox. If a screenshot helps, attach it to the email before you send it.</p>
               <p><button type="submit" class="act primary" id="feedback-send">Send feedback by email</button>
               <span class="muted" id="feedback-status" role="status"></span></p>
             </form>
@@ -220,7 +220,7 @@
     if (!message) return;
     const status = $("feedback-status");
     const subject = "Warframe Loadouts feedback";
-    const body = message + "\n\nPage: " + (location.hash || "#home") + "\n" + location.href;
+    const body = message + "\n\n(You can attach screenshots to this email before sending if they help show the issue.)\n\nPage: " + (location.hash || "#home") + "\n" + location.href;
     status.textContent = "Opening your email app…";
     location.href = "mailto:anonymousx6x@muse.ai?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
   }

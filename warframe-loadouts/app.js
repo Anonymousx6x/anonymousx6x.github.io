@@ -718,7 +718,8 @@ function ensureSearchIndex() {
   state.searchIndex = window.WFSearch.buildIndex(state.data, state.events, UI().getIssues ? UI().getIssues() : { items: [] }, {
     farming: window.WFWave2 && window.WFWave2.state ? window.WFWave2.state.farming : null,
     mechanics: window.WFWave2 && window.WFWave2.state ? window.WFWave2.state.mechanics : null,
-    relics: window.WFWave2 && window.WFWave2.state ? window.WFWave2.state.relics : null
+    relics: window.WFWave2 && window.WFWave2.state ? window.WFWave2.state.relics : null,
+    drops: window.WFWave2 && window.WFWave2.state ? window.WFWave2.state.drops : null
   });
   return state.searchIndex;
 }

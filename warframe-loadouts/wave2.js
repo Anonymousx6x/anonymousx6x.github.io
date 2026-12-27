@@ -212,7 +212,17 @@
     if (jump) {
       const go = () => {
         const target = document.getElementById("farm-" + jump);
-        if (!target) return;
+        if (!target) {
+          const dropItems = (state.drops && state.drops.items) || {};
+          const hit = Object.values(dropItems).find((e) => e && e.slug === jump);
+          if (hit) { farmDrawer(hit.name); return; }
+          const stats = (state.drops && state.drops.stats) || {};
+          const modHit = Object.keys(stats.mods || {}).find((n) => slugify(n) === jump || (stats.mods[n] && stats.mods[n].slug === jump));
+          if (modHit) { modDrawer(modHit, "mod"); return; }
+          const arcHit = Object.keys(stats.arcanes || {}).find((n) => slugify(n) === jump || (stats.arcanes[n] && stats.arcanes[n].slug === jump));
+          if (arcHit) { modDrawer(arcHit, "arcane"); return; }
+          return;
+        }
         target.classList.add("farm-card-target");
         const header = document.getElementById("top-bar");
         const offset = (header ? header.getBoundingClientRect().height : 88) + 10;
@@ -326,13 +336,14 @@
       card.dataset.wave2 = "1";
       card.querySelectorAll(".modlist li").forEach((li) => {
         if (li.querySelector("[data-mod-detail]")) return;
-        const raw = li.textContent.replace(/^\d+\.\s*/, "").replace(/\s*Where to Farm\s*$/, "").trim();
+        const raw = li.textContent.replace(/^\d+\.\s*/, "").replace(/\s*Where to Farm\s*/g, " ").replace(/\s+/g, " ").trim();
         const text = raw.replace(/\s*\(rank \d+ of \d+\)\s*$/, "").trim();
-        if (!text) return;
+        if (!text || /^empty$/i.test(text)) return;
         const rank = (raw.match(/\(rank \d+ of \d+\)/) || [""])[0];
         li.innerHTML = `${modChip(text, "mod")} ${rank ? `<span class="muted small">${esc(rank)}</span>` : ""} ${farmButton(text, "mod")}`;
       });
       card.querySelectorAll("dd").forEach((dd) => {
+        if (dd.querySelector("[data-mod-detail], [data-farm-item]")) return;
         const dt = dd.previousElementSibling;
         const label = dt ? dt.textContent : "";
         const value = dd.textContent.trim();
@@ -488,7 +499,12 @@
     });
   }
 
+  function cleanName(name) {
+    return String(name || "").replace(/\s*Where to Farm\s*/gi, " ").replace(/\s+/g, " ").trim();
+  }
+
   function farmDrawer(name) {
+    name = cleanName(name);
     if (/^(Tauforged )?(Crimson|Azure|Amber|Topaz|Violet|Emerald|Coalescent) Archon Shard/.test(name || "")) name = "Archon Shards";
     const farm = lookupFarm(name);
     const drop = lookupDrop(name);
@@ -502,7 +518,9 @@
       <p><a class="act" href="${esc(farmHref(farm.id))}">Open farming card</a></p>` : "";
     const src = sources.length
       ? `<ul class="modlist">${sources.map((s) => `<li><b>${esc(s.place)}</b> — ${esc(s.detail || s.kind || "")}${s.rotation ? " · rotation " + esc(s.rotation) : ""}</li>`).join("")}</ul>`
-      : `<p class="muted">No farmed or vendor source is stored for this name yet. It is earned or built by another path; the Farming tab and Find by Mod cover everything this app can source.</p><p><a class="act" href="#farming">Open Farming</a> <a class="act" href="#find-by-mod">Find builds that use it</a></p>`;
+      : farm
+        ? `<p class="muted">Drop locations and methods are on the farming card above.</p>`
+        : `<p class="muted">No farmed or vendor source is stored for this name yet. It is earned or built by another path; the Farming tab and Find by Mod cover everything this app can source.</p><p><a class="act" href="#farming">Open Farming</a> <a class="act" href="#find-by-mod">Find builds that use it</a></p>`;
     openDrawer(`<h3 id="drawer-title">Where to Farm: ${esc(title)}</h3>
       ${img(title, "wf-thumb wf-thumb-lg")}
       ${farmBlock}
@@ -671,6 +689,7 @@
   }
 
   function modDrawer(name, kind) {
+    name = cleanName(name);
     const stats = ((state.drops && state.drops.stats) || {})[kind === "arcane" ? "arcanes" : "mods"] || {};
     const rec = stats[name] || {};
     const drop = lookupDrop(name);

@@ -167,7 +167,7 @@
     if (entry.step && tokens.some((t) => entry.step.includes(t) || t === "forma" || t === "god" || t === "budget")) {
       best += 8;
     }
-    const groupBoost = { Warframes: 12, Weapons: 12, Companions: 14, Activities: 10, Pages: 10, Events: 8, "Ladder steps": 4, Mods: 0, Arcanes: 2, Helminth: 2, "Known Issues": 3, Farming: 16, Mechanics: 12, "Live Timers": 14, Relics: 12 };
+    const groupBoost = { Warframes: 12, Weapons: 12, Companions: 14, Activities: 10, Pages: 10, Events: 8, "Ladder steps": 4, Mods: 0, Arcanes: 2, Helminth: 2, "Known Issues": 3, Farming: 16, Mechanics: 12, "Live Timers": 14, Relics: 12, Items: 6 };
     if (best) best += groupBoost[entry.group] || 0;
     return best;
   }
@@ -315,6 +315,30 @@
     mods.forEach((name) => add(index, { group: "Mods", title: name, subtitle: "Find builds that use this mod", href: "#find-by-mod?q=" + encodeURIComponent(name), aliases: [name] }));
     arcanes.forEach((name) => add(index, { group: "Arcanes", title: name, subtitle: "Find builds that use this arcane", href: "#find-by-mod?arcane=" + encodeURIComponent(name), aliases: [name, name.replace(/^Arcane /, "")] }));
     helminths.forEach((name) => { if (name) add(index, { group: "Helminth", title: name, subtitle: "Find builds that subsume this ability", href: "#find-by-mod?helminth=" + encodeURIComponent(name), aliases: [name] }); });
+
+    const dropsData = extra.drops || {};
+    Object.values(dropsData.items || {}).forEach((e) => {
+      if (!e || !e.name) return;
+      add(index, {
+        group: "Items",
+        title: e.name,
+        subtitle: e.fastest || "Where to Farm",
+        href: "#farming/" + (e.slug || slugify(e.name)),
+        aliases: [e.name, e.name.replace(/ Blueprint$/, ""), e.kind || ""]
+      });
+    });
+    const indexedMods = new Set([...mods]);
+    Object.keys((dropsData.stats && dropsData.stats.mods) || {}).forEach((name) => {
+      if (indexedMods.has(name)) return;
+      indexedMods.add(name);
+      add(index, { group: "Mods", title: name, subtitle: "Find builds that use this mod", href: "#find-by-mod?q=" + encodeURIComponent(name), aliases: [name] });
+    });
+    const indexedArcanes = new Set([...arcanes]);
+    Object.keys((dropsData.stats && dropsData.stats.arcanes) || {}).forEach((name) => {
+      if (indexedArcanes.has(name)) return;
+      indexedArcanes.add(name);
+      add(index, { group: "Arcanes", title: name, subtitle: "Find builds that use this arcane", href: "#find-by-mod?arcane=" + encodeURIComponent(name), aliases: [name, name.replace(/^Arcane /, "")] });
+    });
 
     (data.activities || []).forEach((a) => {
       add(index, { group: "Activities", title: a.name, subtitle: a.group || "Activity", href: "#activities/" + a.id, aliases: [a.name, a.group, a.summary] });
