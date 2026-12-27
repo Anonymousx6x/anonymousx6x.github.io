@@ -201,8 +201,11 @@
     const pills = [`<button type="button" class="chip" data-farm-cat="" aria-pressed="${cat ? "false" : "true"}">All</button>`]
       .concat((data.categories || []).map((c) => `<button type="button" class="chip" data-farm-cat="${esc(c)}" aria-pressed="${cat === c ? "true" : "false"}">${esc(c)}</button>`))
       .join("");
+    const presentLetters = new Set(shown.map((r) => r.name.charAt(0).toUpperCase()));
     const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map((ch) =>
-      `<button type="button" class="az-btn" data-az="${ch}" data-az-list="farming">${ch}</button>`).join("");
+      presentLetters.has(ch)
+        ? `<button type="button" class="az-btn" data-az="${ch}" data-az-list="farming">${ch}</button>`
+        : `<button type="button" class="az-btn" data-az="${ch}" data-az-list="farming" disabled aria-disabled="true">${ch}</button>`).join("");
     const letterCounts = {};
     const cardsFor = (list) => {
       let last = "";
@@ -385,7 +388,7 @@
         } else if (/^Arcane/i.test(label)) {
           dd.innerHTML = value.split(/\s*,\s*/).map((n) => `${modChip(n, "arcane")} ${farmButton(n, "arcane")}`).join(" ");
         } else if (/^Helminth$/i.test(label)) {
-          const donor = value.split(/\s+over\s+/i)[0].replace(/\.$/, "").trim();
+          const donor = helminthName(value);
           dd.innerHTML = `${esc(value)} ${farmButton(donor, "helminth")}`;
         }
       });
@@ -446,7 +449,12 @@
     "Well of Life": "Trinity", "Wrathful Advance": "Kullervo", "Wyrd Scythes": "Dagath", "Xata's Whisper": "Xaku"
   };
 
+  function helminthName(value) {
+    return String(value || "").split(/\s+(?:over|in place of)\s+/i)[0].replace(/\.$/, "").trim();
+  }
+
   function helminthDrawer(ability) {
+    ability = helminthName(ability);
     const donor = HELMINTH_DONORS[ability];
     if (!donor) { farmDrawer(ability); return; }
     openDrawer(`<h3 id="drawer-title">${esc(ability)} (Helminth)</h3>
@@ -566,6 +574,16 @@
     return "";
   }
 
+  function statKindFor(name) {
+    const stats = (state.drops && state.drops.stats) || {};
+    if ((stats.mods || {})[name]) return "mod";
+    if ((stats.arcanes || {})[name]) return "arcane";
+    const lk = String(name || "").toLowerCase();
+    if (Object.keys(stats.mods || {}).some((k) => k.toLowerCase() === lk)) return "mod";
+    if (Object.keys(stats.arcanes || {}).some((k) => k.toLowerCase() === lk)) return "arcane";
+    return null;
+  }
+
   function farmDrawer(name) {
     name = cleanName(name);
     if (/^(Tauforged )?(Crimson|Azure|Amber|Topaz|Violet|Emerald|Coalescent) Archon Shard/.test(name || "")) name = "Archon Shard";
@@ -592,7 +610,7 @@
       ${farmBlock}
       <p class="muted">Fastest path: ${esc((drop && drop.fastest) || (farm && ((farm.best && farm.best.method) || farm.fastest)) || "See sources")}</p>
       ${src}
-      ${drop && drop.href ? (String(drop.href).startsWith("http") ? `<p><a class="act" href="${esc(drop.href)}" target="_blank" rel="noopener">Open the wiki page</a></p>` : `<p><a class="act" href="${esc(drop.href)}">Open in this app</a></p>`) : ""}`);
+      ${drop && drop.href ? (String(drop.href).startsWith("http") ? `<p><a class="act" href="${esc(drop.href)}" target="_blank" rel="noopener">Open the wiki page</a></p>` : (String(drop.href).startsWith("#find-by-mod") && statKindFor(drop.name) ? `<p><button type="button" class="act" data-mod-detail="${esc(drop.name)}" data-mod-kind="${esc(statKindFor(drop.name))}">Open in this app</button></p>` : `<p><a class="act" href="${esc(drop.href)}">Open in this app</a></p>`)) : ""}`);
   }
 
   function relicRec(name) {
@@ -780,7 +798,7 @@
         <dt>Max rank</dt><dd>${esc(maxRank)}</dd>
         <dt>${Number(base) < 0 ? "Max capacity bonus" : "Max drain"}</dt><dd>${esc(capacityLine(base, maxRank))}</dd>
         <dt>Capacity math</dt><dd>${Number(base) < 0 ? "Aura and stance mods grant capacity. Matching polarity doubles the bonus. Opposite polarity keeps 80% of the bonus." : "Matching polarity halves drain, rounded up. A mismatched polarity raises drain by 25%, rounded to the nearest whole number with halves up. Drain at rank R is base + R."}</dd>` : ""}
-        <dt>Rarity</dt><dd>${esc(rec.rarity || "n/a")}</dd>
+        ${rec.rarity ? `<dt>Rarity</dt><dd>${esc(rec.rarity)}</dd>` : ""}
       </dl>` : `<p class="muted">No stat data stored for this ${kind === "arcane" ? "arcane" : "mod"} yet.</p>`}
       <p>${esc(rec.description || "")}</p>
       ${ranks ? `<p class="muted">Rank-by-rank stats</p><ul class="modlist">${ranks}</ul>` : ""}
@@ -962,8 +980,51 @@
     });
   }
 
+  function itemBySlug(slug) {
+    const items = (state.drops && state.drops.items) || [];
+    const arr = Array.isArray(items) ? items : Object.values(items);
+    return arr.find((it) => it && it.name && (it.slug === slug || slugify(it.name) === slug)) || null;
+  }
+
+  function frameAbilitiesHtml(name) {
+    const abs = ((state.drops && state.drops.stats && state.drops.stats.abilities) || [])
+      .filter((a) => a && a.frame === name);
+    if (!abs.length) return "";
+    return `<h3 class="section-title">Abilities</h3>
+      <ul class="modlist">${abs.map((a) => `<li><b>${esc(a.name)}</b>${a.description ? " — " + esc(a.description) : ""}</li>`).join("")}</ul>`;
+  }
+
+  /* Body of a standalone item page for an item that has app data but no
+     Forma ladder yet: type line, stat block, abilities (frames), and the
+     full where-to-farm record. Used by the weapon/warframe/companion
+     routes so a drops href never lands on a "not found" page. */
+  function itemInfoHtml(name) {
+    const drop = lookupDrop(dropKeyFor(name));
+    const farm = lookupFarm(name);
+    const title = (drop && drop.name) || (farm && farm.name) || name;
+    const stats = (state.drops && state.drops.stats) || {};
+    const typeLine = ((stats.weapons || {})[title] && (stats.weapons || {})[title].type)
+      || ((stats.frames || {})[title] && (stats.frames || {})[title].type) || "";
+    const desc = ((stats.frames || {})[title] && (stats.frames || {})[title].description)
+      || ((stats.weapons || {})[title] && (stats.weapons || {})[title].description) || "";
+    const sources = (drop && drop.sources) || [];
+    const srcHtml = sources.length
+      ? `<ul class="modlist">${sources.map((s) => `<li><b>${esc(s.place)}</b> — ${esc(s.detail || s.kind || "")}${s.rotation ? " · rotation " + esc(s.rotation) : ""}</li>`).join("")}</ul>`
+      : "";
+    const farmCard = farm ? `<p><a class="act" href="${esc(farmHref(farm.id))}">Open the farming card</a></p>` : "";
+    return `${typeLine ? `<p class="muted">${esc(typeLine)}</p>` : ""}
+      ${desc ? `<p>${esc(desc)}</p>` : ""}
+      ${statBlockHtml(title)}
+      ${frameAbilitiesHtml(title)}
+      <h3 class="section-title">Where to Farm</h3>
+      <p class="muted">Fastest path: ${esc((drop && drop.fastest) || (farm && ((farm.best && farm.best.method) || farm.fastest)) || "See sources")}</p>
+      ${srcHtml}
+      ${farmCard}`;
+  }
+
   root.WFWave2 = {
     load, state, renderFarming, renderMechanics, renderRelics, enhanceBuildDom, mountUpgrade,
-    farmDrawer, modDrawer, helminthDrawer, relicDrawer, linkifyNames, closeDrawer, bind, armorDR, lookupFarm, slugify, calculatorHtml
+    farmDrawer, modDrawer, helminthDrawer, relicDrawer, linkifyNames, closeDrawer, bind, armorDR, lookupFarm, slugify, calculatorHtml,
+    itemBySlug, itemInfoHtml, lookupDrop
   };
 })(typeof window !== "undefined" ? window : globalThis);

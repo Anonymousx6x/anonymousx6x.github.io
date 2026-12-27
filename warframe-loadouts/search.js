@@ -237,9 +237,9 @@
     add(index, { group: "Pages", title: "Nightwave", subtitle: "Weekly challenge track and Cred Offerings — Vauban parts and Nitain Extract rotate here", href: "#this-week", aliases: ["nightwave", "nw", "cred offerings"] });
     add(index, { group: "Pages", title: "Clem", subtitle: "Darvo's Grineer ally — his weekly mission is on the This Week page", href: "#this-week", aliases: ["clem", "grakata"] });
     add(index, { group: "Pages", title: "Kaithe", subtitle: "Your Duviri mount, earned and upgraded in Duviri", href: "#activities", aliases: ["kaithe", "horse", "duviri mount"] });
-    add(index, { group: "Pages", title: "Platinum", subtitle: "Premium currency. Every build on this site is farmable without spending it", href: "#help", aliases: ["platinum", "plat"] });
-    add(index, { group: "Pages", title: "Mastery Rank", subtitle: "Mastery Rank gates gear, daily caps, and Steel Path access", href: "#help", aliases: ["mastery rank", "mr"] });
-    add(index, { group: "Pages", title: "Lotus", subtitle: "The Lotus — your guide through the Origin System", href: "#help", aliases: ["lotus", "space mom"] });
+    add(index, { group: "Pages", title: "Platinum", subtitle: "Premium currency. Every build on this site is farmable without spending it", href: "#mechanics/platinum", aliases: ["platinum", "plat"] });
+    add(index, { group: "Pages", title: "Mastery Rank", subtitle: "Mastery Rank gates gear, daily caps, and Steel Path access", href: "#mechanics/mastery-rank", aliases: ["mastery rank", "mr"] });
+    add(index, { group: "Pages", title: "Lotus", subtitle: "The Lotus — your guide through the Origin System", href: "#mechanics/lotus", aliases: ["lotus", "space mom"] });
     add(index, { group: "Pages", title: "Saved", subtitle: "Pinned and recently viewed builds", href: "#saved", aliases: ["saved", "favorites", "recent"] });
     add(index, { group: "Pages", title: "Companions", subtitle: "Companion Forma ladders", href: "#companions", aliases: ["companions", "pets"] });
     add(index, { group: "Live Timers", title: "Live Timers", subtitle: "Cycles, resets, Baro, fissures, Sortie, Archon Hunt", href: "#live", aliases: ["live", "timers", "cycles", "cetus", "eidolon", "night", "vallis", "deimos", "duviri", "fissures", "baro", "sortie", "archon", "reset", "live timers"] });
@@ -362,13 +362,13 @@
     Object.keys((dropsData.stats && dropsData.stats.mods) || {}).forEach((name) => {
       if (indexedMods.has(name)) return;
       indexedMods.add(name);
-      add(index, { group: "Mods", title: name, subtitle: "Find builds that use this mod", href: "#find-by-mod?q=" + encodeURIComponent(name), aliases: [name] });
+      add(index, { group: "Mods", title: name, subtitle: "Mod stats, ranks, and where to farm", href: "#farming/" + slugify(name), aliases: [name] });
     });
     const indexedArcanes = new Set([...arcanes]);
     Object.keys((dropsData.stats && dropsData.stats.arcanes) || {}).forEach((name) => {
       if (indexedArcanes.has(name)) return;
       indexedArcanes.add(name);
-      add(index, { group: "Arcanes", title: name, subtitle: "Find builds that use this arcane", href: "#find-by-mod?arcane=" + encodeURIComponent(name), aliases: [name, name.replace(/^Arcane /, "")] });
+      add(index, { group: "Arcanes", title: name, subtitle: "Arcane stats, ranks, and where to farm", href: "#farming/" + slugify(name), aliases: [name, name.replace(/^Arcane /, "")] });
     });
 
     (data.activities || []).forEach((a) => {

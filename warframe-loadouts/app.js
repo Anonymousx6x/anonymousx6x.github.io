@@ -935,11 +935,34 @@ function loadoutKitForStep(rec, frameBuild, isTop) {
   };
 }
 
+/* Items the app carries data for but has no Forma ladder for yet still
+   get a real page: stats, abilities, and the full where-to-farm record.
+   Returns false only when the app has no data for the slug at all. */
+function renderItemFallback(root, slug, kind, backHref, backLabel) {
+  const W2 = window.WFWave2;
+  if (!W2 || !W2.state || !W2.state.drops || !W2.itemBySlug || !W2.itemInfoHtml) return false;
+  const item = W2.itemBySlug(slug);
+  if (!item) return false;
+  const name = item.name;
+  root.innerHTML = `<p><a class="back" href="${backHref}">Back to ${backLabel}</a></p>
+    <div class="frame-head">
+      ${window.WFImages ? window.WFImages.html(name, "wf-thumb wf-thumb-lg") : ""}
+      <h2>${escapeHtml(name)}</h2>
+      <button type="button" class="farm-pill" data-farm-item="${escapeHtml(name)}" data-farm-kind="${escapeHtml(kind)}">Where to Farm</button>
+      ${pinButton({ id: kind + ":" + slugify(name), title: name, href: "#" + kind + "/" + slugify(name), kind })}
+    </div>
+    <p class="lead">No Forma ladder for ${escapeHtml(name)} yet. Its stats and where to farm it are below.</p>
+    ${W2.itemInfoHtml(name)}`;
+  if (window.WFImages) window.WFImages.bind(root);
+  return true;
+}
+
 function renderFramePage() {
   const root = $("frame-root");
   if (!root) return;
   const rec = frameRecord(state.frameSlug);
   if (!rec) {
+    if (renderItemFallback(root, state.frameSlug, "warframe", "#warframes", "Warframes")) return;
     root.innerHTML = `<p><a class="back" href="#warframes">Back to Warframes</a></p><p class="error">That Warframe was not found.</p>`;
     return;
   }
@@ -1116,6 +1139,7 @@ function renderWeaponPage() {
   if (!root) return;
   const rec = weaponRecord(state.weaponSlug);
   if (!rec) {
+    if (renderItemFallback(root, state.weaponSlug, "weapon", "#weapons", "Weapons")) return;
     root.innerHTML = `<p><a class="back" href="#weapons">Back to Weapons</a></p><p class="error">That weapon was not found.</p>`;
     return;
   }
@@ -1212,6 +1236,7 @@ function renderCompanionPage() {
   if (!root) return;
   const rec = companionCatalogRecord(state.companionSlug);
   if (!rec) {
+    if (renderItemFallback(root, state.companionSlug, "companion", "#companions", "Companions")) return;
     root.innerHTML = `<p><a class="back" href="#companions">Back to Companions</a></p><p class="error">That companion was not found.</p>`;
     return;
   }
