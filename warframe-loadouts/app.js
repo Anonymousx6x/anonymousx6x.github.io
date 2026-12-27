@@ -1354,13 +1354,19 @@ function renderAllRound() {
   root.innerHTML = renderBuildCard("Best All-Round", allRoundFound());
 }
 
+function weeklyBuildLine(act, sub) {
+  const b = sub ? sub.build : act && act.build;
+  if (!act || !isFilledLoadout(b)) return "";
+  return `<p class="live-build">Build for this: <strong>${escapeHtml(b.warframe.name)}</strong> · ${escapeHtml(sub ? sub.name : act.name)} build</p>`;
+}
+
 function renderWeekly() {
   const root = $("weekly-root");
   if (!root) return;
   const weekly = state.data.weekly;
   const cards = (weekly.items || []).map((item) => {
     const act = item.activityId ? findActivity(item.activityId) : null;
-    const body = `<span class="group-tag">This week</span><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.detail)}</p>`;
+    const body = `<span class="group-tag">This week</span><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.detail)}</p>${weeklyBuildLine(act)}`;
     const expanded = !!(state.weekExpand && state.weekExpand[item.title]);
     const kit = renderSuggestedKit(act, item, expanded ? { collapsed: true, kitKey: item.title } : { limit: 3, collapsed: true, kitKey: item.title });
     const open = item.activityId
@@ -1369,16 +1375,23 @@ function renderWeekly() {
     return `<article class="week-card" data-week="${escapeHtml(item.title)}">${body}${kit}${open}</article>`;
   }).join("");
   const clemQuest = ((window.WFWave2 && window.WFWave2.state && window.WFWave2.state.quests && window.WFWave2.state.quests.quests) || []).find((q) => /Few Words/i.test(q.name || ""));
+  const nwAct = findActivity("nightwave");
+  const clemParent = findActivity("star-chart-modes");
+  const clemSub = clemParent && (clemParent.subActivities || []).find((s) => s.id === "rescue");
   const standingCards = `
     <article class="week-card" data-week="Nightwave">
       <span class="group-tag">Every week</span><h3>Nightwave</h3>
       <p>Nightwave is the weekly challenge track run by Nora Night. Daily and weekly Acts (plus elite weekly Acts) earn Nightwave Standing for the current season's reward track, and each rank also pays season Creds.</p>
       <p>Spend Creds in the Cred Offerings store: Nitain Extract, Vauban's component blueprints, aura mods, weapon skins, and Catalysts and Reactors rotate through it. The season and its offerings change over time; check the Nightwave screen in your Orbiter (or the radio by Navigation) for this week's Acts and store.</p>
+      ${weeklyBuildLine(nwAct)}
+      ${nwAct ? `<p class="kit-actions"><button type="button" class="act" data-open="nightwave">Open activity card</button></p>` : ""}
     </article>
     <article class="week-card" data-week="Clem">
       <span class="group-tag">Every week</span><h3>Clem</h3>
       <p>${clemQuest ? escapeHtml(clemQuest.description) : "Darvo needs your help again. Save one of his best contractors from Grineer execution."}</p>
       <p>Clem is Darvo's Grineer ally (quest: ${clemQuest ? escapeHtml(clemQuest.name) : "A Man of Few Words"}). After you finish his quest once, Darvo offers a weekly mission at any Relay to rescue Clem again. Finishing it pays a Clem Clone Blueprint, which builds a Clem specter for your gear wheel.</p>
+      ${weeklyBuildLine(clemParent, clemSub)}
+      ${clemSub ? `<p class="kit-actions"><button type="button" class="act" data-open="star-chart-modes" data-sub="rescue">Open activity card</button></p>` : ""}
     </article>`;
   root.innerHTML = `
     <p class="lead">${escapeHtml(weekly.label)}. Resets ${escapeHtml(weekly.resets)}. ${escapeHtml(weekly.note)}</p>
@@ -1483,6 +1496,7 @@ function render() {
     a.classList.toggle("on", on);
   });
   if (!state.data) return;
+  if (window.WFLive && window.WFLive.setActivities) window.WFLive.setActivities(state.data.activities);
   if (window.WFLive) window.WFLive.mount(["home-live", "weekly-live"], state.data.weekly);
   if (state.view === "home" || state.view === "search") renderHomeResults();
   else if (state.view === "warframes") renderWarframes();

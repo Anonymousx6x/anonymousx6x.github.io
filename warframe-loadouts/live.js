@@ -308,6 +308,127 @@
       });
   }
 
+  /* ---------- activity build attachment ----------
+     app.js hands the activity list over through setActivities; every live
+     card below then names the app's filled build for the content that is
+     live right now, so a rotation change swaps the build on its own. */
+  let buildIndex = null;
+
+  function filledBuild(b) {
+    return !!(b && !b.held && b.warframe && String(b.warframe.name || "").trim());
+  }
+
+  function setActivities(activities) {
+    const idx = {};
+    (activities || []).forEach((a) => {
+      if (filledBuild(a.build)) idx[a.id] = { name: a.name, frame: a.build.warframe.name, href: "#activities/" + a.id };
+      (a.subActivities || []).forEach((s) => {
+        if (filledBuild(s.build)) idx[a.id + "/" + s.id] = { name: s.name, frame: s.build.warframe.name, href: "#activities/" + a.id + "/" + s.id };
+      });
+    });
+    buildIndex = idx;
+    rerenderLive();
+  }
+
+  function buildEntry(key) {
+    return (key && buildIndex && buildIndex[key]) || null;
+  }
+
+  /* Plain labeled line, safe inside the whole-card links render() builds. */
+  function buildLine(key, label) {
+    const e = buildEntry(key);
+    if (!e) return "";
+    return `<p class="live-build">${esc(label || "Build for this")}: <strong>${esc(e.frame)}</strong> · ${esc(e.name)} build</p>`;
+  }
+
+  /* Real link, for article contexts that are not already one big link. */
+  function buildLink(key, label) {
+    const e = buildEntry(key);
+    if (!e) return "";
+    return `<p class="live-build"><a href="${esc(e.href)}">${esc(label || "Build for this")}: ${esc(e.frame)} · ${esc(e.name)} build</a></p>`;
+  }
+
+  function buildHref(key, fallback) {
+    const e = buildEntry(key);
+    return e ? e.href : fallback;
+  }
+
+  function keyFromHref(href) {
+    return String(href || "").replace(/^#activities\//, "");
+  }
+
+  function archonKey(archonName) {
+    const n = String(archonName || "").toLowerCase();
+    if (n.includes("amar")) return "archon-hunt/archon-amar";
+    if (n.includes("nira")) return "archon-hunt/archon-nira";
+    if (n.includes("boreal")) return "archon-hunt/archon-boreal";
+    return "archon-hunt";
+  }
+
+  /* Mission type (or free text naming one) -> the activity build that fits.
+     First match wins, so specific types are listed before their parents. */
+  const TYPE_MATCH = [
+    [/void cascade/i, "void-cascade"],
+    [/void flood/i, "void-flood"],
+    [/void armageddon/i, "void-armageddon"],
+    [/mirror defense/i, "mirror-defense"],
+    [/conjunction survival/i, "lua"],
+    [/mobile defense/i, "star-chart-modes/mobile-defense"],
+    [/infested salvage/i, "star-chart-modes/infested-salvage"],
+    [/sanctuary onslaught/i, "elite-sanctuary-onslaught"],
+    [/survival/i, "survival"],
+    [/disruption/i, "disruption"],
+    [/alchemy/i, "alchemy"],
+    [/ascension/i, "ascension"],
+    [/netracell/i, "netracells"],
+    [/archon/i, "archon-hunt"],
+    [/sortie/i, "sortie"],
+    [/arbitration/i, "arbitrations"],
+    [/defense/i, "star-chart-modes/defense"],
+    [/interception/i, "star-chart-modes/interception"],
+    [/excavation/i, "star-chart-modes/excavation"],
+    [/exterminat/i, "star-chart-modes/exterminate"],
+    [/capture/i, "star-chart-modes/capture"],
+    [/spy/i, "star-chart-modes/spy"],
+    [/rescue/i, "star-chart-modes/rescue"],
+    [/sabotage/i, "star-chart-modes/sabotage"],
+    [/assassination/i, "star-chart-modes/assassination"],
+    [/defection/i, "star-chart-modes/defection"],
+    [/hijack/i, "star-chart-modes/hijack"],
+    [/railjack|skirmish|orphix/i, "railjack"]
+  ];
+
+  function matchType(text) {
+    const t = String(text || "");
+    for (const pair of TYPE_MATCH) if (pair[0].test(t)) return pair[1];
+    return "";
+  }
+
+  /* Nightwave acts: a build applies when the act names a mission type, a
+     Sortie, or missions in general. Pure kill or item acts get none. */
+  function matchNightwaveAct(act) {
+    const text = ((act && act.title) || "") + " " + ((act && act.desc) || "");
+    const byType = matchType(text);
+    if (byType) return byType;
+    if (/complete.*missions/i.test(text)) return "star-chart-modes";
+    return "";
+  }
+
+  /* One labeled line per distinct build a set of missions maps to. */
+  function missionBuildLines(missions, getType) {
+    const seen = new Set();
+    const lines = [];
+    (missions || []).forEach((m) => {
+      const type = getType(m);
+      const key = matchType(type);
+      if (!key || seen.has(key)) return;
+      seen.add(key);
+      const e = buildEntry(key);
+      if (e) lines.push(`<p class="live-build">${esc(type)} build: <strong>${esc(e.frame)}</strong> · ${esc(e.name)}</p>`);
+    });
+    return lines.join("");
+  }
+
   /* Map one community-API world-state payload into the exact shape the
      renderers below already consume. Anything the API cannot supply keeps
      the fallback file's value (Prime Resurgence picks are the one rendered
@@ -463,6 +584,57 @@
         }))
       };
     }
+    if (api.nightwave && Array.isArray(api.nightwave.activeChallenges)) {
+      out.nightwave = {
+        season: api.nightwave.season || "",
+        activation: api.nightwave.activation || "",
+        expiry: api.nightwave.expiry || "",
+        href: "#activities/nightwave",
+        acts: api.nightwave.activeChallenges.map((c) => ({
+          title: c.title || "",
+          desc: c.desc || "",
+          daily: !!c.isDaily,
+          elite: !!c.isElite,
+          expiry: c.expiry || ""
+        }))
+      };
+    }
+    if (Array.isArray(api.invasions)) {
+      out.invasions = api.invasions.filter((i) => i && !i.completed).map((i) => ({
+        node: i.node || "",
+        desc: i.desc || "",
+        attacker: (i.attacker && i.attacker.faction) || "",
+        defender: (i.defender && i.defender.faction) || "",
+        vsInfestation: !!i.vsInfestation,
+        completion: typeof i.completion === "number" ? i.completion : null,
+        eta: i.eta || ""
+      }));
+    }
+    if (Array.isArray(api.alerts)) {
+      out.alerts = api.alerts.map((a) => {
+        const m = (a && a.mission) || {};
+        return {
+          desc: m.description || "Alert",
+          mission: m.type || "",
+          node: m.node || "",
+          faction: m.faction || "",
+          activation: (a && a.activation) || "",
+          expiry: (a && a.expiry) || ""
+        };
+      });
+    }
+    if (Array.isArray(api.events)) {
+      out.events = api.events.map((e) => {
+        const m = (e && e.mission) || {};
+        return {
+          name: (e && (e.description || e.tooltip)) || "Event",
+          node: (e && e.node) || m.node || "",
+          mission: m.type || (e && e.missionType) || "",
+          activation: (e && e.activation) || "",
+          expiry: (e && e.expiry) || ""
+        };
+      });
+    }
     return out;
   }
 
@@ -567,14 +739,15 @@
     if (!live) return fallback(weekly);
     const sortie = live.sortie ? card(
       "Sortie · " + live.sortie.boss,
-      `<p>${esc((live.sortie.missions || []).map((m) => m.mission + " · " + m.modifier).join(" · "))}</p>`,
+      `<p>${esc((live.sortie.missions || []).map((m) => m.mission + " · " + m.modifier).join(" · "))}</p>${buildLine("sortie", "Build for today's Sortie")}`,
       live.sortie.href,
       live.sortie.expiry
     ) : "";
+    const aKey = live.archonHunt ? archonKey(live.archonHunt.archon) : "";
     const archon = live.archonHunt ? card(
       live.archonHunt.archon,
-      `<p>${esc((live.archonHunt.missions || []).map((m) => m.mission + " at " + m.node).join(" · "))}</p>`,
-      live.archonHunt.href,
+      `<p>${esc((live.archonHunt.missions || []).map((m) => m.mission + " at " + m.node).join(" · "))}</p>${buildLine(aKey, "Build for this Archon")}`,
+      buildHref(aKey, live.archonHunt.href),
       live.archonHunt.expiry
     ) : "";
     const baro = live.baro ? card(
@@ -591,26 +764,52 @@
     ) : "";
     const circuit = live.circuit ? card(
       "The Circuit",
-      `<p>Normal: ${esc((live.circuit.normal || []).join(", "))}</p><p>Steel Path Incarnon: ${esc((live.circuit.steelPath || []).join(", "))}</p>`,
+      `<p>Normal: ${esc((live.circuit.normal || []).join(", "))}</p><p>Steel Path Incarnon: ${esc((live.circuit.steelPath || []).join(", "))}</p>${buildLine("duviri-circuit", "Build for The Circuit")}`,
       live.circuit.href,
       live.circuit.expiry
     ) : "";
     const arch = (live.archimedea || []).map((a) => card(
       a.name,
-      `<p>${esc((a.missions || []).map((m) => m.mission).join(" · "))}</p>`,
+      `<p>${esc((a.missions || []).map((m) => m.mission).join(" · "))}</p>${buildLine(keyFromHref(a.href), "Build for this")}`,
       a.href,
       a.expiry
     )).join("");
     const desc = live.descendia ? card(
       "The Descendia",
-      `<p>${esc((live.descendia.floors || []).slice(0, 4).map((f) => "Floor " + f.floor + " " + f.type).join(" · "))}</p>`,
+      `<p>${esc((live.descendia.floors || []).slice(0, 4).map((f) => "Floor " + f.floor + " " + f.type).join(" · "))}</p>${buildLine("the-descendia", "Build for this")}`,
       live.descendia.href,
       live.descendia.expiry
     ) : "";
     const fissureBits = (live.fissures || []).slice(0, 6).map((g) => `${g.tier}${g.steelPath ? " SP" : ""} (${g.missions.length})`).join(" · ");
     const stormBits = (live.voidStorms || []).map((g) => `${g.tier} (${g.missions.length})`).join(" · ");
-    const fissures = card("Void Fissures", `<p>${esc(fissureBits || "None listed")}</p>`, "#live", ((live.fissures || [])[0] && live.fissures[0].missions[0] && live.fissures[0].missions[0].expiry) || null);
-    const storms = card("Railjack Void Storms", `<p>${esc(stormBits || "None listed")}</p>`, "#live", ((live.voidStorms || [])[0] && live.voidStorms[0].missions[0] && live.voidStorms[0].missions[0].expiry) || null);
+    const fissures = card("Void Fissures", `<p>${esc(fissureBits || "None listed")}</p>${buildLine("void-fissure", "Build for Void Fissures")}`, "#live", ((live.fissures || [])[0] && live.fissures[0].missions[0] && live.fissures[0].missions[0].expiry) || null);
+    const storms = card("Railjack Void Storms", `<p>${esc(stormBits || "None listed")}</p>${buildLine("void-storm", "Build for Void Storms")}`, "#live", ((live.voidStorms || [])[0] && live.voidStorms[0].missions[0] && live.voidStorms[0].missions[0].expiry) || null);
+    const nwActs = live.nightwave ? (live.nightwave.acts || []).map((act) => ({ act, key: matchNightwaveAct(act) })).filter((x) => x.key && buildEntry(x.key)) : [];
+    const nightwave = live.nightwave ? card(
+      "Nightwave" + (live.nightwave.season ? " · Season " + live.nightwave.season : ""),
+      nwActs.length
+        ? nwActs.slice(0, 4).map((x) => `<p>${esc(x.act.desc || x.act.title)} — build: ${esc(buildEntry(x.key).frame)} · ${esc(buildEntry(x.key).name)}</p>`).join("")
+        : `<p>${esc((live.nightwave.acts || []).length + " acts live. Open the Nightwave card for the general build.")}</p>`,
+      live.nightwave.href || "#activities/nightwave",
+      live.nightwave.expiry
+    ) : "";
+    const invasions = (live.invasions && live.invasions.length) ? card(
+      "Invasions · " + live.invasions.length + " active",
+      `<p>${esc(live.invasions.slice(0, 3).map((i) => i.node).join(" · "))}</p>${buildLine("star-chart-modes", "Build for invasions")}`,
+      "#live",
+      null
+    ) : "";
+    const liveEvents = [].concat(live.alerts || [], live.events || []);
+    const eventsCard = liveEvents.length ? card(
+      "Alerts & Events · " + liveEvents.length + " active",
+      liveEvents.slice(0, 3).map((e) => {
+        const key = matchType(e.mission || e.name || "");
+        const be = key ? buildEntry(key) : null;
+        return `<p>${esc(e.desc || e.name || "Event")}${e.mission ? " · " + esc(e.mission) : ""}${be ? " — build: " + esc(be.frame) + " · " + esc(be.name) : ""}</p>`;
+      }).join(""),
+      "#live",
+      liveEvents[0].expiry || null
+    ) : "";
 
     return `<section class="live-panel">
       <div class="live-head">
@@ -621,7 +820,7 @@
       ${fallbackNote()}
       <p><a class="act primary" href="#live">Open Live Timers</a></p>
       ${summaryCycles(now)}
-      <div class="live-grid">${sortie}${archon}${baro}${vault}${circuit}${arch}${desc}${fissures}${storms}</div>
+      <div class="live-grid">${sortie}${archon}${baro}${vault}${circuit}${arch}${desc}${fissures}${storms}${nightwave}${invasions}${eventsCard}</div>
     </section>`;
   }
 
@@ -646,14 +845,20 @@
       const liveMissions = (g.missions || []).filter((m) => !m.expiry || Date.parse(m.expiry) > now);
       return `<article class="live-card">
       <div class="live-card-head"><h3>${esc(g.tier)}${g.steelPath ? " · Steel Path" : " · Normal"}</h3></div>
-      <ul class="modlist">${liveMissions.map((m) => `<li>${esc(m.node || m.mission || "")} · <span data-countdown="${esc(m.expiry || "")}">${esc(countdown(m.expiry))}</span></li>`).join("") || "<li>None active right now</li>"}</ul>
+      <ul class="modlist">${liveMissions.map((m) => {
+        const key = g.steelPath ? "steel-path" : (matchType(m.mission) || "void-fissure");
+        const e = buildEntry(key);
+        const chip = e ? ` <a class="live-chip" href="${esc(e.href)}">Build: ${esc(e.frame)} · ${esc(e.name)}</a>` : "";
+        return `<li>${esc(m.node || m.mission || "")}${m.mission ? " · " + esc(m.mission) : ""} · <span data-countdown="${esc(m.expiry || "")}">${esc(countdown(m.expiry))}</span>${chip}</li>`;
+      }).join("") || "<li>None active right now</li>"}</ul>
     </article>`;
     }).join("");
     return `<section class="live-section" id="live-fissures">
       <h3 class="section-title">Active Void Fissures</h3>
+      ${buildLink("void-fissure", "Build for Void Fissures")}
       ${pills}
       <div class="live-grid">${rows || "<p class='muted'>No fissures in the current world-state snapshot.</p>"}</div>
-      <p><a class="act" href="#activities/void-cascade">Open Void Cascade builds</a></p>
+      <p><a class="act" href="#activities/void-fissure">Open Void Fissure builds</a></p>
     </section>`;
   }
 
@@ -686,20 +891,41 @@
         <p class="muted small" data-live-ago>Updated ${esc(ago(live.fetchedAt))} from the official world state.</p>
         ${fallbackNote()}
         <div class="live-grid">
-          ${live.sortie ? card("Sortie · " + live.sortie.boss, `<p>${esc((live.sortie.missions || []).map((m) => m.mission + " · " + m.modifier + " · " + m.node).join(" · "))}</p><p><span class="act-link">Sortie builds</span></p>`, live.sortie.href, live.sortie.expiry) : ""}
-          ${live.archonHunt ? card(live.archonHunt.archon, `<p>${esc((live.archonHunt.missions || []).map((m) => m.mission + " at " + m.node).join(" · "))}</p>`, live.archonHunt.href, live.archonHunt.expiry) : ""}
-          ${live.circuit ? card("The Circuit", `<p>Normal: ${esc((live.circuit.normal || []).join(", "))}</p><p>Steel Path Incarnon: ${esc((live.circuit.steelPath || []).join(", "))}</p>`, live.circuit.href, live.circuit.expiry) : ""}
+          ${live.sortie ? card("Sortie · " + live.sortie.boss, `<p>${esc((live.sortie.missions || []).map((m) => m.mission + " · " + m.modifier + " · " + m.node).join(" · "))}</p>${buildLine("sortie", "Build for today's Sortie")}${missionBuildLines(live.sortie.missions, (m) => m.mission)}`, live.sortie.href, live.sortie.expiry) : ""}
+          ${live.archonHunt ? card(live.archonHunt.archon, `<p>${esc((live.archonHunt.missions || []).map((m) => m.mission + " at " + m.node).join(" · "))}</p>${buildLine(archonKey(live.archonHunt.archon), "Build for this Archon")}${missionBuildLines(live.archonHunt.missions, (m) => m.mission)}`, buildHref(archonKey(live.archonHunt.archon), live.archonHunt.href), live.archonHunt.expiry) : ""}
+          ${live.circuit ? card("The Circuit", `<p>Normal: ${esc((live.circuit.normal || []).join(", "))}</p><p>Steel Path Incarnon: ${esc((live.circuit.steelPath || []).join(", "))}</p>${buildLine("duviri-circuit", "Build for The Circuit")}`, live.circuit.href, live.circuit.expiry) : ""}
           ${live.baro ? card("Baro Ki'Teer · " + live.baro.status, `<p>${esc(live.baro.relay)}</p>${baroInv}`, "#live", live.baro.here ? live.baro.expiry : live.baro.activation) : ""}
           ${live.primeResurgence ? card("Prime Resurgence", `<p>${esc((live.primeResurgence.featured || []).join(", "))}</p>`, live.primeResurgence.href, live.primeResurgence.expiry) : ""}
-          ${(live.archimedea || []).map((a) => card(a.name, `<p>${esc((a.missions || []).map((m) => m.mission + " · " + (m.faction || "")).join(" · "))}</p>`, a.href, a.expiry)).join("")}
-          ${live.descendia ? card("The Descendia", `<p>${esc((live.descendia.floors || []).slice(0, 8).map((f) => "Floor " + f.floor + " " + f.type).join(" · "))}</p>`, live.descendia.href, live.descendia.expiry) : ""}
+          ${(live.archimedea || []).map((a) => card(a.name, `<p>${esc((a.missions || []).map((m) => m.mission + " · " + (m.faction || "")).join(" · "))}</p>${buildLine(keyFromHref(a.href), "Build for this")}`, a.href, a.expiry)).join("")}
+          ${live.descendia ? card("The Descendia", `<p>${esc((live.descendia.floors || []).slice(0, 8).map((f) => "Floor " + f.floor + " " + f.type).join(" · "))}</p>${buildLine("the-descendia", "Build for this")}`, live.descendia.href, live.descendia.expiry) : ""}
         </div>
         ${fissureBlock(now)}
         <section class="live-section" id="live-storms">
           <h3 class="section-title">Railjack Void Storms</h3>
+          ${buildLink("void-storm", "Build for Void Storms")}
           <div class="live-grid">${(live.voidStorms || []).map((g) => `<article class="live-card"><div class="live-card-head"><h3>${esc(g.tier)}</h3></div><ul class="modlist">${(g.missions || []).map((m) => `<li>${esc(m.node || "")} · <span data-countdown="${esc(m.expiry || "")}">${esc(countdown(m.expiry))}</span></li>`).join("")}</ul></article>`).join("") || "<p class='muted'>No Void Storms in the current snapshot.</p>"}</div>
-          <p><a class="act" href="#activities/railjack">Open Railjack builds</a></p>
+          <p><a class="act" href="#activities/void-storm">Open Void Storm builds</a></p>
         </section>
+        ${live.nightwave ? `<section class="live-section" id="live-nightwave">
+          <h3 class="section-title">Nightwave${live.nightwave.season ? " · Season " + esc(live.nightwave.season) : ""}</h3>
+          ${buildLink("nightwave", "Build for Nightwave acts")}
+          <div class="live-grid">${(live.nightwave.acts || []).map((act) => {
+            const key = matchNightwaveAct(act);
+            return `<article class="live-card"><div class="live-card-head"><h3>${esc(act.title || "Act")}</h3>${act.expiry ? `<span class="live-count" data-countdown="${esc(act.expiry)}">${esc(countdown(act.expiry))}</span>` : ""}</div><p>${esc(act.desc || "")}</p><p class="muted small">${act.elite ? "Elite weekly" : act.daily ? "Daily" : "Weekly"}</p>${key ? buildLink(key, "Build for this act") : ""}</article>`;
+          }).join("") || "<p class='muted'>No Nightwave acts in the current snapshot.</p>"}</div>
+        </section>` : ""}
+        ${(live.invasions && live.invasions.length) ? `<section class="live-section" id="live-invasions">
+          <h3 class="section-title">Invasions</h3>
+          ${buildLink("star-chart-modes", "Build for invasions")}
+          <div class="live-grid">${live.invasions.map((i) => `<article class="live-card"><div class="live-card-head"><h3>${esc(i.node || "Invasion")}</h3>${i.completion != null ? `<span class="live-count">${esc(Math.round(i.completion))}%</span>` : ""}</div><p>${esc(i.desc || "")}</p><p class="muted small">${esc(i.attacker || "")}${i.attacker && i.defender ? " vs " : ""}${esc(i.defender || "")}${i.vsInfestation ? " · Infested outbreak" : ""}</p></article>`).join("")}</div>
+        </section>` : ""}
+        ${(live.alerts && live.alerts.length) || (live.events && live.events.length) ? `<section class="live-section" id="live-events">
+          <h3 class="section-title">Alerts & Events</h3>
+          <div class="live-grid">${[].concat((live.alerts || []).map((a) => ({ title: a.desc, mission: a.mission, node: a.node, faction: a.faction, expiry: a.expiry, kind: "Alert" })), (live.events || []).map((e) => ({ title: e.name, mission: e.mission, node: e.node, faction: "", expiry: e.expiry, kind: "Event" }))).map((e) => {
+            const key = matchType(e.mission || e.title || "");
+            return `<article class="live-card"><div class="live-card-head"><h3>${esc(e.title || e.kind)}</h3>${e.expiry ? `<span class="live-count" data-countdown="${esc(e.expiry)}">${esc(countdown(e.expiry))}</span>` : ""}</div><p>${esc(e.mission || "")}${e.node ? " · " + esc(e.node) : ""}${e.faction ? " · " + esc(e.faction) : ""}</p>${key ? buildLink(key, "Build for this " + e.kind.toLowerCase()) : ""}</article>`;
+          }).join("")}</div>
+        </section>` : ""}
       </section>`;
     } else {
       content = `<p class="muted">Live timers are unavailable right now. Cycle and reset clocks still tick from client-side math.</p>`;
@@ -775,7 +1001,7 @@
   }
 
   root.WFLive = {
-    load, render, mount, renderLivePage, bind, startTimer, cyclesNow, cetusCycle, earthCycle, vallisCycle, cambionCycle, duviriCycle, mapWorldState,
+    load, render, mount, renderLivePage, bind, startTimer, cyclesNow, cetusCycle, earthCycle, vallisCycle, cambionCycle, duviriCycle, mapWorldState, setActivities,
     get source() { return liveSource; },
     get data() { return live; }, get error() { return loadError; }
   };
