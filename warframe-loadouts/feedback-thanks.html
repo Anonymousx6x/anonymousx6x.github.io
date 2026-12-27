@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Feedback sent</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<p>Thank you — your feedback was sent.</p>
+<p><a href="https://anonymousx6x.github.io/warframe-loadouts/">Back to Warframe Loadouts</a></p>
+<script>
+  try {
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: "wf-feedback-sent" }, "https://anonymousx6x.github.io");
+    }
+  } catch (e) { /* opened top-level: the text above is the confirmation */ }
+</script>
+</body>
+</html>

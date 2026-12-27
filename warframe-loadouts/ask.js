@@ -1,7 +1,11 @@
 /* Ask Anonymousx6x drawer and Report Issue / Feedback.
    Ask talks to the Warframe Loadouts helper service and always sends matching
-   snippets from the app's own data files as context. Feedback is moving to
-   an in-app form and is paused until that form is live. */
+   snippets from the app's own data files as context. Feedback submits in-app
+   through a hosted form endpoint (FormSubmit, addressed by a random alias
+   string, never an email address) and is delivered privately to Muse's own
+   mailbox. The submission posts into a hidden iframe; the endpoint redirects
+   it to this site's own feedback-thanks page, which signals the drawer by
+   postMessage, so a success state is only ever shown on a confirmed signal. */
 (function () {
   "use strict";
   const SERVICE = "https://warframe-ai-proxy.anonymousx6x.workers.dev";
@@ -41,7 +45,24 @@
             <div id="ask-thread" aria-live="polite"></div>
           </div>
           <div id="ask-pane-feedback" hidden>
-            <p class="muted">Feedback is moving to an in-app form and will be back shortly.</p>
+            <form id="feedback-form" method="POST" enctype="multipart/form-data"
+              action="https://formsubmit.co/4597714106c5f7308619bc0f6911982c" target="wf-feedback-frame">
+              <label class="hidden" for="feedback-input">Your feedback</label>
+              <textarea id="feedback-input" name="message" class="search" rows="4" required
+                placeholder="What went wrong, or what would you like to see?" style="width:100%;resize:vertical"></textarea>
+              <p class="muted">You can attach a screenshot if it helps show the issue.</p>
+              <p><input type="file" id="feedback-file" name="attachment" accept="image/*"></p>
+              <input type="hidden" name="_subject" value="Warframe Loadouts feedback">
+              <input type="hidden" name="_template" value="table">
+              <input type="hidden" name="_captcha" value="false">
+              <input type="hidden" name="_next" value="https://anonymousx6x.github.io/warframe-loadouts/feedback-thanks.html">
+              <input type="hidden" name="page" id="feedback-page" value="">
+              <input type="hidden" name="url" id="feedback-url" value="">
+              <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+              <p><button type="submit" class="act primary" id="feedback-send">Submit</button>
+              <span class="muted" id="feedback-status" role="status"></span></p>
+            </form>
+            <iframe name="wf-feedback-frame" id="wf-feedback-frame" title="Feedback submission" hidden></iframe>
           </div>
         </div>
       </div>`;
@@ -52,7 +73,37 @@
       if (tab) switchTab(tab.dataset.askTab);
     });
     $("ask-form").addEventListener("submit", onAsk);
+    $("feedback-form").addEventListener("submit", onFeedbackSubmit);
+    window.addEventListener("message", onFeedbackSignal);
     return overlay;
+  }
+
+  let feedbackTimer = null;
+
+  function onFeedbackSubmit() {
+    const send = $("feedback-send");
+    const status = $("feedback-status");
+    $("feedback-page").value = location.hash || "#home";
+    $("feedback-url").value = location.href;
+    send.disabled = true;
+    status.textContent = "Sending…";
+    clearTimeout(feedbackTimer);
+    feedbackTimer = setTimeout(() => {
+      send.disabled = false;
+      status.textContent = "Sorry, delivery could not be confirmed just now. Check your connection and try again.";
+    }, 45000);
+  }
+
+  function onFeedbackSignal(event) {
+    if (event.origin !== "https://anonymousx6x.github.io") return;
+    if (!event.data || event.data.type !== "wf-feedback-sent") return;
+    clearTimeout(feedbackTimer);
+    const send = $("feedback-send");
+    const status = $("feedback-status");
+    if (send) send.disabled = false;
+    if (status) status.textContent = "Sent. Thank you — feedback goes straight to the team.";
+    const form = $("feedback-form");
+    if (form) form.reset();
   }
 
   function switchTab(which) {
@@ -61,7 +112,7 @@
     $("ask-pane-feedback").hidden = which !== "feedback";
     overlay.querySelectorAll("[data-ask-tab]").forEach((b) =>
       b.setAttribute("aria-selected", b.dataset.askTab === which ? "true" : "false"));
-    const input = which === "ask" ? $("ask-input") : null;
+    const input = which === "ask" ? $("ask-input") : $("feedback-input");
     if (input) input.focus();
   }
 
