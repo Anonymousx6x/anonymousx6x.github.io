@@ -234,8 +234,8 @@
     add(index, { group: "Pages", title: "Best All-Round", subtitle: "Uriel loadout", href: "#all-round", aliases: ["best all round", "all round", "uriel"] });
     add(index, { group: "Pages", title: "Build Your Own", subtitle: "Arsenal editor", href: "#editor", aliases: ["build your own", "editor", "arsenal"] });
     add(index, { group: "Pages", title: "Find by Mod / Arcane / Helminth", subtitle: "Filter builds by mod, arcane, Helminth, mode, and Forma", href: "#find-by-mod", aliases: ["find by mod", "quick builds", "helminth"] });
-    add(index, { group: "Pages", title: "Nightwave", subtitle: "Weekly challenge track and Cred Offerings — Vauban parts and Nitain Extract rotate here", href: "#this-week", aliases: ["nightwave", "nw", "cred offerings"] });
-    add(index, { group: "Pages", title: "Clem", subtitle: "Darvo's Grineer ally — his weekly mission is on the This Week page", href: "#this-week", aliases: ["clem", "grakata"] });
+    add(index, { group: "Pages", title: "Nightwave", subtitle: "Weekly challenge track and Cred Offerings — Vauban parts and Nitain Extract rotate here", href: "#weekly", aliases: ["nightwave", "nw", "cred offerings"] });
+    add(index, { group: "Pages", title: "Clem", subtitle: "Darvo's Grineer ally — his weekly mission is on the This Week page", href: "#weekly", aliases: ["clem", "grakata"] });
     add(index, { group: "Pages", title: "Kaithe", subtitle: "Your Duviri mount, earned and upgraded in Duviri", href: "#activities", aliases: ["kaithe", "horse", "duviri mount"] });
     add(index, { group: "Pages", title: "Platinum", subtitle: "Premium currency. Every build on this site is farmable without spending it", href: "#mechanics/platinum", aliases: ["platinum", "plat"] });
     add(index, { group: "Pages", title: "Mastery Rank", subtitle: "Mastery Rank gates gear, daily caps, and Steel Path access", href: "#mechanics/mastery-rank", aliases: ["mastery rank", "mr"] });
@@ -268,6 +268,34 @@
         subtitle: r.era + " relic · " + status,
         href: "#relics/" + r.slug,
         aliases: [r.name, r.era + " " + r.name.split(" ").slice(1).join(" "), ...(r.rewards || []).map((rw) => rw.item)]
+      });
+    });
+    add(index, { group: "Pages", title: "Codex", subtitle: "Enemies and their drops, mission nodes, and quests", href: "#codex", aliases: ["codex", "enemies", "enemy", "nodes", "quests", "quest"] });
+    ((extra.enemies && extra.enemies.enemies) || []).forEach((e) => {
+      add(index, {
+        group: "Enemies",
+        title: e.name,
+        subtitle: (e.faction || "Enemy") + ((e.drops || []).length ? ` · ${(e.drops || []).length} drops` : " · no itemized drops"),
+        href: "#codex/enemy/" + slugify(e.name),
+        aliases: [e.name, e.faction, ...((e.drops || []).map((d) => d.name))]
+      });
+    });
+    ((extra.nodes && extra.nodes.nodes) || []).forEach((n) => {
+      add(index, {
+        group: "Nodes",
+        title: n.name,
+        subtitle: [n.planet, n.faction, Array.isArray(n.levels) && n.levels.length ? "Levels " + n.levels.join("–") : ""].filter(Boolean).join(" · "),
+        href: "#codex/node/" + slugify(n.name),
+        aliases: [n.name, n.planet, (n.planet || "") + " " + n.name]
+      });
+    });
+    ((extra.quests && extra.quests.quests) || []).forEach((q) => {
+      add(index, {
+        group: "Quests",
+        title: q.name,
+        subtitle: q.type || "Quest",
+        href: "#codex/quest/" + slugify(q.name),
+        aliases: [q.name]
       });
     });
     add(index, { group: "Activities", title: "Steel Path", subtitle: "Level cap and general Steel Path", href: "#activities/steel-path", aliases: ["sp", "steel path", "level cap"] });

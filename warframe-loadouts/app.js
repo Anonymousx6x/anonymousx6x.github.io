@@ -675,14 +675,15 @@ const VIEW_PANEL = {
   farming: "panel-farming",
   relics: "panel-relics",
   mechanics: "panel-mechanics",
-  live: "panel-live"
+  live: "panel-live",
+  codex: "panel-codex"
 };
 const VIEW_NAV = {
   home: "home", search: "home", warframes: "warframes", frame: "warframes",
   weapons: "weapons", weapon: "weapons", companions: "companions", companion: "companions",
   activities: "activities", events: "events", weekly: "weekly", "find-by-mod": "find-by-mod",
   saved: "saved", issues: "issues", "all-round": "home", editor: "home",
-  farming: "farming", relics: "relics", mechanics: "mechanics", live: "live"
+  farming: "farming", relics: "relics", mechanics: "mechanics", live: "live", codex: "codex"
 };
 
 function readRoute() {
@@ -699,6 +700,7 @@ function readRoute() {
   state.farmingSlug = h.farmingSlug;
   state.relicSlug = h.relicSlug;
   state.mechanicsSlug = h.mechanicsSlug;
+  state.codexSlug = h.codexSlug;
   if (h.tab === "warframes") state.frameStatus = h.filters.status || "";
   if (h.tab === "find-by-mod") {
     UI().setFilters("quick-builds", h.filters || {});
@@ -719,7 +721,10 @@ function ensureSearchIndex() {
     farming: window.WFWave2 && window.WFWave2.state ? window.WFWave2.state.farming : null,
     mechanics: window.WFWave2 && window.WFWave2.state ? window.WFWave2.state.mechanics : null,
     relics: window.WFWave2 && window.WFWave2.state ? window.WFWave2.state.relics : null,
-    drops: window.WFWave2 && window.WFWave2.state ? window.WFWave2.state.drops : null
+    drops: window.WFWave2 && window.WFWave2.state ? window.WFWave2.state.drops : null,
+    enemies: window.WFWave2 && window.WFWave2.state ? window.WFWave2.state.enemies : null,
+    nodes: window.WFWave2 && window.WFWave2.state ? window.WFWave2.state.nodes : null,
+    quests: window.WFWave2 && window.WFWave2.state ? window.WFWave2.state.quests : null
   });
   return state.searchIndex;
 }
@@ -1034,6 +1039,7 @@ function renderFramePage() {
     </section>
     <div id="frame-upgrade"></div>
     ${loadoutHtml}
+    ${(window.WFWave2 && window.WFWave2.abilitiesHtml) ? window.WFWave2.abilitiesHtml(rec.name) : ""}
     ${extrasHtml}`;
   if (window.WFWave2) {
     const ladderBuilds = ladderIds.map((id) => buildById(id)).filter(Boolean);
@@ -1362,9 +1368,21 @@ function renderWeekly() {
       : "";
     return `<article class="week-card" data-week="${escapeHtml(item.title)}">${body}${kit}${open}</article>`;
   }).join("");
+  const clemQuest = ((window.WFWave2 && window.WFWave2.state && window.WFWave2.state.quests && window.WFWave2.state.quests.quests) || []).find((q) => /Few Words/i.test(q.name || ""));
+  const standingCards = `
+    <article class="week-card" data-week="Nightwave">
+      <span class="group-tag">Every week</span><h3>Nightwave</h3>
+      <p>Nightwave is the weekly challenge track run by Nora Night. Daily and weekly Acts (plus elite weekly Acts) earn Nightwave Standing for the current season's reward track, and each rank also pays season Creds.</p>
+      <p>Spend Creds in the Cred Offerings store: Nitain Extract, Vauban's component blueprints, aura mods, weapon skins, and Catalysts and Reactors rotate through it. The season and its offerings change over time; check the Nightwave screen in your Orbiter (or the radio by Navigation) for this week's Acts and store.</p>
+    </article>
+    <article class="week-card" data-week="Clem">
+      <span class="group-tag">Every week</span><h3>Clem</h3>
+      <p>${clemQuest ? escapeHtml(clemQuest.description) : "Darvo needs your help again. Save one of his best contractors from Grineer execution."}</p>
+      <p>Clem is Darvo's Grineer ally (quest: ${clemQuest ? escapeHtml(clemQuest.name) : "A Man of Few Words"}). After you finish his quest once, Darvo offers a weekly mission at any Relay to rescue Clem again. Finishing it pays a Clem Clone Blueprint, which builds a Clem specter for your gear wheel.</p>
+    </article>`;
   root.innerHTML = `
     <p class="lead">${escapeHtml(weekly.label)}. Resets ${escapeHtml(weekly.resets)}. ${escapeHtml(weekly.note)}</p>
-    <div class="week-grid">${cards}</div>`;
+    <div class="week-grid">${cards}${standingCards}</div>`;
 }
 
 function renderSaved() {
@@ -1482,6 +1500,7 @@ function render() {
   else if (state.view === "farming" && window.WFWave2) window.WFWave2.renderFarming({ jump: state.farmingSlug, q: state.farmingSlug ? "" : undefined });
   else if (state.view === "relics" && window.WFWave2) window.WFWave2.renderRelics({ jump: state.relicSlug, q: state.relicSlug ? "" : undefined });
   else if (state.view === "mechanics" && window.WFWave2) window.WFWave2.renderMechanics({ jump: state.mechanicsSlug });
+  else if (state.view === "codex" && window.WFWave2) window.WFWave2.renderCodex({ jump: state.codexSlug });
   else if (state.view === "live" && window.WFLive) window.WFLive.renderLivePage();
   else if (state.view === "find-by-mod" && window.WFMods) window.WFMods.render({ rebuild: true });
   else if (state.view === "editor" && window.WFMods) window.WFMods.render();

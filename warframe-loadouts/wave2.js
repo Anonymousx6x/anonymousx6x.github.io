@@ -13,6 +13,8 @@
     relicQ: "",
     relicEra: "",
     relicJump: null,
+    codexQ: "",
+    codexSection: "enemies",
     fissureFilter: { path: "", tier: "" }
   };
 
@@ -30,12 +32,15 @@
   }
 
   async function load() {
-    const [farming, mechanics, drops, relics, syndicates, stats] = await Promise.all([
+    const [farming, mechanics, drops, relics, syndicates, enemies, nodes, quests, stats] = await Promise.all([
       loadJson("data/farming.json").catch(() => ({ resources: [], categories: [], lootFrames: [] })),
       loadJson("data/mechanics.json").catch(() => ({ playbooks: [] })),
       loadJson("data/drops.json").catch(() => ({ items: {}, stats: { mods: {}, arcanes: {} } })),
       loadJson("data/relics.json").catch(() => ({ relics: {} })),
       loadJson("data/syndicates.json").catch(() => ({ syndicates: [] })),
+      loadJson("data/enemies.json").catch(() => ({ enemies: [] })),
+      loadJson("data/nodes.json").catch(() => ({ nodes: [] })),
+      loadJson("data/quests.json").catch(() => ({ quests: [] })),
       // Stat blocks (mods, arcanes, weapons, frames, abilities) live in their
       // own file since 2026-12-27: drops.json alone exceeded the publish
       // size ceiling with them embedded. If this fetch fails, drops simply
@@ -48,6 +53,9 @@
     state.drops = drops;
     state.relics = relics;
     state.syndicates = syndicates;
+    state.enemies = enemies;
+    state.nodes = nodes;
+    state.quests = quests;
     return state;
   }
 
@@ -74,7 +82,9 @@
     const items = dropItemsByName();
     if (items[name]) return items[name];
     const key = Object.keys(items).find((k) => k.toLowerCase() === String(name || "").toLowerCase());
-    return key ? items[key] : null;
+    if (key) return items[key];
+    if (/ Incarnon$/i.test(name || "")) return lookupDrop(String(name).replace(/ Incarnon$/i, ""));
+    return null;
   }
 
   function lookupFarm(query) {
@@ -272,6 +282,100 @@
     if (window.WFImages) window.WFImages.bind(rootEl);
   }
 
+  function enemyDrawer(name) {
+    const rec = ((state.enemies || {}).enemies || []).find((e) => e.name === name);
+    if (!rec) { farmDrawer(name); return; }
+    const kv = [];
+    if (rec.faction) kv.push(`<dt>Faction</dt><dd>${esc(rec.faction)}</dd>`);
+    if (rec.health != null) kv.push(`<dt>Health</dt><dd>${esc(rec.health)}</dd>`);
+    if (rec.shield != null) kv.push(`<dt>Shield</dt><dd>${esc(rec.shield)}</dd>`);
+    if (rec.armor != null) kv.push(`<dt>Armor</dt><dd>${esc(rec.armor)}</dd>`);
+    const res = (rec.resistances || []).map((r) => {
+      const aff = (r.affectors || []).map((a) => `${esc(a.element)} ${a.modifier > 0 ? "+" : ""}${Math.round(a.modifier * 100)}%`).join(", ");
+      return `<li>${esc(r.type)} ${esc(r.amount)}${aff ? ` — ${aff}` : ""}</li>`;
+    }).join("");
+    const drops = (rec.drops || []).map((d) => `<li>${esc(d.name)} — ${esc(d.rarity || "")} ${d.chance != null ? esc(d.chance) + "%" : ""} ${farmButton(d.name, "item")}</li>`).join("");
+    openDrawer(`<h3 id="drawer-title">${esc(rec.name)}</h3>
+      ${img(rec.name, "wf-thumb wf-thumb-lg")}
+      ${rec.description ? `<p>${esc(rec.description)}</p>` : ""}
+      ${kv.length ? `<dl class="kv">${kv.join("")}</dl>` : ""}
+      ${res ? `<h4>Resistances</h4><ul class="tight">${res}</ul>` : ""}
+      <h4>Drops</h4>
+      ${drops ? `<ul class="tight">${drops}</ul>` : `<p class="muted">This enemy has no itemized drops in the record.</p>`}`);
+  }
+
+  function abilitiesHtml(frameName) {
+    const abilities = ((state.drops && state.drops.stats && state.drops.stats.abilities) || []).filter((a) => a.frame === frameName);
+    if (!abilities.length) return "";
+    return `<section class="abilities-block"><h3 class="section-title">Abilities</h3>
+      <div class="week-grid">${abilities.map((a) => `<article class="week-card"><span class="group-tag">${esc(a.frame)}</span><h3>${esc(a.name)}</h3><p>${esc(a.description || "")}</p><p class="kit-actions">${farmButton(a.name, "item")}</p></article>`).join("")}</div></section>`;
+  }
+
+  function renderCodex(opts) {
+    const rootEl = $("codex-root");
+    if (!rootEl) return;
+    const jump = (opts && opts.jump) || "";
+    const jumpParts = jump.split("/").filter(Boolean);
+    let section = state.codexSection || "enemies";
+    const jumpSection = { enemy: "enemies", node: "nodes", quest: "quests" }[jumpParts[0]];
+    if (jumpSection) {
+      section = jumpSection;
+      state.codexSection = section;
+    }
+    const q = state.codexQ || "";
+    const needle = q.toLowerCase().trim();
+    const tabs = [["enemies", "Enemies"], ["nodes", "Nodes"], ["quests", "Quests"]]
+      .map(([id, label]) => `<button type="button" class="chip" data-codex-section="${id}" aria-pressed="${section === id ? "true" : "false"}">${label}</button>`).join("");
+    let body = "";
+    if (section === "enemies") {
+      const list = ((state.enemies || {}).enemies || []).filter((e) => !needle || e.name.toLowerCase().includes(needle) || (e.faction || "").toLowerCase().includes(needle))
+        .sort((a, b) => a.name.localeCompare(b.name));
+      body = `<div class="chip-row">${list.map((e) => `<button type="button" class="chip" data-enemy="${esc(e.name)}">${esc(e.name)}${e.faction ? ` · ${esc(e.faction)}` : ""}${(e.drops || []).length ? ` · ${(e.drops || []).length} drops` : ""}</button>`).join("") || "<p class='muted'>No enemies match that filter.</p>"}</div>`;
+    } else if (section === "nodes") {
+      const list = ((state.nodes || {}).nodes || []).filter((n) => !needle || n.name.toLowerCase().includes(needle) || (n.planet || "").toLowerCase().includes(needle))
+        .sort((a, b) => (a.planet || "").localeCompare(b.planet || "") || a.name.localeCompare(b.name));
+      const byPlanet = {};
+      list.forEach((n) => { (byPlanet[n.planet || "Unknown"] = byPlanet[n.planet || "Unknown"] || []).push(n); });
+      body = Object.keys(byPlanet).sort().map((p) => `<h3 class="farm-cat-title">${esc(p)}</h3><div class="week-grid">${byPlanet[p].map((n) => `<article class="week-card" id="node-${esc(slugify(n.name))}"><h3>${esc(n.name)}</h3><p>${esc(n.planet)}${n.faction ? ` · ${esc(n.faction)}` : ""}${Array.isArray(n.levels) && n.levels.length ? ` · Levels ${esc(n.levels.join("–"))}` : ""}</p></article>`).join("")}</div>`).join("") || "<p class='muted'>No nodes match that filter.</p>";
+    } else {
+      const list = ((state.quests || {}).quests || []).filter((x) => !needle || x.name.toLowerCase().includes(needle) || (x.description || "").toLowerCase().includes(needle))
+        .sort((a, b) => a.name.localeCompare(b.name));
+      body = `<div class="week-grid">${list.map((x) => `<article class="week-card" id="quest-${esc(slugify(x.name))}"><span class="group-tag">${esc(x.type || "Quest")}</span><h3>${esc(x.name)}</h3><p>${esc(x.description || "")}</p></article>`).join("") || "<p class='muted'>No quests match that filter.</p>"}</div>`;
+    }
+    rootEl.innerHTML = `<h2 class="section-title">Codex</h2>
+      <p class="lead">Every enemy, mission node, and quest the app carries data for: enemy drop lists, node factions and levels, and quest briefings.</p>
+      <div class="list-tools">
+        <input class="search" id="codex-search" data-codex-q type="search" placeholder="Search enemies, nodes, quests" value="${esc(q)}" autocomplete="off">
+        <div class="chips">${tabs}</div>
+      </div>
+      ${body}`;
+    if (!rootEl.dataset.codexBound) {
+      rootEl.dataset.codexBound = "1";
+      rootEl.addEventListener("click", (ev) => {
+        const sec = ev.target.closest("[data-codex-section]");
+        if (sec) { state.codexSection = sec.dataset.codexSection; renderCodex(); return; }
+        const en = ev.target.closest("[data-enemy]");
+        if (en) { enemyDrawer(en.dataset.enemy); }
+      });
+      rootEl.addEventListener("input", (ev) => {
+        if (ev.target.matches("[data-codex-q]")) { state.codexQ = ev.target.value; renderCodex(); const el = $("codex-search"); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }
+      });
+    }
+    if (jumpParts[1]) {
+      const slug = jumpParts[1];
+      requestAnimationFrame(() => setTimeout(() => {
+        if (section === "enemies") {
+          const rec = ((state.enemies || {}).enemies || []).find((e) => slugify(e.name) === slug);
+          if (rec) enemyDrawer(rec.name);
+        } else {
+          const target = document.getElementById((section === "nodes" ? "node-" : "quest-") + slug);
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }, 60));
+    }
+    if (window.WFImages) window.WFImages.bind(rootEl);
+  }
+
   function renderMechanics(opts) {
     const rootEl = $("mechanics-root");
     if (!rootEl) return;
@@ -373,6 +477,16 @@
         const raw = li.textContent.replace(/^\d+\.\s*/, "").replace(/\s*Where to Farm\s*/g, " ").replace(/\s+/g, " ").trim();
         const text = raw.replace(/\s*\(rank \d+ of \d+\)\s*$/, "").trim();
         if (!text || /^empty$/i.test(text)) return;
+        const helmLine = text.match(/^Helminth:\s*(.+)$/i);
+        if (helmLine) {
+          li.innerHTML = `${esc(text)} ${farmButton(helminthName(helmLine[1]), "helminth")}`;
+          return;
+        }
+        const slotLine = text.match(/^(Aura \/ stance|Exilus):\s*(.+)$/i);
+        if (slotLine) {
+          li.innerHTML = `${esc(slotLine[1])}: ${modChip(slotLine[2], "mod")} ${farmButton(slotLine[2], "mod")}`;
+          return;
+        }
         const rank = (raw.match(/\(rank \d+ of \d+\)/) || [""])[0];
         li.innerHTML = `${modChip(text, "mod")} ${rank ? `<span class="muted small">${esc(rank)}</span>` : ""} ${farmButton(text, "mod")}`;
       });
@@ -456,7 +570,23 @@
   function helminthDrawer(ability) {
     ability = helminthName(ability);
     const donor = HELMINTH_DONORS[ability];
-    if (!donor) { farmDrawer(ability); return; }
+    if (!donor) {
+      const stats = (state.drops && state.drops.stats) || { mods: {}, arcanes: {} };
+      const modRec = (stats.mods || {})[ability];
+      const arcRec = (stats.arcanes || {})[ability];
+      if (modRec || arcRec) {
+        const kind = arcRec ? "arcane" : "mod";
+        openDrawer(`<h3 id="drawer-title">${esc(ability)}</h3>
+          <p><b>${esc(ability)}</b> is not a Helminth donor ability. It is an ${kind === "arcane" ? "arcane" : "augment mod"} that a build lists next to its Helminth choice, so there is no donor Warframe for it.</p>
+          <p class="kit-actions">${modChip(ability, kind)} ${farmButton(ability, kind)}</p>
+          <p><a class="act" href="#find-by-mod">Find builds by mod, arcane, or Helminth</a></p>`);
+      } else {
+        openDrawer(`<h3 id="drawer-title">${esc(ability)}</h3>
+          <p><b>${esc(ability)}</b> is not a Helminth donor ability, and the app carries no mod or arcane record under this name, so there is no donor Warframe or farm source to show for it.</p>
+          <p><a class="act" href="#find-by-mod">Find builds by mod, arcane, or Helminth</a></p>`);
+      }
+      return;
+    }
     openDrawer(`<h3 id="drawer-title">${esc(ability)} (Helminth)</h3>
       ${img(ability, "wf-thumb wf-thumb-lg")}
       <p><b>${esc(ability)}</b> is ${esc(donor)}'s ability, unlocked for every Warframe through the Helminth.</p>
@@ -586,10 +716,23 @@
 
   function farmDrawer(name) {
     name = cleanName(name);
-    if (/^(Tauforged )?(Crimson|Azure|Amber|Topaz|Violet|Emerald|Coalescent) Archon Shard/.test(name || "")) name = "Archon Shard";
+    if (/^(Tauforged )?(Crimson|Azure|Amber|Topaz|Violet|Emerald|Coalescent) Archon Shard/.test(name || "") && !lookupDrop(dropKeyFor(name))) name = "Archon Shard";
+    if (!lookupDrop(dropKeyFor(name)) && /^(Tauforged )?(Crimson|Azure|Amber|Topaz|Violet|Emerald): /.test(name || "")) name = "Archon Shard";
+    if (/ Incarnon$/.test(name || "") && !lookupDrop(dropKeyFor(name))) name = name.replace(/ Incarnon$/, "");
     const farm = lookupFarm(name);
-    const drop = lookupDrop(dropKeyFor(name));
-    const title = (farm && farm.name) || (drop && drop.name) || name;
+    let drop = lookupDrop(dropKeyFor(name));
+    let abilityTitle = false;
+    if (!drop && !farm && state.drops && state.drops.stats && Array.isArray(state.drops.stats.abilities)) {
+      const ab = state.drops.stats.abilities.find((a) => cleanName(a.name) === name);
+      if (ab && ab.frame === "Helminth") {
+        drop = { name, fastest: "Unlocked from the Helminth itself as it gains Metamorphosis ranks", sources: [{ kind: "note", place: "Helminth (Orbiter)", detail: "One of the Helminth's own abilities, unlocked as the Helminth gains Metamorphosis ranks from feeding and subsuming. It is not farmed from a Warframe; once unlocked, any Warframe can equip it through the Helminth." }] };
+        abilityTitle = true;
+      } else if (ab && ab.frame) {
+        const frameDrop = lookupDrop(dropKeyFor(ab.frame)) || lookupDrop(dropKeyFor(String(ab.frame).replace(/ Prime$/, "")));
+        if (frameDrop) { drop = frameDrop; abilityTitle = true; }
+      }
+    }
+    const title = abilityTitle ? name : ((farm && farm.name) || (drop && drop.name) || name);
     const sources = (drop && drop.sources) || [];
     const farmBlock = farm ? `${bestBlock(farm)}
       <p class="muted farm-alts-title">Backup choices</p>
@@ -983,7 +1126,7 @@
   function itemBySlug(slug) {
     const items = (state.drops && state.drops.items) || [];
     const arr = Array.isArray(items) ? items : Object.values(items);
-    return arr.find((it) => it && it.name && (it.slug === slug || slugify(it.name) === slug)) || null;
+    return arr.find((it) => it && it.name && (it.slug === slug || slugify(it.name) === slug)) || arr.find((it) => it && it.name && slugify(it.name) === String(slug || "").replace(/-incarnon$/, "")) || null;
   }
 
   function frameAbilitiesHtml(name) {
@@ -1023,7 +1166,7 @@
   }
 
   root.WFWave2 = {
-    load, state, renderFarming, renderMechanics, renderRelics, enhanceBuildDom, mountUpgrade,
+    load, state, renderFarming, renderMechanics, renderRelics, renderCodex, enemyDrawer, abilitiesHtml, enhanceBuildDom, mountUpgrade,
     farmDrawer, modDrawer, helminthDrawer, relicDrawer, linkifyNames, closeDrawer, bind, armorDR, lookupFarm, slugify, calculatorHtml,
     itemBySlug, itemInfoHtml, lookupDrop
   };
