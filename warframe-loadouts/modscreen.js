@@ -21,7 +21,8 @@
     cfg: null, innate: null, item: null, selected: "s0", panel: "mods", search: "", polFilter: "", showAll: false,
     loadedBuild: null, ready: false, arcaneNote: "", loadout: EMPTY_LOADOUT(), quietSave: false,
     notOwned: {}, notOwnedNames: {}, altPick: {}, preVariant: null, swapOffers: {}, sheet: null, swapNote: "",
-    itemNotOwned: {}, itemNotOwnedNames: {}, itemOffers: [], wstats: {}, wabilities: []
+    itemNotOwned: {}, itemNotOwnedNames: {}, itemOffers: [], wstats: {}, wabilities: [], arcaneStats: {},
+    arcaneNotOwned: {}, shardNotOwned: {}, shardNotOwnedKeys: {}, arcaneOffers: {}, shardOffers: {}
   };
   const $ = (id) => document.getElementById(id);
   const esc = (t) => String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -38,7 +39,7 @@
     S.game.items.forEach((i) => (S.items[i.k + ":" + i.n] = i));
     try {
       const sr = await fetch("data/stats.json", { cache: "no-store" });
-      if (sr.ok) { const st = await sr.json(); S.wstats = st.weapons || {}; S.wabilities = st.abilities || []; }
+      if (sr.ok) { const st = await sr.json(); S.wstats = st.weapons || {}; S.wabilities = st.abilities || []; S.arcaneStats = st.arcanes || {}; }
     } catch (e) { /* item substitution falls back to category ranking without stats */ }
   }
 
@@ -76,6 +77,7 @@
       exilus: { mod: "", pol: inn.exilus },
       slots: inn.slots.map((p) => ({ mod: "", pol: p })),
       arcanes: item.k === "warframe" ? ["", ""] : companionKind ? [] : [""],
+      arcaneRanks: item.k === "warframe" ? [5, 5] : companionKind ? [] : [5],
       shards: item.k === "warframe" ? (window.WFUI ? window.WFUI.emptyShards() : [{ color: "", tau: false, bonus: "" }, { color: "", tau: false, bonus: "" }, { color: "", tau: false, bonus: "" }, { color: "", tau: false, bonus: "" }, { color: "", tau: false, bonus: "" }]) : []
     };
   }
@@ -83,6 +85,7 @@
     const item = S.items[kind + ":" + name];
     if (!item) return false;
     S.notOwned = {}; S.altPick = {}; S.preVariant = null; S.sheet = null;
+    S.arcaneNotOwned = {}; S.shardNotOwned = {}; S.arcaneOffers = {}; S.shardOffers = {};
     const old = S.cfg;
     S.item = item; S.innate = innateOf(item); S.cfg = newCfg(item); S.loadedBuild = null;
     if (keepMods && old && old.kind === kind) {
@@ -90,6 +93,7 @@
       if (S.cfg.top && old.top) S.cfg.top.mod = old.top.mod;
       S.cfg.exilus.mod = old.exilus.mod;
       if (old.arcanes) S.cfg.arcanes = S.cfg.arcanes.map((_, i) => old.arcanes[i] || "");
+      if (old.arcaneRanks) S.cfg.arcaneRanks = S.cfg.arcaneRanks.map((_, i) => old.arcaneRanks[i] == null ? 5 : old.arcaneRanks[i]);
       if (kind === "warframe" && old.shards) S.cfg.shards = old.shards.map((s) => ({ color: s.color || "", tau: !!s.tau, bonus: s.bonus || "" }));
     }
     S.pools[item.k + ":" + item.n] = E.modPool(item, S.game.mods);
@@ -149,9 +153,15 @@
     const b = (S.builds.quickBuilds || []).find((x) => x.id === id);
     if (!b) return false;
     S.notOwned = {}; S.altPick = {}; S.preVariant = null; S.sheet = null;
+    S.arcaneNotOwned = {}; S.shardNotOwned = {}; S.arcaneOffers = {}; S.shardOffers = {};
     // A build whose item the arsenal data does not carry cannot be
     // edited here; fail safe instead of loading it into a wrong screen.
-    if (!setItem(b.kind, b.item, false)) return false;
+    // A few published builds carry kind "frame" where the item index
+    // keys the same kind "warframe"; align it here so those builds
+    // (the Atlas Prime ladder among them) load on every path, not
+    // only through the deep link's one-off fix-up.
+    const kind = b.kind === "frame" ? "warframe" : b.kind;
+    if (!setItem(kind, b.item, false)) return false;
     if (S.cfg.top) S.cfg.top.mod = b.top || "";
     S.cfg.exilus.mod = b.exilus || "";
     b.mods.forEach((m, i) => (S.cfg.slots[i].mod = m || ""));
@@ -166,6 +176,9 @@
       else if (S.cfg.exilus && S.cfg.exilus.mod === p.mod) S.cfg.exilus.rank = p.rank;
     });
     S.cfg.arcanes = S.cfg.arcanes.map((_, i) => (b.arcanes || [])[i] || "");
+    // Published builds seat their arcanes at max rank; the rank is the
+    // editor's to lower afterwards in the arcane's sheet.
+    S.cfg.arcaneRanks = S.cfg.arcanes.map(() => 5);
     if (S.cfg.kind === "warframe") {
       const src = b.shards && b.shards.length ? b.shards : [];
       S.cfg.shards = (window.WFUI ? window.WFUI.emptyShards() : []).map((empty, i) => {
@@ -234,13 +247,26 @@
     }
     return cfg;
   }
+  // Saved configs from before arcane ranks existed carry no
+  // arcaneRanks; give every config the full shape with max-rank
+  // defaults so the arcane sheet and cards can rely on it.
+  function normalizeArcanes(cfg) {
+    if (!cfg) return cfg;
+    const want = cfg.kind === "warframe" ? 2 : (cfg.kind === "companion" || cfg.kind === "companionWeapon") ? 0 : 1;
+    const src = Array.isArray(cfg.arcaneRanks) ? cfg.arcaneRanks : [];
+    cfg.arcaneRanks = Array.from({ length: want }, (_, i) => {
+      const r = src[i];
+      return r == null ? 5 : Math.max(0, Math.min(5, r));
+    });
+    return cfg;
+  }
   function applySavedCfg(cfg, buildId) {
     if (!cfg || !S.items[cfg.kind + ":" + cfg.item]) return false;
     const prev = S.quietSave;
     S.quietSave = true;
     setItem(cfg.kind, cfg.item, false);
     S.quietSave = prev;
-    S.cfg = normalizeShards(cfg);
+    S.cfg = normalizeArcanes(normalizeShards(cfg));
     S.loadedBuild = buildId ? (S.builds.quickBuilds || []).find((b) => b.id === buildId) || null : null;
     if (S.item) S.pools[S.item.k + ":" + S.item.n] = E.modPool(S.item, S.game.mods);
     syncRank(false);
@@ -321,7 +347,7 @@
         const s = S.loadout[kind];
         if (s && s.cfg) loadout[kind] = { cfg: s.cfg, build: s.build && s.build.id };
       }
-      localStorage.setItem("wf-modscreen-v2", JSON.stringify({ cfg: S.cfg, build: S.loadedBuild && S.loadedBuild.id, loadout, activeKind: S.cfg && S.cfg.kind, notOwned: S.notOwned, notOwnedNames: S.notOwnedNames, altPick: S.altPick, preVariant: S.preVariant, itemNotOwned: S.itemNotOwned, itemNotOwnedNames: S.itemNotOwnedNames }));
+      localStorage.setItem("wf-modscreen-v2", JSON.stringify({ cfg: S.cfg, build: S.loadedBuild && S.loadedBuild.id, loadout, activeKind: S.cfg && S.cfg.kind, notOwned: S.notOwned, notOwnedNames: S.notOwnedNames, altPick: S.altPick, preVariant: S.preVariant, itemNotOwned: S.itemNotOwned, itemNotOwnedNames: S.itemNotOwnedNames, arcaneNotOwned: S.arcaneNotOwned, shardNotOwned: S.shardNotOwned, shardNotOwnedKeys: S.shardNotOwnedKeys }));
     } catch (e) { /* private mode */ }
   }
   function restore() {
@@ -343,6 +369,9 @@
       S.preVariant = raw.preVariant || null;
       S.itemNotOwned = raw.itemNotOwned || {};
       S.itemNotOwnedNames = raw.itemNotOwnedNames || {};
+      S.arcaneNotOwned = raw.arcaneNotOwned || {};
+      S.shardNotOwned = raw.shardNotOwned || {};
+      S.shardNotOwnedKeys = raw.shardNotOwnedKeys || {};
       S.quietSave = false;
       if (ok) { save(); return true; }
     } catch (e) { /* ignore */ }
@@ -389,19 +418,21 @@
   }
   function arcaneCard(i) {
     const a = S.cfg.arcanes[i]; const key = "a" + i; const sel = S.selected === key;
-    return `<button type="button" class="aslot ${a ? "filled" : "empty"} ${sel ? "selected" : ""}" data-slot="${key}" aria-pressed="${sel}" aria-label="Arcane ${i + 1}: ${esc(a || "empty")}">
-      <span class="a-gem" aria-hidden="true">\u25C6</span><span class="a-name">${esc(a || "Arcane: tap to add")}</span></button>`;
+    const rk = arcaneRank(i);
+    return `<button type="button" class="aslot ${a ? "filled" : "empty"} ${sel ? "selected" : ""}" data-slot="${key}" aria-pressed="${sel}" aria-label="Arcane ${i + 1}: ${esc(a ? a + ", rank " + rk + " of 5" : "empty")}">
+      <span class="a-gem" aria-hidden="true">\u25C6</span><span class="a-name">${esc(a || "Arcane: tap to add")}</span>${a ? `<span class="a-rank muted">Rank ${rk} of 5</span>` : ""}${S.arcaneNotOwned[key] ? `<span class="notown-badge">Not owned</span>` : ""}</button>`;
   }
   function shardCard(i) {
     const sh = (S.cfg.shards || [])[i] || { color: "", tau: false, bonus: "" };
     const key = "h" + i; const sel = S.selected === key;
     const UI = window.WFUI;
-    const label = UI && sh.color ? UI.formatShard(sh) : "Archon Shard " + (i + 1);
+    const entryB = resolveShardBonus(sh);
+    const label = UI && sh.color ? UI.formatShard(entryB ? { color: sh.color, tau: sh.tau, bonus: entryB.id } : sh) : "Archon Shard " + (i + 1);
     const colorCls = sh.color ? " shard-" + sh.color.toLowerCase() : "";
     return `<button type="button" class="sslot ${sh.color ? "filled" : "empty"}${colorCls} ${sel ? "selected" : ""}" data-slot="${key}" aria-pressed="${sel}" aria-label="${esc(label)}">
       <span class="s-gem" aria-hidden="true"></span>
       <span class="s-name">${esc(sh.color ? ((sh.tau ? "Tauforged " : "") + sh.color) : "Shard")}</span>
-      <span class="s-bonus muted">${esc(sh.color && UI && UI.bonusById(sh.color, sh.bonus) ? UI.bonusById(sh.color, sh.bonus).label + " " + (sh.tau ? UI.bonusById(sh.color, sh.bonus).tau : UI.bonusById(sh.color, sh.bonus).regular) : "empty")}</span>
+      <span class="s-bonus muted">${esc(sh.color && entryB ? entryB.label + " " + (sh.tau ? entryB.tau : entryB.regular) : sh.color ? "bonus not in the shard table" : "empty")}</span>${S.shardNotOwned[key] ? `<span class="notown-badge">Not owned</span>` : ""}
     </button>`;
   }
 
@@ -558,12 +589,76 @@
     return E.slotCost(raw, rel);
   }
 
+  /* ---------- Arcanes and Archon Shards in the editor ----------
+     Frame builds carry their arcanes and shards into the editor with
+     the mods. Arcanes seat at a rank (0 to 5, published builds at max
+     rank) and their effect text at that rank comes from the per-rank
+     records in data/stats.json. Shards resolve to their bonus entry in
+     the shard table; a build may record a bonus under the id another
+     color uses for the same stat line (the Atlas Prime build records
+     its Violet shards as "melee_crit_damage", the Crimson id, where
+     Violet's own entry is "melee_crit_damage_violet"), so resolution
+     falls back to this color's entry carrying the same base stat.
+     Neither costs capacity, so the Forma math never sees them. */
+  function arcaneRec(name) { return (S.game.arcanes || []).find((a) => a.n === name) || null; }
+  function arcaneRank(i) {
+    const r = (S.cfg.arcaneRanks || [])[i];
+    return r == null ? 5 : Math.max(0, Math.min(5, r));
+  }
+  function cleanArcaneText(t) {
+    // The stats export repeats the rank 3+ revive line; show it once.
+    return String(t || "").replace(/(\s*\+1 Arcane Revive)+/g, " +1 Arcane Revive").replace(/\s+/g, " ").trim();
+  }
+  function arcaneRankText(name, rank) {
+    const st = (S.arcaneStats || {})[name];
+    if (st && Array.isArray(st.ranks) && st.ranks.length) {
+      const hit = st.ranks.find((x) => x.rank === rank);
+      if (hit) return cleanArcaneText(hit.text);
+      if (rank === 5 && st.description) return cleanArcaneText(st.description);
+      const below = st.ranks.filter((x) => x.rank < rank).sort((a, b) => b.rank - a.rank)[0];
+      if (below) return cleanArcaneText(below.text);
+    }
+    if (st && st.description) return cleanArcaneText(st.description);
+    const rec = arcaneRec(name);
+    return rec ? cleanArcaneText(String(rec.d || "").replace(/\n/g, " ")) : "";
+  }
+  function arcaneTypesFor(kind) {
+    return kind === "warframe" ? ["Warframe"] : kind === "primary" ? ["Primary", "Bow", "Shotgun"] : kind === "secondary" ? ["Secondary"] : kind === "melee" ? ["Melee"] : [];
+  }
+  function shardBaseLabel(label) { return String(label || "").split(" (")[0].trim(); }
+  function resolveShardBonus(sh) {
+    const UI = window.WFUI;
+    if (!UI || !sh || !sh.color || !sh.bonus) return null;
+    const exact = UI.bonusById(sh.color, sh.bonus);
+    if (exact) return exact;
+    let home = null;
+    (UI.shardColors() || []).forEach((c) => { const b = UI.bonusById(c, sh.bonus); if (b) home = b; });
+    if (!home) return null;
+    const base = shardBaseLabel(home.label);
+    return (UI.bonusList(sh.color) || []).find((b) => shardBaseLabel(b.label) === base) || null;
+  }
+  function resolvedShards() {
+    return (S.cfg.shards || []).map((s) => {
+      if (!s || !s.color) return s;
+      const b = resolveShardBonus(s);
+      return b ? { color: s.color, tau: s.tau, bonus: b.id } : s;
+    });
+  }
   function shardTotalsHtml() {
     const UI = window.WFUI;
     if (!UI || S.cfg.kind !== "warframe") return "";
-    const lines = UI.shardTotals(S.cfg.shards || []);
+    const lines = UI.shardTotals(resolvedShards());
     if (!lines.length) return `<p class="muted small shard-totals">No shard bonuses yet. Pick a color and a bonus for each slot. Values are from the wiki Archon Shard page.</p>`;
     return `<ul class="shard-totals" aria-label="Shard bonus totals">${lines.map((l) => `<li>${esc(l.text)}</li>`).join("")}</ul>`;
+  }
+  // The board's derived readout for arcanes: each seated arcane's
+  // effect at the rank it currently sits at, so the numbers on the
+  // board match the build as published (and follow the rank stepper).
+  function arcaneEffectsHtml() {
+    if (!S.cfg || !S.cfg.arcanes || !S.cfg.arcanes.some(Boolean)) return "";
+    const lines = S.cfg.arcanes.map((a, i) => a ? `<li><b>${esc(a)}</b> <span class="muted">rank ${arcaneRank(i)} of 5:</span> ${esc(arcaneRankText(a, arcaneRank(i)))}</li>` : "").filter(Boolean);
+    if (!lines.length) return "";
+    return `<ul class="shard-totals arcane-effects" aria-label="Arcane effects at their ranks">${lines.join("")}</ul>`;
   }
   /* ---------- mod alternatives (phase 6) ---------- */
   function partOf(ev, key) {
@@ -738,16 +833,14 @@
   // it is never the recommended pick. When no candidate's impact can
   // be established as clean, no recommendation is offered at all, and
   // the offer's language stays at "closest swap" everywhere.
-  function worksAgainst(name) {
+  function worksAgainstDesc(desc) {
     const A = window.WFAlts;
-    const m = S.mods[name];
-    if (!m) return false;
     if (A) {
-      const lines = A.statLines(m);
+      const lines = A.statLines({ d: desc || "" });
       if (lines.some((l) => l.value < 0 && !/^weapon recoil\b/i.test(l.stat))) return true;
       if (lines.some((l) => l.value > 0 && /^weapon recoil\b/i.test(l.stat))) return true;
     }
-    return String(m.d || "").split("\n").some((raw) => {
+    return String(desc || "").split("\n").some((raw) => {
       const t = raw.trim();
       if (!t || /enem/i.test(t)) return false;
       return /^you lose\b/i.test(t)
@@ -757,6 +850,11 @@
         || /at the cost of/i.test(t)
         || /\d+(?:\.\d+)?%\s+reduced\s+(range|duration|strength|efficiency|speed)\b/i.test(t);
     });
+  }
+  function worksAgainst(name) {
+    const m = S.mods[name];
+    if (!m) return false;
+    return worksAgainstDesc(m.d);
   }
   // How close a candidate's effect sits to the marked mod's effect on
   // this build: 0 = it gives a stat the marked mod gives, 1 = it gives
@@ -879,6 +977,315 @@
     save();
     return true;
   }
+  function markEdited() {
+    if (S.loadedBuild) S.loadedBuild = { ...S.loadedBuild, title: S.loadedBuild.title.replace(/ \(edited\)$/, "") + " (edited)" };
+  }
+
+  /* ---------- Not-owned swaps for arcanes and shards ----------
+     The same treatment the mods get, under the same rules: one
+     eligibility gate (offerEligible for arcane names, shardEligible
+     for shard combinations), marked pieces never offered back, the
+     offer revalidated at the moment it is taken, and the published
+     build framed as staying as it is with the swap the user's own
+     choice. Arcane offers rank by closeness to the marked arcane's
+     effect on this build and state the plain loss and gain where the
+     data supports it. Shard offers only ever grant the marked
+     shard's own stat line: the same shard in its other form first,
+     then the same bonus from another color, with the size difference
+     and the line's new total stated. An unrelated bonus never
+     headlines a shard offer. */
+  function arcaneHeadline(name, rank) {
+    const text = arcaneRankText(name, rank);
+    const stats = statsInText({ d: text });
+    if (!stats.length) return { stat: "", value: 0, unit: "" };
+    const stat = stats[0];
+    const at = text.indexOf(stat);
+    const before = at >= 0 ? text.slice(0, at) : "";
+    const nums = [...before.matchAll(/([+-]?[\d.]+)\s*(%|x)?/g)];
+    const last = nums[nums.length - 1];
+    return { stat, value: last ? parseFloat(last[1]) : 0, unit: last && last[2] ? last[2] : "" };
+  }
+  function bestArcaneSwaps(key) {
+    const i = Number(key.slice(1));
+    const marked = S.cfg.arcanes[i];
+    if (!marked || !arcaneRec(marked)) return [];
+    const head = arcaneHeadline(marked, arcaneRank(i));
+    const markedStats = statsInText({ d: arcaneRankText(marked, arcaneRank(i)) });
+    const buildStats = new Set();
+    const collect = (en) => { if (en && en.mod && S.mods[en.mod]) statsInText(S.mods[en.mod]).forEach((s) => buildStats.add(s)); };
+    collect(S.cfg.top); collect(S.cfg.exilus); (S.cfg.slots || []).forEach(collect);
+    const types = arcaneTypesFor(S.cfg.kind);
+    const seated = new Set(S.cfg.arcanes.filter(Boolean));
+    const out = [];
+    (S.game.arcanes || []).forEach((c) => {
+      if (!types.includes(c.t) || c.n === marked || seated.has(c.n)) return;
+      if (!offerEligible(c.n)) return;
+      const cStats = statsInText({ d: arcaneRankText(c.n, 5) });
+      let close = 2;
+      if (head.stat && cStats.includes(head.stat)) close = 0;
+      else if (cStats.some((s) => markedStats.includes(s)) || cStats.some((s) => buildStats.has(s))) close = 1;
+      out.push({ name: c.n, close, value: arcaneHeadline(c.n, 5).value || 0, against: worksAgainstDesc(arcaneRankText(c.n, 5)) });
+    });
+    out.sort((a, b) => a.close - b.close || b.value - a.value || a.name.localeCompare(b.name));
+    // A candidate that works against the build keeps its closeness
+    // place among the alternatives with its tradeoff stated, but
+    // never headlines; if every candidate does, no offer is made.
+    const headIdx = out.findIndex((c) => !c.against);
+    if (headIdx < 0) return [];
+    if (headIdx > 0) { const h = out.splice(headIdx, 1)[0]; out.unshift(h); }
+    return out.slice(0, 3);
+  }
+  function arcaneDeltaLine(key, cand) {
+    const i = Number(key.slice(1));
+    const marked = S.cfg.arcanes[i];
+    const a = arcaneHeadline(marked, arcaneRank(i));
+    const b = arcaneHeadline(cand.name, 5);
+    if (!a.stat || !b.stat) return "";
+    const fmt = (p) => (p.value > 0 ? "+" : "") + p.value + (p.unit || "") + " " + p.stat;
+    if (a.stat === b.stat) {
+      if (a.value === b.value) return "Same headline effect as " + marked + ": " + fmt(b) + ".";
+      return "Against " + marked + " (" + fmt(a) + "), this gives " + fmt(b) + ".";
+    }
+    return "You give up " + marked + "'s " + fmt(a) + " and gain " + fmt(b) + ".";
+  }
+  function arcaneOfferHtml(key) {
+    const i = Number(key.slice(1));
+    const marked = S.cfg.arcanes[i];
+    const cands = bestArcaneSwaps(key);
+    S.arcaneOffers[key] = cands;
+    if (!cands.length) {
+      return `<div class="swap-offer"><h4>You do not have ${esc(marked)}</h4>
+        <p class="swap-why">No swap to offer for this arcane right now. The published build stays as it is. Pick from the full arcane list in the panel, or leave the slot as the build has it.</p></div>`;
+    }
+    const best = cands[0];
+    const bestDelta = arcaneDeltaLine(key, best);
+    const alts = cands.slice(1).map((c) => { const d = arcaneDeltaLine(key, c); return `<li><button type="button" class="pick" data-act="aswap-pick" data-aswap="${esc(c.name)}">
+        <span class="pk-top"><span class="pk-name">${esc(c.name)}</span><span class="pk-cost">rank 5</span></span>
+        <span class="pk-desc muted">${c.against ? "Tradeoff: " : ""}${esc(arcaneRankText(c.name, 5))}</span>${d ? `
+        <span class="pk-desc muted">${esc(d)}</span>` : ""}</button></li>`; }).join("");
+    return `<div class="swap-offer" role="group" aria-label="Replacement for ${esc(marked)}">
+      <h4>You do not have ${esc(marked)}. The published build stays as it is, and swapping is your choice. Closest swap for this arcane:</h4>
+      <p class="swap-best"><span class="swap-best-name">${esc(best.name)}</span></p>
+      <p class="swap-why">${esc(best.name)} at rank 5: ${esc(arcaneRankText(best.name, 5))}</p>
+      ${bestDelta ? `<p class="swap-why">${esc(bestDelta)}</p>` : ""}
+      <button type="button" class="act primary" data-act="aswap-best">Use ${esc(best.name)} instead</button>
+      ${alts ? `<p class="muted small swap-alt-head">Other options:</p><ul class="modpick">${alts}</ul>` : ""}
+    </div>`;
+  }
+  function swapInArcane(key, name) {
+    const i = Number(key.slice(1));
+    if (!S.cfg.arcanes[i] || !name) return false;
+    const rec = arcaneRec(name);
+    if (!rec) return false;
+    if (!offerEligible(name)) return false;
+    if (!arcaneTypesFor(S.cfg.kind).includes(rec.t)) return false;
+    if (S.cfg.arcanes.some((a, j) => j !== i && a === name)) return false;
+    S.cfg.arcanes[i] = name;
+    S.cfg.arcaneRanks[i] = 5;
+    delete S.arcaneNotOwned[key];
+    markEdited();
+    save();
+    return true;
+  }
+  function toggleArcaneNotOwned(key) {
+    const i = Number(key.slice(1));
+    const name = S.cfg.arcanes[i];
+    if (!name) return;
+    if (S.arcaneNotOwned[key]) { delete S.arcaneNotOwned[key]; delete S.notOwnedNames[name]; }
+    else { S.arcaneNotOwned[key] = true; S.notOwnedNames[name] = true; }
+    save();
+  }
+  // Registry keys use the RESOLVED bonus id, so a shard marked not
+  // owned under a build's raw recorded id stays excluded when the
+  // same shard is later described by its resolved table entry.
+  function shardKeyOf(sh) {
+    if (!sh) return "";
+    const b = resolveShardBonus(sh);
+    return (sh.color || "") + "|" + (sh.tau ? "1" : "0") + "|" + (b ? b.id : (sh.bonus || ""));
+  }
+  function shardEligible(sh) { return !S.shardNotOwnedKeys[shardKeyOf(sh)]; }
+  function shardNum(b, tau) { return parseFloat(String(tau ? b.tau : b.regular).replace(/[^\d.]/g, "")) || 0; }
+  function shardFmtNum(x) { return Number.isInteger(x) ? String(x) : String(Math.round(x * 10) / 10); }
+  function shardUnit(b) { return b && b.stack === "percent" ? "%" : ""; }
+  // The summed size of one stat line across the seated shards, with
+  // an optional single slot replaced, so an offer states the line's
+  // total before and after rather than one shard's share alone.
+  function shardLineTotal(base, overrideIdx, override) {
+    let sum = 0;
+    (S.cfg.shards || []).forEach((s, j) => {
+      const sh = j === overrideIdx && override ? override : s;
+      if (!sh || !sh.color) return;
+      const b = resolveShardBonus(sh);
+      if (b && shardBaseLabel(b.label) === base) sum += shardNum(b, sh.tau);
+    });
+    return sum;
+  }
+  function bestShardSwaps(key) {
+    const UI = window.WFUI;
+    if (!UI) return [];
+    const i = Number(key.slice(1));
+    const sh = (S.cfg.shards || [])[i];
+    if (!sh || !sh.color) return [];
+    const marked = resolveShardBonus(sh);
+    if (!marked) return [];
+    const base = shardBaseLabel(marked.label);
+    const seen = new Set([shardKeyOf(sh)]);
+    const out = [];
+    const push = (color, tau, entryB, tier) => {
+      const cand = { color, tau, bonus: entryB.id };
+      const k = shardKeyOf(cand);
+      if (seen.has(k)) return;
+      seen.add(k);
+      if (!shardEligible(cand)) return;
+      if (UI.shardIneligible(S.cfg.item, color, entryB.id)) return;
+      out.push({ color, tau, bonus: entryB.id, entry: entryB, tier, value: shardNum(entryB, tau) });
+    };
+    push(sh.color, !sh.tau, marked, 0);
+    (UI.shardColors() || []).forEach((c) => {
+      if (c === sh.color) return;
+      (UI.bonusList(c) || []).forEach((b) => { if (shardBaseLabel(b.label) === base) push(c, sh.tau, b, 1); });
+    });
+    (UI.shardColors() || []).forEach((c) => {
+      if (c === sh.color) return;
+      (UI.bonusList(c) || []).forEach((b) => { if (shardBaseLabel(b.label) === base) push(c, !sh.tau, b, 2); });
+    });
+    out.sort((a, b) => a.tier - b.tier || b.value - a.value || a.color.localeCompare(b.color));
+    return out.slice(0, 3);
+  }
+  function shardSwapWhy(key, cand, marked, sh) {
+    const i = Number(key.slice(1));
+    const base = shardBaseLabel(marked.label);
+    const unit = shardUnit(marked);
+    const before = shardLineTotal(base, -1, null);
+    const after = shardLineTotal(base, i, { color: cand.color, tau: cand.tau, bonus: cand.bonus });
+    const lineTxt = `The ${base} line across your shards goes from +${shardFmtNum(before)}${unit} to +${shardFmtNum(after)}${unit}.`;
+    if (cand.color === sh.color && cand.bonus === marked.id) {
+      return `The same ${sh.color} shard in its ${cand.tau ? "Tauforged" : "regular"} form: ${cand.entry.label} ${cand.tau ? cand.entry.tau : cand.entry.regular} instead of ${sh.tau ? marked.tau : marked.regular} on this slot. ${lineTxt}`;
+    }
+    let t = `A ${cand.tau ? "Tauforged " : ""}${cand.color} shard grants the same ${base}: ${cand.entry.label} ${cand.tau ? cand.entry.tau : cand.entry.regular} on this slot, against ${sh.tau ? marked.tau : marked.regular} now. ${lineTxt}`;
+    if (cand.entry.label !== marked.label) t += ` The bonus text differs from the ${sh.color} version: this one reads "${cand.entry.label}" where yours reads "${marked.label}".`;
+    return t;
+  }
+  function shardOfferHtml(key) {
+    const i = Number(key.slice(1));
+    const sh = (S.cfg.shards || [])[i];
+    const marked = sh && resolveShardBonus(sh);
+    const label = sh && sh.color ? ((sh.tau ? "Tauforged " : "") + sh.color + (marked ? " (" + marked.label + " " + (sh.tau ? marked.tau : marked.regular) + ")" : "")) : "this shard";
+    const cands = marked ? bestShardSwaps(key) : [];
+    S.shardOffers[key] = cands;
+    if (!cands.length) {
+      return `<div class="swap-offer"><h4>You do not have ${esc(label)}</h4>
+        <p class="swap-why">${marked ? "No other shard grants the same stat line, so there is no honest swap to offer. The published build stays as it is." : "This shard's bonus is not in the shard table, so no swap can be priced against it. The published build stays as it is."}</p></div>`;
+    }
+    const best = cands[0];
+    const bestName = (best.tau ? "Tauforged " : "") + best.color;
+    const alts = cands.slice(1).map((c) => `<li><button type="button" class="pick" data-act="hswap-pick" data-hswap="${esc(shardKeyOf(c))}">
+        <span class="pk-top"><span class="pk-name">${esc((c.tau ? "Tauforged " : "") + c.color)}</span><span class="pk-cost">${esc(c.entry.label + " " + (c.tau ? c.entry.tau : c.entry.regular))}</span></span>
+        <span class="pk-desc muted">${esc(shardSwapWhy(key, c, marked, sh))}</span></button></li>`).join("");
+    return `<div class="swap-offer" role="group" aria-label="Replacement for ${esc(label)}">
+      <h4>You do not have ${esc(label)}. The published build stays as it is, and swapping is your choice. Closest swap for this shard:</h4>
+      <p class="swap-best"><span class="swap-best-name">${esc(bestName)}</span></p>
+      <p class="swap-why">${esc(shardSwapWhy(key, best, marked, sh))}</p>
+      <button type="button" class="act primary" data-act="hswap-best">Use ${esc(bestName)} instead</button>
+      ${alts ? `<p class="muted small swap-alt-head">Other options:</p><ul class="modpick">${alts}</ul>` : ""}
+    </div>`;
+  }
+  function swapInShard(key, encoded) {
+    const UI = window.WFUI;
+    if (!UI || !encoded) return false;
+    const i = Number(key.slice(1));
+    const sh = (S.cfg.shards || [])[i];
+    if (!sh || !sh.color) return false;
+    const parts = String(encoded).split("|");
+    const cand = { color: parts[0] || "", tau: parts[1] === "1", bonus: parts[2] || "" };
+    if (!cand.color || !cand.bonus) return false;
+    if (!shardEligible(cand)) return false;
+    const entryB = UI.bonusById(cand.color, cand.bonus);
+    if (!entryB) return false;
+    if (UI.shardIneligible(S.cfg.item, cand.color, cand.bonus)) return false;
+    // The candidate must still grant the marked shard's stat line.
+    const marked = resolveShardBonus(sh);
+    if (!marked || shardBaseLabel(entryB.label) !== shardBaseLabel(marked.label)) return false;
+    S.cfg.shards[i] = cand;
+    delete S.shardNotOwned[key];
+    markEdited();
+    save();
+    return true;
+  }
+  function toggleShardNotOwned(key) {
+    const i = Number(key.slice(1));
+    const sh = (S.cfg.shards || [])[i];
+    if (!sh || !sh.color) return;
+    if (S.shardNotOwned[key]) { const k = S.shardNotOwned[key]; delete S.shardNotOwned[key]; if (k) delete S.shardNotOwnedKeys[k]; }
+    else { const k = shardKeyOf(sh); S.shardNotOwned[key] = k; S.shardNotOwnedKeys[k] = true; }
+    save();
+  }
+  // Seating the marked shard combo by hand in the panel is the user
+  // saying they have it after all: reverse the mark in full (M-02).
+  function shardManualFix(key) {
+    const stored = S.shardNotOwned[key];
+    if (!stored) return;
+    const i = Number(key.slice(1));
+    const sh = (S.cfg.shards || [])[i];
+    if (sh && shardKeyOf(sh) === stored) { delete S.shardNotOwned[key]; delete S.shardNotOwnedKeys[stored]; save(); }
+  }
+  function arcaneSheetHtml(key) {
+    const i = Number(key.slice(1));
+    const name = S.cfg.arcanes[i];
+    if (!name) return "";
+    const head = `<div class="msheet-head"><div class="msheet-title"><span class="kicker">${esc(slotLabel(key, S.cfg.kind))} \u00B7 ${esc(S.cfg.item)}</span><h3>\u25C6 ${esc(name)}</h3></div>
+      <button type="button" class="act sm msheet-x" data-act="sheet-x" aria-label="Close">Close</button></div>`;
+    if (S.arcaneNotOwned[key]) {
+      return `<div class="msheet-back" data-act="sheet-close"><div class="msheet" role="dialog" aria-modal="true" aria-label="Swaps for ${esc(name)}">
+        ${head}
+        ${S.swapNote ? `<p class="warn-list" role="status">${esc(S.swapNote)}</p>` : ""}
+        ${arcaneOfferHtml(key)}
+        <div class="msheet-acts"><button type="button" class="act sm" data-act="notown">I do have ${esc(name)} after all</button></div>
+      </div></div>`;
+    }
+    const rank = arcaneRank(i);
+    const stepper = `<div class="msheet-rank"><span>Rank</span>
+        <button type="button" class="act" data-act="rank-" ${rank <= 0 ? "disabled" : ""} aria-label="Lower rank">\u2212</button>
+        <b class="msheet-ranknum">${rank}</b><span class="muted">of 5</span>
+        <button type="button" class="act" data-act="rank+" ${rank >= 5 ? "disabled" : ""} aria-label="Raise rank">+</button></div>`;
+    return `<div class="msheet-back" data-act="sheet-close"><div class="msheet" role="dialog" aria-modal="true" aria-label="Options for ${esc(name)}">
+      ${head}
+      <p class="msheet-cost">Arcanes use <b>no capacity</b>. This one sits at rank <b>${rank} of 5</b>.</p>
+      <p class="msheet-desc muted">${esc(arcaneRankText(name, rank))}</p>
+      ${stepper}
+      <div class="msheet-acts">
+        <button type="button" class="act" data-act="notown">I do not have this arcane</button>
+        <button type="button" class="act danger" data-act="remove">Remove this arcane</button>
+      </div>
+    </div></div>`;
+  }
+  function shardSheetHtml(key) {
+    const i = Number(key.slice(1));
+    const sh = (S.cfg.shards || [])[i];
+    if (!sh || !sh.color) return "";
+    const entryB = resolveShardBonus(sh);
+    const title = (sh.tau ? "Tauforged " : "") + sh.color;
+    const head = `<div class="msheet-head"><div class="msheet-title"><span class="kicker">${esc(slotLabel(key, S.cfg.kind))} \u00B7 ${esc(S.cfg.item)}</span><h3>${esc(title)}</h3></div>
+      <button type="button" class="act sm msheet-x" data-act="sheet-x" aria-label="Close">Close</button></div>`;
+    if (S.shardNotOwned[key]) {
+      return `<div class="msheet-back" data-act="sheet-close"><div class="msheet" role="dialog" aria-modal="true" aria-label="Swaps for ${esc(title)}">
+        ${head}
+        ${S.swapNote ? `<p class="warn-list" role="status">${esc(S.swapNote)}</p>` : ""}
+        ${shardOfferHtml(key)}
+        <div class="msheet-acts"><button type="button" class="act sm" data-act="notown">I do have this shard after all</button></div>
+      </div></div>`;
+    }
+    const bonusLine = entryB ? `${esc(entryB.label)} <b>${esc(sh.tau ? entryB.tau : entryB.regular)}</b>` : "Its bonus is not in the shard table.";
+    return `<div class="msheet-back" data-act="sheet-close"><div class="msheet" role="dialog" aria-modal="true" aria-label="Options for ${esc(title)}">
+      ${head}
+      <p class="msheet-cost">Archon Shards use <b>no capacity</b>. Bonus on this frame: ${bonusLine}.</p>
+      <p class="msheet-desc muted">${esc(sh.color)}${sh.tau ? ", Tauforged" : ", regular"}. Change the color or bonus from the panel list, or mark it not owned and the closest swaps appear here.</p>
+      <div class="msheet-acts">
+        <button type="button" class="act" data-act="notown">I do not have this shard</button>
+        <button type="button" class="act danger" data-act="remove">Remove this shard</button>
+      </div>
+    </div></div>`;
+  }
 
   /* ---------- One sheet per mod ----------
      Owner's instruction: tapping a mod opens ONE focused sheet for
@@ -892,6 +1299,8 @@
   function sheetHtml(r) {
     if (!S.sheet) return "";
     const key = S.sheet;
+    if (key[0] === "a") return arcaneSheetHtml(key);
+    if (key[0] === "h") return shardSheetHtml(key);
     const e = entry(key);
     if (!e || !e.mod) return "";
     const m = S.mods[e.mod];
@@ -1097,7 +1506,7 @@
             ${formaPanel(r)}
             <div class="board">
               <div class="board-mods">${grid}</div>
-              ${S.cfg.arcanes.length ? `<div class="board-arc"><span class="kicker">Arcanes</span>${S.cfg.arcanes.map((_, i) => arcaneCard(i)).join("")}</div>` : ""}
+              ${S.cfg.arcanes.length ? `<div class="board-arc"><span class="kicker">Arcanes</span>${S.cfg.arcanes.map((_, i) => arcaneCard(i)).join("")}${arcaneEffectsHtml()}</div>` : ""}
               ${k === "warframe" ? `<div class="board-shards"><span class="kicker">Archon Shards</span><div class="shard-row">${(S.cfg.shards || [0,1,2,3,4]).map((_, i) => shardCard(i)).join("")}</div>${shardTotalsHtml()}</div>` : ""}
             </div>
             ${problems}
@@ -1107,7 +1516,7 @@
               <button type="button" class="act" data-act="clear">Clear mods</button>
             </div>
             ${altPanel(r)}
-            <p class="muted small">Tap a mod on the board and one sheet opens for just that mod: change its rank, remove it, or tap "I do not have this mod" and the closest swaps appear in the same sheet. Tap an empty slot, then pick a mod from the list on the right to fill it. The bar at the top of the board shows how much capacity your mods use. If it goes over, Forma is the fix.</p>
+            <p class="muted small">Tap a mod on the board and one sheet opens for just that mod: change its rank, remove it, or tap "I do not have this mod" and the closest swaps appear in the same sheet. Arcanes and Archon Shards work the same way: tap one for its sheet, its rank or bonus, and its own "I do not have this" swaps. Tap an empty slot, then pick from the list on the right to fill it. The bar at the top of the board shows how much capacity your mods use. If it goes over, Forma is the fix.</p>
           </div>
           <aside class="ars-side" aria-label="Slot options">${sidePanel(r)}</aside>
         </div>
@@ -1258,10 +1667,14 @@
     if (slot && slot.closest("#mods-root")) {
       S.selected = slot.dataset.slot; S.search = ""; S.arcaneNote = "";
       if ((S.selected[0] === "a" || S.selected[0] === "h") && S.panel === "polarity") S.panel = "mods";
-      // Tapping a filled mod slot opens its sheet; tapping an empty
-      // slot (or an arcane/shard slot) keeps the pick-from-the-list flow.
+      // Tapping a filled slot opens its sheet: a mod slot, a seated
+      // arcane, or a seated shard. Tapping an empty slot keeps the
+      // pick-from-the-list flow in the panel.
       const se = entry(S.selected);
-      S.sheet = se && se.mod ? S.selected : null;
+      let filled = !!(se && se.mod);
+      if (!filled && S.selected[0] === "a") filled = !!S.cfg.arcanes[Number(S.selected.slice(1))];
+      if (!filled && S.selected[0] === "h") { const sh = (S.cfg.shards || [])[Number(S.selected.slice(1))]; filled = !!(sh && sh.color); }
+      S.sheet = filled ? S.selected : null;
       S.swapNote = "";
       renderModScreen(); return;
     }
@@ -1269,12 +1682,19 @@
     const pm = t.closest("[data-mod]"); if (pm) { placeMod(S.selected, pm.dataset.mod); S.loadedBuild = S.loadedBuild && { ...S.loadedBuild, title: S.loadedBuild.title.replace(/ \(edited\)$/, "") + " (edited)" }; renderModScreen(); return; }
     const pa = t.closest("[data-arcane]"); if (pa) {
       const i = Number(S.selected.slice(1));
+      const key = S.selected;
       const name = pa.dataset.arcane;
       if (S.cfg.arcanes.includes(name) && S.cfg.arcanes[i] !== name) {
         S.arcaneNote = "That arcane is already in the other slot";
       } else {
+        // Seating a marked arcane by hand from the full list is the
+        // user saying they have it after all: reverse the mark (M-02).
+        const markedName = S.arcaneNotOwned[key] ? S.cfg.arcanes[i] : "";
         S.cfg.arcanes[i] = name;
+        S.cfg.arcaneRanks[i] = 5;
         S.arcaneNote = "";
+        if (S.arcaneNotOwned[key]) delete S.arcaneNotOwned[key];
+        if (markedName && markedName === name) delete S.notOwnedNames[name];
         save();
       }
       renderModScreen(); return;
@@ -1284,10 +1704,10 @@
       const i = Number(S.selected.slice(1)); const sh = S.cfg.shards[i];
       const next = sc.dataset.shardColor;
       if (sh.color !== next) { sh.color = next; sh.bonus = ""; }
-      save(); renderModScreen(); return;
+      save(); shardManualFix(S.selected); renderModScreen(); return;
     }
     const sb = t.closest("[data-shard-bonus]");
-    if (sb && S.selected[0] === "h") { S.cfg.shards[Number(S.selected.slice(1))].bonus = sb.dataset.shardBonus; save(); renderModScreen(); return; }
+    if (sb && S.selected[0] === "h") { S.cfg.shards[Number(S.selected.slice(1))].bonus = sb.dataset.shardBonus; save(); shardManualFix(S.selected); renderModScreen(); return; }
     const pf = t.closest("[data-polfilter]"); if (pf) { S.polFilter = pf.dataset.polfilter; renderModScreen(); return; }
     const sp = t.closest("[data-setpol]"); if (sp) { const e = entry(S.selected); if (e) { e.pol = sp.dataset.setpol; save(); } renderModScreen(); return; }
     const lb = t.closest("[data-loadbuild]"); if (lb) { S.sheet = null; loadBuild(lb.dataset.loadbuild); S.panel = "mods"; renderModScreen(); return; }
@@ -1323,6 +1743,19 @@
         else { S.notOwned[S.selected] = true; S.notOwnedNames[e.mod] = true; }
         save();
       }
+      if (a === "notown" && S.selected[0] === "a") toggleArcaneNotOwned(S.selected);
+      if (a === "notown" && S.selected[0] === "h") toggleShardNotOwned(S.selected);
+      if (a === "aswap-best" && S.arcaneOffers[S.selected] && S.arcaneOffers[S.selected].length) {
+        if (swapInArcane(S.selected, S.arcaneOffers[S.selected][0].name)) S.sheet = null;
+        else S.swapNote = "That swap no longer fits this build, so the offer below has been refreshed.";
+      }
+      if (a === "aswap-pick") { const c = ((S.arcaneOffers || {})[S.selected] || []).find((x) => x.name === act.dataset.aswap); if (c) { if (swapInArcane(S.selected, c.name)) S.sheet = null; else S.swapNote = "That swap no longer fits this build, so the offer below has been refreshed."; } }
+      if (a === "hswap-best" && S.shardOffers[S.selected] && S.shardOffers[S.selected].length) {
+        const c = S.shardOffers[S.selected][0];
+        if (swapInShard(S.selected, shardKeyOf(c))) S.sheet = null;
+        else S.swapNote = "That swap no longer fits this build, so the offer below has been refreshed.";
+      }
+      if (a === "hswap-pick" && act.dataset.hswap) { if (swapInShard(S.selected, act.dataset.hswap)) S.sheet = null; else S.swapNote = "That swap no longer fits this build, so the offer below has been refreshed."; }
       if (a === "swap-best" && S.swapOffers && S.swapOffers[S.selected] && S.swapOffers[S.selected].length) {
         // swapIn revalidates against the build as it stands now (M-05);
         // on a refusal the sheet stays open on the refreshed offer.
@@ -1344,12 +1777,13 @@
         stashCurrent();
         save();
       }
-      if (a === "clear") { S.cfg.slots.forEach((s) => (s.mod = "")); S.cfg.exilus.mod = ""; if (S.cfg.top) S.cfg.top.mod = ""; S.cfg.arcanes = S.cfg.arcanes.map(() => ""); if (S.cfg.shards) S.cfg.shards = S.cfg.kind === "warframe" && window.WFUI ? window.WFUI.emptyShards() : []; S.loadedBuild = null; S.notOwned = {}; S.altPick = {}; S.preVariant = null; save(); }
+      if (a === "clear") { S.cfg.slots.forEach((s) => (s.mod = "")); S.cfg.exilus.mod = ""; if (S.cfg.top) S.cfg.top.mod = ""; S.cfg.arcanes = S.cfg.arcanes.map(() => ""); S.cfg.arcaneRanks = S.cfg.arcanes.map(() => 5); if (S.cfg.shards) S.cfg.shards = S.cfg.kind === "warframe" && window.WFUI ? window.WFUI.emptyShards() : []; S.loadedBuild = null; S.notOwned = {}; S.altPick = {}; S.preVariant = null; S.arcaneNotOwned = {}; S.shardNotOwned = {}; save(); }
       if (a === "clear") S.sheet = null;
-      if (a === "clear-shard" && S.selected[0] === "h") { S.cfg.shards[Number(S.selected.slice(1))] = { color: "", tau: false, bonus: "" }; save(); }
-      if (a === "remove") { if (e) { e.mod = ""; delete S.notOwned[S.selected]; delete S.altPick[S.selected]; } else if (S.selected[0] === "a") S.cfg.arcanes[Number(S.selected.slice(1))] = ""; else if (S.selected[0] === "h") S.cfg.shards[Number(S.selected.slice(1))] = { color: "", tau: false, bonus: "" }; save(); }
+      if (a === "clear-shard" && S.selected[0] === "h") { S.cfg.shards[Number(S.selected.slice(1))] = { color: "", tau: false, bonus: "" }; delete S.shardNotOwned[S.selected]; save(); }
+      if (a === "remove") { if (e) { e.mod = ""; delete S.notOwned[S.selected]; delete S.altPick[S.selected]; } else if (S.selected[0] === "a") { const ai = Number(S.selected.slice(1)); S.cfg.arcanes[ai] = ""; S.cfg.arcaneRanks[ai] = 5; delete S.arcaneNotOwned[S.selected]; } else if (S.selected[0] === "h") { S.cfg.shards[Number(S.selected.slice(1))] = { color: "", tau: false, bonus: "" }; delete S.shardNotOwned[S.selected]; } save(); }
       if (a === "remove") S.sheet = null;
       if ((a === "rank-" || a === "rank+") && e && e.mod) { const m = S.mods[e.mod]; const cur = e.rank == null ? m.r : e.rank; e.rank = Math.max(0, Math.min(m.r, cur + (a === "rank+" ? 1 : -1))); save(); }
+      if ((a === "rank-" || a === "rank+") && S.selected[0] === "a" && S.cfg.arcanes[Number(S.selected.slice(1))]) { const ai = Number(S.selected.slice(1)); S.cfg.arcaneRanks[ai] = Math.max(0, Math.min(5, arcaneRank(ai) + (a === "rank+" ? 1 : -1))); save(); }
       renderModScreen();
     }
   }
@@ -1367,7 +1801,7 @@
     if (!t.closest || !t.closest("#mods-root")) return;
     if (t.id === "ms-kind" || t.id === "ms-item") S.sheet = null;
     if (t.dataset.input === "showall") { S.showAll = t.checked; renderModScreen(); return; }
-    if (t.hasAttribute("data-shard-tau") && S.selected[0] === "h") { S.cfg.shards[Number(S.selected.slice(1))].tau = t.checked; save(); renderModScreen(); return; }
+    if (t.hasAttribute("data-shard-tau") && S.selected[0] === "h") { S.cfg.shards[Number(S.selected.slice(1))].tau = t.checked; save(); shardManualFix(S.selected); renderModScreen(); return; }
     if (t.id === "ms-kind") { activateSlot(t.value); renderModScreen(); return; }
     if (t.id === "ms-item") { if (setItem(S.cfg.kind, t.value, true)) { renderModScreen(); } else { t.classList.add("bad"); } return; }
     if (t.id === "ms-rank") {
@@ -1391,6 +1825,11 @@
 
       const root = $("mods-root"); if (root) root.innerHTML = `<p class="error">${esc(e.message)}</p>`; return;
     }
+    // A few published builds carry kind "frame" where every consumer
+    // (the item index, the loadout assembler, this screen's build
+    // lists) keys the same kind "warframe"; align them once here so
+    // those builds load on every path into the editor.
+    (S.builds.quickBuilds || []).forEach((b) => { if (b && b.kind === "frame") b.kind = "warframe"; });
     // Canonicalize build mod/arcane names to the game-data casing (the builds
     // file predates the casing pass and this screen's lookups are exact-match).
     const canon = {};
