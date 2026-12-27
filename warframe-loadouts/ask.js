@@ -1,7 +1,7 @@
 /* Ask Anonymousx6x drawer and Report Issue / Feedback.
    Ask talks to the Warframe Loadouts helper service and always sends matching
-   snippets from the app's own data files as context. Feedback opens the
-   visitor's email app, addressed to the site's feedback inbox. */
+   snippets from the app's own data files as context. Feedback is moving to
+   an in-app form and is paused until that form is live. */
 (function () {
   "use strict";
   const SERVICE = "https://warframe-ai-proxy.anonymousx6x.workers.dev";
@@ -41,13 +41,7 @@
             <div id="ask-thread" aria-live="polite"></div>
           </div>
           <div id="ask-pane-feedback" hidden>
-            <form id="feedback-form">
-              <label for="feedback-input">What is wrong, missing, or worth adding?</label>
-              <textarea id="feedback-input" class="search" rows="5" placeholder="Describe the issue or idea. The page you are on is attached automatically." style="width:100%;resize:vertical"></textarea>
-              <p class="muted">Sending opens your email app with your message and the current page filled in, addressed to this site's feedback inbox. If a screenshot helps, attach it to the email before you send it.</p>
-              <p><button type="submit" class="act primary" id="feedback-send">Send feedback by email</button>
-              <span class="muted" id="feedback-status" role="status"></span></p>
-            </form>
+            <p class="muted">Feedback is moving to an in-app form and will be back shortly.</p>
           </div>
         </div>
       </div>`;
@@ -58,7 +52,6 @@
       if (tab) switchTab(tab.dataset.askTab);
     });
     $("ask-form").addEventListener("submit", onAsk);
-    $("feedback-form").addEventListener("submit", onFeedback);
     return overlay;
   }
 
@@ -68,7 +61,7 @@
     $("ask-pane-feedback").hidden = which !== "feedback";
     overlay.querySelectorAll("[data-ask-tab]").forEach((b) =>
       b.setAttribute("aria-selected", b.dataset.askTab === which ? "true" : "false"));
-    const input = $(which === "ask" ? "ask-input" : "feedback-input");
+    const input = which === "ask" ? $("ask-input") : null;
     if (input) input.focus();
   }
 
@@ -211,18 +204,6 @@
     } finally {
       send.disabled = false;
     }
-  }
-
-  function onFeedback(event) {
-    event.preventDefault();
-    const input = $("feedback-input");
-    const message = input.value.trim();
-    if (!message) return;
-    const status = $("feedback-status");
-    const subject = "Warframe Loadouts feedback";
-    const body = message + "\n\n(You can attach screenshots to this email before sending if they help show the issue.)\n\nPage: " + (location.hash || "#home") + "\n" + location.href;
-    status.textContent = "Opening your email app…";
-    location.href = "mailto:anonymousx6x@muse.ai?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
   }
 
   document.addEventListener("click", (event) => {
