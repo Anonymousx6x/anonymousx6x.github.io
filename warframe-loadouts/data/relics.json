@@ -28,7 +28,7 @@
      }
     },
     {
-     "item": "Trinity Prime Systems Blueprint",
+     "item": "Trinity Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -101,7 +101,7 @@
      }
     },
     {
-     "item": "Wukong Prime Chassis Blueprint",
+     "item": "Wukong Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -164,7 +164,7 @@
    "introduced": "28.2",
    "rewards": [
     {
-     "item": "Atlas Prime Neuroptics Blueprint",
+     "item": "Atlas Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -184,7 +184,7 @@
      }
     },
     {
-     "item": "Wukong Prime Systems Blueprint",
+     "item": "Wukong Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -277,7 +277,7 @@
      }
     },
     {
-     "item": "Mirage Prime Chassis Blueprint",
+     "item": "Mirage Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -360,7 +360,7 @@
      }
     },
     {
-     "item": "Inaros Prime Systems Blueprint",
+     "item": "Inaros Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -466,7 +466,7 @@
      }
     },
     {
-     "item": "Oberon Prime Systems Blueprint",
+     "item": "Oberon Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -476,7 +476,7 @@
      }
     },
     {
-     "item": "Ivara Prime Systems Blueprint",
+     "item": "Ivara Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -539,7 +539,7 @@
      }
     },
     {
-     "item": "Revenant Prime Systems Blueprint",
+     "item": "Revenant Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -549,7 +549,7 @@
      }
     },
     {
-     "item": "Harrow Prime Neuroptics Blueprint",
+     "item": "Harrow Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -642,7 +642,7 @@
      }
     },
     {
-     "item": "Wisp Prime Systems Blueprint",
+     "item": "Wisp Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -695,7 +695,7 @@
      }
     },
     {
-     "item": "Hildryn Prime Chassis Blueprint",
+     "item": "Hildryn Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -758,7 +758,7 @@
      }
     },
     {
-     "item": "Xaku Prime Systems Blueprint",
+     "item": "Xaku Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -922,7 +922,7 @@
      }
     },
     {
-     "item": "Lavos Prime Neuroptics Blueprint",
+     "item": "Lavos Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -985,7 +985,7 @@
      }
     },
     {
-     "item": "Voruna Prime Chassis Blueprint",
+     "item": "Voruna Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -1131,7 +1131,7 @@
      }
     },
     {
-     "item": "Protea Prime Neuroptics Blueprint",
+     "item": "Protea Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -1224,7 +1224,7 @@
      }
     },
     {
-     "item": "Yareli Prime Chassis Blueprint",
+     "item": "Yareli Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -1876,7 +1876,7 @@
      }
     },
     {
-     "item": "Styanax Prime Systems Blueprint",
+     "item": "Styanax Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -2538,7 +2538,7 @@
      }
     },
     {
-     "item": "Mag Prime Chassis Blueprint",
+     "item": "Mag Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -2548,7 +2548,7 @@
      }
     },
     {
-     "item": "Ember Prime Neuroptics Blueprint",
+     "item": "Ember Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -2623,7 +2623,7 @@
      }
     },
     {
-     "item": "Hydroid Prime Neuroptics Blueprint",
+     "item": "Hydroid Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -2736,7 +2736,7 @@
      }
     },
     {
-     "item": "Zephyr Prime Neuroptics Blueprint",
+     "item": "Zephyr Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -2840,7 +2840,7 @@
    "introduced": "25.8",
    "rewards": [
     {
-     "item": "Atlas Prime Neuroptics Blueprint",
+     "item": "Atlas Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -2913,7 +2913,7 @@
    "introduced": "26.0.8",
    "rewards": [
     {
-     "item": "Ash Prime Systems Blueprint",
+     "item": "Ash Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -3036,7 +3036,7 @@
      }
     },
     {
-     "item": "Equinox Prime Chassis Blueprint",
+     "item": "Equinox Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -3059,7 +3059,7 @@
    "introduced": "27.0.4",
    "rewards": [
     {
-     "item": "Atlas Prime Neuroptics Blueprint",
+     "item": "Atlas Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -3069,7 +3069,7 @@
      }
     },
     {
-     "item": "Ivara Prime Systems Blueprint",
+     "item": "Ivara Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -3132,7 +3132,7 @@
    "introduced": "19.11.5",
    "rewards": [
     {
-     "item": "Banshee Prime Systems Blueprint",
+     "item": "Banshee Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -3172,7 +3172,7 @@
      }
     },
     {
-     "item": "Ash Prime Chassis Blueprint",
+     "item": "Ash Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -3298,7 +3298,7 @@
      }
     },
     {
-     "item": "Frost Prime Systems Blueprint",
+     "item": "Frost Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -3308,7 +3308,7 @@
      }
     },
     {
-     "item": "Mesa Prime Chassis Blueprint",
+     "item": "Mesa Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -3373,7 +3373,7 @@
    "introduced": "20.6.2",
    "rewards": [
     {
-     "item": "Banshee Prime Systems Blueprint",
+     "item": "Banshee Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -3466,7 +3466,7 @@
      }
     },
     {
-     "item": "Atlas Prime Chassis Blueprint",
+     "item": "Atlas Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -3592,7 +3592,7 @@
    "introduced": "32.2.5",
    "rewards": [
     {
-     "item": "Baruuk Prime Neuroptics Blueprint",
+     "item": "Baruuk Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -3665,7 +3665,7 @@
    "introduced": "32.3.6",
    "rewards": [
     {
-     "item": "Baruuk Prime Neuroptics Blueprint",
+     "item": "Baruuk Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -3685,7 +3685,7 @@
      }
     },
     {
-     "item": "Garuda Prime Chassis Blueprint",
+     "item": "Garuda Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -3738,7 +3738,7 @@
    "introduced": "35.0.9",
    "rewards": [
     {
-     "item": "Baruuk Prime Neuroptics Blueprint",
+     "item": "Baruuk Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -3788,7 +3788,7 @@
      }
     },
     {
-     "item": "Wisp Prime Systems Blueprint",
+     "item": "Wisp Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -3811,7 +3811,7 @@
    "introduced": "35.5.9",
    "rewards": [
     {
-     "item": "Baruuk Prime Neuroptics Blueprint",
+     "item": "Baruuk Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -3831,7 +3831,7 @@
      }
     },
     {
-     "item": "Revenant Prime Systems Blueprint",
+     "item": "Revenant Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -3904,7 +3904,7 @@
      }
     },
     {
-     "item": "Baruuk Prime Neuroptics Blueprint",
+     "item": "Baruuk Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -3987,7 +3987,7 @@
      }
     },
     {
-     "item": "Trinity Prime Neuroptics Blueprint",
+     "item": "Trinity Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -4030,7 +4030,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Caliban Prime Systems Blueprint",
+     "item": "Caliban Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -4080,7 +4080,7 @@
      }
     },
     {
-     "item": "Lavos Prime Chassis Blueprint",
+     "item": "Lavos Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -4103,7 +4103,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Caliban Prime Systems Blueprint",
+     "item": "Caliban Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -4176,7 +4176,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Citrine Prime Neuroptics Blueprint",
+     "item": "Citrine Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -4838,7 +4838,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Caliban Prime Neuroptics Blueprint",
+     "item": "Caliban Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -4848,7 +4848,7 @@
      }
     },
     {
-     "item": "Voruna Prime Chassis Blueprint",
+     "item": "Voruna Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -6090,7 +6090,7 @@
      }
     },
     {
-     "item": "Trinity Prime Systems Blueprint",
+     "item": "Trinity Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -6123,7 +6123,7 @@
    "introduced": "23.9",
    "rewards": [
     {
-     "item": "Chroma Prime Systems Blueprint",
+     "item": "Chroma Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -6173,7 +6173,7 @@
      }
     },
     {
-     "item": "Hydroid Prime Chassis Blueprint",
+     "item": "Hydroid Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -6196,7 +6196,7 @@
    "introduced": "24.2.2",
    "rewards": [
     {
-     "item": "Chroma Prime Systems Blueprint",
+     "item": "Chroma Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -6236,7 +6236,7 @@
      }
     },
     {
-     "item": "Hydroid Prime Chassis Blueprint",
+     "item": "Hydroid Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -6362,7 +6362,7 @@
      }
     },
     {
-     "item": "Ivara Prime Systems Blueprint",
+     "item": "Ivara Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -6518,7 +6518,7 @@
      }
     },
     {
-     "item": "Gara Prime Systems Blueprint",
+     "item": "Gara Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -6591,7 +6591,7 @@
      }
     },
     {
-     "item": "Revenant Prime Chassis Blueprint",
+     "item": "Revenant Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -6810,7 +6810,7 @@
      }
     },
     {
-     "item": "Limbo Prime Systems Blueprint",
+     "item": "Limbo Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -6873,7 +6873,7 @@
      }
     },
     {
-     "item": "Mag Prime Neuroptics Blueprint",
+     "item": "Mag Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -6893,7 +6893,7 @@
      }
     },
     {
-     "item": "Frost Prime Neuroptics Blueprint",
+     "item": "Frost Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -6946,7 +6946,7 @@
      }
     },
     {
-     "item": "Revenant Prime Neuroptics Blueprint",
+     "item": "Revenant Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -7039,7 +7039,7 @@
      }
     },
     {
-     "item": "Lavos Prime Chassis Blueprint",
+     "item": "Lavos Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -7122,7 +7122,7 @@
      }
     },
     {
-     "item": "Frost Prime Neuroptics Blueprint",
+     "item": "Frost Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -7228,7 +7228,7 @@
      }
     },
     {
-     "item": "Atlas Prime Systems Blueprint",
+     "item": "Atlas Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -7311,7 +7311,7 @@
      }
     },
     {
-     "item": "Wisp Prime Neuroptics Blueprint",
+     "item": "Wisp Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -7321,7 +7321,7 @@
      }
     },
     {
-     "item": "Revenant Prime Chassis Blueprint",
+     "item": "Revenant Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -7562,7 +7562,7 @@
      }
     },
     {
-     "item": "Nekros Prime Chassis Blueprint",
+     "item": "Nekros Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -7572,7 +7572,7 @@
      }
     },
     {
-     "item": "Saryn Prime Systems Blueprint",
+     "item": "Saryn Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -7605,7 +7605,7 @@
    "introduced": "32.3.6",
    "rewards": [
     {
-     "item": "Garuda Prime Systems Blueprint",
+     "item": "Garuda Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -7678,7 +7678,7 @@
    "introduced": "34",
    "rewards": [
     {
-     "item": "Grendel Prime Systems Blueprint",
+     "item": "Grendel Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -7751,7 +7751,7 @@
    "introduced": "34",
    "rewards": [
     {
-     "item": "Garuda Prime Neuroptics Blueprint",
+     "item": "Garuda Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -7791,7 +7791,7 @@
      }
     },
     {
-     "item": "Revenant Prime Chassis Blueprint",
+     "item": "Revenant Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -7824,7 +7824,7 @@
    "introduced": "37.0.7",
    "rewards": [
     {
-     "item": "Garuda Prime Neuroptics Blueprint",
+     "item": "Garuda Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -7844,7 +7844,7 @@
      }
     },
     {
-     "item": "Khora Prime Chassis Blueprint",
+     "item": "Khora Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -7897,7 +7897,7 @@
    "introduced": "37.0.9",
    "rewards": [
     {
-     "item": "Grendel Prime Systems Blueprint",
+     "item": "Grendel Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -7947,7 +7947,7 @@
      }
     },
     {
-     "item": "Sevagoth Prime Neuroptics Blueprint",
+     "item": "Sevagoth Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -7970,7 +7970,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Gauss Prime Systems Blueprint",
+     "item": "Gauss Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -8000,7 +8000,7 @@
      }
     },
     {
-     "item": "Grendel Prime Neuroptics Blueprint",
+     "item": "Grendel Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -8073,7 +8073,7 @@
      }
     },
     {
-     "item": "Wukong Prime Neuroptics Blueprint",
+     "item": "Wukong Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -8408,7 +8408,7 @@
    "introduced": "31.3",
    "rewards": [
     {
-     "item": "Garuda Prime Systems Blueprint",
+     "item": "Garuda Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -8438,7 +8438,7 @@
      }
     },
     {
-     "item": "Gara Prime Systems Blueprint",
+     "item": "Gara Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -8458,7 +8458,7 @@
      }
     },
     {
-     "item": "Inaros Prime Systems Blueprint",
+     "item": "Inaros Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -8481,7 +8481,7 @@
    "introduced": "31.7",
    "rewards": [
     {
-     "item": "Garuda Prime Systems Blueprint",
+     "item": "Garuda Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -8501,7 +8501,7 @@
      }
     },
     {
-     "item": "Gara Prime Chassis Blueprint",
+     "item": "Gara Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -8564,7 +8564,7 @@
      }
     },
     {
-     "item": "Garuda Prime Chassis Blueprint",
+     "item": "Garuda Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -8647,7 +8647,7 @@
      }
     },
     {
-     "item": "Trinity Prime Chassis Blueprint",
+     "item": "Trinity Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -8710,7 +8710,7 @@
      }
     },
     {
-     "item": "Trinity Prime Chassis Blueprint",
+     "item": "Trinity Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -8730,7 +8730,7 @@
      }
     },
     {
-     "item": "Oberon Prime Chassis Blueprint",
+     "item": "Oberon Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -8773,7 +8773,7 @@
    "introduced": "22.16.4",
    "rewards": [
     {
-     "item": "Hydroid Prime Systems Blueprint",
+     "item": "Hydroid Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -8846,7 +8846,7 @@
    "introduced": "24.2.2",
    "rewards": [
     {
-     "item": "Hydroid Prime Systems Blueprint",
+     "item": "Hydroid Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -8876,7 +8876,7 @@
      }
     },
     {
-     "item": "Mesa Prime Chassis Blueprint",
+     "item": "Mesa Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -8886,7 +8886,7 @@
      }
     },
     {
-     "item": "Mirage Prime Chassis Blueprint",
+     "item": "Mirage Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -8929,7 +8929,7 @@
      }
     },
     {
-     "item": "Mirage Prime Systems Blueprint",
+     "item": "Mirage Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -8949,7 +8949,7 @@
      }
     },
     {
-     "item": "Banshee Prime Neuroptics Blueprint",
+     "item": "Banshee Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -9065,7 +9065,7 @@
    "introduced": "30.3",
    "rewards": [
     {
-     "item": "Harrow Prime Systems Blueprint",
+     "item": "Harrow Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -9211,7 +9211,7 @@
    "introduced": "30.3",
    "rewards": [
     {
-     "item": "Inaros Prime Neuroptics Blueprint",
+     "item": "Inaros Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -9284,7 +9284,7 @@
    "introduced": "30.7",
    "rewards": [
     {
-     "item": "Inaros Prime Neuroptics Blueprint",
+     "item": "Inaros Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -9294,7 +9294,7 @@
      }
     },
     {
-     "item": "Gara Prime Chassis Blueprint",
+     "item": "Gara Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -9357,7 +9357,7 @@
    "introduced": "33.0.14",
    "rewards": [
     {
-     "item": "Inaros Prime Neuroptics Blueprint",
+     "item": "Inaros Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -9679,7 +9679,7 @@
      }
     },
     {
-     "item": "Ash Prime Chassis Blueprint",
+     "item": "Ash Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -9772,7 +9772,7 @@
      }
     },
     {
-     "item": "Caliban Prime Chassis Blueprint",
+     "item": "Caliban Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -10384,7 +10384,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Kullervo Prime Neuroptics Blueprint",
+     "item": "Kullervo Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -10394,7 +10394,7 @@
      }
     },
     {
-     "item": "Gyre Prime Chassis Blueprint",
+     "item": "Gyre Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -11358,7 +11358,7 @@
      }
     },
     {
-     "item": "Inaros Prime Chassis Blueprint",
+     "item": "Inaros Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -11378,7 +11378,7 @@
      }
     },
     {
-     "item": "Octavia Prime Neuroptics Blueprint",
+     "item": "Octavia Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -11431,7 +11431,7 @@
      }
     },
     {
-     "item": "Gara Prime Chassis Blueprint",
+     "item": "Gara Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -11484,7 +11484,7 @@
    "introduced": "31.7",
    "rewards": [
     {
-     "item": "Khora Prime Neuroptics Blueprint",
+     "item": "Khora Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -11504,7 +11504,7 @@
      }
     },
     {
-     "item": "Octavia Prime Chassis Blueprint",
+     "item": "Octavia Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -11630,7 +11630,7 @@
    "introduced": "22.11.1",
    "rewards": [
     {
-     "item": "Loki Prime Systems Blueprint",
+     "item": "Loki Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -11703,7 +11703,7 @@
    "introduced": "23.0.3",
    "rewards": [
     {
-     "item": "Limbo Prime Neuroptics Blueprint",
+     "item": "Limbo Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -11776,7 +11776,7 @@
    "introduced": "24.2.2",
    "rewards": [
     {
-     "item": "Limbo Prime Chassis Blueprint",
+     "item": "Limbo Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -11796,7 +11796,7 @@
      }
     },
     {
-     "item": "Zephyr Prime Chassis Blueprint",
+     "item": "Zephyr Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -11849,7 +11849,7 @@
    "introduced": "24.8.2",
    "rewards": [
     {
-     "item": "Loki Prime Systems Blueprint",
+     "item": "Loki Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -11859,7 +11859,7 @@
      }
     },
     {
-     "item": "Volt Prime Systems Blueprint",
+     "item": "Volt Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -11922,7 +11922,7 @@
    "introduced": "25.3",
    "rewards": [
     {
-     "item": "Limbo Prime Chassis Blueprint",
+     "item": "Limbo Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -12005,7 +12005,7 @@
      }
     },
     {
-     "item": "Hildryn Prime Chassis Blueprint",
+     "item": "Hildryn Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -12118,7 +12118,7 @@
      }
     },
     {
-     "item": "Mesa Prime Chassis Blueprint",
+     "item": "Mesa Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -12181,7 +12181,7 @@
      }
     },
     {
-     "item": "Titania Prime Chassis Blueprint",
+     "item": "Titania Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -12214,7 +12214,7 @@
    "introduced": "30.9.4",
    "rewards": [
     {
-     "item": "Mesa Prime Neuroptics Blueprint",
+     "item": "Mesa Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -12224,7 +12224,7 @@
      }
     },
     {
-     "item": "Hydroid Prime Neuroptics Blueprint",
+     "item": "Hydroid Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -12287,7 +12287,7 @@
    "introduced": "32.3",
    "rewards": [
     {
-     "item": "Mesa Prime Neuroptics Blueprint",
+     "item": "Mesa Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -12307,7 +12307,7 @@
      }
     },
     {
-     "item": "Limbo Prime Neuroptics Blueprint",
+     "item": "Limbo Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -12461,7 +12461,7 @@
      }
     },
     {
-     "item": "Xaku Prime Systems Blueprint",
+     "item": "Xaku Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -12491,7 +12491,7 @@
      }
     },
     {
-     "item": "Grendel Prime Neuroptics Blueprint",
+     "item": "Grendel Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -12564,7 +12564,7 @@
      }
     },
     {
-     "item": "Ash Prime Systems Blueprint",
+     "item": "Ash Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -12587,7 +12587,7 @@
    "introduced": "32.2.5",
    "rewards": [
     {
-     "item": "Nidus Prime Neuroptics Blueprint",
+     "item": "Nidus Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -12617,7 +12617,7 @@
      }
     },
     {
-     "item": "Harrow Prime Chassis Blueprint",
+     "item": "Harrow Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -12670,7 +12670,7 @@
      }
     },
     {
-     "item": "Garuda Prime Chassis Blueprint",
+     "item": "Garuda Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -12690,7 +12690,7 @@
      }
     },
     {
-     "item": "Khora Prime Systems Blueprint",
+     "item": "Khora Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -12733,7 +12733,7 @@
    "introduced": "",
    "rewards": [
     {
-     "item": "Nidus Prime Chassis Blueprint",
+     "item": "Nidus Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -12909,7 +12909,7 @@
      }
     },
     {
-     "item": "Hydroid Prime Chassis Blueprint",
+     "item": "Hydroid Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -12992,7 +12992,7 @@
      }
     },
     {
-     "item": "Ash Prime Neuroptics Blueprint",
+     "item": "Ash Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -13025,7 +13025,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Nyx Prime Neuroptics Blueprint",
+     "item": "Nyx Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -13035,7 +13035,7 @@
      }
     },
     {
-     "item": "Volt Prime Chassis Blueprint",
+     "item": "Volt Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -13203,7 +13203,7 @@
      }
     },
     {
-     "item": "Hydroid Prime Neuroptics Blueprint",
+     "item": "Hydroid Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -13233,7 +13233,7 @@
      }
     },
     {
-     "item": "Nekros Prime Chassis Blueprint",
+     "item": "Nekros Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -13276,7 +13276,7 @@
      }
     },
     {
-     "item": "Nekros Prime Neuroptics Blueprint",
+     "item": "Nekros Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -13306,7 +13306,7 @@
      }
     },
     {
-     "item": "Oberon Prime Chassis Blueprint",
+     "item": "Oberon Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -13412,7 +13412,7 @@
    "introduced": "30.3",
    "rewards": [
     {
-     "item": "Nezha Prime Chassis Blueprint",
+     "item": "Nezha Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -13462,7 +13462,7 @@
      }
     },
     {
-     "item": "Octavia Prime Systems Blueprint",
+     "item": "Octavia Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -13485,7 +13485,7 @@
    "introduced": "31.7",
    "rewards": [
     {
-     "item": "Nezha Prime Neuroptics Blueprint",
+     "item": "Nezha Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -13558,7 +13558,7 @@
    "introduced": "32.0.9",
    "rewards": [
     {
-     "item": "Nidus Prime Neuroptics Blueprint",
+     "item": "Nidus Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -13631,7 +13631,7 @@
    "introduced": "20.6.2",
    "rewards": [
     {
-     "item": "Oberon Prime Systems Blueprint",
+     "item": "Oberon Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -13704,7 +13704,7 @@
    "introduced": "22.16.4",
    "rewards": [
     {
-     "item": "Oberon Prime Systems Blueprint",
+     "item": "Oberon Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -13777,7 +13777,7 @@
    "introduced": "23.0.3",
    "rewards": [
     {
-     "item": "Oberon Prime Systems Blueprint",
+     "item": "Oberon Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -13797,7 +13797,7 @@
      }
     },
     {
-     "item": "Zephyr Prime Chassis Blueprint",
+     "item": "Zephyr Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -13850,7 +13850,7 @@
    "introduced": "23.9",
    "rewards": [
     {
-     "item": "Oberon Prime Systems Blueprint",
+     "item": "Oberon Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -13890,7 +13890,7 @@
      }
     },
     {
-     "item": "Zephyr Prime Neuroptics Blueprint",
+     "item": "Zephyr Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -13933,7 +13933,7 @@
      }
     },
     {
-     "item": "Inaros Prime Chassis Blueprint",
+     "item": "Inaros Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -13963,7 +13963,7 @@
      }
     },
     {
-     "item": "Nezha Prime Systems Blueprint",
+     "item": "Nezha Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -14109,7 +14109,7 @@
      }
     },
     {
-     "item": "Equinox Prime Chassis Blueprint",
+     "item": "Equinox Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -14162,7 +14162,7 @@
      }
     },
     {
-     "item": "Lavos Prime Neuroptics Blueprint",
+     "item": "Lavos Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -14192,7 +14192,7 @@
      }
     },
     {
-     "item": "Caliban Prime Chassis Blueprint",
+     "item": "Caliban Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -14298,7 +14298,7 @@
      }
     },
     {
-     "item": "Wukong Prime Systems Blueprint",
+     "item": "Wukong Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -14464,7 +14464,7 @@
      }
     },
     {
-     "item": "Octavia Prime Neuroptics Blueprint",
+     "item": "Octavia Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -14557,7 +14557,7 @@
      }
     },
     {
-     "item": "Hildryn Prime Systems Blueprint",
+     "item": "Hildryn Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -14580,7 +14580,7 @@
    "introduced": "35.5.9",
    "rewards": [
     {
-     "item": "Protea Prime Chassis Blueprint",
+     "item": "Protea Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -14610,7 +14610,7 @@
      }
     },
     {
-     "item": "Baruuk Prime Systems Blueprint",
+     "item": "Baruuk Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -14653,7 +14653,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Protea Prime Chassis Blueprint",
+     "item": "Protea Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -14726,7 +14726,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Protea Prime Systems Blueprint",
+     "item": "Protea Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -14746,7 +14746,7 @@
      }
     },
     {
-     "item": "Gauss Prime Neuroptics Blueprint",
+     "item": "Gauss Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -14839,7 +14839,7 @@
      }
     },
     {
-     "item": "Mag Prime Systems Blueprint",
+     "item": "Mag Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -14882,7 +14882,7 @@
      }
     },
     {
-     "item": "Mirage Prime Systems Blueprint",
+     "item": "Mirage Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -14892,7 +14892,7 @@
      }
     },
     {
-     "item": "Chroma Prime Chassis Blueprint",
+     "item": "Chroma Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -14955,7 +14955,7 @@
      }
     },
     {
-     "item": "Wukong Prime Systems Blueprint",
+     "item": "Wukong Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -14995,7 +14995,7 @@
      }
     },
     {
-     "item": "Zephyr Prime Neuroptics Blueprint",
+     "item": "Zephyr Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -15028,7 +15028,7 @@
      }
     },
     {
-     "item": "Ember Prime Systems Blueprint",
+     "item": "Ember Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -15247,7 +15247,7 @@
      }
     },
     {
-     "item": "Octavia Prime Chassis Blueprint",
+     "item": "Octavia Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -15330,7 +15330,7 @@
      }
     },
     {
-     "item": "Harrow Prime Neuroptics Blueprint",
+     "item": "Harrow Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -15340,7 +15340,7 @@
      }
     },
     {
-     "item": "Nezha Prime Systems Blueprint",
+     "item": "Nezha Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -15466,7 +15466,7 @@
      }
     },
     {
-     "item": "Gara Prime Neuroptics Blueprint",
+     "item": "Gara Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -15559,7 +15559,7 @@
      }
     },
     {
-     "item": "Harrow Prime Chassis Blueprint",
+     "item": "Harrow Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -15622,7 +15622,7 @@
      }
     },
     {
-     "item": "Protea Prime Neuroptics Blueprint",
+     "item": "Protea Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -15675,7 +15675,7 @@
    "introduced": "36.1",
    "rewards": [
     {
-     "item": "Sevagoth Prime Chassis Blueprint",
+     "item": "Sevagoth Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -15715,7 +15715,7 @@
      }
     },
     {
-     "item": "Hildryn Prime Systems Blueprint",
+     "item": "Hildryn Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -15725,7 +15725,7 @@
      }
     },
     {
-     "item": "Grendel Prime Neuroptics Blueprint",
+     "item": "Grendel Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -15748,7 +15748,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Sevagoth Prime Chassis Blueprint",
+     "item": "Sevagoth Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -15851,7 +15851,7 @@
      }
     },
     {
-     "item": "Hildryn Prime Systems Blueprint",
+     "item": "Hildryn Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -15914,7 +15914,7 @@
      }
     },
     {
-     "item": "Ember Prime Systems Blueprint",
+     "item": "Ember Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -15987,7 +15987,7 @@
      }
     },
     {
-     "item": "Xaku Prime Systems Blueprint",
+     "item": "Xaku Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -16070,7 +16070,7 @@
      }
     },
     {
-     "item": "Caliban Prime Chassis Blueprint",
+     "item": "Caliban Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -16153,7 +16153,7 @@
      }
     },
     {
-     "item": "Ash Prime Chassis Blueprint",
+     "item": "Ash Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -16163,7 +16163,7 @@
      }
     },
     {
-     "item": "Frost Prime Neuroptics Blueprint",
+     "item": "Frost Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -16218,7 +16218,7 @@
      }
     },
     {
-     "item": "Nyx Prime Systems Blueprint",
+     "item": "Nyx Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -16238,7 +16238,7 @@
      }
     },
     {
-     "item": "Rhino Prime Systems Blueprint",
+     "item": "Rhino Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -16311,7 +16311,7 @@
      }
     },
     {
-     "item": "Mag Prime Systems Blueprint",
+     "item": "Mag Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -16384,7 +16384,7 @@
      }
     },
     {
-     "item": "Saryn Prime Systems Blueprint",
+     "item": "Saryn Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -16457,7 +16457,7 @@
      }
     },
     {
-     "item": "Nekros Prime Chassis Blueprint",
+     "item": "Nekros Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -16510,7 +16510,7 @@
      }
     },
     {
-     "item": "Trinity Prime Chassis Blueprint",
+     "item": "Trinity Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -16540,7 +16540,7 @@
      }
     },
     {
-     "item": "Nova Prime Systems Blueprint",
+     "item": "Nova Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -16593,7 +16593,7 @@
      }
     },
     {
-     "item": "Nyx Prime Chassis Blueprint",
+     "item": "Nyx Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -16807,7 +16807,7 @@
      }
     },
     {
-     "item": "Gara Prime Chassis Blueprint",
+     "item": "Gara Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -16827,7 +16827,7 @@
      }
     },
     {
-     "item": "Titania Prime Chassis Blueprint",
+     "item": "Titania Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -16910,7 +16910,7 @@
      }
     },
     {
-     "item": "Saryn Prime Systems Blueprint",
+     "item": "Saryn Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -17016,7 +17016,7 @@
      }
     },
     {
-     "item": "Harrow Prime Neuroptics Blueprint",
+     "item": "Harrow Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -17099,7 +17099,7 @@
      }
     },
     {
-     "item": "Protea Prime Neuroptics Blueprint",
+     "item": "Protea Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -17129,7 +17129,7 @@
      }
     },
     {
-     "item": "Hildryn Prime Systems Blueprint",
+     "item": "Hildryn Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -17172,7 +17172,7 @@
      }
     },
     {
-     "item": "Gyre Prime Chassis Blueprint",
+     "item": "Gyre Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -17192,7 +17192,7 @@
      }
     },
     {
-     "item": "Xaku Prime Neuroptics Blueprint",
+     "item": "Xaku Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -17275,7 +17275,7 @@
      }
     },
     {
-     "item": "Mirage Prime Neuroptics Blueprint",
+     "item": "Mirage Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -17328,7 +17328,7 @@
      }
     },
     {
-     "item": "Limbo Prime Systems Blueprint",
+     "item": "Limbo Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -17411,7 +17411,7 @@
      }
     },
     {
-     "item": "Wukong Prime Neuroptics Blueprint",
+     "item": "Wukong Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -17444,7 +17444,7 @@
    "introduced": "27.3.6",
    "rewards": [
     {
-     "item": "Titania Prime Systems Blueprint",
+     "item": "Titania Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -17537,7 +17537,7 @@
      }
     },
     {
-     "item": "Wukong Prime Chassis Blueprint",
+     "item": "Wukong Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -17620,7 +17620,7 @@
      }
     },
     {
-     "item": "Inaros Prime Systems Blueprint",
+     "item": "Inaros Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -17683,7 +17683,7 @@
      }
     },
     {
-     "item": "Harrow Prime Neuroptics Blueprint",
+     "item": "Harrow Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -17746,7 +17746,7 @@
      }
     },
     {
-     "item": "Equinox Prime Neuroptics Blueprint",
+     "item": "Equinox Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -17819,7 +17819,7 @@
      }
     },
     {
-     "item": "Vauban Prime Chassis Blueprint",
+     "item": "Vauban Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -17849,7 +17849,7 @@
      }
     },
     {
-     "item": "Volt Prime Neuroptics Blueprint",
+     "item": "Volt Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -17902,7 +17902,7 @@
      }
     },
     {
-     "item": "Valkyr Prime Systems Blueprint",
+     "item": "Valkyr Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -18179,7 +18179,7 @@
      }
     },
     {
-     "item": "Xaku Prime Chassis Blueprint",
+     "item": "Xaku Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -18189,7 +18189,7 @@
      }
     },
     {
-     "item": "Gauss Prime Neuroptics Blueprint",
+     "item": "Gauss Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -18262,7 +18262,7 @@
      }
     },
     {
-     "item": "Gauss Prime Neuroptics Blueprint",
+     "item": "Gauss Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -19007,7 +19007,7 @@
      }
     },
     {
-     "item": "Trinity Prime Systems Blueprint",
+     "item": "Trinity Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -19017,7 +19017,7 @@
      }
     },
     {
-     "item": "Mag Prime Neuroptics Blueprint",
+     "item": "Mag Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -19080,7 +19080,7 @@
      }
     },
     {
-     "item": "Trinity Prime Neuroptics Blueprint",
+     "item": "Trinity Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -19100,7 +19100,7 @@
      }
     },
     {
-     "item": "Trinity Prime Systems Blueprint",
+     "item": "Trinity Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -19163,7 +19163,7 @@
      }
     },
     {
-     "item": "Trinity Prime Systems Blueprint",
+     "item": "Trinity Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -19196,7 +19196,7 @@
    "introduced": "19.0.7",
    "rewards": [
     {
-     "item": "Valkyr Prime Chassis Blueprint",
+     "item": "Valkyr Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -19269,7 +19269,7 @@
    "introduced": "21.6",
    "rewards": [
     {
-     "item": "Valkyr Prime Chassis Blueprint",
+     "item": "Valkyr Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -19415,7 +19415,7 @@
    "introduced": "22.15.1",
    "rewards": [
     {
-     "item": "Volt Prime Neuroptics Blueprint",
+     "item": "Volt Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -19425,7 +19425,7 @@
      }
     },
     {
-     "item": "Volt Prime Chassis Blueprint",
+     "item": "Volt Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -19506,7 +19506,7 @@
      }
     },
     {
-     "item": "Valkyr Prime Systems Blueprint",
+     "item": "Valkyr Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -19536,7 +19536,7 @@
      }
     },
     {
-     "item": "Saryn Prime Neuroptics Blueprint",
+     "item": "Saryn Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -19755,7 +19755,7 @@
      }
     },
     {
-     "item": "Baruuk Prime Systems Blueprint",
+     "item": "Baruuk Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -19808,7 +19808,7 @@
      }
     },
     {
-     "item": "Hildryn Prime Neuroptics Blueprint",
+     "item": "Hildryn Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -19861,7 +19861,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Yareli Prime Systems Blueprint",
+     "item": "Yareli Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -19911,7 +19911,7 @@
      }
     },
     {
-     "item": "Sevagoth Prime Neuroptics Blueprint",
+     "item": "Sevagoth Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -19934,7 +19934,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Yareli Prime Neuroptics Blueprint",
+     "item": "Yareli Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -20007,7 +20007,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Yareli Prime Neuroptics Blueprint",
+     "item": "Yareli Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -20110,7 +20110,7 @@
      }
     },
     {
-     "item": "Wukong Prime Neuroptics Blueprint",
+     "item": "Wukong Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -20226,7 +20226,7 @@
    "introduced": "Specters of the Rail",
    "rewards": [
     {
-     "item": "Saryn Prime Neuroptics Blueprint",
+     "item": "Saryn Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -20319,7 +20319,7 @@
      }
     },
     {
-     "item": "Xaku Prime Systems Blueprint",
+     "item": "Xaku Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -20349,7 +20349,7 @@
      }
     },
     {
-     "item": "Yareli Prime Chassis Blueprint",
+     "item": "Yareli Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -20392,7 +20392,7 @@
      }
     },
     {
-     "item": "Grendel Prime Chassis Blueprint",
+     "item": "Grendel Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -20465,7 +20465,7 @@
      }
     },
     {
-     "item": "Xaku Prime Systems Blueprint",
+     "item": "Xaku Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -20528,7 +20528,7 @@
      }
     },
     {
-     "item": "Gyre Prime Chassis Blueprint",
+     "item": "Gyre Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -20601,7 +20601,7 @@
      }
     },
     {
-     "item": "Kullervo Prime Chassis Blueprint",
+     "item": "Kullervo Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -21514,7 +21514,7 @@
      }
     },
     {
-     "item": "Ivara Prime Systems Blueprint",
+     "item": "Ivara Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -21577,7 +21577,7 @@
    "introduced": "32.2.8",
    "rewards": [
     {
-     "item": "Atlas Prime Neuroptics Blueprint",
+     "item": "Atlas Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -21690,7 +21690,7 @@
      }
     },
     {
-     "item": "Hildryn Prime Systems Blueprint",
+     "item": "Hildryn Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -21743,7 +21743,7 @@
      }
     },
     {
-     "item": "Wisp Prime Neuroptics Blueprint",
+     "item": "Wisp Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -21763,7 +21763,7 @@
      }
     },
     {
-     "item": "Sevagoth Prime Systems Blueprint",
+     "item": "Sevagoth Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -21952,7 +21952,7 @@
      }
     },
     {
-     "item": "Rhino Prime Neuroptics Blueprint",
+     "item": "Rhino Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -21972,7 +21972,7 @@
      }
     },
     {
-     "item": "Mag Prime Neuroptics Blueprint",
+     "item": "Mag Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -22035,7 +22035,7 @@
      }
     },
     {
-     "item": "Harrow Prime Neuroptics Blueprint",
+     "item": "Harrow Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -22337,7 +22337,7 @@
      }
     },
     {
-     "item": "Limbo Prime Systems Blueprint",
+     "item": "Limbo Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -22390,7 +22390,7 @@
      }
     },
     {
-     "item": "Rhino Prime Neuroptics Blueprint",
+     "item": "Rhino Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -22483,7 +22483,7 @@
      }
     },
     {
-     "item": "Banshee Prime Neuroptics Blueprint",
+     "item": "Banshee Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -22503,7 +22503,7 @@
      }
     },
     {
-     "item": "Oberon Prime Chassis Blueprint",
+     "item": "Oberon Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -22576,7 +22576,7 @@
      }
     },
     {
-     "item": "Limbo Prime Systems Blueprint",
+     "item": "Limbo Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -22692,7 +22692,7 @@
      }
     },
     {
-     "item": "Atlas Prime Chassis Blueprint",
+     "item": "Atlas Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -22775,7 +22775,7 @@
      }
     },
     {
-     "item": "Oberon Prime Chassis Blueprint",
+     "item": "Oberon Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -22858,7 +22858,7 @@
      }
     },
     {
-     "item": "Nova Prime Neuroptics Blueprint",
+     "item": "Nova Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -22868,7 +22868,7 @@
      }
     },
     {
-     "item": "Nova Prime Systems Blueprint",
+     "item": "Nova Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -22901,7 +22901,7 @@
      }
     },
     {
-     "item": "Khora Prime Chassis Blueprint",
+     "item": "Khora Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -23057,7 +23057,7 @@
      }
     },
     {
-     "item": "Grendel Prime Chassis Blueprint",
+     "item": "Grendel Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -23067,7 +23067,7 @@
      }
     },
     {
-     "item": "Sevagoth Prime Systems Blueprint",
+     "item": "Sevagoth Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -23110,7 +23110,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Caliban Prime Neuroptics Blueprint",
+     "item": "Caliban Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -23160,7 +23160,7 @@
      }
     },
     {
-     "item": "Gauss Prime Chassis Blueprint",
+     "item": "Gauss Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -23223,7 +23223,7 @@
      }
     },
     {
-     "item": "Sevagoth Prime Systems Blueprint",
+     "item": "Sevagoth Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -23402,7 +23402,7 @@
    "introduced": "23.9",
    "rewards": [
     {
-     "item": "Chroma Prime Neuroptics Blueprint",
+     "item": "Chroma Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -23475,7 +23475,7 @@
    "introduced": "24.2.2",
    "rewards": [
     {
-     "item": "Chroma Prime Neuroptics Blueprint",
+     "item": "Chroma Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -23568,7 +23568,7 @@
      }
     },
     {
-     "item": "Valkyr Prime Neuroptics Blueprint",
+     "item": "Valkyr Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -23588,7 +23588,7 @@
      }
     },
     {
-     "item": "Saryn Prime Neuroptics Blueprint",
+     "item": "Saryn Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -23651,7 +23651,7 @@
      }
     },
     {
-     "item": "Equinox Prime Chassis Blueprint",
+     "item": "Equinox Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -23704,7 +23704,7 @@
      }
     },
     {
-     "item": "Nyx Prime Systems Blueprint",
+     "item": "Nyx Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -23887,7 +23887,7 @@
    "introduced": "30.0.8",
    "rewards": [
     {
-     "item": "Chroma Prime Neuroptics Blueprint",
+     "item": "Chroma Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -23917,7 +23917,7 @@
      }
     },
     {
-     "item": "Zephyr Prime Neuroptics Blueprint",
+     "item": "Zephyr Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -23990,7 +23990,7 @@
      }
     },
     {
-     "item": "Octavia Prime Systems Blueprint",
+     "item": "Octavia Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -24136,7 +24136,7 @@
      }
     },
     {
-     "item": "Equinox Prime Chassis Blueprint",
+     "item": "Equinox Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -24146,7 +24146,7 @@
      }
     },
     {
-     "item": "Wukong Prime Neuroptics Blueprint",
+     "item": "Wukong Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -24219,7 +24219,7 @@
      }
     },
     {
-     "item": "Ivara Prime Neuroptics Blueprint",
+     "item": "Ivara Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -24345,7 +24345,7 @@
      }
     },
     {
-     "item": "Mesa Prime Systems Blueprint",
+     "item": "Mesa Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -24491,7 +24491,7 @@
      }
     },
     {
-     "item": "Protea Prime Neuroptics Blueprint",
+     "item": "Protea Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -24521,7 +24521,7 @@
      }
     },
     {
-     "item": "Sevagoth Prime Systems Blueprint",
+     "item": "Sevagoth Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -24554,7 +24554,7 @@
      }
     },
     {
-     "item": "Rhino Prime Chassis Blueprint",
+     "item": "Rhino Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -24647,7 +24647,7 @@
      }
     },
     {
-     "item": "Sevagoth Prime Systems Blueprint",
+     "item": "Sevagoth Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -24919,7 +24919,7 @@
      }
     },
     {
-     "item": "Ember Prime Systems Blueprint",
+     "item": "Ember Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -24949,7 +24949,7 @@
      }
     },
     {
-     "item": "Frost Prime Chassis Blueprint",
+     "item": "Frost Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -24992,7 +24992,7 @@
      }
     },
     {
-     "item": "Hildryn Prime Neuroptics Blueprint",
+     "item": "Hildryn Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -25085,7 +25085,7 @@
      }
     },
     {
-     "item": "Titania Prime Chassis Blueprint",
+     "item": "Titania Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -25128,7 +25128,7 @@
    "introduced": "36.1",
    "rewards": [
     {
-     "item": "Gauss Prime Systems Blueprint",
+     "item": "Gauss Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -25211,7 +25211,7 @@
      }
     },
     {
-     "item": "Grendel Prime Chassis Blueprint",
+     "item": "Grendel Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -25221,7 +25221,7 @@
      }
     },
     {
-     "item": "Wisp Prime Neuroptics Blueprint",
+     "item": "Wisp Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -25274,7 +25274,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Gyre Prime Neuroptics Blueprint",
+     "item": "Gyre Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -25314,7 +25314,7 @@
      }
     },
     {
-     "item": "Lavos Prime Chassis Blueprint",
+     "item": "Lavos Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -25347,7 +25347,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Gyre Prime Neuroptics Blueprint",
+     "item": "Gyre Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -26154,7 +26154,7 @@
      }
     },
     {
-     "item": "Rhino Prime Systems Blueprint",
+     "item": "Rhino Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -26205,7 +26205,7 @@
      }
     },
     {
-     "item": "Loki Prime Chassis Blueprint",
+     "item": "Loki Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -26215,7 +26215,7 @@
      }
     },
     {
-     "item": "Frost Prime Systems Blueprint",
+     "item": "Frost Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -26308,7 +26308,7 @@
      }
     },
     {
-     "item": "Octavia Prime Neuroptics Blueprint",
+     "item": "Octavia Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -26351,7 +26351,7 @@
      }
     },
     {
-     "item": "Titania Prime Neuroptics Blueprint",
+     "item": "Titania Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -26371,7 +26371,7 @@
      }
     },
     {
-     "item": "Octavia Prime Neuroptics Blueprint",
+     "item": "Octavia Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -26414,7 +26414,7 @@
    "introduced": "31.3",
    "rewards": [
     {
-     "item": "Garuda Prime Neuroptics Blueprint",
+     "item": "Garuda Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -26444,7 +26444,7 @@
      }
     },
     {
-     "item": "Octavia Prime Neuroptics Blueprint",
+     "item": "Octavia Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -26487,7 +26487,7 @@
    "introduced": "32.2.5",
    "rewards": [
     {
-     "item": "Garuda Prime Neuroptics Blueprint",
+     "item": "Garuda Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -26590,7 +26590,7 @@
      }
     },
     {
-     "item": "Nezha Prime Systems Blueprint",
+     "item": "Nezha Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -26706,7 +26706,7 @@
    "introduced": "35.0.9",
    "rewards": [
     {
-     "item": "Gauss Prime Systems Blueprint",
+     "item": "Gauss Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -26716,7 +26716,7 @@
      }
     },
     {
-     "item": "Khora Prime Chassis Blueprint",
+     "item": "Khora Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -26809,7 +26809,7 @@
      }
     },
     {
-     "item": "Saryn Prime Systems Blueprint",
+     "item": "Saryn Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -26852,7 +26852,7 @@
    "introduced": "36.0.4",
    "rewards": [
     {
-     "item": "Harrow Prime Systems Blueprint",
+     "item": "Harrow Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -26975,7 +26975,7 @@
      }
     },
     {
-     "item": "Zephyr Prime Neuroptics Blueprint",
+     "item": "Zephyr Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -26998,7 +26998,7 @@
    "introduced": "31",
    "rewards": [
     {
-     "item": "Harrow Prime Systems Blueprint",
+     "item": "Harrow Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -27048,7 +27048,7 @@
      }
     },
     {
-     "item": "Nezha Prime Systems Blueprint",
+     "item": "Nezha Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -27071,7 +27071,7 @@
    "introduced": "31.3",
    "rewards": [
     {
-     "item": "Harrow Prime Systems Blueprint",
+     "item": "Harrow Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -27081,7 +27081,7 @@
      }
     },
     {
-     "item": "Inaros Prime Chassis Blueprint",
+     "item": "Inaros Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -27144,7 +27144,7 @@
    "introduced": "32.0.9",
    "rewards": [
     {
-     "item": "Harrow Prime Systems Blueprint",
+     "item": "Harrow Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -27290,7 +27290,7 @@
    "introduced": "32.2.5",
    "rewards": [
     {
-     "item": "Harrow Prime Systems Blueprint",
+     "item": "Harrow Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -27330,7 +27330,7 @@
      }
     },
     {
-     "item": "Khora Prime Systems Blueprint",
+     "item": "Khora Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -27393,7 +27393,7 @@
      }
     },
     {
-     "item": "Hildryn Prime Systems Blueprint",
+     "item": "Hildryn Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -27509,7 +27509,7 @@
    "introduced": "29.9",
    "rewards": [
     {
-     "item": "Ivara Prime Chassis Blueprint",
+     "item": "Ivara Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -27738,7 +27738,7 @@
      }
     },
     {
-     "item": "Nekros Prime Neuroptics Blueprint",
+     "item": "Nekros Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -27831,7 +27831,7 @@
      }
     },
     {
-     "item": "Caliban Prime Chassis Blueprint",
+     "item": "Caliban Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -27904,7 +27904,7 @@
      }
     },
     {
-     "item": "Zephyr Prime Neuroptics Blueprint",
+     "item": "Zephyr Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -27967,7 +27967,7 @@
      }
     },
     {
-     "item": "Wukong Prime Chassis Blueprint",
+     "item": "Wukong Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -28050,7 +28050,7 @@
      }
     },
     {
-     "item": "Nova Prime Neuroptics Blueprint",
+     "item": "Nova Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -28113,7 +28113,7 @@
      }
     },
     {
-     "item": "Banshee Prime Systems Blueprint",
+     "item": "Banshee Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -28123,7 +28123,7 @@
      }
     },
     {
-     "item": "Mirage Prime Chassis Blueprint",
+     "item": "Mirage Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -28186,7 +28186,7 @@
      }
     },
     {
-     "item": "Gara Prime Chassis Blueprint",
+     "item": "Gara Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -28249,7 +28249,7 @@
      }
     },
     {
-     "item": "Octavia Prime Chassis Blueprint",
+     "item": "Octavia Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -28322,7 +28322,7 @@
      }
     },
     {
-     "item": "Limbo Prime Neuroptics Blueprint",
+     "item": "Limbo Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -28332,7 +28332,7 @@
      }
     },
     {
-     "item": "Trinity Prime Neuroptics Blueprint",
+     "item": "Trinity Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -28458,7 +28458,7 @@
    "introduced": "25.3",
    "rewards": [
     {
-     "item": "Limbo Prime Neuroptics Blueprint",
+     "item": "Limbo Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -28478,7 +28478,7 @@
      }
     },
     {
-     "item": "Equinox Prime Neuroptics Blueprint",
+     "item": "Equinox Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -28531,7 +28531,7 @@
    "introduced": "25.8",
    "rewards": [
     {
-     "item": "Limbo Prime Neuroptics Blueprint",
+     "item": "Limbo Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -28571,7 +28571,7 @@
      }
     },
     {
-     "item": "Equinox Prime Chassis Blueprint",
+     "item": "Equinox Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -28604,7 +28604,7 @@
    "introduced": "30.9.4",
    "rewards": [
     {
-     "item": "Limbo Prime Chassis Blueprint",
+     "item": "Limbo Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -28614,7 +28614,7 @@
      }
     },
     {
-     "item": "Trinity Prime Chassis Blueprint",
+     "item": "Trinity Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -28707,7 +28707,7 @@
      }
     },
     {
-     "item": "Mag Prime Systems Blueprint",
+     "item": "Mag Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -28750,7 +28750,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Lavos Prime Systems Blueprint",
+     "item": "Lavos Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -28833,7 +28833,7 @@
      }
     },
     {
-     "item": "Wisp Prime Neuroptics Blueprint",
+     "item": "Wisp Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -28896,7 +28896,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Lavos Prime Systems Blueprint",
+     "item": "Lavos Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -28969,7 +28969,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Lavos Prime Systems Blueprint",
+     "item": "Lavos Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -29135,7 +29135,7 @@
      }
     },
     {
-     "item": "Grendel Prime Chassis Blueprint",
+     "item": "Grendel Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -29155,7 +29155,7 @@
      }
     },
     {
-     "item": "Sevagoth Prime Systems Blueprint",
+     "item": "Sevagoth Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -29208,7 +29208,7 @@
      }
     },
     {
-     "item": "Volt Prime Systems Blueprint",
+     "item": "Volt Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -29283,7 +29283,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Mesa Prime Neuroptics Blueprint",
+     "item": "Mesa Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -29303,7 +29303,7 @@
      }
     },
     {
-     "item": "Nyx Prime Chassis Blueprint",
+     "item": "Nyx Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -29333,7 +29333,7 @@
      }
     },
     {
-     "item": "Mag Prime Systems Blueprint",
+     "item": "Mag Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -29408,7 +29408,7 @@
      }
     },
     {
-     "item": "Nova Prime Neuroptics Blueprint",
+     "item": "Nova Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -29451,7 +29451,7 @@
    "introduced": "24.2.2",
    "rewards": [
     {
-     "item": "Mesa Prime Neuroptics Blueprint",
+     "item": "Mesa Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -29524,7 +29524,7 @@
    "introduced": "24.5.8",
    "rewards": [
     {
-     "item": "Mesa Prime Neuroptics Blueprint",
+     "item": "Mesa Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -29574,7 +29574,7 @@
      }
     },
     {
-     "item": "Equinox Prime Chassis Blueprint",
+     "item": "Equinox Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -29597,7 +29597,7 @@
    "introduced": "27.3.6",
    "rewards": [
     {
-     "item": "Mesa Prime Neuroptics Blueprint",
+     "item": "Mesa Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -29670,7 +29670,7 @@
    "introduced": "28.2",
    "rewards": [
     {
-     "item": "Mesa Prime Systems Blueprint",
+     "item": "Mesa Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -29710,7 +29710,7 @@
      }
     },
     {
-     "item": "Inaros Prime Systems Blueprint",
+     "item": "Inaros Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -29793,7 +29793,7 @@
      }
     },
     {
-     "item": "Banshee Prime Neuroptics Blueprint",
+     "item": "Banshee Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -29826,7 +29826,7 @@
      }
     },
     {
-     "item": "Frost Prime Systems Blueprint",
+     "item": "Frost Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -29899,7 +29899,7 @@
      }
     },
     {
-     "item": "Hildryn Prime Neuroptics Blueprint",
+     "item": "Hildryn Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -29939,7 +29939,7 @@
      }
     },
     {
-     "item": "Gauss Prime Chassis Blueprint",
+     "item": "Gauss Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -29962,7 +29962,7 @@
    "introduced": "The Silver Grove 3",
    "rewards": [
     {
-     "item": "Nova Prime Chassis Blueprint",
+     "item": "Nova Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -29992,7 +29992,7 @@
      }
     },
     {
-     "item": "Nekros Prime Chassis Blueprint",
+     "item": "Nekros Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -30035,7 +30035,7 @@
    "introduced": "31",
    "rewards": [
     {
-     "item": "Nezha Prime Neuroptics Blueprint",
+     "item": "Nezha Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -30045,7 +30045,7 @@
      }
     },
     {
-     "item": "Titania Prime Neuroptics Blueprint",
+     "item": "Titania Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -30108,7 +30108,7 @@
    "introduced": "31.3",
    "rewards": [
     {
-     "item": "Nezha Prime Chassis Blueprint",
+     "item": "Nezha Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -30181,7 +30181,7 @@
    "introduced": "31.3",
    "rewards": [
     {
-     "item": "Nidus Prime Chassis Blueprint",
+     "item": "Nidus Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -30231,7 +30231,7 @@
      }
     },
     {
-     "item": "Nezha Prime Systems Blueprint",
+     "item": "Nezha Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -30264,7 +30264,7 @@
      }
     },
     {
-     "item": "Wukong Prime Chassis Blueprint",
+     "item": "Wukong Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -30410,7 +30410,7 @@
      }
     },
     {
-     "item": "Baruuk Prime Chassis Blueprint",
+     "item": "Baruuk Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -30450,7 +30450,7 @@
      }
     },
     {
-     "item": "Wisp Prime Systems Blueprint",
+     "item": "Wisp Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -30596,7 +30596,7 @@
      }
     },
     {
-     "item": "Xaku Prime Neuroptics Blueprint",
+     "item": "Xaku Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -30702,7 +30702,7 @@
      }
     },
     {
-     "item": "Voruna Prime Chassis Blueprint",
+     "item": "Voruna Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -30765,7 +30765,7 @@
    "introduced": "19.11.5",
    "rewards": [
     {
-     "item": "Nekros Prime Systems Blueprint",
+     "item": "Nekros Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -30838,7 +30838,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Nova Prime Chassis Blueprint",
+     "item": "Nova Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -31002,7 +31002,7 @@
      }
     },
     {
-     "item": "Atlas Prime Systems Blueprint",
+     "item": "Atlas Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -31138,7 +31138,7 @@
    "introduced": "29.3",
    "rewards": [
     {
-     "item": "Nezha Prime Neuroptics Blueprint",
+     "item": "Nezha Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -31158,7 +31158,7 @@
      }
     },
     {
-     "item": "Inaros Prime Chassis Blueprint",
+     "item": "Inaros Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -31211,7 +31211,7 @@
    "introduced": "30.7",
    "rewards": [
     {
-     "item": "Nidus Prime Chassis Blueprint",
+     "item": "Nidus Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -31241,7 +31241,7 @@
      }
     },
     {
-     "item": "Octavia Prime Systems Blueprint",
+     "item": "Octavia Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -31284,7 +31284,7 @@
    "introduced": "30.7",
    "rewards": [
     {
-     "item": "Nezha Prime Neuroptics Blueprint",
+     "item": "Nezha Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -31304,7 +31304,7 @@
      }
     },
     {
-     "item": "Titania Prime Neuroptics Blueprint",
+     "item": "Titania Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -31430,7 +31430,7 @@
    "introduced": "23.9",
    "rewards": [
     {
-     "item": "Oberon Prime Neuroptics Blueprint",
+     "item": "Oberon Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -31513,7 +31513,7 @@
      }
     },
     {
-     "item": "Loki Prime Chassis Blueprint",
+     "item": "Loki Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -31659,7 +31659,7 @@
      }
     },
     {
-     "item": "Xaku Prime Chassis Blueprint",
+     "item": "Xaku Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -31669,7 +31669,7 @@
      }
     },
     {
-     "item": "Protea Prime Neuroptics Blueprint",
+     "item": "Protea Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -31732,7 +31732,7 @@
      }
     },
     {
-     "item": "Mesa Prime Systems Blueprint",
+     "item": "Mesa Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -31762,7 +31762,7 @@
      }
     },
     {
-     "item": "Loki Prime Neuroptics Blueprint",
+     "item": "Loki Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -31930,7 +31930,7 @@
      }
     },
     {
-     "item": "Caliban Prime Chassis Blueprint",
+     "item": "Caliban Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -32843,7 +32843,7 @@
      }
     },
     {
-     "item": "Titania Prime Chassis Blueprint",
+     "item": "Titania Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -32999,7 +32999,7 @@
      }
     },
     {
-     "item": "Gara Prime Systems Blueprint",
+     "item": "Gara Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -33115,7 +33115,7 @@
      }
     },
     {
-     "item": "Baruuk Prime Chassis Blueprint",
+     "item": "Baruuk Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -33168,7 +33168,7 @@
    "introduced": "35.5.9",
    "rewards": [
     {
-     "item": "Protea Prime Systems Blueprint",
+     "item": "Protea Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -33218,7 +33218,7 @@
      }
     },
     {
-     "item": "Hildryn Prime Systems Blueprint",
+     "item": "Hildryn Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -33291,7 +33291,7 @@
      }
     },
     {
-     "item": "Wisp Prime Systems Blueprint",
+     "item": "Wisp Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -33490,7 +33490,7 @@
      }
     },
     {
-     "item": "Mesa Prime Chassis Blueprint",
+     "item": "Mesa Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -33500,7 +33500,7 @@
      }
     },
     {
-     "item": "Hydroid Prime Chassis Blueprint",
+     "item": "Hydroid Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -33573,7 +33573,7 @@
      }
     },
     {
-     "item": "Octavia Prime Systems Blueprint",
+     "item": "Octavia Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -33616,7 +33616,7 @@
      }
     },
     {
-     "item": "Harrow Prime Neuroptics Blueprint",
+     "item": "Harrow Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -33699,7 +33699,7 @@
      }
     },
     {
-     "item": "Garuda Prime Chassis Blueprint",
+     "item": "Garuda Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -33729,7 +33729,7 @@
      }
     },
     {
-     "item": "Khora Prime Systems Blueprint",
+     "item": "Khora Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -34702,7 +34702,7 @@
      }
     },
     {
-     "item": "Mesa Prime Chassis Blueprint",
+     "item": "Mesa Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -34828,7 +34828,7 @@
      }
     },
     {
-     "item": "Gara Prime Neuroptics Blueprint",
+     "item": "Gara Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -34921,7 +34921,7 @@
      }
     },
     {
-     "item": "Wukong Prime Neuroptics Blueprint",
+     "item": "Wukong Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -34974,7 +34974,7 @@
      }
     },
     {
-     "item": "Revenant Prime Neuroptics Blueprint",
+     "item": "Revenant Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -35057,7 +35057,7 @@
      }
     },
     {
-     "item": "Khora Prime Chassis Blueprint",
+     "item": "Khora Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -35110,7 +35110,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Sevagoth Prime Chassis Blueprint",
+     "item": "Sevagoth Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -35160,7 +35160,7 @@
      }
     },
     {
-     "item": "Xaku Prime Neuroptics Blueprint",
+     "item": "Xaku Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -35183,7 +35183,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Saryn Prime Chassis Blueprint",
+     "item": "Saryn Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -35256,7 +35256,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Styanax Prime Neuroptics Blueprint",
+     "item": "Styanax Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -36029,7 +36029,7 @@
      }
     },
     {
-     "item": "Citrine Prime Systems Blueprint",
+     "item": "Citrine Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -36842,7 +36842,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Sevagoth Prime Chassis Blueprint",
+     "item": "Sevagoth Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -36998,7 +36998,7 @@
      }
     },
     {
-     "item": "Trinity Prime Chassis Blueprint",
+     "item": "Trinity Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -37154,7 +37154,7 @@
      }
     },
     {
-     "item": "Valkyr Prime Neuroptics Blueprint",
+     "item": "Valkyr Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -37237,7 +37237,7 @@
      }
     },
     {
-     "item": "Mirage Prime Chassis Blueprint",
+     "item": "Mirage Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -37446,7 +37446,7 @@
      }
     },
     {
-     "item": "Valkyr Prime Neuroptics Blueprint",
+     "item": "Valkyr Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -37572,7 +37572,7 @@
    "introduced": "35.1.2",
    "rewards": [
     {
-     "item": "Titania Prime Systems Blueprint",
+     "item": "Titania Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -37728,7 +37728,7 @@
      }
     },
     {
-     "item": "Revenant Prime Neuroptics Blueprint",
+     "item": "Revenant Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -37738,7 +37738,7 @@
      }
     },
     {
-     "item": "Baruuk Prime Chassis Blueprint",
+     "item": "Baruuk Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -37831,7 +37831,7 @@
      }
     },
     {
-     "item": "Lavos Prime Chassis Blueprint",
+     "item": "Lavos Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -37987,7 +37987,7 @@
      }
     },
     {
-     "item": "Oberon Prime Chassis Blueprint",
+     "item": "Oberon Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -38010,7 +38010,7 @@
    "introduced": "29.3",
    "rewards": [
     {
-     "item": "Titania Prime Systems Blueprint",
+     "item": "Titania Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -38093,7 +38093,7 @@
      }
     },
     {
-     "item": "Titania Prime Neuroptics Blueprint",
+     "item": "Titania Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -38229,7 +38229,7 @@
    "introduced": "30.7",
    "rewards": [
     {
-     "item": "Titania Prime Systems Blueprint",
+     "item": "Titania Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -38249,7 +38249,7 @@
      }
     },
     {
-     "item": "Ivara Prime Systems Blueprint",
+     "item": "Ivara Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -38269,7 +38269,7 @@
      }
     },
     {
-     "item": "Gara Prime Systems Blueprint",
+     "item": "Gara Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -38302,7 +38302,7 @@
    "introduced": "31",
    "rewards": [
     {
-     "item": "Titania Prime Systems Blueprint",
+     "item": "Titania Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -38332,7 +38332,7 @@
      }
     },
     {
-     "item": "Gara Prime Systems Blueprint",
+     "item": "Gara Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -38468,7 +38468,7 @@
      }
     },
     {
-     "item": "Volt Prime Systems Blueprint",
+     "item": "Volt Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -38594,7 +38594,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Voruna Prime Systems Blueprint",
+     "item": "Voruna Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -38667,7 +38667,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Voruna Prime Systems Blueprint",
+     "item": "Voruna Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -39448,7 +39448,7 @@
    "introduced": "19.0.7",
    "rewards": [
     {
-     "item": "Vauban Prime Systems Blueprint",
+     "item": "Vauban Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -39561,7 +39561,7 @@
      }
     },
     {
-     "item": "Mag Prime Neuroptics Blueprint",
+     "item": "Mag Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -39602,7 +39602,7 @@
    "introduced": "19.11.5",
    "rewards": [
     {
-     "item": "Valkyr Prime Systems Blueprint",
+     "item": "Valkyr Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -39675,7 +39675,7 @@
    "introduced": "20.6.2",
    "rewards": [
     {
-     "item": "Vauban Prime Chassis Blueprint",
+     "item": "Vauban Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -39715,7 +39715,7 @@
      }
     },
     {
-     "item": "Nekros Prime Chassis Blueprint",
+     "item": "Nekros Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -39748,7 +39748,7 @@
    "introduced": "23.0.3",
    "rewards": [
     {
-     "item": "Valkyr Prime Systems Blueprint",
+     "item": "Valkyr Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -39798,7 +39798,7 @@
      }
     },
     {
-     "item": "Banshee Prime Neuroptics Blueprint",
+     "item": "Banshee Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -39821,7 +39821,7 @@
    "introduced": "25.7.3",
    "rewards": [
     {
-     "item": "Valkyr Prime Chassis Blueprint",
+     "item": "Valkyr Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -39894,7 +39894,7 @@
    "introduced": "26.0.8",
    "rewards": [
     {
-     "item": "Vauban Prime Neuroptics Blueprint",
+     "item": "Vauban Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -39967,7 +39967,7 @@
    "introduced": "26.0.8",
    "rewards": [
     {
-     "item": "Vauban Prime Systems Blueprint",
+     "item": "Vauban Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -39997,7 +39997,7 @@
      }
     },
     {
-     "item": "Ash Prime Chassis Blueprint",
+     "item": "Ash Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -40040,7 +40040,7 @@
    "introduced": "32.2.8",
    "rewards": [
     {
-     "item": "Vauban Prime Systems Blueprint",
+     "item": "Vauban Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -40153,7 +40153,7 @@
      }
     },
     {
-     "item": "Mirage Prime Neuroptics Blueprint",
+     "item": "Mirage Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -40259,7 +40259,7 @@
    "introduced": "33.6",
    "rewards": [
     {
-     "item": "Wisp Prime Chassis Blueprint",
+     "item": "Wisp Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -40299,7 +40299,7 @@
      }
     },
     {
-     "item": "Hildryn Prime Systems Blueprint",
+     "item": "Hildryn Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -40332,7 +40332,7 @@
    "introduced": "36.1",
    "rewards": [
     {
-     "item": "Wisp Prime Chassis Blueprint",
+     "item": "Wisp Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -40478,7 +40478,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Yareli Prime Neuroptics Blueprint",
+     "item": "Yareli Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -40551,7 +40551,7 @@
    "introduced": "22.16.4",
    "rewards": [
     {
-     "item": "Zephyr Prime Systems Blueprint",
+     "item": "Zephyr Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -40581,7 +40581,7 @@
      }
     },
     {
-     "item": "Mirage Prime Neuroptics Blueprint",
+     "item": "Mirage Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -40624,7 +40624,7 @@
    "introduced": "23.9",
    "rewards": [
     {
-     "item": "Zephyr Prime Systems Blueprint",
+     "item": "Zephyr Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -40820,7 +40820,7 @@
      }
     },
     {
-     "item": "Yareli Prime Chassis Blueprint",
+     "item": "Yareli Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -40946,7 +40946,7 @@
      }
     },
     {
-     "item": "Xaku Prime Neuroptics Blueprint",
+     "item": "Xaku Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -41019,7 +41019,7 @@
      }
     },
     {
-     "item": "Gauss Prime Chassis Blueprint",
+     "item": "Gauss Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -41082,7 +41082,7 @@
      }
     },
     {
-     "item": "Voruna Prime Neuroptics Blueprint",
+     "item": "Voruna Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -42346,7 +42346,7 @@
      }
     },
     {
-     "item": "Zephyr Prime Chassis Blueprint",
+     "item": "Zephyr Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -42429,7 +42429,7 @@
      }
     },
     {
-     "item": "Nidus Prime Systems Blueprint",
+     "item": "Nidus Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -42482,7 +42482,7 @@
      }
     },
     {
-     "item": "Gara Prime Chassis Blueprint",
+     "item": "Gara Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -42585,7 +42585,7 @@
      }
     },
     {
-     "item": "Grendel Prime Neuroptics Blueprint",
+     "item": "Grendel Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -42595,7 +42595,7 @@
      }
     },
     {
-     "item": "Khora Prime Systems Blueprint",
+     "item": "Khora Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -42628,7 +42628,7 @@
      }
     },
     {
-     "item": "Titania Prime Neuroptics Blueprint",
+     "item": "Titania Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -42721,7 +42721,7 @@
      }
     },
     {
-     "item": "Sevagoth Prime Neuroptics Blueprint",
+     "item": "Sevagoth Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -42774,7 +42774,7 @@
      }
     },
     {
-     "item": "Lavos Prime Neuroptics Blueprint",
+     "item": "Lavos Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -42887,7 +42887,7 @@
      }
     },
     {
-     "item": "Sevagoth Prime Neuroptics Blueprint",
+     "item": "Sevagoth Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -42930,7 +42930,7 @@
      }
     },
     {
-     "item": "Mag Prime Chassis Blueprint",
+     "item": "Mag Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -43013,7 +43013,7 @@
      }
     },
     {
-     "item": "Ember Prime Chassis Blueprint",
+     "item": "Ember Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -43076,7 +43076,7 @@
      }
     },
     {
-     "item": "Rhino Prime Chassis Blueprint",
+     "item": "Rhino Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -43137,7 +43137,7 @@
    "introduced": "23.0.3",
    "rewards": [
     {
-     "item": "Banshee Prime Chassis Blueprint",
+     "item": "Banshee Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -43177,7 +43177,7 @@
      }
     },
     {
-     "item": "Oberon Prime Chassis Blueprint",
+     "item": "Oberon Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -43220,7 +43220,7 @@
      }
     },
     {
-     "item": "Mag Prime Chassis Blueprint",
+     "item": "Mag Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -43240,7 +43240,7 @@
      }
     },
     {
-     "item": "Nova Prime Systems Blueprint",
+     "item": "Nova Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -43293,7 +43293,7 @@
      }
     },
     {
-     "item": "Wukong Prime Chassis Blueprint",
+     "item": "Wukong Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -43386,7 +43386,7 @@
      }
     },
     {
-     "item": "Nidus Prime Systems Blueprint",
+     "item": "Nidus Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -43396,7 +43396,7 @@
      }
     },
     {
-     "item": "Ivara Prime Neuroptics Blueprint",
+     "item": "Ivara Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -43479,7 +43479,7 @@
      }
     },
     {
-     "item": "Octavia Prime Neuroptics Blueprint",
+     "item": "Octavia Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -43605,7 +43605,7 @@
      }
     },
     {
-     "item": "Grendel Prime Neuroptics Blueprint",
+     "item": "Grendel Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -43731,7 +43731,7 @@
      }
     },
     {
-     "item": "Nova Prime Neuroptics Blueprint",
+     "item": "Nova Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -43761,7 +43761,7 @@
      }
     },
     {
-     "item": "Saryn Prime Systems Blueprint",
+     "item": "Saryn Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -43804,7 +43804,7 @@
      }
     },
     {
-     "item": "Gara Prime Neuroptics Blueprint",
+     "item": "Gara Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -43897,7 +43897,7 @@
      }
     },
     {
-     "item": "Lavos Prime Chassis Blueprint",
+     "item": "Lavos Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -43960,7 +43960,7 @@
      }
     },
     {
-     "item": "Ash Prime Neuroptics Blueprint",
+     "item": "Ash Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -43970,7 +43970,7 @@
      }
     },
     {
-     "item": "Ember Prime Chassis Blueprint",
+     "item": "Ember Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -44031,7 +44031,7 @@
      }
     },
     {
-     "item": "Valkyr Prime Neuroptics Blueprint",
+     "item": "Valkyr Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -44167,7 +44167,7 @@
    "introduced": "27.0.4",
    "rewards": [
     {
-     "item": "Chroma Prime Systems Blueprint",
+     "item": "Chroma Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -44187,7 +44187,7 @@
      }
     },
     {
-     "item": "Atlas Prime Systems Blueprint",
+     "item": "Atlas Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -44197,7 +44197,7 @@
      }
     },
     {
-     "item": "Ivara Prime Neuroptics Blueprint",
+     "item": "Ivara Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -44217,7 +44217,7 @@
      }
     },
     {
-     "item": "Mesa Prime Chassis Blueprint",
+     "item": "Mesa Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -44250,7 +44250,7 @@
      }
     },
     {
-     "item": "Chroma Prime Chassis Blueprint",
+     "item": "Chroma Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -44416,7 +44416,7 @@
      }
     },
     {
-     "item": "Inaros Prime Systems Blueprint",
+     "item": "Inaros Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -44469,7 +44469,7 @@
      }
     },
     {
-     "item": "Harrow Prime Neuroptics Blueprint",
+     "item": "Harrow Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -44552,7 +44552,7 @@
      }
     },
     {
-     "item": "Revenant Prime Systems Blueprint",
+     "item": "Revenant Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -44582,7 +44582,7 @@
      }
     },
     {
-     "item": "Hildryn Prime Systems Blueprint",
+     "item": "Hildryn Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -44698,7 +44698,7 @@
      }
     },
     {
-     "item": "Voruna Prime Chassis Blueprint",
+     "item": "Voruna Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -44728,7 +44728,7 @@
      }
     },
     {
-     "item": "Gyre Prime Systems Blueprint",
+     "item": "Gyre Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -45952,7 +45952,7 @@
      }
     },
     {
-     "item": "Valkyr Prime Neuroptics Blueprint",
+     "item": "Valkyr Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -46108,7 +46108,7 @@
      }
     },
     {
-     "item": "Chroma Prime Chassis Blueprint",
+     "item": "Chroma Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -46191,7 +46191,7 @@
      }
     },
     {
-     "item": "Trinity Prime Neuroptics Blueprint",
+     "item": "Trinity Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -46264,7 +46264,7 @@
      }
     },
     {
-     "item": "Ivara Prime Neuroptics Blueprint",
+     "item": "Ivara Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -46274,7 +46274,7 @@
      }
     },
     {
-     "item": "Octavia Prime Systems Blueprint",
+     "item": "Octavia Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -46337,7 +46337,7 @@
      }
     },
     {
-     "item": "Nidus Prime Systems Blueprint",
+     "item": "Nidus Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -46390,7 +46390,7 @@
      }
     },
     {
-     "item": "Voruna Prime Neuroptics Blueprint",
+     "item": "Voruna Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -46566,7 +46566,7 @@
      }
     },
     {
-     "item": "Frost Prime Chassis Blueprint",
+     "item": "Frost Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -46599,7 +46599,7 @@
    "introduced": "24.5.8",
    "rewards": [
     {
-     "item": "Equinox Prime Systems Blueprint",
+     "item": "Equinox Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -46672,7 +46672,7 @@
    "introduced": "25.8",
    "rewards": [
     {
-     "item": "Equinox Prime Systems Blueprint",
+     "item": "Equinox Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -46682,7 +46682,7 @@
      }
     },
     {
-     "item": "Atlas Prime Chassis Blueprint",
+     "item": "Atlas Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -46745,7 +46745,7 @@
    "introduced": "27.3.6",
    "rewards": [
     {
-     "item": "Equinox Prime Systems Blueprint",
+     "item": "Equinox Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -46755,7 +46755,7 @@
      }
     },
     {
-     "item": "Titania Prime Neuroptics Blueprint",
+     "item": "Titania Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -46848,7 +46848,7 @@
      }
     },
     {
-     "item": "Mirage Prime Neuroptics Blueprint",
+     "item": "Mirage Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -46921,7 +46921,7 @@
      }
     },
     {
-     "item": "Xaku Prime Neuroptics Blueprint",
+     "item": "Xaku Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -46994,7 +46994,7 @@
      }
     },
     {
-     "item": "Gyre Prime Systems Blueprint",
+     "item": "Gyre Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -47067,7 +47067,7 @@
      }
     },
     {
-     "item": "Sevagoth Prime Neuroptics Blueprint",
+     "item": "Sevagoth Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -47130,7 +47130,7 @@
      }
     },
     {
-     "item": "Nyx Prime Systems Blueprint",
+     "item": "Nyx Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -47215,7 +47215,7 @@
      }
     },
     {
-     "item": "Nekros Prime Neuroptics Blueprint",
+     "item": "Nekros Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -47255,7 +47255,7 @@
      }
     },
     {
-     "item": "Saryn Prime Systems Blueprint",
+     "item": "Saryn Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -47318,7 +47318,7 @@
      }
     },
     {
-     "item": "Ember Prime Chassis Blueprint",
+     "item": "Ember Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -47381,7 +47381,7 @@
      }
     },
     {
-     "item": "Ember Prime Neuroptics Blueprint",
+     "item": "Ember Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -47434,7 +47434,7 @@
      }
     },
     {
-     "item": "Mag Prime Chassis Blueprint",
+     "item": "Mag Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -47663,7 +47663,7 @@
      }
     },
     {
-     "item": "Hildryn Prime Chassis Blueprint",
+     "item": "Hildryn Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -47673,7 +47673,7 @@
      }
     },
     {
-     "item": "Wisp Prime Systems Blueprint",
+     "item": "Wisp Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -47736,7 +47736,7 @@
      }
     },
     {
-     "item": "Atlas Prime Systems Blueprint",
+     "item": "Atlas Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -47756,7 +47756,7 @@
      }
     },
     {
-     "item": "Equinox Prime Chassis Blueprint",
+     "item": "Equinox Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -47819,7 +47819,7 @@
      }
     },
     {
-     "item": "Harrow Prime Chassis Blueprint",
+     "item": "Harrow Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -47902,7 +47902,7 @@
      }
     },
     {
-     "item": "Octavia Prime Systems Blueprint",
+     "item": "Octavia Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -47975,7 +47975,7 @@
      }
     },
     {
-     "item": "Khora Prime Systems Blueprint",
+     "item": "Khora Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -48081,7 +48081,7 @@
    "introduced": "35.5.9",
    "rewards": [
     {
-     "item": "Gauss Prime Systems Blueprint",
+     "item": "Gauss Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -48131,7 +48131,7 @@
      }
     },
     {
-     "item": "Wisp Prime Systems Blueprint",
+     "item": "Wisp Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -48184,7 +48184,7 @@
      }
     },
     {
-     "item": "Sevagoth Prime Systems Blueprint",
+     "item": "Sevagoth Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -48227,7 +48227,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Gauss Prime Systems Blueprint",
+     "item": "Gauss Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -48340,7 +48340,7 @@
      }
     },
     {
-     "item": "Mirage Prime Neuroptics Blueprint",
+     "item": "Mirage Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -48350,7 +48350,7 @@
      }
     },
     {
-     "item": "Hydroid Prime Chassis Blueprint",
+     "item": "Hydroid Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -48373,7 +48373,7 @@
    "introduced": "31.7",
    "rewards": [
     {
-     "item": "Harrow Prime Systems Blueprint",
+     "item": "Harrow Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -48423,7 +48423,7 @@
      }
     },
     {
-     "item": "Nidus Prime Systems Blueprint",
+     "item": "Nidus Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -48496,7 +48496,7 @@
      }
     },
     {
-     "item": "Octavia Prime Systems Blueprint",
+     "item": "Octavia Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -48519,7 +48519,7 @@
    "introduced": "32.3.6",
    "rewards": [
     {
-     "item": "Harrow Prime Systems Blueprint",
+     "item": "Harrow Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -48559,7 +48559,7 @@
      }
     },
     {
-     "item": "Baruuk Prime Systems Blueprint",
+     "item": "Baruuk Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -48602,7 +48602,7 @@
      }
     },
     {
-     "item": "Gauss Prime Neuroptics Blueprint",
+     "item": "Gauss Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -48612,7 +48612,7 @@
      }
     },
     {
-     "item": "Revenant Prime Systems Blueprint",
+     "item": "Revenant Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -48705,7 +48705,7 @@
      }
     },
     {
-     "item": "Baruuk Prime Systems Blueprint",
+     "item": "Baruuk Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -48715,7 +48715,7 @@
      }
     },
     {
-     "item": "Revenant Prime Chassis Blueprint",
+     "item": "Revenant Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -48788,7 +48788,7 @@
      }
     },
     {
-     "item": "Baruuk Prime Systems Blueprint",
+     "item": "Baruuk Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -48884,7 +48884,7 @@
    "introduced": "28.2",
    "rewards": [
     {
-     "item": "Inaros Prime Neuroptics Blueprint",
+     "item": "Inaros Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -48904,7 +48904,7 @@
      }
     },
     {
-     "item": "Atlas Prime Systems Blueprint",
+     "item": "Atlas Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -48934,7 +48934,7 @@
      }
     },
     {
-     "item": "Titania Prime Chassis Blueprint",
+     "item": "Titania Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -48957,7 +48957,7 @@
    "introduced": "31",
    "rewards": [
     {
-     "item": "Inaros Prime Neuroptics Blueprint",
+     "item": "Inaros Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -49030,7 +49030,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Ivara Prime Chassis Blueprint",
+     "item": "Ivara Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -49050,7 +49050,7 @@
      }
     },
     {
-     "item": "Protea Prime Systems Blueprint",
+     "item": "Protea Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -49133,7 +49133,7 @@
      }
     },
     {
-     "item": "Nekros Prime Chassis Blueprint",
+     "item": "Nekros Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -49186,7 +49186,7 @@
      }
     },
     {
-     "item": "Wukong Prime Systems Blueprint",
+     "item": "Wukong Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -49196,7 +49196,7 @@
      }
     },
     {
-     "item": "Chroma Prime Chassis Blueprint",
+     "item": "Chroma Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -49206,7 +49206,7 @@
      }
     },
     {
-     "item": "Mirage Prime Chassis Blueprint",
+     "item": "Mirage Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -49269,7 +49269,7 @@
      }
     },
     {
-     "item": "Wukong Prime Chassis Blueprint",
+     "item": "Wukong Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -49405,7 +49405,7 @@
      }
     },
     {
-     "item": "Revenant Prime Systems Blueprint",
+     "item": "Revenant Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -49435,7 +49435,7 @@
      }
     },
     {
-     "item": "Gara Prime Systems Blueprint",
+     "item": "Gara Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -49478,7 +49478,7 @@
      }
     },
     {
-     "item": "Wisp Prime Neuroptics Blueprint",
+     "item": "Wisp Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -49644,7 +49644,7 @@
      }
     },
     {
-     "item": "Xaku Prime Neuroptics Blueprint",
+     "item": "Xaku Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -49737,7 +49737,7 @@
      }
     },
     {
-     "item": "Yareli Prime Chassis Blueprint",
+     "item": "Yareli Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -50881,7 +50881,7 @@
    "introduced": "27.0.4",
    "rewards": [
     {
-     "item": "Limbo Prime Chassis Blueprint",
+     "item": "Limbo Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -50891,7 +50891,7 @@
      }
     },
     {
-     "item": "Chroma Prime Chassis Blueprint",
+     "item": "Chroma Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -50954,7 +50954,7 @@
    "introduced": "32.3",
    "rewards": [
     {
-     "item": "Limbo Prime Chassis Blueprint",
+     "item": "Limbo Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -50984,7 +50984,7 @@
      }
     },
     {
-     "item": "Mesa Prime Chassis Blueprint",
+     "item": "Mesa Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -51027,7 +51027,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Lavos Prime Systems Blueprint",
+     "item": "Lavos Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -51077,7 +51077,7 @@
      }
     },
     {
-     "item": "Sevagoth Prime Neuroptics Blueprint",
+     "item": "Sevagoth Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -51100,7 +51100,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Lavos Prime Systems Blueprint",
+     "item": "Lavos Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -51140,7 +51140,7 @@
      }
     },
     {
-     "item": "Sevagoth Prime Neuroptics Blueprint",
+     "item": "Sevagoth Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -51173,7 +51173,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Lavos Prime Systems Blueprint",
+     "item": "Lavos Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -51266,7 +51266,7 @@
      }
     },
     {
-     "item": "Rhino Prime Chassis Blueprint",
+     "item": "Rhino Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -51402,7 +51402,7 @@
      }
     },
     {
-     "item": "Equinox Prime Neuroptics Blueprint",
+     "item": "Equinox Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -51568,7 +51568,7 @@
      }
     },
     {
-     "item": "Saryn Prime Systems Blueprint",
+     "item": "Saryn Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -51651,7 +51651,7 @@
      }
     },
     {
-     "item": "Nyx Prime Neuroptics Blueprint",
+     "item": "Nyx Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -51714,7 +51714,7 @@
      }
     },
     {
-     "item": "Ivara Prime Neuroptics Blueprint",
+     "item": "Ivara Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -51757,7 +51757,7 @@
    "introduced": "29.10",
    "rewards": [
     {
-     "item": "Nyx Prime Neuroptics Blueprint",
+     "item": "Nyx Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -51767,7 +51767,7 @@
      }
     },
     {
-     "item": "Valkyr Prime Neuroptics Blueprint",
+     "item": "Valkyr Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -52023,7 +52023,7 @@
    "introduced": "32.0.9",
    "rewards": [
     {
-     "item": "Nidus Prime Chassis Blueprint",
+     "item": "Nidus Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -52043,7 +52043,7 @@
      }
     },
     {
-     "item": "Garuda Prime Chassis Blueprint",
+     "item": "Garuda Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -52053,7 +52053,7 @@
      }
     },
     {
-     "item": "Revenant Prime Chassis Blueprint",
+     "item": "Revenant Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -52073,7 +52073,7 @@
      }
     },
     {
-     "item": "Harrow Prime Chassis Blueprint",
+     "item": "Harrow Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -52096,7 +52096,7 @@
    "introduced": "32.3.6",
    "rewards": [
     {
-     "item": "Nidus Prime Chassis Blueprint",
+     "item": "Nidus Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -52169,7 +52169,7 @@
    "introduced": "34",
    "rewards": [
     {
-     "item": "Nezha Prime Chassis Blueprint",
+     "item": "Nezha Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -52179,7 +52179,7 @@
      }
     },
     {
-     "item": "Octavia Prime Chassis Blueprint",
+     "item": "Octavia Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -52242,7 +52242,7 @@
    "introduced": "36.0.4",
    "rewards": [
     {
-     "item": "Nekros Prime Systems Blueprint",
+     "item": "Nekros Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -52388,7 +52388,7 @@
    "introduced": "Specters of the Rail",
    "rewards": [
     {
-     "item": "Ash Prime Neuroptics Blueprint",
+     "item": "Ash Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -52398,7 +52398,7 @@
      }
     },
     {
-     "item": "Vauban Prime Neuroptics Blueprint",
+     "item": "Vauban Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -52574,7 +52574,7 @@
      }
     },
     {
-     "item": "Saryn Prime Systems Blueprint",
+     "item": "Saryn Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -52607,7 +52607,7 @@
    "introduced": "21.6",
    "rewards": [
     {
-     "item": "Nekros Prime Systems Blueprint",
+     "item": "Nekros Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -52680,7 +52680,7 @@
    "introduced": "23.1.2",
    "rewards": [
     {
-     "item": "Nyx Prime Neuroptics Blueprint",
+     "item": "Nyx Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -52700,7 +52700,7 @@
      }
     },
     {
-     "item": "Rhino Prime Chassis Blueprint",
+     "item": "Rhino Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -52783,7 +52783,7 @@
      }
     },
     {
-     "item": "Limbo Prime Systems Blueprint",
+     "item": "Limbo Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -52836,7 +52836,7 @@
      }
     },
     {
-     "item": "Valkyr Prime Neuroptics Blueprint",
+     "item": "Valkyr Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -52972,7 +52972,7 @@
    "introduced": "20.6.2",
    "rewards": [
     {
-     "item": "Oberon Prime Neuroptics Blueprint",
+     "item": "Oberon Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -53045,7 +53045,7 @@
    "introduced": "22.16.4",
    "rewards": [
     {
-     "item": "Oberon Prime Neuroptics Blueprint",
+     "item": "Oberon Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -53065,7 +53065,7 @@
      }
     },
     {
-     "item": "Mirage Prime Systems Blueprint",
+     "item": "Mirage Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -53128,7 +53128,7 @@
      }
     },
     {
-     "item": "Volt Prime Chassis Blueprint",
+     "item": "Volt Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -53158,7 +53158,7 @@
      }
     },
     {
-     "item": "Loki Prime Neuroptics Blueprint",
+     "item": "Loki Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -53191,7 +53191,7 @@
    "introduced": "27.1.1",
    "rewards": [
     {
-     "item": "Oberon Prime Neuroptics Blueprint",
+     "item": "Oberon Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -53201,7 +53201,7 @@
      }
     },
     {
-     "item": "Nekros Prime Neuroptics Blueprint",
+     "item": "Nekros Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -53274,7 +53274,7 @@
      }
     },
     {
-     "item": "Gara Prime Neuroptics Blueprint",
+     "item": "Gara Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -53294,7 +53294,7 @@
      }
     },
     {
-     "item": "Harrow Prime Chassis Blueprint",
+     "item": "Harrow Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -53337,7 +53337,7 @@
    "introduced": "32.2",
    "rewards": [
     {
-     "item": "Oberon Prime Neuroptics Blueprint",
+     "item": "Oberon Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -53367,7 +53367,7 @@
      }
     },
     {
-     "item": "Ivara Prime Neuroptics Blueprint",
+     "item": "Ivara Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -53440,7 +53440,7 @@
      }
     },
     {
-     "item": "Oberon Prime Chassis Blueprint",
+     "item": "Oberon Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -53503,7 +53503,7 @@
      }
     },
     {
-     "item": "Harrow Prime Neuroptics Blueprint",
+     "item": "Harrow Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -53566,7 +53566,7 @@
      }
     },
     {
-     "item": "Hildryn Prime Chassis Blueprint",
+     "item": "Hildryn Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -53606,7 +53606,7 @@
      }
     },
     {
-     "item": "Harrow Prime Chassis Blueprint",
+     "item": "Harrow Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -53639,7 +53639,7 @@
      }
     },
     {
-     "item": "Ash Prime Neuroptics Blueprint",
+     "item": "Ash Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -53722,7 +53722,7 @@
      }
     },
     {
-     "item": "Garuda Prime Chassis Blueprint",
+     "item": "Garuda Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -53785,7 +53785,7 @@
      }
     },
     {
-     "item": "Hildryn Prime Neuroptics Blueprint",
+     "item": "Hildryn Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -53825,7 +53825,7 @@
      }
     },
     {
-     "item": "Baruuk Prime Systems Blueprint",
+     "item": "Baruuk Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -53848,7 +53848,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Protea Prime Systems Blueprint",
+     "item": "Protea Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -53888,7 +53888,7 @@
      }
     },
     {
-     "item": "Gauss Prime Chassis Blueprint",
+     "item": "Gauss Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -53921,7 +53921,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Protea Prime Systems Blueprint",
+     "item": "Protea Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -53994,7 +53994,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Protea Prime Chassis Blueprint",
+     "item": "Protea Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -54087,7 +54087,7 @@
      }
     },
     {
-     "item": "Ivara Prime Systems Blueprint",
+     "item": "Ivara Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -54233,7 +54233,7 @@
      }
     },
     {
-     "item": "Titania Prime Neuroptics Blueprint",
+     "item": "Titania Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -54296,7 +54296,7 @@
      }
     },
     {
-     "item": "Gara Prime Neuroptics Blueprint",
+     "item": "Gara Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -54442,7 +54442,7 @@
      }
     },
     {
-     "item": "Garuda Prime Chassis Blueprint",
+     "item": "Garuda Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -54462,7 +54462,7 @@
      }
     },
     {
-     "item": "Nezha Prime Systems Blueprint",
+     "item": "Nezha Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -54535,7 +54535,7 @@
      }
     },
     {
-     "item": "Khora Prime Systems Blueprint",
+     "item": "Khora Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -54588,7 +54588,7 @@
      }
     },
     {
-     "item": "Revenant Prime Systems Blueprint",
+     "item": "Revenant Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -54618,7 +54618,7 @@
      }
     },
     {
-     "item": "Nidus Prime Systems Blueprint",
+     "item": "Nidus Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -54628,7 +54628,7 @@
      }
     },
     {
-     "item": "Khora Prime Systems Blueprint",
+     "item": "Khora Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -54880,7 +54880,7 @@
      }
     },
     {
-     "item": "Chroma Prime Systems Blueprint",
+     "item": "Chroma Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -54910,7 +54910,7 @@
      }
     },
     {
-     "item": "Zephyr Prime Chassis Blueprint",
+     "item": "Zephyr Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -54983,7 +54983,7 @@
      }
     },
     {
-     "item": "Baruuk Prime Systems Blueprint",
+     "item": "Baruuk Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -55119,7 +55119,7 @@
      }
     },
     {
-     "item": "Nova Prime Systems Blueprint",
+     "item": "Nova Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -55245,7 +55245,7 @@
      }
     },
     {
-     "item": "Octavia Prime Chassis Blueprint",
+     "item": "Octavia Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -55464,7 +55464,7 @@
      }
     },
     {
-     "item": "Rhino Prime Neuroptics Blueprint",
+     "item": "Rhino Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -55474,7 +55474,7 @@
      }
     },
     {
-     "item": "Ember Prime Neuroptics Blueprint",
+     "item": "Ember Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -55610,7 +55610,7 @@
      }
     },
     {
-     "item": "Kullervo Prime Systems Blueprint",
+     "item": "Kullervo Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -56871,7 +56871,7 @@
    "introduced": "The Silver Grove 3",
    "rewards": [
     {
-     "item": "Saryn Prime Chassis Blueprint",
+     "item": "Saryn Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -56974,7 +56974,7 @@
      }
     },
     {
-     "item": "Nova Prime Systems Blueprint",
+     "item": "Nova Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -57035,7 +57035,7 @@
      }
     },
     {
-     "item": "Rhino Prime Neuroptics Blueprint",
+     "item": "Rhino Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -57146,7 +57146,7 @@
      }
     },
     {
-     "item": "Nekros Prime Chassis Blueprint",
+     "item": "Nekros Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -57219,7 +57219,7 @@
      }
     },
     {
-     "item": "Banshee Prime Neuroptics Blueprint",
+     "item": "Banshee Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -57272,7 +57272,7 @@
      }
     },
     {
-     "item": "Saryn Prime Neuroptics Blueprint",
+     "item": "Saryn Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -57554,7 +57554,7 @@
      }
     },
     {
-     "item": "Saryn Prime Neuroptics Blueprint",
+     "item": "Saryn Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -57773,7 +57773,7 @@
      }
     },
     {
-     "item": "Chroma Prime Chassis Blueprint",
+     "item": "Chroma Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -57846,7 +57846,7 @@
      }
     },
     {
-     "item": "Wukong Prime Systems Blueprint",
+     "item": "Wukong Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -58002,7 +58002,7 @@
      }
     },
     {
-     "item": "Vauban Prime Chassis Blueprint",
+     "item": "Vauban Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -58065,7 +58065,7 @@
      }
     },
     {
-     "item": "Gauss Prime Neuroptics Blueprint",
+     "item": "Gauss Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -58095,7 +58095,7 @@
      }
     },
     {
-     "item": "Wisp Prime Systems Blueprint",
+     "item": "Wisp Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -58138,7 +58138,7 @@
      }
     },
     {
-     "item": "Protea Prime Neuroptics Blueprint",
+     "item": "Protea Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -58168,7 +58168,7 @@
      }
     },
     {
-     "item": "Xaku Prime Neuroptics Blueprint",
+     "item": "Xaku Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -58377,7 +58377,7 @@
      }
     },
     {
-     "item": "Xaku Prime Neuroptics Blueprint",
+     "item": "Xaku Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -59808,7 +59808,7 @@
      }
     },
     {
-     "item": "Gyre Prime Systems Blueprint",
+     "item": "Gyre Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -59891,7 +59891,7 @@
      }
     },
     {
-     "item": "Caliban Prime Chassis Blueprint",
+     "item": "Caliban Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -59934,7 +59934,7 @@
      }
     },
     {
-     "item": "Ivara Prime Systems Blueprint",
+     "item": "Ivara Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -59997,7 +59997,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Voruna Prime Systems Blueprint",
+     "item": "Voruna Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -61341,7 +61341,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Volt Prime Neuroptics Blueprint",
+     "item": "Volt Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -61456,7 +61456,7 @@
      }
     },
     {
-     "item": "Ash Prime Chassis Blueprint",
+     "item": "Ash Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -61486,7 +61486,7 @@
      }
     },
     {
-     "item": "Volt Prime Chassis Blueprint",
+     "item": "Volt Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -62867,7 +62867,7 @@
    "introduced": "19.0.7",
    "rewards": [
     {
-     "item": "Valkyr Prime Systems Blueprint",
+     "item": "Valkyr Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -62887,7 +62887,7 @@
      }
     },
     {
-     "item": "Volt Prime Chassis Blueprint",
+     "item": "Volt Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -62940,7 +62940,7 @@
    "introduced": "19.11.5",
    "rewards": [
     {
-     "item": "Vauban Prime Chassis Blueprint",
+     "item": "Vauban Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -62950,7 +62950,7 @@
      }
     },
     {
-     "item": "Valkyr Prime Neuroptics Blueprint",
+     "item": "Valkyr Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -62960,7 +62960,7 @@
      }
     },
     {
-     "item": "Ash Prime Neuroptics Blueprint",
+     "item": "Ash Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -63232,7 +63232,7 @@
    "introduced": "32.2.8",
    "rewards": [
     {
-     "item": "Vauban Prime Neuroptics Blueprint",
+     "item": "Vauban Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -63325,7 +63325,7 @@
      }
     },
     {
-     "item": "Baruuk Prime Chassis Blueprint",
+     "item": "Baruuk Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -63398,7 +63398,7 @@
      }
     },
     {
-     "item": "Zephyr Prime Chassis Blueprint",
+     "item": "Zephyr Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -63670,7 +63670,7 @@
    "introduced": "35.5.9",
    "rewards": [
     {
-     "item": "Wisp Prime Chassis Blueprint",
+     "item": "Wisp Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -63783,7 +63783,7 @@
      }
     },
     {
-     "item": "Yareli Prime Chassis Blueprint",
+     "item": "Yareli Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -63816,7 +63816,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Yareli Prime Neuroptics Blueprint",
+     "item": "Yareli Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -63866,7 +63866,7 @@
      }
     },
     {
-     "item": "Caliban Prime Chassis Blueprint",
+     "item": "Caliban Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -63889,7 +63889,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Yareli Prime Neuroptics Blueprint",
+     "item": "Yareli Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -63899,7 +63899,7 @@
      }
     },
     {
-     "item": "Styanax Prime Chassis Blueprint",
+     "item": "Styanax Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -63939,7 +63939,7 @@
      }
     },
     {
-     "item": "Gyre Prime Systems Blueprint",
+     "item": "Gyre Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -65226,7 +65226,7 @@
    "introduced": "24.2.2",
    "rewards": [
     {
-     "item": "Zephyr Prime Systems Blueprint",
+     "item": "Zephyr Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -65299,7 +65299,7 @@
    "introduced": "24.5.8",
    "rewards": [
     {
-     "item": "Zephyr Prime Systems Blueprint",
+     "item": "Zephyr Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -65412,7 +65412,7 @@
      }
     },
     {
-     "item": "Titania Prime Chassis Blueprint",
+     "item": "Titania Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -65528,7 +65528,7 @@
      }
     },
     {
-     "item": "Gauss Prime Neuroptics Blueprint",
+     "item": "Gauss Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -65664,7 +65664,7 @@
    "introduced": "33.0.14",
    "rewards": [
     {
-     "item": "Ash Prime Systems Blueprint",
+     "item": "Ash Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -65674,7 +65674,7 @@
      }
     },
     {
-     "item": "Inaros Prime Chassis Blueprint",
+     "item": "Inaros Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -65777,7 +65777,7 @@
      }
     },
     {
-     "item": "Revenant Prime Chassis Blueprint",
+     "item": "Revenant Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -65830,7 +65830,7 @@
      }
     },
     {
-     "item": "Revenant Prime Neuroptics Blueprint",
+     "item": "Revenant Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -65903,7 +65903,7 @@
      }
     },
     {
-     "item": "Wisp Prime Neuroptics Blueprint",
+     "item": "Wisp Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -65996,7 +65996,7 @@
      }
     },
     {
-     "item": "Gauss Prime Chassis Blueprint",
+     "item": "Gauss Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -66142,7 +66142,7 @@
      }
     },
     {
-     "item": "Yareli Prime Chassis Blueprint",
+     "item": "Yareli Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -67330,7 +67330,7 @@
      }
     },
     {
-     "item": "Zephyr Prime Chassis Blueprint",
+     "item": "Zephyr Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -67370,7 +67370,7 @@
      }
     },
     {
-     "item": "Limbo Prime Systems Blueprint",
+     "item": "Limbo Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -67393,7 +67393,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Ash Prime Systems Blueprint",
+     "item": "Ash Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -67433,7 +67433,7 @@
      }
     },
     {
-     "item": "Frost Prime Chassis Blueprint",
+     "item": "Frost Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -67484,7 +67484,7 @@
      }
     },
     {
-     "item": "Atlas Prime Systems Blueprint",
+     "item": "Atlas Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -67494,7 +67494,7 @@
      }
     },
     {
-     "item": "Equinox Prime Neuroptics Blueprint",
+     "item": "Equinox Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -67524,7 +67524,7 @@
      }
     },
     {
-     "item": "Mesa Prime Chassis Blueprint",
+     "item": "Mesa Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -67557,7 +67557,7 @@
      }
     },
     {
-     "item": "Ash Prime Neuroptics Blueprint",
+     "item": "Ash Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -67587,7 +67587,7 @@
      }
     },
     {
-     "item": "Vauban Prime Chassis Blueprint",
+     "item": "Vauban Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -67620,7 +67620,7 @@
    "introduced": "30.3",
    "rewards": [
     {
-     "item": "Atlas Prime Neuroptics Blueprint",
+     "item": "Atlas Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -67630,7 +67630,7 @@
      }
     },
     {
-     "item": "Octavia Prime Chassis Blueprint",
+     "item": "Octavia Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -67650,7 +67650,7 @@
      }
     },
     {
-     "item": "Gara Prime Systems Blueprint",
+     "item": "Gara Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -67776,7 +67776,7 @@
      }
     },
     {
-     "item": "Atlas Prime Chassis Blueprint",
+     "item": "Atlas Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -67859,7 +67859,7 @@
      }
     },
     {
-     "item": "Baruuk Prime Chassis Blueprint",
+     "item": "Baruuk Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -67879,7 +67879,7 @@
      }
     },
     {
-     "item": "Nidus Prime Systems Blueprint",
+     "item": "Nidus Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -67985,7 +67985,7 @@
    "introduced": "19.11.5",
    "rewards": [
     {
-     "item": "Banshee Prime Chassis Blueprint",
+     "item": "Banshee Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -68025,7 +68025,7 @@
      }
     },
     {
-     "item": "Trinity Prime Systems Blueprint",
+     "item": "Trinity Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -68058,7 +68058,7 @@
    "introduced": "20.6.2",
    "rewards": [
     {
-     "item": "Banshee Prime Chassis Blueprint",
+     "item": "Banshee Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -68141,7 +68141,7 @@
      }
     },
     {
-     "item": "Mag Prime Chassis Blueprint",
+     "item": "Mag Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -68181,7 +68181,7 @@
      }
     },
     {
-     "item": "Rhino Prime Systems Blueprint",
+     "item": "Rhino Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -68204,7 +68204,7 @@
    "introduced": "22.16.4",
    "rewards": [
     {
-     "item": "Banshee Prime Systems Blueprint",
+     "item": "Banshee Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -68234,7 +68234,7 @@
      }
     },
     {
-     "item": "Hydroid Prime Chassis Blueprint",
+     "item": "Hydroid Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -68277,7 +68277,7 @@
    "introduced": "23.0.3",
    "rewards": [
     {
-     "item": "Banshee Prime Systems Blueprint",
+     "item": "Banshee Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -68350,7 +68350,7 @@
    "introduced": "29.5.9",
    "rewards": [
     {
-     "item": "Banshee Prime Chassis Blueprint",
+     "item": "Banshee Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -68390,7 +68390,7 @@
      }
     },
     {
-     "item": "Mirage Prime Neuroptics Blueprint",
+     "item": "Mirage Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -68536,7 +68536,7 @@
      }
     },
     {
-     "item": "Frost Prime Chassis Blueprint",
+     "item": "Frost Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -68569,7 +68569,7 @@
    "introduced": "36.1",
    "rewards": [
     {
-     "item": "Baruuk Prime Neuroptics Blueprint",
+     "item": "Baruuk Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -68642,7 +68642,7 @@
    "introduced": "24.5.8",
    "rewards": [
     {
-     "item": "Chroma Prime Systems Blueprint",
+     "item": "Chroma Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -68672,7 +68672,7 @@
      }
     },
     {
-     "item": "Limbo Prime Systems Blueprint",
+     "item": "Limbo Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -68692,7 +68692,7 @@
      }
     },
     {
-     "item": "Mesa Prime Chassis Blueprint",
+     "item": "Mesa Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -68725,7 +68725,7 @@
      }
     },
     {
-     "item": "Styanax Prime Systems Blueprint",
+     "item": "Styanax Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -68755,7 +68755,7 @@
      }
     },
     {
-     "item": "Caliban Prime Chassis Blueprint",
+     "item": "Caliban Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -69839,7 +69839,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Caliban Prime Systems Blueprint",
+     "item": "Caliban Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -69869,7 +69869,7 @@
      }
     },
     {
-     "item": "Citrine Prime Chassis Blueprint",
+     "item": "Citrine Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -69912,7 +69912,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Caliban Prime Systems Blueprint",
+     "item": "Caliban Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -71100,7 +71100,7 @@
      }
     },
     {
-     "item": "Nidus Prime Systems Blueprint",
+     "item": "Nidus Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -71216,7 +71216,7 @@
      }
     },
     {
-     "item": "Hildryn Prime Neuroptics Blueprint",
+     "item": "Hildryn Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -71415,7 +71415,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Caliban Prime Neuroptics Blueprint",
+     "item": "Caliban Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -72553,7 +72553,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Caliban Prime Systems Blueprint",
+     "item": "Caliban Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -72636,7 +72636,7 @@
      }
     },
     {
-     "item": "Xaku Prime Chassis Blueprint",
+     "item": "Xaku Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -72709,7 +72709,7 @@
      }
     },
     {
-     "item": "Mag Prime Systems Blueprint",
+     "item": "Mag Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -72719,7 +72719,7 @@
      }
     },
     {
-     "item": "Trinity Prime Neuroptics Blueprint",
+     "item": "Trinity Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -72855,7 +72855,7 @@
      }
     },
     {
-     "item": "Loki Prime Chassis Blueprint",
+     "item": "Loki Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -72885,7 +72885,7 @@
      }
     },
     {
-     "item": "Nova Prime Neuroptics Blueprint",
+     "item": "Nova Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -72960,7 +72960,7 @@
      }
     },
     {
-     "item": "Equinox Prime Neuroptics Blueprint",
+     "item": "Equinox Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -72970,7 +72970,7 @@
      }
     },
     {
-     "item": "Nezha Prime Systems Blueprint",
+     "item": "Nezha Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -73063,7 +73063,7 @@
      }
     },
     {
-     "item": "Nezha Prime Systems Blueprint",
+     "item": "Nezha Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -73116,7 +73116,7 @@
      }
     },
     {
-     "item": "Trinity Prime Systems Blueprint",
+     "item": "Trinity Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -73325,7 +73325,7 @@
      }
     },
     {
-     "item": "Khora Prime Chassis Blueprint",
+     "item": "Khora Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -73335,7 +73335,7 @@
      }
     },
     {
-     "item": "Wisp Prime Systems Blueprint",
+     "item": "Wisp Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -73471,7 +73471,7 @@
      }
     },
     {
-     "item": "Protea Prime Neuroptics Blueprint",
+     "item": "Protea Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -73554,7 +73554,7 @@
      }
     },
     {
-     "item": "Frost Prime Neuroptics Blueprint",
+     "item": "Frost Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -73564,7 +73564,7 @@
      }
     },
     {
-     "item": "Loki Prime Neuroptics Blueprint",
+     "item": "Loki Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -73597,7 +73597,7 @@
    "introduced": "29.3",
    "rewards": [
     {
-     "item": "Equinox Prime Systems Blueprint",
+     "item": "Equinox Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -73617,7 +73617,7 @@
      }
     },
     {
-     "item": "Atlas Prime Chassis Blueprint",
+     "item": "Atlas Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -73670,7 +73670,7 @@
    "introduced": "32",
    "rewards": [
     {
-     "item": "Equinox Prime Systems Blueprint",
+     "item": "Equinox Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -73753,7 +73753,7 @@
      }
     },
     {
-     "item": "Gauss Prime Neuroptics Blueprint",
+     "item": "Gauss Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -73856,7 +73856,7 @@
      }
     },
     {
-     "item": "Ember Prime Chassis Blueprint",
+     "item": "Ember Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -73992,7 +73992,7 @@
      }
     },
     {
-     "item": "Khora Prime Systems Blueprint",
+     "item": "Khora Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -74055,7 +74055,7 @@
      }
     },
     {
-     "item": "Hydroid Prime Neuroptics Blueprint",
+     "item": "Hydroid Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -74065,7 +74065,7 @@
      }
     },
     {
-     "item": "Mirage Prime Neuroptics Blueprint",
+     "item": "Mirage Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -74430,7 +74430,7 @@
      }
     },
     {
-     "item": "Nekros Prime Chassis Blueprint",
+     "item": "Nekros Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -74513,7 +74513,7 @@
      }
     },
     {
-     "item": "Rhino Prime Systems Blueprint",
+     "item": "Rhino Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -74566,7 +74566,7 @@
      }
     },
     {
-     "item": "Hildryn Prime Chassis Blueprint",
+     "item": "Hildryn Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -74619,7 +74619,7 @@
    "introduced": "37.0.9",
    "rewards": [
     {
-     "item": "Gauss Prime Systems Blueprint",
+     "item": "Gauss Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -74629,7 +74629,7 @@
      }
     },
     {
-     "item": "Xaku Prime Chassis Blueprint",
+     "item": "Xaku Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -74692,7 +74692,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Gauss Prime Systems Blueprint",
+     "item": "Gauss Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -74765,7 +74765,7 @@
    "introduced": "21.6",
    "rewards": [
     {
-     "item": "Hydroid Prime Systems Blueprint",
+     "item": "Hydroid Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -74838,7 +74838,7 @@
    "introduced": "23.9",
    "rewards": [
     {
-     "item": "Hydroid Prime Systems Blueprint",
+     "item": "Hydroid Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -74911,7 +74911,7 @@
    "introduced": "30.9.4",
    "rewards": [
     {
-     "item": "Hydroid Prime Systems Blueprint",
+     "item": "Hydroid Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -74921,7 +74921,7 @@
      }
     },
     {
-     "item": "Mesa Prime Systems Blueprint",
+     "item": "Mesa Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -75004,7 +75004,7 @@
      }
     },
     {
-     "item": "Wisp Prime Chassis Blueprint",
+     "item": "Wisp Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -75057,7 +75057,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Hydroid Prime Systems Blueprint",
+     "item": "Hydroid Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -75130,7 +75130,7 @@
    "introduced": "27.0.4",
    "rewards": [
     {
-     "item": "Ivara Prime Chassis Blueprint",
+     "item": "Ivara Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -75180,7 +75180,7 @@
      }
     },
     {
-     "item": "Wukong Prime Neuroptics Blueprint",
+     "item": "Wukong Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -75203,7 +75203,7 @@
    "introduced": "27.3.6",
    "rewards": [
     {
-     "item": "Ivara Prime Chassis Blueprint",
+     "item": "Ivara Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -75223,7 +75223,7 @@
      }
     },
     {
-     "item": "Wukong Prime Systems Blueprint",
+     "item": "Wukong Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -75276,7 +75276,7 @@
    "introduced": "32.2",
    "rewards": [
     {
-     "item": "Ivara Prime Chassis Blueprint",
+     "item": "Ivara Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -75359,7 +75359,7 @@
      }
     },
     {
-     "item": "Zephyr Prime Chassis Blueprint",
+     "item": "Zephyr Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -75472,7 +75472,7 @@
      }
     },
     {
-     "item": "Gyre Prime Systems Blueprint",
+     "item": "Gyre Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -76612,7 +76612,7 @@
      }
     },
     {
-     "item": "Mirage Prime Systems Blueprint",
+     "item": "Mirage Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -76652,7 +76652,7 @@
      }
     },
     {
-     "item": "Banshee Prime Neuroptics Blueprint",
+     "item": "Banshee Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -76778,7 +76778,7 @@
      }
     },
     {
-     "item": "Inaros Prime Systems Blueprint",
+     "item": "Inaros Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -76821,7 +76821,7 @@
    "introduced": "32.2.5",
    "rewards": [
     {
-     "item": "Khora Prime Neuroptics Blueprint",
+     "item": "Khora Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -76861,7 +76861,7 @@
      }
     },
     {
-     "item": "Revenant Prime Chassis Blueprint",
+     "item": "Revenant Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -76904,7 +76904,7 @@
      }
     },
     {
-     "item": "Wisp Prime Neuroptics Blueprint",
+     "item": "Wisp Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -76967,7 +76967,7 @@
    "introduced": "34",
    "rewards": [
     {
-     "item": "Khora Prime Neuroptics Blueprint",
+     "item": "Khora Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -76987,7 +76987,7 @@
      }
     },
     {
-     "item": "Baruuk Prime Chassis Blueprint",
+     "item": "Baruuk Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -77040,7 +77040,7 @@
    "introduced": "37.0.7",
    "rewards": [
     {
-     "item": "Khora Prime Neuroptics Blueprint",
+     "item": "Khora Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -77050,7 +77050,7 @@
      }
     },
     {
-     "item": "Garuda Prime Systems Blueprint",
+     "item": "Garuda Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -77123,7 +77123,7 @@
      }
     },
     {
-     "item": "Xaku Prime Chassis Blueprint",
+     "item": "Xaku Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -77143,7 +77143,7 @@
      }
     },
     {
-     "item": "Sevagoth Prime Neuroptics Blueprint",
+     "item": "Sevagoth Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -77186,7 +77186,7 @@
    "introduced": "23.0.3",
    "rewards": [
     {
-     "item": "Limbo Prime Chassis Blueprint",
+     "item": "Limbo Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -77216,7 +77216,7 @@
      }
     },
     {
-     "item": "Mirage Prime Chassis Blueprint",
+     "item": "Mirage Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -77289,7 +77289,7 @@
      }
     },
     {
-     "item": "Khora Prime Systems Blueprint",
+     "item": "Khora Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -77478,7 +77478,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Loki Prime Systems Blueprint",
+     "item": "Loki Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -77632,7 +77632,7 @@
    "introduced": "24.2.2",
    "rewards": [
     {
-     "item": "Mesa Prime Systems Blueprint",
+     "item": "Mesa Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -77705,7 +77705,7 @@
    "introduced": "27.3.6",
    "rewards": [
     {
-     "item": "Mesa Prime Systems Blueprint",
+     "item": "Mesa Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -77715,7 +77715,7 @@
      }
     },
     {
-     "item": "Atlas Prime Chassis Blueprint",
+     "item": "Atlas Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -77735,7 +77735,7 @@
      }
     },
     {
-     "item": "Titania Prime Chassis Blueprint",
+     "item": "Titania Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -77755,7 +77755,7 @@
      }
     },
     {
-     "item": "Ivara Prime Neuroptics Blueprint",
+     "item": "Ivara Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -77881,7 +77881,7 @@
      }
     },
     {
-     "item": "Grendel Prime Neuroptics Blueprint",
+     "item": "Grendel Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -77944,7 +77944,7 @@
      }
     },
     {
-     "item": "Grendel Prime Systems Blueprint",
+     "item": "Grendel Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -77997,7 +77997,7 @@
    "introduced": "Specters of the Rail",
    "rewards": [
     {
-     "item": "Nyx Prime Chassis Blueprint",
+     "item": "Nyx Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -78120,7 +78120,7 @@
      }
     },
     {
-     "item": "Zephyr Prime Neuroptics Blueprint",
+     "item": "Zephyr Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -78143,7 +78143,7 @@
    "introduced": "27.1.1",
    "rewards": [
     {
-     "item": "Nekros Prime Systems Blueprint",
+     "item": "Nekros Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -78153,7 +78153,7 @@
      }
     },
     {
-     "item": "Oberon Prime Systems Blueprint",
+     "item": "Oberon Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -78216,7 +78216,7 @@
    "introduced": "27.5.6",
    "rewards": [
     {
-     "item": "Nova Prime Chassis Blueprint",
+     "item": "Nova Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -78246,7 +78246,7 @@
      }
     },
     {
-     "item": "Trinity Prime Systems Blueprint",
+     "item": "Trinity Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -78289,7 +78289,7 @@
    "introduced": "29.3",
    "rewards": [
     {
-     "item": "Nezha Prime Chassis Blueprint",
+     "item": "Nezha Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -78309,7 +78309,7 @@
      }
     },
     {
-     "item": "Wukong Prime Chassis Blueprint",
+     "item": "Wukong Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -78319,7 +78319,7 @@
      }
     },
     {
-     "item": "Inaros Prime Systems Blueprint",
+     "item": "Inaros Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -78392,7 +78392,7 @@
      }
     },
     {
-     "item": "Titania Prime Chassis Blueprint",
+     "item": "Titania Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -78435,7 +78435,7 @@
    "introduced": "29.9",
    "rewards": [
     {
-     "item": "Nezha Prime Neuroptics Blueprint",
+     "item": "Nezha Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -78445,7 +78445,7 @@
      }
     },
     {
-     "item": "Atlas Prime Systems Blueprint",
+     "item": "Atlas Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -78508,7 +78508,7 @@
    "introduced": "30.7",
    "rewards": [
     {
-     "item": "Nidus Prime Neuroptics Blueprint",
+     "item": "Nidus Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -78548,7 +78548,7 @@
      }
     },
     {
-     "item": "Nezha Prime Systems Blueprint",
+     "item": "Nezha Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -78581,7 +78581,7 @@
    "introduced": "30.7",
    "rewards": [
     {
-     "item": "Nezha Prime Chassis Blueprint",
+     "item": "Nezha Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -78654,7 +78654,7 @@
    "introduced": "31",
    "rewards": [
     {
-     "item": "Nidus Prime Chassis Blueprint",
+     "item": "Nidus Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -78674,7 +78674,7 @@
      }
     },
     {
-     "item": "Gara Prime Neuroptics Blueprint",
+     "item": "Gara Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -78757,7 +78757,7 @@
      }
     },
     {
-     "item": "Nidus Prime Systems Blueprint",
+     "item": "Nidus Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -78810,7 +78810,7 @@
      }
     },
     {
-     "item": "Vauban Prime Systems Blueprint",
+     "item": "Vauban Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -78873,7 +78873,7 @@
    "introduced": "31.3",
    "rewards": [
     {
-     "item": "Nezha Prime Neuroptics Blueprint",
+     "item": "Nezha Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -78956,7 +78956,7 @@
      }
     },
     {
-     "item": "Khora Prime Chassis Blueprint",
+     "item": "Khora Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -78986,7 +78986,7 @@
      }
     },
     {
-     "item": "Gara Prime Systems Blueprint",
+     "item": "Gara Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -79029,7 +79029,7 @@
      }
     },
     {
-     "item": "Garuda Prime Chassis Blueprint",
+     "item": "Garuda Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -79112,7 +79112,7 @@
      }
     },
     {
-     "item": "Baruuk Prime Chassis Blueprint",
+     "item": "Baruuk Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -79132,7 +79132,7 @@
      }
     },
     {
-     "item": "Revenant Prime Chassis Blueprint",
+     "item": "Revenant Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -79185,7 +79185,7 @@
      }
     },
     {
-     "item": "Lavos Prime Neuroptics Blueprint",
+     "item": "Lavos Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -79248,7 +79248,7 @@
      }
     },
     {
-     "item": "Hydroid Prime Neuroptics Blueprint",
+     "item": "Hydroid Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -79268,7 +79268,7 @@
      }
     },
     {
-     "item": "Sevagoth Prime Systems Blueprint",
+     "item": "Sevagoth Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -79311,7 +79311,7 @@
    "introduced": "The Silver Grove 3",
    "rewards": [
     {
-     "item": "Nekros Prime Systems Blueprint",
+     "item": "Nekros Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -79331,7 +79331,7 @@
      }
     },
     {
-     "item": "Ash Prime Neuroptics Blueprint",
+     "item": "Ash Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -79424,7 +79424,7 @@
      }
     },
     {
-     "item": "Ash Prime Chassis Blueprint",
+     "item": "Ash Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -79467,7 +79467,7 @@
      }
     },
     {
-     "item": "Ash Prime Systems Blueprint",
+     "item": "Ash Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -79487,7 +79487,7 @@
      }
     },
     {
-     "item": "Saryn Prime Systems Blueprint",
+     "item": "Saryn Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -79603,7 +79603,7 @@
    "introduced": "20.6.4",
    "rewards": [
     {
-     "item": "Nekros Prime Systems Blueprint",
+     "item": "Nekros Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -79623,7 +79623,7 @@
      }
     },
     {
-     "item": "Valkyr Prime Neuroptics Blueprint",
+     "item": "Valkyr Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -79633,7 +79633,7 @@
      }
     },
     {
-     "item": "Trinity Prime Neuroptics Blueprint",
+     "item": "Trinity Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -79716,7 +79716,7 @@
      }
     },
     {
-     "item": "Hydroid Prime Chassis Blueprint",
+     "item": "Hydroid Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -79749,7 +79749,7 @@
    "introduced": "24.0.6",
    "rewards": [
     {
-     "item": "Nova Prime Chassis Blueprint",
+     "item": "Nova Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -79779,7 +79779,7 @@
      }
     },
     {
-     "item": "Mag Prime Neuroptics Blueprint",
+     "item": "Mag Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -79842,7 +79842,7 @@
      }
     },
     {
-     "item": "Volt Prime Systems Blueprint",
+     "item": "Volt Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -79943,7 +79943,7 @@
      }
     },
     {
-     "item": "Gauss Prime Chassis Blueprint",
+     "item": "Gauss Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -79996,7 +79996,7 @@
      }
     },
     {
-     "item": "Xaku Prime Systems Blueprint",
+     "item": "Xaku Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -80079,7 +80079,7 @@
      }
     },
     {
-     "item": "Ivara Prime Neuroptics Blueprint",
+     "item": "Ivara Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -80268,7 +80268,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Protea Prime Chassis Blueprint",
+     "item": "Protea Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -80434,7 +80434,7 @@
      }
     },
     {
-     "item": "Inaros Prime Chassis Blueprint",
+     "item": "Inaros Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -80570,7 +80570,7 @@
      }
     },
     {
-     "item": "Gara Prime Chassis Blueprint",
+     "item": "Gara Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -80643,7 +80643,7 @@
      }
     },
     {
-     "item": "Protea Prime Neuroptics Blueprint",
+     "item": "Protea Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -80706,7 +80706,7 @@
    "introduced": "36.1",
    "rewards": [
     {
-     "item": "Protea Prime Chassis Blueprint",
+     "item": "Protea Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -80726,7 +80726,7 @@
      }
     },
     {
-     "item": "Hildryn Prime Neuroptics Blueprint",
+     "item": "Hildryn Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -80756,7 +80756,7 @@
      }
     },
     {
-     "item": "Gauss Prime Chassis Blueprint",
+     "item": "Gauss Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -80789,7 +80789,7 @@
      }
     },
     {
-     "item": "Revenant Prime Systems Blueprint",
+     "item": "Revenant Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -80809,7 +80809,7 @@
      }
     },
     {
-     "item": "Baruuk Prime Systems Blueprint",
+     "item": "Baruuk Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -80852,7 +80852,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Protea Prime Systems Blueprint",
+     "item": "Protea Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -80935,7 +80935,7 @@
      }
     },
     {
-     "item": "Hildryn Prime Chassis Blueprint",
+     "item": "Hildryn Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -80965,7 +80965,7 @@
      }
     },
     {
-     "item": "Grendel Prime Neuroptics Blueprint",
+     "item": "Grendel Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -81018,7 +81018,7 @@
      }
     },
     {
-     "item": "Nyx Prime Chassis Blueprint",
+     "item": "Nyx Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -81184,7 +81184,7 @@
      }
     },
     {
-     "item": "Limbo Prime Systems Blueprint",
+     "item": "Limbo Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -81267,7 +81267,7 @@
      }
     },
     {
-     "item": "Mesa Prime Chassis Blueprint",
+     "item": "Mesa Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -81320,7 +81320,7 @@
      }
     },
     {
-     "item": "Limbo Prime Systems Blueprint",
+     "item": "Limbo Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -81383,7 +81383,7 @@
      }
     },
     {
-     "item": "Voruna Prime Neuroptics Blueprint",
+     "item": "Voruna Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -81403,7 +81403,7 @@
      }
     },
     {
-     "item": "Citrine Prime Chassis Blueprint",
+     "item": "Citrine Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -82521,7 +82521,7 @@
      }
     },
     {
-     "item": "Ember Prime Systems Blueprint",
+     "item": "Ember Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -82687,7 +82687,7 @@
      }
     },
     {
-     "item": "Trinity Prime Chassis Blueprint",
+     "item": "Trinity Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -82750,7 +82750,7 @@
    "introduced": "24.2.15",
    "rewards": [
     {
-     "item": "Saryn Prime Chassis Blueprint",
+     "item": "Saryn Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -82780,7 +82780,7 @@
      }
     },
     {
-     "item": "Saryn Prime Systems Blueprint",
+     "item": "Saryn Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -82873,7 +82873,7 @@
      }
     },
     {
-     "item": "Hydroid Prime Chassis Blueprint",
+     "item": "Hydroid Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -82906,7 +82906,7 @@
      }
     },
     {
-     "item": "Wukong Prime Chassis Blueprint",
+     "item": "Wukong Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -82916,7 +82916,7 @@
      }
     },
     {
-     "item": "Mirage Prime Systems Blueprint",
+     "item": "Mirage Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -82969,7 +82969,7 @@
    "introduced": "25.7.3",
    "rewards": [
     {
-     "item": "Saryn Prime Chassis Blueprint",
+     "item": "Saryn Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -82999,7 +82999,7 @@
      }
     },
     {
-     "item": "Saryn Prime Systems Blueprint",
+     "item": "Saryn Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -83125,7 +83125,7 @@
      }
     },
     {
-     "item": "Garuda Prime Chassis Blueprint",
+     "item": "Garuda Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -83155,7 +83155,7 @@
      }
     },
     {
-     "item": "Octavia Prime Neuroptics Blueprint",
+     "item": "Octavia Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -83271,7 +83271,7 @@
      }
     },
     {
-     "item": "Hildryn Prime Neuroptics Blueprint",
+     "item": "Hildryn Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -83281,7 +83281,7 @@
      }
     },
     {
-     "item": "Baruuk Prime Chassis Blueprint",
+     "item": "Baruuk Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -83291,7 +83291,7 @@
      }
     },
     {
-     "item": "Revenant Prime Chassis Blueprint",
+     "item": "Revenant Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -83344,7 +83344,7 @@
      }
     },
     {
-     "item": "Grendel Prime Chassis Blueprint",
+     "item": "Grendel Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -83384,7 +83384,7 @@
      }
     },
     {
-     "item": "Hildryn Prime Systems Blueprint",
+     "item": "Hildryn Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -83417,7 +83417,7 @@
      }
     },
     {
-     "item": "Saryn Prime Neuroptics Blueprint",
+     "item": "Saryn Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -83427,7 +83427,7 @@
      }
     },
     {
-     "item": "Nidus Prime Neuroptics Blueprint",
+     "item": "Nidus Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -83480,7 +83480,7 @@
    "introduced": "Specters of the Rail",
    "rewards": [
     {
-     "item": "Nyx Prime Systems Blueprint",
+     "item": "Nyx Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -83490,7 +83490,7 @@
      }
     },
     {
-     "item": "Saryn Prime Chassis Blueprint",
+     "item": "Saryn Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -83520,7 +83520,7 @@
      }
     },
     {
-     "item": "Nova Prime Systems Blueprint",
+     "item": "Nova Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -83553,7 +83553,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Sevagoth Prime Chassis Blueprint",
+     "item": "Sevagoth Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -83719,7 +83719,7 @@
      }
     },
     {
-     "item": "Frost Prime Systems Blueprint",
+     "item": "Frost Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -83739,7 +83739,7 @@
      }
     },
     {
-     "item": "Ember Prime Neuroptics Blueprint",
+     "item": "Ember Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -83822,7 +83822,7 @@
      }
     },
     {
-     "item": "Trinity Prime Neuroptics Blueprint",
+     "item": "Trinity Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -83875,7 +83875,7 @@
      }
     },
     {
-     "item": "Banshee Prime Neuroptics Blueprint",
+     "item": "Banshee Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -83968,7 +83968,7 @@
      }
     },
     {
-     "item": "Hydroid Prime Chassis Blueprint",
+     "item": "Hydroid Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -84041,7 +84041,7 @@
      }
     },
     {
-     "item": "Mirage Prime Neuroptics Blueprint",
+     "item": "Mirage Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -84323,7 +84323,7 @@
      }
     },
     {
-     "item": "Wukong Prime Neuroptics Blueprint",
+     "item": "Wukong Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -84356,7 +84356,7 @@
    "introduced": "28.2",
    "rewards": [
     {
-     "item": "Titania Prime Systems Blueprint",
+     "item": "Titania Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -84366,7 +84366,7 @@
      }
     },
     {
-     "item": "Inaros Prime Chassis Blueprint",
+     "item": "Inaros Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -84376,7 +84376,7 @@
      }
     },
     {
-     "item": "Atlas Prime Chassis Blueprint",
+     "item": "Atlas Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -84469,7 +84469,7 @@
      }
     },
     {
-     "item": "Ivara Prime Neuroptics Blueprint",
+     "item": "Ivara Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -84542,7 +84542,7 @@
      }
     },
     {
-     "item": "Inaros Prime Systems Blueprint",
+     "item": "Inaros Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -84698,7 +84698,7 @@
      }
     },
     {
-     "item": "Harrow Prime Chassis Blueprint",
+     "item": "Harrow Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -84741,7 +84741,7 @@
      }
     },
     {
-     "item": "Nezha Prime Neuroptics Blueprint",
+     "item": "Nezha Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -84751,7 +84751,7 @@
      }
     },
     {
-     "item": "Octavia Prime Systems Blueprint",
+     "item": "Octavia Prime Systems",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -84834,7 +84834,7 @@
      }
     },
     {
-     "item": "Sevagoth Prime Neuroptics Blueprint",
+     "item": "Sevagoth Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -84917,7 +84917,7 @@
      }
     },
     {
-     "item": "Nova Prime Chassis Blueprint",
+     "item": "Nova Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -84960,7 +84960,7 @@
      }
     },
     {
-     "item": "Inaros Prime Chassis Blueprint",
+     "item": "Inaros Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -85013,7 +85013,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Voruna Prime Systems Blueprint",
+     "item": "Voruna Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -85033,7 +85033,7 @@
      }
     },
     {
-     "item": "Xaku Prime Chassis Blueprint",
+     "item": "Xaku Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -85063,7 +85063,7 @@
      }
     },
     {
-     "item": "Yareli Prime Chassis Blueprint",
+     "item": "Yareli Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -85086,7 +85086,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Voruna Prime Systems Blueprint",
+     "item": "Voruna Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -85096,7 +85096,7 @@
      }
     },
     {
-     "item": "Xaku Prime Chassis Blueprint",
+     "item": "Xaku Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -85136,7 +85136,7 @@
      }
     },
     {
-     "item": "Yareli Prime Chassis Blueprint",
+     "item": "Yareli Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -85169,7 +85169,7 @@
      }
     },
     {
-     "item": "Lavos Prime Neuroptics Blueprint",
+     "item": "Lavos Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -85305,7 +85305,7 @@
    "introduced": "The Silver Grove 3",
    "rewards": [
     {
-     "item": "Vauban Prime Neuroptics Blueprint",
+     "item": "Vauban Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -85388,7 +85388,7 @@
      }
     },
     {
-     "item": "Saryn Prime Neuroptics Blueprint",
+     "item": "Saryn Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -85398,7 +85398,7 @@
      }
     },
     {
-     "item": "Ash Prime Neuroptics Blueprint",
+     "item": "Ash Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -85451,7 +85451,7 @@
    "introduced": "20.6.2",
    "rewards": [
     {
-     "item": "Vauban Prime Neuroptics Blueprint",
+     "item": "Vauban Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -85524,7 +85524,7 @@
    "introduced": "22.7",
    "rewards": [
     {
-     "item": "Vauban Prime Chassis Blueprint",
+     "item": "Vauban Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -85534,7 +85534,7 @@
      }
     },
     {
-     "item": "Mirage Prime Systems Blueprint",
+     "item": "Mirage Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -85597,7 +85597,7 @@
    "introduced": "23.0.3",
    "rewards": [
     {
-     "item": "Valkyr Prime Chassis Blueprint",
+     "item": "Valkyr Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -85670,7 +85670,7 @@
    "introduced": "24.8.2",
    "rewards": [
     {
-     "item": "Volt Prime Neuroptics Blueprint",
+     "item": "Volt Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -85743,7 +85743,7 @@
    "introduced": "29.10",
    "rewards": [
     {
-     "item": "Valkyr Prime Chassis Blueprint",
+     "item": "Valkyr Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -85873,7 +85873,7 @@
    "introduced": "35.0.9",
    "rewards": [
     {
-     "item": "Wisp Prime Chassis Blueprint",
+     "item": "Wisp Prime Chassis",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -85903,7 +85903,7 @@
      }
     },
     {
-     "item": "Gauss Prime Chassis Blueprint",
+     "item": "Gauss Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -86049,7 +86049,7 @@
      }
     },
     {
-     "item": "Lavos Prime Chassis Blueprint",
+     "item": "Lavos Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -86092,7 +86092,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Yareli Prime Systems Blueprint",
+     "item": "Yareli Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -86102,7 +86102,7 @@
      }
     },
     {
-     "item": "Styanax Prime Systems Blueprint",
+     "item": "Styanax Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -86165,7 +86165,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Yareli Prime Systems Blueprint",
+     "item": "Yareli Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -87350,7 +87350,7 @@
      }
     },
     {
-     "item": "Nekros Prime Chassis Blueprint",
+     "item": "Nekros Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -87393,7 +87393,7 @@
      }
     },
     {
-     "item": "Revenant Prime Neuroptics Blueprint",
+     "item": "Revenant Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -87642,7 +87642,7 @@
      }
     },
     {
-     "item": "Zephyr Prime Neuroptics Blueprint",
+     "item": "Zephyr Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -87841,7 +87841,7 @@
      }
     },
     {
-     "item": "Titania Prime Neuroptics Blueprint",
+     "item": "Titania Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -87904,7 +87904,7 @@
      }
     },
     {
-     "item": "Octavia Prime Chassis Blueprint",
+     "item": "Octavia Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -87934,7 +87934,7 @@
      }
     },
     {
-     "item": "Wukong Prime Neuroptics Blueprint",
+     "item": "Wukong Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -87967,7 +87967,7 @@
    "introduced": "30.0.8",
    "rewards": [
     {
-     "item": "Zephyr Prime Systems Blueprint",
+     "item": "Zephyr Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -88007,7 +88007,7 @@
      }
     },
     {
-     "item": "Chroma Prime Chassis Blueprint",
+     "item": "Chroma Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -88050,7 +88050,7 @@
      }
     },
     {
-     "item": "Wukong Prime Systems Blueprint",
+     "item": "Wukong Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -88070,7 +88070,7 @@
      }
     },
     {
-     "item": "Equinox Prime Chassis Blueprint",
+     "item": "Equinox Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -88114,89 +88114,113 @@
    "rewards": [
     {
      "item": "Lohk",
-     "rarity": null,
+     "rarity": "Rare",
      "chance": {
       "Intact": 9.5,
       "Exceptional": null,
       "Flawless": null,
       "Radiant": null
-     }
+     },
+     "effectiveIntactChance": 12.5
     },
     {
      "item": "Xata",
-     "rarity": null,
+     "rarity": "Rare",
      "chance": {
       "Intact": 9.5,
       "Exceptional": null,
       "Flawless": null,
       "Radiant": null
-     }
+     },
+     "effectiveIntactChance": 12.5
     },
     {
      "item": "Jahu",
-     "rarity": null,
+     "rarity": "Rare",
      "chance": {
       "Intact": 9.5,
       "Exceptional": null,
       "Flawless": null,
       "Radiant": null
-     }
+     },
+     "effectiveIntactChance": 12.5
     },
     {
      "item": "Vome",
-     "rarity": null,
+     "rarity": "Rare",
      "chance": {
       "Intact": 9.5,
       "Exceptional": null,
       "Flawless": null,
       "Radiant": null
-     }
+     },
+     "effectiveIntactChance": 12.5
     },
     {
      "item": "Ris",
-     "rarity": null,
+     "rarity": "Rare",
      "chance": {
       "Intact": 9.5,
       "Exceptional": null,
       "Flawless": null,
       "Radiant": null
-     }
+     },
+     "effectiveIntactChance": 12.5
     },
     {
      "item": "Fass",
-     "rarity": null,
+     "rarity": "Rare",
      "chance": {
       "Intact": 9.5,
       "Exceptional": null,
       "Flawless": null,
       "Radiant": null
-     }
+     },
+     "effectiveIntactChance": 12.5
     },
     {
      "item": "Netra",
-     "rarity": null,
+     "rarity": "Rare",
      "chance": {
       "Intact": 9.5,
       "Exceptional": null,
       "Flawless": null,
       "Radiant": null
-     }
+     },
+     "effectiveIntactChance": 12.5
     },
     {
      "item": "Khra",
-     "rarity": null,
+     "rarity": "Rare",
      "chance": {
       "Intact": 9.5,
       "Exceptional": null,
       "Flawless": null,
       "Radiant": null
-     }
+     },
+     "effectiveIntactChance": 12.5
     }
    ],
-   "sources": [],
-   "dropsNow": false,
-   "note": "DE's official tables publish this relic as a single flat table (8 Requiem mods at 9.5% each) with no refinement states; rarity tiers are not published for it and are left null.",
-   "fastest": null
+   "sources": [
+    {
+     "kind": "mission",
+     "place": "Kuva Flood",
+     "rotation": "A",
+     "chance": 100,
+     "detail": "Requiem Eterna Relic, rotation A, 100% (wiki drop-location table; DE's mission tables do not itemize Kuva Siphon rewards)"
+    },
+    {
+     "kind": "mission",
+     "place": "Kuva Siphon",
+     "rotation": "A",
+     "chance": 50,
+     "detail": "Requiem Eterna Relic, rotation A, 50% (wiki drop-location table; DE's mission tables do not itemize Kuva Siphon rewards)"
+    }
+   ],
+   "dropsNow": true,
+   "note": "DE's official tables publish this relic as a single flat table: the 8 Requiem mods, each labelled Rare at 9.5 (equal weights; 12.5% effective each). Requiem Eterna cannot be refined with Void Traces, so DE publishes no Exceptional, Flawless, or Radiant states for it; those chances are null in the record, not missing data.",
+   "fastest": null,
+   "refinable": false
   },
   "Requiem I": {
    "name": "Requiem I",
@@ -88499,7 +88523,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Caliban Prime Systems Blueprint",
+     "item": "Caliban Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -88509,7 +88533,7 @@
      }
     },
     {
-     "item": "Mesa Prime Systems Blueprint",
+     "item": "Mesa Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -88519,7 +88543,7 @@
      }
     },
     {
-     "item": "Ash Prime Systems Blueprint",
+     "item": "Ash Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -88539,7 +88563,7 @@
      }
     },
     {
-     "item": "Ember Prime Chassis Blueprint",
+     "item": "Ember Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -88582,7 +88606,7 @@
      }
     },
     {
-     "item": "Caliban Prime Neuroptics Blueprint",
+     "item": "Caliban Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -88602,7 +88626,7 @@
      }
     },
     {
-     "item": "Protea Prime Neuroptics Blueprint",
+     "item": "Protea Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -88612,7 +88636,7 @@
      }
     },
     {
-     "item": "Mesa Prime Chassis Blueprint",
+     "item": "Mesa Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -88622,7 +88646,7 @@
      }
     },
     {
-     "item": "Volt Prime Chassis Blueprint",
+     "item": "Volt Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -88645,7 +88669,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Mesa Prime Neuroptics Blueprint",
+     "item": "Mesa Prime Neuroptics",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -88655,7 +88679,7 @@
      }
     },
     {
-     "item": "Volt Prime Systems Blueprint",
+     "item": "Volt Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -88665,7 +88689,7 @@
      }
     },
     {
-     "item": "Protea Prime Chassis Blueprint",
+     "item": "Protea Prime Chassis",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -88675,7 +88699,7 @@
      }
     },
     {
-     "item": "Ember Prime Neuroptics Blueprint",
+     "item": "Ember Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -88685,7 +88709,7 @@
      }
     },
     {
-     "item": "Ash Prime Chassis Blueprint",
+     "item": "Ash Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -88718,7 +88742,7 @@
    "introduced": null,
    "rewards": [
     {
-     "item": "Protea Prime Systems Blueprint",
+     "item": "Protea Prime Systems",
      "rarity": "Rare",
      "chance": {
       "Intact": 2,
@@ -88728,7 +88752,7 @@
      }
     },
     {
-     "item": "Volt Prime Neuroptics Blueprint",
+     "item": "Volt Prime Neuroptics",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -88738,7 +88762,7 @@
      }
     },
     {
-     "item": "Ember Prime Systems Blueprint",
+     "item": "Ember Prime Systems",
      "rarity": "Uncommon",
      "chance": {
       "Intact": 11,
@@ -88748,7 +88772,7 @@
      }
     },
     {
-     "item": "Caliban Prime Chassis Blueprint",
+     "item": "Caliban Prime Chassis",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,
@@ -88768,7 +88792,7 @@
      }
     },
     {
-     "item": "Ash Prime Neuroptics Blueprint",
+     "item": "Ash Prime Neuroptics",
      "rarity": "Common",
      "chance": {
       "Intact": 25.33,

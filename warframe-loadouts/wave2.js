@@ -526,7 +526,7 @@
       ${farmBlock}
       <p class="muted">Fastest path: ${esc((drop && drop.fastest) || (farm && ((farm.best && farm.best.method) || farm.fastest)) || "See sources")}</p>
       ${src}
-      ${drop && drop.href ? `<p><a class="act" href="${esc(drop.href)}">Open in this app</a></p>` : ""}`);
+      ${drop && drop.href ? (String(drop.href).startsWith("http") ? `<p><a class="act" href="${esc(drop.href)}" target="_blank" rel="noopener">Open the wiki page</a></p>` : `<p><a class="act" href="${esc(drop.href)}">Open in this app</a></p>`) : ""}`);
   }
 
   function relicRec(name) {
