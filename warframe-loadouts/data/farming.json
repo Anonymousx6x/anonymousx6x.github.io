@@ -2750,16 +2750,16 @@
    "aliases": [
     "adramalium"
    ],
-   "fastest": "Cambion Drift (Deimos) from Yellow Mining Lesions, Spitia Infested Cysts, and Rolizor Infested Cysts. — Sinewy and metallic, possessed of great elastic strength.",
+   "fastest": "Yellow lesions in the cave systems flanking the Catabolic Gutter on the Cambion Drift — the northern system sits close to the Necralisk. Pop the Spitia and Rolizor Infested Cysts you pass; they drop Drift ores for free.",
    "steelPath": "",
    "loot": [],
-   "tips": "",
+   "tips": "Tool: the Sunpoint Plasma Drill (Smokefinger, Fortuna — 2,500 Solaris United Standing, no rank gate) is the mining standard: 60 m detection, minimap radar, a 20% special-gem roll and a 15% bonus-bracket chance. The Advanced Nosam Cutter (15% / 10%) is the only other tool that can roll special gems. Take the small bonus bracket whenever it appears — it pays a bonus gem even on an ore vein. A Resource Booster doubles yields; a Drop Chance Booster shifts veins toward gems, so leave it off when the target is an ore.",
    "image": "Adramalium",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Cambion Drift (Deimos) from Yellow Mining Lesions, Spitia Infested Cysts, and Rolizor Infested Cysts.",
-    "why": "Sinewy and metallic, possessed of great elastic strength."
+    "method": "Yellow lesions in the cave systems flanking the Catabolic Gutter on the Cambion Drift — the northern system sits close to the Necralisk. Pop the Spitia and Rolizor Infested Cysts you pass; they drop Drift ores for free.",
+    "why": "Drift veins do NOT scale with distance from the hub, so density is the whole game — and the Gutter caves are the densest lesion ground on the Drift. Adramalium is a common ore, so this is a volume route."
    },
    "alternatives": []
   },
@@ -2856,16 +2856,16 @@
    "aliases": [
     "amarast"
    ],
-   "fastest": "Orb Vallis (Venus) from Blue Mining Veins and Resource Containers — A violet gem that forms from the crystallization of byproducts expelled from the Weeping Towers.",
+   "fastest": "Blue veins in the far Vallis caves — Deck 12's deep chambers — with a Sunpoint Plasma Drill or Advanced Nosam Cutter for bracket accuracy. The farther from Fortuna, the better the rare-gem rate.",
    "steelPath": "",
    "loot": [],
-   "tips": "",
+   "tips": "Tool: the Sunpoint Plasma Drill (Smokefinger, Fortuna — 2,500 Solaris United Standing, no rank gate) is the mining standard: 60 m detection, minimap radar, a 20% special-gem roll and a 15% bonus-bracket chance. The Advanced Nosam Cutter (15% / 10%) is the only other tool that can roll special gems. Take the small bonus bracket whenever it appears — it pays a bonus gem even on an ore vein. A Resource Booster doubles yields; a Drop Chance Booster shifts veins toward gems, so leave it off when the target is an ore.",
    "image": "Amarast",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Orb Vallis (Venus) from Blue Mining Veins and Resource Containers",
-    "why": "A violet gem that forms from the crystallization of byproducts expelled from the Weeping Towers."
+    "method": "Blue veins in the far Vallis caves — Deck 12's deep chambers — with a Sunpoint Plasma Drill or Advanced Nosam Cutter for bracket accuracy. The farther from Fortuna, the better the rare-gem rate.",
+    "why": "Amarast is the rare blue-vein gem: distance from the hub raises rare-gem frequency, and clean bracket cuts raise the take per vein (blue veins pay up to 6). It is also the Vallis's best raw-gem turn-in at Smokefinger (500 Standing), so it is worth farming deliberately, not just refining."
    },
    "alternatives": []
   },
@@ -3134,18 +3134,25 @@
    "aliases": [
     "axidite"
    ],
-   "fastest": "Orb Vallis (Venus) from Red Mining Veins and Resource Containers — A sediment that formed from sulfuric rain that became trapped under the ice.",
+   "fastest": "Deck 12, Orb Vallis — the cave is packed with veins, enemies never enter, and the entrance chamber's veins respawn as you work deep and come back out. Red veins.",
    "steelPath": "",
    "loot": [],
-   "tips": "",
+   "tips": "Tool: the Sunpoint Plasma Drill (Smokefinger, Fortuna — 2,500 Solaris United Standing, no rank gate) is the mining standard: 60 m detection, minimap radar, a 20% special-gem roll and a 15% bonus-bracket chance. The Advanced Nosam Cutter (15% / 10%) is the only other tool that can roll special gems. Take the small bonus bracket whenever it appears — it pays a bonus gem even on an ore vein. A Resource Booster doubles yields; a Drop Chance Booster shifts veins toward gems, so leave it off when the target is an ore.",
    "image": "Axidite",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Orb Vallis (Venus) from Red Mining Veins and Resource Containers",
-    "why": "A sediment that formed from sulfuric rain that became trapped under the ice."
+    "method": "Deck 12, Orb Vallis — the cave is packed with veins, enemies never enter, and the entrance chamber's veins respawn as you work deep and come back out. Red veins.",
+    "why": "A common ore: the farm is pure vein density per minute, and Deck 12 is the densest, safest mining ground in the Vallis. One route stocks Axidite and Travoride together, since both come off red veins."
    },
-   "alternatives": []
+   "alternatives": [
+    {
+     "rank": 2,
+     "label": "Best Open Ground",
+     "method": "The road between Central Maintenance and the coolant lake behind Fortuna",
+     "note": "Deposit-heavy stretch plus a small cave system. Faster to reach than Deck 12, thinner per minute, and patrols arrive by dropship."
+    }
+   ]
   },
   {
    "id": "axidrol-alloy",
@@ -3217,18 +3224,25 @@
    "aliases": [
     "bapholite"
    ],
-   "fastest": "Cambion Drift (Deimos) from Yellow Mining Lesions, Rolizor Infested Cysts, and Bonus Vaults in Isolation Vault Bounties. — Malleable, owing to ingrown veins of Infestation protein.",
+   "fastest": "Yellow lesions in the Catabolic Gutter cave systems, Cambion Drift. Isolation Vault bonus vaults pay Bapholite too — take it there only when vaults are already on your route.",
    "steelPath": "",
    "loot": [],
-   "tips": "",
+   "tips": "Tool: the Sunpoint Plasma Drill (Smokefinger, Fortuna — 2,500 Solaris United Standing, no rank gate) is the mining standard: 60 m detection, minimap radar, a 20% special-gem roll and a 15% bonus-bracket chance. The Advanced Nosam Cutter (15% / 10%) is the only other tool that can roll special gems. Take the small bonus bracket whenever it appears — it pays a bonus gem even on an ore vein. A Resource Booster doubles yields; a Drop Chance Booster shifts veins toward gems, so leave it off when the target is an ore.",
    "image": "Bapholite",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Cambion Drift (Deimos) from Yellow Mining Lesions, Rolizor Infested Cysts, and Bonus Vaults in Isolation Vault Bounties.",
-    "why": "Malleable, owing to ingrown veins of Infestation protein."
+    "method": "Yellow lesions in the Catabolic Gutter cave systems, Cambion Drift. Isolation Vault bonus vaults pay Bapholite too — take it there only when vaults are already on your route.",
+    "why": "A common Drift ore on the same yellow lesions as Adramalium: one Gutter route stocks both. Dedicated vault trips for Bapholite alone never beat the cave circuit."
    },
-   "alternatives": []
+   "alternatives": [
+    {
+     "rank": 2,
+     "label": "Best While Vaulting",
+     "method": "Isolation Vault bonus vaults",
+     "note": "Bonus vaults drop Bapholite alongside the other Drift ores. Worth opening on a vault run; not worth a vault run by itself."
+    }
+   ]
   },
   {
    "id": "beating-heartstrings",
@@ -3942,18 +3956,25 @@
    "aliases": [
     "coprun"
    ],
-   "fastest": "Plains of Eidolon (Earth) from Red Mining Veins — A soft, malleable metal.",
+   "fastest": "Er-Phryah's Vigil, the bay west and slightly north of the Cetus gate — 15 or more veins in about 100 square meters, the densest mining ground on the Plains. Red veins, Sunpoint Plasma Drill or Advanced Nosam Cutter. When the bay is cleared, loop the Twin Horns cave near the gate and let it reload.",
    "steelPath": "",
    "loot": [],
-   "tips": "",
+   "tips": "Tool: the Sunpoint Plasma Drill (Smokefinger, Fortuna — 2,500 Solaris United Standing, no rank gate) is the mining standard: 60 m detection, minimap radar, a 20% special-gem roll and a 15% bonus-bracket chance. The Advanced Nosam Cutter (15% / 10%) is the only other tool that can roll special gems. Take the small bonus bracket whenever it appears — it pays a bonus gem even on an ore vein. A Resource Booster doubles yields; a Drop Chance Booster shifts veins toward gems, so leave it off when the target is an ore. Plains mining is the weakest of the three worlds — treat Coprun as a byproduct of trips to Er-Phryah's Vigil, not a destination farm.",
    "image": "Coprun",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Plains of Eidolon (Earth) from Red Mining Veins",
-    "why": "A soft, malleable metal."
+    "method": "Er-Phryah's Vigil, the bay west and slightly north of the Cetus gate — 15 or more veins in about 100 square meters, the densest mining ground on the Plains. Red veins, Sunpoint Plasma Drill or Advanced Nosam Cutter. When the bay is cleared, loop the Twin Horns cave near the gate and let it reload.",
+    "why": "Coprun is a common red-vein ore with a 2x vein multiplier (up to 10 per vein), so volume per minute is the whole game and vein density beats everything. Plains minimum yields also rise the farther a vein sits from Cetus, which is one more reason the bay beats gate-side rocks."
    },
-   "alternatives": []
+   "alternatives": [
+    {
+     "rank": 2,
+     "label": "Best Quick Loop",
+     "method": "Twin Horns cave, by the Cetus gate",
+     "note": "Close to the gate, so returns are fast and the cave reloads quickly. Fewer veins than the Vigil bay — mind the Akkalak turrets at the far end."
+    }
+   ]
   },
   {
    "id": "cortege-barrel",
@@ -4257,16 +4278,16 @@
    "aliases": [
     "dagonic"
    ],
-   "fastest": "Cambion Drift (Deimos) from Blue Mining Lesions, Sagiant Entrati Casket, and Bonus Vaults in Isolation Vault Bounties. — Rivulets of Exocrine fluid, hardened over passing centuries.",
+   "fastest": "Blue lesions in the Catabolic Gutter caves, Cambion Drift. Sagiant Entrati Caskets drop Dagonic as you pass — open them on the route, not as the route.",
    "steelPath": "",
    "loot": [],
-   "tips": "",
+   "tips": "Tool: the Sunpoint Plasma Drill (Smokefinger, Fortuna — 2,500 Solaris United Standing, no rank gate) is the mining standard: 60 m detection, minimap radar, a 20% special-gem roll and a 15% bonus-bracket chance. The Advanced Nosam Cutter (15% / 10%) is the only other tool that can roll special gems. Take the small bonus bracket whenever it appears — it pays a bonus gem even on an ore vein. A Resource Booster doubles yields; a Drop Chance Booster shifts veins toward gems, so leave it off when the target is an ore.",
    "image": "Dagonic",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Cambion Drift (Deimos) from Blue Mining Lesions, Sagiant Entrati Casket, and Bonus Vaults in Isolation Vault Bounties.",
-    "why": "Rivulets of Exocrine fluid, hardened over passing centuries."
+    "method": "Blue lesions in the Catabolic Gutter caves, Cambion Drift. Sagiant Entrati Caskets drop Dagonic as you pass — open them on the route, not as the route.",
+    "why": "A common Drift gem on the densest blue-lesion ground on the Drift. Drift veins do not scale with distance, so the Gutter caves beat every surface scatter."
    },
    "alternatives": []
   },
@@ -4868,16 +4889,16 @@
     "embolo",
     "embolos"
    ],
-   "fastest": "Cambion Drift (Deimos) from Blue Mining Lesions. This Rare Gem can only be mined by the Advanced Nosam Cutter or Sunpoint Plasma Drill. — This rare gem forms in a clotted mass within the Infestation.",
+   "fastest": "Blue lesions with a Sunpoint Plasma Drill (or Advanced Nosam Cutter) — no other tool can produce Embolos at all. Work the Catabolic Gutter caves for lesion density once the tool is right.",
    "steelPath": "",
    "loot": [],
-   "tips": "",
+   "tips": "Tool: the Sunpoint Plasma Drill (Smokefinger, Fortuna — 2,500 Solaris United Standing, no rank gate) is the mining standard: 60 m detection, minimap radar, a 20% special-gem roll and a 15% bonus-bracket chance. The Advanced Nosam Cutter (15% / 10%) is the only other tool that can roll special gems. Take the small bonus bracket whenever it appears — it pays a bonus gem even on an ore vein. A Resource Booster doubles yields; a Drop Chance Booster shifts veins toward gems, so leave it off when the target is an ore.",
    "image": "Embolos",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Cambion Drift (Deimos) from Blue Mining Lesions. This Rare Gem can only be mined by the Advanced Nosam Cutter or Sunpoint Plasma Drill.",
-    "why": "This rare gem forms in a clotted mass within the Infestation."
+    "method": "Blue lesions with a Sunpoint Plasma Drill (or Advanced Nosam Cutter) — no other tool can produce Embolos at all. Work the Catabolic Gutter caves for lesion density once the tool is right.",
+    "why": "Embolos is a special-tier gem: it comes only from the tool's special-gem roll (20% Sunpoint, 15% Advanced Nosam) replacing a normal gem drop. Tool first, route second — with a basic cutter, this farm's rate is exactly zero no matter where you stand."
    },
    "alternatives": []
   },
@@ -5741,16 +5762,16 @@
    "aliases": [
     "heciphron"
    ],
-   "fastest": "Cambion Drift (Deimos) from Blue Mining Lesions. — Aggregates in the neo-lymph systems of Infested masses.",
+   "fastest": "Blue lesions in the Catabolic Gutter caves, Cambion Drift — farmed as the companion gem on a Necrathene route.",
    "steelPath": "",
    "loot": [],
-   "tips": "",
+   "tips": "Tool: the Sunpoint Plasma Drill (Smokefinger, Fortuna — 2,500 Solaris United Standing, no rank gate) is the mining standard: 60 m detection, minimap radar, a 20% special-gem roll and a 15% bonus-bracket chance. The Advanced Nosam Cutter (15% / 10%) is the only other tool that can roll special gems. Take the small bonus bracket whenever it appears — it pays a bonus gem even on an ore vein. A Resource Booster doubles yields; a Drop Chance Booster shifts veins toward gems, so leave it off when the target is an ore.",
    "image": "Heciphron",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Cambion Drift (Deimos) from Blue Mining Lesions.",
-    "why": "Aggregates in the neo-lymph systems of Infested masses."
+    "method": "Blue lesions in the Catabolic Gutter caves, Cambion Drift — farmed as the companion gem on a Necrathene route.",
+    "why": "The uncommon Drift gem. DE trimmed Heciphron's mining rate when Necrathene's was doubled, so it now arrives as steady bycatch on Necrathene runs; a dedicated Heciphron trip is a Necrathene trip with the luck reversed."
    },
    "alternatives": []
   },
@@ -5781,18 +5802,25 @@
    "aliases": [
     "hesperon"
    ],
-   "fastest": "Orb Vallis (Venus) from Red Mining Veins and Resource Containers — Clay that strengthens into extremely durable stone when brought to temperatures below zero.",
+   "fastest": "The far northwest of the Vallis — the lake and the mushroom forest at the Temple of Profit, the ground farthest from the Fortuna gate. Red veins, and nothing closer is worth your time.",
    "steelPath": "",
    "loot": [],
-   "tips": "",
+   "tips": "Tool: the Sunpoint Plasma Drill (Smokefinger, Fortuna — 2,500 Solaris United Standing, no rank gate) is the mining standard: 60 m detection, minimap radar, a 20% special-gem roll and a 15% bonus-bracket chance. The Advanced Nosam Cutter (15% / 10%) is the only other tool that can roll special gems. Take the small bonus bracket whenever it appears — it pays a bonus gem even on an ore vein. A Resource Booster doubles yields; a Drop Chance Booster shifts veins toward gems, so leave it off when the target is an ore.",
    "image": "Hesperon",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Orb Vallis (Venus) from Red Mining Veins and Resource Containers",
-    "why": "Clay that strengthens into extremely durable stone when brought to temperatures below zero."
+    "method": "The far northwest of the Vallis — the lake and the mushroom forest at the Temple of Profit, the ground farthest from the Fortuna gate. Red veins, and nothing closer is worth your time.",
+    "why": "Hesperon is the rare Vallis ore, and rarity scales with distance from the hub: near Fortuna it barely exists. The trip IS the method — every minute spent mining near the gate is a minute at the worst Hesperon rate on the map."
    },
-   "alternatives": []
+   "alternatives": [
+    {
+     "rank": 2,
+     "label": "Best Convenience",
+     "method": "Deck 12 cave",
+     "note": "Dense and safe, but its Hesperon rate is a fraction of the northwest's. Only worth it when Hesperon is a byproduct, never the target."
+    }
+   ]
   },
   {
    "id": "hexenon",
@@ -6866,16 +6894,16 @@
    "aliases": [
     "namalon"
    ],
-   "fastest": "Cambion Drift (Deimos) from Yellow Mining Lesions and Bonus Vaults in Isolation Vault Bounties. — Infested mineral deposits mimicking the form of living organs.",
+   "fastest": "Yellow lesions in the Catabolic Gutter caves, Cambion Drift — farmed as the companion ore on a Thaumica route, not as a trip of its own.",
    "steelPath": "",
    "loot": [],
-   "tips": "",
+   "tips": "Tool: the Sunpoint Plasma Drill (Smokefinger, Fortuna — 2,500 Solaris United Standing, no rank gate) is the mining standard: 60 m detection, minimap radar, a 20% special-gem roll and a 15% bonus-bracket chance. The Advanced Nosam Cutter (15% / 10%) is the only other tool that can roll special gems. Take the small bonus bracket whenever it appears — it pays a bonus gem even on an ore vein. A Resource Booster doubles yields; a Drop Chance Booster shifts veins toward gems, so leave it off when the target is an ore.",
    "image": "Namalon",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Cambion Drift (Deimos) from Yellow Mining Lesions and Bonus Vaults in Isolation Vault Bounties.",
-    "why": "Infested mineral deposits mimicking the form of living organs."
+    "method": "Yellow lesions in the Catabolic Gutter caves, Cambion Drift — farmed as the companion ore on a Thaumica route, not as a trip of its own.",
+    "why": "Namalon is the uncommon yellow-lesion ore, and DE deliberately trimmed its share of yellow lesions to make room for Thaumica. Expect it as steady bycatch while Thaumica hunting; a dedicated Namalon trip is mostly a Thaumica trip with worse luck."
    },
    "alternatives": []
   },
@@ -6972,18 +7000,25 @@
    "aliases": [
     "necrathene"
    ],
-   "fastest": "Cambion Drift (Deimos) from Blue Mining Lesions and Requiem Obelisks. — Impacted within Infested husks, preserved for millennia.",
+   "fastest": "Blue lesions in the Catabolic Gutter cave systems, Cambion Drift. Requiem Obelisks also drop Necrathene — take them in passing.",
    "steelPath": "",
    "loot": [],
-   "tips": "",
+   "tips": "Tool: the Sunpoint Plasma Drill (Smokefinger, Fortuna — 2,500 Solaris United Standing, no rank gate) is the mining standard: 60 m detection, minimap radar, a 20% special-gem roll and a 15% bonus-bracket chance. The Advanced Nosam Cutter (15% / 10%) is the only other tool that can roll special gems. Take the small bonus bracket whenever it appears — it pays a bonus gem even on an ore vein. A Resource Booster doubles yields; a Drop Chance Booster shifts veins toward gems, so leave it off when the target is an ore.",
    "image": "Necrathene",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Cambion Drift (Deimos) from Blue Mining Lesions and Requiem Obelisks.",
-    "why": "Impacted within Infested husks, preserved for millennia."
+    "method": "Blue lesions in the Catabolic Gutter cave systems, Cambion Drift. Requiem Obelisks also drop Necrathene — take them in passing.",
+    "why": "The rare Drift gem, and DE doubled its mining drop rate outright (paid for out of Heciphron's share). The Gutter cave blue-lesion circuit is the whole farm: density, doubled rate, no distance scaling to chase."
    },
-   "alternatives": []
+   "alternatives": [
+    {
+     "rank": 2,
+     "label": "Best Incidental",
+     "method": "Requiem Obelisks, surface Drift",
+     "note": "Free Necrathene while crossing the Drift. A supplement to the cave circuit, never a replacement for it."
+    }
+   ]
   },
   {
    "id": "nistlepod",
@@ -7078,16 +7113,16 @@
    "aliases": [
     "noctrul"
    ],
-   "fastest": "Orb Vallis (Venus) from Blue Mining Veins and Resource Containers — A black gemstone, with iridescent blue impurities.",
+   "fastest": "Blue veins on the Deck 12 loop, Orb Vallis — work the cave deep and back out so the entrance veins respawn.",
    "steelPath": "",
    "loot": [],
-   "tips": "",
+   "tips": "Tool: the Sunpoint Plasma Drill (Smokefinger, Fortuna — 2,500 Solaris United Standing, no rank gate) is the mining standard: 60 m detection, minimap radar, a 20% special-gem roll and a 15% bonus-bracket chance. The Advanced Nosam Cutter (15% / 10%) is the only other tool that can roll special gems. Take the small bonus bracket whenever it appears — it pays a bonus gem even on an ore vein. A Resource Booster doubles yields; a Drop Chance Booster shifts veins toward gems, so leave it off when the target is an ore.",
    "image": "Noctrul",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Orb Vallis (Venus) from Blue Mining Veins and Resource Containers",
-    "why": "A black gemstone, with iridescent blue impurities."
+    "method": "Blue veins on the Deck 12 loop, Orb Vallis — work the cave deep and back out so the entrance veins respawn.",
+    "why": "A common gem: density per minute is the farm, and Deck 12 is the densest blue-vein ground in the Vallis. Refine in bulk at Smokefinger rather than making trips per gem."
    },
    "alternatives": []
   },
@@ -7446,16 +7481,16 @@
    "aliases": [
     "phasmin"
    ],
-   "fastest": "Orb Vallis (Venus) from Blue Mining Veins and Resource Containers — An eerily green gem found encased in metallic shards.",
+   "fastest": "Blue veins on the Deck 12 loop, Orb Vallis — the same route as Noctrul; the two common gems share veins and should be farmed together.",
    "steelPath": "",
    "loot": [],
-   "tips": "",
+   "tips": "Tool: the Sunpoint Plasma Drill (Smokefinger, Fortuna — 2,500 Solaris United Standing, no rank gate) is the mining standard: 60 m detection, minimap radar, a 20% special-gem roll and a 15% bonus-bracket chance. The Advanced Nosam Cutter (15% / 10%) is the only other tool that can roll special gems. Take the small bonus bracket whenever it appears — it pays a bonus gem even on an ore vein. A Resource Booster doubles yields; a Drop Chance Booster shifts veins toward gems, so leave it off when the target is an ore.",
    "image": "Phasmin",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Orb Vallis (Venus) from Blue Mining Veins and Resource Containers",
-    "why": "An eerily green gem found encased in metallic shards."
+    "method": "Blue veins on the Deck 12 loop, Orb Vallis — the same route as Noctrul; the two common gems share veins and should be farmed together.",
+    "why": "Phasmin and Noctrul come off the same blue veins, so one route stocks both. Any plan that separates them doubles the travel for nothing."
    },
    "alternatives": []
   },
@@ -8560,18 +8595,25 @@
    "aliases": [
     "thaumica"
    ],
-   "fastest": "Cambion Drift (Deimos) from Yellow Mining Lesions, Requiem Obelisks, and Spitia Infested Cysts. — Can be molded by the Infestation but remains resistant to it.",
+   "fastest": "Yellow lesions in the Catabolic Gutter cave systems, Cambion Drift. Requiem Obelisks and Spitia Infested Cysts drop Thaumica incidentally as you cross the Drift — take them, but the cave circuit is the farm.",
    "steelPath": "",
    "loot": [],
-   "tips": "",
+   "tips": "Tool: the Sunpoint Plasma Drill (Smokefinger, Fortuna — 2,500 Solaris United Standing, no rank gate) is the mining standard: 60 m detection, minimap radar, a 20% special-gem roll and a 15% bonus-bracket chance. The Advanced Nosam Cutter (15% / 10%) is the only other tool that can roll special gems. Take the small bonus bracket whenever it appears — it pays a bonus gem even on an ore vein. A Resource Booster doubles yields; a Drop Chance Booster shifts veins toward gems, so leave it off when the target is an ore.",
    "image": "Thaumica",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Cambion Drift (Deimos) from Yellow Mining Lesions, Requiem Obelisks, and Spitia Infested Cysts.",
-    "why": "Can be molded by the Infestation but remains resistant to it."
+    "method": "Yellow lesions in the Catabolic Gutter cave systems, Cambion Drift. Requiem Obelisks and Spitia Infested Cysts drop Thaumica incidentally as you cross the Drift — take them, but the cave circuit is the farm.",
+    "why": "The rare Drift ore, and DE doubled its mining rate (trimming Namalon to do it) because Thaumic Distillate feeds Necramech-era crafting across the game. Lesion density in the Gutter caves is the fastest stockpile there is."
    },
-   "alternatives": []
+   "alternatives": [
+    {
+     "rank": 2,
+     "label": "Best Incidental",
+     "method": "Requiem Obelisks and Spitia cysts, surface Drift",
+     "note": "Free Thaumica while traveling or bounty running. Too scattered to be the plan; too free to skip when you pass one."
+    }
+   ]
   },
   {
    "id": "the-countessa-comic",
@@ -8678,18 +8720,25 @@
    "aliases": [
     "tiametrite"
    ],
-   "fastest": "Cambion Drift (Deimos) from Blue Mining Lesions, Sagiant Entrati Caskets, and Bonus Vaults in Isolation Vault Bounties. — Infested neurotransmitters condensed under pressure.",
+   "fastest": "Blue lesions in the Catabolic Gutter caves, Cambion Drift; Isolation Vault bonus vaults pay it too when vaults are already on the route.",
    "steelPath": "",
    "loot": [],
-   "tips": "",
+   "tips": "Tool: the Sunpoint Plasma Drill (Smokefinger, Fortuna — 2,500 Solaris United Standing, no rank gate) is the mining standard: 60 m detection, minimap radar, a 20% special-gem roll and a 15% bonus-bracket chance. The Advanced Nosam Cutter (15% / 10%) is the only other tool that can roll special gems. Take the small bonus bracket whenever it appears — it pays a bonus gem even on an ore vein. A Resource Booster doubles yields; a Drop Chance Booster shifts veins toward gems, so leave it off when the target is an ore.",
    "image": "Tiametrite",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Cambion Drift (Deimos) from Blue Mining Lesions, Sagiant Entrati Caskets, and Bonus Vaults in Isolation Vault Bounties.",
-    "why": "Infested neurotransmitters condensed under pressure."
+    "method": "Blue lesions in the Catabolic Gutter caves, Cambion Drift; Isolation Vault bonus vaults pay it too when vaults are already on the route.",
+    "why": "A common Drift gem farmed on the same blue-lesion circuit as Dagonic — one route, both gems. Faceted Tiametrite is a volume crafting input, so bulk is the point."
    },
-   "alternatives": []
+   "alternatives": [
+    {
+     "rank": 2,
+     "label": "Best While Vaulting",
+     "method": "Isolation Vault bonus vaults",
+     "note": "Tiametrite rides along in bonus vaults. Open them on a vault run; do not run vaults for a common gem."
+    }
+   ]
   },
   {
    "id": "ticor-plate",
@@ -8888,18 +8937,25 @@
    "aliases": [
     "travoride"
    ],
-   "fastest": "Orb Vallis (Venus) from Red Mining Veins and Resource Containers — A mineral hardened by the crushing pressure of the Venusian atmosphere.",
+   "fastest": "Deck 12, Orb Vallis — work the cave deep and back out so the entrance veins respawn behind you. Red veins; the same route as Axidite.",
    "steelPath": "",
    "loot": [],
-   "tips": "",
+   "tips": "Tool: the Sunpoint Plasma Drill (Smokefinger, Fortuna — 2,500 Solaris United Standing, no rank gate) is the mining standard: 60 m detection, minimap radar, a 20% special-gem roll and a 15% bonus-bracket chance. The Advanced Nosam Cutter (15% / 10%) is the only other tool that can roll special gems. Take the small bonus bracket whenever it appears — it pays a bonus gem even on an ore vein. A Resource Booster doubles yields; a Drop Chance Booster shifts veins toward gems, so leave it off when the target is an ore.",
    "image": "Travoride",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Orb Vallis (Venus) from Red Mining Veins and Resource Containers",
-    "why": "A mineral hardened by the crushing pressure of the Venusian atmosphere."
+    "method": "Deck 12, Orb Vallis — work the cave deep and back out so the entrance veins respawn behind you. Red veins; the same route as Axidite.",
+    "why": "Travoride shares red veins with Axidite, so one Deck 12 route stocks both common ores at once. Splitting them into separate trips is the only real inefficiency available here."
    },
-   "alternatives": []
+   "alternatives": [
+    {
+     "rank": 2,
+     "label": "Best Open Ground",
+     "method": "The road between Central Maintenance and the coolant lake behind Fortuna",
+     "note": "Deposit-heavy stretch plus a small cave system, when you want daylight mining instead of the cave."
+    }
+   ]
   },
   {
    "id": "trembera-essence",
@@ -9058,16 +9114,16 @@
    "aliases": [
     "venerol"
    ],
-   "fastest": "Orb Vallis (Venus) from Red Mining Veins and Resource Containers — A precious metal forged from coolant byproducts.",
+   "fastest": "Deck 12 and the far Vallis caves, red veins — and lean far: uncommon ores roll noticeably more often the farther a vein sits from the Fortuna gate.",
    "steelPath": "",
    "loot": [],
-   "tips": "",
+   "tips": "Tool: the Sunpoint Plasma Drill (Smokefinger, Fortuna — 2,500 Solaris United Standing, no rank gate) is the mining standard: 60 m detection, minimap radar, a 20% special-gem roll and a 15% bonus-bracket chance. The Advanced Nosam Cutter (15% / 10%) is the only other tool that can roll special gems. Take the small bonus bracket whenever it appears — it pays a bonus gem even on an ore vein. A Resource Booster doubles yields; a Drop Chance Booster shifts veins toward gems, so leave it off when the target is an ore.",
    "image": "Venerol",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Orb Vallis (Venus) from Red Mining Veins and Resource Containers",
-    "why": "A precious metal forged from coolant byproducts."
+    "method": "Deck 12 and the far Vallis caves, red veins — and lean far: uncommon ores roll noticeably more often the farther a vein sits from the Fortuna gate.",
+    "why": "Venerol is the uncommon red-vein ore. Distance from the hub raises both minimum yield (3 up to 6 on red veins) and uncommon frequency, so a far cave beats a near one twice over."
    },
    "alternatives": []
   },
@@ -9441,16 +9497,16 @@
    "aliases": [
     "xenorhast"
    ],
-   "fastest": "Cambion Drift (Deimos) from Blue Mining Lesions. This Rare Gem can only be mined by the Advanced Nosam Cutter or Sunpoint Plasma Drill. — A nodule of primordial matter, encysted within Infested flesh.",
+   "fastest": "Blue lesions with a Sunpoint Plasma Drill (or Advanced Nosam Cutter) — the special-gem roll is the only source. Catabolic Gutter caves for density.",
    "steelPath": "",
    "loot": [],
-   "tips": "",
+   "tips": "Tool: the Sunpoint Plasma Drill (Smokefinger, Fortuna — 2,500 Solaris United Standing, no rank gate) is the mining standard: 60 m detection, minimap radar, a 20% special-gem roll and a 15% bonus-bracket chance. The Advanced Nosam Cutter (15% / 10%) is the only other tool that can roll special gems. Take the small bonus bracket whenever it appears — it pays a bonus gem even on an ore vein. A Resource Booster doubles yields; a Drop Chance Booster shifts veins toward gems, so leave it off when the target is an ore.",
    "image": "Xenorhast",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Cambion Drift (Deimos) from Blue Mining Lesions. This Rare Gem can only be mined by the Advanced Nosam Cutter or Sunpoint Plasma Drill.",
-    "why": "A nodule of primordial matter, encysted within Infested flesh."
+    "method": "Blue lesions with a Sunpoint Plasma Drill (or Advanced Nosam Cutter) — the special-gem roll is the only source. Catabolic Gutter caves for density.",
+    "why": "Xenorhast shares Embolos's rule: special tier, tool-gated (20% Sunpoint / 15% Advanced Nosam per gem drop), impossible with lesser cutters. One blue-lesion circuit farms both special gems at once."
    },
    "alternatives": []
   },
@@ -9564,18 +9620,25 @@
     "mawfish bones",
     "no bait needed (peppered bait"
    ],
-   "fastest": "Gara Toht Lake, Plains of Eidolon — Day only. No bait needed (Peppered Bait attracts it with the other common lake fish). Spear: Peram Fishing Spear (the Ebisu counts as a Lanzo and the Spari as a Tulok here).",
+   "fastest": "Gara Toht Lake in the day, no bait, Peram spear. Work the shoreline and take every Mawfish that cruises past — it shares the lake with Charc Eel, so one pass stocks both.",
    "steelPath": "",
    "loot": [],
-   "tips": "Common fish. Cut it at Fisher Hai-Luk in Cetus for Mawfish Bones, plus Fish Meat, Fish Scales and Fish Oil — or trade it in whole for 25 / 35 / 50 Ostron Standing (Small / Medium / Large).",
+   "tips": "Common fish. Cut it at Fisher Hai-Luk in Cetus for Mawfish Bones, plus Fish Meat, Fish Scales and Fish Oil — or trade it in whole for 25 / 35 / 50 Ostron Standing (Small / Medium / Large). For Ostron Standing per hour, commons are a detour — fish Murkray (any hour) or Glappid (night) instead. Mawfish's real value is bulk: Mawfish Bones plus the lake's best Fish Meat per catch among commons.",
    "image": "Mawfish",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Gara Toht Lake, Plains of Eidolon — Day only. No bait needed (Peppered Bait attracts it with the other common lake fish). Spear: Peram Fishing Spear (the Ebisu counts as a Lanzo and the Spari as a Tulok here).",
-    "why": "Its gaping maw allows it to scoop up smaller fish as it swims by them."
+    "method": "Gara Toht Lake in the day, no bait, Peram spear. Work the shoreline and take every Mawfish that cruises past — it shares the lake with Charc Eel, so one pass stocks both.",
+    "why": "Day-only and common, so there is nothing to wait or spend on: no bait, no hotspot. The matched Peram takes it in one hit; a wrong spear needs several hits while the fish darts off between throws."
    },
-   "alternatives": []
+   "alternatives": [
+    {
+     "rank": 2,
+     "label": "Best While Stocking Parts",
+     "method": "Peppered Bait pass on the lake",
+     "note": "A 50-Standing Peppered throw concentrates the lake commons for a Fish Meat and parts stock-up. For Standing alone it never pays: the bait costs more than one Mawfish is worth (25/35/50)."
+    }
+   ]
   },
   {
    "id": "charc-eel",
@@ -9589,18 +9652,25 @@
     "charc electroplax",
     "no bait needed (peppered bait"
    ],
-   "fastest": "Gara Toht Lake, Plains of Eidolon — Day and night. No bait needed (Peppered Bait attracts it with the other common lake fish). Spear: Lanzo Fishing Spear (the Ebisu counts as a Lanzo and the Spari as a Tulok here).",
+   "fastest": "Gara Toht Lake, any time, no bait, Lanzo spear. It is the lake's always-on filler — spear it between the fish you actually came for.",
    "steelPath": "",
    "loot": [],
-   "tips": "Common fish. Cut it at Fisher Hai-Luk in Cetus for Charc Electroplax, plus Fish Meat, Fish Scales and Fish Oil — or trade it in whole for 25 / 35 / 50 Ostron Standing (Small / Medium / Large).",
+   "tips": "Common fish. Cut it at Fisher Hai-Luk in Cetus for Charc Electroplax, plus Fish Meat, Fish Scales and Fish Oil — or trade it in whole for 25 / 35 / 50 Ostron Standing (Small / Medium / Large). Charc Electroplax is a crafting staple for Zaw and Amp parts — cut a stockpile rather than trading every eel in. Its Standing (25/35/50) is pocket change.",
    "image": "Charc Eel",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Gara Toht Lake, Plains of Eidolon — Day and night. No bait needed (Peppered Bait attracts it with the other common lake fish). Spear: Lanzo Fishing Spear (the Ebisu counts as a Lanzo and the Spari as a Tulok here).",
-    "why": "Discharges electricity from luminous glands along its flanks to stun its prey."
+    "method": "Gara Toht Lake, any time, no bait, Lanzo spear. It is the lake's always-on filler — spear it between the fish you actually came for.",
+    "why": "Spawns day and night with no bait and no hotspot, so its cost per catch is zero. The only way to fish Charc Eel badly is to spend something on it."
    },
-   "alternatives": []
+   "alternatives": [
+    {
+     "rank": 2,
+     "label": "Best at Night",
+     "method": "Same shoreline, night session",
+     "note": "After dark the lake adds baited Norg hotspots; take Charc Eel while you work those spawns instead of standing idle between throws."
+    }
+   ]
   },
   {
    "id": "norg",
@@ -9614,18 +9684,25 @@
     "norg brain",
     "norg bait"
    ],
-   "fastest": "Gara Toht Lake, at a fishing hotspot, Plains of Eidolon — Night only. Norg Bait, thrown into the hotspot. Spear: Peram Fishing Spear (the Ebisu counts as a Lanzo and the Spari as a Tulok here).",
+   "fastest": "Gara Toht Lake at night: find a lake hotspot, throw ONE Norg Bait into it and work the full window, re-baiting the same hotspot while it lasts. Peram spear. Be at the lake when night falls — night is only 50 of every 150 minutes.",
    "steelPath": "",
    "loot": [],
-   "tips": "Rare fish. Cut it at Fisher Hai-Luk in Cetus for Norg Brain, plus Fish Meat, Fish Scales and Fish Oil — or trade it in whole for 500 / 625 / 1,000 Ostron Standing (Small / Medium / Large).",
+   "tips": "Rare fish. Cut it at Fisher Hai-Luk in Cetus for Norg Brain, plus Fish Meat, Fish Scales and Fish Oil — or trade it in whole for 500 / 625 / 1,000 Ostron Standing (Small / Medium / Large). Norg Brain is the high-demand part (Amp crafting, Glappid Bait stock) — that is the real reason to fish Norg. For pure Standing per hour it is the weakest of the three 500-class fish because it is night-locked and lake-locked; Murkray pays the same with no clock.",
    "image": "Norg",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Gara Toht Lake, at a fishing hotspot, Plains of Eidolon — Night only. Norg Bait, thrown into the hotspot. Spear: Peram Fishing Spear (the Ebisu counts as a Lanzo and the Spari as a Tulok here).",
-    "why": "This fish inhabits the shallows and feeds of crabs and other small crustaceans. When threatened it forces air into its brain to give it the impression of being much bigger than it normally is."
+    "method": "Gara Toht Lake at night: find a lake hotspot, throw ONE Norg Bait into it and work the full window, re-baiting the same hotspot while it lasts. Peram spear. Be at the lake when night falls — night is only 50 of every 150 minutes.",
+    "why": "Norg only exist inside a baited hotspot, so the bait is not optional — but one 300-Standing bait in a live hotspot returns several 500/625/1,000 fish. A bait's strong effect runs up to 3 minutes; hopping hotspots between throws wastes it, and a hotspot only dies once its fish are caught or escape."
    },
-   "alternatives": []
+   "alternatives": [
+    {
+     "rank": 2,
+     "label": "Best Standing Alternative",
+     "method": "Murkray on the ocean coast",
+     "note": "Same 500/625/1,000 payout, cheaper bait (200), and it runs day and night. Farm Norg for Brains, Murkray for Standing."
+    }
+   ]
   },
   {
    "id": "yogwun",
@@ -9639,16 +9716,16 @@
     "yogwun stomach",
     "no bait needed (peppered bait"
    ],
-   "fastest": "Ponds across the Plains, Plains of Eidolon — Day only. No bait needed (Peppered Bait attracts it with the other common pond fish). Spear: Lanzo Fishing Spear (the Ebisu counts as a Lanzo and the Spari as a Tulok here).",
+   "fastest": "Any pond in the day, no bait, Lanzo spear. Take them as they come while crossing the Plains — never make a trip for a Yogwun.",
    "steelPath": "",
    "loot": [],
-   "tips": "Common fish. Cut it at Fisher Hai-Luk in Cetus for Yogwun Stomach, plus Fish Meat, Fish Scales and Fish Oil — or trade it in whole for 25 / 35 / 50 Ostron Standing (Small / Medium / Large).",
+   "tips": "Common fish. Cut it at Fisher Hai-Luk in Cetus for Yogwun Stomach, plus Fish Meat, Fish Scales and Fish Oil — or trade it in whole for 25 / 35 / 50 Ostron Standing (Small / Medium / Large). Yogwun Stomach is a minor crafting part; the fish's real yield is Fish Meat. Trade-in fodder at 25/35/50 Standing, not a farm target.",
    "image": "Yogwun",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Ponds across the Plains, Plains of Eidolon — Day only. No bait needed (Peppered Bait attracts it with the other common pond fish). Spear: Lanzo Fishing Spear (the Ebisu counts as a Lanzo and the Spari as a Tulok here).",
-    "why": "This slow fish meanders through the waters and is often preyed upon by larger predators."
+    "method": "Any pond in the day, no bait, Lanzo spear. Take them as they come while crossing the Plains — never make a trip for a Yogwun.",
+    "why": "A zero-cost common: no bait, no hotspot, no waiting. Pond-hopping beats camping one pond, because fresh spawns trigger as you arrive at new water."
    },
    "alternatives": []
   },
@@ -9664,16 +9741,16 @@
     "khut-khut venom sac",
     "no bait needed (peppered bait"
    ],
-   "fastest": "Ponds across the Plains, Plains of Eidolon — Day only. No bait needed (Peppered Bait attracts it with the other common pond fish). Spear: Peram Fishing Spear (the Ebisu counts as a Lanzo and the Spari as a Tulok here).",
+   "fastest": "Ponds in the day, no bait, Peram spear. Run the same pond circuit as Yogwun — the two share water, so one pass covers both.",
    "steelPath": "",
    "loot": [],
-   "tips": "Common fish. Cut it at Fisher Hai-Luk in Cetus for Khut-Khut Venom Sac, plus Fish Meat, Fish Scales and Fish Oil — or trade it in whole for 25 / 35 / 50 Ostron Standing (Small / Medium / Large).",
+   "tips": "Common fish. Cut it at Fisher Hai-Luk in Cetus for Khut-Khut Venom Sac, plus Fish Meat, Fish Scales and Fish Oil — or trade it in whole for 25 / 35 / 50 Ostron Standing (Small / Medium / Large). Khut-Khut Venom Sac feeds Zaw crafting — keep a small stock and trade the rest. Worth 25/35/50 Standing whole.",
    "image": "Khut-Khut",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Ponds across the Plains, Plains of Eidolon — Day only. No bait needed (Peppered Bait attracts it with the other common pond fish). Spear: Peram Fishing Spear (the Ebisu counts as a Lanzo and the Spari as a Tulok here).",
-    "why": "A poisonous fish protected by a hardened carapace around its skull."
+    "method": "Ponds in the day, no bait, Peram spear. Run the same pond circuit as Yogwun — the two share water, so one pass covers both.",
+    "why": "Common and bait-free, and the matched Peram one-shots it. Moving pond to pond out-earns waiting at one: spawns refresh as you reach new water."
    },
    "alternatives": []
   },
@@ -9689,18 +9766,25 @@
     "mortus horn",
     "no bait"
    ],
-   "fastest": "Ponds across the Plains, Plains of Eidolon — Day and night, far more common at night. No bait needed. Spear: Peram Fishing Spear (the Ebisu counts as a Lanzo and the Spari as a Tulok here).",
+   "fastest": "Ponds at night, no bait, Peram spear — with Luminous Dye down or an Oxylus along. Circle two or three ponds and spear every Lungfish that shows; after dark the ponds flood with them for free.",
    "steelPath": "",
    "loot": [],
-   "tips": "Uncommon fish. Cut it at Fisher Hai-Luk in Cetus for Mortus Horn, plus Fish Meat, Fish Scales and Fish Oil — or trade it in whole for 100 / 125 / 200 Ostron Standing (Small / Medium / Large).",
+   "tips": "Uncommon fish. Cut it at Fisher Hai-Luk in Cetus for Mortus Horn, plus Fish Meat, Fish Scales and Fish Oil — or trade it in whole for 100 / 125 / 200 Ostron Standing (Small / Medium / Large). This is the classic daily-cap filler before the rare baits are unlocked, and still the best Standing per hour that costs nothing. Mortus Horn is also a crafting part (and a Murkray Bait ingredient on legacy blueprints) — cut a few, trade the rest whole.",
    "image": "Mortus Lungfish",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Ponds across the Plains, Plains of Eidolon — Day and night, far more common at night. No bait needed. Spear: Peram Fishing Spear (the Ebisu counts as a Lanzo and the Spari as a Tulok here).",
-    "why": "Displays blood-spattered pattern on its scales and has its ribs exposed through open cavities along both flanks. When predators approach it lies still at the bottom of the sand banks, disguised as a carcass in hopes of being ignored."
+    "method": "Ponds at night, no bait, Peram spear — with Luminous Dye down or an Oxylus along. Circle two or three ponds and spear every Lungfish that shows; after dark the ponds flood with them for free.",
+    "why": "The best no-bait Standing on the Plains: 100/125/200 a fish, common at night, zero consumable cost. Dye (100) pays for itself in a single fish by making the whole pond visible; Oxylus's Scan Aquatic Lifeforms does the same job free and marks hotspots on the minimap."
    },
-   "alternatives": []
+   "alternatives": [
+    {
+     "rank": 2,
+     "label": "Best in Daylight",
+     "method": "Murkray on the ocean coast",
+     "note": "Lungfish still spawn by day but thinly. Daylight Standing belongs to Murkray: 500+ a fish, any hour, for a 200 bait."
+    }
+   ]
   },
   {
    "id": "cuthol",
@@ -9714,18 +9798,25 @@
     "cuthol tendrils",
     "cuthol bait"
    ],
-   "fastest": "Ponds across the Plains, at a fishing hotspot, Plains of Eidolon — Night only. Cuthol Bait, thrown into the hotspot. Spear: Lanzo Fishing Spear (the Ebisu counts as a Lanzo and the Spari as a Tulok here).",
+   "fastest": "Pond hotspot at night: one Cuthol Bait per hotspot, Lanzo spear, and work the bait's 3-minute window hard before moving to the next pond hotspot. Arrive at the ponds as night starts — the night is 50 minutes.",
    "steelPath": "",
    "loot": [],
-   "tips": "Rare fish. Cut it at Fisher Hai-Luk in Cetus for Cuthol Tendrils, plus Fish Meat, Fish Scales and Fish Oil — or trade it in whole for 500 / 625 / 1,000 Ostron Standing (Small / Medium / Large).",
+   "tips": "Rare fish. Cut it at Fisher Hai-Luk in Cetus for Cuthol Tendrils, plus Fish Meat, Fish Scales and Fish Oil — or trade it in whole for 500 / 625 / 1,000 Ostron Standing (Small / Medium / Large). Cuthol Tendrils are the demand part (Amp crafting, Glappid Bait stock) — that, not Standing, is the reason to choose Cuthol over Murkray, which pays the same Standing for half the bait price with no night lock.",
    "image": "Cuthol",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Ponds across the Plains, at a fishing hotspot, Plains of Eidolon — Night only. Cuthol Bait, thrown into the hotspot. Spear: Lanzo Fishing Spear (the Ebisu counts as a Lanzo and the Spari as a Tulok here).",
-    "why": "A grotesque crustacean that produces a potent, paralyzing toxin from its tentacles."
+    "method": "Pond hotspot at night: one Cuthol Bait per hotspot, Lanzo spear, and work the bait's 3-minute window hard before moving to the next pond hotspot. Arrive at the ponds as night starts — the night is 50 minutes.",
+    "why": "Cuthol never show without their bait in a hotspot, so the 400 bait is the price of admission — and a single Small (500) already refunds it. Pond hotspots are the real constraint, not the fish: keep rotating as each hotspot dies."
    },
-   "alternatives": []
+   "alternatives": [
+    {
+     "rank": 2,
+     "label": "Best Standing Alternative",
+     "method": "Murkray on the ocean coast",
+     "note": "Same 500/625/1,000 class, 200 bait, day and night. Choose Cuthol when you need Tendrils, Murkray when you need Standing."
+    }
+   ]
   },
   {
    "id": "goopolla",
@@ -9739,16 +9830,16 @@
     "goopolla spleen",
     "no bait needed (peppered bait"
    ],
-   "fastest": "Ocean coast, on either side of the Cetus gate, Plains of Eidolon — Day and night. No bait needed (Peppered Bait attracts it with the other common ocean fish). Spear: Lanzo Fishing Spear (the Ebisu counts as a Lanzo and the Spari as a Tulok here).",
+   "fastest": "Ocean shore on either side of the Cetus gate, any time, no bait, Lanzo spear. Fish it while you scan the coast for Murkray and Glappid hotspots — it is the coast's free filler.",
    "steelPath": "",
    "loot": [],
-   "tips": "Common fish. Cut it at Fisher Hai-Luk in Cetus for Goopolla Spleen, plus Fish Meat, Fish Scales and Fish Oil — or trade it in whole for 25 / 35 / 50 Ostron Standing (Small / Medium / Large).",
+   "tips": "Common fish. Cut it at Fisher Hai-Luk in Cetus for Goopolla Spleen, plus Fish Meat, Fish Scales and Fish Oil — or trade it in whole for 25 / 35 / 50 Ostron Standing (Small / Medium / Large). Goopolla Spleen is a volume crafting part (and a bait ingredient on legacy blueprints) — cut Goopolla for stock, and trade in the rest of the coast commons whole.",
    "image": "Goopolla",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Ocean coast, on either side of the Cetus gate, Plains of Eidolon — Day and night. No bait needed (Peppered Bait attracts it with the other common ocean fish). Spear: Lanzo Fishing Spear (the Ebisu counts as a Lanzo and the Spari as a Tulok here).",
-    "why": "A predatory fish that is attracted to the scent of blood."
+    "method": "Ocean shore on either side of the Cetus gate, any time, no bait, Lanzo spear. Fish it while you scan the coast for Murkray and Glappid hotspots — it is the coast's free filler.",
+    "why": "Zero-cost and active day and night; its value is incidental. Spending Peppered Bait (50) to attract a 25–50 Standing fish is a straight loss."
    },
    "alternatives": []
   },
@@ -9764,18 +9855,25 @@
     "tralok eyes",
     "no bait needed (peppered bait"
    ],
-   "fastest": "Ocean coast, on either side of the Cetus gate, Plains of Eidolon — Day only. No bait needed (Peppered Bait attracts it with the other common ocean fish). Spear: Tulok Fishing Spear (the Ebisu counts as a Lanzo and the Spari as a Tulok here).",
+   "fastest": "Ocean shore in the day, no bait, Tulok spear — the one Plains fish the Tulok is built for. Take them on the same coast pass as Goopolla while you look for hotspots.",
    "steelPath": "",
    "loot": [],
-   "tips": "Uncommon fish. Cut it at Fisher Hai-Luk in Cetus for Tralok Eyes, plus Fish Meat, Fish Scales and Fish Oil — or trade it in whole for 100 / 125 / 200 Ostron Standing (Small / Medium / Large).",
+   "tips": "Uncommon fish. Cut it at Fisher Hai-Luk in Cetus for Tralok Eyes, plus Fish Meat, Fish Scales and Fish Oil — or trade it in whole for 100 / 125 / 200 Ostron Standing (Small / Medium / Large). Tralok Eyes feed Zaw crafting and the legacy Murkray Bait blueprint — cut a modest stockpile before trading the rest in.",
    "image": "Tralok",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Ocean coast, on either side of the Cetus gate, Plains of Eidolon — Day only. No bait needed (Peppered Bait attracts it with the other common ocean fish). Spear: Tulok Fishing Spear (the Ebisu counts as a Lanzo and the Spari as a Tulok here).",
-    "why": "Strong, predatory fish with eyes that can pierce the darkest shadows."
+    "method": "Ocean shore in the day, no bait, Tulok spear — the one Plains fish the Tulok is built for. Take them on the same coast pass as Goopolla while you look for hotspots.",
+    "why": "A day-only uncommon at 100/125/200 with no bait cost. The Tulok one-shots it; the other spears need repeat hits on its armored hide while it bolts."
    },
-   "alternatives": []
+   "alternatives": [
+    {
+     "rank": 2,
+     "label": "Best at Night",
+     "method": "Same coast after dark",
+     "note": "Tralok sleep at night. The night coast belongs to Murkray and Glappid — switch water, not spears."
+    }
+   ]
   },
   {
    "id": "sharrac",
@@ -9789,18 +9887,25 @@
     "sharrac teeth",
     "twilight bait"
    ],
-   "fastest": "Ocean coast, on either side of the Cetus gate, Plains of Eidolon — Day and night. Twilight Bait, thrown into the water. Spear: Lanzo Fishing Spear (the Ebisu counts as a Lanzo and the Spari as a Tulok here).",
+   "fastest": "Ocean shore, Twilight Bait thrown into open water (no hotspot needed), Lanzo spear, day or night. One throw covers up to 3 minutes of Sharrac and Karkina together — fish both species off the same bait.",
    "steelPath": "",
    "loot": [],
-   "tips": "Uncommon fish. Cut it at Fisher Hai-Luk in Cetus for Sharrac Teeth, plus Fish Meat, Fish Scales and Fish Oil — or trade it in whole for 100 / 125 / 200 Ostron Standing (Small / Medium / Large).",
+   "tips": "Uncommon fish. Cut it at Fisher Hai-Luk in Cetus for Sharrac Teeth, plus Fish Meat, Fish Scales and Fish Oil — or trade it in whole for 100 / 125 / 200 Ostron Standing (Small / Medium / Large). Sharrac Teeth are a crafting part (and the legacy Norg Bait ingredient). Never throw Twilight Bait for Standing alone.",
    "image": "Sharrac",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Ocean coast, on either side of the Cetus gate, Plains of Eidolon — Day and night. Twilight Bait, thrown into the water. Spear: Lanzo Fishing Spear (the Ebisu counts as a Lanzo and the Spari as a Tulok here).",
-    "why": "While rarely venturing from the deepest waters of the plains, the Sharrac is a fearsome predator who will prey on unwary Ostrons swimming alone."
+    "method": "Ocean shore, Twilight Bait thrown into open water (no hotspot needed), Lanzo spear, day or night. One throw covers up to 3 minutes of Sharrac and Karkina together — fish both species off the same bait.",
+    "why": "Twilight is the one cheap bait that earns its cost: 100 Standing buys a window on two 100/125/200 species at once. It is a parts run, not a Standing run — a Murkray pays five times more per fish."
    },
-   "alternatives": []
+   "alternatives": [
+    {
+     "rank": 2,
+     "label": "Best With No Bait",
+     "method": "Unbaited coast patience",
+     "note": "Sharrac wander in without bait, but thinly. The bait is what turns a shoreline stroll into a farm."
+    }
+   ]
   },
   {
    "id": "karkina",
@@ -9814,16 +9919,16 @@
     "karkina antenna",
     "twilight bait"
    ],
-   "fastest": "Ocean coast, on either side of the Cetus gate, Plains of Eidolon — Day and night. Twilight Bait, thrown into the water. Spear: Lanzo Fishing Spear (the Ebisu counts as a Lanzo and the Spari as a Tulok here).",
+   "fastest": "The same Twilight Bait window as Sharrac — one throw, both species, Lanzo spear, any time of day. Never buy a separate throw for Karkina.",
    "steelPath": "",
    "loot": [],
-   "tips": "Uncommon fish. Cut it at Fisher Hai-Luk in Cetus for Karkina Antenna, plus Fish Meat, Fish Scales and Fish Oil — or trade it in whole for 100 / 125 / 200 Ostron Standing (Small / Medium / Large).",
+   "tips": "Uncommon fish. Cut it at Fisher Hai-Luk in Cetus for Karkina Antenna, plus Fish Meat, Fish Scales and Fish Oil — or trade it in whole for 100 / 125 / 200 Ostron Standing (Small / Medium / Large). Karkina Antenna is the legacy Norg Bait ingredient and a crafting part — stock a few, trade the surplus.",
    "image": "Karkina",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Ocean coast, on either side of the Cetus gate, Plains of Eidolon — Day and night. Twilight Bait, thrown into the water. Spear: Lanzo Fishing Spear (the Ebisu counts as a Lanzo and the Spari as a Tulok here).",
-    "why": "A crustacean that hunts during the twilight hours."
+    "method": "The same Twilight Bait window as Sharrac — one throw, both species, Lanzo spear, any time of day. Never buy a separate throw for Karkina.",
+    "why": "It shares Sharrac's bait, so once the bait is in the water its marginal cost is zero. Fished alone it would not justify the throw; fished together, the pair pays 100–200 a catch for up to 3 minutes."
    },
    "alternatives": []
   },
@@ -9839,18 +9944,31 @@
     "murkray liver",
     "murkray bait"
    ],
-   "fastest": "Ocean coast, at a fishing hotspot, Plains of Eidolon — Day and night. Murkray Bait, thrown into the hotspot. Spear: Lanzo Fishing Spear (the Ebisu counts as a Lanzo and the Spari as a Tulok here).",
+   "fastest": "Ocean hotspot, one Murkray Bait per hotspot, Lanzo spear — any hour of the cycle. Work the coast hotspot to hotspot: bait, fish the strong 3-minute window dry, move to the next bubble patch. Buy bait in stacks (ten bait plus dye is the classic kit) so the run never breaks to shop.",
    "steelPath": "",
    "loot": [],
-   "tips": "Rare fish. Cut it at Fisher Hai-Luk in Cetus for Murkray Liver, plus Fish Meat, Fish Scales and Fish Oil — or trade it in whole for 500 / 625 / 1,000 Ostron Standing (Small / Medium / Large).",
+   "tips": "Rare fish. Cut it at Fisher Hai-Luk in Cetus for Murkray Liver, plus Fish Meat, Fish Scales and Fish Oil — or trade it in whole for 500 / 625 / 1,000 Ostron Standing (Small / Medium / Large). Keep three or four Murkray back to cut for Murkray Livers (Amp crafting, Cuthol Bait stock) and trade the rest whole. A Resource Booster doubles every catch and a Drop Chance Booster raises spawn counts — this is the farm both pay off on fastest.",
    "image": "Murkray",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Ocean coast, at a fishing hotspot, Plains of Eidolon — Day and night. Murkray Bait, thrown into the hotspot. Spear: Lanzo Fishing Spear (the Ebisu counts as a Lanzo and the Spari as a Tulok here).",
-    "why": "A cunning hunter that hides within the mud at the bottom of the ocean and ambushes passing prey."
+    "method": "Ocean hotspot, one Murkray Bait per hotspot, Lanzo spear — any hour of the cycle. Work the coast hotspot to hotspot: bait, fish the strong 3-minute window dry, move to the next bubble patch. Buy bait in stacks (ten bait plus dye is the classic kit) so the run never breaks to shop.",
+    "why": "The best all-hours Ostron Standing farm: 500/625/1,000 per fish against a 200 bait, running day AND night while Norg, Cuthol and Glappid are night-locked. One Small Murkray already turns a profit on its bait, and hotspots are shared with your whole squad."
    },
-   "alternatives": []
+   "alternatives": [
+    {
+     "rank": 2,
+     "label": "Best Peak Rate (Night Only)",
+     "method": "Glappid at ocean hotspots after dark",
+     "note": "1,200/1,500/2,000 a fish — the Plains' top rate — but night-locked, Kin-rank bait at 500. Murkray is the farm for every other hour."
+    },
+    {
+     "rank": 3,
+     "label": "Best Zero Spend",
+     "method": "Mortus Lungfish at night ponds",
+     "note": "No bait at all and 100/125/200 a fish. Slower than Murkray, but the Standing costs nothing."
+    }
+   ]
   },
   {
    "id": "glappid",
@@ -9864,18 +9982,25 @@
     "seram beetle shell",
     "glappid bait"
    ],
-   "fastest": "Ocean coast, at a fishing hotspot, Plains of Eidolon — Night only. Glappid Bait, thrown into the hotspot. Spear: Peram Fishing Spear (the Ebisu counts as a Lanzo and the Spari as a Tulok here).",
+   "fastest": "Ocean hotspot at night: Luminous Dye down first, then one Glappid Bait per hotspot, Peram spear. Buy bait before dark and chain hotspots for the whole 50-minute night.",
    "steelPath": "",
    "loot": [],
-   "tips": "Legendary fish. Cut it at Fisher Hai-Luk in Cetus for Seram Beetle Shell, plus Fish Meat, Fish Scales and Fish Oil — or trade it in whole for 1,200 / 1,500 / 2,000 Ostron Standing (Small / Medium / Large).",
+   "tips": "Legendary fish. Cut it at Fisher Hai-Luk in Cetus for Seram Beetle Shell, plus Fish Meat, Fish Scales and Fish Oil — or trade it in whole for 1,200 / 1,500 / 2,000 Ostron Standing (Small / Medium / Large). Most Glappid should be traded whole for Standing; cut only what you need for Seram Beetle Shells. Never mix a second bait type into a Glappid hotspot — mixed baits dilute the target's spawn chance.",
    "image": "Glappid",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Ocean coast, at a fishing hotspot, Plains of Eidolon — Night only. Glappid Bait, thrown into the hotspot. Spear: Peram Fishing Spear (the Ebisu counts as a Lanzo and the Spari as a Tulok here).",
-    "why": "The Glappid is a scavenger that feasts on the remains of dead fish. It has formed a symbiotic bond with the Seram Beetle which extracts and feeds upon any toxins ingested by the Glappid."
+    "method": "Ocean hotspot at night: Luminous Dye down first, then one Glappid Bait per hotspot, Peram spear. Buy bait before dark and chain hotspots for the whole 50-minute night.",
+    "why": "The highest Standing per catch on the Plains — 1,200/1,500/2,000 — so a single Small refunds the 500 bait more than twice over, and one good night covers days of daily cap. Glappid barely glow and are easy to miss, which is what the dye is for. The constraint is the night window, never the fish."
    },
-   "alternatives": []
+   "alternatives": [
+    {
+     "rank": 2,
+     "label": "Best Off-Hours",
+     "method": "Murkray on the same coast",
+     "note": "Cheaper bait (200), runs in daylight too, at roughly half the per-fish payout. The coast's day shift."
+    }
+   ]
   },
   {
    "id": "echowinder",
@@ -9889,18 +10014,25 @@
     "fish",
     "echowinder anoscopic sensor"
    ],
-   "fastest": "Coolant Reservoir lake, west of Fortuna, Orb Vallis — Warm weather. Servofish spawn with no bait; broad-Spectrum Bait raises its spawn rate. Spear: Shockprod or Stunna (shock spear — Cetus spears damage servofish and cut the reward).",
+   "fastest": "Coolant Reservoir lake during the warm window, no bait, Shockprod or Stunna. Warm lasts only 6 minutes 40 of every 26:40 cycle — when it flips, drop everything and fish the lake's warm-only trio (Echowinder, Kriller, Longwinder).",
    "steelPath": "",
    "loot": [],
-   "tips": "Common servofish. Dismantle it at The Business in Fortuna for Scrap and Echowinder Anoscopic Sensor — or trade it in whole for 35 / 45 / 70 Solaris United Standing (Basic / Adorned / Magnificent).",
+   "tips": "Common servofish. Dismantle it at The Business in Fortuna for Scrap and Echowinder Anoscopic Sensor — or trade it in whole for 35 / 45 / 70 Solaris United Standing (Basic / Adorned / Magnificent). The Echowinder Anoscopic Sensor is the Oxylus part — the one reason to target this fish specifically. Otherwise it is Scrap with fins: dismantle it (35/45/70 is the Vallis's worst trade-in rate).",
    "image": "Echowinder",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Coolant Reservoir lake, west of Fortuna, Orb Vallis — Warm weather. Servofish spawn with no bait; broad-Spectrum Bait raises its spawn rate. Spear: Shockprod or Stunna (shock spear — Cetus spears damage servofish and cut the reward).",
-    "why": "Used to record visual data in the aqua systems and transmits the telemetrics to the Research Station. It can be found in the lake on Venus."
+    "method": "Coolant Reservoir lake during the warm window, no bait, Shockprod or Stunna. Warm lasts only 6 minutes 40 of every 26:40 cycle — when it flips, drop everything and fish the lake's warm-only trio (Echowinder, Kriller, Longwinder).",
+    "why": "Common and bait-free by design: Broad-Spectrum Bait (50) costs more than a Basic Echowinder pays (35), so baiting it is a loss. The scarce resource is the warm window, not the fish."
    },
-   "alternatives": []
+   "alternatives": [
+    {
+     "rank": 2,
+     "label": "Best in Cold Weather",
+     "method": "Sapcaddy on the same lake",
+     "note": "When the lake turns cold, Sapcaddy replaces the warm trio. Cave pools ignore weather entirely if you would rather not watch the clock."
+    }
+   ]
   },
   {
    "id": "kriller",
@@ -9914,16 +10046,16 @@
     "fish",
     "kriller thermal laser"
    ],
-   "fastest": "Coolant Reservoir lake, west of Fortuna, Orb Vallis — Warm weather. Servofish spawn with no bait; kriller Bait raises its spawn rate. Spear: Shockprod or Stunna (shock spear — Cetus spears damage servofish and cut the reward).",
+   "fastest": "Coolant Reservoir lake in the warm window, no bait by default. Kriller Bait (100) only on a dedicated Thermal Laser run.",
    "steelPath": "",
    "loot": [],
-   "tips": "Uncommon servofish. Dismantle it at The Business in Fortuna for Scrap and Kriller Thermal Laser — or trade it in whole for 45 / 60 / 100 Solaris United Standing (Basic / Adorned / Magnificent).",
+   "tips": "Uncommon servofish. Dismantle it at The Business in Fortuna for Scrap and Kriller Thermal Laser — or trade it in whole for 45 / 60 / 100 Solaris United Standing (Basic / Adorned / Magnificent). Kriller Thermal Laser goes into Kitgun and MOA crafting. Standing-wise Kriller is filler between Longwinder spawns — do not plan a session around it.",
    "image": "Kriller",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Coolant Reservoir lake, west of Fortuna, Orb Vallis — Warm weather. Servofish spawn with no bait; kriller Bait raises its spawn rate. Spear: Shockprod or Stunna (shock spear — Cetus spears damage servofish and cut the reward).",
-    "why": "Identifies organic threats to Corpus operations in the Aqua Systems and eliminates them. It can be found in the lake on Venus."
+    "method": "Coolant Reservoir lake in the warm window, no bait by default. Kriller Bait (100) only on a dedicated Thermal Laser run.",
+    "why": "Warm-locked like every lake fish, and the bait roughly breaks even on Standing (45/60/100 a fish) — it earns only when Kriller Thermal Lasers are the goal. Unbaited, the lake's mixed warm spawns come free."
    },
    "alternatives": []
   },
@@ -9939,18 +10071,25 @@
     "fish",
     "longwinder lathe coagulant"
    ],
-   "fastest": "Coolant Reservoir lake, at a fishing hotspot, Orb Vallis — Warm weather. Servofish spawn with no bait; longwinder Bait raises its spawn rate. Spear: Shockprod or Stunna (shock spear — Cetus spears damage servofish and cut the reward).",
+   "fastest": "Coolant Reservoir lake hotspot the moment warm weather starts: one Longwinder Bait in the hotspot, Stunna if you own it. Pre-position at the lake before the flip so the whole 6:40 window is fishing, not travel.",
    "steelPath": "",
    "loot": [],
-   "tips": "Rare servofish. Dismantle it at The Business in Fortuna for Scrap and Longwinder Lathe Coagulant — or trade it in whole for 200 / 300 / 500 Solaris United Standing (Basic / Adorned / Magnificent).",
+   "tips": "Rare servofish. Dismantle it at The Business in Fortuna for Scrap and Longwinder Lathe Coagulant — or trade it in whole for 200 / 300 / 500 Solaris United Standing (Basic / Adorned / Magnificent). Longwinder Lathe Coagulant is an Amp and MOA part. If no hotspot is up when warm starts, fish the lake unbaited rather than burning the window waiting — Longwinder can appear without bait, just rarely.",
    "image": "Longwinder",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Coolant Reservoir lake, at a fishing hotspot, Orb Vallis — Warm weather. Servofish spawn with no bait; longwinder Bait raises its spawn rate. Spear: Shockprod or Stunna (shock spear — Cetus spears damage servofish and cut the reward).",
-    "why": "Repairs leaks and clear blockages within the aqua systems. It can be found in the lake on Venus."
+    "method": "Coolant Reservoir lake hotspot the moment warm weather starts: one Longwinder Bait in the hotspot, Stunna if you own it. Pre-position at the lake before the flip so the whole 6:40 window is fishing, not travel.",
+    "why": "The lake's only rare, at 200/300/500 against a 200 bait — one Basic breaks even and everything after is profit, but only inside the short warm window and only at hotspots. Setup time is the tax on this farm; arriving late is what makes it feel unrewarding."
    },
-   "alternatives": []
+   "alternatives": [
+    {
+     "rank": 2,
+     "label": "Best in Cold Weather",
+     "method": "Tromyzon at pond hotspots / the cave rotation",
+     "note": "Same 200–500 rare rates with a 20-minute cold runway, or no weather clock at all in the caves."
+    }
+   ]
   },
   {
    "id": "sapcaddy",
@@ -9964,16 +10103,16 @@
     "fish",
     "sapcaddy venedo case"
    ],
-   "fastest": "Coolant Reservoir lake, west of Fortuna, Orb Vallis — Cold weather. Servofish spawn with no bait; broad-Spectrum Bait raises its spawn rate. Spear: Shockprod or Stunna (shock spear — Cetus spears damage servofish and cut the reward).",
+   "fastest": "Coolant Reservoir lake during cold weather, no bait. Cold is the long phase (20 minutes), so Sapcaddy is the lake's default filler while you wait for warm or work a hotspot.",
    "steelPath": "",
    "loot": [],
-   "tips": "Common servofish. Dismantle it at The Business in Fortuna for Scrap and Sapcaddy Venedo Case — or trade it in whole for 35 / 45 / 70 Solaris United Standing (Basic / Adorned / Magnificent).",
+   "tips": "Common servofish. Dismantle it at The Business in Fortuna for Scrap and Sapcaddy Venedo Case — or trade it in whole for 35 / 45 / 70 Solaris United Standing (Basic / Adorned / Magnificent). Sapcaddy Venedo Case is a Kitgun part. Dismantle for Scrap; trading Sapcaddy whole is the slowest Solaris Standing in the Vallis.",
    "image": "Sapcaddy",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Coolant Reservoir lake, west of Fortuna, Orb Vallis — Cold weather. Servofish spawn with no bait; broad-Spectrum Bait raises its spawn rate. Spear: Shockprod or Stunna (shock spear — Cetus spears damage servofish and cut the reward).",
-    "why": "Collects fluid samples in the aqua system for the Research Station. It can be found in lakes around Venus."
+    "method": "Coolant Reservoir lake during cold weather, no bait. Cold is the long phase (20 minutes), so Sapcaddy is the lake's default filler while you wait for warm or work a hotspot.",
+    "why": "A zero-cost common; Broad-Spectrum at 50 never pays on a 35/45/70 fish. Its only efficiency question is whether you should be on the lake at all — the caves pay better in the same minutes."
    },
    "alternatives": []
   },
@@ -9989,18 +10128,25 @@
     "fish",
     "eye-eye rotoblade"
    ],
-   "fastest": "Ponds across the Vallis, Orb Vallis — Warm weather. Servofish spawn with no bait; narrow-Spectrum Bait raises its spawn rate. Spear: Shockprod or Stunna (shock spear — Cetus spears damage servofish and cut the reward).",
+   "fastest": "Vallis ponds during warm weather, unbaited pond-hopping by default. Narrow-Spectrum Bait (100) only on a Rotoblade run.",
    "steelPath": "",
    "loot": [],
-   "tips": "Uncommon servofish. Dismantle it at The Business in Fortuna for Scrap and Eye-Eye Rotoblade — or trade it in whole for 45 / 60 / 100 Solaris United Standing (Basic / Adorned / Magnificent).",
+   "tips": "Uncommon servofish. Dismantle it at The Business in Fortuna for Scrap and Eye-Eye Rotoblade — or trade it in whole for 45 / 60 / 100 Solaris United Standing (Basic / Adorned / Magnificent). Eye-Eye Rotoblade is a MOA and Kitgun part. Warm ponds are a short window (6:40) — if Rotoblades are not the goal, spend warm minutes on the lake's Longwinder instead.",
    "image": "Eye-Eye",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Ponds across the Vallis, Orb Vallis — Warm weather. Servofish spawn with no bait; narrow-Spectrum Bait raises its spawn rate. Spear: Shockprod or Stunna (shock spear — Cetus spears damage servofish and cut the reward).",
-    "why": "A surveillance drone that monitors any activity that disturbs the waters. It can be found in ponds around Venus."
+    "method": "Vallis ponds during warm weather, unbaited pond-hopping by default. Narrow-Spectrum Bait (100) only on a Rotoblade run.",
+    "why": "Spawns refresh as you arrive at new water, so moving pond to pond out-earns camping one. The bait costs about what one fish pays (45/60/100) — it earns only when Eye-Eye Rotoblades are the target."
    },
-   "alternatives": []
+   "alternatives": [
+    {
+     "rank": 2,
+     "label": "Best in Cold Weather",
+     "method": "Recaster on the same ponds",
+     "note": "Cold flips the ponds to Recaster, on the same Narrow-Spectrum Bait. One pond circuit serves both halves of the cycle."
+    }
+   ]
   },
   {
    "id": "brickie",
@@ -10014,16 +10160,16 @@
     "fish",
     "brickie muon battery"
    ],
-   "fastest": "Ponds and rivers across the Vallis, Orb Vallis — Warm weather. Servofish spawn with no bait; broad-Spectrum Bait raises its spawn rate. Spear: Shockprod or Stunna (shock spear — Cetus spears damage servofish and cut the reward).",
+   "fastest": "Ponds and rivers in warm weather, no bait, taken on the same pond circuit as Eye-Eye.",
    "steelPath": "",
    "loot": [],
-   "tips": "Common servofish. Dismantle it at The Business in Fortuna for Scrap and Brickie Muon Battery — or trade it in whole for 35 / 45 / 70 Solaris United Standing (Basic / Adorned / Magnificent).",
+   "tips": "Common servofish. Dismantle it at The Business in Fortuna for Scrap and Brickie Muon Battery — or trade it in whole for 35 / 45 / 70 Solaris United Standing (Basic / Adorned / Magnificent). Brickie Muon Battery is a Kitgun part; otherwise Brickie is Scrap. Dismantle everything.",
    "image": "Brickie",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Ponds and rivers across the Vallis, Orb Vallis — Warm weather. Servofish spawn with no bait; broad-Spectrum Bait raises its spawn rate. Spear: Shockprod or Stunna (shock spear — Cetus spears damage servofish and cut the reward).",
-    "why": "Developed to perform remote construction and maintenance routines. It can be found in ponds around Venus."
+    "method": "Ponds and rivers in warm weather, no bait, taken on the same pond circuit as Eye-Eye.",
+    "why": "A free common. Broad-Spectrum (50) to attract a 35/45/70 fish is a loss every time it is thrown."
    },
    "alternatives": []
   },
@@ -10039,16 +10185,16 @@
     "fish",
     "tink dissipator coil"
    ],
-   "fastest": "Ponds and rivers across the Vallis, Orb Vallis — Cold weather. Servofish spawn with no bait; broad-Spectrum Bait raises its spawn rate. Spear: Shockprod or Stunna (shock spear — Cetus spears damage servofish and cut the reward).",
+   "fastest": "Ponds and rivers in cold weather, no bait — the cold-phase mirror of Brickie, caught on the same circuit you run for Recaster and Tromyzon.",
    "steelPath": "",
    "loot": [],
-   "tips": "Common servofish. Dismantle it at The Business in Fortuna for Scrap and Tink Dissipator Coil — or trade it in whole for 35 / 45 / 70 Solaris United Standing (Basic / Adorned / Magnificent).",
+   "tips": "Common servofish. Dismantle it at The Business in Fortuna for Scrap and Tink Dissipator Coil — or trade it in whole for 35 / 45 / 70 Solaris United Standing (Basic / Adorned / Magnificent). Tink Dissipator Coil is a Kitgun part. Dismantle for Scrap.",
    "image": "Tink",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Ponds and rivers across the Vallis, Orb Vallis — Cold weather. Servofish spawn with no bait; broad-Spectrum Bait raises its spawn rate. Spear: Shockprod or Stunna (shock spear — Cetus spears damage servofish and cut the reward).",
-    "why": "Repairs robotics that have broken down in the aqua systems. It can be found in ponds around Venus."
+    "method": "Ponds and rivers in cold weather, no bait — the cold-phase mirror of Brickie, caught on the same circuit you run for Recaster and Tromyzon.",
+    "why": "Zero-cost filler between the pond rares that actually pay. The efficient Tink is the one speared on the way to a hotspot."
    },
    "alternatives": []
   },
@@ -10064,18 +10210,25 @@
     "fish",
     "recaster neural relay"
    ],
-   "fastest": "Ponds across the Vallis, at a fishing hotspot, Orb Vallis — Cold weather. Servofish spawn with no bait; narrow-Spectrum Bait raises its spawn rate. Spear: Shockprod or Stunna (shock spear — Cetus spears damage servofish and cut the reward).",
+   "fastest": "Pond hotspot in cold weather, Narrow-Spectrum Bait in the hotspot. Cold runs 20 minutes, so a pond circuit — hotspot to hotspot — is the relaxed version of the warm sprint.",
    "steelPath": "",
    "loot": [],
-   "tips": "Uncommon servofish. Dismantle it at The Business in Fortuna for Scrap and Recaster Neural Relay — or trade it in whole for 45 / 60 / 100 Solaris United Standing (Basic / Adorned / Magnificent).",
+   "tips": "Uncommon servofish. Dismantle it at The Business in Fortuna for Scrap and Recaster Neural Relay — or trade it in whole for 45 / 60 / 100 Solaris United Standing (Basic / Adorned / Magnificent). Recaster Neural Relay is an Amp part. For Solaris Standing per hour, skip pond uncommons and work the cave rotation (Charamote, Synathid).",
    "image": "Recaster",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Ponds across the Vallis, at a fishing hotspot, Orb Vallis — Cold weather. Servofish spawn with no bait; narrow-Spectrum Bait raises its spawn rate. Spear: Shockprod or Stunna (shock spear — Cetus spears damage servofish and cut the reward).",
-    "why": "Facilitates long-distance communication between robotics deployed in the aqua systems. It can be found in the ponds around Venus."
+    "method": "Pond hotspot in cold weather, Narrow-Spectrum Bait in the hotspot. Cold runs 20 minutes, so a pond circuit — hotspot to hotspot — is the relaxed version of the warm sprint.",
+    "why": "Hotspot-gated, so the 100 bait is what turns a pond into a farm. At 45/60/100 a fish it is a parts run (Neural Relays), not a Standing run — the caves pay multiples of it per hour."
    },
-   "alternatives": []
+   "alternatives": [
+    {
+     "rank": 2,
+     "label": "Best on the Same Ponds",
+     "method": "Tromyzon at cold pond hotspots",
+     "note": "Shares Recaster's water and weather at 200/300/500. If a Tromyzon Bait is in your bag, it out-earns Recaster per throw."
+    }
+   ]
   },
   {
    "id": "tromyzon",
@@ -10089,18 +10242,25 @@
     "fish",
     "tromyzon entroplasma"
    ],
-   "fastest": "Ponds across the Vallis, at a fishing hotspot, Orb Vallis — Cold weather. Servofish spawn with no bait; tromyzon Bait raises its spawn rate. Spear: Shockprod or Stunna (shock spear — Cetus spears damage servofish and cut the reward).",
+   "fastest": "Pond hotspot in cold weather: one Tromyzon Bait per hotspot, Stunna preferred. Work the 3-minute window dry, then move to the next pond hotspot rather than re-baiting a dead one.",
    "steelPath": "",
    "loot": [],
-   "tips": "Rare servofish. Dismantle it at The Business in Fortuna for Scrap and Tromyzon Entroplasma — or trade it in whole for 200 / 300 / 500 Solaris United Standing (Basic / Adorned / Magnificent).",
+   "tips": "Rare servofish. Dismantle it at The Business in Fortuna for Scrap and Tromyzon Entroplasma — or trade it in whole for 200 / 300 / 500 Solaris United Standing (Basic / Adorned / Magnificent). Tromyzon Entroplasma is a crafting part for Baruuk and Yareli era gear. Best pond Standing in the Vallis — the caves still beat it per hour.",
    "image": "Tromyzon",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Ponds across the Vallis, at a fishing hotspot, Orb Vallis — Cold weather. Servofish spawn with no bait; tromyzon Bait raises its spawn rate. Spear: Shockprod or Stunna (shock spear — Cetus spears damage servofish and cut the reward).",
-    "why": "Programmed to break down chemical byproducts leaked into the aqua system. It can be found in ponds around Venus."
+    "method": "Pond hotspot in cold weather: one Tromyzon Bait per hotspot, Stunna preferred. Work the 3-minute window dry, then move to the next pond hotspot rather than re-baiting a dead one.",
+    "why": "200/300/500 against a 300 bait — the first fish nearly covers the throw — and cold weather gives a 20-minute runway, the longest rare-fish window in the Vallis. Hotspot-hopping, not waiting, is what cashes it in."
    },
-   "alternatives": []
+   "alternatives": [
+    {
+     "rank": 2,
+     "label": "Best Any-Weather",
+     "method": "Charamote and Synathid in the caves",
+     "note": "Same or better rates (200–1,000) with no weather clock at all."
+    }
+   ]
   },
   {
    "id": "scrubber",
@@ -10114,16 +10274,16 @@
     "fish",
     "scrubber exa brain"
    ],
-   "fastest": "Cave pools in the Vallis, Orb Vallis — Warm and cold weather. Servofish spawn with no bait; broad-Spectrum Bait raises its spawn rate. Spear: Shockprod or Stunna (shock spear — Cetus spears damage servofish and cut the reward).",
+   "fastest": "Vallis cave pools, any weather, no bait. Caves never close for weather, so Scrubber water is where you fish out a bad phase — in the same pools as the cave rares.",
    "steelPath": "",
    "loot": [],
-   "tips": "Common servofish. Dismantle it at The Business in Fortuna for Scrap and Scrubber Exa Brain — or trade it in whole for 35 / 45 / 70 Solaris United Standing (Basic / Adorned / Magnificent).",
+   "tips": "Common servofish. Dismantle it at The Business in Fortuna for Scrap and Scrubber Exa Brain — or trade it in whole for 35 / 45 / 70 Solaris United Standing (Basic / Adorned / Magnificent). Scrubber Exa Brain is the Oxylus part — the reason to keep Scrubbers instead of treating them as pure Scrap. Its Scrap yield is the cave's lowest (1/2/3); for pure Scrap, Mirewinder pays 4/5/6.",
    "image": "Scrubber",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Cave pools in the Vallis, Orb Vallis — Warm and cold weather. Servofish spawn with no bait; broad-Spectrum Bait raises its spawn rate. Spear: Shockprod or Stunna (shock spear — Cetus spears damage servofish and cut the reward).",
-    "why": "Analyzes the growth of microbes dwelling in the aqua systems to monitor toxicity levels. It can be found in cave pools on Venus."
+    "method": "Vallis cave pools, any weather, no bait. Caves never close for weather, so Scrubber water is where you fish out a bad phase — in the same pools as the cave rares.",
+    "why": "The cave commons keep a cave session stocked while you hunt Charamote and Synathid hotspots. Broad-Spectrum (50) on a 35/45/70 fish never pays; the caves' value is the rotation, not any single common."
    },
    "alternatives": []
   },
@@ -10139,18 +10299,25 @@
     "fish",
     "mirewinder parallel biode"
    ],
-   "fastest": "Cave pools in the Vallis, Orb Vallis — Warm and cold weather. Servofish spawn with no bait; mirewinder Bait raises its spawn rate. Spear: Shockprod or Stunna (shock spear — Cetus spears damage servofish and cut the reward).",
+   "fastest": "Vallis cave pools, any weather, unbaited by default — Mirewinder already mixes into cave spawns freely. Mirewinder Bait (200) only when Parallel Biodes are the specific goal.",
    "steelPath": "",
    "loot": [],
-   "tips": "Uncommon servofish. Dismantle it at The Business in Fortuna for Scrap and Mirewinder Parallel Biode — or trade it in whole for 45 / 60 / 100 Solaris United Standing (Basic / Adorned / Magnificent).",
+   "tips": "Uncommon servofish. Dismantle it at The Business in Fortuna for Scrap and Mirewinder Parallel Biode — or trade it in whole for 45 / 60 / 100 Solaris United Standing (Basic / Adorned / Magnificent). Parallel Biode is a Kitgun and MOA part. If Standing is the goal in the same caves, the hotspot rares (Charamote, Synathid) are the play and Mirewinder is the bycatch.",
    "image": "Mirewinder",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Cave pools in the Vallis, Orb Vallis — Warm and cold weather. Servofish spawn with no bait; mirewinder Bait raises its spawn rate. Spear: Shockprod or Stunna (shock spear — Cetus spears damage servofish and cut the reward).",
-    "why": "Surveys the water for impurities. It can be found in cave pools on Venus."
+    "method": "Vallis cave pools, any weather, unbaited by default — Mirewinder already mixes into cave spawns freely. Mirewinder Bait (200) only when Parallel Biodes are the specific goal.",
+    "why": "The best Scrap per dismantle among non-rare servofish (4/5/6), and Scrap is what Vallis crafting actually eats in bulk. The 200 bait cannot pay for Standing (45/60/100 a fish); it is a parts purchase or nothing."
    },
-   "alternatives": []
+   "alternatives": [
+    {
+     "rank": 2,
+     "label": "Best Standing in the Same Caves",
+     "method": "Charamote / Synathid hotspot rotation",
+     "note": "200–1,000 a fish in the same pools. Mirewinder is the parts play; the rares are the Standing play."
+    }
+   ]
   },
   {
    "id": "charamote",
@@ -10164,18 +10331,25 @@
     "fish",
     "charamote sagan module"
    ],
-   "fastest": "Cave pools in the Vallis, at a fishing hotspot, Orb Vallis — Warm and cold weather, mostly warm. Servofish spawn with no bait; charamote Bait raises its spawn rate. Spear: Shockprod or Stunna (shock spear — Cetus spears damage servofish and cut the reward).",
+   "fastest": "Cave hotspot — the small cave pool southeast of the Spaceport is the classic spot, with enemies stuck outside — one Charamote Bait per hotspot, Stunna preferred. Caves ignore weather, so this farm runs on your schedule, not the Vallis's.",
    "steelPath": "",
    "loot": [],
-   "tips": "Rare servofish. Dismantle it at The Business in Fortuna for Scrap and Charamote Sagan Module — or trade it in whole for 200 / 300 / 500 Solaris United Standing (Basic / Adorned / Magnificent).",
+   "tips": "Rare servofish. Dismantle it at The Business in Fortuna for Scrap and Charamote Sagan Module — or trade it in whole for 200 / 300 / 500 Solaris United Standing (Basic / Adorned / Magnificent). Charamote Sagan Module is an Amp part. Charamote plus Synathid cave rotations are the best Solaris Standing per hour fishing offers — still slower than the Plains, so come for parts and take the Standing as a bonus.",
    "image": "Charamote",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Cave pools in the Vallis, at a fishing hotspot, Orb Vallis — Warm and cold weather, mostly warm. Servofish spawn with no bait; charamote Bait raises its spawn rate. Spear: Shockprod or Stunna (shock spear — Cetus spears damage servofish and cut the reward).",
-    "why": "Its primary function is to reconstruct the bio-material used to regenerate Orokin structures. It can be found in cave pools on Venus."
+    "method": "Cave hotspot — the small cave pool southeast of the Spaceport is the classic spot, with enemies stuck outside — one Charamote Bait per hotspot, Stunna preferred. Caves ignore weather, so this farm runs on your schedule, not the Vallis's.",
+    "why": "200/300/500 against a 300 bait, no weather window, no travel between pools: the steadiest rare rate in the Vallis. The same cave water holds Synathid, so one rotation farms both."
    },
-   "alternatives": []
+   "alternatives": [
+    {
+     "rank": 2,
+     "label": "Best Bigger Prize, Same Caves",
+     "method": "Synathid at cave hotspots",
+     "note": "600/800/1,000 a fish on a 400 bait once Cove rank unlocks it. Charamote is the stepping stone."
+    }
+   ]
   },
   {
    "id": "synathid",
@@ -10189,18 +10363,25 @@
     "fish",
     "synathid ecosynth analyzer"
    ],
-   "fastest": "Cave pools in the Vallis, at a fishing hotspot, Orb Vallis — Warm and cold weather, mostly warm. Servofish spawn with no bait; synathid Bait raises its spawn rate. Spear: Shockprod or Stunna (shock spear — Cetus spears damage servofish and cut the reward).",
+   "fastest": "Cave hotspot: one Synathid Bait per hotspot, Stunna preferred, any weather (warm-leaning pools fish best). Chain cave hotspots — bait, clear the window, next cave.",
    "steelPath": "",
    "loot": [],
-   "tips": "Legendary servofish. Dismantle it at The Business in Fortuna for Scrap and Synathid Ecosynth Analyzer — or trade it in whole for 600 / 800 / 1,000 Solaris United Standing (Basic / Adorned / Magnificent).",
+   "tips": "Legendary servofish. Dismantle it at The Business in Fortuna for Scrap and Synathid Ecosynth Analyzer — or trade it in whole for 600 / 800 / 1,000 Solaris United Standing (Basic / Adorned / Magnificent). Synathid Ecosynth Analyzer is a high-end Amp part. This is the best Standing per hour fishing in the Vallis; if Standing is the only goal, the Plains (Murkray, Glappid) still pay faster.",
    "image": "Synathid",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Cave pools in the Vallis, at a fishing hotspot, Orb Vallis — Warm and cold weather, mostly warm. Servofish spawn with no bait; synathid Bait raises its spawn rate. Spear: Shockprod or Stunna (shock spear — Cetus spears damage servofish and cut the reward).",
-    "why": "Monitors environmental fluctuations. It can be found in the cave pools on Venus."
+    "method": "Cave hotspot: one Synathid Bait per hotspot, Stunna preferred, any weather (warm-leaning pools fish best). Chain cave hotspots — bait, clear the window, next cave.",
+    "why": "The Vallis's top Standing per catch — 600/800/1,000 — against a 400 bait, so even a Basic refunds the throw with 200 to spare, and caves remove the weather clock that taxes every other Vallis farm."
    },
-   "alternatives": []
+   "alternatives": [
+    {
+     "rank": 2,
+     "label": "Best Before Cove Rank",
+     "method": "Charamote in the same caves",
+     "note": "200/300/500 on a 300 bait, no rank wall. The rotation is identical; only the bait changes."
+    }
+   ]
   },
   {
    "id": "kymaeros",
@@ -10214,16 +10395,16 @@
     "fish",
     "saturated muscle mass"
    ],
-   "fastest": "Surface pools and exocrine, Cambion Drift — Fass and Vome cycles. No bait needed. Spear: Spari or Ebisu (Infested spears pierce the exocrine; other spears only catch Drift fish while airborne).",
+   "fastest": "Surface pools and exocrine, either cycle, no bait, Spari or Ebisu. Take them on sight while crossing the surface — they share water with everything else up top.",
    "steelPath": "",
    "loot": [],
-   "tips": "Common fish. Drift fish give no Standing whole — cut it at Daughter in the Necralisk for Saturated Muscle Mass, plus Benign Infested Tumor and Ferment Bladder like every Drift fish, or trade catches to Daughter for Daughter Tokens toward Entrati Standing.",
+   "tips": "Common fish. Drift fish give no Standing whole — cut it at Daughter in the Necralisk for Saturated Muscle Mass, plus Benign Infested Tumor and Ferment Bladder like every Drift fish, or trade catches to Daughter for Daughter Tokens toward Entrati Standing. Drift fish pay no Standing whole. Cut everything and feed Daughter's hourly token tasks — common parts are those tasks' bulk ingredient. Saturated Muscle Mass also comes from Ostimyr, in case a task asks for it by name.",
    "image": "Kymaeros",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Surface pools and exocrine, Cambion Drift — Fass and Vome cycles. No bait needed. Spear: Spari or Ebisu (Infested spears pierce the exocrine; other spears only catch Drift fish while airborne).",
-    "why": "The Infestation has suborned these fish to its own purposes, using them as antibodies to repel the non-Infested. They swim through and above the Exocrine found on Deimos’ surface."
+    "method": "Surface pools and exocrine, either cycle, no bait, Spari or Ebisu. Take them on sight while crossing the surface — they share water with everything else up top.",
+    "why": "A free common in both cycles, so there is no window to optimize — only the spear matters: an Infested spear catches it through the exocrine, while other spears only connect when the fish surfaces airborne."
    },
    "alternatives": []
   },
@@ -10239,18 +10420,25 @@
     "fish",
     "pustulent cognitive nodule"
    ],
-   "fastest": "Surface pools and exocrine, Cambion Drift — Fass cycle. No bait needed. Spear: Spari or Ebisu (Infested spears pierce the exocrine; other spears only catch Drift fish while airborne).",
+   "fastest": "Surface pools during the Fass cycle, no bait. Batch it with Ostimyr hotspot work in the same Fass window instead of commuting back later.",
    "steelPath": "",
    "loot": [],
-   "tips": "Common fish. Drift fish give no Standing whole — cut it at Daughter in the Necralisk for Pustulent Cognitive Nodule, plus Benign Infested Tumor and Ferment Bladder like every Drift fish, or trade catches to Daughter for Daughter Tokens toward Entrati Standing.",
+   "tips": "Common fish. Drift fish give no Standing whole — cut it at Daughter in the Necralisk for Pustulent Cognitive Nodule, plus Benign Infested Tumor and Ferment Bladder like every Drift fish, or trade catches to Daughter for Daughter Tokens toward Entrati Standing. Pustulent Cognitive Nodule also comes from Aquapulmo during Vome — between the two cycle mirrors, the part is never more than half a cycle away.",
    "image": "Cryptosuctus",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Surface pools and exocrine, Cambion Drift — Fass cycle. No bait needed. Spear: Spari or Ebisu (Infested spears pierce the exocrine; other spears only catch Drift fish while airborne).",
-    "why": "Formerly Orokin scavengers, these fish succumbed to the Infestation long ago and now greedily feast on floating spores. They are found all over the surface of Deimos."
+    "method": "Surface pools during the Fass cycle, no bait. Batch it with Ostimyr hotspot work in the same Fass window instead of commuting back later.",
+    "why": "A cycle-locked common: the efficiency is scheduling. Fass is half the Drift's cycle, and every Fass-only surface fish (Cryptosuctus, Ostimyr) can be cleared in one block."
    },
-   "alternatives": []
+   "alternatives": [
+    {
+     "rank": 2,
+     "label": "Best in the Vome Cycle",
+     "method": "Lobotriscid on the same surface water",
+     "note": "The Vome mirror of Cryptosuctus. The surface circuit simply flips its target list with the wyrm."
+    }
+   ]
   },
   {
    "id": "lobotriscid",
@@ -10264,16 +10452,16 @@
     "fish",
     "parasitic tethermaw"
    ],
-   "fastest": "Surface pools and exocrine, Cambion Drift — Vome cycle. No bait needed. Spear: Spari or Ebisu (Infested spears pierce the exocrine; other spears only catch Drift fish while airborne).",
+   "fastest": "Surface pools during the Vome cycle, no bait — the Vome block of the surface circuit, fished alongside Glutinox and the Aquapulmo hotspots.",
    "steelPath": "",
    "loot": [],
-   "tips": "Common fish. Drift fish give no Standing whole — cut it at Daughter in the Necralisk for Parasitic Tethermaw, plus Benign Infested Tumor and Ferment Bladder like every Drift fish, or trade catches to Daughter for Daughter Tokens toward Entrati Standing.",
+   "tips": "Common fish. Drift fish give no Standing whole — cut it at Daughter in the Necralisk for Parasitic Tethermaw, plus Benign Infested Tumor and Ferment Bladder like every Drift fish, or trade catches to Daughter for Daughter Tokens toward Entrati Standing. Parasitic Tethermaw is its unique part. Cut everything for token-task stock; Drift commons are the tasks' bulk feedstock.",
    "image": "Lobotriscid",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Surface pools and exocrine, Cambion Drift — Vome cycle. No bait needed. Spear: Spari or Ebisu (Infested spears pierce the exocrine; other spears only catch Drift fish while airborne).",
-    "why": "A muscular, three-tailed fish, the Lobotriscid trawls through Exocrine vapor across the surface of Deimos when Vome is dominant."
+    "method": "Surface pools during the Vome cycle, no bait — the Vome block of the surface circuit, fished alongside Glutinox and the Aquapulmo hotspots.",
+    "why": "Cycle-locked and bait-free; batching the Vome-only surface fish into one window is the whole trick. Note the known model swap: Lobotriscid and Flagellocanth wear each other's models in the Drift — trust the catch screen, not the silhouette."
    },
    "alternatives": []
   },
@@ -10289,18 +10477,25 @@
     "fish",
     "tubercular gill system"
    ],
-   "fastest": "Surface pools, at a fishing hotspot, Cambion Drift — Fass cycle. Fass Residue, thrown into the hotspot. Spear: Spari or Ebisu (Infested spears pierce the exocrine; other spears only catch Drift fish while airborne).",
+   "fastest": "Surface hotspot during Fass, with Fass Residue thrown in — the residue is free, picked up where the wyrm Fass fell during Vome, so it costs nothing to use every time. Spari or Ebisu.",
    "steelPath": "",
    "loot": [],
-   "tips": "Uncommon fish. Drift fish give no Standing whole — cut it at Daughter in the Necralisk for Tubercular Gill System, Saturated Muscle Mass, plus Benign Infested Tumor and Ferment Bladder like every Drift fish, or trade catches to Daughter for Daughter Tokens toward Entrati Standing.",
+   "tips": "Uncommon fish. Drift fish give no Standing whole — cut it at Daughter in the Necralisk for Tubercular Gill System, Saturated Muscle Mass, plus Benign Infested Tumor and Ferment Bladder like every Drift fish, or trade catches to Daughter for Daughter Tokens toward Entrati Standing. Stockpile Fass Residue whenever Vome is active and you cross the fall site; a full pocket makes every Fass hotspot free. Ostimyr also gives Saturated Muscle Mass.",
    "image": "Ostimyr",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Surface pools, at a fishing hotspot, Cambion Drift — Fass cycle. Fass Residue, thrown into the hotspot. Spear: Spari or Ebisu (Infested spears pierce the exocrine; other spears only catch Drift fish while airborne).",
-    "why": "Crammed with redundant, mutated internal organs, this pungent fish mingles Orokin and Infested ancestry. It is confined to the Exocrine and is only active by the light of the Wyrm Fass."
+    "method": "Surface hotspot during Fass, with Fass Residue thrown in — the residue is free, picked up where the wyrm Fass fell during Vome, so it costs nothing to use every time. Spari or Ebisu.",
+    "why": "The cheapest Tubercular Gill System on the surface: free bait, hotspot-gated spawns, and TGS on every cut (2/3/4 by grade). If a pool stops spawning, walk more than 60 m away and come back — Drift spawns reset with distance."
    },
-   "alternatives": []
+   "alternatives": [
+    {
+     "rank": 2,
+     "label": "Best Deeper TGS",
+     "method": "The cave rotation (Vitreospina, Duroid, Myxostomata)",
+     "note": "Cave fish carry more Tubercular Gill System per fish. Ostimyr is the surface source, and the only one that runs on free bait at a hotspot."
+    }
+   ]
   },
   {
    "id": "glutinox",
@@ -10314,16 +10509,16 @@
     "fish",
     "sporulate sac"
    ],
-   "fastest": "Surface pools and exocrine, Cambion Drift — Vome cycle. Fass Residue raises its spawn rate. Spear: Spari or Ebisu (Infested spears pierce the exocrine; other spears only catch Drift fish while airborne).",
+   "fastest": "Surface pools during the Vome cycle; throw free Fass Residue to thicken spawns. No hotspot required, so fish it while moving between Vome hotspots.",
    "steelPath": "",
    "loot": [],
-   "tips": "Uncommon fish. Drift fish give no Standing whole — cut it at Daughter in the Necralisk for Sporulate Sac, plus Benign Infested Tumor and Ferment Bladder like every Drift fish, or trade catches to Daughter for Daughter Tokens toward Entrati Standing.",
+   "tips": "Uncommon fish. Drift fish give no Standing whole — cut it at Daughter in the Necralisk for Sporulate Sac, plus Benign Infested Tumor and Ferment Bladder like every Drift fish, or trade catches to Daughter for Daughter Tokens toward Entrati Standing. Sporulate Sac is its unique part (Infested Kitgun and antigen crafting). Cut for parts and token stock.",
    "image": "Glutinox",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Surface pools and exocrine, Cambion Drift — Vome cycle. Fass Residue raises its spawn rate. Spear: Spari or Ebisu (Infested spears pierce the exocrine; other spears only catch Drift fish while airborne).",
-    "why": "These hefty fish are cannibalistic. They rise by Vome's light to absorb rare gases, retreating when Fass ascends to devour their smaller kin in their lairs."
+    "method": "Surface pools during the Vome cycle; throw free Fass Residue to thicken spawns. No hotspot required, so fish it while moving between Vome hotspots.",
+    "why": "Free residue on a no-hotspot fish: the cost is zero and the Sporulate Sac is the entire point. It fills the travel gaps in a Vome surface session instead of competing with them."
    },
    "alternatives": []
   },
@@ -10339,18 +10534,25 @@
     "fish",
     "biotic filter"
    ],
-   "fastest": "Surface pools, at a fishing hotspot, Cambion Drift — Vome cycle. Processed Fass Residue, thrown into the hotspot. Spear: Spari or Ebisu (Infested spears pierce the exocrine; other spears only catch Drift fish while airborne).",
+   "fastest": "Surface hotspot during Vome: one Processed Fass Residue per hotspot, Ebisu preferred (its misses do not scare Drift fish). Chain surface hotspots through the Vome window.",
    "steelPath": "",
    "loot": [],
-   "tips": "Rare fish. Drift fish give no Standing whole — cut it at Daughter in the Necralisk for Biotic Filter, Pustulent Cognitive Nodule, Tubercular Gill System, plus Benign Infested Tumor and Ferment Bladder like every Drift fish, or trade catches to Daughter for Daughter Tokens toward Entrati Standing.",
+   "tips": "Rare fish. Drift fish give no Standing whole — cut it at Daughter in the Necralisk for Biotic Filter, Pustulent Cognitive Nodule, Tubercular Gill System, plus Benign Infested Tumor and Ferment Bladder like every Drift fish, or trade catches to Daughter for Daughter Tokens toward Entrati Standing. Biotic Filter is the high-demand part here (Necramech and Entrati crafting). Never spend Processed Fass on a pool without a hotspot — no hotspot, no Aquapulmo.",
    "image": "Aquapulmo",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Surface pools, at a fishing hotspot, Cambion Drift — Vome cycle. Processed Fass Residue, thrown into the hotspot. Spear: Spari or Ebisu (Infested spears pierce the exocrine; other spears only catch Drift fish while airborne).",
-    "why": "These fish were purposefully contaminated with the Infestation as an Entrati 'experiment'. They feed off the organic deposits in cave systems."
+    "method": "Surface hotspot during Vome: one Processed Fass Residue per hotspot, Ebisu preferred (its misses do not scare Drift fish). Chain surface hotspots through the Vome window.",
+    "why": "The richest single cut on the surface — Biotic Filter plus Pustulent Cognitive Nodule plus Tubercular Gill System from one fish. The 300-Standing processed residue is the only paid bait on the surface, and the parts are exactly why you pay it."
    },
-   "alternatives": []
+   "alternatives": [
+    {
+     "rank": 2,
+     "label": "Best Free Surface Rare",
+     "method": "Ostimyr during Fass",
+     "note": "Runs on free residue and covers Tubercular Gill System. Aquapulmo is the Biotic Filter source; Duroid shares that role in the caves."
+    }
+   ]
   },
   {
    "id": "flagellocanth",
@@ -10364,16 +10566,16 @@
     "fish",
     "ocular stem-root"
    ],
-   "fastest": "Surface pools, at a fishing hotspot, Cambion Drift — Fass and Vome cycles. Processed Fass Residue, thrown into the hotspot. Spear: Spari or Ebisu (Infested spears pierce the exocrine; other spears only catch Drift fish while airborne).",
+   "fastest": "Surface hotspot in either cycle: one Processed Fass Residue per hotspot. Because it ignores the cycle, Flagellocanth is the filler rare for whichever surface window you are already fishing.",
    "steelPath": "",
    "loot": [],
-   "tips": "Rare fish. Drift fish give no Standing whole — cut it at Daughter in the Necralisk for Ocular Stem-Root, plus Benign Infested Tumor and Ferment Bladder like every Drift fish, or trade catches to Daughter for Daughter Tokens toward Entrati Standing.",
+   "tips": "Rare fish. Drift fish give no Standing whole — cut it at Daughter in the Necralisk for Ocular Stem-Root, plus Benign Infested Tumor and Ferment Bladder like every Drift fish, or trade catches to Daughter for Daughter Tokens toward Entrati Standing. Ocular Stem-Root comes only from Flagellocanth. If the window is Vome and the pool is a cave, Myxostomata out-earns it — save the processed residue for the surface route it belongs to.",
    "image": "Flagellocanth",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Surface pools, at a fishing hotspot, Cambion Drift — Fass and Vome cycles. Processed Fass Residue, thrown into the hotspot. Spear: Spari or Ebisu (Infested spears pierce the exocrine; other spears only catch Drift fish while airborne).",
-    "why": "These specimens were originally parasites, breeding inside the wyrm-guts of Fass and scattered across Deimos in the debris of his explosive demise. They are drawn to his light."
+    "method": "Surface hotspot in either cycle: one Processed Fass Residue per hotspot. Because it ignores the cycle, Flagellocanth is the filler rare for whichever surface window you are already fishing.",
+    "why": "A cycle-free rare, so there is no scheduling cost — only the 300 residue. Worth it when Ocular Stem-Root is the target, skippable otherwise. Watch the silhouette: Flagellocanth and Lobotriscid wear each other's models in the Drift, so trust the catch screen."
    },
    "alternatives": []
   },
@@ -10389,16 +10591,16 @@
     "fish",
     "dendrite blastoma"
    ],
-   "fastest": "Cave pools and exocrine, Cambion Drift — Fass and Vome cycles. No bait needed. Spear: Spari or Ebisu (Infested spears pierce the exocrine; other spears only catch Drift fish while airborne).",
+   "fastest": "Cave pools and exocrine, either cycle, no bait. Cave water is the Drift's engine room — spear Barbisteo while you work the cave hotspot rotation.",
    "steelPath": "",
    "loot": [],
-   "tips": "Common fish. Drift fish give no Standing whole — cut it at Daughter in the Necralisk for Dendrite Blastoma, plus Benign Infested Tumor and Ferment Bladder like every Drift fish, or trade catches to Daughter for Daughter Tokens toward Entrati Standing.",
+   "tips": "Common fish. Drift fish give no Standing whole — cut it at Daughter in the Necralisk for Dendrite Blastoma, plus Benign Infested Tumor and Ferment Bladder like every Drift fish, or trade catches to Daughter for Daughter Tokens toward Entrati Standing. The joint-best bulk source of Dendrite Blastoma, alongside Amniophysi and Vitreospina. Cut everything: Daughter's hourly tasks eat common parts in bundles of up to 24.",
    "image": "Barbisteo",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Cave pools and exocrine, Cambion Drift — Fass and Vome cycles. No bait needed. Spear: Spari or Ebisu (Infested spears pierce the exocrine; other spears only catch Drift fish while airborne).",
-    "why": "As ravenous as the Infestation itself, this fish feeds on the remains of others. It shuns the light, preferring an enclosed cave environment."
+    "method": "Cave pools and exocrine, either cycle, no bait. Cave water is the Drift's engine room — spear Barbisteo while you work the cave hotspot rotation.",
+    "why": "A free common in the same pools as the cave rares. Cave sessions are won on the rares; commons like Barbisteo are the token-task ballast that comes free with them."
    },
    "alternatives": []
   },
@@ -10414,16 +10616,16 @@
     "fish",
     "spinal core section"
    ],
-   "fastest": "Cave pools and exocrine, Cambion Drift — Fass and Vome cycles. No bait needed. Spear: Spari or Ebisu (Infested spears pierce the exocrine; other spears only catch Drift fish while airborne).",
+   "fastest": "Cave pools and exocrine, either cycle, no bait — the second bulk cave common. Spear it on sight during hotspot rotations.",
    "steelPath": "",
    "loot": [],
-   "tips": "Common fish. Drift fish give no Standing whole — cut it at Daughter in the Necralisk for Spinal Core Section, Dendrite Blastoma, plus Benign Infested Tumor and Ferment Bladder like every Drift fish, or trade catches to Daughter for Daughter Tokens toward Entrati Standing.",
+   "tips": "Common fish. Drift fish give no Standing whole — cut it at Daughter in the Necralisk for Spinal Core Section, Dendrite Blastoma, plus Benign Infested Tumor and Ferment Bladder like every Drift fish, or trade catches to Daughter for Daughter Tokens toward Entrati Standing. Cut everything. Drift commons are the feedstock of Daughter's hourly token tasks, and Amniophysi is one of the steadiest suppliers in the caves.",
    "image": "Amniophysi",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Cave pools and exocrine, Cambion Drift — Fass and Vome cycles. No bait needed. Spear: Spari or Ebisu (Infested spears pierce the exocrine; other spears only catch Drift fish while airborne).",
-    "why": "These fish hatch out of translucent pods formed in caverns below the Infested landscape. They hover to feed."
+    "method": "Cave pools and exocrine, either cycle, no bait — the second bulk cave common. Spear it on sight during hotspot rotations.",
+    "why": "Zero-cost and always present in both cycles. Its efficiency is that it asks for nothing: no bait, no hotspot, no window — it simply accumulates while the cave rares are hunted."
    },
    "alternatives": []
   },
@@ -10439,18 +10641,25 @@
     "fish",
     "tubercular gill system"
    ],
-   "fastest": "Cave pools and exocrine, Cambion Drift — Fass and Vome cycles. Fass Residue raises its spawn rate. Spear: Spari or Ebisu (Infested spears pierce the exocrine; other spears only catch Drift fish while airborne).",
+   "fastest": "Cave pools, either cycle: throw free Fass Residue to raise its spawn rate while you rotate cave hotspots. Spari or Ebisu.",
    "steelPath": "",
    "loot": [],
-   "tips": "Uncommon fish. Drift fish give no Standing whole — cut it at Daughter in the Necralisk for Tubercular Gill System, Spinal Core Section, Dendrite Blastoma, plus Benign Infested Tumor and Ferment Bladder like every Drift fish, or trade catches to Daughter for Daughter Tokens toward Entrati Standing.",
+   "tips": "Uncommon fish. Drift fish give no Standing whole — cut it at Daughter in the Necralisk for Tubercular Gill System, Spinal Core Section, Dendrite Blastoma, plus Benign Infested Tumor and Ferment Bladder like every Drift fish, or trade catches to Daughter for Daughter Tokens toward Entrati Standing. If you farm one cave fish for general stock, make it this one: its parts cover the widest spread of Daughter token tasks and Entrati crafting.",
    "image": "Vitreospina",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Cave pools and exocrine, Cambion Drift — Fass and Vome cycles. Fass Residue raises its spawn rate. Spear: Spari or Ebisu (Infested spears pierce the exocrine; other spears only catch Drift fish while airborne).",
-    "why": "Whatever higher functions this fish once had have been consumed, leaving it a mere automaton of metal and flesh. It ekes out a primitive existence in cave systems."
+    "method": "Cave pools, either cycle: throw free Fass Residue to raise its spawn rate while you rotate cave hotspots. Spari or Ebisu.",
+    "why": "Three useful parts on one uncommon fish — Tubercular Gill System, Spinal Core Section and Dendrite Blastoma — for a residue throw that costs nothing. The best parts-per-spear in the caves outside the rares."
    },
-   "alternatives": []
+   "alternatives": [
+    {
+     "rank": 2,
+     "label": "Best at Cave Hotspots",
+     "method": "Duroid / Chondricord hotspot rotation",
+     "note": "Rarer parts (Biotic Filter, double Spinal Core Sections) on the same free-residue economy. Vitreospina is the between-hotspot earner."
+    }
+   ]
   },
   {
    "id": "duroid",
@@ -10464,18 +10673,25 @@
     "fish",
     "tubercular gill system"
    ],
-   "fastest": "Cave pools, at a fishing hotspot, Cambion Drift — Fass and Vome cycles. Vome Residue, thrown into the hotspot. Spear: Spari or Ebisu (Infested spears pierce the exocrine; other spears only catch Drift fish while airborne).",
+   "fastest": "Cave hotspot with Vome Residue thrown in — free bait, gathered where the wyrm Vome fell during Fass. Rotate cave hotspots in either cycle; Duroid does not care which wyrm is up.",
    "steelPath": "",
    "loot": [],
-   "tips": "Rare fish. Drift fish give no Standing whole — cut it at Daughter in the Necralisk for Tubercular Gill System, Biotic Filter, plus Benign Infested Tumor and Ferment Bladder like every Drift fish, or trade catches to Daughter for Daughter Tokens toward Entrati Standing.",
+   "tips": "Rare fish. Drift fish give no Standing whole — cut it at Daughter in the Necralisk for Tubercular Gill System, Biotic Filter, plus Benign Infested Tumor and Ferment Bladder like every Drift fish, or trade catches to Daughter for Daughter Tokens toward Entrati Standing. Keep Vome Residue stocked from every Fass window — Duroid and Chondricord both run on it, and running dry mid-rotation is the only way this farm slows down.",
    "image": "Duroid",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Cave pools, at a fishing hotspot, Cambion Drift — Fass and Vome cycles. Vome Residue, thrown into the hotspot. Spear: Spari or Ebisu (Infested spears pierce the exocrine; other spears only catch Drift fish while airborne).",
-    "why": "A living fossil hearkening back to the Orokin era, this elusive fish hides below the surface of Exocrine pools in the deepest caverns it can find. Unlike Infested fish breeds, it has no ability to hover."
+    "method": "Cave hotspot with Vome Residue thrown in — free bait, gathered where the wyrm Vome fell during Fass. Rotate cave hotspots in either cycle; Duroid does not care which wyrm is up.",
+    "why": "Two Biotic Filters per cut plus Tubercular Gill System, for a bait that costs nothing but a pickup. Per part, this is the cheapest Biotic Filter farm on the Drift."
    },
-   "alternatives": []
+   "alternatives": [
+    {
+     "rank": 2,
+     "label": "Best Surface Biotic Filter",
+     "method": "Aquapulmo during Vome",
+     "note": "Same part, surface water, but it costs a 300-Standing Processed Fass Residue. Duroid's free bait wins whenever cave hotspots are up."
+    }
+   ]
   },
   {
    "id": "chondricord",
@@ -10489,16 +10705,16 @@
     "fish",
     "tubercular gill system"
    ],
-   "fastest": "Cave pools, at a fishing hotspot, Cambion Drift — Fass and Vome cycles. Vome Residue, thrown into the hotspot. Spear: Spari or Ebisu (Infested spears pierce the exocrine; other spears only catch Drift fish while airborne).",
+   "fastest": "Cave hotspot with free Vome Residue — the same rotation as Duroid. The two share hotspots and bait, so one circuit farms both.",
    "steelPath": "",
    "loot": [],
-   "tips": "Uncommon fish. Drift fish give no Standing whole — cut it at Daughter in the Necralisk for Tubercular Gill System, Spinal Core Section, plus Benign Infested Tumor and Ferment Bladder like every Drift fish, or trade catches to Daughter for Daughter Tokens toward Entrati Standing.",
+   "tips": "Uncommon fish. Drift fish give no Standing whole — cut it at Daughter in the Necralisk for Tubercular Gill System, Spinal Core Section, plus Benign Infested Tumor and Ferment Bladder like every Drift fish, or trade catches to Daughter for Daughter Tokens toward Entrati Standing. Spinal Core Section feeds Predasite, Vulpaphyla and Necramech crafting, and counts as an uncommon-class part in Daughter's token tasks — a standing stockpile item.",
    "image": "Chondricord",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Cave pools, at a fishing hotspot, Cambion Drift — Fass and Vome cycles. Vome Residue, thrown into the hotspot. Spear: Spari or Ebisu (Infested spears pierce the exocrine; other spears only catch Drift fish while airborne).",
-    "why": "A triumph of Orokin bio-engineering, these hardy fish have adapted to the Deimos environment and seem oddly resistant to Infestation. They thrive in cave environments."
+    "method": "Cave hotspot with free Vome Residue — the same rotation as Duroid. The two share hotspots and bait, so one circuit farms both.",
+    "why": "Two Spinal Core Sections per cut makes Chondricord the best Spinal Core source on the Drift, at zero bait cost. Any plan that fishes Duroid hotspots gets Chondricord for free alongside."
    },
    "alternatives": []
   },
@@ -10514,18 +10730,25 @@
     "fish",
     "tubercular gill system"
    ],
-   "fastest": "Cave pools, at a fishing hotspot, Cambion Drift — Vome cycle (cave pools can also hold it during Fass). Processed Vome Residue, thrown into the hotspot. Spear: Spari or Ebisu (Infested spears pierce the exocrine; other spears only catch Drift fish while airborne).",
+   "fastest": "Cave hotspot during the Vome cycle: one Processed Vome Residue per hotspot, Ebisu preferred. It only starts spawning at Entrati Rank 4 (Friend) — below that rank, do not spend residue looking for it. Work the cave hotspot circuit for the whole Vome window.",
    "steelPath": "",
    "loot": [],
-   "tips": "Legendary fish. Drift fish give no Standing whole — cut it at Daughter in the Necralisk for Tubercular Gill System, Cranial Foremount, plus Benign Infested Tumor and Ferment Bladder like every Drift fish, or trade catches to Daughter for Daughter Tokens toward Entrati Standing.",
+   "tips": "Legendary fish. Drift fish give no Standing whole — cut it at Daughter in the Necralisk for Tubercular Gill System, Cranial Foremount, plus Benign Infested Tumor and Ferment Bladder like every Drift fish, or trade catches to Daughter for Daughter Tokens toward Entrati Standing. Cranial Foremount comes only from Myxostomata. Rare-class parts like it and Biotic Filter are what Daughter's high-token tasks (4–5 tokens) ask for — bank them for those tasks instead of burning them on 1-token ones.",
    "image": "Myxostomata",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
-    "method": "Cave pools, at a fishing hotspot, Cambion Drift — Vome cycle (cave pools can also hold it during Fass). Processed Vome Residue, thrown into the hotspot. Spear: Spari or Ebisu (Infested spears pierce the exocrine; other spears only catch Drift fish while airborne).",
-    "why": "This exceptionally rare breed of fish is almost extinct, as its gilded Orokin flesh has a special savor for predators. It warily conceals itself in caves. "
+    "method": "Cave hotspot during the Vome cycle: one Processed Vome Residue per hotspot, Ebisu preferred. It only starts spawning at Entrati Rank 4 (Friend) — below that rank, do not spend residue looking for it. Work the cave hotspot circuit for the whole Vome window.",
+    "why": "The single richest cut on the Drift: a Magnificent gives 10 Tubercular Gill System and 2 Cranial Foremount. The 400-Standing residue is steep and still cheap against that yield — this is the Drift's best parts-per-minute target, full stop."
    },
-   "alternatives": []
+   "alternatives": [
+    {
+     "rank": 2,
+     "label": "Best TGS With No Spend",
+     "method": "Duroid and Vitreospina cave rotations",
+     "note": "Solid Tubercular Gill System on free residue. Myxostomata is the premium source, and the only Cranial Foremount source."
+    }
+   ]
   },
   {
    "id": "lanzo-fishing-spear",
@@ -10540,7 +10763,7 @@
    "fastest": "Blueprint sold by Fisher Hai-Luk in Cetus — 500 Ostron Standing, Neutral rank. Craft it in the Foundry and equip it from the Gear wheel.",
    "steelPath": "",
    "loot": [],
-   "tips": "Fishing spear. One spear in the Gear wheel is enough — every owned spear, bait and dye is selectable from the fishing menu at the water.",
+   "tips": "Fishing spear. One spear in the Gear wheel is enough — every owned spear, bait and dye is selectable from the fishing menu at the water. Buy order: Lanzo + Peram is the pair that covers every money fish on the Plains (Lanzo takes Murkray, Cuthol, Sharrac, Karkina, Goopolla, Charc Eel and Yogwun). The Tulok is a one-fish spear — buy it last.",
    "image": "Lanzo Fishing Spear",
    "best": {
     "rank": 1,
@@ -10563,7 +10786,7 @@
    "fastest": "Blueprint sold by Fisher Hai-Luk in Cetus — 500 Ostron Standing, Neutral rank. Craft it in the Foundry and equip it from the Gear wheel.",
    "steelPath": "",
    "loot": [],
-   "tips": "Fishing spear. One spear in the Gear wheel is enough — every owned spear, bait and dye is selectable from the fishing menu at the water.",
+   "tips": "Fishing spear. One spear in the Gear wheel is enough — every owned spear, bait and dye is selectable from the fishing menu at the water. The last Cetus spear to buy: it exists for the Tralok. If you already own the Spari from the Necralisk, it does the Tulok's exact job on the Plains and this purchase can wait.",
    "image": "Tulok Fishing Spear",
    "best": {
     "rank": 1,
@@ -10586,7 +10809,7 @@
    "fastest": "Blueprint sold by Fisher Hai-Luk in Cetus — 500 Ostron Standing, Neutral rank. Craft it in the Foundry and equip it from the Gear wheel.",
    "steelPath": "",
    "loot": [],
-   "tips": "Fishing spear. One spear in the Gear wheel is enough — every owned spear, bait and dye is selectable from the fishing menu at the water.",
+   "tips": "Fishing spear. One spear in the Gear wheel is enough — every owned spear, bait and dye is selectable from the fishing menu at the water. The money spear: Glappid and Norg — the two biggest Standing fish on the Plains — both need it, along with Mawfish, Mortus Lungfish and Khut-Khut. If you buy two Cetus spears, Lanzo + Peram is the pair.",
    "image": "Peram Fishing Spear",
    "best": {
     "rank": 1,
@@ -10609,7 +10832,7 @@
    "fastest": "Sold by The Business in Fortuna — 500 Solaris United Standing, Neutral rank. Equip it from the Gear wheel.",
    "steelPath": "",
    "loot": [],
-   "tips": "Fishing spear. One spear in the Gear wheel is enough — every owned spear, bait and dye is selectable from the fishing menu at the water.",
+   "tips": "Fishing spear. One spear in the Gear wheel is enough — every owned spear, bait and dye is selectable from the fishing menu at the water. All you need to start Vallis fishing properly. Never use a Cetus spear on servofish instead: the damage cuts Standing and parts on every single catch, which quietly taxes the whole farm.",
    "image": "Shockprod Fishing Spear",
    "best": {
     "rank": 1,
@@ -10632,7 +10855,7 @@
    "fastest": "Sold by The Business in Fortuna — 5,000 Solaris United Standing, Doer rank, and requires the Shockprod first.",
    "steelPath": "",
    "loot": [],
-   "tips": "Fishing spear. One spear in the Gear wheel is enough — every owned spear, bait and dye is selectable from the fishing menu at the water.",
+   "tips": "Fishing spear. One spear in the Gear wheel is enough — every owned spear, bait and dye is selectable from the fishing menu at the water. Worth its 5,000 once you run cave hotspots seriously: the wider catch zone on the shock gauge means fewer failed catches, and its pulse keeps neighboring servofish from scattering between throws. A convenience upgrade, not an entry requirement — the Shockprod catches everything the Stunna does.",
    "image": "Stunna Fishing Spear",
    "best": {
     "rank": 1,
@@ -10655,7 +10878,7 @@
    "fastest": "Blueprint sold by Daughter in the Necralisk — 500 Entrati Standing, Neutral rank. Craft it in the Foundry and equip it from the Gear wheel.",
    "steelPath": "",
    "loot": [],
-   "tips": "Fishing spear. One spear in the Gear wheel is enough — every owned spear, bait and dye is selectable from the fishing menu at the water.",
+   "tips": "Fishing spear. One spear in the Gear wheel is enough — every owned spear, bait and dye is selectable from the fishing menu at the water. The Drift starter, and the only 500-Standing purchase that matters there: piercing the exocrine is what turns Drift fishing from sniping airborne fish into a real farm. It doubles as a Tulok on the Plains.",
    "image": "Spari Spear",
    "best": {
     "rank": 1,
@@ -10678,7 +10901,7 @@
    "fastest": "Blueprint sold by Daughter in the Necralisk — 5,000 Entrati Standing, Family rank. Craft it in the Foundry and equip it from the Gear wheel.",
    "steelPath": "",
    "loot": [],
-   "tips": "Fishing spear. One spear in the Gear wheel is enough — every owned spear, bait and dye is selectable from the fishing menu at the water.",
+   "tips": "Fishing spear. One spear in the Gear wheel is enough — every owned spear, bait and dye is selectable from the fishing menu at the water. The Drift efficiency upgrade: missed throws do not scare Drift fish, which is worth real catches per hour in caves where fish cluster. It also serves as your Lanzo on the Plains. Buy it after the Spari, before trophy hunting.",
    "image": "Ebisu Spear",
    "best": {
     "rank": 1,
@@ -10699,15 +10922,22 @@
    "fastest": "Sold by Fisher Hai-Luk (Cetus) — 50 Ostron Standing, Neutral rank.",
    "steelPath": "",
    "loot": [],
-   "tips": "Attracts the common Plains fish: Mawfish, Charc Eel, Khut-Khut, Yogwun, Mortus Lungfish, Goopolla and Tralok. Throw it into the water where you fish; one throw works for up to three minutes.",
+   "tips": "Attracts the common Plains fish: Mawfish, Charc Eel, Khut-Khut, Yogwun, Mortus Lungfish, Goopolla and Tralok. Throw it into the water where you fish; one throw works for up to three minutes. Its one real job is concentration: bulk-farming Fish Meat and common parts, where it also pulls Goopolla, Charc Eel and Mortus Lungfish at any hour. One throw works for up to three minutes.",
    "image": "Peppered Bait",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Sold by Fisher Hai-Luk (Cetus) — 50 Ostron Standing, Neutral rank.",
-    "why": "Attracts the common Plains fish: Mawfish, Charc Eel, Khut-Khut, Yogwun, Mortus Lungfish, Goopolla and Tralok. Throw it into the water where you fish; one throw works for up to three minutes."
+    "why": "Economy verdict: skip it for Standing. The commons it attracts spawn freely with no bait at all, and a 50-Standing throw aimed at 25–50 Standing fish never pays for itself."
    },
-   "alternatives": []
+   "alternatives": [
+    {
+     "rank": 2,
+     "label": "Best Alternative",
+     "method": "No bait at all",
+     "note": "Every Peppered target spawns unbaited. The free version of this farm is a shoreline and a spear."
+    }
+   ]
   },
   {
    "id": "twilight-bait",
@@ -10720,13 +10950,13 @@
    "fastest": "Sold by Fisher Hai-Luk (Cetus) — 100 Ostron Standing, Offworlder rank.",
    "steelPath": "",
    "loot": [],
-   "tips": "Attracts the ocean fish Sharrac and Karkina on the Plains of Eidolon, day and night. Throw it into the water where you fish.",
+   "tips": "Attracts the ocean fish Sharrac and Karkina on the Plains of Eidolon, day and night. Throw it into the water where you fish. Throw it in open ocean water; Twilight fish do not need a hotspot. Fish both species off the single throw — buying a second throw for the second species is the classic waste.",
    "image": "Twilight Bait",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Sold by Fisher Hai-Luk (Cetus) — 100 Ostron Standing, Offworlder rank.",
-    "why": "Attracts the ocean fish Sharrac and Karkina on the Plains of Eidolon, day and night. Throw it into the water where you fish."
+    "why": "Economy verdict: worth it for parts, never for Standing. One 100-Standing throw windows Sharrac and Karkina together (100/125/200 each) for up to three minutes — but a Murkray pays five times more per fish if Standing is the goal."
    },
    "alternatives": []
   },
@@ -10741,13 +10971,13 @@
    "fastest": "Sold by Fisher Hai-Luk (Cetus) — 200 Ostron Standing, Visitor rank.",
    "steelPath": "",
    "loot": [],
-   "tips": "Calls the rare Murkray to ocean hotspots on the Plains of Eidolon, day and night. Throw it into a hotspot.",
+   "tips": "Calls the rare Murkray to ocean hotspots on the Plains of Eidolon, day and night. Throw it into a hotspot. Buy in stacks of ten so a coast run never breaks to shop. One bait per hotspot — a second throw in the same hotspot does not stack.",
    "image": "Murkray Bait",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Sold by Fisher Hai-Luk (Cetus) — 200 Ostron Standing, Visitor rank.",
-    "why": "Calls the rare Murkray to ocean hotspots on the Plains of Eidolon, day and night. Throw it into a hotspot."
+    "why": "Economy verdict: the best bait buy on the Plains. It is the only rare-fish bait that works day and night, and one Small Murkray (500) refunds the 200 cost two and a half times over."
    },
    "alternatives": []
   },
@@ -10762,13 +10992,13 @@
    "fastest": "Sold by Fisher Hai-Luk (Cetus) — 300 Ostron Standing, Trusted rank.",
    "steelPath": "",
    "loot": [],
-   "tips": "Calls the rare Norg to lake hotspots in Gara Toht Lake at night. Throw it into a hotspot.",
+   "tips": "Calls the rare Norg to lake hotspots in Gara Toht Lake at night. Throw it into a hotspot. For Standing, Murkray Bait at 200 pays the same per fish with no clock. Norg Bait earns its shelf space only when Brains are on the shopping list.",
    "image": "Norg Bait",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Sold by Fisher Hai-Luk (Cetus) — 300 Ostron Standing, Trusted rank.",
-    "why": "Calls the rare Norg to lake hotspots in Gara Toht Lake at night. Throw it into a hotspot."
+    "why": "Economy verdict: it pays inside a live lake hotspot at night (500/625/1,000 a fish), but it is the weakest Standing buy of the rare baits — night-locked and lake-locked at 300. Buy it for Norg Brains, not for Standing."
    },
    "alternatives": []
   },
@@ -10783,13 +11013,13 @@
    "fastest": "Sold by Fisher Hai-Luk (Cetus) — 400 Ostron Standing, Surah rank.",
    "steelPath": "",
    "loot": [],
-   "tips": "Calls the rare Cuthol to pond hotspots on the Plains of Eidolon at night. Throw it into a hotspot.",
+   "tips": "Calls the rare Cuthol to pond hotspots on the Plains of Eidolon at night. Throw it into a hotspot. One bait per hotspot; re-bait the same hotspot while it lives rather than throwing into a fresh pond each time.",
    "image": "Cuthol Bait",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Sold by Fisher Hai-Luk (Cetus) — 400 Ostron Standing, Surah rank.",
-    "why": "Calls the rare Cuthol to pond hotspots on the Plains of Eidolon at night. Throw it into a hotspot."
+    "why": "Economy verdict: pays at pond hotspots at night, and a single Small Cuthol (500) refunds the 400. Buy it for Cuthol Tendrils — as a Standing purchase it is Murkray Bait at twice the price with a night lock added."
    },
    "alternatives": []
   },
@@ -10804,13 +11034,13 @@
    "fastest": "Sold by Fisher Hai-Luk (Cetus) — 500 Ostron Standing, Kin rank.",
    "steelPath": "",
    "loot": [],
-   "tips": "Calls the legendary Glappid to ocean hotspots on the Plains of Eidolon at night. Throw it into a hotspot.",
+   "tips": "Calls the legendary Glappid to ocean hotspots on the Plains of Eidolon at night. Throw it into a hotspot. Buy before nightfall so none of the 50-minute night is spent shopping. Never mix a second bait type into a Glappid hotspot: mixed baits dilute the target's spawn chance.",
    "image": "Glappid Bait",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Sold by Fisher Hai-Luk (Cetus) — 500 Ostron Standing, Kin rank.",
-    "why": "Calls the legendary Glappid to ocean hotspots on the Plains of Eidolon at night. Throw it into a hotspot."
+    "why": "Economy verdict: the best Standing trade in Cetus. 500 buys windows on 1,200/1,500/2,000 fish — one Small Glappid refunds it 2.4 times over, and one good night covers days of daily cap."
    },
    "alternatives": []
   },
@@ -10825,13 +11055,13 @@
    "fastest": "Sold by Fisher Hai-Luk (Cetus) — 100 Ostron Standing, Neutral rank.",
    "steelPath": "",
    "loot": [],
-   "tips": "Throw it into the water to make every fish in the area glow, so they are easy to spot, above all at night. Sold by Fisher Hai-Luk in Cetus.",
+   "tips": "Throw it into the water to make every fish in the area glow, so they are easy to spot, above all at night. Sold by Fisher Hai-Luk in Cetus. The free alternative is the Oxylus sentinel with Scan Aquatic Lifeforms, which highlights fish permanently and marks hotspots on the minimap. Bring one or the other on every night session.",
    "image": "Luminous Dye",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Sold by Fisher Hai-Luk (Cetus) — 100 Ostron Standing, Neutral rank.",
-    "why": "Throw it into the water to make every fish in the area glow, so they are easy to spot, above all at night. Sold by Fisher Hai-Luk in Cetus."
+    "why": "Economy verdict: worth it at night and in murky ponds — one dye costs the same as one Mortus Lungfish (100) and makes every fish in the area unmissable, above all the barely-glowing Glappid."
    },
    "alternatives": []
   },
@@ -10845,13 +11075,13 @@
    "fastest": "Sold by Fisher Hai-Luk (Cetus) — 100 Ostron Standing, Trusted rank.",
    "steelPath": "",
    "loot": [],
-   "tips": "Throw it into the water to calm nearby fish so they do not scatter when a spear misses. Sold by Fisher Hai-Luk in Cetus.",
+   "tips": "Throw it into the water to calm nearby fish so they do not scatter when a spear misses. Sold by Fisher Hai-Luk in Cetus. Skip Pharoma until every spear and rare bait is owned. If a school keeps scattering, the usual cause is wading or standing in the water, which Pharoma does not fix.",
    "image": "Pharoma",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Sold by Fisher Hai-Luk (Cetus) — 100 Ostron Standing, Trusted rank.",
-    "why": "Throw it into the water to calm nearby fish so they do not scatter when a spear misses. Sold by Fisher Hai-Luk in Cetus."
+    "why": "Economy verdict: the weakest buy in the fishing shop. Calmed fish only help if your misses keep scattering a school you are actively farming — most players never need it."
    },
    "alternatives": []
   },
@@ -10867,15 +11097,22 @@
    "fastest": "Sold by The Business (Fortuna) — 50 Solaris United Standing, Neutral rank.",
    "steelPath": "",
    "loot": [],
-   "tips": "Raises spawn rates for the common servofish Sapcaddy, Tink, Brickie, Echowinder and Scrubber in the Orb Vallis. Servofish spawn without bait; bait concentrates the species you want at a hotspot.",
+   "tips": "Raises spawn rates for the common servofish Sapcaddy, Tink, Brickie, Echowinder and Scrubber in the Orb Vallis. Servofish spawn without bait; bait concentrates the species you want at a hotspot. Its one job: concentrating a specific common part — Scrubber Exa Brains for the Oxylus, for example — at a hotspot. For everything else, fish the same water unbaited.",
    "image": "Broad-Spectrum Bait",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Sold by The Business (Fortuna) — 50 Solaris United Standing, Neutral rank.",
-    "why": "Raises spawn rates for the common servofish Sapcaddy, Tink, Brickie, Echowinder and Scrubber in the Orb Vallis. Servofish spawn without bait; bait concentrates the species you want at a hotspot."
+    "why": "Economy verdict: never pays for Standing. It targets commons worth 35/45/70, and costs 50 a throw. Servofish spawn without bait; this only concentrates them."
    },
-   "alternatives": []
+   "alternatives": [
+    {
+     "rank": 2,
+     "label": "Best Alternative",
+     "method": "No bait at all",
+     "note": "Every Broad-Spectrum target spawns freely. The free version loses nothing but concentration."
+    }
+   ]
   },
   {
    "id": "narrow-spectrum-bait",
@@ -10889,13 +11126,13 @@
    "fastest": "Sold by The Business (Fortuna) — 100 Solaris United Standing, Outworlder rank.",
    "steelPath": "",
    "loot": [],
-   "tips": "Raises spawn rates for Eye-Eye in warm weather and Recaster at cold pond hotspots in the Orb Vallis.",
+   "tips": "Raises spawn rates for Eye-Eye in warm weather and Recaster at cold pond hotspots in the Orb Vallis. One bait covers both halves of the weather cycle: Eye-Eye in warm ponds, Recaster at cold pond hotspots. That two-for-one is the only way it earns its shelf space.",
    "image": "Narrow-Spectrum Bait",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Sold by The Business (Fortuna) — 100 Solaris United Standing, Outworlder rank.",
-    "why": "Raises spawn rates for Eye-Eye in warm weather and Recaster at cold pond hotspots in the Orb Vallis."
+    "why": "Economy verdict: marginal. Eye-Eye and Recaster pay 45/60/100 against a 100 cost — buy it for parts (Rotoblades, Neural Relays), never for Standing."
    },
    "alternatives": []
   },
@@ -10910,13 +11147,13 @@
    "fastest": "Sold by The Business (Fortuna) — 100 Solaris United Standing, Outworlder rank.",
    "steelPath": "",
    "loot": [],
-   "tips": "Raises the Kriller spawn rate in the Coolant Reservoir lake during warm weather.",
+   "tips": "Raises the Kriller spawn rate in the Coolant Reservoir lake during warm weather. Kriller spawn in the lake's warm mix without bait; the bait only concentrates them. If the warm window is short, Longwinder is the better spend of it.",
    "image": "Kriller Bait",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Sold by The Business (Fortuna) — 100 Solaris United Standing, Outworlder rank.",
-    "why": "Raises the Kriller spawn rate in the Coolant Reservoir lake during warm weather."
+    "why": "Economy verdict: a parts-only buy. At 100 against fish worth 45/60/100 it breaks even at best, and only inside the 6:40 warm window. Buy it for Kriller Thermal Lasers or not at all."
    },
    "alternatives": []
   },
@@ -10931,13 +11168,13 @@
    "fastest": "Sold by The Business (Fortuna) — 200 Solaris United Standing, Rapscallion rank.",
    "steelPath": "",
    "loot": [],
-   "tips": "Raises the Mirewinder spawn rate in Orb Vallis cave pools, in any weather.",
+   "tips": "Raises the Mirewinder spawn rate in Orb Vallis cave pools, in any weather. Mirewinder's real yield is Scrap (4/5/6 per dismantle, the cave's best among non-rares). The bait is a shortcut to Biodes, nothing more.",
    "image": "Mirewinder Bait",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Sold by The Business (Fortuna) — 200 Solaris United Standing, Rapscallion rank.",
-    "why": "Raises the Mirewinder spawn rate in Orb Vallis cave pools, in any weather."
+    "why": "Economy verdict: does not pay for Standing — 200 against fish worth 45/60/100. It pays only in kind, when Parallel Biodes are the target, and Mirewinder is already common in caves unbaited, so try free first."
    },
    "alternatives": []
   },
@@ -10952,13 +11189,13 @@
    "fastest": "Sold by The Business (Fortuna) — 200 Solaris United Standing, Rapscallion rank.",
    "steelPath": "",
    "loot": [],
-   "tips": "Raises the rare Longwinder spawn rate at hotspots in the Coolant Reservoir lake during warm weather.",
+   "tips": "Raises the rare Longwinder spawn rate at hotspots in the Coolant Reservoir lake during warm weather. Buy ahead and pre-position. A Longwinder Bait thrown two minutes into warm weather has already lost a third of its farm.",
    "image": "Longwinder Bait",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Sold by The Business (Fortuna) — 200 Solaris United Standing, Rapscallion rank.",
-    "why": "Raises the rare Longwinder spawn rate at hotspots in the Coolant Reservoir lake during warm weather."
+    "why": "Economy verdict: pays — 200/300/500 fish at lake hotspots, one Basic breaks even. The true cost is the warm window (6:40 per cycle): the bait only earns if you are standing at the lake when warm starts."
    },
    "alternatives": []
   },
@@ -10973,13 +11210,13 @@
    "fastest": "Sold by The Business (Fortuna) — 300 Solaris United Standing, Doer rank.",
    "steelPath": "",
    "loot": [],
-   "tips": "Raises the rare Tromyzon spawn rate at pond hotspots during cold weather.",
+   "tips": "Raises the rare Tromyzon spawn rate at pond hotspots during cold weather. One bait per hotspot, then move on: hotspot-hopping beats re-baiting a pool whose fish have been caught out.",
    "image": "Tromyzon Bait",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Sold by The Business (Fortuna) — 300 Solaris United Standing, Doer rank.",
-    "why": "Raises the rare Tromyzon spawn rate at pond hotspots during cold weather."
+    "why": "Economy verdict: pays at cold pond hotspots (200/300/500 against 300), and the 20-minute cold phase makes it the easiest rare bait in the Vallis to cash in — no sprint, no clock pressure."
    },
    "alternatives": []
   },
@@ -10994,13 +11231,13 @@
    "fastest": "Sold by The Business (Fortuna) — 300 Solaris United Standing, Doer rank.",
    "steelPath": "",
    "loot": [],
-   "tips": "Raises the rare Charamote spawn rate at cave hotspots in the Orb Vallis, in any weather.",
+   "tips": "Raises the rare Charamote spawn rate at cave hotspots in the Orb Vallis, in any weather. Run it in the same cave circuit as Synathid Bait: the pools are shared, so the rotation costs no extra travel.",
    "image": "Charamote Bait",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Sold by The Business (Fortuna) — 300 Solaris United Standing, Doer rank.",
-    "why": "Raises the rare Charamote spawn rate at cave hotspots in the Orb Vallis, in any weather."
+    "why": "Economy verdict: pays — 200/300/500 fish in caves at any weather, against 300. No clock and no travel make it the core of the Vallis cave rotation."
    },
    "alternatives": []
   },
@@ -11015,13 +11252,13 @@
    "fastest": "Sold by The Business (Fortuna) — 400 Solaris United Standing, Cove rank.",
    "steelPath": "",
    "loot": [],
-   "tips": "Raises the legendary Synathid spawn rate at cave hotspots in the Orb Vallis, in any weather.",
+   "tips": "Raises the legendary Synathid spawn rate at cave hotspots in the Orb Vallis, in any weather. Requires Cove rank, which is the only gate. Below Cove, Charamote Bait runs the identical rotation at lower rates.",
    "image": "Synathid Bait",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Sold by The Business (Fortuna) — 400 Solaris United Standing, Cove rank.",
-    "why": "Raises the legendary Synathid spawn rate at cave hotspots in the Orb Vallis, in any weather."
+    "why": "Economy verdict: the best bait buy in the Vallis. 600/800/1,000 fish in any-weather caves against 400 — one Basic refunds it with 200 to spare."
    },
    "alternatives": []
   },
@@ -11036,13 +11273,13 @@
    "fastest": "Collected free from the ground on the Cambion Drift, where the wyrm Fass fell — it appears while Vome is active.",
    "steelPath": "",
    "loot": [],
-   "tips": "Thrown into Drift water like a bait. Attracts Ostimyr at surface hotspots during Fass, and raises spawn rates for Glutinox and Vitreospina.",
+   "tips": "Thrown into Drift water like a bait. Attracts Ostimyr at surface hotspots during Fass, and raises spawn rates for Glutinox and Vitreospina. Stockpile it during every Vome window (that is when it appears). Running out mid-Fass is the only way the free Drift farms slow down.",
    "image": "Fass Residue",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Collected free from the ground on the Cambion Drift, where the wyrm Fass fell — it appears while Vome is active.",
-    "why": "Thrown into Drift water like a bait. Attracts Ostimyr at surface hotspots during Fass, and raises spawn rates for Glutinox and Vitreospina."
+    "why": "Economy verdict: free — always throw it. It gates Ostimyr at surface hotspots and thickens Glutinox and Vitreospina, and it costs nothing but picking it up where the wyrm Fass fell."
    },
    "alternatives": []
   },
@@ -11057,13 +11294,13 @@
    "fastest": "Collected free from the ground on the Cambion Drift, where the wyrm Vome fell — it appears while Fass is active.",
    "steelPath": "",
    "loot": [],
-   "tips": "Thrown into Drift water like a bait. Attracts Duroid and Chondricord at cave hotspots in either cycle.",
+   "tips": "Thrown into Drift water like a bait. Attracts Duroid and Chondricord at cave hotspots in either cycle. Gather it during the Fass cycle, where Vome fell. Keep a pocketful: two of the caves' best part sources run on nothing else.",
    "image": "Vome Residue",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Collected free from the ground on the Cambion Drift, where the wyrm Vome fell — it appears while Fass is active.",
-    "why": "Thrown into Drift water like a bait. Attracts Duroid and Chondricord at cave hotspots in either cycle."
+    "why": "Economy verdict: free — always throw it at cave hotspots. It is the entire Duroid and Chondricord farm at zero cost."
    },
    "alternatives": []
   },
@@ -11078,13 +11315,13 @@
    "fastest": "Sold by Daughter in the Necralisk — 300 Entrati Standing, Associate rank.",
    "steelPath": "",
    "loot": [],
-   "tips": "Refined bait for the Drift's rare surface fish: Aquapulmo during Vome and Flagellocanth in either cycle. Throw it into a surface hotspot.",
+   "tips": "Refined bait for the Drift's rare surface fish: Aquapulmo during Vome and Flagellocanth in either cycle. Throw it into a surface hotspot. Check for the hotspot sheen before you throw. No hotspot, no rare fish, no exceptions on the surface.",
    "image": "Processed Fass Residue",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Sold by Daughter in the Necralisk — 300 Entrati Standing, Associate rank.",
-    "why": "Refined bait for the Drift's rare surface fish: Aquapulmo during Vome and Flagellocanth in either cycle. Throw it into a surface hotspot."
+    "why": "Economy verdict: pays only at surface hotspots — Aquapulmo (Biotic Filter) during Vome and Flagellocanth (Ocular Stem-Root) in either cycle. Thrown anywhere else, it is 300 Standing in the water."
    },
    "alternatives": []
   },
@@ -11099,13 +11336,13 @@
    "fastest": "Sold by Daughter in the Necralisk — 400 Entrati Standing, Friend rank.",
    "steelPath": "",
    "loot": [],
-   "tips": "Refined bait for the legendary Myxostomata. Throw it into a cave hotspot during the Vome cycle (cave pools can also hold it during Fass).",
+   "tips": "Refined bait for the legendary Myxostomata. Throw it into a cave hotspot during the Vome cycle (cave pools can also hold it during Fass). One residue per cave hotspot, Vome cycle. Cave pools can hold Myxostomata during Fass too, but Vome is the reliable window.",
    "image": "Processed Vome Residue",
    "best": {
     "rank": 1,
     "label": "#1 Most Efficient",
     "method": "Sold by Daughter in the Necralisk — 400 Entrati Standing, Friend rank.",
-    "why": "Refined bait for the legendary Myxostomata. Throw it into a cave hotspot during the Vome cycle (cave pools can also hold it during Fass)."
+    "why": "Economy verdict: pays only on Myxostomata — and it pays hugely: one Magnificent cut (10 Tubercular Gill System, 2 Cranial Foremount) dwarfs the 400 cost. Do not buy it below Entrati Rank 4 (Friend); Myxostomata will not spawn before that."
    },
    "alternatives": []
   }
