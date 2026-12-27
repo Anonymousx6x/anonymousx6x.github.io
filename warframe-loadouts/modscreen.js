@@ -71,7 +71,6 @@
   function setItem(kind, name, keepMods) {
     const item = S.items[kind + ":" + name];
     if (!item) return false;
-    if (kind === "warframe" && name !== DEMO_ITEM) demoActive = false;
     S.notOwned = {}; S.altPick = {}; S.preVariant = null; S.sheet = null;
     const old = S.cfg;
     S.item = item; S.innate = innateOf(item); S.cfg = newCfg(item); S.loadedBuild = null;
@@ -97,32 +96,30 @@
   }
   function isExalted() { return S.item && S.item.c === "Exalted Weapon"; }
 
-  /* ---------- Atlas Prime demo (gated) ----------
-     The plain-language flow and the in-place not-owned replacement are a
-     demo the owner judges on Atlas Prime only. Everything demo-only is
-     behind demoOn(); every other frame, weapon and flow renders and
-     behaves exactly as before. The demo deep link is #editor/atlas-prime,
-     which loads Atlas Prime's recommended build. */
-  const DEMO_ITEM = "Atlas Prime";
-  const DEMO_BUILD = "roster-atlas-prime-god";
+  /* ---------- The tap-a-mod sheet is the editor's interaction ----------
+     The sheet flow (tap a filled slot and one focused sheet opens with
+     the mod's cost, a rank stepper, a remove button, and the "I do not
+     have this mod" swaps in the same sheet) shipped first as an Atlas
+     Prime demo and is now the standard behavior for every item the
+     editor supports. The deep link #editor/atlas-prime still loads
+     Atlas Prime's recommended build, which now simply lands in the
+     standard editor. */
+  const DEEP_LINK_BUILD = "roster-atlas-prime-god";
   // The app router canonicalizes #editor/atlas-prime down to #editor as
   // it opens the tab, so the deep-link segment is read from the raw hash
   // index.html captured before any app script ran (window.__bootHash).
   const bootParts = (window.__bootHash || location.hash || "").replace(/^#/, "").split("?")[0].split("/").filter(Boolean);
-  let demoActive = false;
-  function demoOn() { return demoActive && !!S.cfg; }
-  let demoBooted = false;
-  function maybeDemoBoot() {
-    if (demoBooted || !S.builds || !S.game) return;
+  let deepLinkBooted = false;
+  function maybeDeepLinkBoot() {
+    if (deepLinkBooted || !S.builds || !S.game) return;
     const now = (location.hash || "").replace(/^#/, "").split("?")[0].split("/").filter(Boolean);
     const parts = (now[0] === "editor" && now[1] === "atlas-prime") ? now : bootParts;
     if (parts[0] !== "editor" || parts[1] !== "atlas-prime") return;
     let done = false;
     try {
-      demoActive = true;
-      const frame = (S.builds.quickBuilds || []).find((b) => b.id === DEMO_BUILD);
+      const frame = (S.builds.quickBuilds || []).find((b) => b.id === DEEP_LINK_BUILD);
       // The app's runtime build list carries this build's kind as "frame"
-      // while the editor's item index keys it "warframe"; align the demo
+      // while the editor's item index keys it "warframe"; align the
       // build object so the editor can load it at all.
       if (frame && frame.kind === "frame") frame.kind = "warframe";
       const UI = window.WFUI;
@@ -131,16 +128,15 @@
         const kit = UI.assembleLoadout(frame, S.builds.quickBuilds, ctx);
         if (kit && kit.frame) done = loadLoadout(kit);
       }
-      if (!done) done = loadBuild(DEMO_BUILD);
+      if (!done) done = loadBuild(DEEP_LINK_BUILD);
     } catch (e) { done = false; }
-    if (done) { demoBooted = true; renderModScreen(); }
-    else demoActive = false; // data not in yet; a later render retries
+    if (done) { deepLinkBooted = true; renderModScreen(); }
+    // else: data not in yet; a later render retries
   }
 
   function loadBuild(id) {
     const b = (S.builds.quickBuilds || []).find((x) => x.id === id);
     if (!b) return false;
-    if (b.kind === "warframe") demoActive = (b.id === DEMO_BUILD);
     S.notOwned = {}; S.altPick = {}; S.preVariant = null; S.sheet = null;
     // A build whose item the arsenal data does not carry (companion
     // bodies and claws, or an item missing from the data) cannot be
@@ -288,7 +284,6 @@
     }
     S.quietSave = false;
     if (!firstKind) { save(); return false; }
-    demoActive = !!(kit.frame && kit.frame.id === DEMO_BUILD);
     activateSlot(firstKind);
     renderModScreen();
     return true;
@@ -372,7 +367,7 @@
       inner = `<span class="mc-top"><span class="mc-drain ${part.rel}">${num}</span>${glyph(m.p)}</span>
         <span class="mc-name">${esc(m.n)}</span>${pips}${S.notOwned[key] ? `<span class="notown-badge">Not owned</span>` : ""}`;
     } else {
-      inner = `<span class="mc-empty">${key === "exilus" ? (demoOn() ? "Exilus: tap to add" : "[ Exilus ]") : key === "top" ? (kind === "warframe" ? (demoOn() ? "Aura: tap to add" : "Aura") : (demoOn() ? "Stance: tap to add" : "Stance")) : (demoOn() ? "Tap to add a mod" : "+")}</span>`;
+      inner = `<span class="mc-empty">${key === "exilus" ? "Exilus: tap to add" : key === "top" ? (kind === "warframe" ? "Aura: tap to add" : "Stance: tap to add") : "Tap to add a mod"}</span>`;
     }
     return `<button type="button" class="${cls}" data-slot="${key}" aria-pressed="${sel}" aria-label="${esc(label)}${m ? ": " + esc(m.n) : ": empty"}${slotPol ? ", " + esc(polName(slotPol)) + " slot" : ""}">
       <span class="slot-pol">${glyph(slotPol)}${formad ? `<span class="forma-dot" title="Forma applied here">F</span>` : ""}</span>
@@ -383,7 +378,7 @@
   function arcaneCard(i) {
     const a = S.cfg.arcanes[i]; const key = "a" + i; const sel = S.selected === key;
     return `<button type="button" class="aslot ${a ? "filled" : "empty"} ${sel ? "selected" : ""}" data-slot="${key}" aria-pressed="${sel}" aria-label="Arcane ${i + 1}: ${esc(a || "empty")}">
-      <span class="a-gem" aria-hidden="true">\u25C6</span><span class="a-name">${esc(a || (demoOn() ? "Arcane: tap to add" : "Arcane"))}</span></button>`;
+      <span class="a-gem" aria-hidden="true">\u25C6</span><span class="a-name">${esc(a || "Arcane: tap to add")}</span></button>`;
   }
   function shardCard(i) {
     const sh = (S.cfg.shards || [])[i] || { color: "", tau: false, bonus: "" };
@@ -425,7 +420,7 @@
         <div class="cap-head"><span class="cap-label">Capacity</span><span class="cap-num" aria-live="polite">${ev.used} <small>/ ${ev.capacity} (${ev.capacity - ev.used} left)</small></span></div>
         <div class="cap-bar" role="meter" aria-valuemin="0" aria-valuemax="${ev.capacity}" aria-valuenow="${ev.used}" aria-label="Capacity used"><span style="width:${pct}%"></span></div>
         <div class="cap-sub muted">${ev.used} used. Base ${ev.base}${S.cfg.reactor ? ` (${sup} doubles it)` : ""}${ev.bonus ? `, ${k === "warframe" ? "aura" : "stance"} adds +${ev.bonus}` : ""}${isOver() ? `. This weapon gains 2 ranks per Forma, up to ${maxRankOf()} at 5 Forma, so ${used.total} Forma reaches rank ${E.rankForForma(used.total, maxRankOf())}` : ""}.</div>
-        ${demoOn() ? `<p class="cap-gloss">Capacity is the room you have for mods. Every mod takes up some of it. Forma changes a slot's symbol, and a mod with the same symbol costs half, so Forma is how you make room when the bar goes over.</p>` : ""}
+        <p class="cap-gloss">Capacity is the room you have for mods. Every mod takes up some of it. Forma changes a slot's symbol, and a mod with the same symbol costs half, so Forma is how you make room when the bar goes over.</p>
       </div>
       <div class="forma-box">
         <div class="forma-big"><span class="fb-num">${usedTxt}</span><span class="fb-label">Forma on this setup</span></div>
@@ -435,7 +430,7 @@
       ${advice}`;
   }
 
-  /* ---------- Atlas Prime demo: plain-language picker furniture ---------- */
+  /* ---------- Plain-language picker furniture ---------- */
   function purposeHtml(key) {
     let t = "";
     if (key === "top") t = S.cfg.kind === "warframe" ? "Aura slot. One Aura helps your whole squad, and it adds capacity instead of using it." : "Stance slot. A Stance adds capacity and sets how this weapon swings.";
@@ -454,7 +449,7 @@
     if (!list.length) return `<ul class="modpick"><li class="muted">No mods match.</li></ul>`;
     const e = entry(key);
     const slotPol = e ? e.pol : "";
-    if (demoOn() && slotPol) {
+    if (slotPol) {
       const match = [], rest = [];
       list.forEach((m) => (E.relation(m.p, slotPol) === "match" ? match : rest).push(m));
       if (match.length && rest.length) {
@@ -494,7 +489,7 @@
         const want = k === "warframe" ? ["Warframe"] : k === "primary" ? ["Primary", "Bow", "Shotgun"] : k === "secondary" ? ["Secondary"] : ["Melee"];
         const q = S.search.toLowerCase();
         const list = S.game.arcanes.filter((a) => want.includes(a.t) && (!q || a.n.toLowerCase().includes(q)));
-        body = `${demoOn() ? purposeHtml(key) : ""}<input class="search" type="search" placeholder="Search arcanes" value="${esc(S.search)}" data-input="search" aria-label="Search arcanes">
+        body = `${purposeHtml(key)}<input class="search" type="search" placeholder="Search arcanes" value="${esc(S.search)}" data-input="search" aria-label="Search arcanes">
           ${S.arcaneNote ? `<p class="warn-list" role="status">${esc(S.arcaneNote)}</p>` : ""}
           <ul class="modpick">${list.map((a) => `<li><button type="button" class="pick" data-arcane="${esc(a.n)}"><span class="pk-name">${esc(a.n)}</span><span class="pk-desc muted">${esc(a.d)}</span></button></li>`).join("")}</ul>`;
       } else {
@@ -509,14 +504,10 @@
         };
         const inUse = new Set([S.cfg.top && S.cfg.top.mod, S.cfg.exilus.mod, ...S.cfg.slots.map((s) => s.mod)].filter(Boolean));
         const list = pool.filter((m) => want(m) && (!q || m.n.toLowerCase().includes(q) || (m.d || "").toLowerCase().includes(q)) && (!S.polFilter || m.p === S.polFilter)).slice(0, 250);
-        body = `${demoOn() ? purposeHtml(key) : ""}<input class="search" type="search" placeholder="Search ${esc(slotLabel(key, k).toLowerCase().startsWith("slot") ? "mods" : slotLabel(key, k) + " mods")}" value="${esc(S.search)}" data-input="search" aria-label="Search mods">
+        body = `${purposeHtml(key)}<input class="search" type="search" placeholder="Search ${esc(slotLabel(key, k).toLowerCase().startsWith("slot") ? "mods" : slotLabel(key, k) + " mods")}" value="${esc(S.search)}" data-input="search" aria-label="Search mods">
           <div class="chips polchips" aria-label="Filter by polarity">${["", "V", "D", "-", "=", "R", "Y", "U"].map((p) => `<button type="button" class="chip" aria-pressed="${S.polFilter === p}" data-polfilter="${p}">${p ? glyph(p) + " " + polName(p) : "All"}</button>`).join("")}</div>
           <label class="toggle small"><input type="checkbox" data-input="showall" ${S.showAll ? "checked" : ""}> Show every mod (skip weapon type filter)</label>
-          ${e && e.mod && !demoOn() ? `<div class="cur-mod">In this slot: <b>${esc(e.mod)}</b>
-              <span class="rank-ctl">Rank <button type="button" class="act sm" data-act="rank-">\u2212</button> <b>${e.rank == null ? S.mods[e.mod].r : e.rank}</b>/${S.mods[e.mod].r} <button type="button" class="act sm" data-act="rank+">+</button></span>
-              <button type="button" class="act sm danger" data-act="remove">Remove</button>
-              <button type="button" class="act sm ${S.notOwned[key] ? "primary" : ""}" data-act="notown" aria-pressed="${!!S.notOwned[key]}">${S.notOwned[key] ? "Marked as not owned" : "I do not have this mod"}</button></div>` : ""}
-          ${demoOn() && e && e.mod ? `<p class="muted small cur-hint">Tap <b>${esc(e.mod)}</b> on the board: one sheet opens with its rank, its cost, a remove button, and the "I do not have this mod" swaps.</p>` : ""}
+          ${e && e.mod ? `<p class="muted small cur-hint">Tap <b>${esc(e.mod)}</b> on the board: one sheet opens with its rank, its cost, a remove button, and the "I do not have this mod" swaps.</p>` : ""}
           ${pickListHtml(list, key, inUse)}`;
       }
     } else if (S.panel === "polarity") {
@@ -571,7 +562,7 @@
   function partOf(ev, key) {
     return key === "top" ? ev.top : key === "exilus" ? ev.exilus : ev.slots[Number(key.slice(1))];
   }
-  /* ---------- Atlas Prime demo: in-place not-owned replacement ----------
+  /* ---------- In-place not-owned replacement ----------
      When a mod is marked not owned, rank the substitutes with the same
      alternatives engine the variant panel uses. Mods the user has marked
      not owned at any point this session are never offered back. The
@@ -777,7 +768,7 @@
     save();
   }
 
-  /* ---------- Atlas Prime demo: one sheet per mod ----------
+  /* ---------- One sheet per mod ----------
      Owner's instruction: tapping a mod opens ONE focused sheet for
      that mod, and everything else comes off the page. The sheet shows
      the mod's drain at its current rank, a rank stepper (the drain
@@ -787,7 +778,7 @@
      view (swapOfferHtml, with the god-mode ranking untouched);
      taking a swap closes the sheet and returns to the board. */
   function sheetHtml(r) {
-    if (!demoOn() || !S.sheet) return "";
+    if (!S.sheet) return "";
     const key = S.sheet;
     const e = entry(key);
     if (!e || !e.mod) return "";
@@ -795,7 +786,7 @@
     if (!m) return "";
     const part = partOf(r.ev, key);
     const rank = e.rank == null ? m.r : e.rank;
-    const relWord = part.rel === "match" ? "matches this slot, so the cost is halved" : part.rel === "mismatch" ? "does not match this slot" : "this slot has no polarity";
+    const relWord = part.rel === "match" ? "Its polarity matches this slot, so the cost is halved" : part.rel === "mismatch" ? "Its polarity does not match this slot" : "This slot has no polarity, so it pays full cost";
     const head = `<div class="msheet-head"><div class="msheet-title"><span class="kicker">${esc(slotLabel(key, S.cfg.kind))} \u00B7 ${esc(S.cfg.item)}</span><h3>${glyph(m.p)} ${esc(m.n)}</h3></div>
       <button type="button" class="act sm msheet-x" data-act="sheet-x" aria-label="Close">Close</button></div>`;
     if (S.notOwned[key]) {
@@ -806,8 +797,8 @@
       </div></div>`;
     }
     const costLineHtml = m.b < 0
-      ? `Adds <b>+${part.value} capacity</b> in this slot. Its polarity ${relWord}.`
-      : `Costs <b>${part.drain} capacity</b> in this slot. Its polarity ${relWord}.`;
+      ? `Adds <b>+${part.value} capacity</b> in this slot. ${relWord}.`
+      : `Costs <b>${part.drain} capacity</b> in this slot. ${relWord}.`;
     const stepper = m.r > 0 ? `<div class="msheet-rank"><span>Rank</span>
         <button type="button" class="act" data-act="rank-" ${rank <= 0 ? "disabled" : ""} aria-label="Lower rank">\u2212</button>
         <b class="msheet-ranknum">${rank}</b><span class="muted">of ${m.r}</span>
@@ -834,7 +825,7 @@
     </div>`;
   }
 
-  /* ---------- Item substitution (demo) ----------
+  /* ---------- Item substitution ----------
      The not-owned idea applied to whole items: if the player does not
      have the weapon a build uses, offer the best substitutes for that
      slot, one tap to swap, mods carried over. Ranking is role first,
@@ -913,7 +904,7 @@
     const kind = S.cfg.kind;
     const name = S.cfg.item;
     if (S.itemNotOwned[kind] !== name) {
-      return `<div class="item-own"><button type="button" class="act sm" data-act="item-notown">I do not have this weapon</button></div>`;
+      return `<div class="item-own"><button type="button" class="act sm" data-act="item-notown">I do not have this ${kind === "companion" || kind === "companionWeapon" ? "companion" : "weapon"}</button></div>`;
     }
     const { list } = rankItemSubs(kind, name);
     S.itemOffers = list;
@@ -942,77 +933,12 @@
     }
   }
 
-  function altPanel(r) {
-    const A = window.WFAlts;
-    const restoreBar = S.preVariant ? `<div class="alt-restore"><span>A variant is open in the editor. The original build is untouched and saved.</span> <button type="button" class="act sm" data-act="alt-restore">Restore the original</button></div>` : "";
-    // Demo: the alternatives panel and its compare-table flow stay off
-    // the page entirely; swaps live in the tap-a-mod sheet instead.
-    if (demoOn()) return restoreBar;
-    if (!A) return restoreBar;
-    const marks = markedKeys();
-    if (!marks.length) return restoreBar;
-    const lists = {};
-    const picks = {};
-    marks.forEach((key) => {
-      let list = A.rankAlternatives(E, S.game, S.item, S.cfg, key, S.mods, 6);
-      if (demoOn()) list = list.filter((c) => !S.notOwnedNames[c.name]);
-      lists[key] = list;
-      if (!list.some((c) => c.name === S.altPick[key])) S.altPick[key] = list.length ? list[0].name : "";
-      picks[key] = S.altPick[key];
-    });
-    const sections = marks.map((key) => {
-      const e = entry(key);
-      const orig = S.mods[e.mod];
-      const list = lists[key];
-      const rows = list.map((c) => `<li><button type="button" class="pick ${picks[key] === c.name ? "on" : ""}" data-altpick="${key}|${esc(c.name)}" aria-pressed="${picks[key] === c.name}">
-          <span class="pk-top">${glyph(c.pol)}<span class="pk-name">${esc(c.name)}</span><span class="pk-cost">${c.drain} drain (${c.drainDelta > 0 ? "+" : ""}${c.drainDelta} vs ${esc(e.mod)})</span></span>
-          <span class="pk-desc muted">${esc(c.reason)}. ${esc(c.desc)}</span></button></li>`).join("");
-      return `<div class="alt-slot"><h4>${esc(slotLabel(key, S.cfg.kind))}: ${esc(e.mod)} ${glyph(orig.p)} <span class="muted">(${A.maxDrain(orig)} drain at max rank)</span></h4>
-        ${list.length ? `<ul class="modpick">${rows}</ul>` : `<p class="muted">No legal substitute in the mod data for this slot. The build keeps the original mod here.</p>`}</div>`;
-    }).join("");
-    let compare = "";
-    const anyPick = marks.some((key) => picks[key]);
-    if (anyPick) {
-      const vcfg = A.variantCfg(S.cfg, picks);
-      const v = A.retune(E, vcfg, S.innate, S.mods, optOpts());
-      S.variantInfo = { picks: { ...picks }, retune: v };
-      if (v.fits) {
-        const swapRows = marks.filter((key) => picks[key]).map((key) => {
-          const oPart = partOf(r.ev, key);
-          const vPart = partOf(v.ev, key);
-          const oNum = key === "top" && S.mods[entry(key).mod].b < 0 ? "+" + oPart.value : oPart.drain;
-          const vMod = S.mods[picks[key]];
-          const vNum = key === "top" && vMod.b < 0 ? "+" + vPart.value : vPart.drain;
-          return `<tr><td>${esc(slotLabel(key, S.cfg.kind))}</td><td>${esc(entry(key).mod)} (${oNum})</td><td>${esc(picks[key])} (${vNum})</td></tr>`;
-        }).join("");
-        const extraForma = v.used.total - r.used.total;
-        compare = `<div class="alt-compare">
-          <h4>Original beside the variant</h4>
-          <table class="extable alt-table"><thead><tr><th></th><th>Original</th><th>Variant</th></tr></thead><tbody>
-            <tr><td>Capacity</td><td>${r.ev.capacity}</td><td>${v.ev.capacity}</td></tr>
-            <tr><td>Used</td><td>${r.ev.used}</td><td>${v.ev.used}</td></tr>
-            <tr><td>Spare</td><td>${r.ev.remaining}</td><td>${v.ev.remaining}</td></tr>
-            <tr><td>Forma on this setup</td><td>${r.used.total}</td><td>${v.used.total}</td></tr>
-            <tr><td>Fewest Forma that fits</td><td>${r.opt.fits ? r.opt.total : "no fit"}</td><td>${v.opt.total}</td></tr>
-            ${swapRows}
-          </tbody></table>
-          ${extraForma > 0 ? `<p class="alt-note">This variant needs ${extraForma} more Forma than the original. The engine's polarity plan adds ${extraForma === 1 ? "that Forma" : "those Forma"} so the variant fits legally.</p>` : ""}
-          ${v.problems.length ? `<ul class="warn-list probs">${v.problems.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
-          <div class="alt-acts"><button type="button" class="act primary" data-act="alt-open">Open this variant in the editor</button></div>
-        </div>`;
-      } else {
-        S.variantInfo = { picks: { ...picks }, retune: v };
-        const nextBtns = marks.filter((key) => lists[key].length > 1).map((key) => `<button type="button" class="act sm" data-altnext="${key}">Try the next alternative for ${esc(slotLabel(key, S.cfg.kind))}</button>`).join(" ");
-        compare = `<div class="short-warn" role="alert"><b>This variant does not fit.</b> Even with every slot matched to its mod, the set is over capacity, so the app will not present it as a legal build. Pick a cheaper alternative below and the variant retunes again. ${nextBtns}</div>`;
-      }
-    } else {
-      S.variantInfo = null;
-    }
-    return `${restoreBar}<section class="alt-panel" aria-label="Mod alternatives">
-      <div class="alt-head"><h3>Alternatives for mods you do not have</h3>
-      <button type="button" class="act sm" data-act="alt-top">Accept the top suggestion for all</button></div>
-      <p class="muted small">Ranked by the data: same polarity and slot class first, then the nearest stat family. Drains are at max rank. Picking an alternative retunes the whole build through the same capacity and Forma engine, and the original stays untouched until you open a variant.</p>
-      ${sections}${compare}</section>`;
+  function altPanel() {
+    // The alternatives panel that used to sit under the board is gone:
+    // not-owned swaps live in the tap-a-mod sheet now. What remains is
+    // the restore bar for a variant opened under the old flow and saved
+    // in a returning session, so that state can still be undone.
+    return S.preVariant ? `<div class="alt-restore"><span>A variant is open in the editor. The original build is untouched and saved.</span> <button type="button" class="act sm" data-act="alt-restore">Restore the original</button></div>` : "";
   }
 
   function renderModScreen() {
@@ -1035,23 +961,23 @@
     const lb = S.loadedBuild ? `<div class="loaded">Loaded: <b>${esc(S.loadedBuild.title)}</b> ${statusPillHtml(S.loadedBuild)} <span class="muted">${esc(S.loadedBuild.date)}${srcLabel ? " \u00B7 " + esc(srcLabel) : ""}</span> <button type="button" class="act" data-guide-build="${esc(S.loadedBuild.id)}">How to use this build</button></div>` : "";
     root.innerHTML = `
       <div class="arsenal">
-        ${demoOn() ? stepsStripHtml() : ""}
+        ${stepsStripHtml()}
         ${slotBar()}
         <div class="ars-bar">
-          <div class="field inline"><label for="ms-kind">${demoOn() ? "Editing" : "Slot"}</label>
+          <div class="field inline"><label for="ms-kind">Editing</label>
             <select id="ms-kind" class="select">${SLOT_KINDS.map((x) => `<option value="${x}" ${x === k ? "selected" : ""}>${KIND_LABEL[x]}</option>`).join("")}</select></div>
-          <div class="field inline grow"><label for="ms-item">${demoOn() ? "Name" : KIND_LABEL[k]}</label>
+          <div class="field inline grow"><label for="ms-item">Name</label>
             <input id="ms-item" class="search" list="ms-items" value="${esc(S.cfg.item)}" autocomplete="off" spellcheck="false">
             <datalist id="ms-items">${itemsOfKind.map((i) => `<option value="${esc(i.n)}"></option>`).join("")}</datalist></div>
-          <div class="field inline"><label for="ms-rank">${demoOn() ? "Item level" : "Rank"}</label>
+          <div class="field inline"><label for="ms-rank">Item level</label>
             <input id="ms-rank" type="number" min="0" max="${isOver() ? E.rankForForma(r.used.total, maxRankOf()) : (S.item.rk || 30)}" value="${S.cfg.rank}" class="search num"></div>
-          <label class="toggle"><input type="checkbox" id="ms-reactor" ${S.cfg.reactor ? "checked" : ""}> ${sup}${demoOn() ? " (doubles capacity)" : ""}</label>
+          <label class="toggle"><input type="checkbox" id="ms-reactor" ${S.cfg.reactor ? "checked" : ""}> ${sup} (doubles capacity)</label>
         </div>
         ${lb}
         <div class="ars-main">
           <div class="ars-left">
             <div class="ars-title"><h2>${esc(S.cfg.item)}</h2><span class="muted">${esc(S.item.c || KIND_LABEL[k])} \u00B7 built-in polarities: ${[S.innate.top && (k === "warframe" ? "aura " : "stance ") + polName(S.innate.top), S.innate.exilus && "exilus " + polName(S.innate.exilus), ...S.innate.slots.filter(Boolean).map(polName)].filter(Boolean).join(", ") || "none"}</span></div>
-            ${demoOn() && k !== "warframe" ? itemOwnHtml() : ""}
+            ${k !== "warframe" ? itemOwnHtml() : ""}
             ${formaPanel(r)}
             <div class="board">
               <div class="board-mods">${grid}</div>
@@ -1065,13 +991,13 @@
               <button type="button" class="act" data-act="clear">Clear mods</button>
             </div>
             ${altPanel(r)}
-            ${demoOn() ? `<p class="muted small">Tap a mod on the board and one sheet opens for just that mod: change its rank, remove it, or tap "I do not have this mod" and the closest swaps appear in the same sheet. Tap an empty slot, then pick a mod from the list on the right to fill it. The bar at the top of the board shows how much capacity your mods use. If it goes over, Forma is the fix.</p>` : `<p class="muted small">Tap a slot, then pick a mod, a polarity or a recommended build on the right. On a computer you can also drag a mod from the list onto a slot. Costs are at max rank unless you change the rank. Mismatch cost is rounded to the nearest number, per the wiki Mods table.</p>`}
+            <p class="muted small">Tap a mod on the board and one sheet opens for just that mod: change its rank, remove it, or tap "I do not have this mod" and the closest swaps appear in the same sheet. Tap an empty slot, then pick a mod from the list on the right to fill it. The bar at the top of the board shows how much capacity your mods use. If it goes over, Forma is the fix.</p>
           </div>
           <aside class="ars-side" aria-label="Slot options">${sidePanel(r)}</aside>
         </div>
         ${sheetHtml(r)}
       </div>`;
-    document.body.classList.toggle("sheet-open", demoOn() && !!S.sheet);
+    document.body.classList.toggle("sheet-open", !!S.sheet);
   }
 
   function shardRowForBuild(b) {
@@ -1212,12 +1138,10 @@
     if (slot && slot.closest("#mods-root")) {
       S.selected = slot.dataset.slot; S.search = ""; S.arcaneNote = "";
       if ((S.selected[0] === "a" || S.selected[0] === "h") && S.panel === "polarity") S.panel = "mods";
-      if (demoOn()) {
-        // Tapping a filled mod slot opens its sheet; tapping an empty
-        // slot (or an arcane/shard slot) keeps the pick-from-the-list flow.
-        const se = entry(S.selected);
-        S.sheet = se && se.mod ? S.selected : null;
-      }
+      // Tapping a filled mod slot opens its sheet; tapping an empty
+      // slot (or an arcane/shard slot) keeps the pick-from-the-list flow.
+      const se = entry(S.selected);
+      S.sheet = se && se.mod ? S.selected : null;
       renderModScreen(); return;
     }
     const pt = t.closest("[data-ptab]"); if (pt) { S.panel = pt.dataset.ptab; renderModScreen(); return; }
@@ -1245,12 +1169,12 @@
     if (sb && S.selected[0] === "h") { S.cfg.shards[Number(S.selected.slice(1))].bonus = sb.dataset.shardBonus; save(); renderModScreen(); return; }
     const pf = t.closest("[data-polfilter]"); if (pf) { S.polFilter = pf.dataset.polfilter; renderModScreen(); return; }
     const sp = t.closest("[data-setpol]"); if (sp) { const e = entry(S.selected); if (e) { e.pol = sp.dataset.setpol; save(); } renderModScreen(); return; }
-    const lb = t.closest("[data-loadbuild]"); if (lb) { if (demoOn()) S.sheet = null; loadBuild(lb.dataset.loadbuild); S.panel = "mods"; renderModScreen(); return; }
+    const lb = t.closest("[data-loadbuild]"); if (lb) { S.sheet = null; loadBuild(lb.dataset.loadbuild); S.panel = "mods"; renderModScreen(); return; }
     const es = t.closest("[data-edit-slot]");
-    if (es) { if (demoOn()) S.sheet = null; activateSlot(es.dataset.editSlot); renderModScreen(); return; }
+    if (es) { S.sheet = null; activateSlot(es.dataset.editSlot); renderModScreen(); return; }
     const ob = t.closest("[data-openbuild]");
     if (ob) {
-      if (demoOn()) S.sheet = null;
+      S.sheet = null;
       loadBuild(ob.dataset.openbuild);
       S.panel = "mods";
       renderModScreen();
@@ -1272,7 +1196,7 @@
     if (an && an.closest("#mods-root")) {
       const key = an.dataset.altnext;
       let list = window.WFAlts ? window.WFAlts.rankAlternatives(E, S.game, S.item, S.cfg, key, S.mods, 6) : [];
-      if (demoOn()) list = list.filter((c) => !S.notOwnedNames[c.name]);
+      list = list.filter((c) => !S.notOwnedNames[c.name]);
       const i = list.findIndex((c) => c.name === S.altPick[key]);
       if (list.length) S.altPick[key] = list[(i + 1) % list.length].name;
       save(); renderModScreen(); return;
@@ -1291,7 +1215,7 @@
       }
       if (a === "swap-best" && S.swapOffers && S.swapOffers[S.selected] && S.swapOffers[S.selected].length) swapIn(S.selected, S.swapOffers[S.selected][0]);
       if (a === "swap-pick") { const c = ((S.swapOffers || {})[S.selected] || []).find((x) => x.name === act.dataset.swap); if (c) swapIn(S.selected, c); }
-      if (demoOn() && (a === "swap-best" || a === "swap-pick")) S.sheet = null; // taking a swap returns to the board
+      if (a === "swap-best" || a === "swap-pick") S.sheet = null; // taking a swap returns to the board
       if (a === "goto-builds") { S.panel = "builds"; setTimeout(() => { const el = document.querySelector("#mods-root .ars-side"); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 0); }
       if (a === "item-notown" && S.cfg.kind !== "warframe") { S.itemNotOwned[S.cfg.kind] = S.cfg.item; S.itemNotOwnedNames[S.cfg.item] = true; save(); }
       if (a === "item-swap-best" && S.itemOffers && S.itemOffers.length) itemSwapIn(S.itemOffers[0].name);
@@ -1323,10 +1247,10 @@
         save();
       }
       if (a === "clear") { S.cfg.slots.forEach((s) => (s.mod = "")); S.cfg.exilus.mod = ""; if (S.cfg.top) S.cfg.top.mod = ""; S.cfg.arcanes = S.cfg.arcanes.map(() => ""); if (S.cfg.shards) S.cfg.shards = S.cfg.kind === "warframe" && window.WFUI ? window.WFUI.emptyShards() : []; S.loadedBuild = null; S.notOwned = {}; S.altPick = {}; S.preVariant = null; save(); }
-      if (demoOn() && a === "clear") S.sheet = null;
+      if (a === "clear") S.sheet = null;
       if (a === "clear-shard" && S.selected[0] === "h") { S.cfg.shards[Number(S.selected.slice(1))] = { color: "", tau: false, bonus: "" }; save(); }
       if (a === "remove") { if (e) { e.mod = ""; delete S.notOwned[S.selected]; delete S.altPick[S.selected]; } else if (S.selected[0] === "a") S.cfg.arcanes[Number(S.selected.slice(1))] = ""; else if (S.selected[0] === "h") S.cfg.shards[Number(S.selected.slice(1))] = { color: "", tau: false, bonus: "" }; save(); }
-      if (demoOn() && a === "remove") S.sheet = null;
+      if (a === "remove") S.sheet = null;
       if ((a === "rank-" || a === "rank+") && e && e.mod) { const m = S.mods[e.mod]; const cur = e.rank == null ? m.r : e.rank; e.rank = Math.max(0, Math.min(m.r, cur + (a === "rank+" ? 1 : -1))); save(); }
       renderModScreen();
     }
@@ -1343,7 +1267,7 @@
   function onChange(ev) {
     const t = ev.target;
     if (!t.closest || !t.closest("#mods-root")) return;
-    if (demoOn() && (t.id === "ms-kind" || t.id === "ms-item")) S.sheet = null;
+    if (t.id === "ms-kind" || t.id === "ms-item") S.sheet = null;
     if (t.dataset.input === "showall") { S.showAll = t.checked; renderModScreen(); return; }
     if (t.hasAttribute("data-shard-tau") && S.selected[0] === "h") { S.cfg.shards[Number(S.selected.slice(1))].tau = t.checked; save(); renderModScreen(); return; }
     if (t.id === "ms-kind") { activateSlot(t.value); renderModScreen(); return; }
@@ -1387,9 +1311,9 @@
     walkB(S.builds);
     S.ready = true;
     if (!restore()) { setItem("warframe", "Baruuk", false); const first = (S.builds.quickBuilds || []).find((b) => b.kind === "warframe"); if (first) loadBuild(first.id); }
-    maybeDemoBoot();
-    window.addEventListener("hashchange", maybeDemoBoot);
-    document.addEventListener("keydown", (ev) => { if (ev.key === "Escape" && demoOn() && S.sheet) { S.sheet = null; renderModScreen(); } });
+    maybeDeepLinkBoot();
+    window.addEventListener("hashchange", maybeDeepLinkBoot);
+    document.addEventListener("keydown", (ev) => { if (ev.key === "Escape" && S.sheet) { S.sheet = null; renderModScreen(); } });
     document.addEventListener("click", onClick);
     document.addEventListener("input", onInput);
     document.addEventListener("change", onChange);
@@ -1399,7 +1323,7 @@
     render();
   }
   function render(opts) {
-    maybeDemoBoot();
+    maybeDeepLinkBoot();
     renderModScreen();
     if (opts && opts.rebuild) {
       const root = $("quick-builds-root");
