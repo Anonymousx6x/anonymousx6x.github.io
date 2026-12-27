@@ -139,6 +139,14 @@
     return dataCache[name];
   }
 
+  async function loadRoot(name) {
+    if (dataCache["root:" + name]) return dataCache["root:" + name];
+    const res = await fetch(name, { cache: "force-cache" });
+    if (!res.ok) throw new Error(name + " HTTP " + res.status);
+    dataCache["root:" + name] = await res.json();
+    return dataCache["root:" + name];
+  }
+
   function termsOf(question) {
     return [...new Set(String(question).toLowerCase().split(/[^a-z0-9']+/).filter((w) => w.length >= 3))];
   }
@@ -154,6 +162,36 @@
     const push = (label, text) => {
       if (text) parts.push(label + ": " + String(text).slice(0, 900));
     };
+    try {
+      // Item acquisition entries. This is the section whose absence made the
+      // Ask AI invent prices and relics: drops.json carries every item's
+      // fastest path and full source list, and it must reach the service.
+      const drops = await loadData("drops.json");
+      const qNorm = " " + question.toLowerCase().replace(/[^a-z0-9']+/g, " ").replace(/\s+/g, " ").trim() + " ";
+      const hits = [];
+      for (const item of drops.items || []) {
+        const n = " " + String(item.name || "").toLowerCase().replace(/[^a-z0-9']+/g, " ").replace(/\s+/g, " ").trim() + " ";
+        if (n.trim().length >= 3 && qNorm.includes(n)) hits.push(item);
+      }
+      hits.sort((a, b) => String(b.name).length - String(a.name).length);
+      for (const item of hits.slice(0, 2)) {
+        const srcs = (item.sources || []).slice(0, 10).map((s) =>
+          (s.place || s.kind || "") + (s.detail ? " — " + s.detail : "") + (s.vaulted ? " (Vaulted)" : "")).join("; ");
+        push("Item " + item.name, "Fastest: " + (item.fastest || "") + (srcs ? ". Sources: " + srcs : ""));
+      }
+      if (hits.length) {
+        // Relic reward tables for the matched item and its parts.
+        const relics = await loadData("relics.json");
+        const names = hits.map((h) => String(h.name).toLowerCase());
+        for (const relic of relics.relics || []) {
+          const rewards = (relic.rewards || []).filter((r) => names.some((n) => String(r.item || "").toLowerCase().startsWith(n)));
+          if (rewards.length) {
+            push("Relic " + relic.name + (relic.vaulted ? " (Vaulted)" : ""),
+              rewards.map((r) => r.item + " " + (r.rarity || "")).join("; "));
+          }
+        }
+      }
+    } catch { /* context is best-effort */ }
     try {
       const farming = await loadData("farming.json");
       for (const card of (farming.resources || []).slice(0, 400)) {
@@ -190,7 +228,7 @@
       push("Live now (fetched " + (live.fetchedAt || "") + ")", bits.join(". "));
     } catch { /* best-effort */ }
     try {
-      const builds = await loadData("builds.json");
+      const builds = await loadRoot("builds.json");
       for (const frame of builds.frames || []) {
         if (matches(frame.name, terms)) {
           push("Build " + frame.name, "Status " + (frame.status || "") + ", " + ((frame.steps || []).length) + " ladder steps from 0 Forma to God.");

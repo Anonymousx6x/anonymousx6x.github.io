@@ -371,7 +371,7 @@
     const usedTxt = `${used.total}${used.umbra ? ` (${used.regular} + ${used.umbra} Umbra)` : ""}${used.omni ? ` + ${used.omni} Omni` : ""}`;
     const pct = ev.capacity > 0 ? Math.min(100, Math.round((ev.used / ev.capacity) * 100)) : 100;
     return `<div class="cap-wrap ${shortBy ? "over" : ""}">
-        <div class="cap-head"><span class="cap-label">Capacity</span><span class="cap-num" aria-live="polite">${ev.capacity - ev.used} <small>/ ${ev.capacity}</small></span></div>
+        <div class="cap-head"><span class="cap-label">Capacity</span><span class="cap-num" aria-live="polite">${ev.used} <small>/ ${ev.capacity} (${ev.capacity - ev.used} left)</small></span></div>
         <div class="cap-bar" role="meter" aria-valuemin="0" aria-valuemax="${ev.capacity}" aria-valuenow="${ev.used}" aria-label="Capacity used"><span style="width:${pct}%"></span></div>
         <div class="cap-sub muted">${ev.used} used. Base ${ev.base}${S.cfg.reactor ? ` (${sup} doubles it)` : ""}${ev.bonus ? `, ${k === "warframe" ? "aura" : "stance"} adds +${ev.bonus}` : ""}${isOver() ? `. This weapon gains 2 ranks per Forma, up to ${maxRankOf()} at 5 Forma, so ${used.total} Forma reaches rank ${E.rankForForma(used.total, maxRankOf())}` : ""}.</div>
       </div>
@@ -455,10 +455,10 @@
     } else {
       const list = (S.builds.quickBuilds || []).filter((b) => b.kind === k);
       list.sort((a, b) => (b.item === S.cfg.item) - (a.item === S.cfg.item) || a.title.localeCompare(b.title));
-      body = `<p class="muted">Loads the whole build into the screen with its Forma already placed. Status: ${esc(STATUS)}.</p>
+      body = `<p class="muted">Loads the whole build into the screen with its Forma already placed. </p>
         <ul class="buildpick">${list.map((b) => `<li><button type="button" class="pick" data-loadbuild="${esc(b.id)}">
           <span class="pk-top"><span class="pk-name">${esc(b.title)}</span><span class="forma-badge">${b.forma.total} Forma</span></span>
-          <span class="pk-desc muted">${esc(b.date)} \u00B7 ${esc(b.activity)}</span></button></li>`).join("") || `<li class="muted">No recommended builds for this slot yet.</li>`}</ul>
+          <span class="pk-desc muted">${esc(b.date)} \u00B7 ${esc(b.activity)} \u00B7 ${esc(statusText(b))}</span></button></li>`).join("") || `<li class="muted">No recommended builds for this slot yet.</li>`}</ul>
         <p class="muted small">More builds will be added here as they are finished.</p>`;
     }
     return `<div class="side-head"><span class="kicker">Selected</span><h3>${esc(slotLabel(key, k))}</h3></div>${tabs}<div class="pbody">${body}</div>`;
@@ -650,7 +650,7 @@
       <dl class="kv">
         <dt>${esc(b.kind === "warframe" ? "Frame" : "Weapon")}</dt><dd><button type="button" class="item-chip" data-farm-item="${esc(b.item)}" data-farm-kind="${esc(b.kind)}">${esc(b.item)}</button> <button type="button" class="farm-pill" data-farm-item="${esc(b.item)}" data-farm-kind="${esc(b.kind)}">Where to Farm</button></dd>
         ${b.top ? `<dt>${b.kind === "warframe" ? "Aura" : "Stance"}</dt><dd><button type="button" class="mod-chip" data-mod-detail="${esc(b.top)}" data-mod-kind="mod">${esc(b.top)}</button>${rankSuffix(planByKey.top)}</dd>` : ""}
-        <dt>Exilus</dt><dd><button type="button" class="mod-chip" data-mod-detail="${esc(b.exilus)}" data-mod-kind="mod">${esc(b.exilus)}</button>${rankSuffix(planByKey.exilus)}</dd>
+        ${b.exilus ? `<dt>Exilus</dt><dd><button type="button" class="mod-chip" data-mod-detail="${esc(b.exilus)}" data-mod-kind="mod">${esc(b.exilus)}</button>${rankSuffix(planByKey.exilus)}</dd>` : ""}
         <dt>Arcane${b.arcanes.length > 1 ? "s" : ""}</dt><dd class="arcane-line">${(b.arcanes || []).filter(Boolean).map((a) => `<button type="button" class="mod-chip" data-mod-detail="${esc(a)}" data-mod-kind="arcane">${esc(a)}</button>`).join(" ") || "none listed"}</dd>
         ${b.helminth ? `<dt>Helminth</dt><dd>${esc(b.helminth)} <button type="button" class="farm-pill" data-farm-item="${esc(String(b.helminth).split(/\s+(?:over|in place of)\s+/i)[0].replace(/\.$/, "").trim())}" data-farm-kind="helminth">Where to Farm</button></dd>` : ""}
         <dt>Capacity</dt><dd>${f.remaining} spare after Forma${f.capacity ? ` (${f.capacity} capacity${f.rank ? ` at rank ${f.rank}` : ""})` : ""}</dd>
@@ -881,8 +881,25 @@
   async function init(buildsData) {
     S.builds = buildsData;
     try { await load(); } catch (e) {
+
       const root = $("mods-root"); if (root) root.innerHTML = `<p class="error">${esc(e.message)}</p>`; return;
     }
+    // Canonicalize build mod/arcane names to the game-data casing (the builds
+    // file predates the casing pass and this screen's lookups are exact-match).
+    const canon = {};
+    (S.game.mods || []).forEach((m) => { canon[m.n.toLowerCase()] = m.n; });
+    (S.game.arcanes || []).forEach((a) => { canon[a.n.toLowerCase()] = a.n; });
+    const fixName = (v) => (typeof v === "string" && canon[v.toLowerCase()] && canon[v.toLowerCase()] !== v) ? canon[v.toLowerCase()] : v;
+    const walkB = (o) => {
+      if (!o || typeof o !== "object") return;
+      if (Array.isArray(o)) { o.forEach(walkB); return; }
+      for (const k of Object.keys(o)) {
+        if ((k === "mods" || k === "arcanes") && Array.isArray(o[k])) o[k].forEach((v, i) => { if (typeof v === "string") o[k][i] = fixName(v); });
+        else if (k === "top" || k === "exilus" || k === "mod") o[k] = fixName(o[k]);
+        else walkB(o[k]);
+      }
+    };
+    walkB(S.builds);
     S.ready = true;
     if (!restore()) { setItem("warframe", "Baruuk", false); const first = (S.builds.quickBuilds || []).find((b) => b.kind === "warframe"); if (first) loadBuild(first.id); }
     document.addEventListener("click", onClick);

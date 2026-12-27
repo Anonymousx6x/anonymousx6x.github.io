@@ -77,16 +77,24 @@
       || (r.aliases || []).some((a) => String(a).toLowerCase() === q));
     if (exact) return exact;
     if (q.length < 4) return null;
-    return list.find((r) => (r.aliases || []).some((a) => String(a).toLowerCase().startsWith(q))) || null;
+    let bestMatch = null;
+    let bestLen = Infinity;
+    for (const r of list) {
+      for (const a of r.aliases || []) {
+        const al = String(a).toLowerCase();
+        if (al.startsWith(q) && al.length < bestLen) { bestMatch = r; bestLen = al.length; }
+      }
+    }
+    return bestMatch;
   }
 
   function farmBest(r) {
     if (r && r.best && (r.best.method || r.best.node)) return r.best;
     return {
-      rank: 1,
-      label: "#1 Most Efficient",
+      rank: null,
+      label: "Fastest path",
       method: (r && r.fastest) || "",
-      why: (r && r.steelPath) || "",
+      why: "",
       steelPath: (r && r.steelPath) || ""
     };
   }
@@ -118,7 +126,7 @@
       </div>
       <p class="farm-method">${esc(best.method || r.fastest || "")}</p>
       ${best.why ? `<p>${esc(best.why)}</p>` : ""}
-      <p class="muted"><b>Steel Path vs Normal:</b> ${esc(best.steelPath || r.steelPath || "")}</p>
+      ${(best.steelPath || r.steelPath) ? `<p class="muted"><b>Steel Path vs Normal:</b> ${esc(best.steelPath || r.steelPath || "")}</p>` : ""}
     </section>`;
   }
 
@@ -161,8 +169,8 @@
       ${bestBlock(r)}
       <p class="muted farm-alts-title">Backup choices</p>
       ${altList(r)}
-      <p class="muted" style="margin:10px 0 6px">Pro tips / boosters</p>
-      <p>${esc(r.tips || "")}</p>
+      ${r.tips ? `<p class="muted" style="margin:10px 0 6px">Pro tips / boosters</p>
+      <p>${esc(r.tips || "")}</p>` : ""}
       <p class="muted" style="margin:10px 0 6px">Best loot frame / squad synergy</p>
       <div class="farm-loot-row">${lootLinks(r.loot) || "<span class='muted'>No loot frame is required for this farm.</span>"}</div>
     </article>`;
@@ -408,14 +416,23 @@
   }
 
   const HELMINTH_DONORS = {
-    "Roar": "Rhino", "Nourish": "Grendel", "Xata's Whisper": "Xaku", "Breach Surge": "Wisp",
-    "Gloom": "Sevagoth", "Pillage": "Hildryn", "Eclipse": "Mirage", "Wrathful Advance": "Kullervo",
-    "Silence": "Banshee", "Dispensary": "Protea", "Ensnare": "Khora", "Terrify": "Nekros",
-    "Molt": "Saryn", "Warcry": "Valkyr", "Radial Blind": "Excalibur", "Shock": "Volt",
-    "Smite": "Oberon", "Banish": "Limbo", "Decoy": "Loki", "Mind Control": "Nyx",
-    "Blood Altar": "Garuda", "Fire Blast": "Ember", "Ice Wave": "Frost", "Tempest Barrage": "Hydroid",
-    "Tesla Nervos": "Vauban", "Spellbind": "Titania", "Lull": "Baruuk", "Desiccation": "Inaros",
-    "Reave": "Revenant", "Sentient Wrath": "Caliban", "Thermal Sunder": "Gauss"
+    "Airburst": "Zephyr", "Aquablades": "Yareli", "Astral Shell": "Sirius & Orion", "Banish": "Limbo",
+    "Blood Altar": "Garuda", "Breach Surge": "Wisp", "Brightbonnet": "Nokko", "Chyrinka Pillar": "Qorvex",
+    "Coil Horizon": "Gyre", "Condemn": "Harrow", "Dark Verse": "Dante", "Deadman's Hand": "Brysko",
+    "Decoy": "Loki", "Defy": "Wukong", "Desiccation": "Inaros", "Dispensary": "Protea",
+    "Eclipse": "Mirage", "Elemental Ward": "Chroma", "Ensnare": "Khora", "Evade": "Cyte-09",
+    "Fire Blast": "Ember", "Fire Walker": "Nezha", "Fractured Blast": "Citrine", "Gloom": "Sevagoth",
+    "Ice Wave": "Frost", "Jade Stars": "Sirius & Orion", "Larva": "Nidus", "Lull": "Baruuk",
+    "Lycath's Hunt": "Voruna", "Mind Control": "Nyx", "Molt": "Saryn", "Neote": "Narin",
+    "Nourish": "Grendel", "Null Star": "Nova", "Omamori": "Koumei", "Ophanim Eyes": "Jade",
+    "Petrify": "Atlas", "Pillage": "Hildryn", "Pull": "Mag", "Pyrotechnics": "Temple",
+    "Quiver": "Ivara", "Radial Blind": "Excalibur", "Reave": "Revenant", "Remedium": "Uriel",
+    "Resonator": "Octavia", "Rest & Rage": "Equinox", "Roar": "Rhino", "Self Portrait": "Follie",
+    "Sentient Wrath": "Caliban", "Shock": "Volt", "Shooting Gallery": "Mesa", "Shuriken": "Ash",
+    "Silence": "Banshee", "Smite": "Oberon", "Spectrorage": "Gara", "Spellbind": "Titania",
+    "Tempest Barrage": "Hydroid", "Terrify": "Nekros", "Tesla Nervos": "Vauban", "Tharros Strike": "Styanax",
+    "Thermal Sunder": "Gauss", "Vial Rush": "Lavos", "Warcry": "Valkyr", "Webbed Embrace": "Oraxia",
+    "Well of Life": "Trinity", "Wrathful Advance": "Kullervo", "Wyrd Scythes": "Dagath", "Xata's Whisper": "Xaku"
   };
 
   function helminthDrawer(ability) {
@@ -501,7 +518,7 @@
         if (kind === "mod") { btn.dataset.modDetail = name; btn.dataset.modKind = "mod"; }
         else if (kind === "arcane") { btn.dataset.modDetail = name; btn.dataset.modKind = "arcane"; }
         else if (kind === "relic") { btn.dataset.relicDetail = name; }
-        else if (kind === "shard") { btn.dataset.farmItem = "Archon Shards"; btn.dataset.farmKind = "item"; }
+        else if (kind === "shard") { btn.dataset.farmItem = "Archon Shard"; btn.dataset.farmKind = "item"; }
         else { btn.dataset.farmItem = name; btn.dataset.farmKind = "item"; }
         frag.appendChild(btn);
         last = m.index + name.length;
@@ -517,22 +534,24 @@
 
   function farmDrawer(name) {
     name = cleanName(name);
-    if (/^(Tauforged )?(Crimson|Azure|Amber|Topaz|Violet|Emerald|Coalescent) Archon Shard/.test(name || "")) name = "Archon Shards";
+    if (/^(Tauforged )?(Crimson|Azure|Amber|Topaz|Violet|Emerald|Coalescent) Archon Shard/.test(name || "")) name = "Archon Shard";
     const farm = lookupFarm(name);
-    const drop = lookupDrop(name);
+    const drop = lookupDrop(dropKeyFor(name));
     const title = (farm && farm.name) || (drop && drop.name) || name;
     const sources = (drop && drop.sources) || [];
     const farmBlock = farm ? `${bestBlock(farm)}
       <p class="muted farm-alts-title">Backup choices</p>
       ${altList(farm)}
-      <p class="muted">Pro tips / boosters</p>
-      <p>${esc(farm.tips || "")}</p>
+      ${farm.tips ? `<p class="muted">Pro tips / boosters</p>
+      <p>${esc(farm.tips || "")}</p>` : ""}
       <p><a class="act" href="${esc(farmHref(farm.id))}">Open farming card</a></p>` : "";
     const src = sources.length
       ? `<ul class="modlist">${sources.map((s) => `<li><b>${esc(s.place)}</b> — ${esc(s.detail || s.kind || "")}${s.rotation ? " · rotation " + esc(s.rotation) : ""}</li>`).join("")}</ul>`
       : farm
         ? `<p class="muted">Drop locations and methods are on the farming card above.</p>`
-        : `<p class="muted">No farmed or vendor source is stored for this name yet. It is earned or built by another path; the Farming tab and Find by Mod cover everything this app can source.</p><p><a class="act" href="#farming">Open Farming</a> <a class="act" href="#find-by-mod">Find builds that use it</a></p>`;
+        : drop && drop.fastest
+          ? `<p class="muted">Fastest path: ${esc(drop.fastest)}. Full source list is not stored for this name yet.</p>`
+          : `<p class="muted">No farmed or vendor source is stored for this name yet. It is earned or built by another path; the Farming tab and Find by Mod cover everything this app can source.</p><p><a class="act" href="#farming">Open Farming</a> <a class="act" href="#find-by-mod">Find builds that use it</a></p>`;
     openDrawer(`<h3 id="drawer-title">Where to Farm: ${esc(title)}</h3>
       ${img(title, "wf-thumb wf-thumb-lg")}
       ${farmBlock}
@@ -550,7 +569,7 @@
 
   function relicStatus(rec) {
     if (!rec) return "";
-    if (rec.dropsNow) return "Dropping now";
+    if ((rec.sources && rec.sources.length) || rec.dropsNow) return "Dropping now";
     if (rec.vaulted) return "Vaulted";
     return "Not currently dropping";
   }
@@ -670,7 +689,7 @@
       </div>
       <div class="farm-grid">${cards || "<p class='muted'>No relics match that filter.</p>"}</div>`;
     if (window.WFImages) window.WFImages.bind(rootEl);
-    if (shown.length <= 300) linkifyNames(rootEl);
+    linkifyNames(rootEl);
     const jump = (opts && opts.jump) || state.relicJump;
     if (jump) {
       state.relicJump = null;
@@ -703,26 +722,31 @@
   function modDrawer(name, kind) {
     name = cleanName(name);
     const stats = ((state.drops && state.drops.stats) || {})[kind === "arcane" ? "arcanes" : "mods"] || {};
-    const rec = stats[name] || {};
-    const drop = lookupDrop(name);
+    let statsKey = stats[name] ? name : null;
+    if (!statsKey) {
+      const lk = Object.keys(stats).find((k) => k.toLowerCase() === name.toLowerCase());
+      if (lk) statsKey = lk;
+    }
+    const rec = statsKey ? stats[statsKey] : {};
+    const hasStats = !!statsKey;
+    const drop = lookupDrop(dropKeyFor(name));
     const maxRank = rec.maxRank != null ? rec.maxRank : ((rec.ranks || []).length ? rec.ranks.length - 1 : 0);
     const base = rec.baseDrain;
-    const maxDrain = base != null ? drainAt(base, maxRank) : null;
     const ranks = (rec.ranks || []).map((r) => `<li>Rank ${r.rank}: ${esc((r.text || "").replace(/\\n/g, " "))}</li>`).join("");
     const findHref = kind === "arcane"
       ? "#find-by-mod?arcane=" + encodeURIComponent(name)
       : "#find-by-mod?q=" + encodeURIComponent(name);
     openDrawer(`<h3 id="drawer-title">${esc(name)}</h3>
       ${img(name, "wf-thumb wf-thumb-lg")}
-      <dl class="kv">
+      ${hasStats ? `<dl class="kv">
         <dt>Type</dt><dd>${esc(rec.type || kind)}</dd>
-        ${kind !== "arcane" ? `<dt>Polarity</dt><dd>${esc(polarName(rec.polarity))} (${esc(rec.polarity || "none")})</dd>
+        ${kind !== "arcane" ? `<dt>Polarity</dt><dd>${esc(polarName(rec.polarity))}</dd>
         <dt>${Number(base) < 0 ? "Base capacity bonus" : "Base drain"}</dt><dd>${esc(base != null ? Math.abs(base) : "n/a")}</dd>
         <dt>Max rank</dt><dd>${esc(maxRank)}</dd>
         <dt>${Number(base) < 0 ? "Max capacity bonus" : "Max drain"}</dt><dd>${esc(capacityLine(base, maxRank))}</dd>
         <dt>Capacity math</dt><dd>${Number(base) < 0 ? "Aura and stance mods grant capacity. Matching polarity doubles the bonus. Opposite polarity keeps 80% of the bonus." : "Matching polarity halves drain, rounded up. A mismatched polarity raises drain by 25%, rounded to the nearest whole number with halves up. Drain at rank R is base + R."}</dd>` : ""}
         <dt>Rarity</dt><dd>${esc(rec.rarity || "n/a")}</dd>
-      </dl>
+      </dl>` : `<p class="muted">No stat data stored for this ${kind === "arcane" ? "arcane" : "mod"} yet.</p>`}
       <p>${esc(rec.description || "")}</p>
       ${ranks ? `<p class="muted">Rank-by-rank stats</p><ul class="modlist">${ranks}</ul>` : ""}
       <p class="muted">Where to farm</p>

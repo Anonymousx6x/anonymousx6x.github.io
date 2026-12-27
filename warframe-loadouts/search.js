@@ -12,6 +12,24 @@
     riven: ["riven slivers", "riven"],
     "lua thrax plasm": ["voidplumes", "lua thrax plasm", "thrax plasm"],
     eso: ["elite sanctuary onslaught", "eso"],
+    so: ["sanctuary onslaught", "so"],
+    pt: ["profit taker", "profit taker orb", "pt"],
+    poe: ["plains of eidolon", "cetus", "poe"],
+    nw: ["nightwave", "nw"],
+    mr: ["mastery rank", "mr"],
+    gs: ["galvanized", "gs"],
+    tridolon: ["eidolon", "tridolon"],
+    potato: ["orokin catalyst", "orokin reactor", "potato"],
+    potatoes: ["orokin catalyst", "orokin reactor", "potatoes"],
+    "blue potato": ["orokin catalyst", "blue potato"],
+    "gold potato": ["orokin reactor", "gold potato"],
+    "golden potato": ["orokin reactor", "golden potato"],
+    "potato seeds": ["orokin cell", "potato seeds"],
+    tomato: ["exilus adapter", "exilus warframe adapter", "exilus weapon adapter", "tomato"],
+    cabbage: ["relics", "void relics", "cabbage"],
+    "space mom": ["lotus", "space mom"],
+    clem: ["clem"],
+    nightwave: ["nightwave", "cred offerings"],
     "level cap": ["steel path", "level cap", "endurance"],
     "this week": ["this week", "weekly"],
     weekly: ["this week", "weekly"],
@@ -73,8 +91,8 @@
     "vitus essence": ["vitus essence"],
     "pathos clamps": ["pathos clamps"],
     holokeys: ["corrupted holokeys"],
-    "riven slivers": ["riven slivers"],
-    "archon shards": ["archon shards"],
+    "riven slivers": ["riven sliver", "riven slivers"],
+    "archon shards": ["archon shard", "archon shards"],
     vosfor: ["vosfor"],
     voidplumes: ["voidplumes"],
     "chimeric distillate": ["chimeric distillate"],
@@ -88,6 +106,8 @@
   function norm(text) {
     return String(text || "")
       .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
       .replace(/['’]/g, "")
       .replace(/[^a-z0-9]+/g, " ")
       .replace(/\s+/g, " ")
@@ -131,7 +151,7 @@
     for (const q of qt) {
       let best = 99;
       for (const t of tt) {
-        if (t.includes(q) || q.includes(t)) best = Math.min(best, 0);
+        if ((t.includes(q) || q.includes(t)) && Math.min(t.length, q.length) >= 4) best = Math.min(best, 0);
         else best = Math.min(best, levenshtein(q, t));
       }
       worst = Math.max(worst, best);
@@ -149,7 +169,7 @@
     for (const v of variants) {
       if (!v) continue;
       const vc = compact(v);
-      if (hay === v || hayC === vc || norm(entry.title) === v || compact(entry.title) === vc) best = Math.max(best, 140);
+      if (hay === v || hayC === vc || norm(entry.title) === v || compact(entry.title) === vc) best = Math.max(best, 145);
       else if ((entry.aliases || []).some((a) => norm(a) === v || compact(a) === vc)) best = Math.max(best, 135);
       else if (norm(entry.title).startsWith(v) || compact(entry.title).startsWith(vc)) best = Math.max(best, 110);
       else if (!short && (hay.startsWith(v) || hayC.startsWith(vc))) best = Math.max(best, 100);
@@ -163,6 +183,9 @@
     const tokens = norm(query).split(" ").filter(Boolean);
     if (tokens.length > 1 && tokens.every((t) => hay.includes(t) || hayC.includes(t))) {
       best = Math.max(best, 90);
+    }
+    if (tokens.length > 1 && tokens.some((t) => norm(entry.title) === t)) {
+      best += 25;
     }
     if (entry.step && tokens.some((t) => entry.step.includes(t) || t === "forma" || t === "god" || t === "budget")) {
       best += 8;
@@ -211,6 +234,12 @@
     add(index, { group: "Pages", title: "Best All-Round", subtitle: "Uriel loadout", href: "#all-round", aliases: ["best all round", "all round", "uriel"] });
     add(index, { group: "Pages", title: "Build Your Own", subtitle: "Arsenal editor", href: "#editor", aliases: ["build your own", "editor", "arsenal"] });
     add(index, { group: "Pages", title: "Find by Mod / Arcane / Helminth", subtitle: "Filter builds by mod, arcane, Helminth, mode, and Forma", href: "#find-by-mod", aliases: ["find by mod", "quick builds", "helminth"] });
+    add(index, { group: "Pages", title: "Nightwave", subtitle: "Weekly challenge track and Cred Offerings — Vauban parts and Nitain Extract rotate here", href: "#this-week", aliases: ["nightwave", "nw", "cred offerings"] });
+    add(index, { group: "Pages", title: "Clem", subtitle: "Darvo's Grineer ally — his weekly mission is on the This Week page", href: "#this-week", aliases: ["clem", "grakata"] });
+    add(index, { group: "Pages", title: "Kaithe", subtitle: "Your Duviri mount, earned and upgraded in Duviri", href: "#activities", aliases: ["kaithe", "horse", "duviri mount"] });
+    add(index, { group: "Pages", title: "Platinum", subtitle: "Premium currency. Every build on this site is farmable without spending it", href: "#help", aliases: ["platinum", "plat"] });
+    add(index, { group: "Pages", title: "Mastery Rank", subtitle: "Mastery Rank gates gear, daily caps, and Steel Path access", href: "#help", aliases: ["mastery rank", "mr"] });
+    add(index, { group: "Pages", title: "Lotus", subtitle: "The Lotus — your guide through the Origin System", href: "#help", aliases: ["lotus", "space mom"] });
     add(index, { group: "Pages", title: "Saved", subtitle: "Pinned and recently viewed builds", href: "#saved", aliases: ["saved", "favorites", "recent"] });
     add(index, { group: "Pages", title: "Companions", subtitle: "Companion Forma ladders", href: "#companions", aliases: ["companions", "pets"] });
     add(index, { group: "Live Timers", title: "Live Timers", subtitle: "Cycles, resets, Baro, fissures, Sortie, Archon Hunt", href: "#live", aliases: ["live", "timers", "cycles", "cetus", "eidolon", "night", "vallis", "deimos", "duviri", "fissures", "baro", "sortie", "archon", "reset", "live timers"] });
@@ -371,12 +400,27 @@
     scored.sort((a, b) => b.score - a.score || a.entry.title.localeCompare(b.entry.title));
     const seen = new Set();
     const out = [];
+    const groupCap = { Relics: 6, Items: 10 };
+    const counts = {};
+    const lim = limit || 40;
     for (const row of scored) {
       const key = row.entry.href + "|" + row.entry.title;
       if (seen.has(key)) continue;
+      const cap = groupCap[row.entry.group] || 14;
+      if ((counts[row.entry.group] || 0) >= cap) continue;
       seen.add(key);
+      counts[row.entry.group] = (counts[row.entry.group] || 0) + 1;
       out.push(row.entry);
-      if (out.length >= (limit || 40)) break;
+      if (out.length >= lim) break;
+    }
+    if (out.length < lim) {
+      for (const row of scored) {
+        const key = row.entry.href + "|" + row.entry.title;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        out.push(row.entry);
+        if (out.length >= lim) break;
+      }
     }
     return out;
   }

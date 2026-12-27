@@ -101,17 +101,20 @@
 
   function rollFromAnchor(anchorExpiry, state, next, durationFor, now) {
     let expiry = Date.parse(anchorExpiry);
-    let cur = state;
-    let nxt = next;
+    const cur = state;
+    const nxt = next;
     if (!Number.isFinite(expiry) || !cur) return null;
-    let guard = 0;
-    while (expiry <= now && guard < 500) {
-      cur = nxt;
-      nxt = durationFor.other(cur);
-      expiry += durationFor.ms(cur);
-      guard += 1;
-    }
-    return { state: cur, next: nxt, expiry };
+    if (expiry > now) return { state: cur, next: nxt, expiry };
+    const dA = durationFor.ms(cur);
+    const dB = durationFor.ms(nxt);
+    const period = dA + dB;
+    if (!(period > 0)) return null;
+    let elapsed = now - expiry;
+    const pairs = Math.floor(elapsed / period);
+    expiry += pairs * period;
+    elapsed -= pairs * period;
+    if (elapsed < dB) return { state: nxt, next: cur, expiry: expiry + dB };
+    return { state: cur, next: nxt, expiry: expiry + dB + dA };
   }
 
   function cetusCycle(now) {
@@ -639,10 +642,13 @@
       <button type="button" class="chip" data-fissure-path="sp" aria-pressed="${path === "sp" ? "true" : "false"}">Steel Path</button>
       ${tiers.map((t) => `<button type="button" class="chip" data-fissure-tier="${esc(t)}" aria-pressed="${tier === t ? "true" : "false"}">${esc(t)}</button>`).join("")}
     </div>`;
-    const rows = shown.map((g) => `<article class="live-card">
+    const rows = shown.map((g) => {
+      const liveMissions = (g.missions || []).filter((m) => !m.expiry || Date.parse(m.expiry) > now);
+      return `<article class="live-card">
       <div class="live-card-head"><h3>${esc(g.tier)}${g.steelPath ? " · Steel Path" : " · Normal"}</h3></div>
-      <ul class="modlist">${(g.missions || []).map((m) => `<li>${esc(m.node || m.mission || "")} · <span data-countdown="${esc(m.expiry || "")}">${esc(countdown(m.expiry))}</span></li>`).join("") || "<li>None listed</li>"}</ul>
-    </article>`).join("");
+      <ul class="modlist">${liveMissions.map((m) => `<li>${esc(m.node || m.mission || "")} · <span data-countdown="${esc(m.expiry || "")}">${esc(countdown(m.expiry))}</span></li>`).join("") || "<li>None active right now</li>"}</ul>
+    </article>`;
+    }).join("");
     return `<section class="live-section" id="live-fissures">
       <h3 class="section-title">Active Void Fissures</h3>
       ${pills}
@@ -680,7 +686,7 @@
         <p class="muted small" data-live-ago>Updated ${esc(ago(live.fetchedAt))} from the official world state.</p>
         ${fallbackNote()}
         <div class="live-grid">
-          ${live.sortie ? card("Sortie · " + live.sortie.boss, `<p>${esc((live.sortie.missions || []).map((m) => m.mission + " · " + m.modifier + " · " + m.node).join(" · "))}</p><p><a href="${esc(live.sortie.href)}">Sortie builds</a></p>`, live.sortie.href, live.sortie.expiry) : ""}
+          ${live.sortie ? card("Sortie · " + live.sortie.boss, `<p>${esc((live.sortie.missions || []).map((m) => m.mission + " · " + m.modifier + " · " + m.node).join(" · "))}</p><p><span class="act-link">Sortie builds</span></p>`, live.sortie.href, live.sortie.expiry) : ""}
           ${live.archonHunt ? card(live.archonHunt.archon, `<p>${esc((live.archonHunt.missions || []).map((m) => m.mission + " at " + m.node).join(" · "))}</p>`, live.archonHunt.href, live.archonHunt.expiry) : ""}
           ${live.circuit ? card("The Circuit", `<p>Normal: ${esc((live.circuit.normal || []).join(", "))}</p><p>Steel Path Incarnon: ${esc((live.circuit.steelPath || []).join(", "))}</p>`, live.circuit.href, live.circuit.expiry) : ""}
           ${live.baro ? card("Baro Ki'Teer · " + live.baro.status, `<p>${esc(live.baro.relay)}</p>${baroInv}`, "#live", live.baro.here ? live.baro.expiry : live.baro.activation) : ""}
@@ -696,7 +702,7 @@
         </section>
       </section>`;
     } else {
-      content = `<p class="muted">World-state content is unavailable (${esc(loadError || "missing")}). Cycle and reset clocks still tick from client-side math.</p>`;
+      content = `<p class="muted">Live timers are unavailable right now. Cycle and reset clocks still tick from client-side math.</p>`;
     }
     rootEl.innerHTML = `<h2 class="section-title">Live Timers</h2>
       <p class="lead">Cetus, Earth, Orb Vallis, Cambion Drift, Duviri, daily reset, weekly reset, and the current world-state activities.</p>
