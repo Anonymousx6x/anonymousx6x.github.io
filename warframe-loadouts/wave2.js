@@ -30,13 +30,19 @@
   }
 
   async function load() {
-    const [farming, mechanics, drops, relics, syndicates] = await Promise.all([
+    const [farming, mechanics, drops, relics, syndicates, stats] = await Promise.all([
       loadJson("data/farming.json").catch(() => ({ resources: [], categories: [], lootFrames: [] })),
       loadJson("data/mechanics.json").catch(() => ({ playbooks: [] })),
       loadJson("data/drops.json").catch(() => ({ items: {}, stats: { mods: {}, arcanes: {} } })),
       loadJson("data/relics.json").catch(() => ({ relics: {} })),
-      loadJson("data/syndicates.json").catch(() => ({ syndicates: [] }))
+      loadJson("data/syndicates.json").catch(() => ({ syndicates: [] })),
+      // Stat blocks (mods, arcanes, weapons, frames, abilities) live in their
+      // own file since 2026-12-27: drops.json alone exceeded the publish
+      // size ceiling with them embedded. If this fetch fails, drops simply
+      // carries no stats and every consumer already degrades gracefully.
+      loadJson("data/stats.json").catch(() => null)
     ]);
+    if (stats && typeof stats === "object" && drops && typeof drops === "object") drops.stats = stats;
     state.farming = farming;
     state.mechanics = mechanics;
     state.drops = drops;
