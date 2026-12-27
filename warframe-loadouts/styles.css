@@ -1362,3 +1362,89 @@ body.drawer-open { overflow: hidden; }
 }
 .item-own { margin: 8px 0 0; }
 .item-offer { margin-top: 10px; }
+
+/* ---------- Phone pass 2026-12-27: small-screen layout + organization ----------
+   Every rule below lives inside a phone-width or coarse-pointer media query,
+   so the desktop layout renders exactly as before. Presentation only: no data,
+   build content, or editor behavior changes. */
+@media (pointer: coarse) {
+  a, button, input, select, summary { touch-action: manipulation; }
+}
+
+@media (max-width: 760px) {
+  /* The sticky header was eating the screen and squeezing the global search
+     onto one row with the brand and the Ask/Help buttons. Give the search its
+     own full-width row: brand + Ask/Help on row one, search on row two, then
+     the section nav as a one-line scroller with a faded edge as a scroll hint. */
+  body {
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+  }
+  .masthead { gap: 4px; padding: 6px 0; }
+  .topbar-row { flex-wrap: wrap; row-gap: 6px; }
+  .brand-mini { order: 1; max-width: 40vw; }
+  .meta-row { order: 2; margin-left: auto; flex-wrap: nowrap; }
+  .global-search { order: 3; flex: 1 1 100%; }
+  .global-search-input { min-height: 48px; font-size: 1rem; }
+  .topnav {
+    gap: 4px 16px;
+    padding: 6px 2px 2px;
+    -webkit-mask-image: linear-gradient(90deg, #000 93%, transparent);
+    mask-image: linear-gradient(90deg, #000 93%, transparent);
+  }
+  .topnav a { min-height: 40px; padding: 6px 2px; }
+  html { scroll-padding-top: 168px; }
+  .farm-card { scroll-margin-top: 172px; }
+
+  /* Search results drop: let the subtitle wrap under the title instead of
+     squeezing or overflowing the row on a narrow screen. */
+  .search-drop .search-hit { flex-wrap: wrap; row-gap: 2px; }
+  .search-drop .search-hit .muted { flex: 1 1 100%; }
+
+  /* Thumb-sized tap targets. */
+  .chip { min-height: 44px; }
+  .slim-act { min-height: 44px; }
+  .act.sm { min-height: 44px; }
+  .ptab { min-height: 44px; }
+  .toggle.small { min-height: 44px; }
+  .az-btn { min-width: 40px; min-height: 44px; padding: 0 4px; }
+  .farm-loot, .mod-chip, .item-chip, .farm-pill { min-height: 44px; }
+  .issue-affected { padding: 8px 10px; }
+
+  /* Smallest labels step up to a readable phone size. */
+  .pips { font-size: 0.72rem; }
+  .slot-name { font-size: 0.75rem; }
+  .flag, .group-tag, .kicker { font-size: 12px; }
+  .az-btn { font-size: 13px; }
+  .filter-field { font-size: 13px; }
+  .ft-lab, .ft-sub { font-size: 0.78rem; }
+  .notown-badge { font-size: 0.75rem; }
+  .wf-fallback { font-size: 0.8rem; }
+  .farm-badge, .farm-rank, .fb-label { font-size: 0.85rem; }
+  .issue-kicker { font-size: 0.8rem; }
+  .tag-source { font-size: 0.85rem; }
+
+  /* Card and panel padding gives content back its width. */
+  .build { padding: 20px 16px 22px; }
+  .bcard { padding: 16px; }
+  .slot { padding: 14px; }
+  .arsenal { padding: 12px; }
+  .modal-overlay { padding: 10px; }
+  .cat-card { min-height: 0; }
+  .kv { grid-template-columns: 92px 1fr; }
+  .frame-row { padding: 12px 10px; gap: 10px; }
+
+  /* The syndicate drawer table had no styles at any size; on the phone it
+     gets a compact full-width treatment inside the full-width drawer. */
+  .wf-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  .wf-table th, .wf-table td {
+    text-align: left;
+    vertical-align: top;
+    padding: 6px 4px;
+    border-top: 1px solid var(--line);
+    overflow-wrap: break-word;
+  }
+
+  /* Editor bar fields share rows two-up instead of stacking full width. */
+  .ars-bar .field.inline { flex: 1 1 42%; min-width: 0; }
+}
