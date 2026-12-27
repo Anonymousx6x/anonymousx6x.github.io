@@ -1,4 +1,8 @@
-/* Live timers and "Now in game" panel. Cycle math runs on the client every second. */
+/* Live timers and "Now in game" panel. World state is fetched live in the
+   browser from the community world-state API and refreshed every few minutes;
+   countdowns tick on the client every second from the activity timestamps.
+   The committed data/live.json is only a fallback for when the live fetch
+   cannot be reached, and the page says so when that snapshot is stale. */
 (function (root) {
   "use strict";
 
@@ -7,6 +11,46 @@
   let loadError = "";
   let timer = null;
   let fissureFilter = { path: "", tier: "" };
+
+  const API_URL = "https://api.warframestat.us/pc/";
+  const REFRESH_MS = 3 * 60 * 1000;
+  const NOTICE_STALE_MS = 60 * 60 * 1000;
+  const BOSS_FULL = {
+    "Lech Kril": "Lieutenant Lech Kril",
+    "Vay Hek": "Councilor Vay Hek",
+    "Sargas Ruk": "General Sargas Ruk"
+  };
+  const DESCENDIA_TYPES = {
+    DT_BREAK_TARGETS: "Destroy Hologlobes",
+    DT_LOOT_CREATURES: "Gruzzling Plunder",
+    DT_ALCHEMY: "Alchemy",
+    DT_INTERCEPTION: "Mobile Interception",
+    DT_INFESTED_SALVAGE: "Infested Salvage",
+    DT_SABOTAGE_HIVE: "Hive",
+    DT_PROTOFRAME: "Protoframe room",
+    DT_CAPTURE: "Capture",
+    DT_MIMICS: "Plunder Roulette",
+    DT_COLLECTION: "Void Flood",
+    DT_BOSS: "Assassination",
+    DT_EXTERMINATE: "Exterminate",
+    DT_NETRACELLS: "Targeted Elimination",
+    DT_SABOTAGE_DEFENSE: "Defense",
+    DT_DEFENSE: "Defense",
+    DT_EXCAVATION: "Excavation",
+    DT_PRESURE_GAUGE: "Volatile",
+    DT_UNIQUE: "Special challenge",
+    DT_SHRINE_DEFENSE: "Shrine Defense",
+    DT_LOOT: "Loot"
+  };
+  const MOOD_ORDER = ["Sorrow", "Fear", "Joy", "Anger", "Envy"];
+
+  let fileLive = null;
+  let liveSource = "file";
+  let lastLiveOk = 0;
+  let mountedIds = null;
+  let mountedWeekly = null;
+  let livePageShown = false;
+  let refreshTimer = null;
 
   const CETUS_DAY = 100 * 60 * 1000;
   const CETUS_NIGHT = 50 * 60 * 1000;
@@ -233,17 +277,252 @@
     return [cetusCycle(now), earthCycle(now), vallisCycle(now), cambionCycle(now), duviriCycle(now)];
   }
 
+  function cap(s) {
+    s = String(s || "");
+    return s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+  }
+
+  function weekWindow(now) {
+    const d = new Date(now);
+    const sinceMon = (d.getUTCDay() + 6) % 7;
+    const start = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - sinceMon, 0, 0, 0, 0);
+    return { activation: new Date(start).toISOString(), expiry: new Date(start + 7 * 24 * 60 * 60 * 1000).toISOString() };
+  }
+
+  function groupApiFissures(rows, storm) {
+    const groups = {};
+    (rows || []).filter((f) => !!f.isStorm === storm).forEach((f) => {
+      const steel = storm ? false : !!f.isHard;
+      const key = f.tier + "|" + (steel ? "sp" : "n");
+      if (!groups[key]) groups[key] = { tier: f.tier, tierNum: f.tierNum || 99, steelPath: steel, missions: [] };
+      groups[key].missions.push({ node: f.node || "", nodeId: "", mission: f.missionType || "", expiry: f.expiry || "", activation: f.activation || "" });
+    });
+    return Object.values(groups)
+      .sort((a, b) => a.tierNum - b.tierNum || Number(a.steelPath) - Number(b.steelPath))
+      .map((g) => {
+        g.missions.sort((a, b) => Date.parse(a.expiry) - Date.parse(b.expiry));
+        return { tier: g.tier, steelPath: g.steelPath, missions: g.missions };
+      });
+  }
+
+  /* Map one community-API world-state payload into the exact shape the
+     renderers below already consume. Anything the API cannot supply keeps
+     the fallback file's value (Prime Resurgence picks are the one rendered
+     field with no clean API equivalent, so they stay on the file). */
+  function mapWorldState(api, base) {
+    if (!api || typeof api !== "object") return null;
+    const out = Object.assign({}, base || {});
+    const now = Date.now();
+    out.source = API_URL;
+    out.fetchedAt = api.timestamp || new Date(now).toISOString();
+    out.worldTime = api.timestamp || out.fetchedAt;
+    if (api.buildLabel) {
+      out.buildLabel = api.buildLabel;
+      out.version = String(api.buildLabel).split("/")[0];
+    }
+    if (api.sortie && Array.isArray(api.sortie.variants)) {
+      out.sortie = {
+        boss: BOSS_FULL[api.sortie.boss] || api.sortie.boss || "",
+        bossId: "",
+        activation: api.sortie.activation || "",
+        expiry: api.sortie.expiry || "",
+        href: (base && base.sortie && base.sortie.href) || "#activities/sortie",
+        missions: api.sortie.variants.map((v) => ({ mission: v.missionType || "", modifier: v.modifier || "", node: v.node || "" }))
+      };
+    }
+    if (api.archonHunt && Array.isArray(api.archonHunt.missions)) {
+      out.archonHunt = {
+        archon: api.archonHunt.boss || "",
+        bossId: "",
+        activation: api.archonHunt.activation || "",
+        expiry: api.archonHunt.expiry || "",
+        href: (base && base.archonHunt && base.archonHunt.href) || "#activities/archon-hunt",
+        missions: api.archonHunt.missions.map((m) => ({ mission: m.type || "", node: m.node || "" }))
+      };
+    }
+    if (api.voidTrader) {
+      const vt = api.voidTrader;
+      const here = Date.parse(vt.activation) <= now && now < Date.parse(vt.expiry);
+      out.baro = {
+        name: vt.character || "Baro Ki'Teer",
+        here,
+        status: here ? "Here now" : "Arriving",
+        relay: vt.location || "",
+        node: "",
+        activation: vt.activation || "",
+        expiry: vt.expiry || "",
+        href: (base && base.baro && base.baro.href) || "#weekly",
+        inventory: (vt.inventory || []).map((it) => ({ name: it.item || "", ducats: it.ducats, credits: it.credits }))
+      };
+    }
+    if (api.vaultTrader) {
+      const prev = (base && base.primeResurgence) || {};
+      out.primeResurgence = {
+        activation: api.vaultTrader.activation || prev.activation || "",
+        expiry: api.vaultTrader.expiry || prev.expiry || "",
+        href: prev.href || "#weekly",
+        featured: prev.featured || []
+      };
+    }
+    const cycles = Object.assign({}, out.cycles || {});
+    if (api.duviriCycle) {
+      const dc = api.duviriCycle;
+      const choices = {};
+      (dc.choices || []).forEach((c) => { choices[c.category] = c.choices || []; });
+      if (choices.normal || choices.hard) {
+        const win = weekWindow(now);
+        out.circuit = {
+          activation: win.activation,
+          expiry: win.expiry,
+          href: (base && base.circuit && base.circuit.href) || "#activities/duviri-circuit",
+          normal: choices.normal || [],
+          steelPath: choices.hard || []
+        };
+      }
+      const mood = cap(dc.state);
+      const mi = MOOD_ORDER.indexOf(mood);
+      cycles.duviri = {
+        place: "Duviri",
+        state: mood,
+        next: mi >= 0 ? MOOD_ORDER[(mi + 1) % MOOD_ORDER.length] : "",
+        expiry: dc.expiry || "",
+        href: "#activities/duviri-circuit"
+      };
+    }
+    if (api.cetusCycle) {
+      const cc = api.cetusCycle;
+      const isDay = cc.isDay != null ? !!cc.isDay : String(cc.state).toLowerCase() === "day";
+      const expMs = Date.parse(cc.expiry);
+      cycles.cetus = {
+        place: "Plains of Eidolon / Cetus",
+        state: isDay ? "Day" : "Night",
+        next: isDay ? "Night" : "Day",
+        expiry: cc.expiry || "",
+        bountyExpiry: Number.isFinite(expMs) ? new Date(expMs + (isDay ? CETUS_NIGHT : 0)).toISOString() : "",
+        href: "#activities"
+      };
+    }
+    if (api.vallisCycle) {
+      const vc = api.vallisCycle;
+      const isWarm = vc.isWarm != null ? !!vc.isWarm : String(vc.state).toLowerCase() === "warm";
+      cycles.vallis = {
+        place: "Orb Vallis",
+        state: isWarm ? "Warm" : "Cold",
+        next: isWarm ? "Cold" : "Warm",
+        expiry: vc.expiry || "",
+        href: "#activities"
+      };
+    }
+    if (api.cambionCycle) {
+      const kc = api.cambionCycle;
+      const isFass = String(kc.state || kc.active || "").toLowerCase() === "fass";
+      cycles.cambion = {
+        place: "Cambion Drift",
+        state: isFass ? "Fass" : "Vome",
+        next: isFass ? "Vome" : "Fass",
+        expiry: kc.expiry || "",
+        href: "#activities"
+      };
+    }
+    out.cycles = cycles;
+    if (Array.isArray(api.fissures) && api.fissures.length) {
+      out.fissures = groupApiFissures(api.fissures, false);
+      out.voidStorms = groupApiFissures(api.fissures, true);
+    }
+    if (Array.isArray(api.archimedeas) && api.archimedeas.length) {
+      out.archimedea = api.archimedeas.map((a) => {
+        const type = String(a.typeKey || a.type || "").replace(/\s+/g, "");
+        return {
+          name: type === "CT_HEX" ? "Temporal Archimedea" : "Deep Archimedea",
+          type,
+          activation: a.activation || "",
+          expiry: a.expiry || "",
+          href: type === "CT_HEX" ? "#activities/temporal-archimedea" : "#activities/deep-archimedea",
+          missions: (a.missions || []).map((m) => ({
+            faction: m.faction || "",
+            mission: m.missionType || "",
+            deviations: m.deviation && m.deviation.name ? [m.deviation.name] : [],
+            risks: (m.risks || []).map((r) => r.name || "").filter(Boolean)
+          })),
+          personal: (a.personalModifiers || []).map((p) => p.name || "").filter(Boolean)
+        };
+      });
+    }
+    if (api.descendia && Array.isArray(api.descendia.challenges)) {
+      out.descendia = {
+        activation: api.descendia.activation || "",
+        expiry: api.descendia.expiry || "",
+        href: (base && base.descendia && base.descendia.href) || "#activities/the-descendia",
+        floors: api.descendia.challenges.map((c) => ({
+          floor: c.index,
+          type: DESCENDIA_TYPES[c.typeKey] || String(c.typeKey || "").replace(/^DT_/, "").replace(/_/g, " "),
+          challenge: c.challenge || ""
+        }))
+      };
+    }
+    return out;
+  }
+
+  function rerenderLive() {
+    if (mountedIds) mount(mountedIds, mountedWeekly);
+    if (livePageShown) renderLivePage();
+  }
+
+  async function fetchLiveApi(timeoutMs) {
+    const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const t = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs || 15000) : null;
+    try {
+      const res = await fetch(API_URL, { cache: "no-store", signal: ctrl ? ctrl.signal : undefined, headers: { Accept: "application/json" } });
+      if (!res.ok) throw new Error("live feed " + res.status);
+      const mapped = mapWorldState(await res.json(), fileLive || live);
+      if (!mapped) throw new Error("live feed shape");
+      live = mapped;
+      liveSource = "live";
+      lastLiveOk = Date.now();
+      loadError = "";
+      rerenderLive();
+      return live;
+    } catch (err) {
+      return null;
+    } finally {
+      if (t) clearTimeout(t);
+    }
+  }
+
+  function startRefresh() {
+    if (refreshTimer) return;
+    refreshTimer = setInterval(() => { fetchLiveApi(15000); }, REFRESH_MS);
+    if (typeof document !== "undefined" && document.addEventListener) {
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && Date.now() - lastLiveOk > REFRESH_MS) fetchLiveApi(15000);
+      });
+    }
+  }
+
   async function load() {
     try {
       const res = await fetch("data/live.json", { cache: "no-store" });
       if (!res.ok) throw new Error("live.json " + res.status);
-      live = await res.json();
+      fileLive = await res.json();
+      if (!live) live = fileLive;
       loadError = "";
     } catch (err) {
-      live = null;
-      loadError = err.message || "missing";
+      if (!live) {
+        live = null;
+        loadError = err.message || "missing";
+      }
     }
+    startRefresh();
+    await fetchLiveApi(10000);
     return live;
+  }
+
+  /* Shown only while the page is actually running on the saved snapshot
+     and that snapshot is old: never during normal live operation. */
+  function fallbackNote() {
+    if (liveSource === "live" || !live || !live.fetchedAt) return "";
+    if (Date.now() - Date.parse(live.fetchedAt) <= NOTICE_STALE_MS) return "";
+    return `<p class="muted small live-stale-note">The live feed could not be reached, so this page is showing the last saved snapshot from ${esc(localStamp(Date.parse(live.fetchedAt)))}. Countdowns still tick from that snapshot.</p>`;
   }
 
   function cycleCard(c, now) {
@@ -336,6 +615,7 @@
         <span class="muted small" data-live-ago>Updated ${esc(ago(live.fetchedAt))}</span>
       </div>
       <p class="muted small">Game build ${esc(live.version || live.buildLabel || "")}. Cycle timers tick on this page from client-side math, even between world-state refreshes.</p>
+      ${fallbackNote()}
       <p><a class="act primary" href="#live">Open Live Timers</a></p>
       ${summaryCycles(now)}
       <div class="live-grid">${sortie}${archon}${baro}${vault}${circuit}${arch}${desc}${fissures}${storms}</div>
@@ -374,6 +654,7 @@
   function renderLivePage() {
     const rootEl = document.getElementById("live-root");
     if (!rootEl) return;
+    livePageShown = true;
     const now = Date.now();
     const daily = nextDailyReset(now);
     const weekly = nextWeeklyReset(now);
@@ -386,7 +667,7 @@
     </section>`;
     const cycleHtml = `<section class="live-section" id="live-cycles">
       <h3 class="section-title">Open-world cycles</h3>
-      <p class="muted">These clocks roll forward on this device every second, so they stay current between 30-minute world-state refreshes.</p>
+      <p class="muted">These clocks roll forward on this device every second, so they stay current between live refreshes.</p>
       <div class="live-cycles">${cyclesNow(now).map((c) => cycleCard(c, now)).join("")}</div>
     </section>`;
     let content = "";
@@ -397,6 +678,7 @@
       content = `<section class="live-section" id="live-content">
         <h3 class="section-title">Active in-game content</h3>
         <p class="muted small" data-live-ago>Updated ${esc(ago(live.fetchedAt))} from the official world state.</p>
+        ${fallbackNote()}
         <div class="live-grid">
           ${live.sortie ? card("Sortie · " + live.sortie.boss, `<p>${esc((live.sortie.missions || []).map((m) => m.mission + " · " + m.modifier + " · " + m.node).join(" · "))}</p><p><a href="${esc(live.sortie.href)}">Sortie builds</a></p>`, live.sortie.href, live.sortie.expiry) : ""}
           ${live.archonHunt ? card(live.archonHunt.archon, `<p>${esc((live.archonHunt.missions || []).map((m) => m.mission + " at " + m.node).join(" · "))}</p>`, live.archonHunt.href, live.archonHunt.expiry) : ""}
@@ -456,6 +738,8 @@
   }
 
   function mount(ids, weekly) {
+    mountedIds = ids || [];
+    mountedWeekly = weekly;
     (ids || []).forEach((id) => {
       const el = document.getElementById(id);
       if (el) el.innerHTML = render(weekly);
@@ -485,7 +769,8 @@
   }
 
   root.WFLive = {
-    load, render, mount, renderLivePage, bind, startTimer, cyclesNow, cetusCycle, earthCycle, vallisCycle, cambionCycle, duviriCycle,
+    load, render, mount, renderLivePage, bind, startTimer, cyclesNow, cetusCycle, earthCycle, vallisCycle, cambionCycle, duviriCycle, mapWorldState,
+    get source() { return liveSource; },
     get data() { return live; }, get error() { return loadError; }
   };
 })(typeof window !== "undefined" ? window : globalThis);

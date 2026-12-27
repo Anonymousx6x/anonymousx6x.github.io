@@ -135,7 +135,7 @@
       }
     } catch { /* best-effort */ }
     try {
-      const live = await loadData("live.json");
+      const live = (window.WFLive && window.WFLive.data) || (await loadData("live.json"));
       const bits = [];
       if (live.sortie) bits.push("Sortie: " + live.sortie.boss + " until " + live.sortie.expiry);
       if (live.archonHunt) bits.push("Archon Hunt: " + live.archonHunt.archon + " until " + live.archonHunt.expiry);

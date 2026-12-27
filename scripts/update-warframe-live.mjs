@@ -1,6 +1,11 @@
 #!/usr/bin/env node
-/* Fetch the official Warframe world state and write a static live.json
-   for the GitHub Pages app. Node built-ins only. No API key. */
+/* Fetch the Warframe world state and write a static live.json for the
+   GitHub Pages app. Primary source is the official world-state feed; if
+   that host cannot be reached (it has refused hosted runner IPs while
+   answering elsewhere), fall back to the community world-state API,
+   which serves the same state in a parsed form. The app itself fetches
+   live in the browser, so this file is the offline fallback snapshot.
+   Node built-ins only. No API key. */
 
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -10,6 +15,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(ROOT, "warframe-loadouts/data/live.json");
 const MAPS = join(ROOT, "warframe-loadouts/data/world-maps.json");
 const SOURCE = "https://api.warframe.com/cdn/worldState.php";
+const ALT_SOURCE = "https://api.warframestat.us/pc/";
 
 const MISSIONS = {
   MT_ASSASSINATION: "Assassination",
@@ -404,6 +410,46 @@ async function fetchWorldState() {
   throw new Error("worldState fetch failed: " + errors.join(" | "));
 }
 
+async function fetchApiState() {
+  const UA = "Mozilla/5.0 (compatible; WarframeLoadoutsLive/1.0; +https://anonymousx6x.github.io/warframe-loadouts/)";
+  const errors = [];
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const res = await fetch(ALT_SOURCE, {
+        headers: {
+          Accept: "application/json",
+          "Accept-Language": "en-US,en;q=0.9",
+          "User-Agent": UA
+        },
+        signal: AbortSignal.timeout(30000)
+      });
+      if (!res.ok) throw new Error("community API HTTP " + res.status);
+      return await res.json();
+    } catch (err) {
+      errors.push("api attempt " + attempt + ": " + (err && err.message));
+      console.error(errors[errors.length - 1]);
+      if (attempt < 3) await new Promise((r) => setTimeout(r, 2000 * attempt));
+    }
+  }
+  try {
+    const { execFile } = await import("node:child_process");
+    const { promisify } = await import("node:util");
+    const run = promisify(execFile);
+    const { stdout } = await run("curl", [
+      "-fsSL", "--max-time", "40",
+      "-H", "Accept: application/json",
+      "-H", "Accept-Language: en-US,en;q=0.9",
+      "-A", UA,
+      ALT_SOURCE
+    ], { maxBuffer: 32 * 1024 * 1024 });
+    return JSON.parse(stdout);
+  } catch (err) {
+    errors.push("api curl fallback: " + (err && err.message));
+    console.error(errors[errors.length - 1]);
+  }
+  throw new Error("community API fetch failed: " + errors.join(" | "));
+}
+
 function syndicateExpiry(ws, tag) {
   const row = (ws.SyndicateMissions || []).find((s) => s.Tag === tag);
   return mongoMs(row && row.Expiry);
@@ -615,6 +661,181 @@ function translate(ws, maps) {
   };
 }
 
+function groupApiFissures(rows, storm) {
+  const groups = {};
+  for (const f of rows || []) {
+    if (!!f.isStorm !== storm) continue;
+    const exp = Date.parse(f.expiry);
+    if (Number.isFinite(exp) && exp <= Date.now()) continue;
+    const steel = storm ? false : !!f.isHard;
+    const key = `${f.tier}|${steel ? "sp" : "normal"}`;
+    if (!groups[key]) groups[key] = { tier: f.tier, tierNum: f.tierNum || 99, steelPath: steel, missions: [] };
+    groups[key].missions.push({
+      node: f.node || "",
+      nodeId: "",
+      mission: f.missionType || "",
+      expiry: f.expiry || "",
+      activation: f.activation || ""
+    });
+  }
+  return Object.values(groups)
+    .sort((a, b) => a.tierNum - b.tierNum || Number(a.steelPath) - Number(b.steelPath))
+    .map((g) => ({ tier: g.tier, steelPath: g.steelPath, missions: g.missions }));
+}
+
+/* Same live.json shape as translate(), built from the community API's
+   parsed payload. Used only when the official feed cannot be reached. */
+function translateApi(api) {
+  const nowMs = Date.now();
+  const bossFull = (b) => ({ "Lech Kril": "Lieutenant Lech Kril", "Vay Hek": "Councilor Vay Hek", "Sargas Ruk": "General Sargas Ruk" }[b] || b || "");
+  const vt = api.voidTrader || null;
+  const baroHere = !!(vt && Date.parse(vt.activation) <= nowMs && nowMs < Date.parse(vt.expiry));
+  const choices = {};
+  for (const c of (api.duviriCycle && api.duviriCycle.choices) || []) choices[c.category] = c.choices || [];
+  const weekStart = (() => {
+    const d = new Date(nowMs);
+    const sinceMon = (d.getUTCDay() + 6) % 7;
+    return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - sinceMon, 0, 0, 0, 0);
+  })();
+  const featured = [];
+  for (const it of (api.vaultTrader && api.vaultTrader.inventory) || []) {
+    const name = String(it.item || "")
+      .replace(/^M P V /, "")
+      .replace(/ (Single|Dual) Pack$/, "")
+      .replace(/ (Sidearm |Melee |Primary |Secondary )?Weapon$/, "")
+      .replace(/ Sentinel Power Suit$/, "")
+      .trim();
+    if (name && !featured.includes(name)) featured.push(name);
+    if (featured.length >= 12) break;
+  }
+  const cetusApi = api.cetusCycle || null;
+  const cetusIsDay = cetusApi ? (cetusApi.isDay != null ? !!cetusApi.isDay : String(cetusApi.state).toLowerCase() === "day") : null;
+  const moods = ["Sorrow", "Fear", "Joy", "Anger", "Envy"];
+  const mood = api.duviriCycle ? String(api.duviriCycle.state || "").replace(/^\w/, (ch) => ch.toUpperCase()) : "";
+  const moodIdx = moods.indexOf(mood);
+  const vallisWarm = api.vallisCycle ? (api.vallisCycle.isWarm != null ? !!api.vallisCycle.isWarm : String(api.vallisCycle.state).toLowerCase() === "warm") : null;
+  const cambionFass = api.cambionCycle ? String(api.cambionCycle.state || "").toLowerCase() === "fass" : null;
+
+  return {
+    source: ALT_SOURCE,
+    fetchedAt: new Date().toISOString(),
+    worldTime: api.timestamp || new Date(nowMs).toISOString(),
+    buildLabel: api.buildLabel || "",
+    version: String(api.buildLabel || "").split("/")[0] || "",
+    sortie: api.sortie && {
+      boss: bossFull(api.sortie.boss),
+      bossId: "",
+      activation: api.sortie.activation,
+      expiry: api.sortie.expiry,
+      href: "#activities/sortie",
+      missions: (api.sortie.variants || []).map((v) => ({
+        mission: v.missionType || "",
+        modifier: v.modifier || "",
+        node: v.node || ""
+      }))
+    },
+    archonHunt: api.archonHunt && {
+      archon: api.archonHunt.boss || "",
+      bossId: "",
+      activation: api.archonHunt.activation,
+      expiry: api.archonHunt.expiry,
+      href: "#activities/archon-hunt",
+      missions: (api.archonHunt.missions || []).map((m) => ({
+        mission: m.type || "",
+        node: m.node || ""
+      }))
+    },
+    baro: vt && {
+      name: vt.character || "Baro Ki'Teer",
+      here: baroHere,
+      status: baroHere ? "Here now" : "Arriving",
+      relay: vt.location || "",
+      node: "",
+      activation: vt.activation,
+      expiry: vt.expiry,
+      href: "#weekly",
+      inventory: (vt.inventory || []).map((it) => ({
+        name: it.item || "",
+        ducats: it.ducats ?? null,
+        credits: it.credits ?? null
+      }))
+    },
+    primeResurgence: api.vaultTrader && {
+      activation: api.vaultTrader.activation,
+      expiry: api.vaultTrader.expiry,
+      href: "#weekly",
+      featured
+    },
+    circuit: (choices.normal || choices.hard) ? {
+      activation: iso(weekStart),
+      expiry: iso(weekStart + 7 * 24 * 60 * 60 * 1000),
+      href: "#activities/duviri-circuit",
+      normal: choices.normal || [],
+      steelPath: choices.hard || []
+    } : null,
+    fissures: groupApiFissures(api.fissures, false),
+    voidStorms: groupApiFissures(api.fissures, true),
+    archimedea: (api.archimedeas || []).map((a) => {
+      const type = String(a.typeKey || a.type || "").replace(/\s+/g, "");
+      return {
+        name: type === "CT_HEX" ? "Temporal Archimedea" : "Deep Archimedea",
+        type,
+        activation: a.activation,
+        expiry: a.expiry,
+        href: type === "CT_HEX" ? "#activities/temporal-archimedea" : "#activities/deep-archimedea",
+        missions: (a.missions || []).map((m) => ({
+          faction: m.faction || "",
+          mission: m.missionType || "",
+          deviations: m.deviation && m.deviation.name ? [m.deviation.name] : [],
+          risks: (m.risks || []).map((r) => r.name || "").filter(Boolean)
+        })),
+        personal: (a.personalModifiers || []).map((p) => p.name || "").filter(Boolean)
+      };
+    }),
+    descendia: api.descendia && {
+      activation: api.descendia.activation,
+      expiry: api.descendia.expiry,
+      href: "#activities/the-descendia",
+      floors: (api.descendia.challenges || []).map((c) => ({
+        floor: c.index,
+        type: DESCENDIA[c.typeKey] || String(c.typeKey || "").replace(/^DT_/, "").replace(/_/g, " "),
+        challenge: c.challenge || ""
+      }))
+    },
+    cycles: {
+      cetus: cetusApi && {
+        place: "Plains of Eidolon / Cetus",
+        state: cetusIsDay ? "Day" : "Night",
+        next: cetusIsDay ? "Night" : "Day",
+        expiry: cetusApi.expiry,
+        bountyExpiry: iso(Date.parse(cetusApi.expiry) + (cetusIsDay ? 50 * 60 * 1000 : 0)),
+        href: "#activities"
+      },
+      vallis: api.vallisCycle && {
+        place: "Orb Vallis",
+        state: vallisWarm ? "Warm" : "Cold",
+        next: vallisWarm ? "Cold" : "Warm",
+        expiry: api.vallisCycle.expiry,
+        href: "#activities"
+      },
+      cambion: api.cambionCycle && {
+        place: "Cambion Drift",
+        state: cambionFass ? "Fass" : "Vome",
+        next: cambionFass ? "Vome" : "Fass",
+        expiry: api.cambionCycle.expiry,
+        href: "#activities"
+      },
+      duviri: api.duviriCycle && {
+        place: "Duviri",
+        state: mood,
+        next: moodIdx >= 0 ? moods[(moodIdx + 1) % moods.length] : "",
+        expiry: api.duviriCycle.expiry,
+        href: "#activities/duviri-circuit"
+      }
+    }
+  };
+}
+
 function stableString(obj) {
   return JSON.stringify(obj, null, 2) + "\n";
 }
@@ -637,8 +858,18 @@ function comparable(obj) {
 
 async function main() {
   const maps = loadMaps();
-  const ws = await fetchWorldState();
-  const live = translate(ws, maps);
+  let live;
+  if (process.env.LIVE_SOURCE === "api") {
+    live = translateApi(await fetchApiState());
+  } else {
+    try {
+      const ws = await fetchWorldState();
+      live = translate(ws, maps);
+    } catch (err) {
+      console.error("official world state failed; falling back to the community API:", err && err.message);
+      live = translateApi(await fetchApiState());
+    }
+  }
   const next = stableString(live);
   if (existsSync(OUT)) {
     try {
@@ -659,3 +890,4 @@ main().catch((err) => {
   console.error(err);
   process.exit(1);
 });
+
