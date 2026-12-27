@@ -1547,3 +1547,38 @@ body.sheet-open { overflow: hidden; }
   #main { padding-bottom: calc(var(--bnb-row) + (var(--bnb-pad) * 2) + 12px + env(safe-area-inset-bottom)); }
   .arsenal { padding-bottom: calc(var(--bnb-row) + (var(--bnb-pad) * 2) + 28px + env(safe-area-inset-bottom)); }
 }
+
+/* ---------- Phone header fix 2026-12-27, third round (rendered check) ----------
+   A rendered phone check caught content stopping half-hidden behind
+   the sticky masthead: a Forma line and mod card lines sat bisected
+   at the header's bottom edge at ordinary scroll stops. Measured
+   from this stylesheet, the phone masthead stands about 163px tall
+   (masthead padding 6 + 6 and its 1px border, topbar row one 44px
+   for the Ask and Help buttons, row gap 6px, search row 48px,
+   masthead gap 4px, nav row 48px), so the 168px scroll padding left
+   only about 5px of slack, and none at all at widths narrow enough
+   to wrap the button row or under larger text. Worse, no padding
+   protects an ordinary scroll stop: content passes under a sticky
+   header by design, and the 94 percent opaque blurred background
+   left the covered line ghosted through it. The robust fix is to
+   take the phone masthead out of the sticky layer entirely: it
+   scrolls away with the page, the fixed bottom bar already gives
+   constant navigation, and nothing can ever sit underneath it. Its
+   background is fully opaque regardless. With no sticky element at
+   the top, anchored jumps and the editor's scrollIntoView landings
+   need only a small breathing offset, so the phone scroll padding
+   drops from 168px to 12px and farm cards take the same scroll
+   margin (the 172px phone rule above is superseded on the phone;
+   the base 120px farm margin and the desktop 184px clearance in
+   the min-width blocks above are untouched, and the desktop
+   masthead stays sticky). */
+@media (max-width: 760px) {
+  .masthead {
+    position: static;
+    background: rgb(7, 11, 29);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  html { scroll-padding-top: 12px; }
+  .farm-card { scroll-margin-top: 12px; }
+}
