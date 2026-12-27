@@ -573,12 +573,18 @@
   }
   /* ---------- Atlas Prime demo: in-place not-owned replacement ----------
      When a mod is marked not owned, rank the substitutes with the same
-     alternatives engine the variant panel uses, then keep only the ones
-     that fit this exact build as it stands (highest rank whose swapped
-     config still fits the remaining capacity, no Forma changes). Mods the
-     user has marked not owned at any point this session are never offered
-     back. The best one is offered in place with a one-line reason and a
-     single tap to accept; the next two sit under it. */
+     alternatives engine the variant panel uses. Mods the user has marked
+     not owned at any point this session are never offered back. The
+     closest one is offered in place with a one-line reason and a single
+     tap to accept; the next two sit under it.
+     Owner ruling (2026-12-27): his God builds stay at god mode. The
+     published build never changes and is never presented as adjustable
+     downward; a swap is the user's own choice, so offers are ranked by
+     closeness to what the marked mod does for this build, not by what
+     happens to fit untouched, and a mod whose headline effect works
+     against the build can be listed as an option with its tradeoff but
+     can never be the recommended pick. An offer that only fits once the
+     Forma plan adjusts carries that note instead of being demoted. */
   function fitFor(key, name) {
     const m = S.mods[name];
     if (!m) return null;
@@ -633,27 +639,96 @@
     const re = key === "top" ? rt.cfg.top : key === "exilus" ? rt.cfg.exilus : rt.cfg.slots[Number(key.slice(1))];
     return { rank: re && re.rank != null ? re.rank : m.r, part: partOf(rt.ev, key), ev: rt.ev, rtCfg: rt.cfg };
   }
+  let statVocabCache = null;
+  function statVocab() {
+    if (statVocabCache) return statVocabCache;
+    const A = window.WFAlts;
+    const set = new Set();
+    if (A) Object.keys(S.mods).forEach((n) => A.familyOf(S.mods[n]).forEach((s) => { if (s) set.add(s); }));
+    statVocabCache = [...set].sort((a, b) => b.length - a.length);
+    return statVocabCache;
+  }
+  // The stats a mod's text actually names, longest match first, in the
+  // order the text gives them. The alternatives engine only parses
+  // standard-format stat lines, so prose mods (most auras) parse to no
+  // stat there and all rank alike; matching the dataset's own stat
+  // vocabulary into the prose recovers what the mod does.
+  function statsInText(m) {
+    let d = String((m && m.d) || "");
+    const found = [];
+    statVocab().forEach((s) => {
+      // A match counts only when it stands as its own phrase. When a
+      // capitalized content word runs straight into it ("Rifle" in
+      // "Sniper Rifle Damage", a stat the vocabulary does not carry),
+      // the match is that longer phrase's tail, not this stat.
+      for (let i = d.indexOf(s); i >= 0; i = d.indexOf(s, i + 1)) {
+        const after = i + s.length >= d.length ? "" : d[i + s.length];
+        if (/[A-Za-z]/.test(after)) continue;
+        const prevWord = (d.slice(0, i).trimEnd().split(/\s+/).pop() || "").replace(/[^A-Za-z]/g, "");
+        if (/^[A-Z]/.test(prevWord) && !/^(Squad|Squadmates)$/.test(prevWord)) continue;
+        found.push({ stat: s, at: i });
+        d = d.slice(0, i) + " ".repeat(s.length) + d.slice(i + s.length);
+        break;
+      }
+    });
+    return found.sort((a, b) => a.at - b.at).map((f) => f.stat);
+  }
+  // A mod works against the build when its headline effect penalizes
+  // the holder: a parsed negative main stat, or prose that leads with
+  // what the user loses (Power Donation: "You lose 30% Ability
+  // Strength", its benefit going to squadmates). Such a mod may be
+  // listed as an option with its tradeoff stated; it is never the
+  // recommended pick.
+  function worksAgainst(name) {
+    const A = window.WFAlts;
+    const m = S.mods[name];
+    if (!m) return false;
+    const p = A ? A.primaryOf(m) : null;
+    if (p && p.value < 0) return true;
+    return /^you lose\b/i.test(String(m.d || "").split("\n")[0].trim());
+  }
+  // How close a candidate's effect sits to the marked mod's effect on
+  // this build: 0 = it gives a stat the marked mod gives, 1 = it gives
+  // a stat the rest of the build already builds around, 2 = neither.
+  function closeness(candName, markedStats, buildStats) {
+    const cs = statsInText(S.mods[candName]);
+    if (cs.some((s) => markedStats.indexOf(s) >= 0)) return 0;
+    if (cs.some((s) => buildStats.has(s))) return 1;
+    return 2;
+  }
   function bestReplacements(key) {
     const A = window.WFAlts;
     if (!A) return [];
     const e = entry(key);
     if (!e || !e.mod) return [];
     const raw = A.rankAlternatives(E, S.game, S.item, S.cfg, key, S.mods, 14);
-    const strict = [], retuned = [];
+    const markedStats = statsInText(S.mods[e.mod]);
+    const buildStats = new Set();
+    const collect = (en, k) => { if (en && en.mod && k !== key) statsInText(S.mods[en.mod]).forEach((s) => buildStats.add(s)); };
+    collect(S.cfg.top, "top"); collect(S.cfg.exilus, "exilus");
+    (S.cfg.slots || []).forEach((s, i) => collect(s, "s" + i));
+    const all = [];
     raw.forEach((c) => {
       if (S.notOwnedNames[c.name]) return;
       const fit = fitFor(key, c.name);
-      if (fit) { strict.push({ ...c, fit }); return; }
+      if (fit) { all.push({ ...c, fit }); return; }
       const rt = retuneFit(key, c.name);
-      if (rt) retuned.push({ ...c, fit: rt, retuned: true });
+      if (rt) all.push({ ...c, fit: rt, retuned: true });
     });
-    const byRank = (a, b) => a.tier - b.tier || ((b.fit.rank === S.mods[b.name].r ? 1 : 0) - (a.fit.rank === S.mods[a.name].r ? 1 : 0)) || b.value - a.value || Math.abs(a.drainDelta) - Math.abs(b.drainDelta) || a.name.localeCompare(b.name);
-    strict.sort(byRank); retuned.sort(byRank);
-    // The best pick always fits as the build stands. Alternatives may
-    // need the engine's Forma plan to adjust; accepting one applies
-    // that plan, so the build still fits after the tap.
-    if (!strict.length) return [];
-    return strict.concat(retuned).slice(0, 3);
+    all.forEach((c) => { c.against = worksAgainst(c.name); c.close = closeness(c.name, markedStats, buildStats); });
+    // Ranked by closeness to the marked mod's effect on this build
+    // first; a candidate that fits as the build stands wins ties over
+    // one that needs the Forma plan to adjust, and accepting a retuned
+    // one applies that plan, so the build still fits after the tap.
+    const byRank = (a, b) => a.close - b.close || a.tier - b.tier || (a.retuned ? 1 : 0) - (b.retuned ? 1 : 0) || ((b.fit.rank === S.mods[b.name].r ? 1 : 0) - (a.fit.rank === S.mods[a.name].r ? 1 : 0)) || b.value - a.value || Math.abs(a.drainDelta) - Math.abs(b.drainDelta) || a.name.localeCompare(b.name);
+    all.sort(byRank);
+    // The recommended pick is the closest honest option: a mod that
+    // works against the build keeps its closeness place among the
+    // alternatives, with its tradeoff stated, but never headlines.
+    const head = all.findIndex((c) => !c.against);
+    if (head < 0) return [];
+    if (head > 0) { const h = all.splice(head, 1)[0]; all.unshift(h); }
+    return all.slice(0, 3);
   }
   function swapOfferHtml(key) {
     const e = entry(key);
@@ -662,18 +737,23 @@
     S.swapOffers[key] = cands;
     if (!cands.length) {
       return `<div class="swap-offer"><h4>You do not have ${esc(e.mod)}</h4>
-        <p class="swap-why">No other mod fits this slot right now without going over capacity. Free up capacity somewhere, add Forma, or pick from the full list below.</p></div>`;
+        <p class="swap-why">No swap to offer for this slot right now. The published build stays as it is. Free up capacity somewhere, add Forma, or pick from the full list below.</p></div>`;
     }
     const best = cands[0];
+    const tradeoffText = (c) => {
+      const lines = String((S.mods[c.name] || {}).d || "").split("\n").map((s) => s.trim()).filter(Boolean);
+      return lines.find((l) => /^you lose\b/i.test(l)) || givesText(S.mods[c.name]).text;
+    };
     const alts = cands.slice(1).map((c) => `<li><button type="button" class="pick" data-act="swap-pick" data-swap="${esc(c.name)}">
         <span class="pk-top">${glyph(c.pol)}<span class="pk-name">${esc(c.name)}</span><span class="pk-cost">${esc(costText(key, c))}</span></span>
-        <span class="pk-desc muted">${esc(givesText(S.mods[c.name]).text)}${c.retuned ? " \u00B7 the Forma plan adjusts so it fits" : ""}</span></button></li>`).join("");
+        <span class="pk-desc muted">${c.against ? "Tradeoff: " + esc(tradeoffText(c)) : esc(givesText(S.mods[c.name]).text)}${c.retuned ? " \u00B7 the Forma plan adjusts so it fits" : ""}</span></button></li>`).join("");
     return `<div class="swap-offer" role="group" aria-label="Replacement for ${esc(e.mod)}">
-      <h4>You do not have ${esc(e.mod)}. Here is the best swap for this slot:</h4>
+      <h4>You do not have ${esc(e.mod)}. The published build stays as it is, and swapping is your choice. Closest swap for this slot:</h4>
       <p class="swap-best"><span class="swap-best-name">${esc(best.name)}</span> ${glyph(best.pol)}</p>
       <p class="swap-why">${esc(whyLine(key, best))}</p>
+      ${best.retuned ? `<p class="swap-why">Taking it adjusts the Forma plan so the build still fits.</p>` : ""}
       <button type="button" class="act primary" data-act="swap-best">Use ${esc(best.name)} instead</button>
-      ${alts ? `<p class="muted small swap-alt-head">Other good swaps:</p><ul class="modpick">${alts}</ul>` : ""}
+      ${alts ? `<p class="muted small swap-alt-head">Other options:</p><ul class="modpick">${alts}</ul>` : ""}
     </div>`;
   }
   function swapIn(key, cand) {
@@ -929,7 +1009,7 @@
               <button type="button" class="act" data-act="clear">Clear mods</button>
             </div>
             ${altPanel(r)}
-            ${demoOn() ? `<p class="muted small">Tap a slot on the left, then tap a mod in the list on the right to put it in. If you do not have a mod, open its slot and tap "I do not have this mod": the app offers the best swap for that slot right there. The bar at the top of the board shows how much capacity your mods use. If it goes over, Forma is the fix.</p>` : `<p class="muted small">Tap a slot, then pick a mod, a polarity or a recommended build on the right. On a computer you can also drag a mod from the list onto a slot. Costs are at max rank unless you change the rank. Mismatch cost is rounded to the nearest number, per the wiki Mods table.</p>`}
+            ${demoOn() ? `<p class="muted small">Tap a slot on the left, then tap a mod in the list on the right to put it in. If you do not have a mod, open its slot and tap "I do not have this mod": the app shows the closest swaps for that slot right there, and the choice is yours. The bar at the top of the board shows how much capacity your mods use. If it goes over, Forma is the fix.</p>` : `<p class="muted small">Tap a slot, then pick a mod, a polarity or a recommended build on the right. On a computer you can also drag a mod from the list onto a slot. Costs are at max rank unless you change the rank. Mismatch cost is rounded to the nearest number, per the wiki Mods table.</p>`}
           </div>
           <aside class="ars-side" aria-label="Slot options">${sidePanel(r)}</aside>
         </div>
