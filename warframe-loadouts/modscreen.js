@@ -602,8 +602,16 @@
     const A = window.WFAlts;
     const p = A ? A.primaryOf(m) : null;
     if (p && p.stat) return { text: (p.value > 0 ? "+" : "") + p.value + (p.unit || "") + " " + p.stat, parsed: true };
-    const first = String(m.d || "").split("\n")[0].trim();
-    return { text: first || m.n, parsed: false };
+    return { text: descText(m), parsed: false };
+  }
+  // The mod's FULL effect description on one line: every line of the
+  // record text, never just the first. Some records lead with a header
+  // line ("On Ability Cast:") and put the effect itself on the next
+  // line; showing the first line alone renders a truncated, garbled
+  // description.
+  function descText(m) {
+    if (!m) return "";
+    return String(m.d || "").split("\n").map((s) => s.trim()).filter(Boolean).join(" ") || m.n;
   }
   function costText(key, cand) {
     const m = S.mods[cand.name];
@@ -619,11 +627,11 @@
     if (m.b < 0) {
       const what = key === "top" && S.cfg.kind === "warframe" ? "Aura slot" : "Stance slot";
       const tail = part.rel === "match" ? "Its symbol matches the " + what + ", so the bonus is doubled." : part.rel === "mismatch" ? "Its symbol does not match the " + what + ", so the bonus is cut." : "The " + what + " has no symbol set.";
-      return (g.parsed ? cand.name + " gives " + g.text + ", and adds +" + part.value + " capacity to this build. " : cand.name + ": " + g.text + " It adds +" + part.value + " capacity to this build. ") + tail;
+      return (g.parsed ? cand.name + " gives " + g.text + ", and adds +" + part.value + " capacity to this build. " : cand.name + ": " + g.text + (/[.!?]$/.test(g.text) ? " " : ". ") + "It adds +" + part.value + " capacity to this build. ") + tail;
     }
     const rankNote = cand.fit.rank < m.r ? ", at rank " + cand.fit.rank + " of " + m.r + " (all that fits right now)" : "";
     const tail = part.rel === "match" ? "its symbol matches this slot, so the cost is halved" : slotPol ? "its symbol does not match this slot" : "this slot has no symbol, so it pays full cost";
-    return (g.parsed ? cand.name + " gives " + g.text + ". It costs " : cand.name + ": " + g.text + " It costs ") + part.drain + " capacity in this slot" + rankNote + ", and " + tail + ".";
+    return (g.parsed ? cand.name + " gives " + g.text + ". It costs " : cand.name + ": " + g.text + (/[.!?]$/.test(g.text) ? " " : ". ") + "It costs ") + part.drain + " capacity in this slot" + rankNote + ", and " + tail + ".";
   }
   function retuneFit(key, name) {
     const A = window.WFAlts;
@@ -740,13 +748,10 @@
         <p class="swap-why">No swap to offer for this slot right now. The published build stays as it is. Free up capacity somewhere, add Forma, or pick from the full list below.</p></div>`;
     }
     const best = cands[0];
-    const tradeoffText = (c) => {
-      const lines = String((S.mods[c.name] || {}).d || "").split("\n").map((s) => s.trim()).filter(Boolean);
-      return lines.find((l) => /^you lose\b/i.test(l)) || givesText(S.mods[c.name]).text;
-    };
     const alts = cands.slice(1).map((c) => `<li><button type="button" class="pick" data-act="swap-pick" data-swap="${esc(c.name)}">
         <span class="pk-top">${glyph(c.pol)}<span class="pk-name">${esc(c.name)}</span><span class="pk-cost">${esc(costText(key, c))}</span></span>
-        <span class="pk-desc muted">${c.against ? "Tradeoff: " + esc(tradeoffText(c)) : esc(givesText(S.mods[c.name]).text)}${c.retuned ? " \u00B7 the Forma plan adjusts so it fits" : ""}</span></button></li>`).join("");
+        <span class="pk-desc muted">${c.against ? "Tradeoff: " : ""}${esc(descText(S.mods[c.name]))}</span>${c.retuned ? `
+        <span class="pk-note muted">Taking it adjusts the Forma plan so the build still fits.</span>` : ""}</button></li>`).join("");
     return `<div class="swap-offer" role="group" aria-label="Replacement for ${esc(e.mod)}">
       <h4>You do not have ${esc(e.mod)}. The published build stays as it is, and swapping is your choice. Closest swap for this slot:</h4>
       <p class="swap-best"><span class="swap-best-name">${esc(best.name)}</span> ${glyph(best.pol)}</p>
