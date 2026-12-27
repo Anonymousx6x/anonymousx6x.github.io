@@ -30,16 +30,18 @@
   }
 
   async function load() {
-    const [farming, mechanics, drops, relics] = await Promise.all([
+    const [farming, mechanics, drops, relics, syndicates] = await Promise.all([
       loadJson("data/farming.json").catch(() => ({ resources: [], categories: [], lootFrames: [] })),
       loadJson("data/mechanics.json").catch(() => ({ playbooks: [] })),
       loadJson("data/drops.json").catch(() => ({ items: {}, stats: { mods: {}, arcanes: {} } })),
-      loadJson("data/relics.json").catch(() => ({ relics: {} }))
+      loadJson("data/relics.json").catch(() => ({ relics: {} })),
+      loadJson("data/syndicates.json").catch(() => ({ syndicates: [] }))
     ]);
     state.farming = farming;
     state.mechanics = mechanics;
     state.drops = drops;
     state.relics = relics;
+    state.syndicates = syndicates;
     return state;
   }
 
@@ -227,7 +229,10 @@
         <div class="chips">${pills}</div>
         <div class="az-bar" aria-label="Jump A to Z">${letters}</div>
       </div>
-      <div class="farm-grid">${cards || "<p class='muted'>No resources match that filter.</p>"}</div>`;
+      <div class="farm-grid">${cards || "<p class='muted'>No resources match that filter.</p>"}</div>
+      <h3>Syndicates and vendors</h3>
+      <p class="muted">Full offering tables: everything each syndicate and vendor sells, with prices and the rank each offer unlocks at.</p>
+      <div class="chip-row">${((state.syndicates || {}).syndicates || []).map((o) => `<button type="button" class="chip" data-syn-org="${esc(o.name)}">${esc(o.name)} (${o.offerings.length})</button>`).join("")}</div>`;
     const jump = opts && opts.jump;
     if (jump) {
       const go = () => {
@@ -532,6 +537,29 @@
     return String(name || "").replace(/\s*Where to Farm\s*/gi, " ").replace(/\s+/g, " ").trim();
   }
 
+  function statBlockHtml(name) {
+    const stats = (state.drops && state.drops.stats) || {};
+    const fr = (stats.frames || {})[name];
+    if (fr) {
+      const rows = [["Health", fr.health], ["Shield", fr.shield], ["Armor", fr.armor],
+        ["Energy", fr.power], ["Sprint speed", fr.sprintSpeed], ["Mastery rank", fr.masteryReq]]
+        .filter((r) => r[1] != null).map((r) => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join("");
+      return `<p class="muted">Base stats</p><dl class="kv">${rows}</dl>${fr.passive ? `<p><b>Passive:</b> ${esc(fr.passive)}</p>` : ""}`;
+    }
+    const wp = (stats.weapons || {})[name];
+    if (wp) {
+      const dmg = wp.damage ? Object.entries(wp.damage).filter(([k, v]) => k !== "total" && v).map(([k, v]) => `${v} ${k}`).join(", ") : "";
+      const rows = [["Damage", dmg || wp.totalDamage], ["Critical chance", wp.criticalChance != null ? Math.round(wp.criticalChance * 100) + "%" : null],
+        ["Critical multiplier", wp.criticalMultiplier], ["Status chance", wp.procChance != null ? Math.round(wp.procChance * 100) + "%" : null],
+        ["Fire rate", wp.fireRate], ["Magazine", wp.magazineSize], ["Reload", wp.reloadTime],
+        ["Trigger", wp.trigger], ["Riven disposition", wp.disposition], ["Range", wp.range],
+        ["Combo duration", wp.comboDuration], ["Follow through", wp.followThrough]]
+        .filter((r) => r[1] != null && r[1] !== "").map((r) => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join("");
+      return rows ? `<p class="muted">Base stats</p><dl class="kv">${rows}</dl>` : "";
+    }
+    return "";
+  }
+
   function farmDrawer(name) {
     name = cleanName(name);
     if (/^(Tauforged )?(Crimson|Azure|Amber|Topaz|Violet|Emerald|Coalescent) Archon Shard/.test(name || "")) name = "Archon Shard";
@@ -554,6 +582,7 @@
           : `<p class="muted">No farmed or vendor source is stored for this name yet. It is earned or built by another path; the Farming tab and Find by Mod cover everything this app can source.</p><p><a class="act" href="#farming">Open Farming</a> <a class="act" href="#find-by-mod">Find builds that use it</a></p>`;
     openDrawer(`<h3 id="drawer-title">Where to Farm: ${esc(title)}</h3>
       ${img(title, "wf-thumb wf-thumb-lg")}
+      ${statBlockHtml(title)}
       ${farmBlock}
       <p class="muted">Fastest path: ${esc((drop && drop.fastest) || (farm && ((farm.best && farm.best.method) || farm.fastest)) || "See sources")}</p>
       ${src}
@@ -841,8 +870,19 @@
     enhanceBuildDom(wrap);
   }
 
+  function syndDrawer(orgName) {
+    const org = ((state.syndicates || {}).syndicates || []).find((o) => o.name === orgName);
+    if (!org) return;
+    const ladder = org.ladder ? `<p class="muted">Ranks: ${Object.entries(org.ladder).map(([r, t]) => `${r} ${esc(t)}`).join(" · ")}</p>` : "";
+    openDrawer(`<h3 id="drawer-title">${esc(org.name)}</h3>${ladder}
+      <table class="wf-table"><thead><tr><th>Item</th><th>Price</th><th>Rank</th></tr></thead>
+      <tbody>${org.offerings.map((x) => `<tr><td><button type="button" class="linklike" data-farm-item="${esc(x.item)}">${esc(x.item)}</button></td><td>${esc(x.price)}</td><td>${x.rank != null ? `Rank ${x.rank}` : ""}${x.title ? ` (${esc(x.title)})` : ""}</td></tr>`).join("")}</tbody></table>`);
+  }
+
   function bind() {
     document.body.addEventListener("click", (event) => {
+      const synOrg = event.target.closest("[data-syn-org]");
+      if (synOrg) { syndDrawer(synOrg.getAttribute("data-syn-org")); return; }
       if (event.target.closest("[data-close-drawer]")) {
         closeDrawer();
         return;
