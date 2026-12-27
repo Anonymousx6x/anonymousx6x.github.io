@@ -12,6 +12,57 @@
   const esc = (t) => String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const $ = (id) => document.getElementById(id);
 
+  // Privacy guard. The Ask AI says NOTHING about the owner, his family, or
+  // his friends: no names, no contact details, no personal life. Questions
+  // about the owner as a person, his family or children, his friends, his
+  // clanmates as individuals, his service, or where he lives or plays from
+  // are refused locally with a fixed reply and are NEVER sent to the answer
+  // service. Service responses are screened before display as well: if a
+  // response contains the owner's first or last name, or talks about him
+  // or his people personally, the whole response is replaced with the same
+  // refusal. Game questions about frames, weapons, clan systems, or the
+  // alliance as game content are not affected.
+  const REFUSAL = "I only answer questions about builds, farming, mechanics, and what is live in the game.";
+  const OWNER_NAME_RE = /\bmichael\b|\bperez\b/i;
+  const PERSONAL_QUESTION_RES = [
+    /\breal name\b/i,
+    /\bwho is (anonymousx6x|the owner|the creator|the author|the developer|the guy|the person|the man)\b/i,
+    /\bwho (runs|owns|made|created|built|operates|manages|developed) (this|the) (site|app|page|website)\b/i,
+    /\btell me about (the )?(owner|creator|author|anonymousx6x|person who runs|guy who runs|man who runs)\b/i,
+    /\btell me about (him|her)\b/i,
+    /\b(anonymousx6x|owner|creator|author)('s)? (real )?(name|identity|address|email|phone|location|age|birthday|personal|family|kids|children|wife|husband|spouse|friends?)\b/i,
+    /\b(his|her|their|your) (real )?(name|home address|address|email|phone|phone number|location|identity|family|kids|children|wife|husband|spouse|mom|mother|dad|father|parents?|brother|sister|friends?|life)\b/i,
+    /\bwhere (does|do) (he|she|you|anonymousx6x|the owner) (live|play|work|serve)\b/i,
+    /\bpersonal (info|information|details|data|life)\b/i,
+    /\bhome address\b/i,
+    /\b(what|tell|give|share|reveal|show|find|get)\b[^?]{0,40}\b(email|e-mail|phone|address|real name)\b/i,
+    /\bdox{1,2}(ing|ed)?\b/i,
+    /\bname of (the )?(owner|creator|author|person who|guy who)\b/i,
+    /\bhow old is (anonymousx6x|the owner|he|she)\b/i,
+    /\bdoes (he|she|anonymousx6x|the owner) have (kids|children|a family|a wife|a husband|a spouse)\b/i,
+    /\bwho are (anonymousx6x|the owner|his|her|your) (friends|clan ?mates|family)\b/i,
+    /\b(anonymousx6x|the owner|his|her|your) clan ?mates\b/i,
+    /\b(is|was) (he|she|anonymousx6x|the owner) (in|a member of) (the )?(army|military|marines|navy|air force|airforce)\b/i,
+    /\b(anonymousx6x|the owner|his|her) (military|army) (service|career|unit|rank)\b/i,
+    /\babout (him|her) personally\b/i
+  ];
+  const PERSONAL_RESPONSE_RES = [
+    /\bthe owner('s)? (real )?(name|family|kids|children|wife|husband|spouse|friends?|address|email|phone)\b/i,
+    /\banonymousx6x('s)? (real name|family|kids|children|wife|husband|spouse|friends?)\b/i,
+    /\bhis (name is|family|kids|children|wife|husband|real name)\b/i,
+    /\bthe (owner|creator|author) (is called|is named|lives in|has \d|has a (wife|husband|family|kid|child))\b/i
+  ];
+  function isPersonalQuestion(question) {
+    const q = String(question || "");
+    if (OWNER_NAME_RE.test(q)) return true;
+    return PERSONAL_QUESTION_RES.some((re) => re.test(q));
+  }
+  function isPersonalResponse(text) {
+    const t = String(text || "");
+    if (OWNER_NAME_RE.test(t)) return true;
+    return PERSONAL_RESPONSE_RES.some((re) => re.test(t));
+  }
+
   let overlay = null;
   let dataCache = {};
 
@@ -257,6 +308,13 @@
     const input = $("ask-input");
     const question = input.value.trim();
     if (!question) return;
+    if (isPersonalQuestion(question)) {
+      // Refused locally. The question never reaches the answer service.
+      const box = addExchange(question, "");
+      box.innerHTML = "<p>" + esc(REFUSAL) + "</p>";
+      input.value = "";
+      return;
+    }
     const send = $("ask-send");
     const status = $("ask-status");
     send.disabled = true;
@@ -284,6 +342,7 @@
         answer = data.answer || data.text || data.response || data.message || raw;
       } catch { /* plain text answer */ }
       if (!res.ok) throw new Error("HTTP " + res.status);
+      if (isPersonalResponse(answer)) answer = REFUSAL;
       const md = (t) => esc(t).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>").replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\n/g, "<br>");
       answerBox.innerHTML = String(answer).split(/\n{2,}/).map((p) => `<p>${md(p)}</p>`).join("");
       status.textContent = "";
