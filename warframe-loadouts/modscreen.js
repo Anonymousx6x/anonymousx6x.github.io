@@ -455,11 +455,11 @@
     } else {
       const list = (S.builds.quickBuilds || []).filter((b) => b.kind === k);
       list.sort((a, b) => (b.item === S.cfg.item) - (a.item === S.cfg.item) || a.title.localeCompare(b.title));
-      body = `<p class="muted">Loads the whole build into the screen with its Forma already placed. Status: ${esc(STATUS)}. Team-reviewed means the review team agreed on the build.</p>
+      body = `<p class="muted">Loads the whole build into the screen with its Forma already placed. Status: ${esc(STATUS)}.</p>
         <ul class="buildpick">${list.map((b) => `<li><button type="button" class="pick" data-loadbuild="${esc(b.id)}">
           <span class="pk-top"><span class="pk-name">${esc(b.title)}</span><span class="forma-badge">${b.forma.total} Forma</span></span>
           <span class="pk-desc muted">${esc(b.date)} \u00B7 ${esc(b.activity)}</span></button></li>`).join("") || `<li class="muted">No recommended builds for this slot yet.</li>`}</ul>
-        <p class="muted small">Team-reviewed builds will be added here once the review team agrees on them.</p>`;
+        <p class="muted small">More builds will be added here as they are finished.</p>`;
     }
     return `<div class="side-head"><span class="kicker">Selected</span><h3>${esc(slotLabel(key, k))}</h3></div>${tabs}<div class="pbody">${body}</div>`;
   }
