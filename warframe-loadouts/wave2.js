@@ -752,6 +752,7 @@
       ${statBlockHtml(title)}
       ${farmBlock}
       <p class="muted">Fastest path: ${esc((drop && drop.fastest) || (farm && ((farm.best && farm.best.method) || farm.fastest)) || "See sources")}</p>
+      ${drop && drop.steelPath ? `<p class="muted"><b>Steel Path vs Normal:</b> ${esc(drop.steelPath)}</p>` : ""}
       ${src}
       ${drop && drop.href ? (String(drop.href).startsWith("http") ? `<p><a class="act" href="${esc(drop.href)}" target="_blank" rel="noopener">Open the wiki page</a></p>` : (String(drop.href).startsWith("#find-by-mod") && statKindFor(drop.name) ? `<p><button type="button" class="act" data-mod-detail="${esc(drop.name)}" data-mod-kind="${esc(statKindFor(drop.name))}">Open in this app</button></p>` : `<p><a class="act" href="${esc(drop.href)}">Open in this app</a></p>`)) : ""}`);
   }
@@ -948,6 +949,7 @@
       <p class="muted">Where to farm</p>
       <p>${esc((drop && drop.fastest) || "See sources")}</p>
       <ul class="modlist">${((drop && drop.sources) || []).map((s) => `<li><b>${esc(s.place)}</b> — ${esc(s.detail || "")}</li>`).join("")}</ul>
+      ${drop && drop.steelPath ? `<p class="muted"><b>Steel Path vs Normal:</b> ${esc(drop.steelPath)}</p>` : ""}
       <p class="kit-actions">
         <button type="button" class="act" data-farm-item="${esc(name)}" data-farm-kind="${esc(kind)}">Where to Farm</button>
         <a class="act" href="${esc(findHref)}">See all builds using this ${kind === "arcane" ? "arcane" : "mod"}</a>
@@ -1161,6 +1163,7 @@
       ${frameAbilitiesHtml(title)}
       <h3 class="section-title">Where to Farm</h3>
       <p class="muted">Fastest path: ${esc((drop && drop.fastest) || (farm && ((farm.best && farm.best.method) || farm.fastest)) || "See sources")}</p>
+      ${drop && drop.steelPath ? `<p class="muted"><b>Steel Path vs Normal:</b> ${esc(drop.steelPath)}</p>` : ""}
       ${srcHtml}
       ${farmCard}`;
   }
