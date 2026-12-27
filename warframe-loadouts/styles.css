@@ -1301,3 +1301,25 @@ body.drawer-open { overflow: hidden; }
   .hero { padding-top: 18px; }
   .hero-emblem { width: 72px; height: 72px; }
 }
+
+/* Organize pass 2026-12-26: prose item-name links + farming category headings */
+.name-link {
+  display: inline;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--magenta, #c084fc);
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.name-link:hover, .name-link:focus-visible { text-decoration-style: solid; }
+.farm-cat-title {
+  grid-column: 1 / -1;
+  margin: 26px 0 4px;
+  font-size: 1.25rem;
+  letter-spacing: 0.02em;
+}
+.farm-cat-title:first-child { margin-top: 6px; }

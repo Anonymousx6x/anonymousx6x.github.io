@@ -435,7 +435,7 @@
     const modes = (g && g.modes) || "See the activity name on the card for the modes this write-up had in mind.";
     const st = build ? statusLabel(build) : STATUS_PENDING;
     const statusCls = st === STATUS_AGREED ? "pill status-team-reviewed" : "pill pending";
-    const statusLine = `<p class="muted small"><span class="${statusCls}">${esc(st)}</span> Team-reviewed means the review team agreed on the build. Builds that have not reached that agreement are marked Not yet team-reviewed.</p>`;
+    const statusLine = `<p class="muted small"><span class="${statusCls}">${esc(st)}</span> Builds without the mark are marked Not yet team-reviewed.</p>`;
     return `<h3 id="guide-title">${esc(heading)}</h3>
       ${build ? `<p class="muted">${esc(build.title || "")}</p>` : ""}
       ${src}
@@ -486,7 +486,7 @@
     if (!filled) {
       return `<h3 id="guide-title">General guide</h3>
       <p class="muted">${esc(name)}</p>
-      <p class="muted small">This activity card does not have a team-reviewed loadout yet. The notes below come from the activity card and are not a finished build guide. Team-reviewed means the review team agreed on the build.</p>
+      <p class="muted small">This activity card does not have a team-reviewed loadout yet. The notes below come from the activity card and are not a finished build guide.</p>
       <h4>Playstyle</h4><p>${esc(summary || "Open the activity card for the mode summary.")}</p>
       <h4>Ability and combo use</h4><p>No official loadout is filled in on this card yet, so there is no cast order to show. Use a Quick Build that fits this mode, or wait until a loadout is team-reviewed.</p>
       <h4>Key mods</h4><p>This card has no official mod list yet. Use a fitting Quick Build, or wait until a loadout is team-reviewed.</p>
@@ -545,7 +545,7 @@
     const veh = [ve.archwing && ve.archwing.name, ve.archgun && ve.archgun.name, ve.archmelee && ve.archmelee.name].filter(Boolean).join(", ");
     return `<h3 id="guide-title">How to use this build</h3>
       <p class="muted">${esc(name)}</p>
-      <p class="muted small">This is a Team-reviewed loadout. Team-reviewed means the review team agreed on the build.</p>
+      <p class="muted small">This is a Team-reviewed loadout.</p>
       <h4>Playstyle</h4>${why}
       ${b.test ? `<p>${esc(b.test)}</p>` : ""}
       <h4>Ability and combo use</h4><p>${esc(b.role || summary)}</p>

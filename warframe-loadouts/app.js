@@ -731,9 +731,15 @@ function renderSearchHtml(q) {
   if (!String(q || "").trim()) return "";
   if (!results.length) return `<p class="muted home-none">Nothing matches that yet. Try a Warframe, weapon, companion, mod, activity, or This Week.</p>`;
   const groups = window.WFSearch.groupResults(results);
-  return `<div class="search-results">${groups.map((g) => `<h3 class="search-group">${escapeHtml(g.group)}</h3><ul class="search-list">${g.items.map((item) =>
-    `<li><a class="search-hit" href="${escapeHtml(item.href)}">${window.WFImages ? window.WFImages.html(item.title.replace(/ · .*$/, ""), "wf-thumb wf-thumb-sm") : ""}<span>${escapeHtml(item.title)}</span><span class="muted small">${escapeHtml(item.subtitle || "")}</span></a></li>`
-  ).join("")}</ul>`).join("")}</div>`;
+  const hitRow = (item) => {
+    const thumb = window.WFImages ? window.WFImages.html(item.title.replace(/ · .*$/, ""), "wf-thumb wf-thumb-sm") : "";
+    if (item.group === "Mods" || item.group === "Arcanes") {
+      const kind = item.group === "Arcanes" ? "arcane" : "mod";
+      return `<li><button type="button" class="search-hit as-btn" data-mod-detail="${escapeHtml(item.title)}" data-mod-kind="${kind}">${thumb}<span>${escapeHtml(item.title)}</span><span class="muted small">${escapeHtml(item.subtitle || "")} · tap for stats and Where to Farm</span></button></li>`;
+    }
+    return `<li><a class="search-hit" href="${escapeHtml(item.href)}">${thumb}<span>${escapeHtml(item.title)}</span><span class="muted small">${escapeHtml(item.subtitle || "")}</span></a></li>`;
+  };
+  return `<div class="search-results">${groups.map((g) => `<h3 class="search-group">${escapeHtml(g.group)}</h3><ul class="search-list">${g.items.map(hitRow).join("")}</ul>`).join("")}</div>`;
 }
 
 function renderHomeResults() {
@@ -1449,7 +1455,7 @@ function render() {
   else if (state.view === "live" && window.WFLive) window.WFLive.renderLivePage();
   else if (state.view === "find-by-mod" && window.WFMods) window.WFMods.render({ rebuild: true });
   else if (state.view === "editor" && window.WFMods) window.WFMods.render();
-  if (window.WFWave2 && (state.view === "activities" || state.view === "weekly" || state.view === "all-round" || state.view === "events" || state.view === "find-by-mod")) {
+  if (window.WFWave2) {
     window.WFWave2.enhanceBuildDom(document.getElementById("main"));
   }
   if (window.WFImages) window.WFImages.bind(document);

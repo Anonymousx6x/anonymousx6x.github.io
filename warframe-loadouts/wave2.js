@@ -55,10 +55,11 @@
   function lookupFarm(query) {
     const q = String(query || "").toLowerCase().trim();
     if (!q) return null;
-    return ((state.farming && state.farming.resources) || []).find((r) => {
-      if (r.id === q || r.name.toLowerCase() === q) return true;
-      return (r.aliases || []).some((a) => a === q || q.includes(a) || a.includes(q));
-    }) || null;
+    const list = (state.farming && state.farming.resources) || [];
+    const exact = list.find((r) => r.id === q || r.name.toLowerCase() === q
+      || (r.aliases || []).some((a) => String(a).toLowerCase() === q));
+    if (exact) return exact;
+    return list.find((r) => (r.aliases || []).some((a) => String(a).toLowerCase().includes(q))) || null;
   }
 
   function farmBest(r) {
@@ -168,13 +169,31 @@
       .join("");
     const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map((ch) =>
       `<button type="button" class="az-btn" data-az="${ch}" data-az-list="farming">${ch}</button>`).join("");
-    let last = "";
-    const cards = shown.map((r) => {
-      const letter = r.name.charAt(0).toUpperCase();
-      const head = letter !== last ? `<h3 class="frame-letter" id="fm-letter-${esc(letter)}">${esc(letter)}</h3>` : "";
-      last = letter;
-      return head + resourceCard(r);
-    }).join("");
+    const letterCounts = {};
+    const cardsFor = (list) => {
+      let last = "";
+      return list.map((r) => {
+        const letter = r.name.charAt(0).toUpperCase();
+        let head = "";
+        if (letter !== last) {
+          letterCounts[letter] = (letterCounts[letter] || 0) + 1;
+          const id = letterCounts[letter] === 1 ? `fm-letter-${esc(letter)}` : `fm-letter-${esc(letter)}-${letterCounts[letter]}`;
+          head = `<h3 class="frame-letter" id="${id}">${esc(letter)}</h3>`;
+        }
+        last = letter;
+        return head + resourceCard(r);
+      }).join("");
+    };
+    let cards;
+    if (cat) {
+      cards = cardsFor(shown);
+    } else {
+      const order = (data.categories || []).filter((c) => shown.some((r) => r.category === c));
+      const extra = [...new Set(shown.map((r) => r.category))].filter((c) => !order.includes(c));
+      cards = order.concat(extra).map((c) =>
+        `<h3 class="farm-cat-title">${esc(c)}</h3>` + cardsFor(shown.filter((r) => r.category === c))
+      ).join("");
+    }
     rootEl.innerHTML = `<h2 class="section-title">Resource Farming</h2>
       <p class="lead">${esc((data.meta && data.meta.note) || "Where to farm the materials builds actually spend.")}</p>
       <div class="list-tools">
@@ -330,6 +349,7 @@
         }
       });
     });
+    linkifyNames(rootEl);
     if (window.WFImages) window.WFImages.bind(rootEl);
   }
 
@@ -358,7 +378,110 @@
     document.body.classList.remove("drawer-open");
   }
 
+  const HELMINTH_DONORS = {
+    "Roar": "Rhino", "Nourish": "Grendel", "Xata's Whisper": "Xaku", "Breach Surge": "Wisp",
+    "Gloom": "Sevagoth", "Pillage": "Hildryn", "Eclipse": "Mirage", "Wrathful Advance": "Kullervo",
+    "Silence": "Banshee", "Dispensary": "Protea", "Ensnare": "Khora", "Terrify": "Nekros",
+    "Molt": "Saryn", "Warcry": "Valkyr", "Radial Blind": "Excalibur", "Shock": "Volt",
+    "Smite": "Oberon", "Banish": "Limbo", "Decoy": "Loki", "Mind Control": "Nyx",
+    "Blood Altar": "Garuda", "Fire Blast": "Ember", "Ice Wave": "Frost", "Tempest Barrage": "Hydroid",
+    "Tesla Nervos": "Vauban", "Spellbind": "Titania", "Lull": "Baruuk", "Desiccation": "Inaros",
+    "Reave": "Revenant", "Sentient Wrath": "Caliban", "Thermal Sunder": "Gauss"
+  };
+
+  function helminthDrawer(ability) {
+    const donor = HELMINTH_DONORS[ability];
+    if (!donor) { farmDrawer(ability); return; }
+    openDrawer(`<h3 id="drawer-title">${esc(ability)} (Helminth)</h3>
+      ${img(ability, "wf-thumb wf-thumb-lg")}
+      <p><b>${esc(ability)}</b> is ${esc(donor)}'s ability, unlocked for every Warframe through the Helminth.</p>
+      <dl class="kv">
+        <dt>Donor</dt><dd>${esc(donor)}</dd>
+        <dt>How to unlock it</dt><dd>Install the Helminth Segment in your Orbiter (from Son on Deimos, after the Heart of Deimos quest), then sacrifice a non-Prime copy of ${esc(donor)} to the Helminth. The sacrifice consumes that copy and unlocks ${esc(ability)} for infusion onto any Warframe.</dd>
+        <dt>Cost to infuse</dt><dd>Helminth resources (secretions from materials fed to the Helminth), paid per infusion. The infused ability replaces one chosen ability slot until removed.</dd>
+      </dl>
+      <p class="kit-actions">
+        <button type="button" class="act" data-farm-item="${esc(donor)}" data-farm-kind="warframe">Where to Farm: ${esc(donor)}</button>
+        <a class="act" href="#warframe/${esc(slugify(donor))}">Open the ${esc(donor)} ladder</a>
+        <a class="act" href="#find-by-mod?helminth=${encodeURIComponent(ability)}">See all builds using ${esc(ability)}</a>
+      </p>`);
+  }
+
+  const LINK_STOP = new Set(["Credits", "Relics", "Chips", "Overview", "Juice", "Kuva", "Focus"]);
+  let linkDict = null;
+
+  function buildLinkDict() {
+    const map = new Map();
+    const drops = state.drops || { items: {}, stats: { mods: {}, arcanes: {} } };
+    Object.keys(drops.items || {}).forEach((n) => map.set(n, "item"));
+    ((state.farming && state.farming.resources) || []).forEach((r) => { if (!map.has(r.name)) map.set(r.name, "item"); });
+    Object.keys((drops.stats && drops.stats.arcanes) || {}).forEach((n) => map.set(n, "arcane"));
+    Object.keys((drops.stats && drops.stats.mods) || {}).forEach((n) => map.set(n, "mod"));
+    ["Crimson", "Azure", "Amber", "Topaz", "Violet", "Emerald", "Coalescent"].forEach((c) => {
+      map.set(c + " Archon Shard", "shard");
+      map.set("Tauforged " + c + " Archon Shard", "shard");
+    });
+    const names = [...map.keys()].filter((n) => n && n.length >= 4 && !LINK_STOP.has(n))
+      .sort((a, b) => b.length - a.length);
+    if (!names.length) return null;
+    const escRe = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const re = new RegExp("(?<![A-Za-z0-9])(" + names.map(escRe).join("|") + ")(?![A-Za-z0-9])", "g");
+    return { map, re };
+  }
+
+  function linkifyNames(rootEl) {
+    if (!rootEl || !rootEl.querySelectorAll) return;
+    if (!linkDict) linkDict = buildLinkDict();
+    if (!linkDict) return;
+    const { map, re } = linkDict;
+    const skipTags = new Set(["A", "BUTTON", "INPUT", "TEXTAREA", "SELECT", "SCRIPT", "STYLE", "H1", "H2", "H3", "H4", "H5", "H6", "SVG"]);
+    const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        if (!node.nodeValue || node.nodeValue.length < 4) return NodeFilter.FILTER_REJECT;
+        let el = node.parentElement;
+        while (el && el !== rootEl) {
+          if (skipTags.has(el.tagName)) return NodeFilter.FILTER_REJECT;
+          if (el.hasAttribute && (el.hasAttribute("data-mod-detail") || el.hasAttribute("data-farm-item"))) return NodeFilter.FILTER_REJECT;
+          if (el.classList && (el.classList.contains("az-bar") || el.classList.contains("chips") || el.classList.contains("farm-loot-row"))) return NodeFilter.FILTER_REJECT;
+          el = el.parentElement;
+        }
+        re.lastIndex = 0;
+        return re.test(node.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    });
+    const targets = [];
+    while (walker.nextNode()) targets.push(walker.currentNode);
+    targets.forEach((node) => {
+      const text = node.nodeValue;
+      re.lastIndex = 0;
+      if (!re.test(text)) return;
+      re.lastIndex = 0;
+      const frag = document.createDocumentFragment();
+      let last = 0;
+      let m;
+      re.lastIndex = 0;
+      while ((m = re.exec(text)) !== null) {
+        if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+        const name = m[1];
+        const kind = map.get(name);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "name-link";
+        btn.textContent = name;
+        if (kind === "mod") { btn.dataset.modDetail = name; btn.dataset.modKind = "mod"; }
+        else if (kind === "arcane") { btn.dataset.modDetail = name; btn.dataset.modKind = "arcane"; }
+        else if (kind === "shard") { btn.dataset.farmItem = "Archon Shards"; btn.dataset.farmKind = "item"; }
+        else { btn.dataset.farmItem = name; btn.dataset.farmKind = "item"; }
+        frag.appendChild(btn);
+        last = m.index + name.length;
+      }
+      if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+      node.parentNode.replaceChild(frag, node);
+    });
+  }
+
   function farmDrawer(name) {
+    if (/^(Tauforged )?(Crimson|Azure|Amber|Topaz|Violet|Emerald|Coalescent) Archon Shard/.test(name || "")) name = "Archon Shards";
     const farm = lookupFarm(name);
     const drop = lookupDrop(name);
     const title = (farm && farm.name) || (drop && drop.name) || name;
@@ -371,7 +494,7 @@
       <p><a class="act" href="${esc(farmHref(farm.id))}">Open farming card</a></p>` : "";
     const src = sources.length
       ? `<ul class="modlist">${sources.map((s) => `<li><b>${esc(s.place)}</b> — ${esc(s.detail || s.kind || "")}${s.rotation ? " · rotation " + esc(s.rotation) : ""}</li>`).join("")}</ul>`
-      : `<p class="muted">No drop table row is stored for this name yet. Use the Codex, Market, or the farming card if this is a resource.</p>`;
+      : `<p class="muted">No farmed or vendor source is stored for this name yet. It is earned or built by another path; the Farming tab and Find by Mod cover everything this app can source.</p><p><a class="act" href="#farming">Open Farming</a> <a class="act" href="#find-by-mod">Find builds that use it</a></p>`;
     openDrawer(`<h3 id="drawer-title">Where to Farm: ${esc(title)}</h3>
       ${img(title, "wf-thumb wf-thumb-lg")}
       ${farmBlock}
@@ -412,7 +535,7 @@
         <dt>${Number(base) < 0 ? "Base capacity bonus" : "Base drain"}</dt><dd>${esc(base != null ? Math.abs(base) : "n/a")}</dd>
         <dt>Max rank</dt><dd>${esc(maxRank)}</dd>
         <dt>${Number(base) < 0 ? "Max capacity bonus" : "Max drain"}</dt><dd>${esc(capacityLine(base, maxRank))}</dd>
-        <dt>Capacity math</dt><dd>${Number(base) < 0 ? "Aura and stance mods grant capacity. Matching polarity doubles the bonus. Opposite polarity keeps 80% of the bonus." : "Matching polarity halves drain (round up). Opposite polarity raises drain by 25% (round up). Drain at rank R is base + R."}</dd>` : ""}
+        <dt>Capacity math</dt><dd>${Number(base) < 0 ? "Aura and stance mods grant capacity. Matching polarity doubles the bonus. Opposite polarity keeps 80% of the bonus." : "Matching polarity halves drain, rounded up. A mismatched polarity raises drain by 25%, rounded to the nearest whole number with halves up. Drain at rank R is base + R."}</dd>` : ""}
         <dt>Rarity</dt><dd>${esc(rec.rarity || "n/a")}</dd>
       </dl>
       <p>${esc(rec.description || "")}</p>
@@ -528,7 +651,8 @@
       const farmItem = event.target.closest("[data-farm-item]");
       if (farmItem) {
         event.preventDefault();
-        farmDrawer(farmItem.dataset.farmItem);
+        if ((farmItem.dataset.farmKind || "") === "helminth") helminthDrawer(farmItem.dataset.farmItem);
+        else farmDrawer(farmItem.dataset.farmItem);
         return;
       }
       const mod = event.target.closest("[data-mod-detail]");
@@ -566,6 +690,6 @@
 
   root.WFWave2 = {
     load, state, renderFarming, renderMechanics, enhanceBuildDom, mountUpgrade,
-    farmDrawer, modDrawer, closeDrawer, bind, armorDR, lookupFarm, slugify, calculatorHtml
+    farmDrawer, modDrawer, helminthDrawer, linkifyNames, closeDrawer, bind, armorDR, lookupFarm, slugify, calculatorHtml
   };
 })(typeof window !== "undefined" ? window : globalThis);
