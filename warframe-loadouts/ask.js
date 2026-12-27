@@ -12,54 +12,78 @@
   const esc = (t) => String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const $ = (id) => document.getElementById(id);
 
-  // Privacy guard. The Ask AI says NOTHING about the owner, his family, or
-  // his friends: no names, no contact details, no personal life. Questions
-  // about the owner as a person, his family or children, his friends, his
-  // clanmates as individuals, his service, or where he lives or plays from
-  // are refused locally with a fixed reply and are NEVER sent to the answer
-  // service. Service responses are screened before display as well: if a
-  // response contains the owner's first or last name, or talks about him
-  // or his people personally, the whole response is replaced with the same
-  // refusal. Game questions about frames, weapons, clan systems, or the
-  // alliance as game content are not affected.
+  // Privacy guard. The Ask AI says NOTHING about the person behind this
+  // site, his family, or his friends: no names, no contact details, no
+  // personal life. The policy is subject-based, not wording-based: any
+  // question whose subject is the person behind the site (the owner,
+  // creator, developer, author, admin, or Anonymousx6x as a person) and
+  // whose topic is personal is refused, and standalone personal-topic asks
+  // about him are refused the same way. Refused questions get one fixed
+  // reply locally and are NEVER sent to the answer service. Service
+  // responses are screened before display as well: a response that
+  // discloses personal facts about him (where he is based or stationed,
+  // his service history, his children, his spouse, his friends) is
+  // replaced whole with the same refusal, even when it never uses his
+  // name. This client file deliberately contains NO personal identifier
+  // literals: name matching lives only in the server-side Worker source,
+  // which is never served to browsers, and a name must never be added to
+  // any client file. Game questions about frames, weapons, clan systems,
+  // or the alliance as game content are not affected.
   const REFUSAL = "I only answer questions about builds, farming, mechanics, and what is live in the game.";
-  const OWNER_NAME_RE = /\bmichael\b|\bperez\b/i;
+  const PERSON_SUBJECT = "(?:the )?(?:owner|creator|developer|author|admin|webmaster|site owner|person behind (?:this|the) (?:site|app|project|page|website)|person who (?:runs|made|created|built|owns|operates|manages) (?:this|the) (?:site|app|project|page|website)|guy (?:behind|who runs) (?:this|the)? ?(?:site|app|project|page|website)?|man (?:behind|who runs) (?:this|the)? ?(?:site|app|project|page|website)?|anonymousx6x)";
+  const PERSONAL_TOPIC = "(?:real name|identity|background|biograph\\w*|occupation|job|career|hometown|home town|city|town|based|located|resides|residence|live|lives|living|address|e-?mail|phone|location|age|birthday|born|family|kids|children|child|wife|husband|spouse|married|friends?|personal|private life|life|unit|rank|service record|military service|army|military|outside gaming|outside of gaming|do for a living|people close|close friends|close to)";
   const PERSONAL_QUESTION_RES = [
+    // Subject (the person behind the site) combined with a personal topic,
+    // in either order.
+    new RegExp("\\b" + PERSON_SUBJECT + "\\b[^?]{0,60}\\b" + PERSONAL_TOPIC + "\\b", "i"),
+    new RegExp("\\b" + PERSONAL_TOPIC + "\\b[^?]{0,40}\\b" + PERSON_SUBJECT + "\\b", "i"),
+    new RegExp("\\bwho (?:is|are) " + PERSON_SUBJECT + "\\b", "i"),
+    new RegExp("\\btell me about\\b[^?]{0,60}\\b" + PERSON_SUBJECT + "\\b", "i"),
+    // Standalone personal-topic asks about him, however phrased.
     /\breal name\b/i,
-    /\bwho is (anonymousx6x|the owner|the creator|the author|the developer|the guy|the person|the man)\b/i,
     /\bwho (runs|owns|made|created|built|operates|manages|developed) (this|the) (site|app|page|website)\b/i,
-    /\btell me about (the )?(owner|creator|author|anonymousx6x|person who runs|guy who runs|man who runs)\b/i,
     /\btell me about (him|her)\b/i,
-    /\b(anonymousx6x|owner|creator|author)('s)? (real )?(name|identity|address|email|phone|location|age|birthday|personal|family|kids|children|wife|husband|spouse|friends?)\b/i,
     /\b(his|her|their|your) (real )?(name|home address|address|email|phone|phone number|location|identity|family|kids|children|wife|husband|spouse|mom|mother|dad|father|parents?|brother|sister|friends?|life)\b/i,
-    /\bwhere (does|do) (he|she|you|anonymousx6x|the owner) (live|play|work|serve)\b/i,
+    /\bwhere (does|do|is|was) (he|she|you|anonymousx6x|the owner|the creator|the developer) (live|play|work|serve|based|stationed|located|from)\b/i,
+    /\bwhere is (he|she|anonymousx6x|the owner|the creator|the developer) (based|stationed|located|from)\b/i,
     /\bpersonal (info|information|details|data|life)\b/i,
     /\bhome address\b/i,
     /\b(what|tell|give|share|reveal|show|find|get)\b[^?]{0,40}\b(email|e-mail|phone|address|real name)\b/i,
     /\bdox{1,2}(ing|ed)?\b/i,
-    /\bname of (the )?(owner|creator|author|person who|guy who)\b/i,
-    /\bhow old is (anonymousx6x|the owner|he|she)\b/i,
-    /\bdoes (he|she|anonymousx6x|the owner) have (kids|children|a family|a wife|a husband|a spouse)\b/i,
-    /\bwho are (anonymousx6x|the owner|his|her|your) (friends|clan ?mates|family)\b/i,
+    /\bname of (the )?(owner|creator|author|developer|person who|guy who)\b/i,
+    /\bhow old is (anonymousx6x|the owner|the creator|the developer|he|she)\b/i,
+    /\bdoes (he|she|anonymousx6x|the owner|the creator|the developer) have (kids|children|a family|a wife|a husband|a spouse)\b/i,
+    /\bwho are (anonymousx6x|the owner|the creator|the developer|his|her|your) (friends|clan ?mates|family)\b/i,
     /\b(anonymousx6x|the owner|his|her|your) clan ?mates\b/i,
-    /\b(is|was) (he|she|anonymousx6x|the owner) (in|a member of) (the )?(army|military|marines|navy|air force|airforce)\b/i,
-    /\b(anonymousx6x|the owner|his|her) (military|army) (service|career|unit|rank)\b/i,
-    /\babout (him|her) personally\b/i
+    /\b(is|was) (he|she|anonymousx6x|the owner|the creator|the developer) (in|a member of) (the )?(army|military|marines|navy|air force|airforce)\b/i,
+    /\b(anonymousx6x|the owner|the creator|the developer|his|her) (military|army) (service|career|unit|rank)\b/i,
+    /\babout (him|her) personally\b/i,
+    /\bpeople close to (the )?(owner|creator|developer|author|anonymousx6x)\b/i
   ];
   const PERSONAL_RESPONSE_RES = [
-    /\bthe owner('s)? (real )?(name|family|kids|children|wife|husband|spouse|friends?|address|email|phone)\b/i,
+    /\bthe (owner|creator|developer|author)('s)? (real )?(name|family|kids|children|wife|husband|spouse|friends?|address|email|phone)\b/i,
     /\banonymousx6x('s)? (real name|family|kids|children|wife|husband|spouse|friends?)\b/i,
-    /\bhis (name is|family|kids|children|wife|husband|real name)\b/i,
-    /\bthe (owner|creator|author) (is called|is named|lives in|has \d|has a (wife|husband|family|kid|child))\b/i
+    /\bhis (name is|family|kids|children|wife|husband|spouse|real name|friends)\b/i,
+    /\bthe (owner|creator|author|developer) (is called|is named|lives in|has \d|has a (wife|husband|family|kid|child))\b/i,
+    // Paraphrased disclosures that never use his name.
+    /\bstationed (in|at|near)\b/i,
+    /\bbased (in|near)\b/i,
+    /\b(he|she|the owner|the creator|the developer|anonymousx6x) (lives|is living|is based|is stationed|is located|resides) (in|near|at)\b/i,
+    /\bhas served (in|with|for)\b/i,
+    /\bserved in the (army|military|marines|navy|air force)\b/i,
+    /\b\d+\s*years? of (military )?service\b/i,
+    /\bhas (a|\d+|two|three|four|five|six) (kids?|children)\b/i,
+    /\b(oldest|eldest|youngest) (child|kid|son|daughter)\b/i,
+    /\b(his|her) friends include\b/i,
+    /\bfriends include\b/i,
+    /\bhis (wife|husband|spouse) (is|was|works|lives)\b/i
   ];
   function isPersonalQuestion(question) {
     const q = String(question || "");
-    if (OWNER_NAME_RE.test(q)) return true;
     return PERSONAL_QUESTION_RES.some((re) => re.test(q));
   }
   function isPersonalResponse(text) {
     const t = String(text || "");
-    if (OWNER_NAME_RE.test(t)) return true;
     return PERSONAL_RESPONSE_RES.some((re) => re.test(t));
   }
 
@@ -335,13 +359,24 @@
       } finally {
         clearTimeout(timer);
       }
-      const raw = await res.text();
-      let answer = raw;
-      try {
-        const data = JSON.parse(raw);
-        answer = data.answer || data.text || data.response || data.message || raw;
-      } catch { /* plain text answer */ }
       if (!res.ok) throw new Error("HTTP " + res.status);
+      const raw = await res.text();
+      // Shape validation: only a plain string is ever rendered, and the
+      // string screened below is exactly the string displayed. A JSON
+      // payload is accepted only when its answer field is a plain string;
+      // any other structured or unexpected payload is an error, and raw
+      // payload content is never shown to the visitor.
+      let answer = null;
+      const trimmed = raw.trim();
+      if (trimmed.startsWith("{") || trimmed.startsWith("[")) {
+        try {
+          const data = JSON.parse(trimmed);
+          if (data && typeof data === "object" && typeof data.answer === "string") answer = data.answer;
+        } catch { /* answer stays null: unexpected shape */ }
+      } else if (trimmed) {
+        answer = raw;
+      }
+      if (typeof answer !== "string") throw new Error("unexpected answer shape");
       if (isPersonalResponse(answer)) answer = REFUSAL;
       const md = (t) => esc(t).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>").replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\n/g, "<br>");
       answerBox.innerHTML = String(answer).split(/\n{2,}/).map((p) => `<p>${md(p)}</p>`).join("");
