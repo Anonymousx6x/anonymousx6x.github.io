@@ -51,8 +51,19 @@
     return "#farming/" + id;
   }
 
+  let dropIndex = null;
+  function dropItemsByName() {
+    const items = (state.drops && state.drops.items) || [];
+    if (!Array.isArray(items)) return items;
+    if (dropIndex && dropIndex.src === items) return dropIndex.map;
+    const map = {};
+    items.forEach((it) => { if (it && it.name && !map[it.name]) map[it.name] = it; });
+    dropIndex = { src: items, map };
+    return map;
+  }
+
   function lookupDrop(name) {
-    const items = (state.drops && state.drops.items) || {};
+    const items = dropItemsByName();
     if (items[name]) return items[name];
     const key = Object.keys(items).find((k) => k.toLowerCase() === String(name || "").toLowerCase());
     return key ? items[key] : null;
@@ -65,7 +76,8 @@
     const exact = list.find((r) => r.id === q || r.name.toLowerCase() === q
       || (r.aliases || []).some((a) => String(a).toLowerCase() === q));
     if (exact) return exact;
-    return list.find((r) => (r.aliases || []).some((a) => String(a).toLowerCase().includes(q))) || null;
+    if (q.length < 4) return null;
+    return list.find((r) => (r.aliases || []).some((a) => String(a).toLowerCase().startsWith(q))) || null;
   }
 
   function farmBest(r) {
@@ -430,7 +442,7 @@
   function buildLinkDict() {
     const map = new Map();
     const drops = state.drops || { items: {}, stats: { mods: {}, arcanes: {} } };
-    Object.keys(drops.items || {}).forEach((n) => map.set(n, "item"));
+    Object.keys(dropItemsByName()).forEach((n) => map.set(n, "item"));
     ((state.farming && state.farming.resources) || []).forEach((r) => { if (!map.has(r.name)) map.set(r.name, "item"); });
     Object.keys((drops.stats && drops.stats.arcanes) || {}).forEach((n) => map.set(n, "arcane"));
     Object.keys((drops.stats && drops.stats.mods) || {}).forEach((n) => map.set(n, "mod"));
@@ -544,7 +556,7 @@
   }
 
   function dropKeyFor(itemName) {
-    const items = (state.drops && state.drops.items) || {};
+    const items = dropItemsByName();
     if (items[itemName]) return itemName;
     const stripped = String(itemName || "").replace(/ Blueprint$/, "");
     if (items[stripped]) return stripped;

@@ -310,15 +310,17 @@
       if (b.top) mods.add(b.top);
       if (b.exilus) mods.add(b.exilus);
       (b.arcanes || []).forEach((a) => { if (a) arcanes.add(a); });
-      if (b.helminth) helminths.add(String(b.helminth).split(/\s+over\s+/i)[0].replace(/\.$/, "").trim());
+      if (b.helminth) helminths.add(String(b.helminth).split(/\s+(?:over|in place of)\s+/i)[0].replace(/\.$/, "").trim());
     });
     mods.forEach((name) => add(index, { group: "Mods", title: name, subtitle: "Find builds that use this mod", href: "#find-by-mod?q=" + encodeURIComponent(name), aliases: [name] }));
     arcanes.forEach((name) => add(index, { group: "Arcanes", title: name, subtitle: "Find builds that use this arcane", href: "#find-by-mod?arcane=" + encodeURIComponent(name), aliases: [name, name.replace(/^Arcane /, "")] }));
     helminths.forEach((name) => { if (name) add(index, { group: "Helminth", title: name, subtitle: "Find builds that subsume this ability", href: "#find-by-mod?helminth=" + encodeURIComponent(name), aliases: [name] }); });
 
     const dropsData = extra.drops || {};
+    const pageTitles = new Set(index.filter((x) => /^#(warframe|weapon|companion)\//.test(x.href || "")).map((x) => x.title));
     Object.values(dropsData.items || {}).forEach((e) => {
       if (!e || !e.name) return;
+      if (pageTitles.has(e.name)) return;
       add(index, {
         group: "Items",
         title: e.name,

@@ -652,7 +652,7 @@
         ${b.top ? `<dt>${b.kind === "warframe" ? "Aura" : "Stance"}</dt><dd><button type="button" class="mod-chip" data-mod-detail="${esc(b.top)}" data-mod-kind="mod">${esc(b.top)}</button>${rankSuffix(planByKey.top)}</dd>` : ""}
         <dt>Exilus</dt><dd><button type="button" class="mod-chip" data-mod-detail="${esc(b.exilus)}" data-mod-kind="mod">${esc(b.exilus)}</button>${rankSuffix(planByKey.exilus)}</dd>
         <dt>Arcane${b.arcanes.length > 1 ? "s" : ""}</dt><dd class="arcane-line">${(b.arcanes || []).filter(Boolean).map((a) => `<button type="button" class="mod-chip" data-mod-detail="${esc(a)}" data-mod-kind="arcane">${esc(a)}</button>`).join(" ") || "none listed"}</dd>
-        ${b.helminth ? `<dt>Helminth</dt><dd>${esc(b.helminth)} <button type="button" class="farm-pill" data-farm-item="${esc(String(b.helminth).split(/\s+over\s+/i)[0].replace(/\.$/, "").trim())}" data-farm-kind="helminth">Where to Farm</button></dd>` : ""}
+        ${b.helminth ? `<dt>Helminth</dt><dd>${esc(b.helminth)} <button type="button" class="farm-pill" data-farm-item="${esc(String(b.helminth).split(/\s+(?:over|in place of)\s+/i)[0].replace(/\.$/, "").trim())}" data-farm-kind="helminth">Where to Farm</button></dd>` : ""}
         <dt>Capacity</dt><dd>${f.remaining} spare after Forma${f.capacity ? ` (${f.capacity} capacity${f.rank ? ` at rank ${f.rank}` : ""})` : ""}</dd>
         <dt>Needs</dt><dd>${needs.map((n) => `<button type="button" class="item-chip" data-farm-item="${esc(n)}" data-farm-kind="item">${esc(n)}</button> <button type="button" class="farm-pill" data-farm-item="${esc(n)}" data-farm-kind="item">Where to Farm</button>`).join(" ")}</dd>
       </dl>
@@ -679,7 +679,7 @@
     if (f.frame && !frames.includes(f.frame)) frames.unshift(f.frame);
     const types = uniqueSorted(S.game.items.map((i) => i.c).filter(Boolean));
     const modes = uniqueSorted(["Steel Path", "Circuit", "Archon Hunt", "Netracells", "Disruption", "Survival", "Defense"].concat(list.flatMap((b) => [...(UI ? UI.allModeTags(b) : [b.activity])])));
-    const helms = uniqueSorted(list.map((b) => (b.helminth || "").split(/\s+over\s+/)[0].trim()));
+    const helms = uniqueSorted(list.map((b) => (b.helminth || "").split(/\s+(?:over|in place of)\s+/)[0].trim()));
     const arcanes = uniqueSorted(list.flatMap((b) => b.arcanes || []));
     const shardColors = (UI && UI.shardColors()) || ["Crimson", "Amber", "Azure", "Violet", "Topaz", "Emerald"];
     const mods = uniqueSorted(list.flatMap((b) => [b.top, b.exilus, ...(b.mods || [])]));

@@ -246,7 +246,8 @@
         answer = data.answer || data.text || data.response || data.message || raw;
       } catch { /* plain text answer */ }
       if (!res.ok) throw new Error("HTTP " + res.status);
-      answerBox.innerHTML = String(answer).split(/\n{2,}/).map((p) => `<p>${esc(p).replace(/\n/g, "<br>")}</p>`).join("");
+      const md = (t) => esc(t).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>").replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\n/g, "<br>");
+      answerBox.innerHTML = String(answer).split(/\n{2,}/).map((p) => `<p>${md(p)}</p>`).join("");
       status.textContent = "";
       input.value = "";
     } catch (err) {
