@@ -1148,6 +1148,9 @@ a.card { text-decoration: none; }
 .live-card-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
 .live-card h3 { margin: 0; font-size: 0.98rem; }
 .live-count { color: var(--gold); font-variant-numeric: tabular-nums; font-size: 0.85rem; white-space: nowrap; }
+.live-build { margin: 8px 0 0; font-size: 0.9rem; color: var(--gold); }
+.live-build a { color: var(--gold); font-weight: 600; }
+.live-chip { display: inline-block; margin-left: 6px; padding: 1px 8px; border: 1px solid var(--line); border-radius: 999px; font-size: 0.78rem; color: var(--gold); text-decoration: none; white-space: nowrap; }
 .live-cycles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(160px, 100%), 1fr)); gap: 8px; margin-top: 10px; }
 .live-cycle { display: grid; gap: 2px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; color: inherit; text-decoration: none; background: var(--bg-elev); }
 .issue-pills { margin: 10px 0; }
@@ -1506,4 +1509,41 @@ body.sheet-open { overflow: hidden; }
     border-radius: 14px 14px 0 0;
     padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
   }
+}
+
+/* ---------- Editor header clearance 2026-12-27 (owner screenshot) ----------
+   Panel headings (the side panel's "Recommended builds" among them)
+   slid under the sticky masthead: the editor's side panel sticks at
+   top: 10px on desktop, straight into the masthead, and no
+   scroll-padding-top existed outside the phone query, so jumps and
+   scrollIntoView landed headings under the header too. The desktop
+   masthead measures about 175px (topbar row 42 + two wrapped nav
+   lines 110 + gaps and padding 23); the phone masthead about 161px,
+   already covered by the 168px phone rule above. Park the sticky
+   panel below the masthead and give every scroll the same clearance.
+   (Scoped above the phone width: the phone query's 168px rule, set by
+   the earlier phone pass against its ~161px masthead, stands.) */
+@media (min-width: 761px) {
+  html { scroll-padding-top: 184px; }
+}
+@media (min-width: 981px) {
+  .ars-side { top: 184px; max-height: calc(100vh - 194px); }
+}
+
+/* ---------- Bottom-bar clearance from the bar itself 2026-12-27 ----------
+   The space reserved under the page for the fixed bottom bar was
+   three hard-coded paddings (96px, 72px, 88px) that could drift from
+   the bar they clear. The bar's height is now built from two shared
+   variables, its link row and its padding, and every clearance is
+   that same height plus its own breathing room (the totals today are
+   unchanged: 96px, 72px, 88px). Enlarge the bar, through larger text
+   or different padding, and the clearances grow with it; the safe
+   area stays added on top, as before. */
+@media (max-width: 760px) {
+  :root { --bnb-row: 48px; --bnb-pad: 6px; }
+  .bottom-nav { padding: var(--bnb-pad) 8px calc(var(--bnb-pad) + env(safe-area-inset-bottom)); }
+  .bottom-nav a { min-height: var(--bnb-row); }
+  body { padding-bottom: calc(var(--bnb-row) + (var(--bnb-pad) * 2) + 36px + env(safe-area-inset-bottom)); }
+  #main { padding-bottom: calc(var(--bnb-row) + (var(--bnb-pad) * 2) + 12px + env(safe-area-inset-bottom)); }
+  .arsenal { padding-bottom: calc(var(--bnb-row) + (var(--bnb-pad) * 2) + 28px + env(safe-area-inset-bottom)); }
 }
