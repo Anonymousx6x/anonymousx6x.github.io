@@ -1331,3 +1331,34 @@ body.drawer-open { overflow: hidden; }
   letter-spacing: 0.02em;
 }
 .farm-cat-title:first-child { margin-top: 6px; }
+
+/* Build Your Own demo (Atlas Prime): plain-language flow, in-place
+   not-owned replacement for mods and items. */
+.ed-steps {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px;
+  margin: 0 0 12px; padding: 10px 14px;
+  border: 1px solid var(--line); border-radius: var(--radius, 10px);
+  background: var(--bg-elev);
+  font-size: 0.92rem; color: var(--text);
+}
+.ed-steps b { color: var(--gold); }
+.ed-steps .act { margin-left: auto; }
+.cap-gloss { margin: 6px 0 0; font-size: 0.85rem; color: var(--muted); max-width: 62ch; }
+.slot-purpose { margin: 0 0 8px; font-size: 0.9rem; color: var(--text); }
+.swap-offer {
+  margin: 10px 0; padding: 12px 14px;
+  border: 1px solid var(--gold); border-radius: var(--radius, 10px);
+  background: var(--bg-elev);
+}
+.swap-offer h4 { margin: 0 0 6px; font-size: 0.98rem; }
+.swap-best { margin: 0 0 4px; font-size: 1.05rem; }
+.swap-best-name { font-weight: 700; color: var(--gold); }
+.swap-why { margin: 0 0 10px; font-size: 0.9rem; color: var(--text); max-width: 68ch; }
+.swap-alt-head { margin: 12px 0 4px; }
+.pick-group {
+  list-style: none; padding: 8px 2px 2px;
+  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.05em;
+  text-transform: uppercase; color: var(--muted);
+}
+.item-own { margin: 8px 0 0; }
+.item-offer { margin-top: 10px; }
