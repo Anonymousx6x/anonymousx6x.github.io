@@ -1363,6 +1363,37 @@ body.drawer-open { overflow: hidden; }
 .item-own { margin: 8px 0 0; }
 .item-offer { margin-top: 10px; }
 
+/* Atlas Prime demo: one focused sheet per mod. Tapping a filled mod
+   slot opens this sheet and nothing else; on the phone it anchors to
+   the bottom of the screen, above the fixed bottom bar. */
+body.sheet-open { overflow: hidden; }
+.msheet-back {
+  position: fixed; inset: 0; z-index: 60;
+  background: rgba(2, 4, 18, 0.72);
+  display: flex; align-items: center; justify-content: center;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  overflow: auto;
+}
+.msheet {
+  width: 100%; max-width: 520px; max-height: 100%;
+  overflow: auto;
+  background: var(--surface); border: 1px solid var(--gold);
+  border-radius: var(--radius, 10px); box-shadow: var(--shadow);
+  padding: 16px;
+}
+.msheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.msheet-head h3 { margin: 2px 0 0; font-size: 1.25rem; }
+.msheet-x { flex: 0 0 auto; min-height: 44px; }
+.msheet-cost { margin: 0 0 6px; font-size: 1rem; }
+.msheet-desc { margin: 0 0 10px; font-size: 0.9rem; }
+.msheet-rank { display: flex; align-items: center; gap: 10px; margin: 10px 0 6px; font-size: 1rem; }
+.msheet-rank .act { min-width: 48px; min-height: 48px; font-size: 1.2rem; }
+.msheet-ranknum { font-size: 1.3rem; min-width: 2ch; text-align: center; }
+.msheet-cap { margin: 0 0 12px; font-size: 0.9rem; }
+.msheet-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.msheet-acts .act { min-height: 48px; }
+.msheet .swap-offer { margin: 10px 0 0; }
+
 /* ---------- Phone pass 2026-12-27: small-screen layout + organization ----------
    Every rule below lives inside a phone-width or coarse-pointer media query,
    so the desktop layout renders exactly as before. Presentation only: no data,
@@ -1447,4 +1478,32 @@ body.drawer-open { overflow: hidden; }
 
   /* Editor bar fields share rows two-up instead of stacking full width. */
   .ars-bar .field.inline { flex: 1 1 42%; min-width: 0; }
+}
+
+/* ---------- Phone fixes 2026-12-27, second round (owner screenshot) ----------
+   Two defects the code-only pass missed on a real phone:
+   1. The top nav's links shrank to their longest word and wrapped into
+      tall columns. Items now size to their full label, never wrap, and
+      the row is a single-line horizontal scroller (the faded right
+      edge from the earlier pass stays as the scroll hint).
+   2. The fixed bottom bar (Home / Search / This Week / Saved) covered
+      page and editor content. The bar is now fully opaque and the
+      page, the main column and the editor carry enough bottom padding
+      that nothing ends underneath it. */
+@media (max-width: 760px) {
+  .topnav { flex-wrap: nowrap; overflow-x: auto; }
+  .topnav a { flex: 0 0 auto; white-space: nowrap; }
+  .bottom-nav { background: rgb(7, 11, 29); }
+  body { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  #main { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+  .arsenal { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+
+  /* The mod sheet becomes a bottom sheet on the phone. */
+  .msheet-back { align-items: flex-end; justify-content: stretch; padding: 0; }
+  .msheet {
+    max-width: none; max-height: 88vh;
+    border-left: 0; border-right: 0; border-bottom: 0;
+    border-radius: 14px 14px 0 0;
+    padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+  }
 }
