@@ -2,8 +2,8 @@
    Ask talks to the Warframe Loadouts helper service and always sends matching
    snippets from the app's own data files as context. Feedback submits in-app
    through a hosted form endpoint (FormSubmit, addressed by a random alias
-   string, never an email address) and is delivered privately to Muse's own
-   mailbox. The submission posts into a hidden iframe; the endpoint redirects
+   string, never an email address) and is delivered privately to the site
+   owner. The submission posts into a hidden iframe; the endpoint redirects
    it to this site's own feedback-thanks page, which signals the drawer by
    postMessage, so a success state is only ever shown on a confirmed signal. */
 (function () {
@@ -12,26 +12,28 @@
   const esc = (t) => String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const $ = (id) => document.getElementById(id);
 
-  // Privacy guard. The Ask AI says NOTHING about the person behind this
-  // site, his family, or his friends: no names, no contact details, no
-  // personal life. The policy is subject-based, not wording-based: any
-  // question whose subject is the person behind the site (the owner,
-  // creator, developer, author, admin, or Anonymousx6x as a person) and
-  // whose topic is personal is refused, and standalone personal-topic asks
-  // about him are refused the same way. Refused questions get one fixed
-  // reply locally and are NEVER sent to the answer service. Service
-  // responses are screened before display as well: a response that
-  // discloses personal facts about him (where he is based or stationed,
-  // his service history, his children, his spouse, his friends) is
-  // replaced whole with the same refusal, even when it never uses his
-  // name. This client file deliberately contains NO personal identifier
-  // literals: name matching lives only in the server-side Worker source,
-  // which is never served to browsers, and a name must never be added to
-  // any client file. Game questions about frames, weapons, clan systems,
-  // or the alliance as game content are not affected.
+  // Privacy guard. Ask is a game guide: it does not discuss the person
+  // behind this site, his family, or his friends. Each question is
+  // screened against the patterns below, which pair a person-behind-the-
+  // site subject (the owner, creator, developer, author, admin, the
+  // person or whoever behind or running the site, or Anonymousx6x as a
+  // person) with a personal topic, and also cover standalone personal
+  // asks. A question that matches is refused with one fixed reply and is
+  // not sent to the answer service. Service responses are screened
+  // against a matching set of disclosure patterns before display, and a
+  // response that matches is replaced whole with the same refusal.
+  // Pattern screening is a best-effort filter: it blocks the phrasings
+  // its patterns cover, which is why the patterns are kept broad, and
+  // why the question filter and the response screen share one subject
+  // pattern (PERSON_SUBJECT) so the two cannot drift apart. This client
+  // file deliberately contains no personal identifier literals: name
+  // matching lives only in the server-side Worker source, which is
+  // never served to browsers, and a name must never be added to any
+  // client file. Game questions about frames, weapons, clan systems, or
+  // the alliance as game content do not match these patterns.
   const REFUSAL = "I only answer questions about builds, farming, mechanics, and what is live in the game.";
-  const PERSON_SUBJECT = "(?:the )?(?:owner|creator|developer|author|admin|webmaster|site owner|person behind (?:this|the) (?:site|app|project|page|website)|person who (?:runs|made|created|built|owns|operates|manages) (?:this|the) (?:site|app|project|page|website)|guy (?:behind|who runs) (?:this|the)? ?(?:site|app|project|page|website)?|man (?:behind|who runs) (?:this|the)? ?(?:site|app|project|page|website)?|anonymousx6x)";
-  const PERSONAL_TOPIC = "(?:real name|identity|background|biograph\\w*|occupation|job|career|hometown|home town|city|town|based|located|resides|residence|live|lives|living|address|e-?mail|phone|location|age|birthday|born|family|kids|children|child|wife|husband|spouse|married|friends?|personal|private life|life|unit|rank|service record|military service|army|military|outside gaming|outside of gaming|do for a living|people close|close friends|close to)";
+  const PERSON_SUBJECT = "(?:the )?(?:owner|creator|developer|author|admin|webmaster|site owner|person (?:behind|running) (?:this|the) (?:site|app|project|page|website)|person who (?:runs|made|created|built|owns|operates|manages) (?:this|the) (?:site|app|project|page|website)|one (?:behind|who runs) (?:this|the) (?:site|app|project|page|website)|whoever (?:runs|made|created|built|owns|operates|manages) (?:this|the) (?:site|app|project|page|website)|guy (?:behind|who runs) (?:this|the)? ?(?:site|app|project|page|website)?|man (?:behind|who runs) (?:this|the)? ?(?:site|app|project|page|website)?|anonymousx6x)";
+  const PERSONAL_TOPIC = "(?:real name|identity|background|biograph[a-z]*|occupation|job|career|hometown|home town|city|town|based|located|resides|residence|live|lives|living|address|e-?mail|phone|location|age|birthday|born|family|kids|children|child|wife|husband|spouse|married|friends?|personal|private life|life|unit|rank|service record|military service|army|military|outside gaming|outside of gaming|do for a living|people close|close friends|close to)";
   const PERSONAL_QUESTION_RES = [
     // Subject (the person behind the site) combined with a personal topic,
     // in either order.
@@ -60,15 +62,20 @@
     /\babout (him|her) personally\b/i,
     /\bpeople close to (the )?(owner|creator|developer|author|anonymousx6x)\b/i
   ];
+  // The subject-bearing patterns below are built from the same
+  // PERSON_SUBJECT source as the question filter, so the response screen
+  // recognizes every person-behind-the-site formulation the question
+  // filter does (including "the person behind the website", "the one
+  // behind the site", and "whoever runs this site").
   const PERSONAL_RESPONSE_RES = [
-    /\bthe (owner|creator|developer|author)('s)? (real )?(name|family|kids|children|wife|husband|spouse|friends?|address|email|phone)\b/i,
+    new RegExp("\\b" + PERSON_SUBJECT + "('s)? (real )?(name|family|kids|children|wife|husband|spouse|friends?|address|email|phone)\\b", "i"),
     /\banonymousx6x('s)? (real name|family|kids|children|wife|husband|spouse|friends?)\b/i,
     /\bhis (name is|family|kids|children|wife|husband|spouse|real name|friends)\b/i,
-    /\bthe (owner|creator|author|developer) (is called|is named|lives in|has \d|has a (wife|husband|family|kid|child))\b/i,
+    new RegExp("\\b" + PERSON_SUBJECT + " (is called|is named|lives in|has \\d|has a (wife|husband|family|kid|child))\\b", "i"),
     // Paraphrased disclosures that never use his name.
     /\bstationed (in|at|near)\b/i,
     /\bbased (in|near)\b/i,
-    /\b(he|she|the owner|the creator|the developer|anonymousx6x) (lives|is living|is based|is stationed|is located|resides) (in|near|at)\b/i,
+    new RegExp("\\b(he|she|" + PERSON_SUBJECT + ") (lives|is living|is based|is stationed|is located|resides) (in|near|at)\\b", "i"),
     /\bhas served (in|with|for)\b/i,
     /\bserved in the (army|military|marines|navy|air force)\b/i,
     /\b\d+\s*years? of (military )?service\b/i,
