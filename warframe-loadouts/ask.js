@@ -67,22 +67,31 @@
   // recognizes every person-behind-the-site formulation the question
   // filter does (including "the person behind the website", "the one
   // behind the site", and "whoever runs this site").
+  // Location, service, and family phrases only count as a disclosure
+  // when they are tied to a personal subject within the same sentence:
+  // PERSON_SUBJECT, the owner pronouns, or the public handle, grouped
+  // here as OWNER_SUBJECT. The same words describe factions, places,
+  // and enemies in ordinary game answers ("The Grineer are stationed
+  // in the Kuva Fortress", "The syndicate is based in a relay") and
+  // must not trip the screen on their own.
+  const OWNER_SUBJECT = "(?:he|she|his|her|" + PERSON_SUBJECT + ")";
   const PERSONAL_RESPONSE_RES = [
     new RegExp("\\b" + PERSON_SUBJECT + "('s)? (real )?(name|family|kids|children|wife|husband|spouse|friends?|address|email|phone)\\b", "i"),
     /\banonymousx6x('s)? (real name|family|kids|children|wife|husband|spouse|friends?)\b/i,
     /\bhis (name is|family|kids|children|wife|husband|spouse|real name|friends)\b/i,
     new RegExp("\\b" + PERSON_SUBJECT + " (is called|is named|lives in|has \\d|has a (wife|husband|family|kid|child))\\b", "i"),
-    // Paraphrased disclosures that never use his name.
-    /\bstationed (in|at|near)\b/i,
-    /\bbased (in|near)\b/i,
     new RegExp("\\b(he|she|" + PERSON_SUBJECT + ") (lives|is living|is based|is stationed|is located|resides) (in|near|at)\\b", "i"),
-    /\bhas served (in|with|for)\b/i,
-    /\bserved in the (army|military|marines|navy|air force)\b/i,
-    /\b\d+\s*years? of (military )?service\b/i,
-    /\bhas (a|\d+|two|three|four|five|six) (kids?|children)\b/i,
-    /\b(oldest|eldest|youngest) (child|kid|son|daughter)\b/i,
+    // Paraphrased disclosures that never use his name. Each phrase is
+    // anchored to a personal subject earlier in the same sentence.
+    new RegExp("\\b" + OWNER_SUBJECT + "\\b[^.!?]{0,60}\\bstationed (in|at|near)\\b", "i"),
+    new RegExp("\\b" + OWNER_SUBJECT + "\\b[^.!?]{0,60}\\bbased (in|near)\\b", "i"),
+    new RegExp("\\b" + OWNER_SUBJECT + "\\b[^.!?]{0,60}\\bhas served (in|with|for)\\b", "i"),
+    new RegExp("\\b" + OWNER_SUBJECT + "\\b[^.!?]{0,60}\\bserved in the (army|military|marines|navy|air force)\\b", "i"),
+    new RegExp("\\b" + OWNER_SUBJECT + "\\b[^.!?]{0,60}\\b\\d+\\s*years? of (military )?service\\b", "i"),
+    new RegExp("\\b" + OWNER_SUBJECT + "\\b[^.!?]{0,40}\\bhas (a|\\d+|two|three|four|five|six) (kids?|children)\\b", "i"),
+    new RegExp("\\b" + OWNER_SUBJECT + "\\b[^.!?]{0,30}\\b(oldest|eldest|youngest) (child|kid|son|daughter)\\b", "i"),
     /\b(his|her) friends include\b/i,
-    /\bfriends include\b/i,
+    new RegExp("\\b" + OWNER_SUBJECT + "\\b[^.!?]{0,60}\\bfriends include\\b", "i"),
     /\bhis (wife|husband|spouse) (is|was|works|lives)\b/i
   ];
   function isPersonalQuestion(question) {
