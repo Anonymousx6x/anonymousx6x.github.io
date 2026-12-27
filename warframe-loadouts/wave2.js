@@ -6,9 +6,13 @@
     farming: null,
     mechanics: null,
     drops: null,
+    relics: null,
     farmQ: "",
     farmCat: "",
     mechQ: "",
+    relicQ: "",
+    relicEra: "",
+    relicJump: null,
     fissureFilter: { path: "", tier: "" }
   };
 
@@ -26,14 +30,16 @@
   }
 
   async function load() {
-    const [farming, mechanics, drops] = await Promise.all([
+    const [farming, mechanics, drops, relics] = await Promise.all([
       loadJson("data/farming.json").catch(() => ({ resources: [], categories: [], lootFrames: [] })),
       loadJson("data/mechanics.json").catch(() => ({ playbooks: [] })),
-      loadJson("data/drops.json").catch(() => ({ items: {}, stats: { mods: {}, arcanes: {} } }))
+      loadJson("data/drops.json").catch(() => ({ items: {}, stats: { mods: {}, arcanes: {} } })),
+      loadJson("data/relics.json").catch(() => ({ relics: {} }))
     ]);
     state.farming = farming;
     state.mechanics = mechanics;
     state.drops = drops;
+    state.relics = relics;
     return state;
   }
 
@@ -417,6 +423,7 @@
     ((state.farming && state.farming.resources) || []).forEach((r) => { if (!map.has(r.name)) map.set(r.name, "item"); });
     Object.keys((drops.stats && drops.stats.arcanes) || {}).forEach((n) => map.set(n, "arcane"));
     Object.keys((drops.stats && drops.stats.mods) || {}).forEach((n) => map.set(n, "mod"));
+    Object.keys((state.relics && state.relics.relics) || {}).forEach((n) => { if (!map.has(n)) map.set(n, "relic"); });
     ["Crimson", "Azure", "Amber", "Topaz", "Violet", "Emerald", "Coalescent"].forEach((c) => {
       map.set(c + " Archon Shard", "shard");
       map.set("Tauforged " + c + " Archon Shard", "shard");
@@ -470,6 +477,7 @@
         btn.textContent = name;
         if (kind === "mod") { btn.dataset.modDetail = name; btn.dataset.modKind = "mod"; }
         else if (kind === "arcane") { btn.dataset.modDetail = name; btn.dataset.modKind = "arcane"; }
+        else if (kind === "relic") { btn.dataset.relicDetail = name; }
         else if (kind === "shard") { btn.dataset.farmItem = "Archon Shards"; btn.dataset.farmKind = "item"; }
         else { btn.dataset.farmItem = name; btn.dataset.farmKind = "item"; }
         frag.appendChild(btn);
@@ -501,6 +509,152 @@
       <p class="muted">Fastest path: ${esc((drop && drop.fastest) || (farm && ((farm.best && farm.best.method) || farm.fastest)) || "See sources")}</p>
       ${src}
       ${drop && drop.href ? `<p><a class="act" href="${esc(drop.href)}">Open in this app</a></p>` : ""}`);
+  }
+
+  function relicRec(name) {
+    const all = (state.relics && state.relics.relics) || {};
+    if (all[name]) return all[name];
+    const key = Object.keys(all).find((k) => k.toLowerCase() === String(name || "").toLowerCase());
+    return key ? all[key] : null;
+  }
+
+  function relicStatus(rec) {
+    if (!rec) return "";
+    if (rec.dropsNow) return "Dropping now";
+    if (rec.vaulted) return "Vaulted";
+    return "Not currently dropping";
+  }
+
+  function dropKeyFor(itemName) {
+    const items = (state.drops && state.drops.items) || {};
+    if (items[itemName]) return itemName;
+    const stripped = String(itemName || "").replace(/ Blueprint$/, "");
+    if (items[stripped]) return stripped;
+    const key = Object.keys(items).find((k) => k.toLowerCase() === String(itemName || "").toLowerCase());
+    return key || itemName;
+  }
+
+  function relicRewardRows(rec) {
+    return (rec.rewards || []).map((rw) => {
+      const c = rw.chance || {};
+      const key = dropKeyFor(rw.item);
+      return `<tr>
+        <td><button type="button" class="name-link" data-farm-item="${esc(key)}" data-farm-kind="item">${esc(rw.item)}</button></td>
+        <td>${esc(rw.rarity || "")}</td>
+        <td>${esc(c.Intact != null ? c.Intact + "%" : "")}</td>
+        <td>${esc(c.Exceptional != null ? c.Exceptional + "%" : "")}</td>
+        <td>${esc(c.Flawless != null ? c.Flawless + "%" : "")}</td>
+        <td>${esc(c.Radiant != null ? c.Radiant + "%" : "")}</td>
+      </tr>`;
+    }).join("");
+  }
+
+  function relicSourcesHtml(rec) {
+    const srcs = rec.sources || [];
+    if (!srcs.length) {
+      return rec.vaulted
+        ? `<p class="muted">Vaulted${rec.vaultedIn ? " in update " + esc(rec.vaultedIn) : ""}. It does not drop from missions right now; it returns through Prime Resurgence and Baro Ki'Teer relic offerings.</p>`
+        : `<p class="muted">No current mission source is listed for this relic. Watch Prime Resurgence and Baro Ki'Teer offerings.</p>`;
+    }
+    return `<ul class="modlist">${srcs.map((s) => `<li><b>${esc(s.place)}</b> — ${esc(s.detail || s.kind || "")}${s.chance != null ? " · " + esc(s.chance) + "%" : ""}</li>`).join("")}</ul>`;
+  }
+
+  function relicDrawer(name) {
+    const rec = relicRec(name);
+    if (!rec) { farmDrawer(name); return; }
+    openDrawer(`<h3 id="drawer-title">${esc(rec.name)} Relic</h3>
+      <dl class="kv">
+        <dt>Era</dt><dd>${esc(rec.era)}</dd>
+        <dt>Status</dt><dd>${esc(relicStatus(rec))}</dd>
+        ${rec.introduced ? `<dt>Introduced</dt><dd>${esc(rec.introduced)}</dd>` : ""}
+        ${rec.fastest ? `<dt>Fastest source</dt><dd>${esc(rec.fastest)}</dd>` : ""}
+      </dl>
+      <p class="muted">Rewards by refinement. Tap a reward to see where else it comes from and what it builds.</p>
+      <table class="relic-table">
+        <thead><tr><th>Reward</th><th>Rarity</th><th>Intact</th><th>Exceptional</th><th>Flawless</th><th>Radiant</th></tr></thead>
+        <tbody>${relicRewardRows(rec)}</tbody>
+      </table>
+      <p class="muted">Where this relic drops</p>
+      ${relicSourcesHtml(rec)}
+      <p class="kit-actions">
+        <a class="act" href="#relics/${esc(rec.slug)}">Open in the Relics list</a>
+        <a class="act" href="#live">See open fissures</a>
+      </p>`);
+  }
+
+  const RELIC_ERAS = ["Lith", "Meso", "Neo", "Axi", "Requiem", "Vanguard"];
+
+  function relicHay(rec) {
+    return [rec.name, rec.era, relicStatus(rec), ...(rec.rewards || []).map((r) => r.item)].join(" ").toLowerCase();
+  }
+
+  function renderRelics(opts) {
+    const rootEl = $("relics-root");
+    if (!rootEl) return;
+    const all = Object.values((state.relics && state.relics.relics) || {});
+    const q = (opts && opts.q != null ? opts.q : state.relicQ) || "";
+    const era = (opts && opts.era != null ? opts.era : state.relicEra) || "";
+    state.relicQ = q;
+    state.relicEra = era;
+    const needle = q.toLowerCase().trim();
+    const shown = all.filter((r) => {
+      if (era && r.era !== era) return false;
+      if (!needle) return true;
+      return relicHay(r).includes(needle);
+    });
+    const pills = [`<button type="button" class="chip" data-relic-era="" aria-pressed="${era ? "false" : "true"}">All eras (${all.length})</button>`]
+      .concat(RELIC_ERAS.map((e) => {
+        const n = all.filter((r) => r.era === e).length;
+        return `<button type="button" class="chip" data-relic-era="${esc(e)}" aria-pressed="${era === e ? "true" : "false"}">${esc(e)} (${n})</button>`;
+      })).join("");
+    const card = (r) => `<article class="farm-card relic-card" id="relic-${esc(r.slug)}" data-relic-card="${esc(r.slug)}">
+      <div class="farm-card-head">
+        <div>
+          <span class="group-tag">${esc(r.era)}</span>
+          <h3>${esc(r.name)}</h3>
+        </div>
+      </div>
+      <p><span class="farm-badge">${esc(relicStatus(r))}</span>${r.fastest ? ` <span class="muted">Fastest: ${esc(r.fastest)}</span>` : ""}</p>
+      <table class="relic-table">
+        <thead><tr><th>Reward</th><th>Rarity</th><th>Intact</th><th>Exceptional</th><th>Flawless</th><th>Radiant</th></tr></thead>
+        <tbody>${relicRewardRows(r)}</tbody>
+      </table>
+      <p class="muted" style="margin:10px 0 6px">Where it drops</p>
+      ${relicSourcesHtml(r)}
+    </article>`;
+    let cards;
+    if (era) {
+      cards = shown.slice().sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true })).map(card).join("");
+    } else {
+      cards = RELIC_ERAS.map((e) => {
+        const list = shown.filter((r) => r.era === e).sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+        if (!list.length) return "";
+        return `<h3 class="farm-cat-title">${esc(e)} Era</h3>` + list.map(card).join("");
+      }).join("");
+    }
+    rootEl.innerHTML = `<h2 class="section-title">Void Relics</h2>
+      <p class="lead">Every Void Relic in the drop tables: what is inside it at each refinement, and where the relic itself drops. Tap any reward name for its own farming page.</p>
+      <div class="list-tools">
+        <input class="search" id="relics-search" data-relic-q type="search" placeholder="Search relics or a reward, e.g. Nikana Prime" value="${esc(q)}" autocomplete="off">
+        <div class="chips">${pills}</div>
+      </div>
+      <div class="farm-grid">${cards || "<p class='muted'>No relics match that filter.</p>"}</div>`;
+    if (window.WFImages) window.WFImages.bind(rootEl);
+    if (shown.length <= 300) linkifyNames(rootEl);
+    const jump = (opts && opts.jump) || state.relicJump;
+    if (jump) {
+      state.relicJump = null;
+      const go = () => {
+        const target = document.getElementById("relic-" + jump);
+        if (!target) return;
+        target.classList.add("farm-card-target");
+        const header = document.getElementById("top-bar");
+        const offset = (header ? header.getBoundingClientRect().height : 88) + 10;
+        const top = window.scrollY + target.getBoundingClientRect().top - offset;
+        window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+      };
+      requestAnimationFrame(() => { setTimeout(go, 40); setTimeout(go, 220); });
+    }
   }
 
   function drainAt(base, rank) {
@@ -648,6 +802,18 @@
         renderFarming();
         return;
       }
+      const relicBtn = event.target.closest("[data-relic-detail]");
+      if (relicBtn) {
+        event.preventDefault();
+        relicDrawer(relicBtn.dataset.relicDetail);
+        return;
+      }
+      const relicEra = event.target.closest("[data-relic-era]");
+      if (relicEra) {
+        state.relicEra = relicEra.dataset.relicEra || "";
+        renderRelics();
+        return;
+      }
       const farmItem = event.target.closest("[data-farm-item]");
       if (farmItem) {
         event.preventDefault();
@@ -682,6 +848,13 @@
         const again = $("mechanics-search");
         if (again) { again.focus(); try { again.setSelectionRange(pos, pos); } catch (e) { /* */ } }
       }
+      if (event.target.matches("[data-relic-q]")) {
+        const pos = event.target.selectionStart;
+        state.relicQ = event.target.value;
+        renderRelics();
+        const again = $("relics-search");
+        if (again) { again.focus(); try { again.setSelectionRange(pos, pos); } catch (e) { /* */ } }
+      }
     });
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") closeDrawer();
@@ -689,7 +862,7 @@
   }
 
   root.WFWave2 = {
-    load, state, renderFarming, renderMechanics, enhanceBuildDom, mountUpgrade,
-    farmDrawer, modDrawer, helminthDrawer, linkifyNames, closeDrawer, bind, armorDR, lookupFarm, slugify, calculatorHtml
+    load, state, renderFarming, renderMechanics, renderRelics, enhanceBuildDom, mountUpgrade,
+    farmDrawer, modDrawer, helminthDrawer, relicDrawer, linkifyNames, closeDrawer, bind, armorDR, lookupFarm, slugify, calculatorHtml
   };
 })(typeof window !== "undefined" ? window : globalThis);

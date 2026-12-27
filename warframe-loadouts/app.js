@@ -673,6 +673,7 @@ const VIEW_PANEL = {
   saved: "panel-saved",
   issues: "panel-issues",
   farming: "panel-farming",
+  relics: "panel-relics",
   mechanics: "panel-mechanics",
   live: "panel-live"
 };
@@ -681,7 +682,7 @@ const VIEW_NAV = {
   weapons: "weapons", weapon: "weapons", companions: "companions", companion: "companions",
   activities: "activities", events: "events", weekly: "weekly", "find-by-mod": "find-by-mod",
   saved: "saved", issues: "issues", "all-round": "home", editor: "home",
-  farming: "farming", mechanics: "mechanics", live: "live"
+  farming: "farming", relics: "relics", mechanics: "mechanics", live: "live"
 };
 
 function readRoute() {
@@ -696,6 +697,7 @@ function readRoute() {
   state.companionSlug = h.companionSlug;
   state.companionStepSlug = h.companionStep;
   state.farmingSlug = h.farmingSlug;
+  state.relicSlug = h.relicSlug;
   state.mechanicsSlug = h.mechanicsSlug;
   if (h.tab === "warframes") state.frameStatus = h.filters.status || "";
   if (h.tab === "find-by-mod") {
@@ -715,7 +717,8 @@ function ensureSearchIndex() {
   if (state.searchIndex || !window.WFSearch || !state.data) return state.searchIndex;
   state.searchIndex = window.WFSearch.buildIndex(state.data, state.events, UI().getIssues ? UI().getIssues() : { items: [] }, {
     farming: window.WFWave2 && window.WFWave2.state ? window.WFWave2.state.farming : null,
-    mechanics: window.WFWave2 && window.WFWave2.state ? window.WFWave2.state.mechanics : null
+    mechanics: window.WFWave2 && window.WFWave2.state ? window.WFWave2.state.mechanics : null,
+    relics: window.WFWave2 && window.WFWave2.state ? window.WFWave2.state.relics : null
   });
   return state.searchIndex;
 }
@@ -1451,6 +1454,7 @@ function render() {
   else if (state.view === "saved") renderSaved();
   else if (state.view === "issues") renderIssuesPage();
   else if (state.view === "farming" && window.WFWave2) window.WFWave2.renderFarming({ jump: state.farmingSlug, q: state.farmingSlug ? "" : undefined });
+  else if (state.view === "relics" && window.WFWave2) window.WFWave2.renderRelics({ jump: state.relicSlug, q: state.relicSlug ? "" : undefined });
   else if (state.view === "mechanics" && window.WFWave2) window.WFWave2.renderMechanics({ jump: state.mechanicsSlug });
   else if (state.view === "live" && window.WFLive) window.WFLive.renderLivePage();
   else if (state.view === "find-by-mod" && window.WFMods) window.WFMods.render({ rebuild: true });

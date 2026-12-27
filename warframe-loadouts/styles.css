@@ -644,6 +644,10 @@ h1 {
 .bcard .act { margin-top: auto; }
 .extable { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 10px; }
 .extable th, .extable td { text-align: left; vertical-align: top; padding: 8px; border-top: 1px solid var(--line); }
+.relic-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 8px; }
+.relic-table th, .relic-table td { text-align: left; vertical-align: top; padding: 5px 6px; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.relic-table th { color: var(--muted); font-weight: 600; }
+@media (max-width: 640px) { .relic-table th:nth-child(3), .relic-table td:nth-child(3), .relic-table th:nth-child(4), .relic-table td:nth-child(4) { display: none; } }
 @media (max-width: 640px) { .extable, .extable tbody, .extable tr, .extable td { display: block; } .extable thead { display: none; } .extable td { border: 0; padding: 2px 0; } .extable tr { border-top: 1px solid var(--line); padding: 8px 0; } }
 @media (max-width: 640px) {
   .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow-x: visible; }

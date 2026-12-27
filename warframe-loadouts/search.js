@@ -167,7 +167,7 @@
     if (entry.step && tokens.some((t) => entry.step.includes(t) || t === "forma" || t === "god" || t === "budget")) {
       best += 8;
     }
-    const groupBoost = { Warframes: 12, Weapons: 12, Companions: 14, Activities: 10, Pages: 10, Events: 8, "Ladder steps": 4, Mods: 0, Arcanes: 2, Helminth: 2, "Known Issues": 3, Farming: 16, Mechanics: 12, "Live Timers": 14 };
+    const groupBoost = { Warframes: 12, Weapons: 12, Companions: 14, Activities: 10, Pages: 10, Events: 8, "Ladder steps": 4, Mods: 0, Arcanes: 2, Helminth: 2, "Known Issues": 3, Farming: 16, Mechanics: 12, "Live Timers": 14, Relics: 12 };
     if (best) best += groupBoost[entry.group] || 0;
     return best;
   }
@@ -215,6 +215,7 @@
     add(index, { group: "Pages", title: "Companions", subtitle: "Companion Forma ladders", href: "#companions", aliases: ["companions", "pets"] });
     add(index, { group: "Live Timers", title: "Live Timers", subtitle: "Cycles, resets, Baro, fissures, Sortie, Archon Hunt", href: "#live", aliases: ["live", "timers", "cycles", "cetus", "eidolon", "night", "vallis", "deimos", "duviri", "fissures", "baro", "sortie", "archon", "reset", "live timers"] });
     add(index, { group: "Pages", title: "Farming", subtitle: "Resource farming cards", href: "#farming", aliases: ["farming", "farm", "resources"] });
+    add(index, { group: "Pages", title: "Relics", subtitle: "Every Void Relic, its rewards by refinement, and where it drops", href: "#relics", aliases: ["relics", "relic", "void relics", "void relic", "prime parts"] });
     add(index, { group: "Mechanics", title: "Mechanics", subtitle: "Armor, Toxin, shield gating, Overguard, broken synergies", href: "#mechanics", aliases: ["mechanics", "armor", "toxin", "shield gating", "overguard"] });
     ((extra.farming && extra.farming.resources) || []).forEach((r) => {
       const bestMethod = (r.best && (r.best.method || r.best.node)) || r.fastest || "Farming card";
@@ -229,6 +230,16 @@
     });
     ((extra.mechanics && extra.mechanics.playbooks) || []).forEach((p) => {
       add(index, { group: "Mechanics", title: p.title, subtitle: p.summary || "Mechanics playbook", href: "#mechanics/" + p.id, aliases: [p.title, ...(p.aliases || [])] });
+    });
+    Object.values((extra.relics && extra.relics.relics) || {}).forEach((r) => {
+      const status = r.dropsNow ? "Dropping now" : r.vaulted ? "Vaulted" : "Not currently dropping";
+      add(index, {
+        group: "Relics",
+        title: r.name + " Relic",
+        subtitle: r.era + " relic · " + status,
+        href: "#relics/" + r.slug,
+        aliases: [r.name, r.era + " " + r.name.split(" ").slice(1).join(" "), ...(r.rewards || []).map((rw) => rw.item)]
+      });
     });
     add(index, { group: "Activities", title: "Steel Path", subtitle: "Level cap and general Steel Path", href: "#activities/steel-path", aliases: ["sp", "steel path", "level cap"] });
     add(index, { group: "Activities", title: "Deep Archimedea", subtitle: "EDA", href: "#activities/deep-archimedea", aliases: ["eda", "deep archimedea"] });

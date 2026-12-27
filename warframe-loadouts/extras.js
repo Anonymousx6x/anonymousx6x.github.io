@@ -1,7 +1,7 @@
 /* Shared search, filters, hash, shards, guides, and dialogs for Warframe Loadouts v2. */
 (function (root) {
   "use strict";
-  const TAB_IDS = ["home", "search", "warframes", "frame", "weapons", "weapon", "companions", "companion", "activities", "events", "all-round", "weekly", "editor", "find-by-mod", "saved", "issues", "farming", "mechanics", "live"];
+  const TAB_IDS = ["home", "search", "warframes", "frame", "weapons", "weapon", "companions", "companion", "activities", "events", "all-round", "weekly", "editor", "find-by-mod", "saved", "issues", "farming", "relics", "mechanics", "live"];
   const LEGACY_TABS = { "quick-builds": "find-by-mod", "builder": "editor", "mods": "editor" };
   const filtersByTab = {};
   let shardData = null;
@@ -44,6 +44,7 @@
       companionSlug: tab === "companion" ? (parts[1] || null) : null,
       companionStep: tab === "companion" ? (parts[2] || null) : null,
       farmingSlug: tab === "farming" ? (parts[1] || null) : null,
+      relicSlug: tab === "relics" ? (parts[1] || null) : null,
       mechanicsSlug: tab === "mechanics" ? (parts[1] || null) : null,
       filters
     };

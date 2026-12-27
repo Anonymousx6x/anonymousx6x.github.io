@@ -1,6 +1,7 @@
 /* Ask Anonymousx6x drawer and Report Issue / Feedback.
-   Talks to the Warframe Loadouts helper service and always sends matching
-   snippets from the app's own data files as context. */
+   Ask talks to the Warframe Loadouts helper service and always sends matching
+   snippets from the app's own data files as context. Feedback opens the
+   visitor's email app, addressed to the site's feedback inbox. */
 (function () {
   "use strict";
   const SERVICE = "https://warframe-ai-proxy.anonymousx6x.workers.dev";
@@ -43,7 +44,8 @@
             <form id="feedback-form">
               <label for="feedback-input">What is wrong, missing, or worth adding?</label>
               <textarea id="feedback-input" class="search" rows="5" placeholder="Describe the issue or idea. The page you are on is attached automatically." style="width:100%;resize:vertical"></textarea>
-              <p><button type="submit" class="act primary" id="feedback-send">Send feedback</button>
+              <p class="muted">Sending opens your email app with your message and the current page filled in, addressed to this site's feedback inbox.</p>
+              <p><button type="submit" class="act primary" id="feedback-send">Send feedback by email</button>
               <span class="muted" id="feedback-status" role="status"></span></p>
             </form>
           </div>
@@ -211,29 +213,16 @@
     }
   }
 
-  async function onFeedback(event) {
+  function onFeedback(event) {
     event.preventDefault();
     const input = $("feedback-input");
     const message = input.value.trim();
     if (!message) return;
-    const send = $("feedback-send");
     const status = $("feedback-status");
-    send.disabled = true;
-    status.textContent = "Sending…";
-    try {
-      const res = await fetch(SERVICE + "/feedback", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message, page: location.hash || "#home", url: location.href })
-      });
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      status.textContent = "Thanks, your feedback was sent.";
-      input.value = "";
-    } catch (err) {
-      status.textContent = "That did not send. Check your connection and try again.";
-    } finally {
-      send.disabled = false;
-    }
+    const subject = "Warframe Loadouts feedback";
+    const body = message + "\n\nPage: " + (location.hash || "#home") + "\n" + location.href;
+    status.textContent = "Opening your email app…";
+    location.href = "mailto:anonymousx6x@muse.ai?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
   }
 
   document.addEventListener("click", (event) => {
