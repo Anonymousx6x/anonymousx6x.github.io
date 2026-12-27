@@ -1523,7 +1523,7 @@ body.sheet-open { overflow: hidden; }
    panel below the masthead and give every scroll the same clearance.
    (Scoped above the phone width: the phone query's 168px rule, set by
    the earlier phone pass against its ~161px masthead, stands.) */
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   html { scroll-padding-top: 184px; }
 }
 @media (min-width: 981px) {
@@ -1571,26 +1571,8 @@ body.sheet-open { overflow: hidden; }
    margin (the 172px phone rule above is superseded on the phone;
    the base 120px farm margin and the desktop 184px clearance in
    the min-width blocks above are untouched, and the desktop
-   masthead stays sticky).
-   Fourth round, same day: the third round's breakpoint was the
-   defect. A rendered recheck still failed with the masthead pinned
-   and content clipped under it, and a computed-style sweep of the
-   served files found the cause: at every width up to 760px the
-   masthead already computed static and scrolled away, but the
-   recheck viewport (886 CSS px, the device browser's reported
-   size) and every width from 761 to 980px never matched the phone
-   query at all. In that band the base sticky rule stands, the
-   wrapped masthead measures 267 to 279px tall against the 184px
-   scroll padding, so it both pins and clips. The non-sticky
-   treatment now runs to 980px, this stylesheet's own tablet
-   breakpoint (the editor side panel goes static there too), and
-   the 184px clearance above starts at 981px, the first width
-   where the masthead actually sticks. True desktop (981px and
-   up) keeps the sticky masthead exactly as before. Verified by
-   computed style, not by reading the CSS: static and scrolling
-   away at 360, 390, 443, 760, 834, 886, and 980; sticky at 981
-   and 1180. */
-@media (max-width: 980px) {
+   masthead stays sticky). */
+@media (max-width: 760px) {
   .masthead {
     position: static;
     background: rgb(7, 11, 29);
@@ -1600,3 +1582,8 @@ body.sheet-open { overflow: hidden; }
   html { scroll-padding-top: 12px; }
   .farm-card { scroll-margin-top: 12px; }
 }
+
+/* Companion editing: kinds with no Exilus slot keep the top row's
+   right-hand cell empty instead of rendering an Exilus card. */
+.mod-top-row .mslot-spacer-ex { grid-column: 4; }
+@media (max-width: 560px) { .mod-top-row .mslot-spacer-ex { grid-column: 2; } }

@@ -13,11 +13,13 @@
     return `<span class="${cls}">${esc(st)}</span>`;
   }
   const KIND_LABEL = { warframe: "Warframe", primary: "Primary", secondary: "Secondary", melee: "Melee", companion: "Companion", companionWeapon: "Companion weapon" };
-  const SLOT_KINDS = ["warframe", "primary", "secondary", "melee"];
+  const SLOT_KINDS = ["warframe", "primary", "secondary", "melee", "companion", "companionWeapon"];
+  const EMPTY_LOADOUT = () => ({ warframe: null, primary: null, secondary: null, melee: null, companion: null, companionWeapon: null });
+  const kindHasExilus = (kind) => E.hasExilusSlot ? E.hasExilusSlot(kind) : (kind === "warframe" || kind === "primary" || kind === "secondary" || kind === "melee");
   const S = {
     game: null, builds: null, mods: {}, items: {}, pools: {},
     cfg: null, innate: null, item: null, selected: "s0", panel: "mods", search: "", polFilter: "", showAll: false,
-    loadedBuild: null, ready: false, arcaneNote: "", loadout: { warframe: null, primary: null, secondary: null, melee: null }, quietSave: false,
+    loadedBuild: null, ready: false, arcaneNote: "", loadout: EMPTY_LOADOUT(), quietSave: false,
     notOwned: {}, notOwnedNames: {}, altPick: {}, preVariant: null, swapOffers: {}, sheet: null, swapNote: "",
     itemNotOwned: {}, itemNotOwnedNames: {}, itemOffers: [], wstats: {}, wabilities: []
   };
@@ -26,7 +28,7 @@
   const polName = (p) => (E.POL[p] || E.POL[""]).name;
   const glyph = (p) => (p ? `<span class="pol pol-${polClass(p)}" title="${esc(polName(p))}" aria-label="${esc(polName(p))} polarity">${esc(E.POL[p].glyph)}</span>` : "");
   function polClass(p) { return { V: "madurai", D: "vazarin", "-": "naramon", "=": "zenurik", R: "unairu", Y: "penjaga", U: "umbra", "*": "universal" }[p] || "none"; }
-  const slotLabel = (key, kind) => key === "top" ? (kind === "warframe" ? "Aura" : "Stance") : key === "exilus" ? "Exilus" : key[0] === "a" ? "Arcane " + (Number(key.slice(1)) + 1) : key[0] === "h" ? "Archon Shard " + (Number(key.slice(1)) + 1) : "Slot " + (Number(key.slice(1)) + 1);
+  const slotLabel = (key, kind) => key === "top" ? (kind === "warframe" ? "Aura" : kind === "companionWeapon" ? "Posture" : "Stance") : key === "exilus" ? "Exilus" : key[0] === "a" ? "Arcane " + (Number(key.slice(1)) + 1) : key[0] === "h" ? "Archon Shard " + (Number(key.slice(1)) + 1) : "Slot " + (Number(key.slice(1)) + 1);
 
   async function load() {
     const res = await fetch("data/game.json", { cache: "no-store" });
@@ -41,8 +43,12 @@
   }
 
   function innateOf(item) {
-    const sl = (item.pl || []).slice(0, 8); while (sl.length < 8) sl.push("");
-    return { top: item.k === "warframe" ? item.a || "" : item.k === "melee" ? item.st || "" : "", exilus: item.ex || "", slots: sl };
+    // Companions carry 10 mod slots; everything else the editor
+    // supports carries 8. Companion claws carry a posture (stance)
+    // polarity like melee does; robotic companion weapons do not.
+    const n = item.k === "companion" ? 10 : 8;
+    const sl = (item.pl || []).slice(0, n); while (sl.length < n) sl.push("");
+    return { top: item.k === "warframe" ? item.a || "" : (item.k === "melee" || item.k === "companionWeapon") ? item.st || "" : "", exilus: item.ex || "", slots: sl };
   }
   function maxRankOf() { return (S.item && S.item.rk) || 30; }
   function isOver() { return maxRankOf() > 30; }
@@ -59,12 +65,17 @@
   function newCfg(item) {
     const inn = innateOf(item);
     const over = (item.rk || 30) > 30;
+    // Companions and their weapons have no Exilus slot and take no
+    // arcanes in game; the exilus entry stays in the config shape
+    // (empty, and locked by the engine) but is never rendered, and
+    // the arcane list is empty so no arcane row renders either.
+    const companionKind = item.k === "companion" || item.k === "companionWeapon";
     return {
       kind: item.k, item: item.n, rank: over ? 30 : (item.rk || 30), reactor: true,
-      top: item.k === "warframe" || item.k === "melee" ? { mod: "", pol: inn.top } : null,
+      top: item.k === "warframe" || item.k === "melee" || (item.k === "companionWeapon" && item.st != null) ? { mod: "", pol: inn.top } : null,
       exilus: { mod: "", pol: inn.exilus },
       slots: inn.slots.map((p) => ({ mod: "", pol: p })),
-      arcanes: item.k === "warframe" ? ["", ""] : [""],
+      arcanes: item.k === "warframe" ? ["", ""] : companionKind ? [] : [""],
       shards: item.k === "warframe" ? (window.WFUI ? window.WFUI.emptyShards() : [{ color: "", tau: false, bonus: "" }, { color: "", tau: false, bonus: "" }, { color: "", tau: false, bonus: "" }, { color: "", tau: false, bonus: "" }, { color: "", tau: false, bonus: "" }]) : []
     };
   }
@@ -138,8 +149,7 @@
     const b = (S.builds.quickBuilds || []).find((x) => x.id === id);
     if (!b) return false;
     S.notOwned = {}; S.altPick = {}; S.preVariant = null; S.sheet = null;
-    // A build whose item the arsenal data does not carry (companion
-    // bodies and claws, or an item missing from the data) cannot be
+    // A build whose item the arsenal data does not carry cannot be
     // edited here; fail safe instead of loading it into a wrong screen.
     if (!setItem(b.kind, b.item, false)) return false;
     if (S.cfg.top) S.cfg.top.mod = b.top || "";
@@ -183,9 +193,9 @@
     const opt = E.optimize(S.cfg, S.innate, S.mods, optOpts());
     if (!opt.fits) return false;
     opt.plan.forEach((p) => { const e = entry(p.key); if (e) e.pol = p.pol; });
-    if (S.cfg.kind === "melee" && S.cfg.top && opt.stancePol != null) S.cfg.top.pol = opt.stancePol;
+    if ((S.cfg.kind === "melee" || S.cfg.kind === "companionWeapon") && S.cfg.top && opt.stancePol != null) S.cfg.top.pol = opt.stancePol;
     let spare = opt.spareForma || 0;
-    const keys = ["exilus"].concat((S.cfg.slots || []).map((_, i) => "s" + i));
+    const keys = (kindHasExilus(S.cfg.kind) ? ["exilus"] : []).concat((S.cfg.slots || []).map((_, i) => "s" + i));
     for (const key of keys) {
       if (!spare) break;
       const e = entry(key);
@@ -253,7 +263,7 @@
         S.innate = innateOf(item);
       }
     } else {
-      const defaults = { warframe: "Baruuk", primary: "Phenmor", secondary: "Kunai", melee: "Nikana Prime" };
+      const defaults = { warframe: "Baruuk", primary: "Phenmor", secondary: "Kunai", melee: "Nikana Prime", companion: "Panzer Vulpaphyla", companionWeapon: "Panzer Vulpaphyla Claws" };
       const first = S.game.items.find((i) => i.k === kind && i.n === defaults[kind]) || S.game.items.find((i) => i.k === kind);
       if (!first) return false;
       setItem(kind, first.n, false);
@@ -270,9 +280,11 @@
       warframe: kit.frame,
       primary: (kit.primarySlot && kit.primarySlot.build) || kit.primary,
       secondary: (kit.secondarySlot && kit.secondarySlot.build) || kit.secondary,
-      melee: (kit.meleeSlot && kit.meleeSlot.build) || kit.melee
+      melee: (kit.meleeSlot && kit.meleeSlot.build) || kit.melee,
+      companion: (kit.companionSlot && kit.companionSlot.build) || kit.companion,
+      companionWeapon: (kit.companionWeaponSlot && kit.companionWeaponSlot.build) || kit.companionWeapon
     };
-    S.loadout = { warframe: null, primary: null, secondary: null, melee: null };
+    S.loadout = EMPTY_LOADOUT();
     let firstKind = null;
     S.quietSave = true;
     for (const kind of SLOT_KINDS) {
@@ -317,7 +329,7 @@
       const raw = JSON.parse(localStorage.getItem("wf-modscreen-v2") || "null");
       if (!raw || !raw.cfg || !S.items[raw.cfg.kind + ":" + raw.cfg.item]) return false;
       S.quietSave = true;
-      S.loadout = { warframe: null, primary: null, secondary: null, melee: null };
+      S.loadout = EMPTY_LOADOUT();
       if (raw.loadout) {
         for (const kind of SLOT_KINDS) {
           const piece = raw.loadout[kind];
@@ -367,7 +379,7 @@
       inner = `<span class="mc-top"><span class="mc-drain ${part.rel}">${num}</span>${glyph(m.p)}</span>
         <span class="mc-name">${esc(m.n)}</span>${pips}${S.notOwned[key] ? `<span class="notown-badge">Not owned</span>` : ""}`;
     } else {
-      inner = `<span class="mc-empty">${key === "exilus" ? "Exilus: tap to add" : key === "top" ? (kind === "warframe" ? "Aura: tap to add" : "Stance: tap to add") : "Tap to add a mod"}</span>`;
+      inner = `<span class="mc-empty">${key === "exilus" ? "Exilus: tap to add" : key === "top" ? (kind === "warframe" ? "Aura: tap to add" : kind === "companionWeapon" ? "Posture: tap to add" : "Stance: tap to add") : "Tap to add a mod"}</span>`;
     }
     return `<button type="button" class="${cls}" data-slot="${key}" aria-pressed="${sel}" aria-label="${esc(label)}${m ? ": " + esc(m.n) : ": empty"}${slotPol ? ", " + esc(polName(slotPol)) + " slot" : ""}">
       <span class="slot-pol">${glyph(slotPol)}${formad ? `<span class="forma-dot" title="Forma applied here">F</span>` : ""}</span>
@@ -396,7 +408,7 @@
   function formaPanel(r) {
     const { ev, used, opt } = r;
     const k = S.cfg.kind;
-    const sup = k === "warframe" ? "Orokin Reactor" : "Orokin Catalyst";
+    const sup = k === "warframe" || k === "companion" ? "Orokin Reactor" : "Orokin Catalyst";
     const reqs = [];
     if (S.cfg.reactor) reqs.push(sup);
     if (S.cfg.exilus.mod) reqs.push(k === "warframe" ? "Exilus Warframe Adapter" : "Exilus Weapon Adapter");
@@ -405,7 +417,7 @@
     let advice = "";
     if (shortBy) {
       if (opt.fits) {
-        const steps = opt.steps.map((s) => `<li>${s.stance ? "Stance slot" : esc(s.mod)}: Forma to <b>${esc(polName(s.pol))}</b> ${glyph(s.pol)}${s.umbra ? " (needs an Umbra Forma)" : ""}</li>`).join("");
+        const steps = opt.steps.map((s) => `<li>${s.stance ? (k === "companionWeapon" ? "Posture slot" : "Stance slot") : esc(s.mod)}: Forma to <b>${esc(polName(s.pol))}</b> ${glyph(s.pol)}${s.umbra ? " (needs an Umbra Forma)" : ""}</li>`).join("");
         advice = `<div class="short-warn" role="alert"><b>${shortBy} capacity short.</b> You need more capacity. Fewest Forma that fits this build: <b>${opt.total}</b>${opt.umbra ? ` (${opt.regular} Forma + ${opt.umbra} Umbra Forma)` : ""}.
           <ol class="forma-steps">${steps}</ol>
           <button type="button" class="act primary" data-act="apply">Apply these Forma</button></div>`;
@@ -419,7 +431,7 @@
     return `<div class="cap-wrap ${shortBy ? "over" : ""}">
         <div class="cap-head"><span class="cap-label">Capacity</span><span class="cap-num" aria-live="polite">${ev.used} <small>/ ${ev.capacity} (${ev.capacity - ev.used} left)</small></span></div>
         <div class="cap-bar" role="meter" aria-valuemin="0" aria-valuemax="${ev.capacity}" aria-valuenow="${ev.used}" aria-label="Capacity used"><span style="width:${pct}%"></span></div>
-        <div class="cap-sub muted">${ev.used} used. Base ${ev.base}${S.cfg.reactor ? ` (${sup} doubles it)` : ""}${ev.bonus ? `, ${k === "warframe" ? "aura" : "stance"} adds +${ev.bonus}` : ""}${isOver() ? `. This weapon gains 2 ranks per Forma, up to ${maxRankOf()} at 5 Forma, so ${used.total} Forma reaches rank ${E.rankForForma(used.total, maxRankOf())}` : ""}.</div>
+        <div class="cap-sub muted">${ev.used} used. Base ${ev.base}${S.cfg.reactor ? ` (${sup} doubles it)` : ""}${ev.bonus ? `, ${k === "warframe" ? "aura" : k === "companionWeapon" ? "posture" : "stance"} adds +${ev.bonus}` : ""}${isOver() ? `. This weapon gains 2 ranks per Forma, up to ${maxRankOf()} at 5 Forma, so ${used.total} Forma reaches rank ${E.rankForForma(used.total, maxRankOf())}` : ""}.</div>
         <p class="cap-gloss">Capacity is the room you have for mods. Every mod takes up some of it. Forma changes a slot's symbol, and a mod with the same symbol costs half, so Forma is how you make room when the bar goes over.</p>
       </div>
       <div class="forma-box">
@@ -433,7 +445,7 @@
   /* ---------- Plain-language picker furniture ---------- */
   function purposeHtml(key) {
     let t = "";
-    if (key === "top") t = S.cfg.kind === "warframe" ? "Aura slot. One Aura helps your whole squad, and it adds capacity instead of using it." : "Stance slot. A Stance adds capacity and sets how this weapon swings.";
+    if (key === "top") t = S.cfg.kind === "warframe" ? "Aura slot. One Aura helps your whole squad, and it adds capacity instead of using it." : S.cfg.kind === "companionWeapon" ? "Posture slot. A Posture adds capacity and sets how this companion fights." : "Stance slot. A Stance adds capacity and sets how this weapon swings.";
     else if (key === "exilus") t = "Exilus slot. Only utility mods fit here: movement and handling, not damage.";
     else if (key[0] === "a") t = "Arcane slot. Arcanes add a special effect and use no capacity.";
     else if (key[0] === "h") t = "";
@@ -453,8 +465,9 @@
       const match = [], rest = [];
       list.forEach((m) => (E.relation(m.p, slotPol) === "match" ? match : rest).push(m));
       if (match.length && rest.length) {
-        const head = key === "top" ? (S.cfg.kind === "warframe" ? "Same symbol as the Aura slot: double bonus" : "Same symbol as the Stance slot: double bonus") : "Same symbol as this slot: half cost";
-        const restHead = key === "top" ? (S.cfg.kind === "warframe" ? "Other auras" : "Other stances") : "Other mods";
+        const topName = S.cfg.kind === "warframe" ? "Aura" : S.cfg.kind === "companionWeapon" ? "Posture" : "Stance";
+        const head = key === "top" ? "Same symbol as the " + topName + " slot: double bonus" : "Same symbol as this slot: half cost";
+        const restHead = key === "top" ? (S.cfg.kind === "warframe" ? "Other auras" : S.cfg.kind === "companionWeapon" ? "Other postures" : "Other stances") : "Other mods";
         return `<ul class="modpick"><li class="pick-group">${head}</li>${match.map((m) => pickBtn(m, key, inUse)).join("")}<li class="pick-group">${restHead}</li>${rest.map((m) => pickBtn(m, key, inUse)).join("")}</ul>`;
       }
     }
@@ -497,8 +510,9 @@
         const q = S.search.toLowerCase();
         const want = (m) => {
           const stance = (m.ct || []).some((t) => /_STANCE$/.test(t));
-          if (key === "top") return k === "warframe" ? m.t === "Aura" : stance;
+          if (key === "top") return k === "warframe" ? m.t === "Aura" : k === "companionWeapon" ? (m.b < 0 && / Posture$/.test(m.n)) : stance;
           if (m.t === "Aura" || stance) return false;
+          if ((k === "companion" || k === "companionWeapon") && m.b < 0) return false; // postures never sit in a normal slot
           if (key === "exilus") return !!m.x;
           return true;
         };
@@ -628,7 +642,7 @@
     const part = cand.fit.part;
     const slotPol = (entry(key) || {}).pol || "";
     if (m.b < 0) {
-      const what = key === "top" && S.cfg.kind === "warframe" ? "Aura slot" : "Stance slot";
+      const what = key === "top" && S.cfg.kind === "warframe" ? "Aura slot" : key === "top" && S.cfg.kind === "companionWeapon" ? "Posture slot" : "Stance slot";
       const tail = part.rel === "match" ? "Its symbol matches the " + what + ", so the bonus is doubled." : part.rel === "mismatch" ? "Its symbol does not match the " + what + ", so the bonus is cut." : "The " + what + " has no symbol set.";
       return (g.parsed ? cand.name + " gives " + g.text + ", and adds +" + part.value + " capacity to this build. " : cand.name + ": " + g.text + (/[.!?]$/.test(g.text) ? " " : ". ") + "It adds +" + part.value + " capacity to this build. ") + tail;
     }
@@ -1051,11 +1065,11 @@
     const r = evaluateAll();
     const k = S.cfg.kind;
     const itemsOfKind = S.game.items.filter((i) => i.k === k);
-    const sup = k === "warframe" ? "Orokin Reactor" : "Orokin Catalyst";
+    const sup = k === "warframe" || k === "companion" ? "Orokin Reactor" : "Orokin Catalyst";
     const grid = `
       <div class="mod-top-row">
         ${S.cfg.top ? modCard("top", S.cfg.top, r.ev.top) : `<div class="mslot-spacer"></div>`}
-        ${modCard("exilus", S.cfg.exilus, r.ev.exilus)}
+        ${kindHasExilus(k) ? modCard("exilus", S.cfg.exilus, r.ev.exilus) : `<div class="mslot-spacer mslot-spacer-ex"></div>`}
       </div>
       <div class="mod-grid">${S.cfg.slots.map((s, i) => modCard("s" + i, s, r.ev.slots[i])).join("")}</div>`;
     const problems = r.problems.length ? `<ul class="warn-list probs">${r.problems.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : "";
@@ -1078,12 +1092,12 @@
         ${lb}
         <div class="ars-main">
           <div class="ars-left">
-            <div class="ars-title"><h2>${esc(S.cfg.item)}</h2><span class="muted">${esc(S.item.c || KIND_LABEL[k])} \u00B7 built-in polarities: ${[S.innate.top && (k === "warframe" ? "aura " : "stance ") + polName(S.innate.top), S.innate.exilus && "exilus " + polName(S.innate.exilus), ...S.innate.slots.filter(Boolean).map(polName)].filter(Boolean).join(", ") || "none"}</span></div>
+            <div class="ars-title"><h2>${esc(S.cfg.item)}</h2><span class="muted">${esc(S.item.c || KIND_LABEL[k])} \u00B7 built-in polarities: ${[S.innate.top && (k === "warframe" ? "aura " : k === "companionWeapon" ? "posture " : "stance ") + polName(S.innate.top), kindHasExilus(k) && S.innate.exilus && "exilus " + polName(S.innate.exilus), ...S.innate.slots.filter(Boolean).map(polName)].filter(Boolean).join(", ") || "none"}</span></div>
             ${k !== "warframe" ? itemOwnHtml() : ""}
             ${formaPanel(r)}
             <div class="board">
               <div class="board-mods">${grid}</div>
-              <div class="board-arc"><span class="kicker">Arcanes</span>${S.cfg.arcanes.map((_, i) => arcaneCard(i)).join("")}</div>
+              ${S.cfg.arcanes.length ? `<div class="board-arc"><span class="kicker">Arcanes</span>${S.cfg.arcanes.map((_, i) => arcaneCard(i)).join("")}</div>` : ""}
               ${k === "warframe" ? `<div class="board-shards"><span class="kicker">Archon Shards</span><div class="shard-row">${(S.cfg.shards || [0,1,2,3,4]).map((_, i) => shardCard(i)).join("")}</div>${shardTotalsHtml()}</div>` : ""}
             </div>
             ${problems}

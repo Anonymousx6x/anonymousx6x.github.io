@@ -23,6 +23,20 @@
   };
   const FORMA_POLS = ["V", "D", "-", "=", "R", "Y", "U"];
 
+  // Which kinds have a real Exilus slot in game. Companions and their
+  // weapons do not: their configs still carry an (always empty) exilus
+  // entry so saved configs keep one shape, but the optimizer locks it
+  // at its innate polarity, so no Forma is ever planned onto it.
+  function hasExilusSlot(kind) {
+    return kind === "warframe" || kind === "primary" || kind === "secondary" || kind === "melee";
+  }
+  // Kinds whose "top" slot is a stance-style bonus slot handled outside
+  // the normal polarity pool: melee stances, and companion claws
+  // postures (the only companionWeapon items that carry a top slot).
+  function hasStanceTop(cfg) {
+    return !!cfg && !!cfg.top && (cfg.kind === "melee" || cfg.kind === "companionWeapon");
+  }
+
   function relation(modPol, slotPol) {
     if (!slotPol || !modPol) return "none";
     if (slotPol === "*") return modPol === "U" ? "none" : "match";
@@ -114,7 +128,7 @@
       if (p === "U") umbra += extra; else if (p === "*") omni += extra; else regular += extra;
     });
     let stance = 0;
-    if (cfg.kind === "melee" && cfg.top && cfg.top.pol !== innate.top) {
+    if (hasStanceTop(cfg) && cfg.top.pol !== innate.top) {
       if (cfg.top.pol === "*") stance += 1; else regular += 1;
     }
     const extra = cfg.extraForma || 0;
@@ -134,8 +148,13 @@
     };
     const positions = [];
     if (cfg.kind === "warframe") positions.push({ key: "top", entry: cfg.top, isTop: true, innate: innate.top || "" });
-    positions.push({ key: "exilus", entry: cfg.exilus, isTop: false, innate: innate.exilus || "", isEx: true });
-    for (let i = 0; i < 8; i++) positions.push({ key: "s" + i, entry: (cfg.slots || [])[i], isTop: false, innate: (innate.slots || [])[i] || "" });
+    positions.push({ key: "exilus", entry: cfg.exilus, isTop: false, innate: innate.exilus || "", isEx: true, locked: !hasExilusSlot(cfg.kind) });
+    // One position per slot the item has (8 on weapons and frames, 10
+    // on companions). A config that lists fewer slots than the item
+    // carries is padded from the innate list: the missing slots are
+    // empty and unpolarized, exactly as the editor materializes them.
+    const slotCount = Math.max((cfg.slots || []).length, (innate.slots || []).length);
+    for (let i = 0; i < slotCount; i++) positions.push({ key: "s" + i, entry: (cfg.slots || [])[i], isTop: false, innate: (innate.slots || [])[i] || "" });
 
     const innateCount = {};
     positions.forEach((p) => { const k = p.innate || "_"; innateCount[k] = (innateCount[k] || 0) + 1; });
@@ -143,7 +162,7 @@
 
     // Stance slot for melee: separate, cannot be swapped.
     let stancePlan = null, stanceValue = 0;
-    if (cfg.kind === "melee" && cfg.top && cfg.top.mod && modsByName[cfg.top.mod]) {
+    if (hasStanceTop(cfg) && cfg.top.mod && modsByName[cfg.top.mod]) {
       const keep = slotValue({ ...cfg.top, pol: innate.top || "" }, modsByName, true).value;
       const mod = modsByName[cfg.top.mod];
       const matched = slotValue({ ...cfg.top, pol: mod.p }, modsByName, true).value;
@@ -153,6 +172,7 @@
     }
 
     function choicesFor(pos) {
+      if (pos.locked) return [pos.innate || ""];
       const set = new Set(innateTypes);
       const mod = pos.entry && pos.entry.mod ? modsByName[pos.entry.mod] : null;
       if (mod && mod.p) set.add(mod.p);
@@ -298,6 +318,7 @@
       if (where === "exilus" && !m.x) problems.push(`${m.n} is not an Exilus mod, so it cannot go in the Exilus slot`);
       if (where === "top" && cfg.kind === "warframe" && m.t !== "Aura") problems.push(`${m.n} is not an Aura mod`);
       if (where === "top" && cfg.kind === "melee" && !(m.ct || []).some((t) => /_STANCE$/.test(t))) problems.push(`${m.n} is not a stance`);
+      if (where === "top" && cfg.kind === "companionWeapon" && !(isBonusMod(m) && / Posture$/.test(m.n))) problems.push(`${m.n} is not a posture, so it cannot go in the Posture slot`);
       if (where === "top" && cfg.kind === "melee" && item && item.ct && m.ct && !m.ct.some((t) => item.ct.includes(t))) problems.push(`${m.n} does not fit ${item.n}'s weapon class`);
       if (where === "slot" && (m.t === "Aura" || isBonusMod(m))) problems.push(`${m.n} cannot go in a normal slot`);
       if (item && m.it && item.ct && m.it.some((t) => item.ct.includes(t))) problems.push(`${m.n} cannot be equipped on ${item.n}`);
@@ -327,6 +348,51 @@
     }
     if (k === "secondary") { allowed.add("Pistol"); if (item.c === "Tome") allowed.add("Tome"); }
     if (k === "melee") { allowed.add("Melee"); if (item.c === "Glaive") allowed.add("Thrown Melee"); }
+    if (k === "companion") {
+      // Companion bodies: the shared companion pool, then the class
+      // pool the data models. Robotic companions (Sentinels, MOAs,
+      // Hounds) take the robotic pool plus their own precept class;
+      // beasts take the beast pool plus their breed class. Species
+      // precepts arrive through famNames: the item's own name and
+      // family are mod classes in the data ("Diriga", "Panzer
+      // Vulpaphyla", "Sahasa Kubrow", ...).
+      allowed.add("Companion"); allowed.add("COMPANION");
+      const nm = item.n || "";
+      const base = nm.replace(/ Prime$| Prisma$/, "");
+      const sentinel = item.c === "Sentinel" || /^(Carrier|Dethcube|Djinn|Diriga|Helios|Nautilus|Oxylus|Shade|Taxon|Wyrm)\b/.test(base);
+      const moa = /Moa$/.test(nm), hound = /Hound$/.test(nm);
+      if (sentinel || moa || hound) {
+        allowed.add("ROBOTIC");
+        if (sentinel) allowed.add("Sentinel");
+        if (moa) allowed.add("Moa");
+        if (hound) allowed.add("Hound");
+      } else {
+        allowed.add("BEAST");
+        if (/Kubrow/.test(nm)) allowed.add("Kubrow");
+        if (/Kavat/.test(nm)) allowed.add("Kavat");
+        if (/Vulpaphyla/.test(nm)) allowed.add("VULPAPHYLA");
+        if (/Predasite/.test(nm)) allowed.add("PREDASITE");
+      }
+    }
+    if (k === "companionWeapon") {
+      // Companion weapons: beast claws take the Claws pool (the
+      // postures and the melee stances inside it are separated by
+      // slot legality, not by the pool); robotic weapons take the
+      // pool of the weapon class the data records for them,
+      // mirroring the primary, secondary and melee branches above.
+      // The "Unique" MOA weapons are melee weapons, so they take
+      // the Melee pool.
+      if (item.c === "Claws") {
+        allowed.add("Claws");
+        const host = item.f || item.n || "";
+        if (/Venari|Vasca/.test(host)) { allowed.add("Kavat Claws"); allowed.add("Kavat"); }
+      } else if (item.c === "Shotgun") { allowed.add("Primary"); allowed.add("Shotgun"); }
+      else if (item.c === "Sniper Rifle") { allowed.add("Rifle"); allowed.add("Sniper"); }
+      else if (item.c === "Pistol") { allowed.add("Pistol"); }
+      else if (item.c === "Glaive") { allowed.add("Melee"); allowed.add("Thrown Melee"); }
+      else if (item.c === "Unique") { allowed.add("Melee"); }
+      else { allowed.add("Primary"); allowed.add("Rifle"); if (item.c === "Rifle") allowed.add("Assault Rifle"); }
+    }
     const tags = item.ct || [];
     return mods.filter((m) => {
       const stance = (m.ct || []).some((t) => /_STANCE$/.test(t));
@@ -338,6 +404,6 @@
     });
   }
 
-  const api = { POL, FORMA_POLS, relation, slotCost, bonusValue, drainAt, evaluate, formaUsed, optimize, validate, modPool, baseCapacity, isOverlevel, overlevelMaxRank, rankForForma };
+  const api = { POL, FORMA_POLS, relation, slotCost, bonusValue, drainAt, evaluate, formaUsed, optimize, validate, modPool, baseCapacity, isOverlevel, overlevelMaxRank, rankForForma, hasExilusSlot, hasStanceTop };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.WFEngine = api;
 })(typeof window !== "undefined" ? window : globalThis);

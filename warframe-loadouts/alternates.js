@@ -42,10 +42,16 @@
     return mod.b < 0 ? -mod.b + mod.r : mod.b + mod.r;
   }
   function isStance(mod) { return (mod.ct || []).some((t) => /_STANCE$/.test(t)); }
+  // Companion postures are the bonus mods named "... Posture" in the
+  // Claws class; the melee stances that share that class (Malicious
+  // Raptor, Vermillion Storm, ...) are not postures and never fit a
+  // companion's top slot.
+  function isPosture(mod) { return !!mod && mod.b < 0 && / Posture$/.test(mod.n || ""); }
   function slotLegal(mod, key, kind) {
     if (!mod) return false;
-    if (key === "top") return kind === "warframe" ? mod.t === "Aura" : isStance(mod);
+    if (key === "top") return kind === "warframe" ? mod.t === "Aura" : kind === "companionWeapon" ? isPosture(mod) : isStance(mod);
     if (mod.t === "Aura" || isStance(mod)) return false;
+    if (mod.b < 0) return false; // bonus mods (auras, stances, postures) never sit in a normal or Exilus slot
     if (key === "exilus") return !!mod.x;
     return true;
   }
@@ -131,9 +137,9 @@
     const tuned = JSON.parse(JSON.stringify(cfg));
     const entry = (key) => key === "top" ? tuned.top : key === "exilus" ? tuned.exilus : tuned.slots[Number(key.slice(1))];
     opt.plan.forEach((p) => { const en = entry(p.key); if (en) en.pol = p.pol; });
-    if (tuned.kind === "melee" && tuned.top && opt.stancePol != null) tuned.top.pol = opt.stancePol;
+    if ((tuned.kind === "melee" || tuned.kind === "companionWeapon") && tuned.top && opt.stancePol != null) tuned.top.pol = opt.stancePol;
     let spare = opt.spareForma || 0;
-    const keys = ["exilus"].concat((tuned.slots || []).map((_, i) => "s" + i));
+    const keys = (E.hasExilusSlot && !E.hasExilusSlot(tuned.kind) ? [] : ["exilus"]).concat((tuned.slots || []).map((_, i) => "s" + i));
     for (const key of keys) {
       if (!spare) break;
       const en = entry(key);
