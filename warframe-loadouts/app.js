@@ -651,6 +651,7 @@ function activityCard(item) {
       <div class="flags">${flags}</div>
     </a>
     ${pinButton({ id: "activity:" + item.id, title: item.name, href: "#activities/" + item.id, kind: "activity" })}
+    <a class="act rec-loadout" href="#activities/${item.id}">Recommended loadout</a>
   </article>`;
 }
 
@@ -865,7 +866,6 @@ function ladderHref(kind, slug, step) {
    loadout at every ladder step, so the Loadouts page is the index of
    those full kits. */
 const BUILDS_SUBNAV = [
-  ["hub", "Builds", "#builds"],
   ["loadouts", "Loadouts", "#builds/loadouts"],
   ["warframes", "Warframes", "#warframes"],
   ["weapons", "Weapons", "#weapons"],
@@ -895,7 +895,7 @@ function renderBuildsHub() {
       <span class="frame-name">${escapeHtml(f.name)}</span>
       <span class="frame-tiers muted">${escapeHtml(loadoutPartsLine(f))}</span>
     </a>`).join("");
-  root.innerHTML = `${buildsSubnav("hub")}
+  root.innerHTML = `${buildsSubnav("loadouts")}
     <h2 class="section-title">Builds</h2>
     <p class="lead">One home for every build. Loadouts come first, because a loadout is the entire setup, not just a frame, and each kind of build gets its own page underneath.</p>
     <h3 class="section-title">Loadouts, the entire loadout</h3>
