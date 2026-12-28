@@ -898,12 +898,11 @@ function renderBuildsHub() {
   const frames = state.data.frames || [];
   const featuredNames = ["Nekros Prime", "Atlas Prime"];
   const featured = featuredNames.map((n) => frames.find((f) => f.name === n)).filter(Boolean);
-  const hideStatus = sharedStatus(frames);
   const featRows = featured.map((f) => `<a class="frame-row" href="#warframe/${slugify(f.name)}">
       ${window.WFImages ? window.WFImages.html(f.name) : ""}
       <span class="frame-name">${escapeHtml(f.name)}</span>
       <span class="frame-tiers muted">${escapeHtml(loadoutPartsLine(f))}</span>
-      ${hideStatus ? "" : statusPill({ status: f.status })}
+      ${statusPill({ status: f.status })}
     </a>`).join("");
   /* Every loadout lives on the hub itself, not just behind the Loadouts
      page: the featured pair on top, then the rest of the frames in the
@@ -919,7 +918,7 @@ function renderBuildsHub() {
       ${window.WFImages ? window.WFImages.html(f.name) : ""}
       <span class="frame-name">${escapeHtml(f.name)}</span>
       <span class="frame-tiers muted">${escapeHtml(loadoutPartsLine(f))}</span>
-      ${hideStatus ? "" : statusPill({ status: f.status })}
+      ${statusPill({ status: f.status })}
     </a>`;
   }).join("");
   root.innerHTML = `${buildsSubnav("loadouts")}
@@ -967,7 +966,6 @@ function renderLoadouts() {
     const needle = window.WFSearch ? window.WFSearch.norm(q) : q.toLowerCase();
     return n.includes(needle);
   });
-  const hideStatus = sharedStatus(frames);
   let lastLetter = "";
   const rows = shown.map((f) => {
     const letter = f.name.charAt(0).toUpperCase();
@@ -977,7 +975,7 @@ function renderLoadouts() {
       ${window.WFImages ? window.WFImages.html(f.name) : ""}
       <span class="frame-name">${escapeHtml(f.name)}</span>
       <span class="frame-tiers muted">${escapeHtml(loadoutPartsLine(f))}</span>
-      ${hideStatus ? "" : statusPill({ status: f.status })}
+      ${statusPill({ status: f.status })}
     </a>`;
   }).join("");
   root.innerHTML = `${buildsSubnav("loadouts")}
@@ -1242,7 +1240,7 @@ function renderWarframes() {
       ${window.WFImages ? window.WFImages.html(f.name) : ""}
       <span class="frame-name">${escapeHtml(f.name)}</span>
       <span class="frame-tiers muted">God · Budget</span>
-      ${hideStatus ? "" : statusPill({ status: f.status })}
+      ${statusPill({ status: f.status })}
     </a>`;
   }).join("");
   root.innerHTML = `${buildsSubnav("warframes")}<p class="lead">Every Warframe, A to Z. Open one for its Forma ladder, from 0 Forma up to its God build.</p>
