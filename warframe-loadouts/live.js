@@ -1,8 +1,9 @@
 /* Live timers and "Now in game" panel. World state is fetched live in the
    browser from the community world-state API and refreshed every few minutes;
    countdowns tick on the client every second from the activity timestamps.
-   The committed data/live.json is only a fallback for when the live fetch
-   cannot be reached, and the page says so when that snapshot is stale. */
+   The committed data/live.json is the fallback snapshot. Dated activities
+   in that snapshot stay in place when the community feed is older or
+   already expired, and the page says so when the snapshot itself is stale. */
 (function (root) {
   "use strict";
 
@@ -429,10 +430,61 @@
     return lines.join("");
   }
 
+  function stampMs(iso) {
+    const ms = Date.parse(iso);
+    return Number.isFinite(ms) ? ms : NaN;
+  }
+
+  function activityExpiryMs(entry) {
+    if (!entry) return NaN;
+    if (Array.isArray(entry)) {
+      let max = NaN;
+      entry.forEach((row) => {
+        const exp = stampMs(row && row.expiry);
+        if (Number.isFinite(exp) && (!Number.isFinite(max) || exp > max)) max = exp;
+      });
+      return max;
+    }
+    return stampMs(entry.expiry);
+  }
+
+  function activityActivationMs(entry) {
+    if (!entry) return NaN;
+    if (Array.isArray(entry)) {
+      let min = NaN;
+      entry.forEach((row) => {
+        const act = stampMs(row && row.activation);
+        if (Number.isFinite(act) && (!Number.isFinite(min) || act < min)) min = act;
+      });
+      return min;
+    }
+    return stampMs(entry.activation);
+  }
+
+  /* Keep the snapshot activity when the community feed is older or already
+     expired. A newer unexpired API window still replaces the snapshot. */
+  function keepFresherActivity(baseEntry, incomingEntry, now) {
+    if (!incomingEntry) return baseEntry || incomingEntry;
+    if (!baseEntry) return incomingEntry;
+    const baseExp = activityExpiryMs(baseEntry);
+    const incExp = activityExpiryMs(incomingEntry);
+    const baseAct = activityActivationMs(baseEntry);
+    const incAct = activityActivationMs(incomingEntry);
+    const baseLive = Number.isFinite(baseExp) && baseExp > now;
+    const incLive = Number.isFinite(incExp) && incExp > now;
+    if (baseLive && !incLive) return baseEntry;
+    if (Number.isFinite(baseExp) && Number.isFinite(incExp) && incExp < baseExp) return baseEntry;
+    if (Number.isFinite(baseAct) && Number.isFinite(incAct) && incAct < baseAct) return baseEntry;
+    if (baseLive && !Number.isFinite(incExp)) return baseEntry;
+    return incomingEntry;
+  }
+
   /* Map one community-API world-state payload into the exact shape the
      renderers below already consume. Anything the API cannot supply keeps
      the fallback file's value (Prime Resurgence picks are the one rendered
-     field with no clean API equivalent, so they stay on the file). */
+     field with no clean API equivalent, so they stay on the file). Dated
+     activities also keep the snapshot when the API window is older or
+     already expired. */
   function mapWorldState(api, base) {
     if (!api || typeof api !== "object") return null;
     const out = Object.assign({}, base || {});
@@ -445,29 +497,29 @@
       out.version = String(api.buildLabel).split("/")[0];
     }
     if (api.sortie && Array.isArray(api.sortie.variants)) {
-      out.sortie = {
+      out.sortie = keepFresherActivity(base && base.sortie, {
         boss: BOSS_FULL[api.sortie.boss] || api.sortie.boss || "",
         bossId: "",
         activation: api.sortie.activation || "",
         expiry: api.sortie.expiry || "",
         href: (base && base.sortie && base.sortie.href) || "#activities/sortie",
         missions: api.sortie.variants.map((v) => ({ mission: v.missionType || "", modifier: v.modifier || "", node: v.node || "" }))
-      };
+      }, now);
     }
     if (api.archonHunt && Array.isArray(api.archonHunt.missions)) {
-      out.archonHunt = {
+      out.archonHunt = keepFresherActivity(base && base.archonHunt, {
         archon: api.archonHunt.boss || "",
         bossId: "",
         activation: api.archonHunt.activation || "",
         expiry: api.archonHunt.expiry || "",
         href: (base && base.archonHunt && base.archonHunt.href) || "#activities/archon-hunt",
         missions: api.archonHunt.missions.map((m) => ({ mission: m.type || "", node: m.node || "" }))
-      };
+      }, now);
     }
     if (api.voidTrader) {
       const vt = api.voidTrader;
       const here = Date.parse(vt.activation) <= now && now < Date.parse(vt.expiry);
-      out.baro = {
+      out.baro = keepFresherActivity(base && base.baro, {
         name: vt.character || "Baro Ki'Teer",
         here,
         status: here ? "Here now" : "Arriving",
@@ -477,7 +529,7 @@
         expiry: vt.expiry || "",
         href: (base && base.baro && base.baro.href) || "#weekly",
         inventory: (vt.inventory || []).map((it) => ({ name: it.item || "", ducats: it.ducats, credits: it.credits }))
-      };
+      }, now);
     }
     if (api.vaultTrader) {
       const prev = (base && base.primeResurgence) || {};
@@ -495,13 +547,13 @@
       (dc.choices || []).forEach((c) => { choices[c.category] = c.choices || []; });
       if (choices.normal || choices.hard) {
         const win = weekWindow(now);
-        out.circuit = {
+        out.circuit = keepFresherActivity(base && base.circuit, {
           activation: win.activation,
           expiry: win.expiry,
           href: (base && base.circuit && base.circuit.href) || "#activities/duviri-circuit",
           normal: choices.normal || [],
           steelPath: choices.hard || []
-        };
+        }, now);
       }
       const mood = cap(dc.state);
       const mi = MOOD_ORDER.indexOf(mood);
@@ -554,7 +606,7 @@
       out.voidStorms = groupApiFissures(api.fissures, true);
     }
     if (Array.isArray(api.archimedeas) && api.archimedeas.length) {
-      out.archimedea = api.archimedeas.map((a) => {
+      out.archimedea = keepFresherActivity(base && base.archimedea, api.archimedeas.map((a) => {
         const type = String(a.typeKey || a.type || "").replace(/\s+/g, "");
         return {
           name: type === "CT_HEX" ? "Temporal Archimedea" : "Deep Archimedea",
@@ -570,10 +622,10 @@
           })),
           personal: (a.personalModifiers || []).map((p) => p.name || "").filter(Boolean)
         };
-      });
+      }), now);
     }
     if (api.descendia && Array.isArray(api.descendia.challenges)) {
-      out.descendia = {
+      out.descendia = keepFresherActivity(base && base.descendia, {
         activation: api.descendia.activation || "",
         expiry: api.descendia.expiry || "",
         href: (base && base.descendia && base.descendia.href) || "#activities/the-descendia",
@@ -582,7 +634,7 @@
           type: DESCENDIA_TYPES[c.typeKey] || String(c.typeKey || "").replace(/^DT_/, "").replace(/_/g, " "),
           challenge: c.challenge || ""
         }))
-      };
+      }, now);
     }
     if (api.nightwave && Array.isArray(api.nightwave.activeChallenges)) {
       out.nightwave = {
