@@ -24,7 +24,7 @@ const state = {
   companionStepSlug: null,
   homeQ: "",
   listQ: { warframes: "", weapons: "", companions: "", activities: "" },
-  wpExalted: "",
+  wpClass: "",
   issueFilters: { q: "", type: "", status: "" },
   searchIndex: null,
   farmingSlug: null,
@@ -1064,7 +1064,7 @@ function weaponRecords() {
   const all = state.data?.quickBuilds || [];
   const fams = new Map();
   for (const b of all) {
-    if (b.kind === "warframe" || b.kind === "companion" || b.kind === "companionWeapon" || b.ladder == null) continue;
+    if (b.kind === "warframe" || b.kind === "frame" || b.kind === "companion" || b.kind === "companionWeapon" || b.ladder == null) continue;
     const prefix = b.id.replace(/-(forma-\d+|budget|god)$/, "");
     if (!fams.has(prefix)) fams.set(prefix, []);
     fams.get(prefix).push(b);
@@ -1072,7 +1072,7 @@ function weaponRecords() {
   const recs = new Map();
   for (const [prefix, steps] of fams) {
     const item = steps[0].item;
-    const sibs = all.filter((b) => b.kind !== "warframe" && b.item === item
+    const sibs = all.filter((b) => b.kind !== "warframe" && b.kind !== "frame" && b.item === item
       && b.id.startsWith(prefix) && !steps.includes(b));
     const ladder = [...steps, ...sibs].sort((a, b) => a.forma.total - b.forma.total);
     if (!recs.has(item)) recs.set(item, { name: item, kind: ladder[0].kind, ladder });
@@ -1129,20 +1129,28 @@ function exaltedWeaponNames() {
   return names;
 }
 
+/* Weapon classes in chip order. A class chips only when the weapon
+   records actually carry it, so a class with no laddered weapons on
+   the page stays out of the row until one appears. */
+const WP_CLASSES = [["primary", "Primary"], ["secondary", "Secondary"], ["melee", "Melee"], ["archgun", "Archgun"], ["archmelee", "Archmelee"]];
+
 function renderWeapons() {
   const root = $("weapons-root");
   if (!root) return;
   const exalted = exaltedWeaponNames();
-  const exChips = `<div class="chips refine-row" aria-label="Refine by weapon class">${["", "Exalted"].map((s) =>
-    `<button type="button" class="chip" data-wp-exalted="${escapeHtml(s)}" aria-pressed="${state.wpExalted === s ? "true" : "false"}">${s || "All"}</button>`).join("")}</div>`;
-  const recs = weaponRecords().filter((r) => (!state.wpExalted || exalted.has(r.name)) && matchesList(r.name, state.listQ.weapons));
+  const all = weaponRecords();
+  const present = new Set(all.map((r) => r.kind));
+  const chipDefs = [["", "All"], ...WP_CLASSES.filter(([k]) => present.has(k)), ["Exalted", "Exalted"]];
+  const exChips = `<div class="chips refine-row" aria-label="Refine by weapon class">${chipDefs.map(([s, label]) =>
+    `<button type="button" class="chip" data-wp-class="${escapeHtml(s)}" aria-pressed="${state.wpClass === s ? "true" : "false"}">${label}</button>`).join("")}</div>`;
+  const recs = all.filter((r) => (!state.wpClass || (state.wpClass === "Exalted" ? exalted.has(r.name) : r.kind === state.wpClass)) && matchesList(r.name, state.listQ.weapons));
   const hideStatus = sharedStatus(weaponRecords());
   let lastLetter = "";
   const rows = recs.map((r) => {
     const letter = r.name.charAt(0).toUpperCase();
     const head = letter !== lastLetter ? `<h3 class="frame-letter" id="wp-letter-${escapeHtml(letter)}">${escapeHtml(letter)}</h3>` : "";
     lastLetter = letter;
-    const kindLabel = r.kind === "primary" ? "Primary" : r.kind === "secondary" ? "Secondary" : "Melee";
+    const kindLabel = r.kind === "primary" ? "Primary" : r.kind === "secondary" ? "Secondary" : r.kind === "archgun" ? "Archgun" : r.kind === "archmelee" ? "Archmelee" : "Melee";
     return `${head}<a class="frame-row" href="#weapon/${slugify(r.name)}">
       ${window.WFImages ? window.WFImages.html(r.name) : ""}
       <span class="frame-name">${escapeHtml(r.name)}</span>
@@ -1658,9 +1666,9 @@ async function init() {
       renderWarframes();
       return;
     }
-    const wx = event.target.closest("[data-wp-exalted]");
+    const wx = event.target.closest("[data-wp-class]");
     if (wx) {
-      state.wpExalted = wx.dataset.wpExalted || "";
+      state.wpClass = wx.dataset.wpClass || "";
       renderWeapons();
       return;
     }
