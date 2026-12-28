@@ -24,6 +24,7 @@ const state = {
   companionStepSlug: null,
   homeQ: "",
   listQ: { warframes: "", weapons: "", companions: "", activities: "" },
+  wpExalted: "",
   issueFilters: { q: "", type: "", status: "" },
   searchIndex: null,
   farmingSlug: null,
@@ -1115,10 +1116,26 @@ function vehicleBuild(kind) {
   return all.find((b) => b.kind === kind) || null;
 }
 
+function exaltedWeaponNames() {
+  const names = new Set();
+  for (const f of (state.data && state.data.frames) || []) {
+    const lo = f.loadout || {};
+    for (const key of ["exalted", "exalted2"]) {
+      const e = lo[key];
+      const name = typeof e === "string" ? e : (e && e.item);
+      if (name) names.add(name);
+    }
+  }
+  return names;
+}
+
 function renderWeapons() {
   const root = $("weapons-root");
   if (!root) return;
-  const recs = weaponRecords().filter((r) => matchesList(r.name, state.listQ.weapons));
+  const exalted = exaltedWeaponNames();
+  const exChips = `<div class="chips refine-row" aria-label="Refine by weapon class">${["", "Exalted"].map((s) =>
+    `<button type="button" class="chip" data-wp-exalted="${escapeHtml(s)}" aria-pressed="${state.wpExalted === s ? "true" : "false"}">${s || "All"}</button>`).join("")}</div>`;
+  const recs = weaponRecords().filter((r) => (!state.wpExalted || exalted.has(r.name)) && matchesList(r.name, state.listQ.weapons));
   const hideStatus = sharedStatus(weaponRecords());
   let lastLetter = "";
   const rows = recs.map((r) => {
@@ -1135,6 +1152,7 @@ function renderWeapons() {
   }).join("");
   root.innerHTML = `<p class="lead">Every weapon with a full Forma ladder, A to Z. Open one for its ladder, from 0 Forma up to its God build.</p>
     ${listTools("weapons", "Filter weapons")}
+    ${exChips}
     <div class="frame-list">${rows || noResults("No weapons match that filter.")}</div>`;
 }
 
@@ -1638,6 +1656,12 @@ async function init() {
       const next = "#warframes" + (state.frameStatus ? "?status=" + encodeURIComponent(state.frameStatus) : "");
       history.replaceState(null, "", next);
       renderWarframes();
+      return;
+    }
+    const wx = event.target.closest("[data-wp-exalted]");
+    if (wx) {
+      state.wpExalted = wx.dataset.wpExalted || "";
+      renderWeapons();
       return;
     }
     const ls = event.target.closest("[data-ladder-step]");
