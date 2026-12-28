@@ -1,7 +1,7 @@
 /* Shared search, filters, hash, shards, guides, and dialogs for Warframe Loadouts v2. */
 (function (root) {
   "use strict";
-  const TAB_IDS = ["home", "search", "builds", "loadouts", "vehicles", "warframes", "frame", "weapons", "weapon", "companions", "companion", "activities", "events", "all-round", "weekly", "editor", "find-by-mod", "saved", "issues", "farming", "relics", "mechanics", "learn", "live", "codex"];
+  const TAB_IDS = ["home", "search", "builds", "loadouts", "loadout", "vehicles", "warframes", "frame", "weapons", "weapon", "companions", "companion", "activities", "events", "all-round", "weekly", "editor", "find-by-mod", "saved", "issues", "farming", "relics", "mechanics", "learn", "live", "codex"];
   const LEGACY_TABS = { "quick-builds": "find-by-mod", "builder": "editor", "mods": "editor", "this-week": "weekly" };
   const filtersByTab = {};
   let shardData = null;
@@ -32,12 +32,15 @@
     if (LEGACY_TABS[tab]) tab = LEGACY_TABS[tab];
     /* Builds consolidation: everything build-shaped lives under the
        Builds tab. #builds is the hub; #builds/loadouts and
-       #builds/vehicles are their own pages; the Warframe, Weapon, and
-       Companion libraries keep their long-standing routes and are
-       reached from the hub, with #builds/<kind> accepted as an alias. */
+       #builds/vehicles are their own pages; one frame's entire
+       loadout lives at #builds/loadouts/<frame> (Loadouts is the
+       entire kit, the Warframe page is the frame's build alone);
+       the Warframe, Weapon, and Companion libraries keep their
+       long-standing routes and are reached from the hub, with
+       #builds/<kind> accepted as an alias. */
     if (tab === "builds") {
       const sub = parts[1] || "";
-      if (sub === "loadouts") tab = "loadouts";
+      if (sub === "loadouts") tab = parts[2] ? "loadout" : "loadouts";
       else if (sub === "vehicles") tab = "vehicles";
       else if (sub === "warframes") tab = "warframes";
       else if (sub === "weapons") tab = "weapons";
@@ -56,6 +59,8 @@
       subId: tab === "activities" ? (parts[2] || null) : null,
       frameSlug: tab === "frame" ? (parts[1] || null) : null,
       frameStep: tab === "frame" ? (parts[2] || null) : null,
+      loadoutSlug: tab === "loadout" ? (parts[2] || null) : null,
+      loadoutStep: tab === "loadout" ? (parts[3] || null) : null,
       weaponSlug: tab === "weapon" ? (parts[1] || null) : null,
       weaponStep: tab === "weapon" ? (parts[2] || null) : null,
       companionSlug: tab === "companion" ? (parts[1] || null) : null,

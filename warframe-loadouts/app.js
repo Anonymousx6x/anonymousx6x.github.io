@@ -16,6 +16,8 @@ const state = {
   frameStatus: "",
   frameStep: {},
   frameStepSlug: null,
+  loadoutSlug: null,
+  loadoutStepSlug: null,
   weaponSlug: null,
   weaponStep: {},
   weaponStepSlug: null,
@@ -665,6 +667,7 @@ const VIEW_PANEL = {
   search: "panel-search",
   builds: "panel-builds",
   loadouts: "panel-loadouts",
+  loadout: "panel-loadout",
   vehicles: "panel-vehicles",
   learn: "panel-learn",
   warframes: "panel-warframes",
@@ -689,7 +692,7 @@ const VIEW_PANEL = {
 };
 const VIEW_NAV = {
   home: "home", search: "home",
-  builds: "builds", loadouts: "builds", vehicles: "builds",
+  builds: "builds", loadouts: "builds", loadout: "builds", vehicles: "builds",
   warframes: "builds", frame: "builds",
   weapons: "builds", weapon: "builds", companions: "builds", companion: "builds",
   activities: "activities", events: "events", weekly: "weekly", "find-by-mod": "find-by-mod",
@@ -704,6 +707,8 @@ function readRoute() {
   state.subId = h.subId;
   state.frameSlug = h.frameSlug;
   state.frameStepSlug = h.frameStep;
+  state.loadoutSlug = h.loadoutSlug;
+  state.loadoutStepSlug = h.loadoutStep;
   state.weaponSlug = h.weaponSlug;
   state.weaponStepSlug = h.weaponStep;
   state.companionSlug = h.companionSlug;
@@ -864,9 +869,9 @@ function ladderHref(kind, slug, step) {
    new; the Warframe, Weapon, and Companion libraries keep their
    long-standing routes (#warframes, #weapons, #companions) and read as
    pages under Builds through this strip, which sits on top of each of
-   them. Loadouts come first: a frame's page already renders its entire
-   loadout at every ladder step, so the Loadouts page is the index of
-   those full kits. */
+   them. Loadouts come first: Loadouts is the entire kit and lives at
+   #builds/loadouts/<frame>, while a Warframe page is the frame's own
+   build alone, so the Loadouts page is the index of those full kits. */
 const BUILDS_SUBNAV = [
   ["loadouts", "Loadouts", "#builds/loadouts"],
   ["warframes", "Warframes", "#warframes"],
@@ -967,7 +972,7 @@ function renderLoadouts() {
     const letter = f.name.charAt(0).toUpperCase();
     const head = letter !== lastLetter ? `<h3 class="frame-letter" id="lo-letter-${escapeHtml(letter)}">${escapeHtml(letter)}</h3>` : "";
     lastLetter = letter;
-    return `${head}<a class="frame-row" href="#warframe/${slugify(f.name)}">
+    return `${head}<a class="frame-row" href="#builds/loadouts/${slugify(f.name)}">
       ${window.WFImages ? window.WFImages.html(f.name) : ""}
       <span class="frame-name">${escapeHtml(f.name)}</span>
       <span class="frame-tiers muted">${escapeHtml(loadoutPartsLine(f))}</span>
@@ -986,6 +991,68 @@ function renderLoadouts() {
     ${listTools("loadouts", "Filter loadouts by frame or part")}
     <div class="frame-list">${rows || noResults("No loadouts match that filter.")}</div>
     <p class="muted" style="margin-top:14px">Loadouts built for one activity live on that activity's card under <a href="#activities">Activities</a>.</p>`;
+  if (window.WFImages) window.WFImages.bind(root);
+}
+
+/* One frame's entire loadout, under Loadouts: the whole kit at the
+   selected Forma step — the frame build, its primary, secondary, and
+   melee, the exalted weapon where the frame has one, the companion
+   and its weapon, plus the shared vehicle set, focus school, and
+   operator. This is the loadout block that used to head the Warframe
+   page, moved to its own home: Loadouts is everything, the Warframe
+   page is the frame's build alone. The step chips mirror the frame
+   ladder, so every part is shown at the matching step from its own
+   ladder; at the God step every part is at its God build. */
+function renderLoadoutPage() {
+  const root = $("loadout-root");
+  if (!root) return;
+  const rec = frameRecord(state.loadoutSlug);
+  if (!rec) {
+    root.innerHTML = `<p><a class="back" href="#builds/loadouts">Back to Loadouts</a></p><p class="error">That loadout was not found.</p>`;
+    return;
+  }
+  if (!window.WFMods || !window.WFMods.buildCard || !(window.WFMods.state && window.WFMods.state.ready)) {
+    root.innerHTML = `<p><a class="back" href="#builds/loadouts">Back to Loadouts</a></p><p class="muted">Loading build data…</p>`;
+    return;
+  }
+  const ladderIds = (rec.ladder && rec.ladder.length) ? rec.ladder : [rec.best, rec.god].filter(Boolean);
+  const topStep = ladderIds.length - 1;
+  const slug = slugify(rec.name);
+  const sel = resolveStepIndex(state.loadoutStepSlug, ladderIds, buildById, rec.best);
+  const selBuild = buildById(ladderIds[sel]);
+  const stepSlug = stepSlugFromBuild(selBuild, sel, topStep, rec.best);
+  const stepLabel = sel === topStep ? "God build"
+    : (ladderIds[sel] === rec.best ? `${selBuild && selBuild.forma ? selBuild.forma.total : sel} Forma · Budget build` : `${selBuild && selBuild.forma ? selBuild.forma.total : sel} Forma build`);
+  const chips = ladderIds.map((id, k) => {
+    const b = buildById(id);
+    const step = stepSlugFromBuild(b, k, topStep, rec.best);
+    const label = k === topStep ? "God" : (id === rec.best ? "Budget" : ((b && b.forma ? b.forma.total : k) + " Forma"));
+    return `<a class="chip" href="#builds/loadouts/${slug}/${step}" data-ladder-step="${k}" aria-pressed="${k === sel ? "true" : "false"}">${label}</a>`;
+  }).join("");
+  trackRecent({ id: "loadout:" + slug, title: rec.name + " loadout", href: "#builds/loadouts/" + slug + "/" + stepSlug, kind: "loadout" });
+  const kit = loadoutKitForStep(rec, selBuild, sel === topStep);
+  const kitParts = ["primary", "secondary", "melee"];
+  if (rec.loadout && rec.loadout.exalted) kitParts.push("exalted weapon");
+  if (rec.loadout && rec.loadout.companion) kitParts.push("companion and its weapon");
+  const kitHtml = kit
+    ? `<p class="lead">The whole kit for this step, not the Warframe alone: its ${kitParts.join(", ")}, each shown at the matching Forma step from its own ladder. At the God step every part is at its God build. The vehicle set, focus school, and operator below are the shared set every loadout carries.</p>
+      ${renderLoadoutCard(kit, { expanded: true, ctx: null })}`
+    : `<p class="muted">No loadout pairing is on file for ${escapeHtml(rec.name)} yet.</p>`;
+  root.innerHTML = `${buildsSubnav("loadouts")}
+    <p><a class="back" href="#builds/loadouts">Back to Loadouts</a></p>
+    <div class="frame-head">
+      ${window.WFImages ? window.WFImages.html(rec.name, "wf-thumb wf-thumb-lg") : ""}
+      <h2>${escapeHtml(rec.name)} loadout</h2>
+      ${statusPill({ status: rec.status })}
+      ${pinButton({ id: "loadout:" + slug, title: rec.name + " loadout", href: "#builds/loadouts/" + slug, kind: "loadout" })}
+    </div>
+    <p>Just the frame? The <a href="${ladderHref("warframe", slug, stepSlug)}">${escapeHtml(rec.name)} Warframe build</a> carries the frame alone.</p>
+    <section class="frame-tier">
+      <h3 class="section-title">Forma step</h3>
+      <div class="chips ladder-bar" role="group" aria-label="Forma steps for ${escapeHtml(rec.name)}">${chips}</div>
+      <h4 class="ladder-step-title">${escapeHtml(stepLabel)}</h4>
+    </section>
+    ${kitHtml}`;
   if (window.WFImages) window.WFImages.bind(root);
 }
 
@@ -1181,15 +1248,17 @@ function renderWarframes() {
 
 /* ---------- one frame's page ---------- */
 
-/* Entire-loadout presentation: a frames record may carry a loadout
-   pairing (primary / secondary / melee item names, plus the exalted
-   weapon for frames that have one, and the companion and its weapon).
-   The loadout card for the selected ladder step pairs the frame build
-   with each part's own ladder build at the matching Forma step; at the
-   frame's God step every part is shown at its God build. The vehicle
-   section shows the shared vehicle set every loadout carries, and the
-   focus school and operator sections show the shared operator record
-   (fixed sections, not Forma ladders) from data.fixedLoadout. */
+/* Entire-loadout presentation, used by the loadout view under
+   Loadouts (#builds/loadouts/<frame>): a frames record may carry a
+   loadout pairing (primary / secondary / melee item names, plus the
+   exalted weapon for frames that have one, and the companion and its
+   weapon). The loadout card for the selected ladder step pairs the
+   frame build with each part's own ladder build at the matching Forma
+   step; at the frame's God step every part is shown at its God build.
+   The vehicle section shows the shared vehicle set every loadout
+   carries, and the focus school and operator sections show the shared
+   operator record (fixed sections, not Forma ladders) from
+   data.fixedLoadout. */
 function loadoutKitForStep(rec, frameBuild, isTop) {
   if (!rec.loadout || !frameBuild) return null;
   const pickFrom = (item, recFn) => {
@@ -1310,17 +1379,6 @@ function renderFramePage() {
     return true;
   });
   const extras = [...wfExtras, ...weaponExtras];
-  const kit = loadoutKitForStep(rec, selBuild, sel === topStep);
-  const kitParts = ["primary", "secondary", "melee"];
-  if (rec.loadout && rec.loadout.exalted) kitParts.push("exalted weapon");
-  if (rec.loadout && rec.loadout.companion) kitParts.push("companion and its weapon");
-  const loadoutHtml = kit
-    ? `<section class="frame-loadout">
-      <h3 class="section-title">Entire loadout</h3>
-      <p class="lead">The whole kit for this step, not the Warframe alone: its ${kitParts.join(", ")}, each shown at the matching Forma step from its own ladder. At the God step every part is at its God build. The vehicle set, focus school, and operator below are the shared set every loadout carries.</p>
-      ${renderLoadoutCard(kit, { expanded: true, ctx: null })}
-    </section>`
-    : "";
   const extrasHtml = extras.length
     ? `<section class="frame-extras"><h3 class="section-title">More in the library for ${escapeHtml(rec.name)}</h3>
        <div class="bgrid">${extras.map((b) => card(b)).join("")}</div></section>`
@@ -1334,6 +1392,7 @@ function renderFramePage() {
       ${pinButton({ id: "warframe:" + slug, title: rec.name, href: "#warframe/" + slug, kind: "warframe" })}
     </div>
     <p class="lead">Riven-free builds for ${escapeHtml(rec.name)} at every Forma step, from 0 Forma up to the God build. The Budget build anchors the low steps. Open any step in Build Your Own to edit it in the arsenal.</p>
+    <p><a href="#builds/loadouts/${slug}">Entire loadout for ${escapeHtml(rec.name)}</a> — the whole kit, weapons, companion, vehicles, focus school, and operator, lives under Loadouts.</p>
     <section class="frame-tier">
       <h3 class="section-title">Forma ladder</h3>
       <div class="chips ladder-bar" role="group" aria-label="Forma steps for ${escapeHtml(rec.name)}">${chips}</div>
@@ -1341,7 +1400,6 @@ function renderFramePage() {
       ${selBuild ? card(selBuild) : ""}
     </section>
     <div id="frame-upgrade"></div>
-    ${loadoutHtml}
     ${(window.WFWave2 && window.WFWave2.abilitiesHtml) ? window.WFWave2.abilitiesHtml(rec.name) : ""}
     ${extrasHtml}`;
   if (window.WFWave2) {
@@ -1829,6 +1887,7 @@ function render() {
   if (state.view === "home" || state.view === "search") renderHomeResults();
   else if (state.view === "builds") renderBuildsHub();
   else if (state.view === "loadouts") renderLoadouts();
+  else if (state.view === "loadout") renderLoadoutPage();
   else if (state.view === "vehicles") renderVehicles();
   else if (state.view === "learn") renderLearn();
   else if (state.view === "warframes") renderWarframes();
