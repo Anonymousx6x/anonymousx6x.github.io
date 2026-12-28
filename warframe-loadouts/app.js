@@ -8,6 +8,7 @@ const PENDING = "Not yet team-reviewed";
 
 const state = {
   data: null,
+  playguides: null,
   events: null,
   view: "home",
   activityId: null,
@@ -993,6 +994,36 @@ function renderLoadouts() {
    page is the frame's build alone. The step chips mirror the frame
    ladder, so every part is shown at the matching step from its own
    ladder; at the God step every part is at its God build. */
+/* How to play guides (playguides.json, keyed by frame slug): every
+   guide is a must-know list for playing that build or loadout — the
+   play order and upkeep first, then its strengths and its weaknesses.
+   A frame with no guide on file renders no section at all. */
+function playGuideFor(slug, which) {
+  const entry = (state.playguides || {})[slug];
+  const g = entry && entry[which];
+  if (!g) return null;
+  const has = (list) => Array.isArray(list) && list.length;
+  return (has(g.play) || has(g.pros) || has(g.cons)) ? g : null;
+}
+
+function playGuideHtml(g) {
+  if (!g) return "";
+  const list = (items, tag) => (Array.isArray(items) && items.length)
+    ? `<${tag}>${items.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}</${tag}>`
+    : "";
+  const play = list(g.play, "ol");
+  const pros = list(g.pros, "ul");
+  const cons = list(g.cons, "ul");
+  return `<section class="frame-tier play-guide">
+      <h3 class="section-title">How to play</h3>
+      ${play ? `<div class="play-lines">${play}</div>` : ""}
+      <div class="pros-cons">
+        ${pros ? `<div class="pros"><h4>Strengths</h4>${pros}</div>` : ""}
+        ${cons ? `<div class="cons"><h4>Weaknesses</h4>${cons}</div>` : ""}
+      </div>
+    </section>`;
+}
+
 function renderLoadoutPage() {
   const root = $("loadout-root");
   if (!root) return;
@@ -1042,7 +1073,8 @@ function renderLoadoutPage() {
       <div class="chips ladder-bar" role="group" aria-label="Forma steps for ${escapeHtml(rec.name)}">${chips}</div>
       <h4 class="ladder-step-title">${escapeHtml(stepLabel)}</h4>
     </section>
-    ${kitHtml}`;
+    ${kitHtml}
+    ${playGuideHtml(playGuideFor(slug, "loadout"))}`;
   if (window.WFImages) window.WFImages.bind(root);
 }
 
@@ -1394,6 +1426,7 @@ function renderFramePage() {
       <h4 class="ladder-step-title">${escapeHtml(stepLabel)}</h4>
       ${selBuild ? card(selBuild) : ""}
     </section>
+    ${sel === topStep ? playGuideHtml(playGuideFor(slug, "build")) : ""}
     <div id="frame-upgrade"></div>
     ${(window.WFWave2 && window.WFWave2.abilitiesHtml) ? window.WFWave2.abilitiesHtml(rec.name) : ""}
     ${extrasHtml}`;
@@ -1930,6 +1963,10 @@ async function init() {
       if (window.WFEvents) window.WFEvents.setData(state.events);
     }
   } catch (err) { state.events = null; }
+  try {
+    const pr = await fetch(window.__dataUrl("playguides.json"), { cache: "force-cache" });
+    if (pr.ok) state.playguides = await pr.json();
+  } catch (err) { state.playguides = null; }
   UI().bindModals();
   if (window.WFWave2) window.WFWave2.bind();
   if (window.WFLive) {
