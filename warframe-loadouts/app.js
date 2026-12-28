@@ -651,12 +651,14 @@ function activityCard(item) {
       <span class="group-tag">${escapeHtml(item.group)}</span>
       <h3>${escapeHtml(item.name)}</h3>
       <p>${escapeHtml(item.summary || "")}</p>
-      ${pill}
       ${count}
       <div class="flags">${flags}</div>
     </a>
     ${pinButton({ id: "activity:" + item.id, title: item.name, href: "#activities/" + item.id, kind: "activity" })}
-    <a class="act rec-loadout" href="#activities/${item.id}">Recommended loadout</a>
+    <div class="rec-row">
+      <a class="act rec-loadout" href="#activities/${item.id}">Recommended loadout</a>
+      ${pill}
+    </div>
   </article>`;
 }
 
@@ -1603,23 +1605,12 @@ function renderFramePage() {
     trackRecent({ id: "warframe:" + slug, title: rec.name, href: hrefFor(ladderStepSlugs(ladderIds, buildById, rec.best)[sel]), kind: "warframe" });
   }
   const chips = stepRowChips(rec, slug, ladderIds, sel, active, hrefFor);
-  const shownIds = new Set(ladderIds);
-  const all = state.data.quickBuilds || [];
-  const wfExtras = all.filter((b) => !shownIds.has(b.id) && b.kind === "warframe" && b.item === rec.name);
-  const family = [god, best, ...wfExtras].filter(Boolean);
-  const base = rec.name.replace(/ Prime$/, "");
-  const weaponExtras = all.filter((b) => {
-    if (shownIds.has(b.id) || b.kind === "warframe") return false;
-    if (!family.some((h) => UI().shareWriteup(b, h))) return false;
-    const tag = /\(([^)]+) loadout\)/.exec(b.title || "");
-    if (tag && tag[1] !== rec.name && tag[1] !== base) return false;
-    return true;
-  });
-  const extras = [...wfExtras, ...weaponExtras];
-  const extrasHtml = extras.length
-    ? `<section class="frame-extras"><h3 class="section-title">More in the library for ${escapeHtml(rec.name)}</h3>
-       <div class="bgrid">${extras.map((b) => card(b)).join("")}</div></section>`
-    : "";
+  /* The selected build is the whole page (owner's rule, 2026-12-28):
+     no other build renders here as a card — no "More in the library"
+     grid of sibling steps, variant steps, or same-writeup weapon
+     ladders. Steps are reached through the step chips above, variant
+     families through their chip in the step row, and everything else
+     through search and the list pages. */
   root.innerHTML = `<p><a class="back" href="#warframes">Back to Warframes</a></p>
     <div class="frame-head">
       ${window.WFImages ? window.WFImages.html(rec.name, "wf-thumb wf-thumb-lg") : ""}
@@ -1639,8 +1630,7 @@ function renderFramePage() {
     </section>
     ${!active && sel === topStep ? playGuideHtml(playGuideFor(slug, "build")) : ""}
     <div id="frame-upgrade"></div>
-    ${(window.WFWave2 && window.WFWave2.abilitiesHtml) ? window.WFWave2.abilitiesHtml(rec.name) : ""}
-    ${extrasHtml}`;
+    ${(window.WFWave2 && window.WFWave2.abilitiesHtml) ? window.WFWave2.abilitiesHtml(rec.name) : ""}`;
   if (window.WFWave2) {
     if (active) {
       const { fam, at } = active;
