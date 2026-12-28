@@ -91,7 +91,38 @@
 
   function countdown(iso) {
     if (!iso) return "";
-    return countdownMs(Date.parse(iso) - Date.now());
+    const t = Date.parse(iso);
+    if (Number.isFinite(t) && t <= Date.now()) return "Expired";
+    return countdownMs(t - Date.now());
+  }
+
+  /* Soonest still-active mission expiry across fissure/storm groups, so a
+     summary card counts down to the next real activity instead of pinning
+     the first listed mission and sitting at 0s once that mission ends. */
+  function soonestActiveExpiry(groups) {
+    const now = Date.now();
+    let best = null;
+    (groups || []).forEach((g) => (g.missions || []).forEach((m) => {
+      const t = Date.parse(m.expiry || "");
+      if (Number.isFinite(t) && t > now && (best === null || t < best)) best = t;
+    }));
+    return best ? new Date(best).toISOString() : null;
+  }
+
+  function asOfStamp(iso) {
+    const t = Date.parse(iso || "");
+    if (!Number.isFinite(t)) return "";
+    return new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+  }
+
+  /* The featured Resurgence list has no live-feed equivalent (see
+     mapWorldState), so wherever it renders it carries the date of the
+     snapshot it was recorded in instead of posing as live data. */
+  function resurgenceNote() {
+    const pr = live && live.primeResurgence;
+    if (!pr) return "";
+    const stamp = asOfStamp(pr.featuredAsOf || live.fetchedAt || "");
+    return `<p class="muted small">Featured list recorded ${esc(stamp || "in the saved snapshot")} — it is maintained in the saved snapshot, not pulled from the live feed.</p>`;
   }
 
   function stale(data) {
@@ -485,7 +516,8 @@
         activation: api.vaultTrader.activation || prev.activation || "",
         expiry: api.vaultTrader.expiry || prev.expiry || "",
         href: prev.href || "#weekly",
-        featured: prev.featured || []
+        featured: prev.featured || [],
+        featuredAsOf: prev.featuredAsOf || ""
       };
     }
     const cycles = Object.assign({}, out.cycles || {});
@@ -712,7 +744,10 @@
   }
 
   function card(title, body, href, expiry) {
-    const time = expiry ? `<span class="live-count" data-countdown="${esc(expiry)}">${esc(countdown(expiry))}</span>` : "";
+    const past = !!expiry && Number.isFinite(Date.parse(expiry)) && Date.parse(expiry) <= Date.now();
+    const time = expiry ? (past
+      ? `<span class="live-count">Expired</span>`
+      : `<span class="live-count" data-countdown="${esc(expiry)}">${esc(countdown(expiry))}</span>`) : "";
     const inner = `<div class="live-card-head"><h3>${esc(title)}</h3>${time}</div>${body}`;
     return href
       ? `<a class="live-card" href="${esc(href)}">${inner}</a>`
@@ -758,7 +793,7 @@
     ) : "";
     const vault = live.primeResurgence ? card(
       "Prime Resurgence",
-      `<p>${esc((live.primeResurgence.featured || []).slice(0, 6).join(", ") || "Current vault rotation")}</p>`,
+      `<p>${esc((live.primeResurgence.featured || []).slice(0, 6).join(", ") || "Current vault rotation")}</p>${resurgenceNote()}`,
       live.primeResurgence.href,
       live.primeResurgence.expiry
     ) : "";
@@ -782,8 +817,10 @@
     ) : "";
     const fissureBits = (live.fissures || []).slice(0, 6).map((g) => `${g.tier}${g.steelPath ? " SP" : ""} (${g.missions.length})`).join(" · ");
     const stormBits = (live.voidStorms || []).map((g) => `${g.tier} (${g.missions.length})`).join(" · ");
-    const fissures = card("Void Fissures", `<p>${esc(fissureBits || "None listed")}</p>${buildLine("void-fissure", "Build for Void Fissures")}`, "#live", ((live.fissures || [])[0] && live.fissures[0].missions[0] && live.fissures[0].missions[0].expiry) || null);
-    const storms = card("Railjack Void Storms", `<p>${esc(stormBits || "None listed")}</p>${buildLine("void-storm", "Build for Void Storms")}`, "#live", ((live.voidStorms || [])[0] && live.voidStorms[0].missions[0] && live.voidStorms[0].missions[0].expiry) || null);
+    const fissExp = soonestActiveExpiry(live.fissures);
+    const fissures = card("Void Fissures", `<p>${esc(fissureBits || "None listed")}</p>${fissExp ? "" : `<p class="muted small">Expired — waiting for the next refresh.</p>`}${buildLine("void-fissure", "Build for Void Fissures")}`, "#live", fissExp);
+    const stormExp = soonestActiveExpiry(live.voidStorms);
+    const storms = card("Railjack Void Storms", `<p>${esc(stormBits || "None listed")}</p>${stormExp ? "" : `<p class="muted small">Expired — waiting for the next refresh.</p>`}${buildLine("void-storm", "Build for Void Storms")}`, "#live", stormExp);
     const nwActs = live.nightwave ? (live.nightwave.acts || []).map((act) => ({ act, key: matchNightwaveAct(act) })).filter((x) => x.key && buildEntry(x.key)) : [];
     const nightwave = live.nightwave ? card(
       "Nightwave" + (live.nightwave.season ? " · Season " + live.nightwave.season : ""),
@@ -816,7 +853,7 @@
         <h2>Now in game</h2>
         <span class="muted small" data-live-ago>Updated ${esc(ago(live.fetchedAt))}</span>
       </div>
-      <p class="muted small">Game build ${esc(live.version || live.buildLabel || "")}. Cycle timers tick on this page from client-side math, even between world-state refreshes.</p>
+      <p class="muted small">Game build ${esc(live.version || live.buildLabel || "")}. World-state shown is the PC feed. Cycle timers tick on this page from client-side math, even between world-state refreshes.</p>
       ${fallbackNote()}
       <p><a class="act primary" href="#live">Open Live Timers</a></p>
       ${summaryCycles(now)}
@@ -888,14 +925,14 @@
         : `<p class="muted">${live.baro && live.baro.here ? "Baro is here. Inventory will list when the feed includes it." : "Baro is away. The timer counts down to arrival."}</p>`;
       content = `<section class="live-section" id="live-content">
         <h3 class="section-title">Active in-game content</h3>
-        <p class="muted small" data-live-ago>Updated ${esc(ago(live.fetchedAt))} from the official world state.</p>
+        <p class="muted small" data-live-ago>Updated ${esc(ago(live.fetchedAt))} from the official PC world state.</p>
         ${fallbackNote()}
         <div class="live-grid">
           ${live.sortie ? card("Sortie · " + live.sortie.boss, `<p>${esc((live.sortie.missions || []).map((m) => m.mission + " · " + m.modifier + " · " + m.node).join(" · "))}</p>${buildLine("sortie", "Build for today's Sortie")}${missionBuildLines(live.sortie.missions, (m) => m.mission)}`, live.sortie.href, live.sortie.expiry) : ""}
           ${live.archonHunt ? card(live.archonHunt.archon, `<p>${esc((live.archonHunt.missions || []).map((m) => m.mission + " at " + m.node).join(" · "))}</p>${buildLine(archonKey(live.archonHunt.archon), "Build for this Archon")}${missionBuildLines(live.archonHunt.missions, (m) => m.mission)}`, buildHref(archonKey(live.archonHunt.archon), live.archonHunt.href), live.archonHunt.expiry) : ""}
           ${live.circuit ? card("The Circuit", `<p>Normal: ${esc((live.circuit.normal || []).join(", "))}</p><p>Steel Path Incarnon: ${esc((live.circuit.steelPath || []).join(", "))}</p>${buildLine("duviri-circuit", "Build for The Circuit")}`, live.circuit.href, live.circuit.expiry) : ""}
           ${live.baro ? card("Baro Ki'Teer · " + live.baro.status, `<p>${esc(live.baro.relay)}</p>${baroInv}`, "#live", live.baro.here ? live.baro.expiry : live.baro.activation) : ""}
-          ${live.primeResurgence ? card("Prime Resurgence", `<p>${esc((live.primeResurgence.featured || []).join(", "))}</p>`, live.primeResurgence.href, live.primeResurgence.expiry) : ""}
+          ${live.primeResurgence ? card("Prime Resurgence", `<p>${esc((live.primeResurgence.featured || []).join(", "))}</p>${resurgenceNote()}`, live.primeResurgence.href, live.primeResurgence.expiry) : ""}
           ${(live.archimedea || []).map((a) => card(a.name, `<p>${esc((a.missions || []).map((m) => m.mission + " · " + (m.faction || "")).join(" · "))}</p>${buildLine(keyFromHref(a.href), "Build for this")}`, a.href, a.expiry)).join("")}
           ${live.descendia ? card("The Descendia", `<p>${esc((live.descendia.floors || []).slice(0, 8).map((f) => "Floor " + f.floor + " " + f.type).join(" · "))}</p>${buildLine("the-descendia", "Build for this")}`, live.descendia.href, live.descendia.expiry) : ""}
         </div>
@@ -931,7 +968,7 @@
       content = `<p class="muted">Live timers are unavailable right now. Cycle and reset clocks still tick from client-side math.</p>`;
     }
     rootEl.innerHTML = `<h2 class="section-title">Live Timers</h2>
-      <p class="lead">Cetus, Earth, Orb Vallis, Cambion Drift, Duviri, daily reset, weekly reset, and the current world-state activities.</p>
+      <p class="lead">Cetus, Earth, Orb Vallis, Cambion Drift, Duviri, daily reset, weekly reset, and the current world-state activities. All of it is the PC world-state feed.</p>
       ${cycleHtml}${resets}${content}`;
   }
 
@@ -939,9 +976,22 @@
     const now = Date.now();
     const cycles = {};
     cyclesNow(now).forEach((c) => { cycles[c.id] = c; });
+    let crossed = false;
     document.querySelectorAll("[data-countdown]").forEach((el) => {
+      const t = Date.parse(el.getAttribute("data-countdown") || "");
+      if (Number.isFinite(t) && t <= now && el.textContent !== "Expired") crossed = true;
       el.textContent = countdown(el.getAttribute("data-countdown"));
     });
+    if (crossed) {
+      /* A countdown reached its end: re-render once so summary cards roll
+         to the next still-active activity (or settle on the Expired
+         label) instead of sitting at 0s until the next feed refresh. */
+      (mountedIds || []).forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = render(mountedWeekly);
+      });
+      if (livePageShown) renderLivePage();
+    }
     document.querySelectorAll("[data-cycle]").forEach((el) => {
       const c = cycles[el.getAttribute("data-cycle")];
       if (!c) return;
