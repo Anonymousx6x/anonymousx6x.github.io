@@ -101,6 +101,11 @@
     const exact = list.find((r) => r.id === q || r.name.toLowerCase() === q
       || (r.aliases || []).some((a) => String(a).toLowerCase() === q));
     if (exact) return exact;
+    // An exact item name beats a farming-card prefix match: when the query is
+    // exactly a drops item's name, the caller shows that item, not a card
+    // whose alias merely starts with the query (Mire itself, not Mirewinder).
+    const dropNames = dropItemsByName();
+    if (Object.keys(dropNames).some((n) => n.toLowerCase() === q)) return null;
     if (q.length < 4) return null;
     let bestMatch = null;
     let bestLen = Infinity;
