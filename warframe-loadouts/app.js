@@ -623,7 +623,9 @@ function renderDetail(activity, found) {
            <span class="group-tag">${escapeHtml(activity.name)}</span>
            <h3>${escapeHtml(sub.name)}</h3>
            <p>${escapeHtml(sub.build?.role || (isFilledLoadout(sub.build) ? PENDING : "Open this card for the Quick Builds that fit."))}</p>
-           <div class="pending-banner">${escapeHtml(isFilledLoadout(sub.build) ? (sub.build?.pendingMessage || PENDING) : "No team-reviewed loadout on this sub-card yet.")}</div>
+           ${isFilledLoadout(sub.build) && (UI().statusLabel ? UI().statusLabel(sub.build) : sub.build?.status) === "Team-reviewed"
+             ? `<div>${statusPill(sub.build)}</div>`
+             : `<div class="pending-banner">${escapeHtml(isFilledLoadout(sub.build) ? (sub.build?.pendingMessage || PENDING) : "No team-reviewed loadout on this sub-card yet.")}</div>`}
          </button>`).join("")}</div>`
     : "";
 
