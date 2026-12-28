@@ -32,13 +32,13 @@
   const slotLabel = (key, kind) => key === "top" ? (kind === "warframe" ? "Aura" : kind === "companionWeapon" ? "Posture" : "Stance") : key === "exilus" ? "Exilus" : key[0] === "a" ? "Arcane " + (Number(key.slice(1)) + 1) : key[0] === "h" ? "Archon Shard " + (Number(key.slice(1)) + 1) : "Slot " + (Number(key.slice(1)) + 1);
 
   async function load() {
-    const res = await fetch("data/game.json", { cache: "no-store" });
+    const res = await fetch(window.__dataUrl ? window.__dataUrl("data/game.json") : "data/game.json", { cache: "force-cache" });
     if (!res.ok) throw new Error("Could not load data/game.json (" + res.status + ")");
     S.game = await res.json();
     S.game.mods.forEach((m) => (S.mods[m.n] = m));
     S.game.items.forEach((i) => (S.items[i.k + ":" + i.n] = i));
     try {
-      const sr = await fetch("data/stats.json", { cache: "no-store" });
+      const sr = await fetch(window.__dataUrl ? window.__dataUrl("data/stats.json") : "data/stats.json", { cache: "force-cache" });
       if (sr.ok) { const st = await sr.json(); S.wstats = st.weapons || {}; S.wabilities = st.abilities || []; S.arcaneStats = st.arcanes || {}; }
     } catch (e) { /* item substitution falls back to category ranking without stats */ }
   }

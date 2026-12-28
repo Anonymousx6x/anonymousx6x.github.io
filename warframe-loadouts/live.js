@@ -676,7 +676,7 @@
 
   async function load() {
     try {
-      const res = await fetch("data/live.json", { cache: "no-store" });
+      const res = await fetch(window.__dataUrl ? window.__dataUrl("data/live.json") : "data/live.json", { cache: "no-store" });
       if (!res.ok) throw new Error("live.json " + res.status);
       fileLive = await res.json();
       if (!live) live = fileLive;

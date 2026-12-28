@@ -14,7 +14,7 @@
 
   async function load() {
     try {
-      const res = await fetch("data/images.json", { cache: "no-store" });
+      const res = await fetch(window.__dataUrl ? window.__dataUrl("data/images.json") : "data/images.json", { cache: "force-cache" });
       if (!res.ok) throw new Error("images.json " + res.status);
       manifest = await res.json();
     } catch (err) {

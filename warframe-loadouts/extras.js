@@ -1,7 +1,7 @@
 /* Shared search, filters, hash, shards, guides, and dialogs for Warframe Loadouts v2. */
 (function (root) {
   "use strict";
-  const TAB_IDS = ["home", "search", "warframes", "frame", "weapons", "weapon", "companions", "companion", "activities", "events", "all-round", "weekly", "editor", "find-by-mod", "saved", "issues", "farming", "relics", "mechanics", "live", "codex"];
+  const TAB_IDS = ["home", "search", "builds", "loadouts", "vehicles", "warframes", "frame", "weapons", "weapon", "companions", "companion", "activities", "events", "all-round", "weekly", "editor", "find-by-mod", "saved", "issues", "farming", "relics", "mechanics", "learn", "live", "codex"];
   const LEGACY_TABS = { "quick-builds": "find-by-mod", "builder": "editor", "mods": "editor", "this-week": "weekly" };
   const filtersByTab = {};
   let shardData = null;
@@ -11,7 +11,7 @@
 
   async function load() {
     const get = async (url) => {
-      const res = await fetch(url, { cache: "no-store" });
+      const res = await fetch(window.__dataUrl ? window.__dataUrl(url) : url, { cache: "force-cache" });
       if (!res.ok) throw new Error("Could not load " + url);
       return res.json();
     };
@@ -27,8 +27,25 @@
     const query = qAt >= 0 ? raw.slice(qAt + 1) : "";
     const parts = path.split("/").filter(Boolean);
     let tab = parts[0] || "home";
+    let learnSlug = null;
     if (tab === "warframe") tab = "frame";
     if (LEGACY_TABS[tab]) tab = LEGACY_TABS[tab];
+    /* Builds consolidation: everything build-shaped lives under the
+       Builds tab. #builds is the hub; #builds/loadouts and
+       #builds/vehicles are their own pages; the Warframe, Weapon, and
+       Companion libraries keep their long-standing routes and are
+       reached from the hub, with #builds/<kind> accepted as an alias. */
+    if (tab === "builds") {
+      const sub = parts[1] || "";
+      if (sub === "loadouts") tab = "loadouts";
+      else if (sub === "vehicles") tab = "vehicles";
+      else if (sub === "warframes") tab = "warframes";
+      else if (sub === "weapons") tab = "weapons";
+      else if (sub === "companions") tab = "companions";
+    }
+    /* Understanding the Game: one tab, a learning path of pages at
+       #learn/<page>. An unknown page slug falls back to the hub. */
+    if (tab === "learn") learnSlug = parts[1] || null;
     if (!TAB_IDS.includes(tab)) tab = "home";
     const filters = {};
     new URLSearchParams(query).forEach((v, k) => { if (v) filters[k] = v; });
@@ -43,6 +60,7 @@
       weaponStep: tab === "weapon" ? (parts[2] || null) : null,
       companionSlug: tab === "companion" ? (parts[1] || null) : null,
       companionStep: tab === "companion" ? (parts[2] || null) : null,
+      learnSlug: tab === "learn" ? learnSlug : null,
       farmingSlug: tab === "farming" ? (parts[1] || null) : null,
       relicSlug: tab === "relics" ? (parts[1] || null) : null,
       mechanicsSlug: tab === "mechanics" ? (parts[1] || null) : null,

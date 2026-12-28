@@ -2,13 +2,18 @@
 <html lang="en">
 <head>
   <script>window.__bootHash = window.location.hash || "";</script>
+  <script>/* Data version: every static data file is fetched with ?v=<version> and force-cache,
+       so repeat visits read data from the browser cache and only re-fetch when a
+       publish bumps this version. Live world-state data is never versioned. */
+  window.__dv = "20261228r1";
+  window.__dataUrl = function (u) { return u + (u.indexOf("?") >= 0 ? "&" : "?") + "v=" + window.__dv; };</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
   <meta name="description" content="Fan-made Warframe loadout reference, not affiliated with or endorsed by Digital Extremes Ltd. Warframe is a registered trademark of Digital Extremes Ltd. All related names, characters, and game content are copyright Digital Extremes Ltd.">
   <title>Warframe Loadouts</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="styles.css?v=20261227p">
+  <link rel="stylesheet" href="styles.css?v=20261228a">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -29,9 +34,7 @@
       </div>
       <nav class="topnav" aria-label="Sections">
         <a href="#home" data-nav="home">Home</a>
-        <a href="#warframes" data-nav="warframes">Warframes</a>
-        <a href="#weapons" data-nav="weapons">Weapons</a>
-        <a href="#companions" data-nav="companions">Companions</a>
+        <a href="#builds" data-nav="builds">Builds</a>
         <a href="#activities" data-nav="activities">Activities</a>
         <a href="#events" data-nav="events">Events</a>
         <a href="#weekly" data-nav="weekly">This Week</a>
@@ -39,6 +42,7 @@
         <a href="#farming" data-nav="farming">Farming</a>
         <a href="#relics" data-nav="relics">Relics</a>
         <a href="#mechanics" data-nav="mechanics">Mechanics</a>
+        <a href="#learn" data-nav="learn">Understanding the Game</a>
         <a href="#codex" data-nav="codex">Codex</a>
         <a href="#find-by-mod" data-nav="find-by-mod">Find by Mod</a>
         <a href="#editor" data-nav="editor">Build Your Own</a>
@@ -58,20 +62,10 @@
         </div>
         <div id="home-live"></div>
         <div class="cat-grid">
-          <a class="card cat-card" href="#warframes">
+          <a class="card cat-card" href="#builds">
             <span class="group-tag">Library</span>
-            <h3>Warframes</h3>
-            <p>Every Warframe A to Z, each with a Forma ladder from 0 Forma up to God.</p>
-          </a>
-          <a class="card cat-card" href="#weapons">
-            <span class="group-tag">Library</span>
-            <h3>Weapons</h3>
-            <p>Every weapon with a full Forma ladder, from 0 Forma up to God.</p>
-          </a>
-          <a class="card cat-card" href="#companions">
-            <span class="group-tag">Library</span>
-            <h3>Companions</h3>
-            <p>Panzer, Venari, and Venari Prime ladders, plus Nautilus Prime, Diriga, and Vasca Kavat from activity builds.</p>
+            <h3>Builds</h3>
+            <p>Every build in one place: full loadouts first, then Warframe, weapon, companion, and vehicle builds, each with a Forma ladder from 0 Forma up to God.</p>
           </a>
           <a class="card cat-card" href="#activities">
             <span class="group-tag">Modes</span>
@@ -108,6 +102,11 @@
             <h3>Mechanics</h3>
             <p>Armor, Toxin, shield gating, Overguard, and the synergies that still work.</p>
           </a>
+          <a class="card cat-card" href="#learn">
+            <span class="group-tag">Learn</span>
+            <h3>Understanding the Game</h3>
+            <p>How a build works, damage, status effects, armor, modding and Forma, and the math underneath, in the order it makes sense to learn it.</p>
+          </a>
           <a class="card cat-card" href="#codex">
             <span class="group-tag">Reference</span>
             <h3>Codex</h3>
@@ -141,8 +140,24 @@
 
       <section class="panel" id="panel-search" aria-label="Search">
         <h2 class="section-title">Search</h2>
-        <p class="lead">Search Warframes, weapons, companions, ladder steps, mods, arcanes, Helminth, activities, events, relics, This Week, and Known Issues.</p>
+        <p class="lead">Search loadouts, Warframes, weapons, companions, vehicles, ladder steps, mods, arcanes, Helminth, activities, events, relics, This Week, Understanding the Game, and Known Issues.</p>
         <div id="search-page-results"></div>
+      </section>
+
+      <section class="panel" id="panel-builds" aria-label="Builds">
+        <div id="builds-root"><p class="muted">Loading…</p></div>
+      </section>
+
+      <section class="panel" id="panel-loadouts" aria-label="Loadouts">
+        <div id="loadouts-root"><p class="muted">Loading…</p></div>
+      </section>
+
+      <section class="panel" id="panel-vehicles" aria-label="Vehicle builds">
+        <div id="vehicles-root"><p class="muted">Loading…</p></div>
+      </section>
+
+      <section class="panel" id="panel-learn" aria-label="Understanding the Game">
+        <div id="learn-root"><p class="muted">Loading…</p></div>
       </section>
 
       <section class="panel" id="panel-warframes" aria-label="Warframes">
@@ -264,14 +279,14 @@
 
   <script src="engine.js?v=20261227a" defer></script>
   <script src="alternates.js?v=20261227a" defer></script>
-  <script src="extras.js?v=20261227b" defer></script>
+  <script src="extras.js?v=20261228a" defer></script>
   <script src="events.js?v=20261226c" defer></script>
-  <script src="search.js?v=20261227h" defer></script>
-  <script src="images.js?v=20261226c" defer></script>
-  <script src="live.js?v=20261227b" defer></script>
-  <script src="wave2.js?v=20261227j" defer></script>
+  <script src="search.js?v=20261228a" defer></script>
+  <script src="images.js?v=20261228a" defer></script>
+  <script src="live.js?v=20261228a" defer></script>
+  <script src="wave2.js?v=20261228a" defer></script>
   <script src="ask.js?v=20261227i" defer></script>
-  <script src="modscreen.js?v=20261227i" defer></script>
-  <script src="app.js?v=20261227l" defer></script>
+  <script src="modscreen.js?v=20261228a" defer></script>
+  <script src="app.js?v=20261228a" defer></script>
 </body>
 </html>
