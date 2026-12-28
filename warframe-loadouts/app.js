@@ -894,6 +894,117 @@ function ladderHref(kind, slug, step) {
   return "#" + kind + "/" + slug + (step ? "/" + step : "");
 }
 
+/* ---------- named variant families ---------- */
+
+/* A named variant family is a set of quick builds for one item that
+   are not steps of the item's standard ladder but form a ladder of
+   their own under a variant name the title carries between the item
+   name and the step words: "Atlas Prime Rocky God Build" is the God
+   step of Atlas Prime's Rocky family. Parenthetical title tags are
+   descriptors (an activity, a Helminth note), not variant names, and
+   a lone build is not a family. A frame's variant families get a chip
+   in the page's step row, between Budget and God; selecting the chip
+   opens the family at its God step, with the family's own step chips
+   under the row. */
+function variantNameOf(build, itemName) {
+  const t = String((build && build.title) || "");
+  if (!t.startsWith(itemName)) return "";
+  let rest = t.slice(itemName.length).trim();
+  rest = rest.replace(/\s*\([^)]*\)\s*$/, "").trim();
+  rest = rest.replace(/\s+(?:\d+\s+Forma|Budget|God)\s+Build$/, "").trim();
+  return rest.startsWith("(") ? "" : rest;
+}
+
+function frameVariantFamilies(rec) {
+  const std = new Set([...(rec.ladder || []), rec.god, rec.best].filter(Boolean));
+  const groups = new Map();
+  for (const b of state.data.quickBuilds || []) {
+    if (!b || b.ladder == null) continue;
+    if (b.kind !== "frame" && b.kind !== "warframe") continue;
+    if (b.item !== rec.name || std.has(b.id)) continue;
+    const name = variantNameOf(b, rec.name);
+    if (!name) continue;
+    if (!groups.has(name)) groups.set(name, []);
+    groups.get(name).push(b);
+  }
+  return [...groups.entries()]
+    .map(([name, steps]) => ({ name, steps: steps.slice().sort((a, b) => a.ladder - b.ladder) }))
+    .filter((fam) => fam.steps.length > 1)
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+function variantBestId(fam) {
+  const b = fam.steps.find((s) => /budget/i.test(s.title || ""));
+  return b ? b.id : null;
+}
+
+function variantStepSlugs(fam) {
+  const key = slugify(fam.name);
+  return ladderStepSlugs(fam.steps.map((s) => s.id), buildById, variantBestId(fam))
+    .map((s) => key + "-" + s);
+}
+
+function variantStepLabel(fam, at) {
+  const b = fam.steps[at];
+  if (at === fam.steps.length - 1) return fam.name + " · God build";
+  if (b.id === variantBestId(fam)) return fam.name + " · " + (b.forma ? b.forma.total : at) + " Forma · Budget build";
+  return fam.name + " · " + (b.forma ? b.forma.total : at) + " Forma build";
+}
+
+function variantChipLabel(fam, at) {
+  const b = fam.steps[at];
+  if (at === fam.steps.length - 1) return "God";
+  if (b.id === variantBestId(fam)) return "Budget";
+  return (b.forma ? b.forma.total : at) + " Forma";
+}
+
+/* Resolve a step slug against a variant family: the bare variant slug
+   opens the family's God step, "<variant>-<step>" opens that step,
+   and a full entry id opens its step. Returns -1 when the slug does
+   not belong to the family. */
+function resolveVariantStep(fam, slug) {
+  if (!slug) return -1;
+  const want = String(slug).toLowerCase();
+  for (let i = 0; i < fam.steps.length; i++) {
+    if (String(fam.steps[i].id).toLowerCase() === want) return i;
+  }
+  if (want === slugify(fam.name)) return fam.steps.length - 1;
+  return variantStepSlugs(fam).indexOf(want);
+}
+
+function activeVariant(rec, slug) {
+  for (const fam of frameVariantFamilies(rec)) {
+    const at = resolveVariantStep(fam, slug);
+    if (at >= 0) return { fam, at };
+  }
+  return null;
+}
+
+/* The step row for a frame page or loadout page: the standard ladder
+   chips with each variant family's chip set just before the God chip,
+   so the row reads 0 Forma / Budget / <Variant> / God. */
+function stepRowChips(rec, slug, ladderIds, sel, active, hrefFor) {
+  const stepSlugs = ladderStepSlugs(ladderIds, buildById, rec.best);
+  const topStep = ladderIds.length - 1;
+  const chips = ladderIds.map((id, k) => {
+    const b = buildById(id);
+    const label = k === topStep ? "God" : (id === rec.best ? "Budget" : ((b && b.forma ? b.forma.total : k) + " Forma"));
+    return `<a class="chip" href="${hrefFor(stepSlugs[k])}" data-ladder-step="${k}" aria-pressed="${!active && k === sel ? "true" : "false"}">${label}</a>`;
+  });
+  const famChips = frameVariantFamilies(rec).map((fam) => {
+    const on = active && active.fam.name === fam.name;
+    return `<a class="chip" href="${hrefFor(slugify(fam.name))}" data-variant="${escapeHtml(slugify(fam.name))}" aria-pressed="${on ? "true" : "false"}">${escapeHtml(fam.name)}</a>`;
+  });
+  return [...chips.slice(0, -1), ...famChips, ...chips.slice(-1)].join("");
+}
+
+function variantChips(fam, at, hrefFor) {
+  const slugs = variantStepSlugs(fam);
+  return fam.steps.map((s, k) =>
+    `<a class="chip" href="${hrefFor(slugs[k])}" data-variant-step="${k}" aria-pressed="${k === at ? "true" : "false"}">${variantChipLabel(fam, k)}</a>`
+  ).join("");
+}
+
 /* ---------- builds: hub, loadouts, vehicles ---------- */
 
 /* One Builds tab. The hub, the Loadouts page, and the Vehicle page are
@@ -1082,20 +1193,27 @@ function renderLoadoutPage() {
   const ladderIds = (rec.ladder && rec.ladder.length) ? rec.ladder : [rec.best, rec.god].filter(Boolean);
   const topStep = ladderIds.length - 1;
   const slug = slugify(rec.name);
-  const sel = resolveStepIndex(state.loadoutStepSlug, ladderIds, buildById, rec.best);
-  const selBuild = buildById(ladderIds[sel]);
-  const stepSlugs = ladderStepSlugs(ladderIds, buildById, rec.best);
-  const stepSlug = stepSlugs[sel];
-  const stepLabel = sel === topStep ? "God build"
-    : (ladderIds[sel] === rec.best ? `${selBuild && selBuild.forma ? selBuild.forma.total : sel} Forma · Budget build` : `${selBuild && selBuild.forma ? selBuild.forma.total : sel} Forma build`);
-  const chips = ladderIds.map((id, k) => {
-    const b = buildById(id);
-    const step = stepSlugs[k];
-    const label = k === topStep ? "God" : (id === rec.best ? "Budget" : ((b && b.forma ? b.forma.total : k) + " Forma"));
-    return `<a class="chip" href="#builds/loadouts/${slug}/${step}" data-ladder-step="${k}" aria-pressed="${k === sel ? "true" : "false"}">${label}</a>`;
-  }).join("");
-  trackRecent({ id: "loadout:" + slug, title: rec.name + " loadout", href: "#builds/loadouts/" + slug + "/" + stepSlug, kind: "loadout" });
-  const kit = loadoutKitForStep(rec, selBuild, sel === topStep);
+  const hrefFor = (step) => "#builds/loadouts/" + slug + "/" + step;
+  const active = activeVariant(rec, state.loadoutStepSlug);
+  let selBuild, stepSlug, stepLabel, kit, variantBar = "";
+  if (active) {
+    const { fam, at } = active;
+    selBuild = fam.steps[at];
+    stepSlug = variantStepSlugs(fam)[at];
+    stepLabel = variantStepLabel(fam, at);
+    kit = variantKitForStep(rec, fam, selBuild, at === fam.steps.length - 1);
+    variantBar = `<div class="chips ladder-bar variant-bar" role="group" aria-label="${escapeHtml(fam.name)} steps for ${escapeHtml(rec.name)}">${variantChips(fam, at, hrefFor)}</div>`;
+    trackRecent({ id: "loadout:" + slug + ":" + slugify(fam.name), title: rec.name + " " + fam.name + " loadout", href: hrefFor(stepSlug), kind: "loadout" });
+  } else {
+    const sel = resolveStepIndex(state.loadoutStepSlug, ladderIds, buildById, rec.best);
+    selBuild = buildById(ladderIds[sel]);
+    stepSlug = ladderStepSlugs(ladderIds, buildById, rec.best)[sel];
+    stepLabel = sel === topStep ? "God build"
+      : (ladderIds[sel] === rec.best ? `${selBuild && selBuild.forma ? selBuild.forma.total : sel} Forma · Budget build` : `${selBuild && selBuild.forma ? selBuild.forma.total : sel} Forma build`);
+    kit = loadoutKitForStep(rec, selBuild, sel === topStep);
+    trackRecent({ id: "loadout:" + slug, title: rec.name + " loadout", href: hrefFor(stepSlug), kind: "loadout" });
+  }
+  const chips = stepRowChips(rec, slug, ladderIds, active ? -1 : ladderIds.indexOf(selBuild.id), active, hrefFor);
   const kitParts = ["primary", "secondary", "melee"];
   if (rec.loadout && rec.loadout.exalted) kitParts.push("exalted weapon");
   if (rec.loadout && rec.loadout.companion) kitParts.push("companion and its weapon");
@@ -1116,9 +1234,10 @@ function renderLoadoutPage() {
       <h3 class="section-title">Forma step</h3>
       <div class="chips ladder-bar" role="group" aria-label="Forma steps for ${escapeHtml(rec.name)}">${chips}</div>
       <h4 class="ladder-step-title">${escapeHtml(stepLabel)}</h4>
+      ${variantBar}
     </section>
     ${kitHtml}
-    ${playGuideHtml(playGuideFor(slug, "loadout"))}`;
+    ${active ? "" : playGuideHtml(playGuideFor(slug, "loadout"))}`;
   if (window.WFImages) window.WFImages.bind(root);
 }
 
@@ -1383,6 +1502,48 @@ function loadoutKitForStep(rec, frameBuild, isTop) {
   };
 }
 
+/* The weapon steps a variant family carries for one item, in ladder
+   order: the builds whose titles carry the same variant name for that
+   item ("Landslide Fists Prime Rocky God Build"). */
+function variantWeaponSteps(famName, item) {
+  if (!item) return [];
+  return (state.data.quickBuilds || [])
+    .filter((b) => b && b.item === item && b.kind !== "frame" && b.kind !== "warframe" && variantNameOf(b, item) === famName)
+    .sort((a, b) => ((a.ladder == null ? 99 : a.ladder) - (b.ladder == null ? 99 : b.ladder))
+      || ((a.forma ? a.forma.total : 0) - (b.forma ? b.forma.total : 0)));
+}
+
+/* A variant family's loadout kit: the standard kit assembly for the
+   variant's frame build, with the family's own weapon builds swapped
+   into their slots where the family carries them, picked at the
+   matching step the same way the standard kit picks (the highest
+   step at or under the frame build's Forma count, the family's God
+   build at the family's God step). Slots the family does not carry
+   keep the standard pick. */
+function variantKitForStep(rec, fam, frameBuild, isTop) {
+  const kit = loadoutKitForStep(rec, frameBuild, isTop);
+  if (!kit) return kit;
+  const want = frameBuild.forma ? frameBuild.forma.total : 0;
+  const pick = (item) => {
+    const steps = variantWeaponSteps(fam.name, item);
+    if (!steps.length) return null;
+    if (isTop) return steps[steps.length - 1];
+    let chosen = null;
+    for (const s of steps) { if (s.forma && s.forma.total <= want) chosen = s; }
+    return chosen;
+  };
+  for (const slot of ["primary", "secondary", "melee", "exalted", "exalted2"]) {
+    const item = rec.loadout ? loadoutPartName(rec.loadout[slot]) : "";
+    if (!item) continue;
+    const b = pick(item);
+    if (b) {
+      kit[slot] = b;
+      kit[slot + "Slot"] = { build: b, origin: "writeup" };
+    }
+  }
+  return kit;
+}
+
 /* Items the app carries data for but has no Forma ladder for yet still
    get a real page: stats, abilities, and the full where-to-farm record.
    Returns false only when the app has no data for the slug at all. */
@@ -1424,20 +1585,24 @@ function renderFramePage() {
   const ladderIds = (rec.ladder && rec.ladder.length) ? rec.ladder : [rec.best, rec.god].filter(Boolean);
   const topStep = ladderIds.length - 1;
   const slug = slugify(rec.name);
+  const hrefFor = (step) => ladderHref("warframe", slug, step);
+  const active = activeVariant(rec, state.frameStepSlug);
   let sel = resolveStepIndex(state.frameStepSlug, ladderIds, buildById, rec.best);
-  const stepSlugs = ladderStepSlugs(ladderIds, buildById, rec.best);
-  state.frameStep[slug] = sel;
-  const selId = ladderIds[sel];
-  const selBuild = buildById(selId);
-  const stepLabel = sel === topStep ? "God build"
-    : (selId === rec.best ? `${selBuild && selBuild.forma ? selBuild.forma.total : sel} Forma · Budget build` : `${selBuild && selBuild.forma ? selBuild.forma.total : sel} Forma build`);
-  const chips = ladderIds.map((id, k) => {
-    const b = buildById(id);
-    const step = stepSlugs[k];
-    const label = k === topStep ? "God" : (id === rec.best ? "Budget" : ((b && b.forma ? b.forma.total : k) + " Forma"));
-    return `<a class="chip" href="${ladderHref("warframe", slug, step)}" data-ladder-step="${k}" aria-pressed="${k === sel ? "true" : "false"}">${label}</a>`;
-  }).join("");
-  trackRecent({ id: "warframe:" + slug, title: rec.name, href: ladderHref("warframe", slug, stepSlugs[sel]), kind: "warframe" });
+  let selBuild, stepLabel, variantBar = "";
+  if (active) {
+    const { fam, at } = active;
+    selBuild = fam.steps[at];
+    stepLabel = variantStepLabel(fam, at);
+    variantBar = `<div class="chips ladder-bar variant-bar" role="group" aria-label="${escapeHtml(fam.name)} steps for ${escapeHtml(rec.name)}">${variantChips(fam, at, hrefFor)}</div>`;
+    trackRecent({ id: "warframe:" + slug + ":" + slugify(fam.name), title: rec.name + " " + fam.name, href: hrefFor(variantStepSlugs(fam)[at]), kind: "warframe" });
+  } else {
+    state.frameStep[slug] = sel;
+    selBuild = buildById(ladderIds[sel]);
+    stepLabel = sel === topStep ? "God build"
+      : (ladderIds[sel] === rec.best ? `${selBuild && selBuild.forma ? selBuild.forma.total : sel} Forma · Budget build` : `${selBuild && selBuild.forma ? selBuild.forma.total : sel} Forma build`);
+    trackRecent({ id: "warframe:" + slug, title: rec.name, href: hrefFor(ladderStepSlugs(ladderIds, buildById, rec.best)[sel]), kind: "warframe" });
+  }
+  const chips = stepRowChips(rec, slug, ladderIds, sel, active, hrefFor);
   const shownIds = new Set(ladderIds);
   const all = state.data.quickBuilds || [];
   const wfExtras = all.filter((b) => !shownIds.has(b.id) && b.kind === "warframe" && b.item === rec.name);
@@ -1464,24 +1629,34 @@ function renderFramePage() {
       ${pinButton({ id: "warframe:" + slug, title: rec.name, href: "#warframe/" + slug, kind: "warframe" })}
     </div>
     <p class="lead">Riven-free builds for ${escapeHtml(rec.name)} at every Forma step, from 0 Forma up to the God build. The Budget build anchors the low steps. Open any step in Build Your Own to edit it in the arsenal.</p>
-    <p><a href="#builds/loadouts/${slug}">Entire loadout for ${escapeHtml(rec.name)}</a> — the whole kit, weapons, companion, vehicles, focus school, and operator, lives under Loadouts.</p>
+    <p><a href="#builds/loadouts/${slug}${active ? "/" + variantStepSlugs(active.fam)[active.at] : ""}">Entire loadout for ${escapeHtml(rec.name)}</a> — the whole kit, weapons, companion, vehicles, focus school, and operator, lives under Loadouts.</p>
     <section class="frame-tier">
       <h3 class="section-title">Forma ladder</h3>
       <div class="chips ladder-bar" role="group" aria-label="Forma steps for ${escapeHtml(rec.name)}">${chips}</div>
       <h4 class="ladder-step-title">${escapeHtml(stepLabel)}</h4>
+      ${variantBar}
       ${selBuild ? card(selBuild) : ""}
     </section>
-    ${sel === topStep ? playGuideHtml(playGuideFor(slug, "build")) : ""}
+    ${!active && sel === topStep ? playGuideHtml(playGuideFor(slug, "build")) : ""}
     <div id="frame-upgrade"></div>
     ${(window.WFWave2 && window.WFWave2.abilitiesHtml) ? window.WFWave2.abilitiesHtml(rec.name) : ""}
     ${extrasHtml}`;
   if (window.WFWave2) {
-    const ladderBuilds = ladderIds.map((id) => buildById(id)).filter(Boolean);
-    window.WFWave2.mountUpgrade($("frame-upgrade"), ladderBuilds, sel, (b) => {
-      if (b.id === rec.god) return "God";
-      if (b.id === rec.best) return "Budget";
-      return (b.forma ? b.forma.total : 0) + " Forma";
-    });
+    if (active) {
+      const { fam, at } = active;
+      window.WFWave2.mountUpgrade($("frame-upgrade"), fam.steps, at, (b) => {
+        if (b.id === fam.steps[fam.steps.length - 1].id) return "God";
+        if (b.id === variantBestId(fam)) return "Budget";
+        return (b.forma ? b.forma.total : 0) + " Forma";
+      });
+    } else {
+      const ladderBuilds = ladderIds.map((id) => buildById(id)).filter(Boolean);
+      window.WFWave2.mountUpgrade($("frame-upgrade"), ladderBuilds, sel, (b) => {
+        if (b.id === rec.god) return "God";
+        if (b.id === rec.best) return "Budget";
+        return (b.forma ? b.forma.total : 0) + " Forma";
+      });
+    }
     window.WFWave2.enhanceBuildDom(root);
   }
   if (window.WFImages) window.WFImages.bind(root);

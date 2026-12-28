@@ -204,6 +204,19 @@
     });
   }
 
+  /* Same variant-name rule as the app pages: the name a build title
+     carries between the item name and the step words, with
+     parenthetical descriptors (an activity, a Helminth note) not
+     counting as variant names. */
+  function variantNameOf(build, itemName) {
+    const t = String((build && build.title) || "");
+    if (!t.startsWith(itemName)) return "";
+    let rest = t.slice(itemName.length).trim();
+    rest = rest.replace(/\s*\([^)]*\)\s*$/, "").trim();
+    rest = rest.replace(/\s+(?:\d+\s+Forma|Budget|God)\s+Build$/, "").trim();
+    return rest.startsWith("(") ? "" : rest;
+  }
+
   function baseStepSlug(build, index, top, isBest) {
     if (index === top) return "god";
     if (isBest || /budget/i.test((build && build.title) || "")) return "budget";
@@ -352,6 +365,42 @@
           step
         });
       });
+      /* Named variant families (Rocky on Atlas Prime) are not steps of
+         the frame's ladder, so index them explicitly: a search for the
+         variant name lands on the variant build, at its God step from
+         the family entry or at the exact step from a step entry. */
+      const std = new Set([...(f.ladder || []), f.god, f.best].filter(Boolean));
+      const groups = new Map();
+      builds.forEach((b) => {
+        if (!b || b.ladder == null || std.has(b.id)) return;
+        if (b.kind !== "frame" && b.kind !== "warframe") return;
+        if (b.item !== f.name) return;
+        const vname = variantNameOf(b, f.name);
+        if (!vname) return;
+        if (!groups.has(vname)) groups.set(vname, []);
+        groups.get(vname).push(b);
+      });
+      groups.forEach((steps, vname) => {
+        if (steps.length < 2) return;
+        steps.sort((a, b) => a.ladder - b.ladder);
+        const bestStep = steps.find((s) => /budget/i.test(s.title || ""));
+        const base = steps.map((s, i) => baseStepSlug(s, i, steps.length - 1, s === bestStep));
+        const uniq = uniqueStepSlugs(base, steps.map((s) => s.id));
+        const key = slugify(vname);
+        add(index, { group: "Warframes", title: f.name + " · " + vname, subtitle: "Variant build", href: "#warframe/" + slug + "/" + key, aliases: [vname, f.name + " " + vname, vname + " build"] });
+        steps.forEach((s, i) => {
+          const step = key + "-" + uniq[i];
+          const label = uniq[i] === "god" ? "God" : uniq[i] === "budget" ? "Budget" : uniq[i].replace(/-/g, " ");
+          add(index, {
+            group: "Ladder steps",
+            title: f.name + " · " + vname + " · " + label,
+            subtitle: "Warframe variant step",
+            href: "#warframe/" + slug + "/" + step,
+            aliases: [vname, s.title, f.name, label],
+            step
+          });
+        });
+      });
     });
 
     const weaponFams = new Map();
@@ -361,7 +410,7 @@
       if (b.kind === "companion" || b.kind === "companionWeapon") {
         if (!companionFams.has(b.item)) companionFams.set(b.item, []);
         companionFams.get(b.item).push(b);
-      } else if (b.kind !== "warframe") {
+      } else if (b.kind !== "warframe" && b.kind !== "frame") {
         if (!weaponFams.has(b.item)) weaponFams.set(b.item, []);
         weaponFams.get(b.item).push(b);
       }
