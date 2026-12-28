@@ -238,6 +238,26 @@
     return dataCache["root:" + name];
   }
 
+  let dropsMerged = null;
+  async function loadDrops() {
+    if (dropsMerged) return dropsMerged;
+    const drops = await loadData("drops.json");
+    // The drops items list is split across two files since 2026-12-28:
+    // the full dataset outgrew the publish size ceiling in one file, so
+    // drops.json carries the meta block and the first part of the list
+    // and drops-2.json carries the rest. Merge once; part one alone
+    // still answers if part two fails to load.
+    try {
+      const part2 = await loadData("drops-2.json");
+      if (part2 && Array.isArray(part2.items) && Array.isArray(drops.items)) {
+        dropsMerged = Object.assign({}, drops, { items: drops.items.concat(part2.items) });
+        return dropsMerged;
+      }
+    } catch { /* fall through to part one alone */ }
+    dropsMerged = drops;
+    return dropsMerged;
+  }
+
   function termsOf(question) {
     return [...new Set(String(question).toLowerCase().split(/[^a-z0-9']+/).filter((w) => w.length >= 3))];
   }
@@ -257,7 +277,7 @@
       // Item acquisition entries. This is the section whose absence made the
       // Ask AI invent prices and relics: drops.json carries every item's
       // fastest path and full source list, and it must reach the service.
-      const drops = await loadData("drops.json");
+      const drops = await loadDrops();
       const qNorm = " " + question.toLowerCase().replace(/[^a-z0-9']+/g, " ").replace(/\s+/g, " ").trim() + " ";
       const hits = [];
       for (const item of drops.items || []) {

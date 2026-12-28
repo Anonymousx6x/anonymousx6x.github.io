@@ -32,10 +32,16 @@
   }
 
   async function load() {
-    const [farming, mechanics, drops, relics, syndicates, enemies, nodes, quests, stats] = await Promise.all([
+    const [farming, mechanics, drops, drops2, relics, syndicates, enemies, nodes, quests, stats] = await Promise.all([
       loadJson("data/farming.json").catch(() => ({ resources: [], categories: [], lootFrames: [] })),
       loadJson("data/mechanics.json").catch(() => ({ playbooks: [] })),
       loadJson("data/drops.json").catch(() => ({ items: {}, stats: { mods: {}, arcanes: {} } })),
+      // The drops items list is split across two files since 2026-12-28:
+      // the full dataset outgrew the publish size ceiling in one file, so
+      // drops.json carries the meta block and the first part of the list
+      // and drops-2.json carries the rest. Merged back into one list
+      // below, before any consumer sees it.
+      loadJson("data/drops-2.json").catch(() => ({ items: [] })),
       loadJson("data/relics.json").catch(() => ({ relics: {} })),
       loadJson("data/syndicates.json").catch(() => ({ syndicates: [] })),
       loadJson("data/enemies.json").catch(() => ({ enemies: [] })),
@@ -47,6 +53,7 @@
       // carries no stats and every consumer already degrades gracefully.
       loadJson("data/stats.json").catch(() => null)
     ]);
+    if (drops && Array.isArray(drops.items) && drops2 && Array.isArray(drops2.items)) drops.items = drops.items.concat(drops2.items);
     if (stats && typeof stats === "object" && drops && typeof drops === "object") drops.stats = stats;
     state.farming = farming;
     state.mechanics = mechanics;
