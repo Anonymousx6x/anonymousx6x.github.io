@@ -27,7 +27,7 @@ const state = {
   companionStepSlug: null,
   homeQ: "",
   learnSlug: null,
-  listQ: { warframes: "", weapons: "", companions: "", activities: "", loadouts: "" },
+  listQ: { warframes: "", weapons: "", companions: "", activities: "", loadouts: "", hubloadouts: "" },
   wpClass: "",
   issueFilters: { q: "", type: "", status: "" },
   searchIndex: null,
@@ -932,8 +932,20 @@ function renderBuildsHub() {
      the Loadouts page indexes. No frame is pulled out on top; each sits
      in its alphabetical place. */
   const sorted = [...frames].sort((a, b) => a.name.localeCompare(b.name));
+  /* The hub carries the same filter box and A-Z jump bar as the
+     Loadouts page, under its own list kind so the two pages keep
+     separate filter text. Matching mirrors the Loadouts page: frame
+     name plus its loadout parts line. */
+  const q = state.listQ.hubloadouts || "";
+  const shown = sorted.filter((f) => {
+    if (!q) return true;
+    const text = f.name + " " + loadoutPartsLine(f);
+    const n = window.WFSearch ? window.WFSearch.norm(text) : text.toLowerCase();
+    const needle = window.WFSearch ? window.WFSearch.norm(q) : q.toLowerCase();
+    return n.includes(needle);
+  });
   let lastLetter = "";
-  const allRows = sorted.map((f) => {
+  const allRows = shown.map((f) => {
     const letter = f.name.charAt(0).toUpperCase();
     const head = letter !== lastLetter ? `<h3 class="frame-letter" id="hub-letter-${escapeHtml(letter)}">${escapeHtml(letter)}</h3>` : "";
     lastLetter = letter;
@@ -949,7 +961,8 @@ function renderBuildsHub() {
     <p class="lead">One home for every build. Loadouts come first, because a loadout is the entire setup, not just a frame, and each kind of build gets its own page underneath.</p>
     <h3 class="section-title">Loadouts, the entire loadout</h3>
     <p style="margin-top:12px"><a class="chip" href="#all-round">Best All-Round loadout</a></p>
-    <div class="frame-list">${allRows}</div>
+    ${listTools("hubloadouts", "Filter loadouts by frame or part")}
+    <div class="frame-list">${allRows || noResults("No loadouts match that filter.")}</div>
     <h3 class="section-title">Builds by kind</h3>
     <div class="cat-grid">
       <a class="card cat-card" href="#warframes">
@@ -2075,7 +2088,7 @@ async function init() {
     }
     const az = event.target.closest("[data-az]");
     if (az) {
-      const prefix = { warframes: "wf-letter-", weapons: "wp-letter-", companions: "cp-letter-", activities: "ac-letter-", farming: "fm-letter-", loadouts: "lo-letter-" }[az.dataset.azList];
+      const prefix = { warframes: "wf-letter-", weapons: "wp-letter-", companions: "cp-letter-", activities: "ac-letter-", farming: "fm-letter-", loadouts: "lo-letter-", hubloadouts: "hub-letter-" }[az.dataset.azList];
       const target = prefix ? document.getElementById(prefix + az.dataset.az) : null;
       if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
       return;
