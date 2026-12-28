@@ -891,18 +891,38 @@ function renderBuildsHub() {
   const root = $("builds-root");
   if (!root) return;
   const frames = state.data.frames || [];
-  const featured = ["Nekros Prime", "Atlas Prime"].map((n) => frames.find((f) => f.name === n)).filter(Boolean);
+  const featuredNames = ["Nekros Prime", "Atlas Prime"];
+  const featured = featuredNames.map((n) => frames.find((f) => f.name === n)).filter(Boolean);
   const featRows = featured.map((f) => `<a class="frame-row" href="#warframe/${slugify(f.name)}">
       ${window.WFImages ? window.WFImages.html(f.name) : ""}
       <span class="frame-name">${escapeHtml(f.name)}</span>
       <span class="frame-tiers muted">${escapeHtml(loadoutPartsLine(f))}</span>
     </a>`).join("");
+  /* Every loadout lives on the hub itself, not just behind the Loadouts
+     page: the featured pair on top, then the rest of the frames in the
+     same sorted, letter-headed rows the Loadouts page indexes. */
+  const rest = [...frames].filter((f) => !featuredNames.includes(f.name))
+    .sort((a, b) => a.name.localeCompare(b.name));
+  const hideStatus = sharedStatus(frames);
+  let lastLetter = "";
+  const allRows = rest.map((f) => {
+    const letter = f.name.charAt(0).toUpperCase();
+    const head = letter !== lastLetter ? `<h3 class="frame-letter" id="hub-letter-${escapeHtml(letter)}">${escapeHtml(letter)}</h3>` : "";
+    lastLetter = letter;
+    return `${head}<a class="frame-row" href="#warframe/${slugify(f.name)}">
+      ${window.WFImages ? window.WFImages.html(f.name) : ""}
+      <span class="frame-name">${escapeHtml(f.name)}</span>
+      <span class="frame-tiers muted">${escapeHtml(loadoutPartsLine(f))}</span>
+      ${hideStatus ? "" : statusPill({ status: f.status })}
+    </a>`;
+  }).join("");
   root.innerHTML = `${buildsSubnav("loadouts")}
     <h2 class="section-title">Builds</h2>
     <p class="lead">One home for every build. Loadouts come first, because a loadout is the entire setup, not just a frame, and each kind of build gets its own page underneath.</p>
     <h3 class="section-title">Loadouts, the entire loadout</h3>
     <div class="frame-list">${featRows}</div>
-    <p style="margin-top:12px"><a class="chip" href="#builds/loadouts">See every loadout</a> <a class="chip" href="#all-round">Best All-Round loadout</a></p>
+    <p style="margin-top:12px"><a class="chip" href="#all-round">Best All-Round loadout</a></p>
+    <div class="frame-list">${allRows}</div>
     <h3 class="section-title">Builds by kind</h3>
     <div class="cat-grid">
       <a class="card cat-card" href="#warframes">
