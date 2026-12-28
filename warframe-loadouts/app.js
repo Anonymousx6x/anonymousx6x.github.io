@@ -898,17 +898,18 @@ function renderBuildsHub() {
   const frames = state.data.frames || [];
   const featuredNames = ["Nekros Prime", "Atlas Prime"];
   const featured = featuredNames.map((n) => frames.find((f) => f.name === n)).filter(Boolean);
+  const hideStatus = sharedStatus(frames);
   const featRows = featured.map((f) => `<a class="frame-row" href="#warframe/${slugify(f.name)}">
       ${window.WFImages ? window.WFImages.html(f.name) : ""}
       <span class="frame-name">${escapeHtml(f.name)}</span>
       <span class="frame-tiers muted">${escapeHtml(loadoutPartsLine(f))}</span>
+      ${hideStatus ? "" : statusPill({ status: f.status })}
     </a>`).join("");
   /* Every loadout lives on the hub itself, not just behind the Loadouts
      page: the featured pair on top, then the rest of the frames in the
      same sorted, letter-headed rows the Loadouts page indexes. */
   const rest = [...frames].filter((f) => !featuredNames.includes(f.name))
     .sort((a, b) => a.name.localeCompare(b.name));
-  const hideStatus = sharedStatus(frames);
   let lastLetter = "";
   const allRows = rest.map((f) => {
     const letter = f.name.charAt(0).toUpperCase();
