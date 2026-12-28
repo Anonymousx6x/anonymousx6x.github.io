@@ -1992,7 +1992,7 @@ function renderWeekly() {
   const weekly = state.data.weekly;
   const cards = (weekly.items || []).map((item) => {
     const act = item.activityId ? findActivity(item.activityId) : null;
-    const body = `<span class="group-tag">This week</span><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.detail)}</p>${weeklyBuildLine(act)}`;
+    const body = `<span class="group-tag">This week</span><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.detail)}</p>${item.linkHref ? `<p><a class="act" href="${escapeHtml(item.linkHref)}">${escapeHtml(item.linkText || "Open")}</a></p>` : ""}${weeklyBuildLine(act)}`;
     const expanded = !!(state.weekExpand && state.weekExpand[item.title]);
     const kit = renderSuggestedKit(act, item, expanded ? { collapsed: true, kitKey: item.title } : { limit: 3, collapsed: true, kitKey: item.title });
     const open = item.activityId
