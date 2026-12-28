@@ -204,22 +204,41 @@
     });
   }
 
-  function stepSlugForFrame(rec, buildsById, index) {
-    const ids = rec.ladder || [];
-    const id = ids[index];
-    const build = buildsById[id];
-    if (index === ids.length - 1) return "god";
-    if (id === rec.best || /budget/i.test((build && build.title) || "")) return "budget";
+  function baseStepSlug(build, index, top, isBest) {
+    if (index === top) return "god";
+    if (isBest || /budget/i.test((build && build.title) || "")) return "budget";
     const n = build && build.forma ? build.forma.total : index;
     return n + "-forma";
   }
 
+  /* Same rule as the app router: the first step with a given slug
+     keeps it, so long-standing links are unchanged, and a later step
+     tied on Forma count appends the tail of its entry id
+     (roster-octavia-forma-2b -> "2-forma-2b") so its search link
+     opens that step rather than the first tied one. */
+  function uniqueStepSlugs(baseSlugs, ids) {
+    const used = new Set();
+    return baseSlugs.map((base, i) => {
+      if (!used.has(base)) { used.add(base); return base; }
+      const tail = String(ids[i] || "").split("-").pop() || "";
+      let candidate = tail && tail !== base ? base + "-" + tail : "";
+      if (!candidate || used.has(candidate)) candidate = base + "-" + (i + 1);
+      let n = i + 1;
+      while (used.has(candidate)) { n += 1; candidate = base + "-" + n; }
+      used.add(candidate);
+      return candidate;
+    });
+  }
+
+  function stepSlugForFrame(rec, buildsById, index) {
+    const ids = rec.ladder || [];
+    const base = ids.map((id, i) => baseStepSlug(buildsById[id], i, ids.length - 1, id === rec.best));
+    return uniqueStepSlugs(base, ids)[index];
+  }
+
   function stepSlugForLadder(ladder, index) {
-    const b = ladder[index];
-    if (index === ladder.length - 1) return "god";
-    if (/budget/i.test((b && b.title) || "")) return "budget";
-    const n = b && b.forma ? b.forma.total : index;
-    return n + "-forma";
+    const base = ladder.map((b, i) => baseStepSlug(b, i, ladder.length - 1, false));
+    return uniqueStepSlugs(base, ladder.map((b) => b && b.id))[index];
   }
 
   function buildIndex(data, events, issues, extra) {
@@ -323,7 +342,7 @@
       (f.ladder || []).forEach((id, i) => {
         const b = byId[id];
         const step = stepSlugForFrame(f, byId, i);
-        const label = step === "god" ? "God" : step === "budget" ? "Budget" : step.replace("-", " ");
+        const label = step === "god" ? "God" : step === "budget" ? "Budget" : step.replace(/-/g, " ");
         add(index, {
           group: "Ladder steps",
           title: f.name + " · " + label,
@@ -353,7 +372,7 @@
       add(index, { group: "Weapons", title: name, subtitle: "Weapon ladder", href: "#weapon/" + slug, aliases: [name] });
       ladder.forEach((b, i) => {
         const step = stepSlugForLadder(ladder, i);
-        const label = step === "god" ? "God" : step === "budget" ? "Budget" : step.replace("-", " ");
+        const label = step === "god" ? "God" : step === "budget" ? "Budget" : step.replace(/-/g, " ");
         add(index, { group: "Ladder steps", title: name + " · " + label, subtitle: "Weapon step", href: "#weapon/" + slug + "/" + step, aliases: [name, label, b.title], step });
       });
     });
@@ -363,7 +382,7 @@
       add(index, { group: "Companions", title: name, subtitle: "Companion ladder", href: "#companion/" + slug, aliases: [name, name.replace(" Vulpaphyla", ""), name.replace(" Prime", "")] });
       ladder.forEach((b, i) => {
         const step = stepSlugForLadder(ladder, i);
-        const label = step === "god" ? "God" : step === "budget" ? "Budget" : step.replace("-", " ");
+        const label = step === "god" ? "God" : step === "budget" ? "Budget" : step.replace(/-/g, " ");
         add(index, { group: "Ladder steps", title: name + " · " + label, subtitle: "Companion step", href: "#companion/" + slug + "/" + step, aliases: [name, label, b.title], step });
       });
     });

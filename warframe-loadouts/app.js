@@ -849,13 +849,43 @@ function stepSlugFromBuild(build, index, top, bestId) {
   return n + "-forma";
 }
 
+/* Two steps on one ladder can share a Forma count (a step rebuilt at
+   its true minimum can tie the step before it), and the plain slug
+   carries only the count, so tied steps used to share one link and
+   the later step could never be opened as the selected card. Slugs
+   are therefore made unique per ladder: the first step with a given
+   slug keeps it, so every long-standing link still opens the step it
+   always opened, and each later tied step appends the tail of its own
+   entry id (roster-octavia-forma-2b -> "2-forma-2b"), falling back to
+   its ladder position when the tail does not separate it. A step can
+   also be addressed by its full entry id. */
+function ladderStepSlugs(ladder, resolve, bestId) {
+  const top = ladder.length - 1;
+  const used = new Set();
+  return ladder.map((entry, i) => {
+    const build = typeof entry === "string" ? (resolve ? resolve(entry) : null) : entry;
+    const base = stepSlugFromBuild(build, i, top, bestId);
+    if (!used.has(base)) { used.add(base); return base; }
+    const tail = String((build && build.id) || "").split("-").pop() || "";
+    let candidate = tail && tail !== base ? base + "-" + tail : "";
+    if (!candidate || used.has(candidate)) candidate = base + "-" + (i + 1);
+    let n = i + 1;
+    while (used.has(candidate)) { n += 1; candidate = base + "-" + n; }
+    used.add(candidate);
+    return candidate;
+  });
+}
+
 function resolveStepIndex(slug, ladder, builds, bestId) {
   if (!slug) return ladder.length - 1;
   const want = String(slug).toLowerCase();
+  const resolve = typeof builds === "function" ? builds : null;
   for (let i = 0; i < ladder.length; i++) {
-    const build = typeof ladder[i] === "string" ? builds(ladder[i]) : ladder[i];
-    if (stepSlugFromBuild(build, i, ladder.length - 1, bestId) === want) return i;
+    const build = typeof ladder[i] === "string" ? (resolve ? resolve(ladder[i]) : null) : ladder[i];
+    if (build && build.id && String(build.id).toLowerCase() === want) return i;
   }
+  const at = ladderStepSlugs(ladder, resolve, bestId).indexOf(want);
+  if (at >= 0) return at;
   if (want === "0-forma" || want === "0") return 0;
   return ladder.length - 1;
 }
@@ -1041,12 +1071,13 @@ function renderLoadoutPage() {
   const slug = slugify(rec.name);
   const sel = resolveStepIndex(state.loadoutStepSlug, ladderIds, buildById, rec.best);
   const selBuild = buildById(ladderIds[sel]);
-  const stepSlug = stepSlugFromBuild(selBuild, sel, topStep, rec.best);
+  const stepSlugs = ladderStepSlugs(ladderIds, buildById, rec.best);
+  const stepSlug = stepSlugs[sel];
   const stepLabel = sel === topStep ? "God build"
     : (ladderIds[sel] === rec.best ? `${selBuild && selBuild.forma ? selBuild.forma.total : sel} Forma · Budget build` : `${selBuild && selBuild.forma ? selBuild.forma.total : sel} Forma build`);
   const chips = ladderIds.map((id, k) => {
     const b = buildById(id);
-    const step = stepSlugFromBuild(b, k, topStep, rec.best);
+    const step = stepSlugs[k];
     const label = k === topStep ? "God" : (id === rec.best ? "Budget" : ((b && b.forma ? b.forma.total : k) + " Forma"));
     return `<a class="chip" href="#builds/loadouts/${slug}/${step}" data-ladder-step="${k}" aria-pressed="${k === sel ? "true" : "false"}">${label}</a>`;
   }).join("");
@@ -1381,6 +1412,7 @@ function renderFramePage() {
   const topStep = ladderIds.length - 1;
   const slug = slugify(rec.name);
   let sel = resolveStepIndex(state.frameStepSlug, ladderIds, buildById, rec.best);
+  const stepSlugs = ladderStepSlugs(ladderIds, buildById, rec.best);
   state.frameStep[slug] = sel;
   const selId = ladderIds[sel];
   const selBuild = buildById(selId);
@@ -1388,11 +1420,11 @@ function renderFramePage() {
     : (selId === rec.best ? `${selBuild && selBuild.forma ? selBuild.forma.total : sel} Forma · Budget build` : `${selBuild && selBuild.forma ? selBuild.forma.total : sel} Forma build`);
   const chips = ladderIds.map((id, k) => {
     const b = buildById(id);
-    const step = stepSlugFromBuild(b, k, topStep, rec.best);
+    const step = stepSlugs[k];
     const label = k === topStep ? "God" : (id === rec.best ? "Budget" : ((b && b.forma ? b.forma.total : k) + " Forma"));
     return `<a class="chip" href="${ladderHref("warframe", slug, step)}" data-ladder-step="${k}" aria-pressed="${k === sel ? "true" : "false"}">${label}</a>`;
   }).join("");
-  trackRecent({ id: "warframe:" + slug, title: rec.name, href: ladderHref("warframe", slug, stepSlugFromBuild(selBuild, sel, topStep, rec.best)), kind: "warframe" });
+  trackRecent({ id: "warframe:" + slug, title: rec.name, href: ladderHref("warframe", slug, stepSlugs[sel]), kind: "warframe" });
   const shownIds = new Set(ladderIds);
   const all = state.data.quickBuilds || [];
   const wfExtras = all.filter((b) => !shownIds.has(b.id) && b.kind === "warframe" && b.item === rec.name);
@@ -1572,17 +1604,18 @@ function renderWeaponPage() {
   const topStep = ladder.length - 1;
   const slug = slugify(rec.name);
   let sel = resolveStepIndex(state.weaponStepSlug, ladder, null, null);
+  const stepSlugs = ladderStepSlugs(ladder, null, null);
   state.weaponStep[slug] = sel;
   const selBuild = ladder[sel];
   const isBudget = (b) => /Budget/.test(b.title || "");
   const stepLabel = sel === topStep ? "God build"
     : (isBudget(selBuild) ? `${selBuild.forma.total} Forma · Budget build` : `${selBuild.forma.total} Forma build`);
   const chips = ladder.map((b, k) => {
-    const step = stepSlugFromBuild(b, k, topStep, null);
+    const step = stepSlugs[k];
     const label = k === topStep ? "God" : (isBudget(b) ? "Budget" : (b.forma.total + " Forma"));
     return `<a class="chip" href="${ladderHref("weapon", slug, step)}" data-weapon-step="${k}" aria-pressed="${k === sel ? "true" : "false"}">${label}</a>`;
   }).join("");
-  trackRecent({ id: "weapon:" + slug, title: rec.name, href: ladderHref("weapon", slug, stepSlugFromBuild(selBuild, sel, topStep, null)), kind: "weapon" });
+  trackRecent({ id: "weapon:" + slug, title: rec.name, href: ladderHref("weapon", slug, stepSlugs[sel]), kind: "weapon" });
   root.innerHTML = `<p><a class="back" href="#weapons">Back to Weapons</a></p>
     <div class="frame-head">
       ${window.WFImages ? window.WFImages.html(rec.name, "wf-thumb wf-thumb-lg") : ""}
@@ -1689,12 +1722,13 @@ function renderCompanionPage() {
   const ladder = rec.ladder;
   const topStep = ladder.length - 1;
   let sel = resolveStepIndex(state.companionStepSlug, ladder, null, null);
+  const stepSlugs = ladderStepSlugs(ladder, null, null);
   const selBuild = ladder[sel];
   const isBudget = (b) => /Budget/.test(b.title || "");
   const stepLabel = sel === topStep ? "God build"
     : (isBudget(selBuild) ? `${selBuild.forma.total} Forma · Budget build` : `${selBuild.forma.total} Forma build`);
   const chips = ladder.map((b, k) => {
-    const step = stepSlugFromBuild(b, k, topStep, null);
+    const step = stepSlugs[k];
     const label = k === topStep ? "God" : (isBudget(b) ? "Budget" : (b.forma.total + " Forma"));
     return `<a class="chip" href="${ladderHref("companion", slug, step)}" aria-pressed="${k === sel ? "true" : "false"}">${label}</a>`;
   }).join("");
