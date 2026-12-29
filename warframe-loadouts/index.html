@@ -5,7 +5,7 @@
   <script>/* Data version: every static data file is fetched with ?v=<version> and force-cache,
        so repeat visits read data from the browser cache and only re-fetch when a
        publish bumps this version. Live world-state data is never versioned. */
-  window.__dv = "20261229r48";
+  window.__dv = "20261229r49";
   window.__dataUrl = function (u) { return u + (u.indexOf("?") >= 0 ? "&" : "?") + "v=" + window.__dv; };</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -23,7 +23,7 @@
   <meta name="twitter:title" content="Warframe Loadouts">
   <meta name="twitter:description" content="Riven-free builds, 0 Forma to God. Every frame, weapon, companion and vehicle, with farming guides and live timers.">
   <meta name="twitter:image" content="https://anonymousx6x.github.io/warframe-loadouts/favicon.svg">
-  <link rel="stylesheet" href="styles.css?v=20261229r48">
+  <link rel="stylesheet" href="styles.css?v=20261229r49">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -87,79 +87,29 @@
           <h1 class="hero-title">Find a build</h1>
           <p class="lead hero-lead">Riven-free loadouts from 0 Forma up to God, plus the activities that need them.</p>
         </div>
-        <div id="home-live"></div>
         <div class="cat-grid">
           <a class="card cat-card" href="#builds">
-            <span class="group-tag">Library</span>
-            <h3>Builds</h3>
-            <p>Every build in one place: full loadouts first, then Warframe, weapon, companion, and vehicle builds, each with a Forma ladder from 0 Forma up to God.</p>
-          </a>
-          <a class="card cat-card" href="#activities">
-            <span class="group-tag">Modes</span>
-            <h3>Activities</h3>
-            <p>One card per activity. Open a card for its filled loadout and the Quick Builds that fit.</p>
-          </a>
-          <a class="card cat-card" href="#events">
-            <span class="group-tag">Recurring</span>
-            <h3>Events</h3>
-            <p>What each returning event is, how it works, what is worth farming, and the loadout that fits.</p>
-          </a>
-          <a class="card cat-card" href="#weekly">
-            <span class="group-tag">Reset</span>
-            <h3>This Week</h3>
-            <p>Live timers, weekly notes, and the top fitting builds for each reset.</p>
-          </a>
-          <a class="card cat-card" href="#live">
-            <span class="group-tag">Timers</span>
-            <h3>Live Timers</h3>
-            <p>Cetus, Earth, Vallis, Deimos, Duviri, resets, Baro, fissures, Sortie, and Archon Hunt.</p>
-          </a>
-          <a class="card cat-card" href="#farming">
-            <span class="group-tag">Farm</span>
-            <h3>Farming</h3>
-            <p>Fastest nodes for Orokin Cells, Argon, Endo, Kuva, relics, and Update 45 Tau materials.</p>
-          </a>
-          <a class="card cat-card" href="#relics">
-            <span class="group-tag">Farm</span>
-            <h3>Relics</h3>
-            <p>Every Void Relic, what is inside it at each refinement, and where the relic itself drops.</p>
-          </a>
-          <a class="card cat-card" href="#mechanics">
-            <span class="group-tag">Playbook</span>
-            <h3>Mechanics</h3>
-            <p>Armor, Toxin, shield gating, Overguard, and the synergies that still work.</p>
-          </a>
-          <a class="card cat-card" href="#learn">
-            <span class="group-tag">Learn</span>
-            <h3>Understanding the Game</h3>
-            <p>How a build works, damage, status effects, armor, modding and Forma, and the math underneath, in the order it makes sense to learn it.</p>
-          </a>
-          <a class="card cat-card" href="#codex">
-            <span class="group-tag">Reference</span>
-            <h3>Codex</h3>
-            <p>Every enemy and its drops, every mission node, and every quest the app carries data for.</p>
-          </a>
-          <a class="card cat-card" href="#find-by-mod">
-            <span class="group-tag">Tools</span>
-            <h3>Find by Mod</h3>
-            <p>Filter every build by mod, arcane, Helminth ability, mode, and Forma count.</p>
+            <span class="group-tag">Builds</span>
+            <h3>Find a build</h3>
+            <p>Full loadouts and ladders for every frame, weapon, companion, and vehicle, from 0 Forma up to God.</p>
           </a>
           <a class="card cat-card" href="#editor">
             <span class="group-tag">Tools</span>
-            <h3>Build Your Own</h3>
-            <p>The in-game style arsenal. Open any build here and retune it slot by slot.</p>
+            <h3>Build your own</h3>
+            <p>Open the arsenal editor and retune any build slot by slot, or start from a frame you pick.</p>
           </a>
-          <a class="card cat-card" href="#issues">
-            <span class="group-tag">Reference</span>
-            <h3>Known Issues</h3>
-            <p>In-game bugs, unintended interactions, and exploits, tracked as they change.</p>
+          <a class="card cat-card" href="#farming">
+            <span class="group-tag">Farm</span>
+            <h3>Farm an item</h3>
+            <p>The fastest place to get every resource, part, and relic, and whether Steel Path changes the drop.</p>
           </a>
-          <a class="card cat-card" href="#saved">
-            <span class="group-tag">Your list</span>
-            <h3>Saved</h3>
-            <p>The builds and items you saved on this device, kept in one place.</p>
+          <a class="card cat-card" href="#live">
+            <span class="group-tag">Live</span>
+            <h3>Check what is live</h3>
+            <p>Cycles, resets, Baro, fissures, Sortie, and Archon Hunt, ticking now.</p>
           </a>
         </div>
+        <div id="home-live"></div>
         <div class="cat-row">
           <a class="cat-quiet" href="#all-round">Best All-Round: the Uriel loadout</a>
         </div>
@@ -328,7 +278,7 @@
   <script src="events.js?v=20261229r38" defer></script>
   <script src="search.js?v=20261229r42" defer></script>
   <script src="images.js?v=20261229r37" defer></script>
-  <script src="live.js?v=20261229r37" defer></script>
+  <script src="live.js?v=20261229r49" defer></script>
   <script src="wave2.js?v=20261229r45" defer></script>
   <script src="ask.js?v=20261229r39" defer></script>
   <script src="modscreen.js?v=20261229r46" defer></script>

@@ -770,7 +770,7 @@
     ).join("")}</div>`;
   }
 
-  function render(weekly) {
+  function render(weekly, forHome) {
     const now = Date.now();
     if (!live) return fallback(weekly);
     const sortie = live.sortie ? card(
@@ -849,6 +849,39 @@
       liveEvents[0].expiry || null
     ) : "";
 
+    const cardEntries = [
+      { h: sortie, e: live.sortie && live.sortie.expiry },
+      { h: archon, e: live.archonHunt && live.archonHunt.expiry },
+      { h: baro, e: live.baro && (live.baro.here ? live.baro.expiry : live.baro.activation) },
+      { h: vault, e: live.primeResurgence && live.primeResurgence.expiry },
+      { h: circuit, e: live.circuit && live.circuit.expiry },
+      { h: arch, e: (live.archimedea || []).map((a) => a.expiry).filter(Boolean).sort()[0] },
+      { h: desc, e: live.descendia && live.descendia.expiry },
+      { h: fissures, e: fissExp },
+      { h: storms, e: stormExp },
+      { h: nightwave, e: live.nightwave && live.nightwave.expiry },
+      { h: invasions, e: null },
+      { h: eventsCard, e: liveEvents.length ? liveEvents[0].expiry : null }
+    ].filter((x) => x.h);
+    let gridHtml;
+    if (forHome) {
+      /* Home live block (improvement candidate #4): the cards that end
+         soonest come first, and the rest fold behind one expander, so
+         the top of Home stays short. Cards with no upcoming end keep
+         their usual order at the back. */
+      const keyed = cardEntries.map((x, i) => {
+        const t = Date.parse(x.e || "");
+        return { h: x.h, i, t: Number.isFinite(t) && t > now ? t : Infinity };
+      });
+      keyed.sort((a, b) => (a.t - b.t) || (a.i - b.i));
+      const shown = keyed.slice(0, 4);
+      const rest = keyed.slice(4);
+      gridHtml = `<div class="live-grid">${shown.map((x) => x.h).join("")}</div>`
+        + (rest.length ? `<details class="live-more"><summary>More live now (${rest.length} more)</summary><div class="live-grid">${rest.map((x) => x.h).join("")}</div></details>` : "");
+    } else {
+      gridHtml = `<div class="live-grid">${cardEntries.map((x) => x.h).join("")}</div>`;
+    }
+
     return `<section class="live-panel">
       <div class="live-head">
         <h2>Now in game</h2>
@@ -858,7 +891,7 @@
       ${fallbackNote()}
       <p><a class="act primary" href="#live">Open Live Timers</a></p>
       ${summaryCycles(now)}
-      <div class="live-grid">${sortie}${archon}${baro}${vault}${circuit}${arch}${desc}${fissures}${storms}${nightwave}${invasions}${eventsCard}</div>
+      ${gridHtml}
     </section>`;
   }
 
@@ -989,7 +1022,7 @@
          label) instead of sitting at 0s until the next feed refresh. */
       (mountedIds || []).forEach((id) => {
         const el = document.getElementById(id);
-        if (el) el.innerHTML = render(mountedWeekly);
+        if (el) el.innerHTML = render(mountedWeekly, id === "home-live");
       });
       if (livePageShown) renderLivePage();
     }
@@ -1025,7 +1058,7 @@
     mountedWeekly = weekly;
     (ids || []).forEach((id) => {
       const el = document.getElementById(id);
-      if (el) el.innerHTML = render(weekly);
+      if (el) el.innerHTML = render(weekly, id === "home-live");
     });
     startTimer();
   }

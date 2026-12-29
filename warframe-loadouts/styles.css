@@ -1845,3 +1845,8 @@ body.sheet-open { overflow: hidden; }
   html { scroll-padding-top: 66px; }
   .farm-card { scroll-margin-top: 70px; }
 }
+
+/* ---------- Home live block fold (improvement candidate #4) ---------- */
+.live-more { margin-top: 12px; border: 1px solid var(--line); border-radius: var(--radius); padding: 4px 12px 12px; }
+.live-more summary { cursor: pointer; font-weight: 650; min-height: 44px; display: flex; align-items: center; }
+.live-more .live-grid { margin-top: 8px; }
