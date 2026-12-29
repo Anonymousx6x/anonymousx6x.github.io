@@ -2626,6 +2626,20 @@ function render() {
     window.WFWave2.enhanceBuildDom(document.getElementById("main"));
   }
   if (window.WFImages) window.WFImages.bind(document);
+  /* Candidate #25 (owner-approved): on a ladder page the document
+     title names the exact step on screen, not just the item, so
+     screen readers announce the right page and every step is its
+     own entry in the browser history list. The step title is read
+     back from the rendered page, so it always matches what is
+     shown, tied-step differences included. */
+  if (state.view === "frame" || state.view === "weapon" || state.view === "companion" || state.view === "loadout") {
+    const stepEl = document.querySelector(".ladder-step-title");
+    const stepText = stepEl ? stepEl.textContent.trim() : "";
+    if (stepText) {
+      const base = routeTitle().replace(/ · Warframe Loadouts$/, "");
+      document.title = base + " · " + stepText + " · Warframe Loadouts";
+    }
+  }
 }
 
 async function init() {

@@ -597,10 +597,16 @@
     return { V: "Madurai", D: "Vazarin", "-": "Naramon", "=": "Zenurik", R: "Unairu", Y: "Penjaga", U: "Umbra", "*": "Universal" }[p] || (p || "none");
   }
 
+  let drawerOpener = null;
   function openDrawer(html) {
     const overlay = $("farm-drawer");
     const body = overlay && overlay.querySelector(".drawer-body");
     if (!overlay || !body) return;
+    /* Candidate #25 (owner-approved): remember what had focus when
+       the drawer opened, so closing returns the reader to the exact
+       spot they came from instead of dropping focus at the top of
+       the page. */
+    drawerOpener = document.activeElement;
     body.innerHTML = html;
     overlay.hidden = false;
     overlay.setAttribute("aria-hidden", "false");
@@ -616,6 +622,8 @@
     overlay.hidden = true;
     overlay.setAttribute("aria-hidden", "true");
     document.body.classList.remove("drawer-open");
+    if (drawerOpener && document.contains(drawerOpener) && drawerOpener.focus) drawerOpener.focus();
+    drawerOpener = null;
   }
 
   const HELMINTH_DONORS = {
