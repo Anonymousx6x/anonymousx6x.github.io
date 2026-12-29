@@ -642,6 +642,9 @@ h1 {
 .ft-lab { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
 .ft-sub { font-size: 0.7rem; color: var(--text); }
 .bcard .pill { align-self: flex-start; }
+.reward-tick { display: inline-flex; gap: 8px; align-items: flex-start; cursor: pointer; }
+.reward-tick input { margin-top: 3px; flex: 0 0 auto; width: 17px; height: 17px; accent-color: var(--violet); }
+.reward-tick .tick-done { color: var(--muted); text-decoration: line-through; }
 .bcard .card-err { margin: 0; text-align: right; }
 .err-link { background: none; border: 0; padding: 0; font: inherit; font-size: 0.78rem; color: var(--muted); cursor: pointer; text-decoration: underline; }
 .bcard .act { margin-top: auto; }
@@ -1192,6 +1195,14 @@ h1.section-title { text-shadow: none; }
 .alt-note { color: var(--pending); margin: 10px 0 0; }
 .alt-acts { margin-top: 12px; }
 .alt-restore { margin-top: 14px; border: 1px solid var(--pending); border-radius: var(--radius); padding: 10px 12px; color: var(--text); background: rgba(232, 194, 104, 0.08); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+/* Extra candidate C86: named setups in Build Your Own, saved in the
+   reader's own browser only. */
+.named-setups { margin-top: 12px; border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; }
+.named-setups .setup-save { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.named-setups .setup-save .search { flex: 1 1 200px; }
+.setup-list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.setup-list li { display: flex; gap: 6px; align-items: center; }
+.shard-why { margin: 6px 0 0; }
 .pick.on { border-color: var(--magenta); background: linear-gradient(180deg, rgba(168, 85, 247, 0.22), rgba(168, 85, 247, 0.06)), #0d1430; box-shadow: var(--sel-glow); }
 
 .list-tools { display: grid; gap: 10px; margin: 8px 0 12px; }

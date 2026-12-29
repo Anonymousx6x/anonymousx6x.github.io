@@ -672,7 +672,21 @@
         "Page links carry the page, the ladder step, and your filters, so bookmarks and shared links land where you left them.")}
       ${step("7. Something looks wrong",
         "Use the feedback form at the bottom of the page and say which page and item look wrong.",
-        "Known Issues tracks bugs and odd behaviour in the game itself, separate from mistakes on this site.")}`;
+        "Known Issues tracks bugs and odd behaviour in the game itself, separate from mistakes on this site.")}
+      <h4>What changed</h4>
+      <p>Recent updates to this site, newest first.</p>
+      <ul>
+        <li>The Codex now lists syndicates too, with their rank names and what they sell.</li>
+        <li>Event reward lists have tick boxes, so you can mark what you have farmed. The ticks stay in your browser.</li>
+        <li>Drop chances now also say about how many runs they take on average.</li>
+        <li>Relic pages show the chance for one run and for a full squad of four.</li>
+        <li>Build Your Own can keep several named setups, saved in your browser only.</li>
+        <li>Archon Shard lines add same-stat shards together, and say what the whole set adds up to.</li>
+        <li>The top menu groups its pages under Builds, Play, Live, Learn, and Issues. Hover or tap a group to open its pages.</li>
+        <li>Times on timers and answers now show in your own local time, with the date.</li>
+        <li>The footer shows how many builds and items the site carries, and the game version it is updated for.</li>
+        <li>Heavy pages now load their data only when you open them, so the site starts faster.</li>
+      </ul>`;
   }
 
   function hasIssues() {

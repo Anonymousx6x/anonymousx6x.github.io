@@ -203,6 +203,26 @@
     return items && items.length ? `<ul class="${cls || "event-list-items"}">${items.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : "";
   }
 
+  /* Candidate #90 (owner-approved, narrow form): tick boxes on an
+     event's reward list, saved in the reader's own browser only —
+     nothing leaves the device, no account, no export. The reward
+     lines are prose, so each line gets one box; the saved state is
+     keyed by the event and the line itself. */
+  const REWARD_TICKS_KEY = "wf-event-reward-ticks";
+  function rewardTicks() {
+    try { return JSON.parse(window.localStorage.getItem(REWARD_TICKS_KEY) || "{}") || {}; } catch (e) { return {}; }
+  }
+  function rewardList(ev) {
+    const items = ev.rewards || [];
+    if (!items.length) return "";
+    const saved = rewardTicks();
+    return `<ul class="event-list-items reward-list">${items.map((t) => {
+      const key = ev.id + "::" + t;
+      const on = !!saved[key];
+      return `<li><label class="reward-tick"><input type="checkbox" data-reward-tick="${esc(key)}"${on ? " checked" : ""}> <span${on ? ` class="tick-done"` : ""}>${esc(t)}</span></label></li>`;
+    }).join("")}</ul>`;
+  }
+
   function renderCard(ev, h, open) {
     const bodyId = "event-body-" + ev.id;
     const monthsText = (ev.months || []).length ? ev.months.join(", ") : "No set month";
@@ -211,7 +231,7 @@
     const sections =
       h.renderSection("When it runs", `<p>${esc(ev.whenText)}</p>`, { expanded: true, key: "when" }) +
       h.renderSection("What it is and how it works", how, { expanded: true, key: "how" }) +
-      h.renderSection("Rewards worth farming", list(ev.rewards), { expanded: true, key: "rewards" }) +
+      h.renderSection("Rewards worth farming", rewardList(ev), { expanded: true, key: "rewards" }) +
       tips +
       h.renderSection("Loadout", loadoutHtml(ev, h), { expanded: true, key: "loadout" });
     return `<article class="event-card" data-event="${esc(ev.id)}" data-event-kind="${esc(ev.kind)}" data-loadout-kind="${esc(ev.loadout && ev.loadout.kind)}">
@@ -281,6 +301,19 @@
     const act = { id: ev.id, name: ev.name, group: "Events", summary: ev.summary || "" };
     const found = { title: lead + " · " + ev.name, build: b, flags: (ev.loadout && ev.loadout.fitModes) || [], summary: b.role || "", activity: act };
     ui.openModal("app-modal", ui.renderActivityGuide(act, found), "guide-title");
+  });
+
+  document.addEventListener("change", (event) => {
+    const box = event.target.closest ? event.target.closest("[data-reward-tick]") : null;
+    if (!box) return;
+    try {
+      const saved = rewardTicks();
+      if (box.checked) saved[box.getAttribute("data-reward-tick")] = 1;
+      else delete saved[box.getAttribute("data-reward-tick")];
+      window.localStorage.setItem(REWARD_TICKS_KEY, JSON.stringify(saved));
+      const span = box.closest("label") ? box.closest("label").querySelector("span") : null;
+      if (span) span.classList.toggle("tick-done", box.checked);
+    } catch (e) { /* storage unavailable: the box still ticks for this view */ }
   });
 
   root.WFEvents = { setData, render, matches, pickKits, MAX_KITS, EMPTY_TEXT, LOADOUT_LABELS };

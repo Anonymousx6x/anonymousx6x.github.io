@@ -1524,6 +1524,37 @@
     }
   }
 
+  /* Extra candidate C86 (owner-approved): Build Your Own keeps
+     several named setups in the reader's own browser. A setup is the
+     whole current loadout (every slot kind's config) under a name the
+     reader types, stored in localStorage on this device only.
+     Named setups ONLY — there is no export or import: the owner
+     killed export on privacy grounds and that kill stands. */
+  const SETUPS_KEY = "wf-named-setups";
+  function namedSetups() {
+    try { return JSON.parse(localStorage.getItem(SETUPS_KEY) || "[]") || []; } catch (e) { return []; }
+  }
+  function storeSetups(list) {
+    try { localStorage.setItem(SETUPS_KEY, JSON.stringify(list)); } catch (e) { /* private mode */ }
+  }
+  function snapshotLoadout() {
+    stashCurrent();
+    const loadout = {};
+    for (const kind of SLOT_KINDS) {
+      const s = S.loadout[kind];
+      if (s && s.cfg) loadout[kind] = { cfg: JSON.parse(JSON.stringify(s.cfg)), build: s.build && s.build.id };
+    }
+    return loadout;
+  }
+  function namedSetupsHtml() {
+    const list = namedSetups();
+    const rows = list.map((s, i) => `<li><button type="button" class="pick" data-act="setup-load" data-setup="${i}">${esc(s.name)}</button> <button type="button" class="act sm danger" data-act="setup-del" data-setup="${i}">Delete</button></li>`).join("");
+    return `<div class="named-setups"><span class="kicker">Your named setups (saved in this browser only)</span>
+      <div class="setup-save"><input id="ms-setup-name" class="search" type="text" placeholder="Name this setup" aria-label="Name this setup" maxlength="60"> <button type="button" class="act" data-act="setup-save">Save setup</button></div>
+      ${list.length ? `<ul class="setup-list">${rows}</ul>` : `<p class="muted small">No named setups yet. Build something, name it, and save it here — it stays on this device.</p>`}
+    </div>`;
+  }
+
   function altPanel() {
     // The alternatives panel that used to sit under the board is gone:
     // not-owned swaps live in the tap-a-mod sheet now. What remains is
@@ -1565,6 +1596,7 @@
           <label class="toggle"><input type="checkbox" id="ms-reactor" ${S.cfg.reactor ? "checked" : ""}> ${sup} (doubles capacity)</label>
           <button type="button" class="act" data-act="start-empty">Start with an empty loadout</button>
         </div>
+        ${namedSetupsHtml()}
         ${lb}
         <div class="ars-main">
           <div class="ars-left">
@@ -1615,7 +1647,14 @@
        stat, so the chip prints its stat instead of a bare color. */
     const lines = UI && UI.shardSetLines ? UI.shardSetLines(filled) : filled.map((s) => UI ? UI.formatShard(s) : ((s.tau ? "Tauforged " : "") + s.color));
     const gems = lines.map((l) => `<li class="shard-chip shard-${esc((l.color || "").toLowerCase())}">${esc(l.text)}</li>`).join("");
-    return `<p class="muted" style="margin:4px 0">Archon Shards</p><ul class="shard-chips">${gems}</ul>`;
+    /* Extra candidate C83 (owner-approved, short form): one plain
+       line saying why these shards — what the set adds up to, from
+       the same totals the chips print — with the longer read behind
+       a learn more link. One line only; the card does not grow a
+       text block. */
+    const totals = UI && UI.shardTotals ? UI.shardTotals(filled) : [];
+    const why = totals.length ? `<p class="muted small shard-why">Why these shards: together they add ${totals.map((t) => esc(t.text)).join("; ")}. <a href="#learn/deep">Learn more</a></p>` : "";
+    return `<p class="muted" style="margin:4px 0">Archon Shards</p><ul class="shard-chips">${gems}</ul>${why}`;
   }
   /* Card labels for the kinds KIND_LABEL does not carry: the vehicle
      kinds and the "frame" kind the Atlas entries use. KIND_LABEL itself
@@ -1854,6 +1893,39 @@
       const a = act.dataset.act; const e = entry(S.selected);
       if (a === "sheet-x") { S.sheet = null; renderModScreen(); return; }
       if (a === "sheet-close") { if (t === act) { S.sheet = null; renderModScreen(); } return; }
+      if (a === "setup-save") {
+        const inp = $("ms-setup-name");
+        const name = inp ? inp.value.trim() : "";
+        if (!name) { if (inp) inp.focus(); return; }
+        const list = namedSetups();
+        const existing = list.findIndex((s) => s.name.toLowerCase() === name.toLowerCase());
+        const entry2 = { name, loadout: snapshotLoadout(), savedAt: Date.now() };
+        if (existing >= 0) list[existing] = entry2; else list.push(entry2);
+        storeSetups(list);
+        renderModScreen();
+        return;
+      }
+      if (a === "setup-load") {
+        const s = namedSetups()[Number(act.dataset.setup)];
+        if (s && s.loadout) {
+          S.loadout = EMPTY_LOADOUT();
+          for (const kind of SLOT_KINDS) {
+            const piece = s.loadout[kind];
+            if (piece && piece.cfg) applySavedCfg(piece.cfg, piece.build);
+          }
+          S.sheet = null;
+          save();
+        }
+        renderModScreen();
+        return;
+      }
+      if (a === "setup-del") {
+        const list = namedSetups();
+        list.splice(Number(act.dataset.setup), 1);
+        storeSetups(list);
+        renderModScreen();
+        return;
+      }
       if (a === "apply" || a === "reset" || a === "clear") snapshotUndo(a);
       if (a === "undo") doUndo();
       if (a === "apply") applyPlan();

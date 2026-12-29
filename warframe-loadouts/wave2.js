@@ -365,7 +365,7 @@
       const aff = (r.affectors || []).map((a) => `${esc(a.element)} ${a.modifier > 0 ? "+" : ""}${Math.round(a.modifier * 100)}%`).join(", ");
       return `<li>${esc(r.type)} ${esc(r.amount)}${aff ? ` — ${aff}` : ""}</li>`;
     }).join("");
-    const drops = (rec.drops || []).map((d) => `<li>${esc(d.name)} — ${esc(d.rarity || "")} ${d.chance != null ? esc(d.chance) + "%" : ""} ${farmButton(d.name, "item")}</li>`).join("");
+    const drops = (rec.drops || []).map((d) => `<li>${esc(d.name)} — ${esc(d.rarity || "")} ${d.chance != null ? esc(d.chance) + "%" : ""}${d.chance != null && Number(d.chance) > 0 ? ` · ${runsLine(d.chance)}` : ""} ${farmButton(d.name, "item")}</li>`).join("");
     openDrawer(`<h3 id="drawer-title">${esc(rec.name)}</h3>
       ${variant ? `<p class="muted small">Variant: ${esc(variant)}</p>` : ""}
       ${img(rec.name, "wf-thumb wf-thumb-lg")}
@@ -411,10 +411,11 @@
       enemies: ((state.enemies || {}).enemies || []).length,
       nodes: ((state.nodes || {}).nodes || []).length,
       quests: ((state.quests || {}).quests || []).length,
-      artifacts: ((state.artifacts || {}).items || []).length
+      artifacts: ((state.artifacts || {}).items || []).length,
+      syndicates: ((state.syndicates || {}).syndicates || []).length
     };
-    const codexTotal = codexCounts.enemies + codexCounts.nodes + codexCounts.quests + codexCounts.artifacts;
-    const tabs = [["enemies", "Enemies"], ["nodes", "Nodes"], ["quests", "Quests"], ["artifacts", "Artifacts"]]
+    const codexTotal = codexCounts.enemies + codexCounts.nodes + codexCounts.quests + codexCounts.artifacts + codexCounts.syndicates;
+    const tabs = [["enemies", "Enemies"], ["nodes", "Nodes"], ["quests", "Quests"], ["artifacts", "Artifacts"], ["syndicates", "Syndicates"]]
       .map(([id, label]) => `<button type="button" class="chip" data-codex-section="${id}" aria-pressed="${section === id ? "true" : "false"}">${label} (${codexCounts[id].toLocaleString("en-US")})</button>`).join("");
     let body = "";
     if (section === "enemies") {
@@ -475,15 +476,36 @@
           <p><a class="act" href="#artifact/${esc(a.slug)}">Open the artifact page</a></p>
         </article>`;
       }).join("") || "<p class='muted'>No artifacts match that filter.</p>"}</div>`;
+    } else if (section === "syndicates") {
+      /* Candidate #66 (owner-approved): syndicates join the Codex
+         with the rank names from their own records — the ladder each
+         record carries, in rank order — and each card opens the
+         syndicate's full offering table (prices and unlock ranks) in
+         the drawer. The records carry no standing-cost-per-rank or
+         daily-cap fields, so no cost or cap numbers are printed;
+         inventing them would be worse than the gap. Fornax Alliance
+         prints exactly the five ranks its record carries (Curiosity,
+         Feature, Headliner, Celebrity, Blockbuster — DE's Update 45
+         notes give the same five); a sixth "Exalted" rank appears in
+         no record on file, so it is not printed. */
+      const list = ((state.syndicates || {}).syndicates || []).filter((o) => !needle || o.name.toLowerCase().includes(needle))
+        .sort((a, b) => a.name.localeCompare(b.name));
+      body = `<div class="week-grid">${list.map((o) => {
+        const ranks = o.ladder ? Object.entries(o.ladder).sort((x, y) => x[1] - y[1]).map(([title, rank]) => `${rank} · ${esc(title)}`).join(" &nbsp; ") : "";
+        return `<article class="week-card"><span class="group-tag">Syndicate</span><h3>${esc(o.name)}</h3>
+          ${ranks ? `<p>Ranks: ${ranks}</p>` : ""}
+          <p class="muted">${(o.offerings || []).length} offerings</p>
+          <p><button type="button" class="act" data-syn-org="${esc(o.name)}">See offerings and prices</button></p></article>`;
+      }).join("") || "<p class='muted'>No syndicates match that filter.</p>"}</div>`;
     } else {
       const list = ((state.quests || {}).quests || []).filter((x) => !needle || x.name.toLowerCase().includes(needle) || (x.description || "").toLowerCase().includes(needle))
         .sort((a, b) => a.name.localeCompare(b.name));
       body = `<div class="week-grid">${list.map((x) => `<article class="week-card" id="quest-${esc(slugify(x.name))}"><span class="group-tag">${esc(x.type || "Quest")}</span><h3>${esc(x.name)}</h3><p>${esc(x.description || "")}</p></article>`).join("") || "<p class='muted'>No quests match that filter.</p>"}</div>`;
     }
     rootEl.innerHTML = `<h1 class="section-title">Codex</h1>
-      <p class="lead">Every enemy, mission node, quest, and Tektolyst Artifact the app carries data for: enemy drop lists, node factions and levels, quest briefings, and the artifacts' schools, costs, strikes, and ways. ${codexTotal.toLocaleString("en-US")} entries in all.</p>
+      <p class="lead">Every enemy, mission node, quest, Tektolyst Artifact, and syndicate the app carries data for: enemy drop lists, node factions and levels, quest briefings, the artifacts' schools, costs, strikes, and ways, and each syndicate's ranks and offerings. ${codexTotal.toLocaleString("en-US")} entries in all.</p>
       <div class="list-tools">
-        <input class="search" id="codex-search" data-codex-q type="search" placeholder="Search enemies, nodes, quests, artifacts" aria-label="Search enemies, nodes, quests, artifacts" value="${esc(q)}" autocomplete="off">
+        <input class="search" id="codex-search" data-codex-q type="search" placeholder="Search enemies, nodes, quests, artifacts, syndicates" aria-label="Search enemies, nodes, quests, artifacts, syndicates" value="${esc(q)}" autocomplete="off">
         <div class="chips">${tabs}</div>
       </div>
       ${body}`;
@@ -904,9 +926,19 @@
      or more sources (the largest carries 173). Show the lead source
      and fold the full list behind one "All sources" expand instead of
      printing every line. Short lists (three or fewer) print whole. */
+  /* Candidate #94 (owner-approved): turn a stored drop chance into
+     plain runs — one short line, computed from the chance on the
+     entry itself, never estimated from anywhere else. */
+  function runsLine(chance) {
+    const c = Number(chance);
+    if (!Number.isFinite(c) || c <= 0) return "";
+    const runs = Math.max(1, Math.round(100 / c));
+    return `about ${runs.toLocaleString("en-US")} run${runs === 1 ? "" : "s"} on average`;
+  }
+
   function sourcesHtml(sources) {
     if (!sources || !sources.length) return "";
-    const li = (s) => `<li><b>${esc(s.place)}</b> — ${esc(s.detail || s.kind || "")}${s.rotation ? " · rotation " + esc(s.rotation) : ""}</li>`;
+    const li = (s) => `<li><b>${esc(s.place)}</b> — ${esc(s.detail || s.kind || "")}${s.rotation ? " · rotation " + esc(s.rotation) : ""}${s.chance != null && Number(s.chance) > 0 ? ` · ${esc(s.chance)}% · ${runsLine(s.chance)}` : ""}</li>`;
     if (sources.length <= 3) return `<ul class="modlist">${sources.map(li).join("")}</ul>`;
     return `<ul class="modlist">${li(sources[0])}</ul><details class="all-sources"><summary>All sources (${sources.length})</summary><ul class="modlist">${sources.map(li).join("")}</ul></details>`;
   }
@@ -1002,6 +1034,25 @@
     return `<ul class="modlist">${srcs.map((s) => `<li><b>${esc(s.place)}</b> — ${esc(s.detail || s.kind || "")}${s.chance != null ? " · " + esc(s.chance) + "%" : ""}</li>`).join("")}</ul>`;
   }
 
+  /* Candidate #98 (owner-approved, narrow form): in a four-person
+     squad where everyone runs the same relic at the same refinement,
+     the chance at least one copy of a reward drops is
+     1 - (1 - p)^4, from the stored per-refinement chance. Printed
+     for Radiant, the refinement squads run together. */
+  function squadChance(pct) {
+    const p = Number(pct) / 100;
+    if (!Number.isFinite(p) || p <= 0) return "";
+    const squad = (1 - Math.pow(1 - p, 4)) * 100;
+    return (Math.round(squad * 100) / 100).toLocaleString("en-US") + "%";
+  }
+  function relicSquadHtml(rec) {
+    const rows = (rec.rewards || []).filter((rw) => rw.chance && rw.chance.Radiant != null).map((rw) =>
+      `<tr><td>${esc(rw.item)}</td><td>${esc(rw.chance.Radiant)}%</td><td>${squadChance(rw.chance.Radiant)}</td></tr>`).join("");
+    if (!rows) return "";
+    return `<p class="muted">Four-person squad, everyone running this relic Radiant — the chance at least one copy drops:</p>
+      <table class="relic-table"><thead><tr><th>Reward</th><th>One run (Radiant)</th><th>Squad of 4</th></tr></thead><tbody>${rows}</tbody></table>`;
+  }
+
   function relicDrawer(name) {
     const rec = relicRec(name);
     if (!rec) { farmDrawer(name); return; }
@@ -1017,6 +1068,7 @@
         <thead><tr><th>Reward</th><th>Rarity</th><th>Intact</th><th>Exceptional</th><th>Flawless</th><th>Radiant</th></tr></thead>
         <tbody>${relicRewardRows(rec)}</tbody>
       </table>
+      ${relicSquadHtml(rec)}
       <p class="muted">Where this relic drops</p>
       ${relicSourcesHtml(rec)}
       <p class="kit-actions">
