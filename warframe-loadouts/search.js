@@ -218,6 +218,39 @@
      carries between the item name and the step words, with
      parenthetical descriptors (an activity, a Helminth note) not
      counting as variant names. */
+  /* Candidate #8 (owner-approved): the same differentiator as
+     app.js — when two steps on one ladder share a Forma count, a
+     tied step's search title carries one short difference (variant
+     name, title note, subsumed ability, or first unshared mod or
+     arcane) so the two results can be told apart. */
+  function stepDiff(build, siblings) {
+    if (!build || !build.forma) return "";
+    const tied = (siblings || []).filter((b) => b && b !== build && b.forma && b.forma.total === build.forma.total);
+    if (!tied.length) return "";
+    const variant = variantNameOf(build, build.item || "");
+    if (variant && tied.some((b) => variantNameOf(b, b.item || "") !== variant)) return variant;
+    const parenOf = (b) => { const m = /\(([^)]+)\)/.exec(b.title || ""); return m ? m[1] : ""; };
+    if (parenOf(build) && tied.some((b) => parenOf(b) !== parenOf(build))) return parenOf(build);
+    const helmOf = (b) => String(b.helminth || "").split(/\s+(?:over|in place of)\s+/i)[0].replace(/\.$/, "").trim();
+    if (helmOf(build) && tied.some((b) => helmOf(b) !== helmOf(build))) return helmOf(build);
+    const firstUnique = (listOf) => {
+      for (const name of listOf(build) || []) {
+        if (name && tied.some((b) => !(listOf(b) || []).includes(name))) return name;
+      }
+      return "";
+    };
+    return firstUnique((b) => b.mods) || firstUnique((b) => b.arcanes) || "";
+  }
+
+  /* A plain Forma step whose total is tied with a sibling step gets
+     the difference appended; God and Budget steps are already told
+     apart by their labels. */
+  function tiedSuffix(build, siblings, isPlain) {
+    if (!isPlain) return "";
+    const d = stepDiff(build, siblings);
+    return d ? " · " + d : "";
+  }
+
   function variantNameOf(build, itemName) {
     const t = String((build && build.title) || "");
     if (!t.startsWith(itemName)) return "";
@@ -378,13 +411,18 @@
     (data.frames || []).forEach((f) => {
       const slug = slugify(f.name);
       add(index, { group: "Warframes", title: f.name, subtitle: "Warframe ladder", href: "#warframe/" + slug, aliases: [f.name, f.name.replace(/ Prime$/, "")] });
+      const ladderBuilds = (f.ladder || []).map((id) => byId[id]);
+      const ladderLabels = (f.ladder || []).map((id, i) => {
+        const step = stepSlugForFrame(f, byId, i);
+        return step === "god" ? "God" : step === "budget" ? "Budget" : step.replace(/-/g, " ");
+      });
       (f.ladder || []).forEach((id, i) => {
         const b = byId[id];
         const step = stepSlugForFrame(f, byId, i);
-        const label = step === "god" ? "God" : step === "budget" ? "Budget" : step.replace(/-/g, " ");
+        const label = ladderLabels[i];
         add(index, {
           group: "Ladder steps",
-          title: f.name + " · " + label,
+          title: f.name + " · " + label + tiedSuffix(b, ladderBuilds, step !== "god" && step !== "budget"),
           subtitle: "Warframe step",
           href: "#warframe/" + slug + "/" + step,
           aliases: [f.name, label, step, (b && b.title) || ""],
@@ -414,12 +452,13 @@
         const uniq = uniqueStepSlugs(base, steps.map((s) => s.id));
         const key = slugify(vname);
         add(index, { group: "Warframes", title: f.name + " · " + vname, subtitle: "Variant build", href: "#warframe/" + slug + "/" + key, aliases: [vname, f.name + " " + vname, vname + " build"] });
+        const vLabels = uniq.map((u) => u === "god" ? "God" : u === "budget" ? "Budget" : u.replace(/-/g, " "));
         steps.forEach((s, i) => {
           const step = key + "-" + uniq[i];
-          const label = uniq[i] === "god" ? "God" : uniq[i] === "budget" ? "Budget" : uniq[i].replace(/-/g, " ");
+          const label = vLabels[i];
           add(index, {
             group: "Ladder steps",
-            title: f.name + " · " + vname + " · " + label,
+            title: f.name + " · " + vname + " · " + label + tiedSuffix(s, steps, uniq[i] !== "god" && uniq[i] !== "budget"),
             subtitle: "Warframe variant step",
             href: "#warframe/" + slug + "/" + step,
             aliases: [vname, s.title, f.name, label],
@@ -445,20 +484,22 @@
       const ladder = steps.slice().sort((a, b) => a.forma.total - b.forma.total);
       const slug = slugify(name);
       add(index, { group: "Weapons", title: name, subtitle: "Weapon ladder", href: "#weapon/" + slug, aliases: [name] });
+      const wLabels = ladder.map((b, i) => { const s = stepSlugForLadder(ladder, i); return s === "god" ? "God" : s === "budget" ? "Budget" : s.replace(/-/g, " "); });
       ladder.forEach((b, i) => {
         const step = stepSlugForLadder(ladder, i);
-        const label = step === "god" ? "God" : step === "budget" ? "Budget" : step.replace(/-/g, " ");
-        add(index, { group: "Ladder steps", title: name + " · " + label, subtitle: "Weapon step", href: "#weapon/" + slug + "/" + step, aliases: [name, label, b.title], step });
+        const label = wLabels[i];
+        add(index, { group: "Ladder steps", title: name + " · " + label + tiedSuffix(b, ladder, step !== "god" && step !== "budget"), subtitle: "Weapon step", href: "#weapon/" + slug + "/" + step, aliases: [name, label, b.title], step });
       });
     });
     companionFams.forEach((steps, name) => {
       const ladder = steps.slice().sort((a, b) => a.forma.total - b.forma.total);
       const slug = slugify(name);
       add(index, { group: "Companions", title: name, subtitle: "Companion ladder", href: "#companion/" + slug, aliases: [name, name.replace(" Vulpaphyla", ""), name.replace(" Prime", "")] });
+      const cLabels = ladder.map((b, i) => { const s = stepSlugForLadder(ladder, i); return s === "god" ? "God" : s === "budget" ? "Budget" : s.replace(/-/g, " "); });
       ladder.forEach((b, i) => {
         const step = stepSlugForLadder(ladder, i);
-        const label = step === "god" ? "God" : step === "budget" ? "Budget" : step.replace(/-/g, " ");
-        add(index, { group: "Ladder steps", title: name + " · " + label, subtitle: "Companion step", href: "#companion/" + slug + "/" + step, aliases: [name, label, b.title], step });
+        const label = cLabels[i];
+        add(index, { group: "Ladder steps", title: name + " · " + label + tiedSuffix(b, ladder, step !== "god" && step !== "budget"), subtitle: "Companion step", href: "#companion/" + slug + "/" + step, aliases: [name, label, b.title], step });
       });
     });
 

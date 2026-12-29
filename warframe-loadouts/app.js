@@ -1123,7 +1123,8 @@ function variantStepLabel(fam, at) {
   const b = fam.steps[at];
   if (at === fam.steps.length - 1) return fam.name + " · God build";
   if (b.id === variantBestId(fam)) return fam.name + " · " + (b.forma ? b.forma.total : at) + " Forma · Budget build";
-  return fam.name + " · " + (b.forma ? b.forma.total : at) + " Forma build";
+  const d = stepDiff(b, fam.steps);
+  return fam.name + " · " + (b.forma ? b.forma.total : at) + " Forma build" + (d ? " · " + d : "");
 }
 
 function variantChipLabel(fam, at) {
@@ -1131,6 +1132,43 @@ function variantChipLabel(fam, at) {
   if (at === fam.steps.length - 1) return "God";
   if (b.id === variantBestId(fam)) return "Budget";
   return (b.forma ? b.forma.total : at) + " Forma";
+}
+
+/* Candidate #8 (owner-approved): when two steps on one ladder share a
+   Forma count, their chips and titles read the same ("3 Forma"
+   twice), so a tied step carries one short difference — the variant
+   name or the title's own note when the title carries one, else the
+   subsumed ability, else the first mod or arcane the tied steps do
+   not all share. Returns "" when nothing separates the tied steps. */
+function stepDiff(build, siblings) {
+  if (!build || !build.forma) return "";
+  const tied = (siblings || []).filter((b) => b && b !== build && b.forma && b.forma.total === build.forma.total);
+  if (!tied.length) return "";
+  const variant = variantNameOf(build, build.item || "");
+  if (variant && tied.some((b) => variantNameOf(b, b.item || "") !== variant)) return variant;
+  const parenOf = (b) => { const m = /\(([^)]+)\)/.exec(b.title || ""); return m ? m[1] : ""; };
+  if (parenOf(build) && tied.some((b) => parenOf(b) !== parenOf(build))) return parenOf(build);
+  const helmOf = (b) => String(b.helminth || "").split(/\s+(?:over|in place of)\s+/i)[0].replace(/\.$/, "").trim();
+  if (helmOf(build) && tied.some((b) => helmOf(b) !== helmOf(build))) return helmOf(build);
+  const firstUnique = (listOf) => {
+    for (const name of listOf(build) || []) {
+      if (name && tied.some((b) => !(listOf(b) || []).includes(name))) return name;
+    }
+    return "";
+  };
+  return firstUnique((b) => b.mods) || firstUnique((b) => b.arcanes) || "";
+}
+
+/* Append the difference to every chip label that appears more than
+   once in its row, so tied steps can be told apart at a glance. */
+function disambiguateLabels(builds, labels) {
+  const counts = {};
+  labels.forEach((l) => { counts[l] = (counts[l] || 0) + 1; });
+  return labels.map((l, i) => {
+    if (counts[l] < 2) return l;
+    const d = stepDiff(builds[i], builds);
+    return d ? l + " · " + d : l;
+  });
 }
 
 /* Resolve a step slug against a variant family: the bare variant slug
@@ -1161,10 +1199,13 @@ function activeVariant(rec, slug) {
 function stepRowChips(rec, slug, ladderIds, sel, active, hrefFor) {
   const stepSlugs = ladderStepSlugs(ladderIds, buildById, rec.best);
   const topStep = ladderIds.length - 1;
+  const ladderBuilds = ladderIds.map((id) => buildById(id));
+  const labels = disambiguateLabels(ladderBuilds, ladderIds.map((id, k) => {
+    const b = ladderBuilds[k];
+    return k === topStep ? "God" : (id === rec.best ? "Budget" : ((b && b.forma ? b.forma.total : k) + " Forma"));
+  }));
   const chips = ladderIds.map((id, k) => {
-    const b = buildById(id);
-    const label = k === topStep ? "God" : (id === rec.best ? "Budget" : ((b && b.forma ? b.forma.total : k) + " Forma"));
-    return `<a class="chip" href="${hrefFor(stepSlugs[k])}" data-ladder-step="${k}" aria-pressed="${!active && k === sel ? "true" : "false"}">${label}</a>`;
+    return `<a class="chip" href="${hrefFor(stepSlugs[k])}" data-ladder-step="${k}" aria-pressed="${!active && k === sel ? "true" : "false"}">${labels[k]}</a>`;
   });
   const famChips = frameVariantFamilies(rec).map((fam) => {
     const on = active && active.fam.name === fam.name;
@@ -1175,8 +1216,9 @@ function stepRowChips(rec, slug, ladderIds, sel, active, hrefFor) {
 
 function variantChips(fam, at, hrefFor) {
   const slugs = variantStepSlugs(fam);
+  const labels = disambiguateLabels(fam.steps, fam.steps.map((s, k) => variantChipLabel(fam, k)));
   return fam.steps.map((s, k) =>
-    `<a class="chip" href="${hrefFor(slugs[k])}" data-variant-step="${k}" aria-pressed="${k === at ? "true" : "false"}">${variantChipLabel(fam, k)}</a>`
+    `<a class="chip" href="${hrefFor(slugs[k])}" data-variant-step="${k}" aria-pressed="${k === at ? "true" : "false"}">${labels[k]}</a>`
   ).join("");
 }
 
@@ -1379,8 +1421,9 @@ function renderLoadoutPage() {
     const sel = resolveStepIndex(state.loadoutStepSlug, ladderIds, buildById, rec.best);
     selBuild = buildById(ladderIds[sel]);
     stepSlug = ladderStepSlugs(ladderIds, buildById, rec.best)[sel];
+    const loDiff = (sel !== topStep && ladderIds[sel] !== rec.best) ? stepDiff(selBuild, ladderIds.map((id) => buildById(id))) : "";
     stepLabel = sel === topStep ? "God build"
-      : (ladderIds[sel] === rec.best ? `${selBuild && selBuild.forma ? selBuild.forma.total : sel} Forma · Budget build` : `${selBuild && selBuild.forma ? selBuild.forma.total : sel} Forma build`);
+      : (ladderIds[sel] === rec.best ? `${selBuild && selBuild.forma ? selBuild.forma.total : sel} Forma · Budget build` : `${selBuild && selBuild.forma ? selBuild.forma.total : sel} Forma build` + (loDiff ? " · " + loDiff : ""));
     kit = loadoutKitForStep(rec, selBuild, sel === topStep);
     trackRecent({ id: "loadout:" + slug, title: rec.name + " loadout", href: hrefFor(stepSlug), kind: "loadout" });
   }
@@ -1794,8 +1837,9 @@ function renderFramePage() {
   } else {
     state.frameStep[slug] = sel;
     selBuild = buildById(ladderIds[sel]);
+    const frDiff = (sel !== topStep && ladderIds[sel] !== rec.best) ? stepDiff(selBuild, ladderIds.map((id) => buildById(id))) : "";
     stepLabel = sel === topStep ? "God build"
-      : (ladderIds[sel] === rec.best ? `${selBuild && selBuild.forma ? selBuild.forma.total : sel} Forma · Budget build` : `${selBuild && selBuild.forma ? selBuild.forma.total : sel} Forma build`);
+      : (ladderIds[sel] === rec.best ? `${selBuild && selBuild.forma ? selBuild.forma.total : sel} Forma · Budget build` : `${selBuild && selBuild.forma ? selBuild.forma.total : sel} Forma build` + (frDiff ? " · " + frDiff : ""));
     trackRecent({ id: "warframe:" + slug, title: rec.name, href: hrefFor(ladderStepSlugs(ladderIds, buildById, rec.best)[sel]), kind: "warframe" });
   }
   const chips = stepRowChips(rec, slug, ladderIds, sel, active, hrefFor);
@@ -2163,13 +2207,14 @@ function renderWeaponPage() {
   const selBuild = ladder[sel];
   const isBudget = (b) => /Budget/.test(b.title || "");
   const single = ladder.length === 1;
+  const wDiff = (!single && sel !== topStep && !isBudget(selBuild)) ? stepDiff(selBuild, ladder) : "";
   const stepLabel = single ? (selBuild.title || `${selBuild.forma.total} Forma build`)
     : sel === topStep ? "God build"
-    : (isBudget(selBuild) ? `${selBuild.forma.total} Forma · Budget build` : `${selBuild.forma.total} Forma build`);
+    : (isBudget(selBuild) ? `${selBuild.forma.total} Forma · Budget build` : `${selBuild.forma.total} Forma build` + (wDiff ? " · " + wDiff : ""));
+  const chipLabels = disambiguateLabels(ladder, ladder.map((b, k) => single ? (b.forma.total + " Forma") : k === topStep ? "God" : (isBudget(b) ? "Budget" : (b.forma.total + " Forma"))));
   const chips = ladder.map((b, k) => {
     const step = stepSlugs[k];
-    const label = single ? (b.forma.total + " Forma") : k === topStep ? "God" : (isBudget(b) ? "Budget" : (b.forma.total + " Forma"));
-    return `<a class="chip" href="${ladderHref("weapon", slug, step)}" data-weapon-step="${k}" aria-pressed="${k === sel ? "true" : "false"}">${label}</a>`;
+    return `<a class="chip" href="${ladderHref("weapon", slug, step)}" data-weapon-step="${k}" aria-pressed="${k === sel ? "true" : "false"}">${chipLabels[k]}</a>`;
   }).join("");
   trackRecent({ id: "weapon:" + slug, title: rec.name, href: ladderHref("weapon", slug, stepSlugs[sel]), kind: "weapon" });
   root.innerHTML = `<p><a class="back" href="${escapeHtml(state.wpReturn || "#weapons")}">Back to Weapons</a></p>
@@ -2286,12 +2331,13 @@ function renderCompanionPage() {
   const stepSlugs = ladderStepSlugs(ladder, null, null);
   const selBuild = ladder[sel];
   const isBudget = (b) => /Budget/.test(b.title || "");
+  const cDiff = (sel !== topStep && !isBudget(selBuild)) ? stepDiff(selBuild, ladder) : "";
   const stepLabel = sel === topStep ? "God build"
-    : (isBudget(selBuild) ? `${selBuild.forma.total} Forma · Budget build` : `${selBuild.forma.total} Forma build`);
+    : (isBudget(selBuild) ? `${selBuild.forma.total} Forma · Budget build` : `${selBuild.forma.total} Forma build` + (cDiff ? " · " + cDiff : ""));
+  const chipLabels = disambiguateLabels(ladder, ladder.map((b, k) => k === topStep ? "God" : (isBudget(b) ? "Budget" : (b.forma.total + " Forma"))));
   const chips = ladder.map((b, k) => {
     const step = stepSlugs[k];
-    const label = k === topStep ? "God" : (isBudget(b) ? "Budget" : (b.forma.total + " Forma"));
-    return `<a class="chip" href="${ladderHref("companion", slug, step)}" aria-pressed="${k === sel ? "true" : "false"}">${label}</a>`;
+    return `<a class="chip" href="${ladderHref("companion", slug, step)}" aria-pressed="${k === sel ? "true" : "false"}">${chipLabels[k]}</a>`;
   }).join("");
   root.innerHTML = `<p><a class="back" href="#companions">Back to Companions</a></p>
     <div class="frame-head">
