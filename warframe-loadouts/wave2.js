@@ -819,6 +819,17 @@
     return null;
   }
 
+  /* Candidate #17 (owner-approved): a drop record can carry a dozen
+     or more sources (the largest carries 173). Show the lead source
+     and fold the full list behind one "All sources" expand instead of
+     printing every line. Short lists (three or fewer) print whole. */
+  function sourcesHtml(sources) {
+    if (!sources || !sources.length) return "";
+    const li = (s) => `<li><b>${esc(s.place)}</b> — ${esc(s.detail || s.kind || "")}${s.rotation ? " · rotation " + esc(s.rotation) : ""}</li>`;
+    if (sources.length <= 3) return `<ul class="modlist">${sources.map(li).join("")}</ul>`;
+    return `<ul class="modlist">${li(sources[0])}</ul><details class="all-sources"><summary>All sources (${sources.length})</summary><ul class="modlist">${sources.map(li).join("")}</ul></details>`;
+  }
+
   function farmDrawer(name) {
     name = cleanName(name);
     if (/^(Tauforged )?(Crimson|Azure|Amber|Topaz|Violet|Emerald|Coalescent) Archon Shard/.test(name || "") && !lookupDrop(dropKeyFor(name))) name = "Archon Shard";
@@ -846,7 +857,7 @@
       <p>${esc(farm.tips || "")}</p>` : ""}
       <p><a class="act" href="${esc(farmHref(farm.id))}">Open farming card</a></p>` : "";
     const src = sources.length
-      ? `<ul class="modlist">${sources.map((s) => `<li><b>${esc(s.place)}</b> — ${esc(s.detail || s.kind || "")}${s.rotation ? " · rotation " + esc(s.rotation) : ""}</li>`).join("")}</ul>`
+      ? sourcesHtml(sources)
       : farm
         ? `<p class="muted">Drop locations and methods are on the farming card above.</p>`
         : drop && drop.fastest
@@ -1056,7 +1067,7 @@
       ${ranks ? `<p class="muted">Rank-by-rank stats</p><ul class="modlist">${ranks}</ul>` : ""}
       <p class="muted">Where to farm</p>
       <p>${esc((drop && drop.fastest) || "See sources")}</p>
-      <ul class="modlist">${((drop && drop.sources) || []).map((s) => `<li><b>${esc(s.place)}</b> — ${esc(s.detail || "")}</li>`).join("")}</ul>
+      ${sourcesHtml((drop && drop.sources) || [])}
       ${drop && drop.steelPath ? `<p class="muted"><b>Steel Path vs Normal:</b> ${esc(drop.steelPath)}</p>` : ""}
       <p class="kit-actions">
         <button type="button" class="act" data-farm-item="${esc(name)}" data-farm-kind="${esc(kind)}">Where to Farm</button>
@@ -1291,9 +1302,7 @@
     const desc = ((stats.frames || {})[title] && (stats.frames || {})[title].description)
       || ((stats.weapons || {})[title] && (stats.weapons || {})[title].description) || "";
     const sources = (drop && drop.sources) || [];
-    const srcHtml = sources.length
-      ? `<ul class="modlist">${sources.map((s) => `<li><b>${esc(s.place)}</b> — ${esc(s.detail || s.kind || "")}${s.rotation ? " · rotation " + esc(s.rotation) : ""}</li>`).join("")}</ul>`
-      : "";
+    const srcHtml = sourcesHtml(sources);
     const farmCard = farm ? `<p><a class="act" href="${esc(farmHref(farm.id))}">Open the farming card</a></p>` : "";
     return `${typeLine ? `<p class="muted">${esc(typeLine)}</p>` : ""}
       ${desc ? `<p>${esc(desc)}</p>` : ""}
