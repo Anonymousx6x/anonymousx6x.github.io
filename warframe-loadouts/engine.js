@@ -306,6 +306,77 @@
     };
   }
 
+  // Innate polarities of an item, in the shape the editor uses: frames
+  // carry an aura polarity, melee and companion claws a stance/posture
+  // polarity, companions carry 10 slots and everything else 8.
+  function innateOf(item) {
+    if (!item) return { top: "", exilus: "", slots: [] };
+    const n = item.k === "companion" ? 10 : 8;
+    const sl = (item.pl || []).slice(0, n); while (sl.length < n) sl.push("");
+    return { top: item.k === "warframe" ? item.a || "" : (item.k === "melee" || item.k === "companionWeapon") ? item.st || "" : "", exilus: item.ex || "", slots: sl };
+  }
+
+  // The config a published Quick Build record describes, built the one
+  // way every surface must build it: mods are seated at the slots the
+  // record's own Forma plan names (a plan entry carries its slot key
+  // and its mod, so a plan that leaves a slot empty keeps that slot
+  // empty), the plan's polarities and per-mod ranks are applied as
+  // stored, and any mod the plan does not seat fills the remaining
+  // empty slots in list order. Build cards and the editor both start
+  // from this config, so the capacity they print for a step is the
+  // same number because it is the same computation.
+  function recordConfig(build, item) {
+    if (!build || !item) return null;
+    const innate = innateOf(item);
+    const plan = (build.forma && build.forma.plan) || [];
+    const slotCount = Math.max(innate.slots.length, (build.mods || []).length);
+    const slots = [];
+    for (let i = 0; i < slotCount; i++) slots.push({ mod: "", pol: innate.slots[i] || "" });
+    const hasTop = item.k === "warframe" || item.k === "melee" || (item.k === "companionWeapon" && item.st != null);
+    const top = hasTop ? { mod: "", pol: innate.top } : null;
+    const exilus = { mod: "", pol: innate.exilus };
+    const entryFor = (key) => key === "top" ? top : key === "exilus" ? exilus : /^s\d+$/.test(key || "") ? slots[Number(key.slice(1))] : null;
+    const seated = {};
+    plan.forEach((p) => {
+      if (!p) return;
+      const e = entryFor(p.key || p.slot);
+      if (!e) return;
+      if (p.mod) { e.mod = p.mod; seated[p.mod] = (seated[p.mod] || 0) + 1; }
+      if (p.pol != null) e.pol = p.pol;
+      if (p.rank != null) e.rank = p.rank;
+    });
+    if (top && build.top && !top.mod) top.mod = build.top;
+    if (build.exilus && !exilus.mod) exilus.mod = build.exilus;
+    (build.mods || []).forEach((m) => {
+      if (!m) return;
+      if (seated[m]) { seated[m] -= 1; return; }
+      const e = slots.find((s) => !s.mod);
+      if (e) e.mod = m;
+    });
+    const cfg = {
+      kind: item.k, item: item.n, rank: item.rk || 30, reactor: true,
+      top, exilus, slots, arcanes: (build.arcanes || []).slice()
+    };
+    return { cfg, innate };
+  }
+
+  // Capacity of a published record, computed from recordConfig: the
+  // single number build cards and the editor both print for a step.
+  // The stored forma.capacity / claimed fields are never read here;
+  // where they disagree with this computation the record is wrong,
+  // not the surfaces. For overlevel items the rank follows the
+  // record's stored Forma total, as the editor's rank sync does with
+  // the Forma count its loaded plan implies.
+  function recordCapacity(build, item, modsByName) {
+    const rc = recordConfig(build, item);
+    if (!rc) return null;
+    const maxRank = overlevelMaxRank(item);
+    const formaCount = build.forma && build.forma.total != null ? build.forma.total : formaUsed(rc.cfg, rc.innate).total;
+    const ev = evaluate(rc.cfg, modsByName, { maxRank, formaCount });
+    const rank = Math.round(ev.base / (rc.cfg.reactor ? 2 : 1));
+    return { ...ev, rank, cfg: rc.cfg, innate: rc.innate };
+  }
+
   // Validation of a loadout against wiki rules
   function validate(cfg, item, modsByName) {
     const problems = [];
@@ -404,6 +475,6 @@
     });
   }
 
-  const api = { POL, FORMA_POLS, relation, slotCost, bonusValue, drainAt, evaluate, formaUsed, optimize, validate, modPool, baseCapacity, isOverlevel, overlevelMaxRank, rankForForma, hasExilusSlot, hasStanceTop };
+  const api = { POL, FORMA_POLS, relation, slotCost, bonusValue, drainAt, evaluate, formaUsed, optimize, validate, modPool, baseCapacity, isOverlevel, overlevelMaxRank, rankForForma, hasExilusSlot, hasStanceTop, innateOf, recordConfig, recordCapacity };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.WFEngine = api;
 })(typeof window !== "undefined" ? window : globalThis);

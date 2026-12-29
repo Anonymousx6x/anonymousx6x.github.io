@@ -346,14 +346,62 @@
     return "";
   }
   function bonusById(color, id) { return bonusList(color).find((b) => b.id === id); }
+  function shardBaseLabel(label) { return String(label || "").split(" (")[0].trim(); }
+  /* Resolved lookup: a build can store a bonus under the color it was
+     derived from rather than the shard's own color — a Violet shard
+     (Crimson + Azure) stored with the Crimson id "melee_crit_damage",
+     while the Violet table carries the same stat as
+     "melee_crit_damage_violet". When the exact color+id pair is not
+     in the table, find the id's home color, take its base stat label,
+     and return this color's entry for that same stat. Returns null
+     when no color carries the id, or this color has no entry for the
+     stat: the caller reports the id instead of guessing a value. */
+  function bonusByIdResolved(color, id) {
+    const exact = bonusById(color, id);
+    if (exact) return exact;
+    if (!id) return null;
+    let home = null;
+    ((shardData && shardData.colors) || []).forEach((c) => { const b = bonusById(c, id); if (b) home = b; });
+    if (!home) return null;
+    const base = shardBaseLabel(home.label);
+    return bonusList(color).find((b) => shardBaseLabel(b.label) === base) || null;
+  }
   function emptyShards() { return [0, 1, 2, 3, 4].map(() => ({ color: "", tau: false, bonus: "" })); }
   function shardValue(b, tau) { return tau ? b.tau : b.regular; }
   function formatShard(s) {
     if (!s || !s.color) return "";
-    const b = bonusById(s.color, s.bonus);
+    const b = bonusByIdResolved(s.color, s.bonus);
     const tau = s.tau ? "Tauforged " : "";
-    if (!b) return tau + s.color;
+    if (!b) return tau + s.color + (s.bonus ? ": " + s.bonus + " (not in the shard table)" : "");
     return tau + s.color + ": " + b.label + " " + shardValue(b, s.tau);
+  }
+  /* A whole set as one line per shard type: shards grouped by color,
+     resolved bonus, and Tauforged-or-regular, each line carrying the
+     combined total for the group and its count, e.g.
+     "Tauforged Crimson: Ability Strength +75% (5)". A bonus the
+     resolver genuinely lacks stays visible as its raw id, marked as
+     not in the table, rather than being given an invented value. */
+  function shardSetLines(shards) {
+    const groups = new Map();
+    (shards || []).forEach((s) => {
+      if (!s || !s.color || !s.bonus) return;
+      const b = bonusByIdResolved(s.color, s.bonus);
+      const key = s.color + ":" + (b ? b.id : s.bonus) + ":" + (s.tau ? "tau" : "reg");
+      const rec = groups.get(key) || { color: s.color, tau: !!s.tau, entry: b, rawId: s.bonus, count: 0 };
+      rec.count += 1;
+      groups.set(key, rec);
+    });
+    const lines = [];
+    groups.forEach((rec) => {
+      const head = (rec.tau ? "Tauforged " : "") + rec.color + ": ";
+      if (!rec.entry) { lines.push({ color: rec.color, tau: rec.tau, text: head + rec.rawId + " (not in the shard table)" }); return; }
+      const per = parseFloat(String(rec.tau ? rec.entry.tau : rec.entry.regular).replace(/[^\d.]/g, "")) || 0;
+      const sum = per * rec.count;
+      const pretty = Number.isInteger(sum) ? String(sum) : String(Math.round(sum * 10) / 10);
+      const unit = rec.entry.stack === "percent" ? "%" : "";
+      lines.push({ color: rec.color, tau: rec.tau, text: `${head}${shardBaseLabel(rec.entry.label)} +${pretty}${unit} (${rec.count})` });
+    });
+    return lines;
   }
   function shardTotals(shards) {
     const map = new Map();
@@ -362,7 +410,7 @@
     list.forEach((s) => { if (s && s.color) colorCount[s.color] = (colorCount[s.color] || 0) + 1; });
     list.forEach((s) => {
       if (!s || !s.color || !s.bonus) return;
-      const b = bonusById(s.color, s.bonus);
+      const b = bonusByIdResolved(s.color, s.bonus);
       if (!b) return;
       const key = s.color + ":" + s.bonus;
       const rec = map.get(key) || { color: s.color, bonus: b, count: 0, tau: 0, regular: 0 };
@@ -1039,7 +1087,7 @@
   const api = {
     TAB_IDS, load, parseHash, writeHash, getFilters, setFilters, setFilter, clearFilters, hasFilters,
     modeTags, matchBuild, matchActivity, matchText, select, chip, filterBar, bindFilterBar, syncFilterMeta, formaValue, hasAny,
-    bonusList, bonusById, emptyShards, formatShard, shardTotals, shardIneligible, formatSource, shardColors: () => (shardData && shardData.colors) || [],
+    bonusList, bonusById, bonusByIdResolved, emptyShards, formatShard, shardTotals, shardSetLines, shardIneligible, formatSource, shardColors: () => (shardData && shardData.colors) || [],
     shardSource: () => (shardData && shardData.source) || "https://wiki.warframe.com/w/Archon_Shard",
     getGuide, renderGuideBody, renderActivityGuide, renderHelp, renderIssues, hasIssues, getIssues, isHeldLoadout, isFilledLoadout,
     openModal, closeModal, bindModals, esc, ensureWideFiltersOpen, isWideFilters, contextFor, scoreBuild, assembleKit, assembleLoadout, emptyLoadout, vehicleSlotNames, pickBestKit, listFittingKits, listTeamReviewedFits, fitReason, exactTags, alsoTagSet, allModeTags, statusLabel, STATUS_PENDING, STATUS_AGREED, modeNote, emptyModeReason, emptyModeCite, dateValue, shareWriteup, formatSource, formatBestRiven, looksLikePath

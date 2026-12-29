@@ -766,9 +766,14 @@
     const wp = (stats.weapons || {})[name];
     if (wp) {
       const dmg = wp.damage ? Object.entries(wp.damage).filter(([k, v]) => k !== "total" && v).map(([k, v]) => `${v} ${k}`).join(", ") : "";
+      /* The speed stat is Attack speed on a melee weapon and Fire rate
+         on a gun. The record's own type decides ("Melee", "Arch-Melee");
+         an exalted weapon carries no melee type of its own, so its own
+         melee-only stats (combo duration, follow through) decide there. */
+      const meleeSpeed = wp.type === "Melee" || wp.type === "Arch-Melee" || wp.comboDuration != null || wp.followThrough != null;
       const rows = [["Damage", dmg || wp.totalDamage], ["Critical chance", wp.criticalChance != null ? Math.round(wp.criticalChance * 100) + "%" : null],
         ["Critical multiplier", wp.criticalMultiplier], ["Status chance", wp.procChance != null ? Math.round(wp.procChance * 100) + "%" : null],
-        ["Fire rate", wp.fireRate], ["Magazine", wp.magazineSize], ["Reload", wp.reloadTime],
+        [meleeSpeed ? "Attack speed" : "Fire rate", wp.fireRate], ["Magazine", wp.magazineSize], ["Reload", wp.reloadTime],
         ["Trigger", wp.trigger], ["Riven disposition", wp.disposition], ["Range", wp.range],
         ["Combo duration", wp.comboDuration], ["Follow through", wp.followThrough]]
         .filter((r) => r[1] != null && r[1] !== "").map((r) => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join("");
@@ -1049,8 +1054,11 @@
     const kept = [...b].filter((m) => a.has(m));
     const formaA = (prev.forma && prev.forma.total) || 0;
     const formaB = (next.forma && next.forma.total) || 0;
-    const stepsA = ((prev.forma && prev.forma.steps) || []).map((s) => (s.mod || s.slot) + ":" + (s.pol || ""));
-    const stepsB = ((next.forma && next.forma.steps) || []).map((s) => (s.mod || s.slot) + ":" + (s.pol || ""));
+    /* Polarity codes print as polarity names, from the engine's own
+       polarity map (D is Vazarin, U is Umbra, and so on). */
+    const polName = (p) => ((root.WFEngine && root.WFEngine.POL && root.WFEngine.POL[p]) || {}).name || p || "None";
+    const stepsA = ((prev.forma && prev.forma.steps) || []).map((s) => (s.mod || s.slot) + ": " + polName(s.pol || ""));
+    const stepsB = ((next.forma && next.forma.steps) || []).map((s) => (s.mod || s.slot) + ": " + polName(s.pol || ""));
     const newPol = stepsB.filter((s) => !stepsA.includes(s));
     const arcA = new Set((prev.arcanes || []).filter(Boolean));
     const arcB = (next.arcanes || []).filter(Boolean);
@@ -1080,7 +1088,7 @@
       <p>${formaB - formaA} Forma this step. ${newPol.length ? esc(newPol.join(", ")) : "No new polarity rows."}</p>
       <p><b>Arcane & Archon Shard upgrades</b></p>
       <div class="chip-row">${newArcs.map((m) => modChip(m, "arcane") + farmButton(m, "arcane")).join("") || "<span class='muted'>No new arcanes</span>"}</div>
-      <p class="muted">${shardA !== shardB ? "Shards change on this step: " + esc((next.shards || []).map((s) => (s.tau ? "Tauforged " : "") + s.color + " " + s.bonus).join("; ")) : "Shards stay the same."}</p>
+      <p class="muted">${shardA !== shardB ? "Shards change on this step: " + esc((root.WFUI && root.WFUI.shardSetLines ? root.WFUI.shardSetLines(next.shards || []).map((l) => l.text) : (next.shards || []).map((s) => root.WFUI ? root.WFUI.formatShard(s) : (s.tau ? "Tauforged " : "") + s.color + " " + s.bonus)).join("; ")) : "Shards stay the same."}</p>
       <p><b>Why this upgrade matters</b></p>
       <p>${esc(why.join(" ") || "This step is a capacity or rank cleanup toward the next Forma count.")}</p>
     </section>`;
@@ -1201,10 +1209,37 @@
     });
   }
 
-  function itemBySlug(slug) {
+  /* Does a drops item belong to the given route kind? The item's own
+     record decides: its canonical href carries its route ("#weapon/…"
+     vs "#warframe/…"), its kind field names its class where the data
+     carries one (a few weapon entries carry the generic kind "item",
+     Prova among them — their href still names the weapon route), and
+     the stats tables hold a weapon or frame entry under its name.
+     Without this gate the weapon route's fallback resolved Warframes:
+     #weapon/hydroid found the Hydroid drops entry and rendered the
+     frame's stats under a "Back to Weapons" head. */
+  function itemMatchesKind(item, kind) {
+    if (!item) return false;
+    if (!kind) return true;
+    if (String(item.href || "").startsWith("#" + kind + "/")) return true;
+    const stats = (state.drops && state.drops.stats) || {};
+    if (kind === "weapon") {
+      if (["primary", "secondary", "melee", "archgun", "archmelee", "companionWeapon"].includes(item.kind)) return true;
+      return !!((stats.weapons || {})[item.name]);
+    }
+    if (kind === "warframe") {
+      if (item.kind === "warframe") return true;
+      return !!((stats.frames || {})[item.name]);
+    }
+    if (kind === "companion") return item.kind === "companion" || item.kind === "companionWeapon";
+    return false;
+  }
+
+  function itemBySlug(slug, kind) {
     const items = (state.drops && state.drops.items) || [];
     const arr = Array.isArray(items) ? items : Object.values(items);
-    return arr.find((it) => it && it.name && (it.slug === slug || slugify(it.name) === slug)) || arr.find((it) => it && it.name && slugify(it.name) === String(slug || "").replace(/-incarnon$/, "")) || null;
+    const hit = arr.find((it) => it && it.name && (it.slug === slug || slugify(it.name) === slug)) || arr.find((it) => it && it.name && slugify(it.name) === String(slug || "").replace(/-incarnon$/, "")) || null;
+    return itemMatchesKind(hit, kind) ? hit : null;
   }
 
   function frameAbilitiesHtml(name) {

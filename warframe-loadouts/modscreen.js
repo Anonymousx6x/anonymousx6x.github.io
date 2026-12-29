@@ -162,19 +162,43 @@
     // only through the deep link's one-off fix-up.
     const kind = b.kind === "frame" ? "warframe" : b.kind;
     if (!setItem(kind, b.item, false)) return false;
-    if (S.cfg.top) S.cfg.top.mod = b.top || "";
-    S.cfg.exilus.mod = b.exilus || "";
-    b.mods.forEach((m, i) => (S.cfg.slots[i].mod = m || ""));
-    // Per-mod ranks: a build's forma.plan entry may carry "rank" for a mod seated
-    // below max rank (e.g. Dual Ichor's rank-0 Virulent Scourge and Vicious Frost,
-    // priced at drain 4, not the max-rank 7). Apply it to the slot holding that mod.
-    ((b.forma && b.forma.plan) || []).forEach((p) => {
-      if (!p || p.rank == null || !p.mod) return;
-      const slot = S.cfg.slots.find((s) => s.mod === p.mod);
-      if (slot) slot.rank = p.rank;
-      else if (S.cfg.top && S.cfg.top.mod === p.mod) S.cfg.top.rank = p.rank;
-      else if (S.cfg.exilus && S.cfg.exilus.mod === p.mod) S.cfg.exilus.rank = p.rank;
-    });
+    /* Seat the build exactly as its record stores it: the engine's
+       recordConfig places mods at the slots the record's Forma plan
+       names (keeping any slot the plan leaves empty), and applies the
+       plan's polarities and per-mod ranks as stored. The editor used
+       to seat mods compactly in list order and then re-run the Forma
+       optimizer, which invented a different plan — a stance Forma on
+       Kronen Prime, an Umbra seat on Atlas Prime — and so printed a
+       different capacity than the build card for the same step. With
+       the stored plan applied, the editor's evaluate() and the card's
+       recordCapacity() are the same computation on the same config.
+       Only a record with no plan at all falls back to the optimizer. */
+    const rc = E.recordConfig ? E.recordConfig(b, S.item) : null;
+    if (rc) {
+      if (S.cfg.top && rc.cfg.top) {
+        S.cfg.top.mod = rc.cfg.top.mod || "";
+        S.cfg.top.pol = rc.cfg.top.pol || "";
+        if (rc.cfg.top.rank != null) S.cfg.top.rank = rc.cfg.top.rank;
+      }
+      S.cfg.exilus.mod = rc.cfg.exilus.mod || "";
+      S.cfg.exilus.pol = rc.cfg.exilus.pol || "";
+      if (rc.cfg.exilus.rank != null) S.cfg.exilus.rank = rc.cfg.exilus.rank;
+      S.cfg.slots = rc.cfg.slots.map((s) => ({ ...s }));
+    } else {
+      if (S.cfg.top) S.cfg.top.mod = b.top || "";
+      S.cfg.exilus.mod = b.exilus || "";
+      b.mods.forEach((m, i) => (S.cfg.slots[i].mod = m || ""));
+      // Per-mod ranks: a build's forma.plan entry may carry "rank" for a mod seated
+      // below max rank (e.g. Dual Ichor's rank-0 Virulent Scourge and Vicious Frost,
+      // priced at drain 4, not the max-rank 7). Apply it to the slot holding that mod.
+      ((b.forma && b.forma.plan) || []).forEach((p) => {
+        if (!p || p.rank == null || !p.mod) return;
+        const slot = S.cfg.slots.find((s) => s.mod === p.mod);
+        if (slot) slot.rank = p.rank;
+        else if (S.cfg.top && S.cfg.top.mod === p.mod) S.cfg.top.rank = p.rank;
+        else if (S.cfg.exilus && S.cfg.exilus.mod === p.mod) S.cfg.exilus.rank = p.rank;
+      });
+    }
     S.cfg.arcanes = S.cfg.arcanes.map((_, i) => (b.arcanes || [])[i] || "");
     // Published builds seat their arcanes at max rank; the rank is the
     // editor's to lower afterwards in the arcane's sheet.
@@ -189,7 +213,19 @@
       S.cfg.shards = [];
     }
     S.loadedBuild = b;
-    applyPlan(); // show the build already polarized with the fewest Forma
+    if (rc) {
+      /* A stored total can exceed the Forma its plan's polarities
+         imply — the extra Forma are the rank-raising spares the
+         optimizer itself records on overlevel weapons. Carry the
+         difference as extraForma (the same spare-Forma count
+         applyPlan sets) so formaUsed, the rank sync, and the
+         capacity bar all see the record's own Forma count, exactly
+         as the card's recordCapacity does. */
+      const spare = Math.max(0, ((b.forma && b.forma.total) || 0) - E.formaUsed(S.cfg, S.innate).total);
+      if (spare) S.cfg.extraForma = spare;
+      syncRank(true);
+    }
+    else applyPlan(); // no stored plan: show the build already polarized with the fewest Forma
     S.selected = "s0";
     save();
     return true;
@@ -1525,12 +1561,28 @@
     document.body.classList.toggle("sheet-open", !!S.sheet);
   }
 
+  /* A build is its item's God step when a frame record's ladder ends
+     at it (the same top step the frame page labels God). */
+  function isGodBuild(b) {
+    if (!b || (b.kind !== "warframe" && b.kind !== "frame")) return false;
+    const frames = (S.builds && S.builds.frames) || [];
+    return frames.some((f) => f && (f.god === b.id || ((f.ladder || []).length && f.ladder[f.ladder.length - 1] === b.id)));
+  }
   function shardRowForBuild(b) {
     const UI = window.WFUI;
     const list = b.shards || [];
     const filled = list.filter((s) => s && s.color && s.bonus);
-    if (!filled.length) return `<p class="shard-none">Shards: not specified</p>`;
-    const gems = filled.map((s) => `<li class="shard-chip shard-${esc((s.color || "").toLowerCase())}">${esc(UI ? UI.formatShard(s) : ((s.tau ? "Tauforged " : "") + s.color))}</li>`).join("");
+    if (!filled.length) {
+      if (isGodBuild(b)) return `<p class="shard-none">Archon Shards not set yet</p>`;
+      return `<p class="shard-none">Shards: not specified</p>`;
+    }
+    /* One line per shard type with its combined total, through the
+       shard resolver (UI.shardSetLines), never the raw stored bonus
+       id: a Violet shard stored with the Crimson bonus id
+       "melee_crit_damage" resolves to the Violet entry for the same
+       stat, so the chip prints its stat instead of a bare color. */
+    const lines = UI && UI.shardSetLines ? UI.shardSetLines(filled) : filled.map((s) => UI ? UI.formatShard(s) : ((s.tau ? "Tauforged " : "") + s.color));
+    const gems = lines.map((l) => `<li class="shard-chip shard-${esc((l.color || "").toLowerCase())}">${esc(l.text)}</li>`).join("");
     return `<p class="muted" style="margin:4px 0">Archon Shards</p><ul class="shard-chips">${gems}</ul>`;
   }
   /* Card labels for the kinds KIND_LABEL does not carry: the vehicle
@@ -1574,15 +1626,18 @@
       else if (kindHasExilus(b.kind)) needs.push("Exilus Weapon Adapter");
       if (ARCANE_ADAPTER[b.kind]) needs.push(ARCANE_ADAPTER[b.kind]);
     }
-    /* Capacity: the claimed count's total already includes the top
-       slot's bonus (aura, stance, or posture); f.capacity is the base
-       alone. Print the total and, when a bonus applies, its split, so
-       the two numbers on the card can never disagree. */
-    const claimedTotal = (() => { const m = /^\s*\d+\s*\/\s*(\d+)/.exec(b.claimed || ""); return m ? Number(m[1]) : 0; })();
-    const capTotal = claimedTotal || f.capacity || 0;
-    const capBonus = f.capacity && claimedTotal > f.capacity ? claimedTotal - f.capacity : 0;
+    /* Capacity: computed from the record itself through the engine's
+       recordCapacity — the same config and the same evaluate() the
+       editor loads — never from the stored claimed count or the
+       stored forma.capacity. Those stored fields disagree with each
+       other across records (some store the base alone, some store
+       the aura-inclusive total), which is how the card and the editor
+       used to print different numbers for the same step. Print the
+       computed total and, when a top-slot bonus applies, its split. */
+    const capItem = S.items[(frameKind ? "warframe" : b.kind) + ":" + b.item] || null;
+    const capEv = capItem && E.recordCapacity ? E.recordCapacity(b, capItem, S.mods) : null;
     const topLabel = b.kind === "warframe" || b.kind === "frame" ? "the aura" : b.kind === "companionWeapon" ? "the posture" : "the stance";
-    const capText = f.capacity ? ` (${capTotal} capacity${capBonus ? `: ${f.capacity} plus ${capBonus} from ${topLabel}` : ""}${f.rank ? ` at rank ${f.rank}` : ""})` : "";
+    const capText = capEv ? ` (${capEv.capacity} capacity${capEv.bonus ? `: ${capEv.base} plus ${capEv.bonus} from ${topLabel}` : ""} at rank ${capEv.rank})` : "";
     return `<article class="bcard">
       <div class="bc-head">
         <div><span class="group-tag">${esc(kindLabel)} \u00B7 ${esc(b.date)}</span><h3>${esc(b.title)}</h3><p class="muted">${esc(b.activity)}</p></div>
@@ -1595,7 +1650,7 @@
         ${b.exilus ? `<dt>Exilus</dt><dd><button type="button" class="mod-chip" data-mod-detail="${esc(b.exilus)}" data-mod-kind="mod">${esc(b.exilus)}</button>${rankSuffix(planByKey.exilus)}</dd>` : ""}
         <dt>Arcane${b.arcanes.length > 1 ? "s" : ""}</dt><dd class="arcane-line">${(b.arcanes || []).filter(Boolean).map((a) => `<button type="button" class="mod-chip" data-mod-detail="${esc(a)}" data-mod-kind="arcane">${esc(a)}</button>`).join(" ") || "none listed"}</dd>
         ${b.helminth ? `<dt>Helminth</dt><dd>${esc(b.helminth)} <button type="button" class="farm-pill" data-farm-item="${esc(String(b.helminth).split(/\s+(?:over|in place of)\s+/i)[0].replace(/\.$/, "").trim())}" data-farm-kind="helminth">Where to Farm</button></dd>` : ""}
-        <dt>Capacity</dt><dd>${f.remaining} spare after Forma${capText}</dd>
+        <dt>Capacity</dt><dd>${capEv ? capEv.remaining : f.remaining} spare after Forma${capText}</dd>
         ${needs.length ? `<dt>Needs</dt><dd>${needs.map((n) => `<button type="button" class="item-chip" data-farm-item="${esc(n)}" data-farm-kind="item">${esc(n)}</button> <button type="button" class="farm-pill" data-farm-item="${esc(n)}" data-farm-kind="item">Where to Farm</button>`).join(" ")}</dd>` : ""}
       </dl>
       <div class="shard-block">${shardRowForBuild(b)}</div>

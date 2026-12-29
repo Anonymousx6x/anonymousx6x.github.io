@@ -30,6 +30,8 @@ const state = {
   learnSlug: null,
   listQ: { warframes: "", weapons: "", companions: "", activities: "", loadouts: "", hubloadouts: "" },
   wpClass: "",
+  wpHasBuilds: false,
+  buildStatus: "",
   issueFilters: { q: "", type: "", status: "" },
   searchIndex: null,
   farmingSlug: null,
@@ -187,6 +189,13 @@ function nextLoadoutId(prefix) {
   return prefix + "-" + state._loadoutSeq;
 }
 
+/* A build is its frame's God step when the frame record's ladder
+   ends at it (the same top step the frame page labels God). */
+function isGodBuild(build) {
+  if (!build || (build.kind !== "warframe" && build.kind !== "frame")) return false;
+  return (state.data?.frames || []).some((f) => f && (f.god === build.id || ((f.ladder || []).length && f.ladder[f.ladder.length - 1] === build.id)));
+}
+
 function renderModLines(build) {
   if (!build) return "";
   const mods = (build.mods || []).filter(Boolean);
@@ -210,9 +219,12 @@ function renderModLines(build) {
   const arc = arcanes.length
     ? `<p class="kit-shards">Arcanes: ${escapeHtml(arcanes.join(", "))}</p>`
     : `<p class="muted">Arcanes: no build for this slot lists any.</p>`;
-  const shards = (build.shards && build.shards.length)
-    ? `<p class="kit-shards">Shards: ${escapeHtml(build.shards.map((s) => UI().formatShard(s)).filter(Boolean).join("; "))}</p>`
-    : (build.kind === "warframe" ? `<p class="muted">Shards: not specified</p>` : "");
+  const shardObjs = (build.shards || []).filter((s) => s && typeof s === "object" && s.color && s.bonus);
+  const shards = shardObjs.length
+    ? `<p class="kit-shards">Shards: ${escapeHtml((UI().shardSetLines ? UI().shardSetLines(shardObjs).map((l) => l.text) : shardObjs.map((s) => UI().formatShard(s))).filter(Boolean).join("; "))}</p>`
+    : (build.kind === "warframe" || build.kind === "frame"
+      ? (isGodBuild(build) ? `<p class="muted">Shards: Archon Shards not set yet</p>` : `<p class="muted">Shards: not specified</p>`)
+      : "");
   const forma = build.forma && build.forma.total != null ? `${build.forma.total} Forma` : "Forma not listed";
   const source = UI().formatSource ? UI().formatSource(build.source) : "";
   return `<p class="muted">${escapeHtml(build.title)} · ${escapeHtml(forma)}${build.activity ? " · " + escapeHtml(build.activity) : ""}</p>
@@ -440,11 +452,15 @@ function renderPlainMods(mods) {
 function renderShardLines(shards) {
   const list = (shards || []).filter((s) => s && (typeof s === "object" ? s.color : String(s).trim()));
   if (!list.length) return "";
-  const lines = list.map((s) => {
-    if (typeof s === "string") return escapeHtml(s);
-    const text = UI().formatShard ? UI().formatShard(s) : [s.tau ? "Tauforged" : "", s.color, s.bonus].filter(Boolean).join(" ");
-    return escapeHtml(text);
-  }).filter(Boolean);
+  const objs = list.filter((s) => typeof s === "object" && s.bonus);
+  const strs = list.filter((s) => typeof s === "string");
+  /* Object shards go through the resolver as one combined line per
+     shard type (UI.shardSetLines), the same lines the build cards
+     print, instead of one raw entry per shard. */
+  const lines = [
+    ...(UI().shardSetLines && objs.length ? UI().shardSetLines(objs).map((l) => escapeHtml(l.text)) : objs.map((s) => escapeHtml(UI().formatShard ? UI().formatShard(s) : [s.tau ? "Tauforged" : "", s.color, s.bonus].filter(Boolean).join(" ")))),
+    ...strs.map((s) => escapeHtml(s))
+  ].filter(Boolean);
   if (!lines.length) return "";
   return `<p class="muted" style="margin-top:10px">Archon Shards</p><ul class="modlist">${lines.map((l) => `<li>${l}</li>`).join("")}</ul>`;
 }
@@ -1093,7 +1109,12 @@ function renderBuildsHub() {
      separate filter text. Matching mirrors the Loadouts page: frame
      name plus its loadout parts line. */
   const q = state.listQ.hubloadouts || "";
+  /* Review-status filter, on the status field the frame records
+     already carry — the same chips the Warframes page uses. */
+  const statusChips = `<div class="chips refine-row" aria-label="Refine by review status">${["", "Team-reviewed", "Not yet team-reviewed"].map((s) =>
+    `<button type="button" class="chip" data-build-status="${escapeHtml(s)}" aria-pressed="${state.buildStatus === s ? "true" : "false"}">${s || "All"}</button>`).join("")}</div>`;
   const shown = sorted.filter((f) => {
+    if (state.buildStatus && f.status !== state.buildStatus) return false;
     if (!q) return true;
     const text = f.name + " " + loadoutPartsLine(f);
     const n = window.WFSearch ? window.WFSearch.norm(text) : text.toLowerCase();
@@ -1118,6 +1139,7 @@ function renderBuildsHub() {
     <h3 class="section-title">Loadouts, the entire loadout</h3>
     <p style="margin-top:12px"><a class="chip" href="#all-round">Best All-Round loadout</a></p>
     ${listTools("hubloadouts", "Filter loadouts by frame or part")}
+    ${statusChips}
     <div class="frame-list">${allRows || noResults("No loadouts match that filter.")}</div>
     <h3 class="section-title">Builds by kind</h3>
     <div class="cat-grid">
@@ -1612,7 +1634,11 @@ function variantKitForStep(rec, fam, frameBuild, isTop) {
 function renderItemFallback(root, slug, kind, backHref, backLabel) {
   const W2 = window.WFWave2;
   if (!W2 || !W2.state || !W2.state.drops || !W2.itemBySlug || !W2.itemInfoHtml) return false;
-  const item = W2.itemBySlug(slug);
+  /* The fallback only stands in for an item of this route's own kind:
+     a slug with no weapon record must not resolve a Warframe (or any
+     other kind) just because the drops data carries it. itemBySlug's
+     kind gate decides from the item's own record. */
+  const item = W2.itemBySlug(slug, kind);
   if (!item) return false;
   const name = item.name;
   const info = W2.itemInfoHtml(name);
@@ -1878,7 +1904,7 @@ function renderWeapons() {
   const present = new Set(all.map((r) => r.kind));
   const chipDefs = [["", `All · ${all.length}`], ...WP_CLASSES.filter(([k]) => present.has(k)), ["Exalted", "Exalted"], ["Artifacts", "Artifacts"]];
   const exChips = `<div class="chips refine-row" aria-label="Refine by weapon class">${chipDefs.map(([s, label]) =>
-    `<button type="button" class="chip" data-wp-class="${escapeHtml(s)}" aria-pressed="${state.wpClass === s ? "true" : "false"}">${label}</button>`).join("")}</div>`;
+    `<button type="button" class="chip" data-wp-class="${escapeHtml(s)}" aria-pressed="${state.wpClass === s ? "true" : "false"}">${label}</button>`).join("")}<button type="button" class="chip" data-wp-has-builds aria-pressed="${state.wpHasBuilds ? "true" : "false"}">Has builds</button></div>`;
   let rows = "";
   let lead = "Every weapon in the game, A to Z. Open one for its Forma ladder, from 0 Forma up to its God build. A weapon without a ladder yet opens with its base stats and where to farm it.";
   if (state.wpClass === "Artifacts") {
@@ -1902,7 +1928,8 @@ function renderWeapons() {
     <div class="frame-list">${rows || noResults("No artifacts match that filter.")}</div>`;
     return;
   }
-  const recs = all.filter((r) => (!state.wpClass || (state.wpClass === "Exalted" ? exalted.has(r.name) : r.kind === state.wpClass)) && matchesList(r.name, state.listQ.weapons));
+  const recs = all.filter((r) => (!state.wpClass || (state.wpClass === "Exalted" ? exalted.has(r.name) : r.kind === state.wpClass)) && (!state.wpHasBuilds || (r.ladder && r.ladder.length)) && matchesList(r.name, state.listQ.weapons));
+  const wpFiltering = !!(state.wpClass || state.wpHasBuilds || String(state.listQ.weapons || "").trim());
   const hideStatus = sharedStatus(weaponRecords());
   let lastLetter = "";
   rows = recs.map((r) => {
@@ -1920,7 +1947,7 @@ function renderWeapons() {
   root.innerHTML = `${buildsSubnav("weapons")}<h1 class="section-title">Weapons</h1><p class="lead">${lead}</p>
     ${listTools("weapons", "Filter weapons")}
     ${exChips}
-    ${state.wpClass ? `<p class="muted small">Showing ${recs.length} of ${all.length} weapons</p>` : ""}
+    ${wpFiltering ? `<p class="muted small">Showing ${recs.length} of ${all.length} weapons</p>` : ""}
     <div class="frame-list">${rows || noResults("No weapons match that filter.")}</div>`;
 }
 
@@ -2346,6 +2373,29 @@ function openGuideForActivity(activityId) {
 
 /* ---------- render dispatch ---------- */
 
+/* Per-route document title: the route name, plus the item name on
+   item pages, instead of every route sharing the one static title. */
+const ROUTE_TITLES = {
+  home: "Warframe Loadouts", search: "Search", builds: "Builds", loadouts: "Loadouts", vehicles: "Vehicle Builds",
+  learn: "Understanding the Game", warframes: "Warframes", weapons: "Weapons", companions: "Companions",
+  activities: "Activities", events: "Events", "all-round": "Best All-Round", weekly: "This Week",
+  editor: "Build Your Own", "find-by-mod": "Find by Mod", saved: "Saved", issues: "Known Issues",
+  farming: "Farming", relics: "Relics", mechanics: "Mechanics", live: "Live", codex: "Codex", notfound: "Not Found"
+};
+function routeTitle() {
+  const withItem = (name) => name ? name + " · Warframe Loadouts" : "Warframe Loadouts";
+  switch (state.view) {
+    case "frame": return withItem((frameRecord(state.frameSlug) || {}).name);
+    case "weapon": return withItem((weaponRecord(state.weaponSlug) || {}).name);
+    case "companion": return withItem((companionRecord(state.companionSlug) || {}).name);
+    case "artifact": return withItem((artifactRecord(state.artifactSlug) || {}).name);
+    case "loadout": { const f = frameRecord(state.loadoutSlug); return f ? f.name + " loadout · Warframe Loadouts" : "Loadout · Warframe Loadouts"; }
+    case "learn": { const p = LEARN_PAGES.find((x) => x.slug === state.learnSlug); return p ? p.title + " · Warframe Loadouts" : "Understanding the Game · Warframe Loadouts"; }
+    case "activities": { const a = state.activityId ? findActivity(state.activityId) : null; return a ? withItem(a.name) : "Activities · Warframe Loadouts"; }
+    default: { const t = ROUTE_TITLES[state.view]; return !t || state.view === "home" ? "Warframe Loadouts" : t + " · Warframe Loadouts"; }
+  }
+}
+
 function render() {
   if (state.data) {
     $("patch-pill").textContent = "Patch " + (state.data.meta.patch || "");
@@ -2369,6 +2419,7 @@ function render() {
       : false;
     a.classList.toggle("on", on);
   });
+  document.title = routeTitle();
   if (!state.data) return;
   if (window.WFLive && window.WFLive.setActivities) window.WFLive.setActivities(state.data.activities);
   if (window.WFLive) window.WFLive.mount(["home-live", "weekly-live"], state.data.weekly);
@@ -2516,6 +2567,12 @@ async function init() {
       openLoadoutInBuilder(openLoadout.dataset.openloadout, openLoadout.dataset.activity);
       return;
     }
+    const bs = event.target.closest("[data-build-status]");
+    if (bs) {
+      state.buildStatus = bs.dataset.buildStatus || "";
+      renderBuildsHub();
+      return;
+    }
     const fs = event.target.closest("[data-frame-status]");
     if (fs) {
       state.frameStatus = fs.dataset.frameStatus || "";
@@ -2527,6 +2584,13 @@ async function init() {
     const wx = event.target.closest("[data-wp-class]");
     if (wx) {
       state.wpClass = wx.dataset.wpClass || "";
+      renderWeapons();
+      return;
+    }
+    const whb = event.target.closest("[data-wp-has-builds]");
+    if (whb) {
+      state.wpHasBuilds = !state.wpHasBuilds;
+      if (state.wpClass === "Artifacts") state.wpClass = "";
       renderWeapons();
       return;
     }

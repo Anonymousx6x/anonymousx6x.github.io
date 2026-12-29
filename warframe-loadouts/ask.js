@@ -11,6 +11,7 @@
   const SERVICE = "https://warframe-ai-proxy.anonymousx6x.workers.dev";
   const esc = (t) => String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const $ = (id) => document.getElementById(id);
+  const dataUrl = (u) => (window.__dataUrl ? window.__dataUrl(u) : u);
 
   // Privacy guard. Ask is a game guide: it does not discuss the person
   // behind this site, his family, or his friends. Each question is
@@ -104,6 +105,7 @@
   }
 
   let overlay = null;
+  let lastOpener = null;
   let dataCache = {};
 
   function buildDrawer() {
@@ -123,10 +125,10 @@
           <h3 id="ask-title">Ask Anonymousx6x</h3>
           <p class="muted">Ask about builds, farming, mechanics, known issues, or what is live right now. Answers use this app's own data first.</p>
           <div class="ask-tabs" role="tablist" aria-label="Ask or report">
-            <button type="button" class="act slim-act" data-ask-tab="ask" aria-selected="true">Ask a question</button>
-            <button type="button" class="act slim-act" data-ask-tab="feedback" aria-selected="false">Report Issue / Feedback</button>
+            <button type="button" class="act slim-act" id="ask-tab-ask" data-ask-tab="ask" role="tab" aria-controls="ask-pane-ask" aria-selected="true">Ask a question</button>
+            <button type="button" class="act slim-act" id="ask-tab-feedback" data-ask-tab="feedback" role="tab" aria-controls="ask-pane-feedback" aria-selected="false" tabindex="-1">Report Issue / Feedback</button>
           </div>
-          <div id="ask-pane-ask">
+          <div id="ask-pane-ask" role="tabpanel" aria-labelledby="ask-tab-ask">
             <form id="ask-form">
               <label class="hidden" for="ask-input">Your question</label>
               <textarea id="ask-input" class="search" rows="3" placeholder="e.g. Where do I farm Argon Crystals?" style="width:100%;resize:vertical"></textarea>
@@ -135,14 +137,14 @@
             </form>
             <div id="ask-thread" aria-live="polite"></div>
           </div>
-          <div id="ask-pane-feedback" hidden>
+          <div id="ask-pane-feedback" role="tabpanel" aria-labelledby="ask-tab-feedback" hidden>
             <form id="feedback-form" method="POST" enctype="multipart/form-data"
               action="https://formsubmit.co/4597714106c5f7308619bc0f6911982c" target="wf-feedback-frame">
               <label class="hidden" for="feedback-input">Your feedback</label>
               <textarea id="feedback-input" name="message" class="search" rows="4" required
                 placeholder="What went wrong, or what would you like to see?" style="width:100%;resize:vertical"></textarea>
-              <p class="muted">You can attach a screenshot if it helps show the issue.</p>
-              <p><input type="file" id="feedback-file" name="attachment" accept="image/*"></p>
+              <p class="muted" id="feedback-file-label">You can attach a screenshot if it helps show the issue.</p>
+              <p><input type="file" id="feedback-file" name="attachment" accept="image/*" aria-labelledby="feedback-file-label"></p>
               <input type="hidden" name="_subject" value="Warframe Loadouts feedback">
               <input type="hidden" name="_template" value="table">
               <input type="hidden" name="_captcha" value="false">
@@ -201,14 +203,18 @@
     buildDrawer();
     $("ask-pane-ask").hidden = which !== "ask";
     $("ask-pane-feedback").hidden = which !== "feedback";
-    overlay.querySelectorAll("[data-ask-tab]").forEach((b) =>
-      b.setAttribute("aria-selected", b.dataset.askTab === which ? "true" : "false"));
+    overlay.querySelectorAll("[data-ask-tab]").forEach((b) => {
+      b.setAttribute("aria-selected", b.dataset.askTab === which ? "true" : "false");
+      b.tabIndex = b.dataset.askTab === which ? 0 : -1;
+    });
     const input = which === "ask" ? $("ask-input") : $("feedback-input");
     if (input) input.focus();
   }
 
-  function openDrawer(tab) {
+  function openDrawer(tab, opener) {
     buildDrawer();
+    if (opener) lastOpener = opener;
+    else if (document.activeElement && !overlay.contains(document.activeElement)) lastOpener = document.activeElement;
     overlay.hidden = false;
     overlay.setAttribute("aria-hidden", "false");
     document.body.classList.add("drawer-open");
@@ -220,11 +226,28 @@
     overlay.hidden = true;
     overlay.setAttribute("aria-hidden", "true");
     document.body.classList.remove("drawer-open");
+    if (lastOpener && document.contains(lastOpener) && typeof lastOpener.focus === "function") lastOpener.focus();
+    lastOpener = null;
+  }
+
+  function trapTab(event) {
+    const focusables = [...overlay.querySelectorAll("button, input, textarea, select, a[href], [tabindex]")]
+      .filter((el) => !el.disabled && el.tabIndex >= 0 && el.getClientRects().length);
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
   }
 
   async function loadData(name) {
     if (dataCache[name]) return dataCache[name];
-    const res = await fetch("data/" + name, { cache: "force-cache" });
+    const res = await fetch(dataUrl("data/" + name), { cache: "force-cache" });
     if (!res.ok) throw new Error(name + " HTTP " + res.status);
     dataCache[name] = await res.json();
     return dataCache[name];
@@ -232,7 +255,7 @@
 
   async function loadRoot(name) {
     if (dataCache["root:" + name]) return dataCache["root:" + name];
-    const res = await fetch(name, { cache: "force-cache" });
+    const res = await fetch(dataUrl(name), { cache: "force-cache" });
     if (!res.ok) throw new Error(name + " HTTP " + res.status);
     dataCache["root:" + name] = await res.json();
     return dataCache["root:" + name];
@@ -294,7 +317,7 @@
         // Relic reward tables for the matched item and its parts.
         const relics = await loadData("relics.json");
         const names = hits.map((h) => String(h.name).toLowerCase());
-        for (const relic of relics.relics || []) {
+        for (const relic of Object.values(relics.relics || {})) {
           const rewards = (relic.rewards || []).filter((r) => names.some((n) => String(r.item || "").toLowerCase().startsWith(n)));
           if (rewards.length) {
             push("Relic " + relic.name + (relic.vaulted ? " (Vaulted)" : ""),
@@ -324,8 +347,8 @@
       const issues = await loadData("issues.json");
       const rows = issues.issues || issues.items || (Array.isArray(issues) ? issues : []);
       for (const row of rows) {
-        if (matches((row.title || "") + " " + (row.detail || row.text || ""), terms)) {
-          push("Known issue " + (row.title || ""), (row.detail || row.text || "") + (row.status ? " Status: " + row.status : ""));
+        if (matches((row.title || "") + " " + (row.summary || "") + " " + ((row.symptoms || []).join(" ")) + " " + ((row.affected || []).join(" ")), terms)) {
+          push("Known issue " + (row.title || ""), (row.summary || "") + (row.impact_on_builds ? " Impact on builds: " + row.impact_on_builds : "") + (row.status ? " Status: " + row.status : ""));
         }
       }
     } catch { /* best-effort */ }
@@ -342,12 +365,12 @@
       const builds = await loadRoot("builds.json");
       for (const frame of builds.frames || []) {
         if (matches(frame.name, terms)) {
-          push("Build " + frame.name, "Status " + (frame.status || "") + ", " + ((frame.steps || []).length) + " ladder steps from 0 Forma to God.");
+          push("Build " + frame.name, "Status " + (frame.status || "") + ", " + ((frame.ladder || []).length) + " ladder steps from 0 Forma to God.");
         }
       }
       for (const qb of builds.quickBuilds || []) {
-        if (matches((qb.name || "") + " " + (qb.frame || ""), terms)) {
-          push("Quick Build " + (qb.name || ""), "Frame " + (qb.frame || "") + ", Forma " + (qb.forma != null ? qb.forma : ""));
+        if (matches((qb.title || "") + " " + (qb.item || ""), terms)) {
+          push("Quick Build " + (qb.title || ""), "Item " + (qb.item || "") + ", Forma " + (qb.forma && typeof qb.forma === "object" ? (qb.forma.total != null ? qb.forma.total : "") : (qb.forma != null ? qb.forma : "")));
         }
       }
     } catch { /* best-effort */ }
@@ -427,10 +450,13 @@
   }
 
   document.addEventListener("click", (event) => {
-    if (event.target.closest("[data-open-ask]")) openDrawer("ask");
-    if (event.target.closest("[data-open-feedback]")) openDrawer("feedback");
+    const askOpener = event.target.closest("[data-open-ask]");
+    if (askOpener) openDrawer("ask", askOpener);
+    const feedbackOpener = event.target.closest("[data-open-feedback]");
+    if (feedbackOpener) openDrawer("feedback", feedbackOpener);
   });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && overlay && !overlay.hidden) closeDrawer();
+    if (event.key === "Tab" && overlay && !overlay.hidden) trapTab(event);
   });
 })();

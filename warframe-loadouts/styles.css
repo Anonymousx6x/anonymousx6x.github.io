@@ -1091,6 +1091,14 @@ a.card { text-decoration: none; }
    into whatever room is left and ellipsizes there. The review pill is
    pinned at the right by its own flex rule below. */
 .frame-name { font-size: 1.08rem; font-weight: 620; flex: 0 0 auto; white-space: nowrap; }
+/* The full-name rule above is for loadout and frame rows, whose names
+   are short. Learn index rows carry long page titles in the same
+   .frame-name span, and at phone width a nowrap title (463px of it on
+   a 390px screen) pushed the whole Learn page sideways. Inside the
+   Learn panel the name may shrink and wrap; the subtitle still drops
+   to its own line under the phone rule below. */
+#panel-learn .frame-name { flex: 1 1 auto; min-width: 0; white-space: normal; overflow-wrap: break-word; }
+#panel-learn .learn-num { flex: 0 0 auto; }
 .frame-tiers { margin-left: auto; font-size: 0.9rem; flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: right; }
 .frame-row .pill { flex: 0 0 auto; }
 
@@ -1111,6 +1119,19 @@ a.card { text-decoration: none; }
 .week-card, .loadout-card { overflow-wrap: break-word; }
 .week-card .loadout-card-head > *, .loadout-card .loadout-card-head > * { min-width: 0; }
 .flags { min-width: 0; }
+
+/* Phone width: a This Week card's tag, review pill, and source badge
+   sit in one wrapping row inside the card head; the pill and badge
+   are inline-flex with long single-line labels, and together they
+   measured 391.7px on a 390px viewport. Inside the weekly panel they
+   may shrink and their labels may wrap, so the row always fits the
+   card. Desktop keeps the single-line pills. */
+@media (max-width: 640px) {
+  #panel-weekly .week-card { overflow-x: clip; }
+  #panel-weekly .pill, #panel-weekly .tag-source, #panel-weekly .flag { min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: break-word; }
+  #panel-weekly .loadout-card-head, #panel-weekly .kit-head, #panel-weekly .flags { min-width: 0; max-width: 100%; }
+  #panel-weekly .loadout-toggle { min-width: 0; }
+}
 
 .frame-head {
   display: flex;
