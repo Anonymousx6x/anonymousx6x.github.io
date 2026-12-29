@@ -384,8 +384,18 @@
     }
     const q = state.codexQ || "";
     const needle = q.toLowerCase().trim();
+    /* Candidate #29 (owner-approved): the hub prints the true total
+       and per-section counts, counted from the loaded data itself —
+       never a number carried in from anywhere else. */
+    const codexCounts = {
+      enemies: ((state.enemies || {}).enemies || []).length,
+      nodes: ((state.nodes || {}).nodes || []).length,
+      quests: ((state.quests || {}).quests || []).length,
+      artifacts: ((state.artifacts || {}).items || []).length
+    };
+    const codexTotal = codexCounts.enemies + codexCounts.nodes + codexCounts.quests + codexCounts.artifacts;
     const tabs = [["enemies", "Enemies"], ["nodes", "Nodes"], ["quests", "Quests"], ["artifacts", "Artifacts"]]
-      .map(([id, label]) => `<button type="button" class="chip" data-codex-section="${id}" aria-pressed="${section === id ? "true" : "false"}">${label}</button>`).join("");
+      .map(([id, label]) => `<button type="button" class="chip" data-codex-section="${id}" aria-pressed="${section === id ? "true" : "false"}">${label} (${codexCounts[id].toLocaleString("en-US")})</button>`).join("");
     let body = "";
     if (section === "enemies") {
       const allEnemies = ((state.enemies || {}).enemies || []);
@@ -451,7 +461,7 @@
       body = `<div class="week-grid">${list.map((x) => `<article class="week-card" id="quest-${esc(slugify(x.name))}"><span class="group-tag">${esc(x.type || "Quest")}</span><h3>${esc(x.name)}</h3><p>${esc(x.description || "")}</p></article>`).join("") || "<p class='muted'>No quests match that filter.</p>"}</div>`;
     }
     rootEl.innerHTML = `<h1 class="section-title">Codex</h1>
-      <p class="lead">Every enemy, mission node, quest, and Tektolyst Artifact the app carries data for: enemy drop lists, node factions and levels, quest briefings, and the artifacts' schools, costs, strikes, and ways.</p>
+      <p class="lead">Every enemy, mission node, quest, and Tektolyst Artifact the app carries data for: enemy drop lists, node factions and levels, quest briefings, and the artifacts' schools, costs, strikes, and ways. ${codexTotal.toLocaleString("en-US")} entries in all.</p>
       <div class="list-tools">
         <input class="search" id="codex-search" data-codex-q type="search" placeholder="Search enemies, nodes, quests, artifacts" aria-label="Search enemies, nodes, quests, artifacts" value="${esc(q)}" autocomplete="off">
         <div class="chips">${tabs}</div>
