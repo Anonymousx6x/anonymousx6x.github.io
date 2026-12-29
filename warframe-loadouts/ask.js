@@ -281,21 +281,75 @@
     return dropsMerged;
   }
 
+  // Question glue words carry no matching signal: left in, they made
+  // nearly every card in the data "match" a plain question, and the
+  // sections that matched everything flooded the context before the
+  // section the question was actually about was reached.
+  const STOPWORDS = new Set([
+    "the", "a", "an", "and", "or", "of", "to", "in", "on", "at", "for",
+    "with", "without", "from", "into", "about", "over", "under",
+    "what", "which", "who", "whom", "whose", "when", "where", "why", "how",
+    "is", "are", "was", "were", "be", "been", "being", "am",
+    "do", "does", "did", "can", "could", "should", "would", "will",
+    "i", "me", "my", "you", "your", "it", "its", "this", "that", "there", "here",
+    "best", "good", "great", "top", "build", "builds", "loadout", "loadouts",
+    "setup", "please", "tell", "show", "give", "get", "got", "use", "using",
+    "need", "want", "any", "some", "work", "works", "working"
+  ]);
+
   function termsOf(question) {
-    return [...new Set(String(question).toLowerCase().split(/[^a-z0-9']+/).filter((w) => w.length >= 3))];
+    return [...new Set(String(question).toLowerCase().split(/[^a-z0-9']+/).filter((w) => w.length >= 3 && !STOPWORDS.has(w)))];
+  }
+
+  function escRe(t) { return t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+
+  // Match strength of a text against the question terms: 3 when the
+  // question names the text's own name outright, 2 when a term matches
+  // on a word boundary, 1 for a raw substring match (long terms only),
+  // 0 for no match. Sections rank by this and keep only their top few,
+  // so a common word inside a long card can no longer outrank the item
+  // the question actually names.
+  function matchScore(text, terms, name) {
+    const hay = String(text || "").toLowerCase();
+    if (name) {
+      const n = String(name).toLowerCase().replace(/[^a-z0-9']+/g, " ").replace(/\s+/g, " ").trim();
+      if (n.length >= 3 && terms.join(" ").includes(n)) return 3;
+    }
+    let best = 0;
+    for (const t of terms) {
+      if (new RegExp("(?:^|[^a-z0-9'])" + escRe(t) + "(?:$|[^a-z0-9'])").test(hay)) return 2;
+      if (t.length >= 5 && hay.includes(t)) best = 1;
+    }
+    return best;
   }
 
   function matches(text, terms) {
-    const hay = String(text || "").toLowerCase();
-    return terms.some((t) => hay.includes(t));
+    return matchScore(text, terms) > 0;
+  }
+
+  // Reader-facing form for a live-record timestamp: a dated local time
+  // in America/New_York, labelled Eastern, never the raw ISO string.
+  function fmtEastern(iso) {
+    const d = new Date(iso);
+    if (!iso || isNaN(d.getTime())) return "";
+    return new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/New_York", weekday: "short", month: "short", day: "numeric",
+      hour: "numeric", minute: "2-digit"
+    }).format(d) + " Eastern";
   }
 
   async function buildContext(question) {
     const terms = termsOf(question);
-    const parts = [];
-    const push = (label, text) => {
-      if (text) parts.push(label + ": " + String(text).slice(0, 900));
+    // Sections are collected separately, capped per section, and then
+    // assembled with the section the question is about first. Builds
+    // always sit in the first two slots: a build question leads with
+    // build cards, and no other section's matches can push builds past
+    // the 9,000-char cap again.
+    const sections = { drops: [], builds: [], farming: [], mechanics: [], issues: [], live: [] };
+    const pushTo = (sec, label, text) => {
+      if (text) sections[sec].push(label + ": " + String(text).slice(0, 900));
     };
+    const ranked = (rows) => rows.filter((r) => r.score > 0).sort((a, b) => b.score - a.score);
     try {
       // Item acquisition entries. This is the section whose absence made the
       // Ask AI invent prices and relics: drops.json carries every item's
@@ -310,70 +364,93 @@
       hits.sort((a, b) => String(b.name).length - String(a.name).length);
       for (const item of hits.slice(0, 2)) {
         const srcs = (item.sources || []).slice(0, 10).map((s) =>
-          (s.place || s.kind || "") + (s.detail ? " — " + s.detail : "") + (s.vaulted ? " (Vaulted)" : "")).join("; ");
-        push("Item " + item.name, "Fastest: " + (item.fastest || "") + (srcs ? ". Sources: " + srcs : ""));
+          (s.place || s.kind || "") + (s.detail ? " — " + s.detail : "") +
+          // Many detail strings already end with the vaulted marker;
+          // appending it again printed "(Vaulted) (Vaulted)".
+          (s.vaulted && !/\(Vaulted\)\s*$/.test(String(s.detail || "")) ? " (Vaulted)" : "")).join("; ");
+        pushTo("drops", "Item " + item.name, "Fastest: " + (item.fastest || "") + (srcs ? ". Sources: " + srcs : ""));
       }
       if (hits.length) {
         // Relic reward tables for the matched item and its parts.
         const relics = await loadData("relics.json");
         const names = hits.map((h) => String(h.name).toLowerCase());
+        let relicPushes = 0;
         for (const relic of Object.values(relics.relics || {})) {
+          if (relicPushes >= 3) break;
           const rewards = (relic.rewards || []).filter((r) => names.some((n) => String(r.item || "").toLowerCase().startsWith(n)));
           if (rewards.length) {
-            push("Relic " + relic.name + (relic.vaulted ? " (Vaulted)" : ""),
+            relicPushes += 1;
+            pushTo("drops", "Relic " + relic.name + (relic.vaulted ? " (Vaulted)" : ""),
               rewards.map((r) => r.item + " " + (r.rarity || "")).join("; "));
           }
         }
       }
     } catch { /* context is best-effort */ }
     try {
+      const builds = await loadRoot("builds.json");
+      const frameRows = ranked((builds.frames || []).map((frame) => ({
+        score: matchScore(frame.name, terms, frame.name),
+        text: () => pushTo("builds", "Build " + frame.name, "Status " + (frame.status || "") + ", " + ((frame.ladder || []).length) + " ladder steps from 0 Forma to God.")
+      })));
+      frameRows.slice(0, 3).forEach((r) => r.text());
+      const qbRows = ranked((builds.quickBuilds || []).map((qb) => ({
+        score: matchScore((qb.title || "") + " " + (qb.item || ""), terms, qb.item),
+        text: () => pushTo("builds", "Quick Build " + (qb.title || ""), "Item " + (qb.item || "") + ", Forma " + (qb.forma && typeof qb.forma === "object" ? (qb.forma.total != null ? qb.forma.total : "") : (qb.forma != null ? qb.forma : "")))
+      })));
+      qbRows.slice(0, 6).forEach((r) => r.text());
+    } catch { /* best-effort */ }
+    try {
       const farming = await loadData("farming.json");
-      for (const card of (farming.resources || []).slice(0, 400)) {
-        if (matches(card.name + " " + (card.aliases || []).join(" ") + " " + card.category, terms)) {
-          push("Farming card " + card.name, card.fastest + (card.best ? " Best: " + card.best.method : ""));
-        }
-      }
+      const rows = ranked((farming.resources || []).slice(0, 400).map((card) => ({
+        score: matchScore(card.name + " " + (card.aliases || []).join(" ") + " " + card.category, terms, card.name),
+        text: () => pushTo("farming", "Farming card " + card.name, card.fastest + (card.best ? " Best: " + card.best.method : ""))
+      })));
+      rows.slice(0, 3).forEach((r) => r.text());
     } catch { /* context is best-effort */ }
     try {
       const mech = await loadData("mechanics.json");
-      const rows = mech.playbooks || mech.topics || mech.entries || [];
-      for (const row of rows) {
-        if (matches((row.title || "") + " " + (row.text || row.body || ""), terms)) {
-          push("Mechanics " + (row.title || ""), row.text || row.body || "");
-        }
-      }
+      const rows = ranked((mech.playbooks || mech.topics || mech.entries || []).map((row) => ({
+        score: matchScore((row.title || "") + " " + (row.text || row.body || ""), terms, row.title),
+        text: () => pushTo("mechanics", "Mechanics " + (row.title || ""), row.text || row.body || "")
+      })));
+      rows.slice(0, 3).forEach((r) => r.text());
     } catch { /* best-effort */ }
     try {
       const issues = await loadData("issues.json");
-      const rows = issues.issues || issues.items || (Array.isArray(issues) ? issues : []);
-      for (const row of rows) {
-        if (matches((row.title || "") + " " + (row.summary || "") + " " + ((row.symptoms || []).join(" ")) + " " + ((row.affected || []).join(" ")), terms)) {
-          push("Known issue " + (row.title || ""), (row.summary || "") + (row.impact_on_builds ? " Impact on builds: " + row.impact_on_builds : "") + (row.status ? " Status: " + row.status : ""));
-        }
-      }
+      const rows = ranked((issues.issues || issues.items || (Array.isArray(issues) ? issues : [])).map((row) => ({
+        score: matchScore((row.title || "") + " " + (row.summary || "") + " " + ((row.symptoms || []).join(" ")) + " " + ((row.affected || []).join(" ")), terms, row.title),
+        text: () => pushTo("issues", "Known issue " + (row.title || ""), (row.summary || "") + (row.impact_on_builds ? " Impact on builds: " + row.impact_on_builds : "") + (row.status ? " Status: " + row.status : ""))
+      })));
+      rows.slice(0, 2).forEach((r) => r.text());
     } catch { /* best-effort */ }
     try {
       const live = (window.WFLive && window.WFLive.data) || (await loadData("live.json"));
       const bits = [];
-      if (live.sortie) bits.push("Sortie: " + live.sortie.boss + " until " + live.sortie.expiry);
-      if (live.archonHunt) bits.push("Archon Hunt: " + live.archonHunt.archon + " until " + live.archonHunt.expiry);
-      if (live.baro) bits.push("Baro Ki'Teer: " + live.baro.status + " at " + live.baro.relay);
+      if (live.sortie) bits.push("Sortie: " + live.sortie.boss + " until " + fmtEastern(live.sortie.expiry));
+      if (live.archonHunt) bits.push("Archon Hunt: " + live.archonHunt.archon + " until " + fmtEastern(live.archonHunt.expiry));
+      if (live.baro) {
+        const b = live.baro;
+        bits.push("Baro Ki'Teer: " + b.status + " at " + b.relay +
+          (b.here
+            ? (b.expiry ? ", departs " + fmtEastern(b.expiry) : "")
+            : (b.activation ? ", arrives " + fmtEastern(b.activation) : "") + (b.expiry ? ", departs " + fmtEastern(b.expiry) : "")));
+      }
       if (live.circuit) bits.push("Circuit Steel Path picks: " + (live.circuit.steelPath || []).join(", "));
-      push("Live now (fetched " + (live.fetchedAt || "") + ")", bits.join(". "));
+      pushTo("live", "Live now (fetched " + (live.fetchedAt || "") + ")", bits.join(". "));
     } catch { /* best-effort */ }
-    try {
-      const builds = await loadRoot("builds.json");
-      for (const frame of builds.frames || []) {
-        if (matches(frame.name, terms)) {
-          push("Build " + frame.name, "Status " + (frame.status || "") + ", " + ((frame.ladder || []).length) + " ladder steps from 0 Forma to God.");
-        }
-      }
-      for (const qb of builds.quickBuilds || []) {
-        if (matches((qb.title || "") + " " + (qb.item || ""), terms)) {
-          push("Quick Build " + (qb.title || ""), "Item " + (qb.item || "") + ", Forma " + (qb.forma && typeof qb.forma === "object" ? (qb.forma.total != null ? qb.forma.total : "") : (qb.forma != null ? qb.forma : "")));
-        }
-      }
-    } catch { /* best-effort */ }
+    const q = String(question || "").toLowerCase();
+    let order;
+    if (/\b(build|loadout|forma|mod|mods|setup|god|budget)\b/.test(q) && sections.builds.length) {
+      order = ["builds", "drops", "farming", "mechanics", "issues", "live"];
+    } else if (/\b(farm|farming|drop|drops|where|get|obtain|acquire|find)\b/.test(q)) {
+      order = ["drops", "farming", "builds", "mechanics", "issues", "live"];
+    } else if (/\bhow\b/.test(q) && sections.mechanics.length) {
+      order = ["mechanics", "builds", "drops", "farming", "issues", "live"];
+    } else {
+      order = ["drops", "builds", "farming", "mechanics", "issues", "live"];
+    }
+    const parts = [];
+    for (const sec of order) parts.push(...sections[sec]);
     return parts.join("\n").slice(0, 9000);
   }
 
@@ -459,4 +536,7 @@
     if (event.key === "Escape" && overlay && !overlay.hidden) closeDrawer();
     if (event.key === "Tab" && overlay && !overlay.hidden) trapTab(event);
   });
+
+  // Exposed for automated checks of the context assembly.
+  window.WFAsk = { buildContext, termsOf };
 })();

@@ -619,9 +619,12 @@
     const opLine = [op.school, op.amp, op.magus, op.ampArcanes, tek.artifact && ("Tektolyst " + tek.artifact), (tek.mods || []).length && ("mods: " + tek.mods.join(", ")), tek.arcane && ("arcane " + tek.arcane)].filter(Boolean).join(". ");
     const ve = b.vehicles || {};
     const veh = [ve.archwing && ve.archwing.name, ve.archgun && ve.archgun.name, ve.archmelee && ve.archmelee.name].filter(Boolean).join(", ");
+    const reviewLine = statusLabel(b) === STATUS_AGREED
+      ? "This is a Team-reviewed loadout."
+      : "This loadout is Not yet team-reviewed.";
     return `<h3 id="guide-title">How to use this build</h3>
       <p class="muted">${esc(name)}</p>
-      <p class="muted small">This is a Team-reviewed loadout.</p>
+      <p class="muted small">${esc(reviewLine)}</p>
       <h4>Playstyle</h4>${why}
       ${b.test ? `<p>${esc(b.test)}</p>` : ""}
       <h4>Ability and combo use</h4><p>${esc(b.role || summary)}</p>

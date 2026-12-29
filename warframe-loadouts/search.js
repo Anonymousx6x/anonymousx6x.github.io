@@ -580,5 +580,31 @@
     return [...map.entries()].map(([group, items]) => ({ group, items }));
   }
 
+  /* Combobox state for the global search input: the markup gives the
+     input role="combobox" with aria-controls pointing at the results
+     dropdown, and aria-expanded mirrors the dropdown here. The app
+     opens and closes the dropdown by toggling its hidden class and
+     filling its contents, so watch both. */
+  function syncCombobox() {
+    const input = document.getElementById("global-search-input");
+    const drop = document.getElementById("global-search-drop");
+    if (!input || !drop) return;
+    const open = !drop.classList.contains("hidden") && drop.innerHTML.trim() !== "";
+    input.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  if (typeof document !== "undefined") {
+    const startComboboxSync = () => {
+      const drop = document.getElementById("global-search-drop");
+      if (drop && typeof MutationObserver !== "undefined") {
+        new MutationObserver(syncCombobox).observe(drop, { attributes: true, attributeFilter: ["class"], childList: true });
+      }
+      document.addEventListener("input", (event) => { if (event.target && event.target.id === "global-search-input") syncCombobox(); }, true);
+      document.addEventListener("click", syncCombobox, true);
+      syncCombobox();
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startComboboxSync);
+    else startComboboxSync();
+  }
+
   root.WFSearch = { buildIndex, search, groupResults, slugify, norm, compact };
 })(typeof window !== "undefined" ? window : globalThis);

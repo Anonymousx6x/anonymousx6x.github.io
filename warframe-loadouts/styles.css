@@ -1131,6 +1131,20 @@ a.card { text-decoration: none; }
   #panel-weekly .pill, #panel-weekly .tag-source, #panel-weekly .flag { min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: break-word; }
   #panel-weekly .loadout-card-head, #panel-weekly .kit-head, #panel-weekly .flags { min-width: 0; max-width: 100%; }
   #panel-weekly .loadout-toggle { min-width: 0; }
+  /* The same treatment for the loadout-card BODY inside .suggested-kit:
+     the head-only guards above left the kit-grid rows, capacity lines,
+     and body text with their intrinsic min-content widths, so the clip
+     rule silently cut body words at phone widths. Grid children and
+     text containers may shrink to zero and long words may break
+     anywhere; the clip on .week-card stays only as a backstop. */
+  #panel-weekly .suggested-kit, #panel-weekly .suggested-kit * { min-width: 0; }
+  #panel-weekly .kit-grid { max-width: 100%; }
+  #panel-weekly .kit-grid > *, #panel-weekly .kit-piece { min-width: 0; max-width: 100%; }
+  #panel-weekly .suggested-kit p, #panel-weekly .suggested-kit li,
+  #panel-weekly .kit-intro, #panel-weekly .kit-note,
+  #panel-weekly .loadout-card p, #panel-weekly .loadout-card li {
+    overflow-wrap: anywhere; white-space: normal; max-width: 100%;
+  }
 }
 
 .frame-head {

@@ -357,7 +357,15 @@
   }
 
   function abilitiesHtml(frameName) {
-    const abilities = ((state.drops && state.drops.stats && state.drops.stats.abilities) || []).filter((a) => a.frame === frameName);
+    const all = (state.drops && state.drops.stats && state.drops.stats.abilities) || [];
+    let abilities = all.filter((a) => a.frame === frameName);
+    if (!abilities.length) {
+      // A frame with no ability records under its exact name (a Prime
+      // whose records were never added) falls back to the base frame's
+      // records rather than rendering no Abilities section at all.
+      const baseName = String(frameName || "").replace(/ Prime$/, "");
+      if (baseName !== frameName) abilities = all.filter((a) => a.frame === baseName);
+    }
     if (!abilities.length) return "";
     return `<section class="abilities-block"><h3 class="section-title">Abilities</h3>
       <div class="week-grid">${abilities.map((a) => `<article class="week-card"><span class="group-tag">${esc(a.frame)}</span><h3>${esc(a.name)}</h3><p>${esc(a.description || "")}</p><p class="kit-actions">${farmButton(a.name, "item")}</p></article>`).join("")}</div></section>`;

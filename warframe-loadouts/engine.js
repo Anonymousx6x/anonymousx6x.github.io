@@ -209,6 +209,19 @@
       states = next;
     });
     let best = null;
+    // Umbral Forma is a last resort: a candidate that spends one is
+    // only eligible when no candidate without one fits the identical
+    // mod set at identical ranks. A fitting no-Umbra candidate beats
+    // every Umbra candidate outright, whatever the totals; Umbra
+    // candidates compete only among themselves.
+    function isBetter(cand, cur) {
+      if (!cur) return true;
+      const candU = cand.umbra > 0, curU = cur.umbra > 0;
+      if (candU !== curU) return !candU;
+      if (cand.total !== cur.total) return cand.total < cur.total;
+      if (cand.umbra !== cur.umbra) return cand.umbra < cur.umbra;
+      return cand.remaining > cur.remaining;
+    }
     states.forEach((st, key) => {
       const counts = key.split(",").map(Number);
       let regular = 0, umbra = 0, ok = true;
@@ -237,7 +250,7 @@
             total: k, regular: regular + stanceForma + (k - polarityTotal), umbra, stanceForma,
             spareForma: k - polarityTotal, remaining, path: st.path, base, stanceBonus: sv
           };
-          if (!best || cand.total < best.total || (cand.total === best.total && cand.remaining > best.remaining)) best = cand;
+          if (isBetter(cand, best)) best = cand;
         }
       }
     });
