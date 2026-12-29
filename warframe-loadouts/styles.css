@@ -344,6 +344,7 @@ h1 {
 
 .flags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; }
 
+.card-meta { color: var(--muted); font-size: 13px; margin: 2px 0 6px; }
 .flag {
   font-size: 11px;
   letter-spacing: 0.04em;

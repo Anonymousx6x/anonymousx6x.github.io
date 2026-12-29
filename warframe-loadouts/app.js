@@ -718,11 +718,21 @@ function activityCard(item) {
   const flags = (item.flags || []).map((flag) => `<span class="flag">${escapeHtml(flag)}</span>`).join("");
   const count = item.subActivities ? `<span class="muted">${item.subActivities.length} sub-cards</span>` : "";
   const pill = isFilledLoadout(item.build) ? statusPill(item.build) : "";
+  /* Candidate #37 (owner-approved): every activity record carries
+     its enemy level and faction, but the card never printed them.
+     The group tag above already names the mission type. Enemy
+     health and armor are not printed: no record carries them per
+     activity — they scale with the exact node and level — so no
+     number is guessed. */
+  const meta = (item.level || item.faction)
+    ? `<p class="card-meta">${item.level ? `Enemy level ${escapeHtml(item.level)}` : ""}${item.level && item.faction ? " · " : ""}${item.faction ? escapeHtml(item.faction) : ""}</p>`
+    : "";
   return `<article class="card">
     <a class="card-link" href="#activities/${item.id}">
       <span class="group-tag">${escapeHtml(item.group)}</span>
       <h3>${escapeHtml(item.name)}</h3>
       <p>${escapeHtml(item.summary || "")}</p>
+      ${meta}
       ${count}
       <div class="flags">${flags}</div>
     </a>
