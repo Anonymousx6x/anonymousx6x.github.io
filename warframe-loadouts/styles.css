@@ -1793,31 +1793,75 @@ body.sheet-open { overflow: hidden; }
 
 /* ---------- Grouped top navigation (improvement candidate #1) ----------
    Owner-approved 2026-12-29, passed by all three reviewers in the
-   agreement pass. The 15 section links sit in six visible groups with
-   short labels; every section stays visible in the header and one tap
-   away. Nothing hides behind a toggle: the owner personally rejected
-   the version that folded the links behind a Sections button. */
+   agreement pass; the final form is the owner's own, set from his
+   screenshot of the live header the same day: the purple group words
+   (Builds, Play, Live, Learn, Issues) are the main categories, and
+   their pages sit under them as sub-categories in a dropdown — open
+   on hover on a PC, on tap on a phone. Home stays a plain link. */
 .topnav { gap: 4px 0; }
 .nav-group {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 2px 12px;
   padding: 0 16px;
 }
 .nav-group:first-child { padding-left: 4px; }
 .nav-group + .nav-group { border-left: 1px solid var(--line); }
-.nav-group-label {
-  font-size: 0.68rem;
+.nav-group-btn {
+  background: none;
+  border: 0;
+  padding: 8px 2px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: inherit;
+  font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--violet);
   white-space: nowrap;
+  cursor: pointer;
 }
-.nav-group.on .nav-group-label { color: var(--text); }
+.nav-group-btn::after { content: "▾"; font-size: 0.7rem; letter-spacing: 0; }
+.nav-group.on .nav-group-btn { color: var(--text); }
+.nav-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 8px;
+  z-index: 45;
+  min-width: 190px;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.nav-menu a {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-bottom: 0;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.nav-menu a:hover, .nav-menu a.on { background: var(--surface-2); }
+@media (hover: hover) and (pointer: fine) {
+  .nav-group:hover .nav-menu, .nav-group:focus-within .nav-menu { display: flex; }
+}
+.nav-group.open .nav-menu { display: flex; }
 @media (max-width: 760px) {
+  /* On phones the nav wraps instead of scrolling sideways: a
+     sideways-scrolling row would clip the open dropdown. */
+  .topnav { flex-wrap: wrap; overflow: visible; -webkit-mask-image: none; mask-image: none; }
   .nav-group { flex: 0 0 auto; padding: 0 12px; }
   .nav-group:first-child { padding-left: 2px; }
+  .nav-menu { left: 0; }
 }
 
 /* ---------- Phone header: shorter, search stays at the top (candidate #2) ----------

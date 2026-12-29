@@ -2841,6 +2841,35 @@ async function init() {
       if (drop) drop.classList.add("hidden");
     }
   });
+  /* Nav dropdowns (candidate #1, the owner's own form): a tap on a
+     group button opens its menu and closes the others; a tap anywhere
+     else, a tap on a menu link, or Escape closes them. On a PC the
+     menus also open on hover, through the stylesheet alone. */
+  const closeNavMenus = () => {
+    document.querySelectorAll(".nav-group.open").forEach((g) => {
+      g.classList.remove("open");
+      const btn = g.querySelector(".nav-group-btn");
+      if (btn) btn.setAttribute("aria-expanded", "false");
+    });
+  };
+  document.addEventListener("click", (event) => {
+    const btn = event.target.closest(".nav-group-btn");
+    if (btn) {
+      const group = btn.closest(".nav-group");
+      const wasOpen = group.classList.contains("open");
+      closeNavMenus();
+      if (!wasOpen) {
+        group.classList.add("open");
+        btn.setAttribute("aria-expanded", "true");
+      }
+      return;
+    }
+    if (!event.target.closest(".nav-menu")) closeNavMenus();
+    else closeNavMenus();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeNavMenus();
+  });
   document.body.addEventListener("click", (event) => {
     const showAll = event.target.closest("[data-search-showall]");
     if (showAll) {

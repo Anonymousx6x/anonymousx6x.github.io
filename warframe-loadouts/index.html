@@ -5,7 +5,7 @@
   <script>/* Data version: every static data file is fetched with ?v=<version> and force-cache,
        so repeat visits read data from the browser cache and only re-fetch when a
        publish bumps this version. Live world-state data is never versioned. */
-  window.__dv = "20261229r75";
+  window.__dv = "20261229r76";
   window.__dataUrl = function (u) { return u + (u.indexOf("?") >= 0 ? "&" : "?") + "v=" + window.__dv; };</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -26,7 +26,7 @@
   <meta name="twitter:title" content="Warframe Loadouts">
   <meta name="twitter:description" content="Riven-free builds, 0 Forma to God. Every frame, weapon, companion and vehicle, with farming guides and live timers.">
   <meta name="twitter:image" content="https://anonymousx6x.github.io/warframe-loadouts/favicon.svg">
-  <link rel="stylesheet" href="styles.css?v=20261229r75">
+  <link rel="stylesheet" href="styles.css?v=20261229r76">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -49,34 +49,44 @@
         <div class="nav-group" role="group" aria-label="Home">
           <a href="#home" data-nav="home">Home</a>
         </div>
-        <div class="nav-group" role="group" aria-label="Builds">
-          <span class="nav-group-label" aria-hidden="true">Builds</span>
-          <a href="#builds" data-nav="builds">Builds</a>
-          <a href="#editor" data-nav="editor">Build Your Own</a>
-          <a href="#find-by-mod" data-nav="find-by-mod">Find by Mod</a>
-          <a href="#saved" data-nav="saved">Saved</a>
+        <div class="nav-group">
+          <button type="button" class="nav-group-btn" aria-expanded="false" aria-haspopup="true">Builds</button>
+          <div class="nav-menu">
+            <a href="#builds" data-nav="builds">Builds</a>
+            <a href="#editor" data-nav="editor">Build Your Own</a>
+            <a href="#find-by-mod" data-nav="find-by-mod">Find by Mod</a>
+            <a href="#saved" data-nav="saved">Saved</a>
+          </div>
         </div>
-        <div class="nav-group" role="group" aria-label="Play">
-          <span class="nav-group-label" aria-hidden="true">Play</span>
-          <a href="#activities" data-nav="activities">Activities</a>
-          <a href="#events" data-nav="events">Events</a>
-          <a href="#weekly" data-nav="weekly">This Week</a>
+        <div class="nav-group">
+          <button type="button" class="nav-group-btn" aria-expanded="false" aria-haspopup="true">Play</button>
+          <div class="nav-menu">
+            <a href="#activities" data-nav="activities">Activities</a>
+            <a href="#events" data-nav="events">Events</a>
+            <a href="#weekly" data-nav="weekly">This Week</a>
+          </div>
         </div>
-        <div class="nav-group" role="group" aria-label="Live and farming">
-          <span class="nav-group-label" aria-hidden="true">Live</span>
-          <a href="#live" data-nav="live">Live Timers</a>
-          <a href="#farming" data-nav="farming">Farming</a>
-          <a href="#relics" data-nav="relics">Relics</a>
+        <div class="nav-group">
+          <button type="button" class="nav-group-btn" aria-expanded="false" aria-haspopup="true">Live</button>
+          <div class="nav-menu">
+            <a href="#live" data-nav="live">Live Timers</a>
+            <a href="#farming" data-nav="farming">Farming</a>
+            <a href="#relics" data-nav="relics">Relics</a>
+          </div>
         </div>
-        <div class="nav-group" role="group" aria-label="Learn">
-          <span class="nav-group-label" aria-hidden="true">Learn</span>
-          <a href="#learn" data-nav="learn">The Game</a>
-          <a href="#mechanics" data-nav="mechanics">Mechanics</a>
-          <a href="#codex" data-nav="codex">Codex</a>
+        <div class="nav-group">
+          <button type="button" class="nav-group-btn" aria-expanded="false" aria-haspopup="true">Learn</button>
+          <div class="nav-menu">
+            <a href="#learn" data-nav="learn">The Game</a>
+            <a href="#mechanics" data-nav="mechanics">Mechanics</a>
+            <a href="#codex" data-nav="codex">Codex</a>
+          </div>
         </div>
-        <div class="nav-group" role="group" aria-label="Issues">
-          <span class="nav-group-label" aria-hidden="true">Issues</span>
-          <a href="#issues" data-nav="issues">Known Issues</a>
+        <div class="nav-group">
+          <button type="button" class="nav-group-btn" aria-expanded="false" aria-haspopup="true">Issues</button>
+          <div class="nav-menu">
+            <a href="#issues" data-nav="issues">Known Issues</a>
+          </div>
         </div>
       </nav>
     </header>
@@ -278,14 +288,14 @@
 
   <script src="engine.js?v=20261229r39" defer></script>
   <script src="alternates.js?v=20261229r37" defer></script>
-  <script src="extras.js?v=20261229r75" defer></script>
+  <script src="extras.js?v=20261229r76" defer></script>
   <script src="events.js?v=20261229r38" defer></script>
-  <script src="search.js?v=20261229r75" defer></script>
+  <script src="search.js?v=20261229r76" defer></script>
   <script src="images.js?v=20261229r37" defer></script>
-  <script src="live.js?v=20261229r75" defer></script>
-  <script src="wave2.js?v=20261229r75" defer></script>
-  <script src="ask.js?v=20261229r75" defer></script>
-  <script src="modscreen.js?v=20261229r75" defer></script>
-  <script src="app.js?v=20261229r75" defer></script>
+  <script src="live.js?v=20261229r76" defer></script>
+  <script src="wave2.js?v=20261229r76" defer></script>
+  <script src="ask.js?v=20261229r76" defer></script>
+  <script src="modscreen.js?v=20261229r76" defer></script>
+  <script src="app.js?v=20261229r76" defer></script>
 </body>
 </html>
