@@ -1162,11 +1162,20 @@ function renderLoadouts() {
     const letter = f.name.charAt(0).toUpperCase();
     const head = letter !== lastLetter ? `<h3 class="frame-letter" id="lo-letter-${escapeHtml(letter)}">${escapeHtml(letter)}</h3>` : "";
     lastLetter = letter;
+    /* The list badge is the loadout's own review state, computed the
+       same way the loadout page computes it: the kit at the page's
+       default (top) step through loadoutStatusPill, not the frame
+       build's status alone. A frame with no kit on file falls back
+       to the frame record's status, as the page does. */
+    const ladderIds = (f.ladder && f.ladder.length) ? f.ladder : [f.best, f.god].filter(Boolean);
+    const headBuild = ladderIds.length ? buildById(ladderIds[ladderIds.length - 1]) : null;
+    const kit = headBuild ? loadoutKitForStep(f, headBuild, true) : null;
+    const pill = kit && headBuild ? loadoutStatusPill(kit, headBuild) : statusPill({ status: f.status });
     return `${head}<a class="frame-row" href="#builds/loadouts/${slugify(f.name)}">
       ${window.WFImages ? window.WFImages.html(f.name) : ""}
       <span class="frame-name">${escapeHtml(f.name)}</span>
       <span class="frame-tiers muted">${escapeHtml(loadoutPartsLine(f))}</span>
-      ${statusPill({ status: f.status })}
+      ${pill}
     </a>`;
   }).join("");
   root.innerHTML = `${buildsSubnav("loadouts")}
@@ -1843,15 +1852,16 @@ function renderWeapons() {
   }
   const all = weaponRecords();
   const present = new Set(all.map((r) => r.kind));
-  const chipDefs = [["", "All"], ...WP_CLASSES.filter(([k]) => present.has(k)), ["Exalted", "Exalted"], ["Artifacts", "Artifacts"]];
+  const chipDefs = [["", `All · ${all.length}`], ...WP_CLASSES.filter(([k]) => present.has(k)), ["Exalted", "Exalted"], ["Artifacts", "Artifacts"]];
   const exChips = `<div class="chips refine-row" aria-label="Refine by weapon class">${chipDefs.map(([s, label]) =>
     `<button type="button" class="chip" data-wp-class="${escapeHtml(s)}" aria-pressed="${state.wpClass === s ? "true" : "false"}">${label}</button>`).join("")}</div>`;
   let rows = "";
   let lead = "Every weapon in the game, A to Z. Open one for its Forma ladder, from 0 Forma up to its God build. A weapon without a ladder yet opens with its base stats and where to farm it.";
   if (state.wpClass === "Artifacts") {
-    lead = "The five Tektolyst Artifacts, A to Z. Each is a Focus School weapon bought from Marie Leroux after The Old Peace. Open one for its Tauron Strike, the Focus nodes it unlocks, and where to farm it.";
+    lead = "These are the five Tektolyst Artifacts: Operator weapons, one tied to each Focus school, summoned by the Operator and wielded by the Warframe. Each is bought from Marie Leroux after The Old Peace. Open one for its Tauron Strike, the Focus nodes it unlocks, and where to farm it.";
+    const arts = artifactRecords().filter((a) => matchesList(a.name, state.listQ.weapons));
     let lastLetter = "";
-    rows = artifactRecords().filter((a) => matchesList(a.name, state.listQ.weapons)).map((a) => {
+    rows = arts.map((a) => {
       const letter = a.name.charAt(0).toUpperCase();
       const head = letter !== lastLetter ? `<h3 class="frame-letter" id="wp-letter-${escapeHtml(letter)}">${escapeHtml(letter)}</h3>` : "";
       lastLetter = letter;
@@ -1864,6 +1874,7 @@ function renderWeapons() {
     root.innerHTML = `${buildsSubnav("weapons")}<h1 class="section-title">Weapons</h1><p class="lead">${lead}</p>
     ${listTools("weapons", "Filter weapons")}
     ${exChips}
+    <p class="muted small">Showing ${arts.length} of ${artifactRecords().length} artifacts</p>
     <div class="frame-list">${rows || noResults("No artifacts match that filter.")}</div>`;
     return;
   }
@@ -1885,6 +1896,7 @@ function renderWeapons() {
   root.innerHTML = `${buildsSubnav("weapons")}<h1 class="section-title">Weapons</h1><p class="lead">${lead}</p>
     ${listTools("weapons", "Filter weapons")}
     ${exChips}
+    ${state.wpClass ? `<p class="muted small">Showing ${recs.length} of ${all.length} weapons</p>` : ""}
     <div class="frame-list">${rows || noResults("No weapons match that filter.")}</div>`;
 }
 
