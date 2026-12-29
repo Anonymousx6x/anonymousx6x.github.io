@@ -1,0 +1,515 @@
+{
+ "meta": {
+  "source": "Tauron Strike and Focus node effect text from the WFCD warframe-items data (served by api.warframestat.us); flavor, purchase cost and acquisition from the WARFRAME Wiki (Tektolyst Artifact and Lyroic Bridge pages).",
+  "updated": "2026-12-28",
+  "patch": "Update 41: The Old Peace",
+  "note": "The five Tektolyst Artifacts: one Focus School weapon per school, bought from Marie Leroux after The Old Peace. Each unlocks its school's Tauron Strike and four further Focus nodes, whose rank-by-rank effect text is carried here in full."
+ },
+ "items": [
+  {
+   "name": "Cogron",
+   "slug": "cogron",
+   "kind": "artifact",
+   "school": "Unairu",
+   "type": "Hammer",
+   "flavor": "The mighty Hammer of the school of Unairu. Now lost to the Void, but if found, its Tauron strike would be granted strength enough to topple armies.",
+   "intro": "The weapon of Unairu, School of the Indomitable - a Hammer.",
+   "slots": "5 mod slots and 1 arcane slot",
+   "strike": {
+    "name": "Cogron Tauron Strike",
+    "ranks": [
+     "Summon forth Cogron from the Void and brandish the mighty hammer, slamming it into the ground to create a cataclysmic shockwave that ripples 1 times.",
+     "Summon forth Cogron from the Void and brandish the mighty hammer, slamming it into the ground to create a cataclysmic shockwave that ripples 2 times.",
+     "Summon forth Cogron from the Void and brandish the mighty hammer, slamming it into the ground to create a cataclysmic shockwave that ripples 3 times.",
+     "Summon forth Cogron from the Void and brandish the mighty hammer, slamming it into the ground to create a cataclysmic shockwave that ripples 4 times."
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Great Quake",
+     "ranks": [
+      "Increase shockwave radius by +10%.",
+      "Increase shockwave radius by +20%.",
+      "Increase shockwave radius by +30%.",
+      "Increase shockwave radius by +40%."
+     ]
+    },
+    {
+     "name": "Sundered Bounty",
+     "ranks": [
+      "Shockwaves generate 2 pickups, in the form of Universal Orbs or Ammo.",
+      "Shockwaves generate 3 pickups, in the form of Universal Orbs or Ammo.",
+      "Shockwaves generate 4 pickups, in the form of Universal Orbs or Ammo.",
+      "Shockwaves generate 5 pickups, in the form of Universal Orbs or Ammo."
+     ]
+    },
+    {
+     "name": "Tempered Benison",
+     "ranks": [
+      "Shockwaves create 2 Armor Motes that grant +450 temporary Armor. Max 5.",
+      "Shockwaves create 3 Armor Motes that grant +450 temporary Armor. Max 5.",
+      "Shockwaves create 4 Armor Motes that grant +450 temporary Armor. Max 5.",
+      "Shockwaves create 5 Armor Motes that grant +450 temporary Armor. Max 5."
+     ]
+    },
+    {
+     "name": "Seismic Impact",
+     "ranks": [
+      "Cogron Tauron Strikes enable their shockwave effect for the next 1 aerial Melee slam attacks.",
+      "Cogron Tauron Strikes enable their shockwave effect for the next 2 aerial Melee slam attacks.",
+      "Cogron Tauron Strikes enable their shockwave effect for the next 3 aerial Melee slam attacks.",
+      "Cogron Tauron Strikes enable their shockwave effect for the next 4 aerial Melee slam attacks."
+     ]
+    }
+   ],
+   "cost": [
+    {
+     "item": "Lyroic Bridge",
+     "amount": 150
+    },
+    {
+     "item": "Ren Hypercore",
+     "amount": 150
+    },
+    {
+     "item": "Ascaris Prime",
+     "amount": 150
+    }
+   ],
+   "fastest": "Marie Leroux (La Cathédrale, Sanctum Anatomica)",
+   "sources": [
+    {
+     "kind": "vendor",
+     "place": "Marie Leroux (La Cathédrale, Sanctum Anatomica)",
+     "detail": "Sold by Marie Leroux in La Cathédrale, reached through the portal in the Sanctum Anatomica on Deimos, after completing The Old Peace. Costs 150 Lyroic Bridge, 150 Ren Hypercore and 150 Ascaris Prime, and the Unairu Focus school must be unlocked first.",
+     "vendor": "Marie Leroux"
+    },
+    {
+     "kind": "mission",
+     "place": "Recall: Hunhullus (The Perita Rebellion, Tau)",
+     "detail": "Lyroic Bridge is obtained from Recall: Hunhullus missions in The Perita Rebellion (The Dark Refractory). 150 are needed for the purchase price."
+    },
+    {
+     "kind": "mission",
+     "place": "Recall: Dactolyst (The Perita Rebellion, Tau)",
+     "detail": "Ren Hypercore is obtained from Recall: Dactolyst missions in The Perita Rebellion (The Dark Refractory). 150 are needed for the purchase price."
+    },
+    {
+     "kind": "mission",
+     "place": "Recall: Prime Vanguard (The Perita Rebellion, Tau)",
+     "detail": "Ascaris Prime is obtained from Recall: Prime Vanguard missions in The Perita Rebellion (The Dark Refractory). 150 are needed for the purchase price."
+    },
+    {
+     "kind": "quest",
+     "place": "The Old Peace (quest)",
+     "detail": "Completing The Old Peace grants 75 of each of the three resources, half of one artifact's purchase price."
+    }
+   ],
+   "href": "https://wiki.warframe.com/w/Tektolyst_Artifact"
+  },
+  {
+   "name": "Lorak",
+   "slug": "lorak",
+   "kind": "artifact",
+   "school": "Zenurik",
+   "type": "Grimoire",
+   "flavor": "The overpowering Grimoire of the school of Zenurik was perhaps ever destined for the Void. Though powerful, the ruinous secrets it whispers through its Tauron strike can drive even the clearheaded to madness.",
+   "intro": "The weapon of Zenurik, School of the Arcane - a Grimoire.",
+   "slots": "5 mod slots and 1 arcane slot",
+   "strike": {
+    "name": "Lorak Tauron Strike",
+    "ranks": [
+     "Summon forth Lorak from the Void and conjure its ruinous spells, calling forth a beam of energy from within. Enemies pierced by the beam have a 25% chance to drop Energy Orbs if killed within 10s.",
+     "Summon forth Lorak from the Void and conjure its ruinous spells, calling forth a beam of energy from within. Enemies pierced by the beam have a 50% chance to drop Energy Orbs if killed within 10s.",
+     "Summon forth Lorak from the Void and conjure its ruinous spells, calling forth a beam of energy from within. Enemies pierced by the beam have a 75% chance to drop Energy Orbs if killed within 10s.",
+     "Summon forth Lorak from the Void and conjure its ruinous spells, calling forth a beam of energy from within. Enemies pierced by the beam have a 100% chance to drop Energy Orbs if killed within 10s."
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Prismatic Beam",
+     "ranks": [
+      "Enemies struck by the Tauron Strike fire off smaller beams at other enemies within 5m.",
+      "Enemies struck by the Tauron Strike fire off smaller beams at other enemies within 10m.",
+      "Enemies struck by the Tauron Strike fire off smaller beams at other enemies within 15m.",
+      "Enemies struck by the Tauron Strike fire off smaller beams at other enemies within 20m."
+     ]
+    },
+    {
+     "name": "Spectral Pages",
+     "ranks": [
+      "Create 1 spectral pages granting an additional 10% Cast Speed, Ability Strength, Duration, and 100 bonus Energy per page.",
+      "Create 2 spectral pages granting an additional 10% Cast Speed, Ability Strength, Duration, and 100 bonus Energy per page.",
+      "Create 3 spectral pages granting an additional 10% Cast Speed, Ability Strength, Duration, and 100 bonus Energy per page.",
+      "Create 4 spectral pages granting an additional 10% Cast Speed, Ability Strength, Duration, and 100 bonus Energy per page."
+     ]
+    },
+    {
+     "name": "Boundless Energy",
+     "ranks": [
+      "Ability strength, duration, and cast speed granted by spectral pages increased by 25%.",
+      "Ability strength, duration, and cast speed granted by spectral pages increased by 30%.",
+      "Ability strength, duration, and cast speed granted by spectral pages increased by 35%.",
+      "Ability strength, duration, and cast speed granted by spectral pages increased by 40%."
+     ]
+    },
+    {
+     "name": "Brilliant Insight",
+     "ranks": [
+      "Spectral pages also fire off beams that blind enemies within 4m.",
+      "Spectral pages also fire off beams that blind enemies within 8m.",
+      "Spectral pages also fire off beams that blind enemies within 12m.",
+      "Spectral pages also fire off beams that blind enemies within 16m."
+     ]
+    }
+   ],
+   "cost": [
+    {
+     "item": "Lyroic Bridge",
+     "amount": 150
+    },
+    {
+     "item": "Ren Hypercore",
+     "amount": 150
+    },
+    {
+     "item": "Ascaris Prime",
+     "amount": 150
+    }
+   ],
+   "fastest": "Marie Leroux (La Cathédrale, Sanctum Anatomica)",
+   "sources": [
+    {
+     "kind": "vendor",
+     "place": "Marie Leroux (La Cathédrale, Sanctum Anatomica)",
+     "detail": "Sold by Marie Leroux in La Cathédrale, reached through the portal in the Sanctum Anatomica on Deimos, after completing The Old Peace. Costs 150 Lyroic Bridge, 150 Ren Hypercore and 150 Ascaris Prime, and the Zenurik Focus school must be unlocked first.",
+     "vendor": "Marie Leroux"
+    },
+    {
+     "kind": "mission",
+     "place": "Recall: Hunhullus (The Perita Rebellion, Tau)",
+     "detail": "Lyroic Bridge is obtained from Recall: Hunhullus missions in The Perita Rebellion (The Dark Refractory). 150 are needed for the purchase price."
+    },
+    {
+     "kind": "mission",
+     "place": "Recall: Dactolyst (The Perita Rebellion, Tau)",
+     "detail": "Ren Hypercore is obtained from Recall: Dactolyst missions in The Perita Rebellion (The Dark Refractory). 150 are needed for the purchase price."
+    },
+    {
+     "kind": "mission",
+     "place": "Recall: Prime Vanguard (The Perita Rebellion, Tau)",
+     "detail": "Ascaris Prime is obtained from Recall: Prime Vanguard missions in The Perita Rebellion (The Dark Refractory). 150 are needed for the purchase price."
+    },
+    {
+     "kind": "quest",
+     "place": "The Old Peace (quest)",
+     "detail": "Completing The Old Peace grants 75 of each of the three resources, half of one artifact's purchase price."
+    }
+   ],
+   "href": "https://wiki.warframe.com/w/Tektolyst_Artifact"
+  },
+  {
+   "name": "Nidri",
+   "slug": "nidri",
+   "kind": "artifact",
+   "school": "Vazarin",
+   "type": "Staff",
+   "flavor": "The righteous Staff of the school of Vazarin. Before being lost to the void, It was a weapon whose very presence cause signal the end of a conflict, such as the destructive power of its Tauron strike.",
+   "intro": "The weapon of Vazarin, School of the Protectors - a Staff.",
+   "slots": "5 mod slots and 1 arcane slot",
+   "strike": {
+    "name": "Nidri Tauron Strike",
+    "ranks": [
+     "Summon forth Nidri from the Void and plant the noble staff into the ground, creating a titanic splash of water that becomes a lingering vortex for 20s. 20% of damage dealt to enemies caught in the vortex is also inflicted upon all other enemies within it.",
+     "Summon forth Nidri from the Void and plant the noble staff into the ground, creating a titanic splash of water that becomes a lingering vortex for 20s. 30% of damage dealt to enemies caught in the vortex is also inflicted upon all other enemies within it.",
+     "Summon forth Nidri from the Void and plant the noble staff into the ground, creating a titanic splash of water that becomes a lingering vortex for 20s. 40% of damage dealt to enemies caught in the vortex is also inflicted upon all other enemies within it.",
+     "Summon forth Nidri from the Void and plant the noble staff into the ground, creating a titanic splash of water that becomes a lingering vortex for 20s. 50% of damage dealt to enemies caught in the vortex is also inflicted upon all other enemies within it."
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Rift Waters",
+     "ranks": [
+      "Vortex strips enemy Overguard 10% per second.",
+      "Vortex strips enemy Overguard 15% per second.",
+      "Vortex strips enemy Overguard 20% per second.",
+      "Vortex strips enemy Overguard 25% per second."
+     ]
+    },
+    {
+     "name": "Eroding Rapids",
+     "ranks": [
+      "Vortex applies 25% status vulnerability to all enemies within it.",
+      "Vortex applies 50% status vulnerability to all enemies within it.",
+      "Vortex applies 75% status vulnerability to all enemies within it.",
+      "Vortex applies 100% status vulnerability to all enemies within it."
+     ]
+    },
+    {
+     "name": "Deathless Currents",
+     "ranks": [
+      "Vortex heals allies for 100 health/s. Downed players inside the vortex will be instantly revived, and dead players will be resummoned.",
+      "Vortex heals allies for 150 health/s. Downed players inside the vortex will be instantly revived, and dead players will be resummoned.",
+      "Vortex heals allies for 200 health/s. Downed players inside the vortex will be instantly revived, and dead players will be resummoned.",
+      "Vortex heals allies for 250 health/s. Downed players inside the vortex will be instantly revived, and dead players will be resummoned."
+     ]
+    },
+    {
+     "name": "Swelling Deluge",
+     "ranks": [
+      "Increase vortex duration to 25s.",
+      "Increase vortex duration to 30s.",
+      "Increase vortex duration to 35s.",
+      "Increase vortex duration to 40s."
+     ]
+    }
+   ],
+   "cost": [
+    {
+     "item": "Lyroic Bridge",
+     "amount": 150
+    },
+    {
+     "item": "Ren Hypercore",
+     "amount": 150
+    },
+    {
+     "item": "Ascaris Prime",
+     "amount": 150
+    }
+   ],
+   "fastest": "Marie Leroux (La Cathédrale, Sanctum Anatomica)",
+   "sources": [
+    {
+     "kind": "vendor",
+     "place": "Marie Leroux (La Cathédrale, Sanctum Anatomica)",
+     "detail": "Sold by Marie Leroux in La Cathédrale, reached through the portal in the Sanctum Anatomica on Deimos, after completing The Old Peace. Costs 150 Lyroic Bridge, 150 Ren Hypercore and 150 Ascaris Prime, and the Vazarin Focus school must be unlocked first.",
+     "vendor": "Marie Leroux"
+    },
+    {
+     "kind": "mission",
+     "place": "Recall: Hunhullus (The Perita Rebellion, Tau)",
+     "detail": "Lyroic Bridge is obtained from Recall: Hunhullus missions in The Perita Rebellion (The Dark Refractory). 150 are needed for the purchase price."
+    },
+    {
+     "kind": "mission",
+     "place": "Recall: Dactolyst (The Perita Rebellion, Tau)",
+     "detail": "Ren Hypercore is obtained from Recall: Dactolyst missions in The Perita Rebellion (The Dark Refractory). 150 are needed for the purchase price."
+    },
+    {
+     "kind": "mission",
+     "place": "Recall: Prime Vanguard (The Perita Rebellion, Tau)",
+     "detail": "Ascaris Prime is obtained from Recall: Prime Vanguard missions in The Perita Rebellion (The Dark Refractory). 150 are needed for the purchase price."
+    },
+    {
+     "kind": "quest",
+     "place": "The Old Peace (quest)",
+     "detail": "Completing The Old Peace grants 75 of each of the three resources, half of one artifact's purchase price."
+    }
+   ],
+   "href": "https://wiki.warframe.com/w/Tektolyst_Artifact"
+  },
+  {
+   "name": "Thara",
+   "slug": "thara",
+   "kind": "artifact",
+   "school": "Madurai",
+   "type": "Bow",
+   "flavor": "The unwavering Bow of the school of Madurai. To face its wielder is to fight against its Tauron strike, the tempestuous power of the Void itself; and there has been lost since time immemorial.",
+   "intro": "The weapon of Madurai, School of the Fighters - a Bow.",
+   "slots": "5 mod slots and 1 arcane slot",
+   "strike": {
+    "name": "Thara Tauron Strike",
+    "ranks": [
+     "Summon forth Thara from the Void and fire the great bow into the air, blanketing the area with a rain of explosive arrows for 4s.",
+     "Summon forth Thara from the Void and fire the great bow into the air, blanketing the area with a rain of explosive arrows for 5s.",
+     "Summon forth Thara from the Void and fire the great bow into the air, blanketing the area with a rain of explosive arrows for 6s.",
+     "Summon forth Thara from the Void and fire the great bow into the air, blanketing the area with a rain of explosive arrows for 7s."
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Overwhelming Power",
+     "ranks": [
+      "Gain +2% Ability Strength for each enemy hit by the initial Tauron Strike for 30s. Max +20%.",
+      "Gain +3% Ability Strength for each enemy hit by the initial Tauron Strike for 30s. Max +30%.",
+      "Gain +4% Ability Strength for each enemy hit by the initial Tauron Strike for 30s. Max +40%.",
+      "Gain +5% Ability Strength for each enemy hit by the initial Tauron Strike for 30s. Max +50%."
+     ]
+    },
+    {
+     "name": "Rain Of Arrows",
+     "ranks": [
+      "On dealing damage, fire an arrow at an enemy with 0.50s cooldown between arrows. 30s duration.",
+      "On dealing damage, fire an arrow at an enemy with 0.45s cooldown between arrows. 30s duration.",
+      "On dealing damage, fire an arrow at an enemy with 0.40s cooldown between arrows. 30s duration.",
+      "On dealing damage, fire an arrow at an enemy with 0.35s cooldown between arrows. 30s duration."
+     ]
+    },
+    {
+     "name": "Downpour",
+     "ranks": [
+      "Rain of Arrows will also target 1 additional enemies within 10m.",
+      "Rain of Arrows will also target 2 additional enemies within 10m.",
+      "Rain of Arrows will also target 3 additional enemies within 10m.",
+      "Rain of Arrows will also target 4 additional enemies within 10m."
+     ]
+    },
+    {
+     "name": "Surging Storm",
+     "ranks": [
+      "Increase Rain of Arrows radius to 3.5m.",
+      "Increase Rain of Arrows radius to 4m.",
+      "Increase Rain of Arrows radius to 4.5m.",
+      "Increase Rain of Arrows radius to 5m."
+     ]
+    }
+   ],
+   "cost": [
+    {
+     "item": "Lyroic Bridge",
+     "amount": 150
+    },
+    {
+     "item": "Ren Hypercore",
+     "amount": 150
+    },
+    {
+     "item": "Ascaris Prime",
+     "amount": 150
+    }
+   ],
+   "fastest": "Marie Leroux (La Cathédrale, Sanctum Anatomica)",
+   "sources": [
+    {
+     "kind": "vendor",
+     "place": "Marie Leroux (La Cathédrale, Sanctum Anatomica)",
+     "detail": "Sold by Marie Leroux in La Cathédrale, reached through the portal in the Sanctum Anatomica on Deimos, after completing The Old Peace. Costs 150 Lyroic Bridge, 150 Ren Hypercore and 150 Ascaris Prime, and the Madurai Focus school must be unlocked first.",
+     "vendor": "Marie Leroux"
+    },
+    {
+     "kind": "mission",
+     "place": "Recall: Hunhullus (The Perita Rebellion, Tau)",
+     "detail": "Lyroic Bridge is obtained from Recall: Hunhullus missions in The Perita Rebellion (The Dark Refractory). 150 are needed for the purchase price."
+    },
+    {
+     "kind": "mission",
+     "place": "Recall: Dactolyst (The Perita Rebellion, Tau)",
+     "detail": "Ren Hypercore is obtained from Recall: Dactolyst missions in The Perita Rebellion (The Dark Refractory). 150 are needed for the purchase price."
+    },
+    {
+     "kind": "mission",
+     "place": "Recall: Prime Vanguard (The Perita Rebellion, Tau)",
+     "detail": "Ascaris Prime is obtained from Recall: Prime Vanguard missions in The Perita Rebellion (The Dark Refractory). 150 are needed for the purchase price."
+    },
+    {
+     "kind": "quest",
+     "place": "The Old Peace (quest)",
+     "detail": "Completing The Old Peace grants 75 of each of the three resources, half of one artifact's purchase price."
+    }
+   ],
+   "href": "https://wiki.warframe.com/w/Tektolyst_Artifact"
+  },
+  {
+   "name": "Vexoric",
+   "slug": "vexoric",
+   "kind": "artifact",
+   "school": "Naramon",
+   "type": "Sword",
+   "flavor": "The incisive Blade of the school of Naramon, a sword that cleaves fate as cleanly as its Tauron strike with any mountain, should it ever be discovered in the vastness of the Void.",
+   "intro": "The weapon of Naramon, School of the Tacticians - a Sword.",
+   "slots": "5 mod slots and 1 arcane slot",
+   "strike": {
+    "name": "Vexoric Tauron Strike",
+    "ranks": [
+     "Summon forth Vexoric from the Void and swing the colossal sword, unleashing a wave of devastating energy. Gain +2 Melee Combo from each enemy hit.",
+     "Summon forth Vexoric from the Void and swing the colossal sword, unleashing a wave of devastating energy. Gain +4 Melee Combo from each enemy hit.",
+     "Summon forth Vexoric from the Void and swing the colossal sword, unleashing a wave of devastating energy. Gain +6 Melee Combo from each enemy hit.",
+     "Summon forth Vexoric from the Void and swing the colossal sword, unleashing a wave of devastating energy. Gain +8 Melee Combo from each enemy hit."
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Astral Cut",
+     "ranks": [
+      "Tauron Strike slash size is increased by 20%.",
+      "Tauron Strike slash size is increased by 40%.",
+      "Tauron Strike slash size is increased by 60%.",
+      "Tauron Strike slash size is increased by 80%."
+     ]
+    },
+    {
+     "name": "Spectral Blades",
+     "ranks": [
+      "Summon 1 spectral swords that are copies of equipped melee weapon. Melee attacks will simultaneously trigger spectral attacks on any enemies within 10m for 30s. Spectral sword hits increase Combo Count and grant extra Tauron Strike Charge. Spectral swords are granted to all players in Affinity Range.",
+      "Summon 2 spectral swords that are copies of equipped melee weapon. Melee attacks will simultaneously trigger spectral attacks on any enemies within 10m for 30s. Spectral sword hits increase Combo Count and grant extra Tauron Strike Charge. Spectral swords are granted to all players in Affinity Range.",
+      "Summon 3 spectral swords that are copies of equipped melee weapon. Melee attacks will simultaneously trigger spectral attacks on any enemies within 10m for 30s. Spectral sword hits increase Combo Count and grant extra Tauron Strike Charge. Spectral swords are granted to all players in Affinity Range.",
+      "Summon 4 spectral swords that are copies of equipped melee weapon. Melee attacks will simultaneously trigger spectral attacks on any enemies within 10m for 30s. Spectral sword hits increase Combo Count and grant extra Tauron Strike Charge. Spectral swords are granted to all players in Affinity Range."
+     ]
+    },
+    {
+     "name": "Flowing Strikes",
+     "ranks": [
+      "Increase the range of spectral melee attacks to 14m.",
+      "Increase the range of spectral melee attacks to 18m.",
+      "Increase the range of spectral melee attacks to 22m.",
+      "Increase the range of spectral melee attacks to 26m."
+     ]
+    },
+    {
+     "name": "Hungering Blades",
+     "ranks": [
+      "Spectral weapons have a 25% chance to attack the same enemy a second time.",
+      "Spectral weapons have a 50% chance to attack the same enemy a second time.",
+      "Spectral weapons have a 75% chance to attack the same enemy a second time.",
+      "Spectral weapons have a 100% chance to attack the same enemy a second time."
+     ]
+    }
+   ],
+   "cost": [
+    {
+     "item": "Lyroic Bridge",
+     "amount": 150
+    },
+    {
+     "item": "Ren Hypercore",
+     "amount": 150
+    },
+    {
+     "item": "Ascaris Prime",
+     "amount": 150
+    }
+   ],
+   "fastest": "Marie Leroux (La Cathédrale, Sanctum Anatomica)",
+   "sources": [
+    {
+     "kind": "vendor",
+     "place": "Marie Leroux (La Cathédrale, Sanctum Anatomica)",
+     "detail": "Sold by Marie Leroux in La Cathédrale, reached through the portal in the Sanctum Anatomica on Deimos, after completing The Old Peace. Costs 150 Lyroic Bridge, 150 Ren Hypercore and 150 Ascaris Prime, and the Naramon Focus school must be unlocked first.",
+     "vendor": "Marie Leroux"
+    },
+    {
+     "kind": "mission",
+     "place": "Recall: Hunhullus (The Perita Rebellion, Tau)",
+     "detail": "Lyroic Bridge is obtained from Recall: Hunhullus missions in The Perita Rebellion (The Dark Refractory). 150 are needed for the purchase price."
+    },
+    {
+     "kind": "mission",
+     "place": "Recall: Dactolyst (The Perita Rebellion, Tau)",
+     "detail": "Ren Hypercore is obtained from Recall: Dactolyst missions in The Perita Rebellion (The Dark Refractory). 150 are needed for the purchase price."
+    },
+    {
+     "kind": "mission",
+     "place": "Recall: Prime Vanguard (The Perita Rebellion, Tau)",
+     "detail": "Ascaris Prime is obtained from Recall: Prime Vanguard missions in The Perita Rebellion (The Dark Refractory). 150 are needed for the purchase price."
+    },
+    {
+     "kind": "quest",
+     "place": "The Old Peace (quest)",
+     "detail": "Completing The Old Peace grants 75 of each of the three resources, half of one artifact's purchase price."
+    }
+   ],
+   "href": "https://wiki.warframe.com/w/Tektolyst_Artifact"
+  }
+ ]
+}

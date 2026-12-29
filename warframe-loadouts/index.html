@@ -5,7 +5,7 @@
   <script>/* Data version: every static data file is fetched with ?v=<version> and force-cache,
        so repeat visits read data from the browser cache and only re-fetch when a
        publish bumps this version. Live world-state data is never versioned. */
-  window.__dv = "20261228r19";
+  window.__dv = "20261228r21";
   window.__dataUrl = function (u) { return u + (u.indexOf("?") >= 0 ? "&" : "?") + "v=" + window.__dv; };</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -57,7 +57,7 @@
       <section class="panel" id="panel-home" aria-label="Home">
         <div class="hero">
           <div class="hero-emblem" aria-hidden="true"></div>
-          <h2 class="hero-title">Find a build</h2>
+          <h1 class="hero-title">Find a build</h1>
           <p class="lead hero-lead">Riven-free loadouts from 0 Forma up to God, plus the activities that need them.</p>
         </div>
         <div id="home-live"></div>
@@ -139,7 +139,7 @@
       </section>
 
       <section class="panel" id="panel-search" aria-label="Search">
-        <h2 class="section-title">Search</h2>
+        <h1 class="section-title">Search</h1>
         <p class="lead">Search loadouts, Warframes, weapons, companions, vehicles, ladder steps, mods, arcanes, Helminth, activities, events, relics, This Week, Understanding the Game, and Known Issues.</p>
         <div id="search-page-results"></div>
       </section>
@@ -180,6 +180,10 @@
         <div id="weapon-root"><p class="muted">Loading…</p></div>
       </section>
 
+      <section class="panel" id="panel-artifact" aria-label="Tektolyst Artifact">
+        <div id="artifact-root"><p class="muted">Loading…</p></div>
+      </section>
+
       <section class="panel" id="panel-companions" aria-label="Companions">
         <div id="companions-root"><p class="muted">Loading…</p></div>
       </section>
@@ -189,6 +193,7 @@
       </section>
 
       <section class="panel" id="panel-activities" aria-label="Activities">
+        <h1 class="section-title">Activities</h1>
         <div id="activity-browse">
           <p class="lead">One card per activity. Open a card to see its filled loadout and the riven-free Quick Builds that fit.</p>
           <div id="activity-tools"></div>
@@ -198,22 +203,25 @@
       </section>
 
       <section class="panel" id="panel-all-round" aria-label="Best All-Round">
+        <h1 class="section-title">Best All-Round</h1>
         <p class="lead">A Uriel loadout is listed on this card. It is not yet team-reviewed. Open the card for the full kit, including the primary swap, vehicles, and Operator.</p>
         <div id="all-round-root"></div>
       </section>
 
       <section class="panel" id="panel-weekly" aria-label="This Week">
+        <h1 class="section-title">This Week</h1>
         <div id="weekly-live"></div>
         <div id="weekly-root"></div>
       </section>
 
       <section class="panel" id="panel-events" aria-label="Events">
+        <h1 class="section-title">Events</h1>
         <div id="events-filters"></div>
         <div id="events-root"><p class="muted">Loading…</p></div>
       </section>
 
       <section class="panel" id="panel-find" aria-label="Find by Mod">
-        <h2 class="section-title">Find by Mod / Arcane / Helminth</h2>
+        <h1 class="section-title">Find by Mod / Arcane / Helminth</h1>
         <p class="lead">Filter library builds by mod, arcane, Helminth ability, mode, and Forma count.</p>
         <div id="quick-builds-root"><p class="muted">Loading mod data…</p></div>
       </section>
@@ -246,8 +254,14 @@
         <div id="live-root"><p class="muted">Loading…</p></div>
       </section>
 
+      <section class="panel" id="panel-notfound" aria-label="Not found">
+        <h1 class="section-title">Not found</h1>
+        <p class="lead">That page was not found. The link may be mistyped or out of date.</p>
+        <p>Use the search box at the top to find a build, item, or page, or go back to <a href="#home">Home</a>.</p>
+      </section>
+
       <section class="panel" id="panel-editor" aria-label="Build Your Own">
-        <h2 class="section-title">Build Your Own</h2>
+        <h1 class="section-title">Build Your Own</h1>
         <p class="lead">The in-game style arsenal. It opens here loaded with the build you picked. Switch slots to edit the Warframe and each weapon. Watch capacity, and see how many Forma you need when you run out. Missing a mod? Mark it as not owned and the app proposes alternatives and retunes the whole build around your pick.</p>
         <div id="mods-root"><p class="muted">Loading mod data…</p></div>
       </section>
@@ -283,14 +297,14 @@
 
   <script src="engine.js?v=20261227a" defer></script>
   <script src="alternates.js?v=20261227a" defer></script>
-  <script src="extras.js?v=20261228b" defer></script>
-  <script src="events.js?v=20261226c" defer></script>
-  <script src="search.js?v=20261228d" defer></script>
+  <script src="extras.js?v=20261228c" defer></script>
+  <script src="events.js?v=20261228a" defer></script>
+  <script src="search.js?v=20261228f" defer></script>
   <script src="images.js?v=20261228a" defer></script>
   <script src="live.js?v=20261228b" defer></script>
-  <script src="wave2.js?v=20261228d" defer></script>
+  <script src="wave2.js?v=20261228e" defer></script>
   <script src="ask.js?v=20261228a" defer></script>
   <script src="modscreen.js?v=20261228a" defer></script>
-  <script src="app.js?v=20261228o" defer></script>
+  <script src="app.js?v=20261228q" defer></script>
 </body>
 </html>

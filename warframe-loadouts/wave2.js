@@ -32,7 +32,7 @@
   }
 
   async function load() {
-    const [farming, mechanics, drops, drops2, relics, syndicates, enemies, nodes, quests, stats] = await Promise.all([
+    const [farming, mechanics, drops, drops2, relics, syndicates, enemies, nodes, quests, stats, artifacts] = await Promise.all([
       loadJson("data/farming.json").catch(() => ({ resources: [], categories: [], lootFrames: [] })),
       loadJson("data/mechanics.json").catch(() => ({ playbooks: [] })),
       loadJson("data/drops.json").catch(() => ({ items: {}, stats: { mods: {}, arcanes: {} } })),
@@ -51,7 +51,12 @@
       // own file since 2026-12-27: drops.json alone exceeded the publish
       // size ceiling with them embedded. If this fetch fails, drops simply
       // carries no stats and every consumer already degrades gracefully.
-      loadJson("data/stats.json").catch(() => null)
+      loadJson("data/stats.json").catch(() => null),
+      // The five Tektolyst Artifacts (name, school, Tauron Strike and node
+      // effect text, purchase cost and sources) live in their own file:
+      // they are Operator weapons, not Forma ladders, so they do not ride
+      // in builds.json with the weapon library.
+      loadJson("data/artifacts.json").catch(() => ({ items: [] }))
     ]);
     if (drops && Array.isArray(drops.items) && drops2 && Array.isArray(drops2.items)) drops.items = drops.items.concat(drops2.items);
     if (stats && typeof stats === "object" && drops && typeof drops === "object") drops.stats = stats;
@@ -63,6 +68,7 @@
     state.enemies = enemies;
     state.nodes = nodes;
     state.quests = quests;
+    state.artifacts = artifacts;
     return state;
   }
 
@@ -253,10 +259,10 @@
         `<h3 class="farm-cat-title">${esc(c)}</h3>` + cardsFor(shown.filter((r) => r.category === c))
       ).join("");
     }
-    rootEl.innerHTML = `<h2 class="section-title">Resource Farming</h2>
+    rootEl.innerHTML = `<h1 class="section-title">Resource Farming</h1>
       <p class="lead">${esc((data.meta && data.meta.note) || "Where to farm the materials builds actually spend.")}</p>
       <div class="list-tools">
-        <input class="search" id="farming-search" data-farm-q type="search" placeholder="Search resources, aliases, nodes" value="${esc(q)}" autocomplete="off">
+        <input class="search" id="farming-search" data-farm-q type="search" placeholder="Search resources, aliases, nodes" aria-label="Search resources, aliases, nodes" value="${esc(q)}" autocomplete="off">
         <div class="chips">${pills}</div>
         <div class="az-bar" aria-label="Jump A to Z">${letters}</div>
       </div>
@@ -266,6 +272,16 @@
       <div class="chip-row">${((state.syndicates || {}).syndicates || []).map((o) => `<button type="button" class="chip" data-syn-org="${esc(o.name)}">${esc(o.name)} (${o.offerings.length})</button>`).join("")}</div>`;
     const jump = opts && opts.jump;
     if (jump) {
+      /* A jump slug that names no resource card, drop item, mod, or
+         arcane is a dead link: say so instead of silently showing the
+         list as if the link had worked. */
+      const dropItems0 = (state.drops && state.drops.items) || {};
+      const stats0 = (state.drops && state.drops.stats) || {};
+      const resolves = (data.resources || []).some((r) => r.id === jump)
+        || Object.values(dropItems0).some((e) => e && e.slug === jump)
+        || Object.keys(stats0.mods || {}).some((n) => slugify(n) === jump || (stats0.mods[n] && stats0.mods[n].slug === jump))
+        || Object.keys(stats0.arcanes || {}).some((n) => slugify(n) === jump || (stats0.arcanes[n] && stats0.arcanes[n].slug === jump));
+      if (!resolves) rootEl.insertAdjacentHTML("afterbegin", `<p class="error">That farming page was not found. <a href="#farming">Open the Farming list</a> and search from there.</p>`);
       const go = () => {
         const target = document.getElementById("farm-" + jump);
         if (!target) {
@@ -354,10 +370,10 @@
         .sort((a, b) => a.name.localeCompare(b.name));
       body = `<div class="week-grid">${list.map((x) => `<article class="week-card" id="quest-${esc(slugify(x.name))}"><span class="group-tag">${esc(x.type || "Quest")}</span><h3>${esc(x.name)}</h3><p>${esc(x.description || "")}</p></article>`).join("") || "<p class='muted'>No quests match that filter.</p>"}</div>`;
     }
-    rootEl.innerHTML = `<h2 class="section-title">Codex</h2>
+    rootEl.innerHTML = `<h1 class="section-title">Codex</h1>
       <p class="lead">Every enemy, mission node, and quest the app carries data for: enemy drop lists, node factions and levels, and quest briefings.</p>
       <div class="list-tools">
-        <input class="search" id="codex-search" data-codex-q type="search" placeholder="Search enemies, nodes, quests" value="${esc(q)}" autocomplete="off">
+        <input class="search" id="codex-search" data-codex-q type="search" placeholder="Search enemies, nodes, quests" aria-label="Search enemies, nodes, quests" value="${esc(q)}" autocomplete="off">
         <div class="chips">${tabs}</div>
       </div>
       ${body}`;
@@ -373,8 +389,16 @@
         if (ev.target.matches("[data-codex-q]")) { state.codexQ = ev.target.value; renderCodex(); const el = $("codex-search"); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }
       });
     }
-    if (jumpParts[1]) {
+    if (jump && !jumpSection) {
+      rootEl.insertAdjacentHTML("afterbegin", `<p class="error">That Codex page was not found. <a href="#codex">Open the Codex</a> and search from there.</p>`);
+    } else if (jumpParts[1]) {
       const slug = jumpParts[1];
+      const found = section === "enemies"
+        ? ((state.enemies || {}).enemies || []).some((e) => slugify(e.name) === slug)
+        : section === "nodes"
+          ? ((state.nodes || {}).nodes || []).some((n) => slugify(n.name) === slug)
+          : ((state.quests || {}).quests || []).some((x) => slugify(x.name) === slug);
+      if (!found) rootEl.insertAdjacentHTML("afterbegin", `<p class="error">That Codex entry was not found. <a href="#codex">Open the Codex</a> and search from there.</p>`);
       requestAnimationFrame(() => setTimeout(() => {
         if (section === "enemies") {
           const rec = ((state.enemies || {}).enemies || []).find((e) => slugify(e.name) === slug);
@@ -404,16 +428,17 @@
       ${(p.body || []).map((line) => `<p class="muted">${esc(line)}</p>`).join("")}
       <div class="farm-loot-row">${(p.builds || []).map((b) => `<a class="act" href="${esc(b.href)}">${esc(b.label)}</a>`).join("")}</div>
     </article>`).join("");
-    rootEl.innerHTML = `<h2 class="section-title">Mechanics & Broken Synergies</h2>
+    rootEl.innerHTML = `<h1 class="section-title">Mechanics & Broken Synergies</h1>
       <p class="lead">Plain-English playbooks for Update 45 armor, Toxin, shield gating, Overguard, and the synergies that still work.</p>
-      <input class="search" id="mechanics-search" data-mech-q type="search" placeholder="Search mechanics" value="${esc(state.mechQ)}" autocomplete="off">
+      <input class="search" id="mechanics-search" data-mech-q type="search" placeholder="Search mechanics" aria-label="Search mechanics" value="${esc(state.mechQ)}" autocomplete="off">
       ${calculatorHtml()}
       <div class="mech-grid">${cards || "<p class='muted'>No mechanics match that search.</p>"}</div>`;
     bindCalculator(rootEl);
     const jump = opts && opts.jump;
     if (jump) {
-      const target = document.getElementById("mech-" + jump) || document.getElementById("armor-calc");
+      const target = document.getElementById("mech-" + jump) || (jump === "armor-calc" ? document.getElementById("armor-calc") : null);
       if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      else rootEl.insertAdjacentHTML("afterbegin", `<p class="error">That mechanics page was not found. <a href="#mechanics">Open the Mechanics list</a> and search from there.</p>`);
     }
   }
 
@@ -896,10 +921,10 @@
         return `<h3 class="farm-cat-title">${esc(e)} Era</h3>` + list.map(card).join("");
       }).join("");
     }
-    rootEl.innerHTML = `<h2 class="section-title">Void Relics</h2>
+    rootEl.innerHTML = `<h1 class="section-title">Void Relics</h1>
       <p class="lead">Every Void Relic in the drop tables: what is inside it at each refinement, and where the relic itself drops. Tap any reward name for its own farming page.</p>
       <div class="list-tools">
-        <input class="search" id="relics-search" data-relic-q type="search" placeholder="Search relics or a reward, e.g. Nikana Prime" value="${esc(q)}" autocomplete="off">
+        <input class="search" id="relics-search" data-relic-q type="search" placeholder="Search relics or a reward, e.g. Nikana Prime" aria-label="Search relics or a reward, e.g. Nikana Prime" value="${esc(q)}" autocomplete="off">
         <div class="chips">${pills}</div>
       </div>
       <div class="farm-grid">${cards || "<p class='muted'>No relics match that filter.</p>"}</div>`;
@@ -908,6 +933,9 @@
     const jump = (opts && opts.jump) || state.relicJump;
     if (jump) {
       state.relicJump = null;
+      if (!all.some((r) => r.slug === jump)) {
+        rootEl.insertAdjacentHTML("afterbegin", `<p class="error">That relic was not found. <a href="#relics">Open the Relics list</a> and search from there.</p>`);
+      }
       const go = () => {
         const target = document.getElementById("relic-" + jump);
         if (!target) return;

@@ -20,6 +20,7 @@ const state = {
   loadoutSlug: null,
   loadoutStepSlug: null,
   weaponSlug: null,
+  artifactSlug: null,
   weaponStep: {},
   weaponStepSlug: null,
   companionSlug: null,
@@ -114,6 +115,24 @@ function statusPill(build) {
   const st = UI().statusLabel ? UI().statusLabel(build) : "Not yet team-reviewed";
   const cls = st === "Team-reviewed" ? "pill status-team-reviewed" : "pill pending";
   return `<span class="${cls}">${escapeHtml(st)}</span>`;
+}
+
+/* A loadout's badge is the review state of the whole kit, not of the
+   frame build alone: "Team-reviewed" only when every part shown at
+   this step is Team-reviewed, "Partly reviewed" when some parts are
+   and some are not, and the head build's own pill when none are. */
+function loadoutStatusPill(kit, head) {
+  if (!kit || !head) return head ? statusPill(head) : `<span class="pill pending">Not yet team-reviewed</span>`;
+  const label = UI().statusLabel ? UI().statusLabel : null;
+  if (!label) return statusPill(head);
+  const parts = [kit.frame, kit.primary, kit.secondary, kit.melee, kit.exalted, kit.exalted2, kit.companion, kit.companionWeapon]
+    .concat((kit.vehicleSlots || []).map((v) => v && v.build));
+  const seen = parts.filter(Boolean);
+  if (!seen.length) return statusPill(head);
+  const reviewed = seen.filter((p) => label(p) === "Team-reviewed").length;
+  if (reviewed === seen.length) return statusPill(head);
+  if (reviewed > 0) return `<span class="pill pending">Partly reviewed</span>`;
+  return statusPill(head);
 }
 
 function kitGroupIntro(ctx, groups) {
@@ -296,7 +315,7 @@ function renderLoadoutCard(kit, { expanded, ctx } = {}) {
         <span class="loadout-state">${open ? "Collapse" : "Expand"}</span>
       </button>
       ${src ? `<span class="tag-source">${escapeHtml(src)}</span>` : ""}
-      ${head ? statusPill(head) : `<span class="pill pending">Not yet team-reviewed</span>`}
+      ${head ? loadoutStatusPill(kit, head) : `<span class="pill pending">Not yet team-reviewed</span>`}
       ${head ? `<button type="button" class="act" data-openloadout="${escapeHtml(head.id)}" data-activity="${escapeHtml((ctx && (ctx.id || ctx.activityId)) || (state.activityId || "") )}">Open in Build Your Own</button>` : ""}
     </div>
     ${summaryParts.length ? `<p class="muted loadout-summary">${escapeHtml(summaryParts.join(" · "))}</p>` : ""}
@@ -475,7 +494,11 @@ function renderOperatorSection(op) {
   add("Amp", op.amp);
   add("Magus", op.magus);
   add("Amp arcanes", op.ampArcanes);
-  if (tek.artifact) add("Tektolyst artifact", tek.artifact);
+  if (tek.artifact) {
+    const art = artifactRecordByName(tek.artifact);
+    if (art) kv.push(`<dt>Tektolyst artifact</dt><dd><a href="#artifact/${escapeHtml(art.slug)}">${escapeHtml(art.name)}</a></dd>`);
+    else add("Tektolyst artifact", tek.artifact);
+  }
   if (tek.arcane) add("Tektolyst arcane", tek.arcane);
   if (tek.alternate) add("Alternate arcane", tek.alternate);
   const modsBlock = modsArray(tek.mods).length
@@ -667,6 +690,7 @@ function activityCard(item) {
 
 const VIEW_PANEL = {
   home: "panel-home",
+  notfound: "panel-notfound",
   search: "panel-search",
   builds: "panel-builds",
   loadouts: "panel-loadouts",
@@ -677,6 +701,7 @@ const VIEW_PANEL = {
   frame: "panel-frame",
   weapons: "panel-weapons",
   weapon: "panel-weapon",
+  artifact: "panel-artifact",
   companions: "panel-companions",
   companion: "panel-companion",
   activities: "panel-activities",
@@ -694,10 +719,10 @@ const VIEW_PANEL = {
   codex: "panel-codex"
 };
 const VIEW_NAV = {
-  home: "home", search: "home",
+  home: "home", search: "home", notfound: "home",
   builds: "builds", loadouts: "builds", loadout: "builds", vehicles: "builds",
   warframes: "builds", frame: "builds",
-  weapons: "builds", weapon: "builds", companions: "builds", companion: "builds",
+  weapons: "builds", weapon: "builds", artifact: "builds", companions: "builds", companion: "builds",
   activities: "activities", events: "events", weekly: "weekly", "find-by-mod": "find-by-mod",
   saved: "saved", issues: "issues", "all-round": "home", editor: "home",
   farming: "farming", relics: "relics", mechanics: "mechanics", learn: "learn", live: "live", codex: "codex"
@@ -714,6 +739,7 @@ function readRoute() {
   state.loadoutStepSlug = h.loadoutStep;
   state.weaponSlug = h.weaponSlug;
   state.weaponStepSlug = h.weaponStep;
+  state.artifactSlug = h.artifactSlug;
   state.companionSlug = h.companionSlug;
   state.companionStepSlug = h.companionStep;
   state.learnSlug = h.learnSlug;
@@ -744,7 +770,8 @@ function ensureSearchIndex() {
     drops: window.WFWave2 && window.WFWave2.state ? window.WFWave2.state.drops : null,
     enemies: window.WFWave2 && window.WFWave2.state ? window.WFWave2.state.enemies : null,
     nodes: window.WFWave2 && window.WFWave2.state ? window.WFWave2.state.nodes : null,
-    quests: window.WFWave2 && window.WFWave2.state ? window.WFWave2.state.quests : null
+    quests: window.WFWave2 && window.WFWave2.state ? window.WFWave2.state.quests : null,
+    artifacts: window.WFWave2 && window.WFWave2.state ? window.WFWave2.state.artifacts : null
   });
   return state.searchIndex;
 }
@@ -827,7 +854,7 @@ function listTools(kind, placeholder) {
   const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map((ch) =>
     `<button type="button" class="az-btn" data-az="${ch}" data-az-list="${kind}">${ch}</button>`).join("");
   return `<div class="list-tools">
-    <input class="search" data-list-filter="${kind}" type="search" placeholder="${escapeHtml(placeholder)}" value="${escapeHtml(state.listQ[kind] || "")}" autocomplete="off">
+    <input class="search" data-list-filter="${kind}" type="search" placeholder="${escapeHtml(placeholder)}" aria-label="${escapeHtml(placeholder)}" value="${escapeHtml(state.listQ[kind] || "")}" autocomplete="off">
     <div class="az-bar" aria-label="Jump A to Z">${letters}</div>
   </div>`;
 }
@@ -894,6 +921,22 @@ function resolveStepIndex(slug, ladder, builds, bestId) {
 
 function ladderHref(kind, slug, step) {
   return "#" + kind + "/" + slug + (step ? "/" + step : "");
+}
+
+/* True when a step slug from the URL names a step of this ladder (by
+   step slug or by full entry id). resolveStepIndex falls back to the
+   top step on a miss, which hides dead links; the page renderers use
+   this to show a not-found message instead. */
+function stepSlugKnown(slug, ladder, resolve, bestId) {
+  if (!slug) return true;
+  const want = String(slug).toLowerCase();
+  const resolveFn = typeof resolve === "function" ? resolve : null;
+  for (const entry of ladder) {
+    const build = typeof entry === "string" ? (resolveFn ? resolveFn(entry) : null) : entry;
+    if (build && build.id && String(build.id).toLowerCase() === want) return true;
+  }
+  if (ladderStepSlugs(ladder, resolve, bestId).includes(want)) return true;
+  return want === "0-forma" || want === "0";
 }
 
 /* ---------- named variant families ---------- */
@@ -1070,7 +1113,7 @@ function renderBuildsHub() {
     </a>`;
   }).join("");
   root.innerHTML = `${buildsSubnav("loadouts")}
-    <h2 class="section-title">Builds</h2>
+    <h1 class="section-title">Builds</h1>
     <p class="lead">One home for every build. Loadouts come first, because a loadout is the entire setup, not just a frame, and each kind of build gets its own page underneath.</p>
     <h3 class="section-title">Loadouts, the entire loadout</h3>
     <p style="margin-top:12px"><a class="chip" href="#all-round">Best All-Round loadout</a></p>
@@ -1127,7 +1170,7 @@ function renderLoadouts() {
     </a>`;
   }).join("");
   root.innerHTML = `${buildsSubnav("loadouts")}
-    <h2 class="section-title">Loadouts</h2>
+    <h1 class="section-title">Loadouts</h1>
     <p class="lead">A loadout is the entire setup: the Warframe, its primary, secondary, and melee, the exalted weapon where the frame has one, the companion and its weapon, plus the shared vehicle set, focus school, and operator every loadout carries. Open one to see the whole kit at every Forma step, from 0 Forma up to God.</p>
     <div class="frame-list">
       <a class="frame-row" href="#all-round">
@@ -1197,6 +1240,10 @@ function renderLoadoutPage() {
   const slug = slugify(rec.name);
   const hrefFor = (step) => "#builds/loadouts/" + slug + "/" + step;
   const active = activeVariant(rec, state.loadoutStepSlug);
+  if (state.loadoutStepSlug && !active && !stepSlugKnown(state.loadoutStepSlug, ladderIds, buildById, rec.best)) {
+    root.innerHTML = `<p><a class="back" href="#builds/loadouts">Back to Loadouts</a></p><p class="error">That step was not found.</p><p>Open the <a href="#builds/loadouts/${slugify(rec.name)}">${escapeHtml(rec.name)} loadout</a> and pick a step from the step row.</p>`;
+    return;
+  }
   let selBuild, stepSlug, stepLabel, kit, variantBar = "";
   if (active) {
     const { fam, at } = active;
@@ -1227,8 +1274,8 @@ function renderLoadoutPage() {
     <p><a class="back" href="#builds/loadouts">Back to Loadouts</a></p>
     <div class="frame-head">
       ${window.WFImages ? window.WFImages.html(rec.name, "wf-thumb wf-thumb-lg") : ""}
-      <h2>${escapeHtml(rec.name)} loadout</h2>
-      ${statusPill({ status: rec.status })}
+      <h1>${escapeHtml(rec.name)} loadout</h1>
+      ${kit ? loadoutStatusPill(kit, selBuild) : statusPill({ status: rec.status })}
       ${pinButton({ id: "loadout:" + slug, title: rec.name + " loadout", href: "#builds/loadouts/" + slug, kind: "loadout" })}
     </div>
     <p>Just the frame? The <a href="${ladderHref("warframe", slug, stepSlug)}">${escapeHtml(rec.name)} Warframe build</a> carries the frame alone.</p>
@@ -1248,7 +1295,7 @@ function renderVehicles() {
   if (!root) return;
   const slots = [["Archwing", "archwing"], ["Archgun", "archgun"], ["Archmelee", "archmelee"], ["Necramech", "necramech"], ["K-Drive", "kdrive"], ["Parazon", "parazon"]];
   if (!window.WFMods || !window.WFMods.buildCard || !(window.WFMods.state && window.WFMods.state.ready)) {
-    root.innerHTML = `${buildsSubnav("vehicles")}<h2 class="section-title">Vehicle builds</h2><p class="muted">Loading build data…</p>`;
+    root.innerHTML = `${buildsSubnav("vehicles")}<h1 class="section-title">Vehicle builds</h1><p class="muted">Loading build data…</p>`;
     return;
   }
   const card = window.WFMods.buildCard;
@@ -1257,7 +1304,7 @@ function renderVehicles() {
     return `<section class="frame-tier"><h3 class="section-title">${label}</h3>${b ? card(b) : `<p class="muted">No ${label} build in the library yet.</p>`}</section>`;
   }).join("");
   root.innerHTML = `${buildsSubnav("vehicles")}
-    <h2 class="section-title">Vehicle builds</h2>
+    <h1 class="section-title">Vehicle builds</h1>
     <p class="lead">The shared vehicle set every loadout in this app carries: one build each for the Archwing, its Archgun and Archmelee, the Necramech, the K-Drive, and the Parazon. Vehicle builds are single shared builds, not Forma ladders. The full Archgun and Archmelee ladders, Mausolon and Centaur included, live under <a href="#weapons">Weapon builds</a>.</p>
     ${sections}`;
   if (window.WFWave2) window.WFWave2.enhanceBuildDom(root);
@@ -1378,6 +1425,10 @@ function renderLearn() {
   const root = $("learn-root");
   if (!root) return;
   const idx = LEARN_PAGES.findIndex((p) => p.slug === state.learnSlug);
+  if (idx < 0 && state.learnSlug) {
+    root.innerHTML = `<p><a class="back" href="#learn">Back to Understanding the Game</a></p><p class="error">That page was not found.</p><p>The learning path starts at <a href="#learn/start">Start Here</a>.</p>`;
+    return;
+  }
   if (idx < 0) {
     let lastPhase = "";
     const rows = LEARN_PAGES.map((p, i) => {
@@ -1389,7 +1440,7 @@ function renderLearn() {
         <span class="frame-tiers muted">${escapeHtml(p.sub)}</span>
       </a>`;
     }).join("");
-    root.innerHTML = `<h2 class="section-title">Understanding the Game</h2>
+    root.innerHTML = `<h1 class="section-title">Understanding the Game</h1>
       <p class="lead">Everything deep about how Warframe works, in one place, in the order it makes sense to learn it. Start at the top; each page ends where the next one begins.</p>
       <div class="frame-list">${rows}</div>`;
     return;
@@ -1399,7 +1450,7 @@ function renderLearn() {
   const next = idx < LEARN_PAGES.length - 1 ? LEARN_PAGES[idx + 1] : null;
   root.innerHTML = `<p><a class="back" href="#learn">Back to Understanding the Game</a></p>
     <article class="learn-article">
-      <h2 class="section-title">${escapeHtml(page.title)}</h2>
+      <h1 class="section-title">${escapeHtml(page.title)}</h1>
       ${page.body}
     </article>
     <div class="nextprev">
@@ -1431,7 +1482,7 @@ function renderWarframes() {
       ${statusPill({ status: f.status })}
     </a>`;
   }).join("");
-  root.innerHTML = `${buildsSubnav("warframes")}<p class="lead">Every Warframe, A to Z. Open one for its Forma ladder, from 0 Forma up to its God build.</p>
+  root.innerHTML = `${buildsSubnav("warframes")}<h1 class="section-title">Warframes</h1><p class="lead">Every Warframe, A to Z. Open one for its Forma ladder, from 0 Forma up to its God build.</p>
     ${listTools("warframes", "Filter Warframes")}
     ${hideStatus ? "" : chips}
     <div class="frame-list">${rows || noResults("No Warframes match that filter.")}</div>
@@ -1558,7 +1609,7 @@ function renderItemFallback(root, slug, kind, backHref, backLabel) {
   root.innerHTML = `<p><a class="back" href="${backHref}">Back to ${backLabel}</a></p>
     <div class="frame-head">
       ${window.WFImages ? window.WFImages.html(name, "wf-thumb wf-thumb-lg") : ""}
-      <h2>${escapeHtml(name)}</h2>
+      <h1>${escapeHtml(name)}</h1>
       <button type="button" class="farm-pill" data-farm-item="${escapeHtml(name)}" data-farm-kind="${escapeHtml(kind)}">Where to Farm</button>
       ${pinButton({ id: kind + ":" + slugify(name), title: name, href: "#" + kind + "/" + slugify(name), kind })}
     </div>
@@ -1589,6 +1640,10 @@ function renderFramePage() {
   const slug = slugify(rec.name);
   const hrefFor = (step) => ladderHref("warframe", slug, step);
   const active = activeVariant(rec, state.frameStepSlug);
+  if (state.frameStepSlug && !active && !stepSlugKnown(state.frameStepSlug, ladderIds, buildById, rec.best)) {
+    root.innerHTML = `<p><a class="back" href="#warframes">Back to Warframes</a></p><p class="error">That step was not found.</p><p>Open the <a href="#warframe/${slug}">${escapeHtml(rec.name)} ladder</a> and pick a step from the step row.</p>`;
+    return;
+  }
   let sel = resolveStepIndex(state.frameStepSlug, ladderIds, buildById, rec.best);
   let selBuild, stepLabel, variantBar = "";
   if (active) {
@@ -1614,7 +1669,7 @@ function renderFramePage() {
   root.innerHTML = `<p><a class="back" href="#warframes">Back to Warframes</a></p>
     <div class="frame-head">
       ${window.WFImages ? window.WFImages.html(rec.name, "wf-thumb wf-thumb-lg") : ""}
-      <h2>${escapeHtml(rec.name)}</h2>
+      <h1>${escapeHtml(rec.name)}</h1>
       ${statusPill({ status: rec.status })}
       <button type="button" class="farm-pill" data-farm-item="${escapeHtml(rec.name)}" data-farm-kind="warframe">Where to Farm</button>
       ${pinButton({ id: "warframe:" + slug, title: rec.name, href: "#warframe/" + slug, kind: "warframe" })}
@@ -1675,10 +1730,38 @@ function weaponRecords() {
     const ladder = [...steps, ...sibs].sort((a, b) => a.forma.total - b.forma.total);
     if (!recs.has(item)) recs.set(item, { name: item, kind: ladder[0].kind, ladder });
   }
-  return [...recs.values()].map((r) => ({
+  const out = [...recs.values()].map((r) => ({
     ...r,
     status: r.ladder.every((b) => b.status === "Team-reviewed") ? "Team-reviewed" : PENDING
-  })).sort((a, b) => a.name.localeCompare(b.name));
+  }));
+  /* Companion weapons carry their ladders on the companion records, so
+     the family pass above skips them; fold those ladders in here so a
+     companion weapon with builds shows them on its weapon page too. */
+  const compFams = new Map();
+  for (const b of all) {
+    if (b.kind !== "companionWeapon" || b.ladder == null) continue;
+    if (!compFams.has(b.item)) compFams.set(b.item, []);
+    compFams.get(b.item).push(b);
+  }
+  for (const [item, steps] of compFams) {
+    if (recs.has(item)) continue;
+    const ladder = steps.slice().sort((a, b) => a.forma.total - b.forma.total);
+    out.push({
+      name: item, kind: "companionWeapon", ladder,
+      status: ladder.every((b) => b.status === "Team-reviewed") ? "Team-reviewed" : PENDING
+    });
+  }
+  /* The full game catalog (builds.json weaponCatalog, from the game's
+     own weapon data) fills the rest of the library: every weapon in the
+     game is listed, and one without a ladder yet opens a page carrying
+     its base stats and where to farm instead of a build ladder. */
+  const have = new Set(out.map((r) => r.name));
+  for (const w of (state.data && state.data.weaponCatalog) || []) {
+    if (!w || !w.n || have.has(w.n)) continue;
+    have.add(w.n);
+    out.push({ name: w.n, kind: w.k, wclass: w.c, ladder: [], catalog: true, status: null });
+  }
+  return out.sort((a, b) => a.name.localeCompare(b.name));
 }
 
 function weaponRecord(slug) {
@@ -1730,39 +1813,147 @@ function exaltedWeaponNames() {
 /* Weapon classes in chip order. A class chips only when the weapon
    records actually carry it, so a class with no laddered weapons on
    the page stays out of the row until one appears. */
-const WP_CLASSES = [["primary", "Primary"], ["secondary", "Secondary"], ["melee", "Melee"], ["archgun", "Archgun"], ["archmelee", "Archmelee"]];
+const WP_CLASSES = [["primary", "Primary"], ["secondary", "Secondary"], ["melee", "Melee"], ["archgun", "Archgun"], ["archmelee", "Archmelee"], ["companionWeapon", "Companion Weapons"]];
+
+/* Tektolyst Artifacts live in data/artifacts.json (loaded by wave2 with
+   the drops data): one Focus School weapon per school. They are not
+   Forma ladders, so they sit beside the weapon library under their own
+   filter chip rather than inside weaponRecords(). */
+function artifactRecords() {
+  const data = window.WFWave2 && window.WFWave2.state ? window.WFWave2.state.artifacts : null;
+  return ((data && data.items) || []).slice().sort((a, b) => a.name.localeCompare(b.name));
+}
+
+function artifactRecord(slug) {
+  return artifactRecords().find((a) => a.slug === slug) || null;
+}
+
+function artifactRecordByName(name) {
+  const want = String(name || "").trim().toLowerCase();
+  if (!want) return null;
+  return artifactRecords().find((a) => a.name.toLowerCase() === want) || null;
+}
 
 function renderWeapons() {
   const root = $("weapons-root");
   if (!root) return;
   const exalted = exaltedWeaponNames();
+  for (const w of (state.data && state.data.weaponCatalog) || []) {
+    if (w && w.c === "Exalted Weapon" && w.n) exalted.add(w.n);
+  }
   const all = weaponRecords();
   const present = new Set(all.map((r) => r.kind));
-  const chipDefs = [["", "All"], ...WP_CLASSES.filter(([k]) => present.has(k)), ["Exalted", "Exalted"]];
+  const chipDefs = [["", "All"], ...WP_CLASSES.filter(([k]) => present.has(k)), ["Exalted", "Exalted"], ["Artifacts", "Artifacts"]];
   const exChips = `<div class="chips refine-row" aria-label="Refine by weapon class">${chipDefs.map(([s, label]) =>
     `<button type="button" class="chip" data-wp-class="${escapeHtml(s)}" aria-pressed="${state.wpClass === s ? "true" : "false"}">${label}</button>`).join("")}</div>`;
+  let rows = "";
+  let lead = "Every weapon in the game, A to Z. Open one for its Forma ladder, from 0 Forma up to its God build. A weapon without a ladder yet opens with its base stats and where to farm it.";
+  if (state.wpClass === "Artifacts") {
+    lead = "The five Tektolyst Artifacts, A to Z. Each is a Focus School weapon bought from Marie Leroux after The Old Peace. Open one for its Tauron Strike, the Focus nodes it unlocks, and where to farm it.";
+    let lastLetter = "";
+    rows = artifactRecords().filter((a) => matchesList(a.name, state.listQ.weapons)).map((a) => {
+      const letter = a.name.charAt(0).toUpperCase();
+      const head = letter !== lastLetter ? `<h3 class="frame-letter" id="wp-letter-${escapeHtml(letter)}">${escapeHtml(letter)}</h3>` : "";
+      lastLetter = letter;
+      return `${head}<a class="frame-row" href="#artifact/${escapeHtml(a.slug)}">
+      ${window.WFImages ? window.WFImages.html(a.name) : ""}
+      <span class="frame-name">${escapeHtml(a.name)}</span>
+      <span class="frame-tiers muted">Tektolyst Artifact · ${escapeHtml(a.school)} · ${escapeHtml(a.type)}</span>
+    </a>`;
+    }).join("");
+    root.innerHTML = `${buildsSubnav("weapons")}<h1 class="section-title">Weapons</h1><p class="lead">${lead}</p>
+    ${listTools("weapons", "Filter weapons")}
+    ${exChips}
+    <div class="frame-list">${rows || noResults("No artifacts match that filter.")}</div>`;
+    return;
+  }
   const recs = all.filter((r) => (!state.wpClass || (state.wpClass === "Exalted" ? exalted.has(r.name) : r.kind === state.wpClass)) && matchesList(r.name, state.listQ.weapons));
   const hideStatus = sharedStatus(weaponRecords());
   let lastLetter = "";
-  const rows = recs.map((r) => {
+  rows = recs.map((r) => {
     const letter = r.name.charAt(0).toUpperCase();
     const head = letter !== lastLetter ? `<h3 class="frame-letter" id="wp-letter-${escapeHtml(letter)}">${escapeHtml(letter)}</h3>` : "";
     lastLetter = letter;
-    const kindLabel = r.kind === "primary" ? "Primary" : r.kind === "secondary" ? "Secondary" : r.kind === "archgun" ? "Archgun" : r.kind === "archmelee" ? "Archmelee" : "Melee";
+    const kindLabel = r.kind === "primary" ? "Primary" : r.kind === "secondary" ? "Secondary" : r.kind === "archgun" ? "Archgun" : r.kind === "archmelee" ? "Archmelee" : r.kind === "companionWeapon" ? "Companion Weapon" : "Melee";
     return `${head}<a class="frame-row" href="#weapon/${slugify(r.name)}">
       ${window.WFImages ? window.WFImages.html(r.name) : ""}
       <span class="frame-name">${escapeHtml(r.name)}</span>
-      <span class="frame-tiers muted">${kindLabel} · God · Budget</span>
-      ${hideStatus ? "" : statusPill({ status: r.status })}
+      <span class="frame-tiers muted">${r.ladder && r.ladder.length ? `${kindLabel} · God · Budget` : `${kindLabel} · No ladder yet`}</span>
+      ${hideStatus || !r.ladder || !r.ladder.length ? "" : statusPill({ status: r.status })}
     </a>`;
   }).join("");
-  root.innerHTML = `${buildsSubnav("weapons")}<p class="lead">Every weapon with a full Forma ladder, A to Z. Open one for its ladder, from 0 Forma up to its God build.</p>
+  root.innerHTML = `${buildsSubnav("weapons")}<h1 class="section-title">Weapons</h1><p class="lead">${lead}</p>
     ${listTools("weapons", "Filter weapons")}
     ${exChips}
     <div class="frame-list">${rows || noResults("No weapons match that filter.")}</div>`;
 }
 
+/* ---------- one Tektolyst Artifact's page ---------- */
+
+function renderArtifactPage() {
+  const root = $("artifact-root");
+  if (!root) return;
+  const rec = artifactRecord(state.artifactSlug);
+  if (!rec) {
+    root.innerHTML = `<p><a class="back" href="#weapons">Back to Weapons</a></p><p class="error">That artifact was not found.</p>`;
+    return;
+  }
+  trackRecent({ id: "artifact:" + rec.slug, title: rec.name, href: "#artifact/" + rec.slug, kind: "artifact" });
+  const rankList = (ranks) => `<ul class="modlist">${(ranks || []).map((t, i) => `<li>Rank ${i}: ${escapeHtml(t)}</li>`).join("")}</ul>`;
+  const cost = (rec.cost || []).map((c) => `${c.amount} ${escapeHtml(c.item)}`).join(", ");
+  const src = (rec.sources || []).length
+    ? `<ul class="modlist">${rec.sources.map((s) => `<li><b>${escapeHtml(s.place)}</b> — ${escapeHtml(s.detail || s.kind || "")}</li>`).join("")}</ul>`
+    : "";
+  root.innerHTML = `<p><a class="back" href="#weapons">Back to Weapons</a></p>
+    <div class="frame-head">
+      ${window.WFImages ? window.WFImages.html(rec.name, "wf-thumb wf-thumb-lg") : ""}
+      <h1>${escapeHtml(rec.name)}</h1>
+      <button type="button" class="farm-pill" data-farm-item="${escapeHtml(rec.name)}" data-farm-kind="item">Where to Farm</button>
+      ${pinButton({ id: "artifact:" + rec.slug, title: rec.name, href: "#artifact/" + rec.slug, kind: "artifact" })}
+    </div>
+    <p class="lead">${escapeHtml(rec.intro)} A Tektolyst Artifact is a Focus School weapon summoned by the Operator and wielded by the Warframe, with ${escapeHtml(rec.slots)} for Tektolyst mods and arcanes. Buying it unlocks the ${escapeHtml(rec.school)} Tauron Strike and four more Focus nodes in that school.</p>
+    <p><em>${escapeHtml(rec.flavor)}</em></p>
+    <section class="frame-tier">
+      <h3 class="section-title">${escapeHtml(rec.strike.name)}</h3>
+      <p class="muted">The ${escapeHtml(rec.school)} Tauron Strike, cast in-mission once charged. Effect by node rank:</p>
+      ${rankList(rec.strike.ranks)}
+    </section>
+    <section class="frame-tier">
+      <h3 class="section-title">Focus nodes it unlocks</h3>
+      ${(rec.nodes || []).map((n) => `<h4>${escapeHtml(n.name)}</h4>${rankList(n.ranks)}`).join("")}
+    </section>
+    <section class="frame-tier">
+      <h3 class="section-title">Where to Farm</h3>
+      <p class="muted">Fastest path: ${escapeHtml(rec.fastest)}. Cost: ${cost}.</p>
+      ${src}
+      <p><a class="act" href="${escapeHtml(rec.href)}" target="_blank" rel="noopener">Open the wiki page</a></p>
+    </section>`;
+  if (window.WFImages) window.WFImages.bind(root);
+}
+
 /* ---------- one weapon's page ---------- */
+
+/* A catalog weapon has no Forma ladder in the library yet. Its page
+   carries the same head as a ladder page, a plain statement that builds
+   for it are not in the library yet, and the item body (type line,
+   description, base stats, and the full where-to-farm record) that the
+   item fallback pages use. No build is invented for it. */
+function renderCatalogWeaponPage(root, rec) {
+  const slug = slugify(rec.name);
+  trackRecent({ id: "weapon:" + slug, title: rec.name, href: "#weapon/" + slug, kind: "weapon" });
+  const W2 = window.WFWave2;
+  const info = W2 && W2.itemInfoHtml ? W2.itemInfoHtml(rec.name) : "";
+  root.innerHTML = `<p><a class="back" href="#weapons">Back to Weapons</a></p>
+    <div class="frame-head">
+      ${window.WFImages ? window.WFImages.html(rec.name, "wf-thumb wf-thumb-lg") : ""}
+      <h2>${escapeHtml(rec.name)}</h2>
+      <button type="button" class="farm-pill" data-farm-item="${escapeHtml(rec.name)}" data-farm-kind="weapon">Where to Farm</button>
+      ${pinButton({ id: "weapon:" + slug, title: rec.name, href: "#weapon/" + slug, kind: "weapon" })}
+    </div>
+    <p class="lead">${escapeHtml(rec.name)} does not have its own Forma ladder in the library yet, so there are no builds for it here yet. Its base stats and where to farm it are below.</p>
+    ${info}`;
+  if (window.WFImages) window.WFImages.bind(root);
+}
 
 function renderWeaponPage() {
   const root = $("weapon-root");
@@ -1773,6 +1964,7 @@ function renderWeaponPage() {
     root.innerHTML = `<p><a class="back" href="#weapons">Back to Weapons</a></p><p class="error">That weapon was not found.</p>`;
     return;
   }
+  if (!rec.ladder || !rec.ladder.length) { renderCatalogWeaponPage(root, rec); return; }
   if (!window.WFMods || !window.WFMods.buildCard || !(window.WFMods.state && window.WFMods.state.ready)) {
     root.innerHTML = `<p><a class="back" href="#weapons">Back to Weapons</a></p><p class="muted">Loading build data…</p>`;
     return;
@@ -1781,6 +1973,10 @@ function renderWeaponPage() {
   const ladder = rec.ladder;
   const topStep = ladder.length - 1;
   const slug = slugify(rec.name);
+  if (state.weaponStepSlug && !stepSlugKnown(state.weaponStepSlug, ladder, null, null)) {
+    root.innerHTML = `<p><a class="back" href="#weapons">Back to Weapons</a></p><p class="error">That step was not found.</p><p>Open the <a href="#weapon/${slugify(rec.name)}">${escapeHtml(rec.name)} ladder</a> and pick a step from the step row.</p>`;
+    return;
+  }
   let sel = resolveStepIndex(state.weaponStepSlug, ladder, null, null);
   const stepSlugs = ladderStepSlugs(ladder, null, null);
   state.weaponStep[slug] = sel;
@@ -1797,7 +1993,7 @@ function renderWeaponPage() {
   root.innerHTML = `<p><a class="back" href="#weapons">Back to Weapons</a></p>
     <div class="frame-head">
       ${window.WFImages ? window.WFImages.html(rec.name, "wf-thumb wf-thumb-lg") : ""}
-      <h2>${escapeHtml(rec.name)}</h2>
+      <h1>${escapeHtml(rec.name)}</h1>
       ${statusPill({ status: rec.status })}
       <button type="button" class="farm-pill" data-farm-item="${escapeHtml(rec.name)}" data-farm-kind="weapon">Where to Farm</button>
       ${pinButton({ id: "weapon:" + slug, title: rec.name, href: "#weapon/" + slug, kind: "weapon" })}
@@ -1857,7 +2053,7 @@ function renderCompanions() {
       <span class="frame-tiers muted">${kindLabel}${r.ladder.length ? " · God · Budget" : ""}</span>
     </a>`;
   }).join("");
-  root.innerHTML = `${buildsSubnav("companions")}<p class="lead">Companion ladders for Panzer Vulpaphyla, Venari, Venari Prime, and their claws, plus the activity companions Nautilus Prime, Diriga, and Vasca Kavat.</p>
+  root.innerHTML = `${buildsSubnav("companions")}<h1 class="section-title">Companions</h1><p class="lead">Companion ladders for Panzer Vulpaphyla, Venari, Venari Prime, and their claws, plus the activity companions Nautilus Prime, Diriga, and Vasca Kavat.</p>
     ${listTools("companions", "Filter companions")}
     <div class="frame-list">${rows || noResults("No companions match that filter.")}</div>`;
 }
@@ -1887,7 +2083,7 @@ function renderCompanionPage() {
       links.push(`<a class="search-hit" href="#all-round"><span>Best All-Round</span></a>`);
     }
     root.innerHTML = `<p><a class="back" href="#companions">Back to Companions</a></p>
-      <div class="frame-head">${window.WFImages ? window.WFImages.html(rec.name, "wf-thumb wf-thumb-lg") : ""}<h2>${escapeHtml(rec.name)}</h2><button type="button" class="farm-pill" data-farm-item="${escapeHtml(rec.name)}" data-farm-kind="companion">Where to Farm</button>${pinButton({ id: "companion:" + slug, title: rec.name, href: "#companion/" + slug, kind: "companion" })}</div>
+      <div class="frame-head">${window.WFImages ? window.WFImages.html(rec.name, "wf-thumb wf-thumb-lg") : ""}<h1>${escapeHtml(rec.name)}</h1><button type="button" class="farm-pill" data-farm-item="${escapeHtml(rec.name)}" data-farm-kind="companion">Where to Farm</button>${pinButton({ id: "companion:" + slug, title: rec.name, href: "#companion/" + slug, kind: "companion" })}</div>
       <p class="lead">${escapeHtml(note)}</p>
       <div class="search-list">${links.join("") || "<p class='muted'>No activity card currently lists this companion.</p>"}</div>`;
     return;
@@ -1899,6 +2095,10 @@ function renderCompanionPage() {
   const card = window.WFMods.buildCard;
   const ladder = rec.ladder;
   const topStep = ladder.length - 1;
+  if (state.companionStepSlug && !stepSlugKnown(state.companionStepSlug, ladder, null, null)) {
+    root.innerHTML = `<p><a class="back" href="#companions">Back to Companions</a></p><p class="error">That step was not found.</p><p>Open the <a href="#companion/${slugify(rec.name)}">${escapeHtml(rec.name)} ladder</a> and pick a step from the step row.</p>`;
+    return;
+  }
   let sel = resolveStepIndex(state.companionStepSlug, ladder, null, null);
   const stepSlugs = ladderStepSlugs(ladder, null, null);
   const selBuild = ladder[sel];
@@ -1913,7 +2113,7 @@ function renderCompanionPage() {
   root.innerHTML = `<p><a class="back" href="#companions">Back to Companions</a></p>
     <div class="frame-head">
       ${window.WFImages ? window.WFImages.html(rec.name, "wf-thumb wf-thumb-lg") : ""}
-      <h2>${escapeHtml(rec.name)}</h2>
+      <h1>${escapeHtml(rec.name)}</h1>
       ${statusPill({ status: rec.status || PENDING })}
       <button type="button" class="farm-pill" data-farm-item="${escapeHtml(rec.name)}" data-farm-kind="companion">Where to Farm</button>
       ${pinButton({ id: "companion:" + slug, title: rec.name, href: "#companion/" + slug, kind: "companion" })}
@@ -2030,7 +2230,7 @@ function renderSaved() {
   const saved = savedList();
   const recent = recentList();
   const row = (item) => `<a class="search-hit" href="${escapeHtml(item.href)}"><span>${escapeHtml(item.title)}</span><span class="muted small">${escapeHtml(item.kind || "")}</span></a>`;
-  root.innerHTML = `<h2 class="section-title">Saved</h2>
+  root.innerHTML = `<h1 class="section-title">Saved</h1>
     <p class="lead">Pinned builds stay in this browser. Recently viewed pages are listed under them.</p>
     <h3 class="section-title">Pinned</h3>
     <div class="search-list">${saved.length ? saved.map(row).join("") : "<p class='muted'>Nothing pinned yet. Use Save on a Warframe, weapon, companion, or activity.</p>"}</div>
@@ -2134,6 +2334,7 @@ function render() {
   else if (state.view === "frame") renderFramePage();
   else if (state.view === "weapons") renderWeapons();
   else if (state.view === "weapon") renderWeaponPage();
+  else if (state.view === "artifact") renderArtifactPage();
   else if (state.view === "companions") renderCompanions();
   else if (state.view === "companion") renderCompanionPage();
   else if (state.view === "activities") renderActivities();

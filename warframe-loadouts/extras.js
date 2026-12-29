@@ -1,7 +1,7 @@
 /* Shared search, filters, hash, shards, guides, and dialogs for Warframe Loadouts v2. */
 (function (root) {
   "use strict";
-  const TAB_IDS = ["home", "search", "builds", "loadouts", "loadout", "vehicles", "warframes", "frame", "weapons", "weapon", "companions", "companion", "activities", "events", "all-round", "weekly", "editor", "find-by-mod", "saved", "issues", "farming", "relics", "mechanics", "learn", "live", "codex"];
+  const TAB_IDS = ["home", "search", "builds", "loadouts", "loadout", "vehicles", "warframes", "frame", "weapons", "weapon", "artifact", "companions", "companion", "activities", "events", "all-round", "weekly", "editor", "find-by-mod", "saved", "issues", "farming", "relics", "mechanics", "learn", "live", "codex", "notfound"];
   const LEGACY_TABS = { "quick-builds": "find-by-mod", "builder": "editor", "mods": "editor", "this-week": "weekly" };
   const filtersByTab = {};
   let shardData = null;
@@ -49,7 +49,9 @@
     /* Understanding the Game: one tab, a learning path of pages at
        #learn/<page>. An unknown page slug falls back to the hub. */
     if (tab === "learn") learnSlug = parts[1] || null;
-    if (!TAB_IDS.includes(tab)) tab = "home";
+    /* An unknown top-level route shows the Not found panel instead of
+       silently landing on Home, so a mistyped or dead link is visible. */
+    if (!TAB_IDS.includes(tab)) tab = "notfound";
     const filters = {};
     new URLSearchParams(query).forEach((v, k) => { if (v) filters[k] = v; });
     filtersByTab[tab] = filters;
@@ -63,6 +65,7 @@
       loadoutStep: tab === "loadout" ? (parts[3] || null) : null,
       weaponSlug: tab === "weapon" ? (parts[1] || null) : null,
       weaponStep: tab === "weapon" ? (parts[2] || null) : null,
+      artifactSlug: tab === "artifact" ? (parts[1] || null) : null,
       companionSlug: tab === "companion" ? (parts[1] || null) : null,
       companionStep: tab === "companion" ? (parts[2] || null) : null,
       learnSlug: tab === "learn" ? learnSlug : null,
@@ -593,7 +596,7 @@
   function renderHelp() {
     return `<h3 id="help-title">How to use this app</h3>
       <h4>Finding a build</h4>
-      <p>The sticky search box finds Warframes, weapons, companions, ladder steps, mods, arcanes, Helminth, activities, events, This Week, Live Timers, Farming, Mechanics, Known Issues, Best All-Round, and Build Your Own. Home opens Warframes, Weapons, Companions, Activities, Events, This Week, Live Timers, Farming, and Mechanics. Each Warframe, weapon, and companion ladder page has a step switcher from 0 Forma through Budget and later Forma counts up to God, and the chosen step stays in the page link. Tap a mod or arcane for rank stats and Where to Farm. Compare Steps shows what to farm next on the way to God. Find by Mod filters the library by mod, arcane, Helminth, mode, and Forma. Known Issues tracks in-game Warframe bugs, unintended interactions, and exploits. Each build is marked Not yet team-reviewed until it is Team-reviewed.</p>
+      <p>The search box at the top (Search in the bottom bar on phones) finds Warframes, weapons, companions, ladder steps, mods, arcanes, Helminth, activities, events, This Week, Live Timers, Farming, Mechanics, Known Issues, Best All-Round, and Build Your Own. Home opens Builds, Activities, Events, This Week, Live Timers, Farming, Relics, Mechanics, Understanding the Game, Codex, Find by Mod, Build Your Own, Known Issues, and Saved. Each Warframe, weapon, and companion ladder page has a step switcher from 0 Forma through Budget and later Forma counts up to God, and the chosen step stays in the page link. Tap a mod or arcane for rank stats and Where to Farm. Compare Steps shows what to farm next on the way to God. Find by Mod filters the library by mod, arcane, Helminth, mode, and Forma. Known Issues tracks in-game Warframe bugs, unintended interactions, and exploits. Each build is marked Not yet team-reviewed until it is Team-reviewed.</p>
       <h4>Build Your Own arsenal</h4>
       <p>Every build has an Open in Build Your Own button. It opens the arsenal editor loaded with that build. Use the slot buttons to edit the Warframe, primary, secondary, or melee, then tap a slot to place a mod, set a polarity, or load a recommended Quick Build. Capacity is the bar at the top. Warframes also have two arcane slots and five Archon Shard slots. Guns and melee have a weapon arcane slot (a weapon Arcane Adapter is required in game). Your setup is saved in this browser only.</p>
       <h4>Forma warning</h4>
@@ -683,7 +686,7 @@
       }).join("");
       return `<section class="issue-group"><h3 class="section-title">${esc(area.label)} <span class="muted">(${rows.length})</span></h3><div class="issue-list">${cards}</div></section>`;
     }).join("");
-    return `<h2 class="section-title" id="issues-title">${esc(issues.title || "Known Issues")}</h2>
+    return `<h1 class="section-title" id="issues-title">${esc(issues.title || "Known Issues")}</h1>
       <p class="lead">${esc(issues.intro || "In-game Warframe bugs, unintended interactions, and exploits. This list tracks the game, not website glitches.")}</p>
       <p class="muted small">Patch ${esc(issues.patch || "")}. Updated ${esc(issues.updated || "")}. ${issues.source ? `Source: <a href="${esc(issues.source)}" target="_blank" rel="noopener noreferrer">${esc(issues.sourceTitle || "Known Issues")}</a>.` : ""}</p>
       <label class="hidden" for="issues-search">Search known issues</label>

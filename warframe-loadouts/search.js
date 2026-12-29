@@ -440,6 +440,15 @@
       add(index, { group: "Companions", title: name, subtitle: "Used on activity builds", href: "#companion/" + slugify(name), aliases: [name] });
     });
 
+    /* Every remaining weapon in the game: a catalog weapon without a
+       ladder still gets a Weapons entry, landing on its base stats and
+       where-to-farm page. Laddered weapons and companion-weapon ladders
+       are already indexed above, so they are skipped here. */
+    ((data && data.weaponCatalog) || []).forEach((w) => {
+      if (!w || !w.n || weaponFams.has(w.n) || companionFams.has(w.n)) return;
+      add(index, { group: "Weapons", title: w.n, subtitle: "Weapon page · base stats and where to farm", href: "#weapon/" + slugify(w.n), aliases: [w.n] });
+    });
+
     const mods = new Set();
     const arcanes = new Set();
     const helminths = new Set();
@@ -454,8 +463,20 @@
     arcanes.forEach((name) => add(index, { group: "Arcanes", title: name, subtitle: "Find builds that use this arcane", href: "#find-by-mod?arcane=" + encodeURIComponent(name), aliases: [name, name.replace(/^Arcane /, "")] }));
     helminths.forEach((name) => { if (name) add(index, { group: "Helminth", title: name, subtitle: "Find builds that subsume this ability", href: "#find-by-mod?helminth=" + encodeURIComponent(name), aliases: [name] }); });
 
+    const artifactsData = extra.artifacts || {};
+    (artifactsData.items || []).forEach((a) => {
+      if (!a || !a.name) return;
+      add(index, {
+        group: "Artifacts",
+        title: a.name,
+        subtitle: "Tektolyst Artifact · " + a.school + " · " + a.type,
+        href: "#artifact/" + (a.slug || slugify(a.name)),
+        aliases: [a.name, a.name + " Tauron Strike", "Tektolyst Artifact", "Tektolyst", a.school, a.type]
+      });
+    });
+
     const dropsData = extra.drops || {};
-    const pageTitles = new Set(index.filter((x) => /^#(warframe|weapon|companion)\//.test(x.href || "")).map((x) => x.title));
+    const pageTitles = new Set(index.filter((x) => /^#(warframe|weapon|companion|artifact)\//.test(x.href || "")).map((x) => x.title));
     Object.values(dropsData.items || {}).forEach((e) => {
       if (!e || !e.name) return;
       if (pageTitles.has(e.name)) return;
