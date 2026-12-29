@@ -650,7 +650,13 @@
         while (el && el !== rootEl) {
           if (skipTags.has(el.tagName)) return NodeFilter.FILTER_REJECT;
           if (el.hasAttribute && (el.hasAttribute("data-mod-detail") || el.hasAttribute("data-farm-item"))) return NodeFilter.FILTER_REJECT;
-          if (el.classList && (el.classList.contains("az-bar") || el.classList.contains("chips") || el.classList.contains("farm-loot-row"))) return NodeFilter.FILTER_REJECT;
+          /* Prose containers stay unlinked: farming cards, their best /
+             backup blocks, and drawer bodies are ordinary description
+             text, so a frame or item named in passing (Baruuk in a
+             fishing tip, Longwinder in a bait note) must not turn into a
+             farm button. Deliberate links live in the curated fields —
+             chips, buttons and loot rows — which render as real controls. */
+          if (el.classList && (el.classList.contains("az-bar") || el.classList.contains("chips") || el.classList.contains("farm-loot-row") || el.classList.contains("farm-card") || el.classList.contains("farm-best") || el.classList.contains("farm-alts") || el.classList.contains("drawer-body"))) return NodeFilter.FILTER_REJECT;
           el = el.parentElement;
         }
         re.lastIndex = 0;
