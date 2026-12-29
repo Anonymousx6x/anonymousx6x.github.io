@@ -1720,6 +1720,18 @@ function shadowLinkHtml(rec) {
   return `<p><a href="#warframe/${sSlug}">${escapeHtml(shadow.name)}</a> — the Shadow this frame summons has its own Forma ladder, and its <a href="#builds/loadouts/${sSlug}">entire loadout</a> lives under Loadouts.</p>`;
 }
 
+/* The item's own description from the stats record, shown under the
+   page head. Frame and weapon pages carried only the generic lead
+   before, so the descriptions in the data (the frames' and weapons'
+   own flavor text) never reached a page. */
+function statsDescription(kind, name) {
+  const st = window.WFWave2 && window.WFWave2.state && window.WFWave2.state.drops && window.WFWave2.state.drops.stats;
+  if (!st) return "";
+  const table = kind === "frame" ? st.frames : st.weapons;
+  const rec = (table || {})[name];
+  return rec && rec.description ? rec.description : "";
+}
+
 function renderFramePage() {
   const root = $("frame-root");
   if (!root) return;
@@ -1775,6 +1787,7 @@ function renderFramePage() {
       <button type="button" class="farm-pill" data-farm-item="${escapeHtml(rec.name)}" data-farm-kind="warframe">Where to Farm</button>
       ${pinButton({ id: "warframe:" + slug, title: rec.name, href: "#warframe/" + slug, kind: "warframe" })}
     </div>
+    ${statsDescription("frame", rec.name) ? `<p class="frame-desc">${escapeHtml(statsDescription("frame", rec.name))}</p>` : ""}
     <p class="lead">Riven-free builds for ${escapeHtml(rec.name)} at every Forma step, from 0 Forma up to the God build. The Budget build anchors the low steps. Open any step in Build Your Own to edit it in the arsenal.</p>
     <p><a href="#builds/loadouts/${slug}${active ? "/" + variantStepSlugs(active.fam)[active.at] : ""}">Entire loadout for ${escapeHtml(rec.name)}</a> — the whole kit, weapons, companion, vehicles, focus school, and operator, lives under Loadouts.</p>
     ${shadowLinkHtml(rec)}
@@ -2142,6 +2155,7 @@ function renderWeaponPage() {
       <button type="button" class="farm-pill" data-farm-item="${escapeHtml(rec.name)}" data-farm-kind="weapon">Where to Farm</button>
       ${pinButton({ id: "weapon:" + slug, title: rec.name, href: "#weapon/" + slug, kind: "weapon" })}
     </div>
+    ${statsDescription("weapon", rec.name) ? `<p class="frame-desc">${escapeHtml(statsDescription("weapon", rec.name))}</p>` : ""}
     <p class="lead">${single ? `One riven-free build for ${escapeHtml(rec.name)} is in the library — a standalone build, not a full Forma ladder yet. Open it in Build Your Own to edit it in the arsenal.` : `Riven-free builds for ${escapeHtml(rec.name)} at every Forma step, from 0 Forma up to the God build. The Budget build anchors the low steps. Open any step in Build Your Own to edit it in the arsenal.`}</p>
     <section class="frame-tier">
       <h3 class="section-title">${single ? "Build" : "Forma ladder"}</h3>
@@ -2466,6 +2480,20 @@ function routeTitle() {
   }
 }
 
+/* Views whose rendering reads the heavy codex datasets. Everything
+   else (home, builds lists, activities, weekly, events, learn, live)
+   renders from the boot data alone; their drawers pull the heavy
+   tier in on demand. */
+const HEAVY_VIEWS = new Set(["farming", "relics", "codex", "frame", "weapon", "companion", "loadout", "artifact", "find-by-mod", "editor", "search"]);
+let pendingHeavyRender = false;
+window.__wfOnHeavyReady = () => {
+  state.searchIndex = null;
+  if (pendingHeavyRender && HEAVY_VIEWS.has(state.view)) {
+    pendingHeavyRender = false;
+    render();
+  }
+};
+
 function render() {
   if (state.data) {
     $("patch-pill").textContent = "Patch " + (state.data.meta.patch || "");
@@ -2491,6 +2519,14 @@ function render() {
   });
   document.title = routeTitle();
   if (!state.data) return;
+  /* Heavy codex data (farming, drops, relics, enemies, stats) loads on
+     first need, not at boot. Views that render from it ask for it
+     here; when it lands, __wfOnHeavyReady re-renders the view that
+     was waiting, and the search index is rebuilt with the full data. */
+  if (window.WFWave2 && window.WFWave2.ensureHeavy && HEAVY_VIEWS.has(state.view)) {
+    if (!window.WFWave2.heavyReady()) pendingHeavyRender = true;
+    window.WFWave2.ensureHeavy();
+  }
   if (window.WFLive && window.WFLive.setActivities) window.WFLive.setActivities(state.data.activities);
   if (window.WFLive) window.WFLive.mount(["home-live", "weekly-live"], state.data.weekly);
   if (state.view === "home" || state.view === "search") renderHomeResults();

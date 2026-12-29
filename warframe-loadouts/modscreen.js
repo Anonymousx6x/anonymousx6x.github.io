@@ -37,10 +37,25 @@
     S.game = await res.json();
     S.game.mods.forEach((m) => (S.mods[m.n] = m));
     S.game.items.forEach((i) => (S.items[i.k + ":" + i.n] = i));
-    try {
-      const sr = await fetch(window.__dataUrl ? window.__dataUrl("data/stats.json") : "data/stats.json", { cache: "force-cache" });
-      if (sr.ok) { const st = await sr.json(); S.wstats = st.weapons || {}; S.wabilities = st.abilities || []; S.arcaneStats = st.arcanes || {}; }
-    } catch (e) { /* item substitution falls back to category ranking without stats */ }
+  }
+
+  /* The stats file feeds only this screen's item-substitution ranking.
+     It used to be fetched twice per visit (here and in the codex
+     loader) and at boot, before anyone opened the editor. Now it is
+     fetched once per visit through the shared loader, the first time
+     this screen renders, and shared with the codex loader. */
+  let statsPromise = null;
+  function ensureStats() {
+    if (!statsPromise) {
+      const via = window.WFJson && window.WFJson.load
+        ? window.WFJson.load("data/stats.json")
+        : fetch(window.__dataUrl ? window.__dataUrl("data/stats.json") : "data/stats.json", { cache: "force-cache" }).then((r) => (r.ok ? r.json() : null));
+      statsPromise = Promise.resolve(via).then((st) => {
+        if (st) { S.wstats = st.weapons || {}; S.wabilities = st.abilities || []; S.arcaneStats = st.arcanes || {}; }
+        if (S.ready) renderModScreen();
+      }).catch(() => { /* item substitution falls back to category ranking without stats */ });
+    }
+    return statsPromise;
   }
 
   function innateOf(item) {
@@ -1948,6 +1963,9 @@
     render();
   }
   function render(opts) {
+    /* Stats load when this screen is actually on show (the editor or
+       Find by Mod routes), not from init's boot-time render. */
+    if (/^#(editor|find-by-mod)/.test(window.location.hash || "")) ensureStats();
     maybeDeepLinkBoot();
     renderModScreen();
     if (opts && opts.rebuild) {

@@ -26,50 +26,87 @@
   }
 
   async function loadJson(url) {
+    /* One fetch per URL per visit, shared with every other module
+       through window.WFJson (engine.js). */
+    if (window.WFJson && window.WFJson.load) return window.WFJson.load(url);
     const res = await fetch(window.__dataUrl ? window.__dataUrl(url) : url, { cache: "force-cache" });
     if (!res.ok) throw new Error(url + " " + res.status);
     return res.json();
   }
 
+  /* The codex datasets split into two tiers. The light tier (mechanics,
+     nodes, quests, artifacts — about 100 KB together) loads at boot:
+     the home page, the learning pages and the artifact list need it.
+     The heavy tier (farming, the two drops files, relics, syndicates,
+     enemies, stats — about 9 MB together) loads on first need: the
+     first visit to a page that renders from it, the first drawer that
+     reads it, or the first Ask. The home page used to download all of
+     it before showing anything. */
   async function load() {
-    const [farming, mechanics, drops, drops2, relics, syndicates, enemies, nodes, quests, stats, artifacts] = await Promise.all([
-      loadJson("data/farming.json").catch(() => ({ resources: [], categories: [], lootFrames: [] })),
+    const [mechanics, nodes, quests, artifacts] = await Promise.all([
       loadJson("data/mechanics.json").catch(() => ({ playbooks: [] })),
-      loadJson("data/drops.json").catch(() => ({ items: {}, stats: { mods: {}, arcanes: {} } })),
-      // The drops items list is split across two files since 2026-12-28:
-      // the full dataset outgrew the publish size ceiling in one file, so
-      // drops.json carries the meta block and the first part of the list
-      // and drops-2.json carries the rest. Merged back into one list
-      // below, before any consumer sees it.
-      loadJson("data/drops-2.json").catch(() => ({ items: [] })),
-      loadJson("data/relics.json").catch(() => ({ relics: {} })),
-      loadJson("data/syndicates.json").catch(() => ({ syndicates: [] })),
-      loadJson("data/enemies.json").catch(() => ({ enemies: [] })),
       loadJson("data/nodes.json").catch(() => ({ nodes: [] })),
       loadJson("data/quests.json").catch(() => ({ quests: [] })),
-      // Stat blocks (mods, arcanes, weapons, frames, abilities) live in their
-      // own file since 2026-12-27: drops.json alone exceeded the publish
-      // size ceiling with them embedded. If this fetch fails, drops simply
-      // carries no stats and every consumer already degrades gracefully.
-      loadJson("data/stats.json").catch(() => null),
       // The five Tektolyst Artifacts (name, school, Tauron Strike and node
       // effect text, purchase cost and sources) live in their own file:
       // they are Operator weapons, not Forma ladders, so they do not ride
       // in builds.json with the weapon library.
       loadJson("data/artifacts.json").catch(() => ({ items: [] }))
     ]);
-    if (drops && Array.isArray(drops.items) && drops2 && Array.isArray(drops2.items)) drops.items = drops.items.concat(drops2.items);
-    if (stats && typeof stats === "object" && drops && typeof drops === "object") drops.stats = stats;
-    state.farming = farming;
     state.mechanics = mechanics;
-    state.drops = drops;
-    state.relics = relics;
-    state.syndicates = syndicates;
-    state.enemies = enemies;
     state.nodes = nodes;
     state.quests = quests;
     state.artifacts = artifacts;
     return state;
+  }
+
+  let heavyPromise = null;
+  function heavyReady() {
+    return !!(state.farming && state.drops && state.relics && state.enemies);
+  }
+  function ensureHeavy() {
+    if (!heavyPromise) {
+      heavyPromise = (async () => {
+        const [farming, drops, drops2, relics, syndicates, enemies, stats] = await Promise.all([
+          loadJson("data/farming.json").catch(() => ({ resources: [], categories: [], lootFrames: [] })),
+          loadJson("data/drops.json").catch(() => ({ items: {}, stats: { mods: {}, arcanes: {} } })),
+          // The drops items list is split across two files since 2026-12-28:
+          // the full dataset outgrew the publish size ceiling in one file, so
+          // drops.json carries the meta block and the first part of the list
+          // and drops-2.json carries the rest. Merged back into one list
+          // below, before any consumer sees it.
+          loadJson("data/drops-2.json").catch(() => ({ items: [] })),
+          loadJson("data/relics.json").catch(() => ({ relics: {} })),
+          loadJson("data/syndicates.json").catch(() => ({ syndicates: [] })),
+          loadJson("data/enemies.json").catch(() => ({ enemies: [] })),
+          // Stat blocks (mods, arcanes, weapons, frames, abilities) live in their
+          // own file since 2026-12-27: drops.json alone exceeded the publish
+          // size ceiling with them embedded. If this fetch fails, drops simply
+          // carries no stats and every consumer already degrades gracefully.
+          loadJson("data/stats.json").catch(() => null)
+        ]);
+        if (drops && Array.isArray(drops.items) && drops2 && Array.isArray(drops2.items)) drops.items = drops.items.concat(drops2.items);
+        if (stats && typeof stats === "object" && drops && typeof drops === "object") drops.stats = stats;
+        state.farming = farming;
+        state.drops = drops;
+        state.relics = relics;
+        state.syndicates = syndicates;
+        state.enemies = enemies;
+        if (window.__wfOnHeavyReady) { try { window.__wfOnHeavyReady(); } catch (e) { /* the hook re-renders; a failure there must not break the load */ } }
+        return state;
+      })();
+    }
+    return heavyPromise;
+  }
+
+  /* Drawers read the heavy tier. Opened before it lands, a drawer
+     would render its "nothing stored" text for data that exists, so
+     the drawer shows a loading note and reopens itself when ready. */
+  function gateHeavy(reopen) {
+    if (heavyReady()) return false;
+    openDrawer(`<h3 id="drawer-title">Loading…</h3><p class="muted">Pulling the full codex data for this. One moment.</p>`);
+    ensureHeavy().then(() => { reopen(); });
+    return true;
   }
 
   function img(name, cls) {
@@ -332,6 +369,7 @@
   }
 
   function enemyDrawer(name, idx) {
+    if (gateHeavy(() => enemyDrawer(name, idx))) return;
     const all = ((state.enemies || {}).enemies || []);
     const rec = (idx != null && all[idx] && all[idx].name === name) ? all[idx] : all.find((e) => e.name === name);
     if (!rec) { farmDrawer(name); return; }
@@ -635,6 +673,7 @@
   }
 
   function helminthDrawer(ability) {
+    if (gateHeavy(() => helminthDrawer(ability))) return;
     ability = helminthName(ability);
     const donor = HELMINTH_DONORS[ability];
     if (!donor) {
@@ -798,6 +837,13 @@
       }
       return rows ? `<p class="muted">Base stats</p><dl class="kv">${rows}</dl>${modes}` : "";
     }
+    const cp = (stats.companions || {})[name];
+    if (cp) {
+      const rows = [["Health", cp.health], ["Shield", cp.shield], ["Armor", cp.armor],
+        ["Energy", cp.power], ["Stamina", cp.stamina], ["Mastery rank", cp.masteryReq]]
+        .filter((r) => r[1] != null).map((r) => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join("");
+      return `<p class="muted">Base stats at rank 0</p><dl class="kv">${rows}</dl>${cp.description ? `<p>${esc(cp.description)}</p>` : ""}`;
+    }
     return "";
   }
 
@@ -812,6 +858,7 @@
   }
 
   function farmDrawer(name) {
+    if (gateHeavy(() => farmDrawer(name))) return;
     name = cleanName(name);
     if (/^(Tauforged )?(Crimson|Azure|Amber|Topaz|Violet|Emerald|Coalescent) Archon Shard/.test(name || "") && !lookupDrop(dropKeyFor(name))) name = "Archon Shard";
     if (!lookupDrop(dropKeyFor(name)) && /^(Tauforged )?(Crimson|Azure|Amber|Topaz|Violet|Emerald): /.test(name || "")) name = "Archon Shard";
@@ -903,6 +950,7 @@
   }
 
   function relicDrawer(name) {
+    if (gateHeavy(() => relicDrawer(name))) return;
     const rec = relicRec(name);
     if (!rec) { farmDrawer(name); return; }
     openDrawer(`<h3 id="drawer-title">${esc(rec.name)} Relic</h3>
@@ -927,6 +975,24 @@
 
   const RELIC_ERAS = ["Lith", "Meso", "Neo", "Axi", "Requiem", "Vanguard"];
 
+  /* Deferred relic card bodies, keyed by relic slug; rebuilt by every
+     renderRelics and consumed on first open (see the card builder). */
+  const relicBodies = new Map();
+  function expandRelic(slug, open) {
+    const body = document.querySelector(`[data-relic-body="${slug}"]`);
+    const btn = document.querySelector(`[data-relic-toggle="${slug}"]`);
+    if (!body) return;
+    const want = open == null ? body.hasAttribute("hidden") : open;
+    if (want && body.hasAttribute("data-deferred")) {
+      body.innerHTML = relicBodies.get(slug) || "";
+      body.removeAttribute("data-deferred");
+      if (window.WFImages) window.WFImages.bind(body);
+      linkifyNames(body);
+    }
+    if (want) body.removeAttribute("hidden"); else body.setAttribute("hidden", "");
+    if (btn) { btn.setAttribute("aria-expanded", want ? "true" : "false"); btn.textContent = want ? "Hide rewards" : "Rewards and sources"; }
+  }
+
   function relicHay(rec) {
     return [rec.name, rec.era, relicStatus(rec), ...(rec.rewards || []).map((r) => r.item)].join(" ").toLowerCase();
   }
@@ -950,21 +1016,30 @@
         const n = all.filter((r) => r.era === e).length;
         return `<button type="button" class="chip" data-relic-era="${esc(e)}" aria-pressed="${era === e ? "true" : "false"}">${esc(e)} (${n})</button>`;
       })).join("");
-    const card = (r) => `<article class="farm-card relic-card" id="relic-${esc(r.slug)}" data-relic-card="${esc(r.slug)}">
+    /* Each card renders its header only; the reward table and the
+       source list wait in relicBodies and enter the DOM the first time
+       the card is opened. The full list used to build every table of
+       every relic up front (hundreds of cards, thousands of rows). */
+    relicBodies.clear();
+    const card = (r) => {
+      relicBodies.set(r.slug, `<table class="relic-table">
+        <thead><tr><th>Reward</th><th>Rarity</th><th>Intact</th><th>Exceptional</th><th>Flawless</th><th>Radiant</th></tr></thead>
+        <tbody>${relicRewardRows(r)}</tbody>
+      </table>
+      <p class="muted" style="margin:10px 0 6px">Where it drops</p>
+      ${relicSourcesHtml(r)}`);
+      return `<article class="farm-card relic-card" id="relic-${esc(r.slug)}" data-relic-card="${esc(r.slug)}">
       <div class="farm-card-head">
         <div>
           <span class="group-tag">${esc(r.era)}</span>
           <h3>${esc(r.name)}</h3>
         </div>
+        <button type="button" class="act sm" data-relic-toggle="${esc(r.slug)}" aria-expanded="false">Rewards and sources</button>
       </div>
       <p><span class="farm-badge">${esc(relicStatus(r))}</span>${r.fastest ? ` <span class="muted">Fastest: ${esc(r.fastest)}</span>` : ""}</p>
-      <table class="relic-table">
-        <thead><tr><th>Reward</th><th>Rarity</th><th>Intact</th><th>Exceptional</th><th>Flawless</th><th>Radiant</th></tr></thead>
-        <tbody>${relicRewardRows(r)}</tbody>
-      </table>
-      <p class="muted" style="margin:10px 0 6px">Where it drops</p>
-      ${relicSourcesHtml(r)}
+      <div class="relic-body" data-relic-body="${esc(r.slug)}" data-deferred hidden></div>
     </article>`;
+    };
     let cards;
     if (era) {
       cards = shown.slice().sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true })).map(card).join("");
@@ -993,6 +1068,7 @@
       const go = () => {
         const target = document.getElementById("relic-" + jump);
         if (!target) return;
+        expandRelic(jump, true);
         target.classList.add("farm-card-target");
         const header = document.getElementById("top-bar");
         const offset = (header ? header.getBoundingClientRect().height : 88) + 10;
@@ -1017,6 +1093,7 @@
   }
 
   function modDrawer(name, kind) {
+    if (gateHeavy(() => modDrawer(name, kind))) return;
     name = cleanName(name);
     const stats = ((state.drops && state.drops.stats) || {})[kind === "arcane" ? "arcanes" : "mods"] || {};
     let statsKey = stats[name] ? name : null;
@@ -1143,6 +1220,7 @@
   }
 
   function syndDrawer(orgName) {
+    if (gateHeavy(() => syndDrawer(orgName))) return;
     const org = ((state.syndicates || {}).syndicates || []).find((o) => o.name === orgName);
     if (!org) return;
     const ladder = org.ladder ? `<p class="muted">Ranks: ${Object.entries(org.ladder).map(([r, t]) => `${r} ${esc(t)}`).join(" · ")}</p>` : "";
@@ -1179,6 +1257,11 @@
       if (relicEra) {
         state.relicEra = relicEra.dataset.relicEra || "";
         renderRelics();
+        return;
+      }
+      const relicToggle = event.target.closest("[data-relic-toggle]");
+      if (relicToggle) {
+        expandRelic(relicToggle.dataset.relicToggle);
         return;
       }
       const farmItem = event.target.closest("[data-farm-item]");
@@ -1299,7 +1382,7 @@
   }
 
   root.WFWave2 = {
-    load, state, renderFarming, renderMechanics, renderRelics, renderCodex, enemyDrawer, abilitiesHtml, enhanceBuildDom, mountUpgrade,
+    load, ensureHeavy, heavyReady, state, renderFarming, renderMechanics, renderRelics, renderCodex, enemyDrawer, abilitiesHtml, enhanceBuildDom, mountUpgrade,
     farmDrawer, modDrawer, helminthDrawer, relicDrawer, linkifyNames, closeDrawer, bind, armorDR, lookupFarm, slugify, calculatorHtml,
     itemBySlug, itemInfoHtml, lookupDrop
   };
