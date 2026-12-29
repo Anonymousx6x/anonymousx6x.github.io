@@ -341,15 +341,17 @@
     return matchScore(text, terms) > 0;
   }
 
-  // Reader-facing form for a live-record timestamp: a dated local time
-  // in America/New_York, labelled Eastern, never the raw ISO string.
-  function fmtEastern(iso) {
+  // Reader-facing form for a live-record timestamp: the reader's own
+  // local time with the date, converted by their browser (candidate
+  // #60, owner-approved with his correction: times show in the
+  // reader's local time, not stamped Eastern).
+  function fmtLocal(iso) {
     const d = new Date(iso);
     if (!iso || isNaN(d.getTime())) return "";
     return new Intl.DateTimeFormat("en-US", {
-      timeZone: "America/New_York", weekday: "short", month: "short", day: "numeric",
+      weekday: "short", month: "short", day: "numeric",
       hour: "numeric", minute: "2-digit"
-    }).format(d) + " Eastern";
+    }).format(d) + " your local time";
   }
 
   async function buildContext(question) {
@@ -440,14 +442,14 @@
     try {
       const live = (window.WFLive && window.WFLive.data) || (await loadData("live.json"));
       const bits = [];
-      if (live.sortie) bits.push("Sortie: " + live.sortie.boss + " until " + fmtEastern(live.sortie.expiry));
-      if (live.archonHunt) bits.push("Archon Hunt: " + live.archonHunt.archon + " until " + fmtEastern(live.archonHunt.expiry));
+      if (live.sortie) bits.push("Sortie: " + live.sortie.boss + " until " + fmtLocal(live.sortie.expiry));
+      if (live.archonHunt) bits.push("Archon Hunt: " + live.archonHunt.archon + " until " + fmtLocal(live.archonHunt.expiry));
       if (live.baro) {
         const b = live.baro;
         bits.push("Baro Ki'Teer: " + b.status + " at " + b.relay +
           (b.here
-            ? (b.expiry ? ", departs " + fmtEastern(b.expiry) : "")
-            : (b.activation ? ", arrives " + fmtEastern(b.activation) : "") + (b.expiry ? ", departs " + fmtEastern(b.expiry) : "")));
+            ? (b.expiry ? ", departs " + fmtLocal(b.expiry) : "")
+            : (b.activation ? ", arrives " + fmtLocal(b.activation) : "") + (b.expiry ? ", departs " + fmtLocal(b.expiry) : "")));
       }
       if (live.circuit) bits.push("Circuit Steel Path picks: " + (live.circuit.steelPath || []).join(", "));
       pushTo("live", "Live now (fetched " + (live.fetchedAt || "") + ")", bits.join(". "));

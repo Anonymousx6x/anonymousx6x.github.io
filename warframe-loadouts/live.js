@@ -112,7 +112,8 @@
   function asOfStamp(iso) {
     const t = Date.parse(iso || "");
     if (!Number.isFinite(t)) return "";
-    return new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+    // The reader's own local date (candidate #60): no UTC stamp.
+    return new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
   }
 
   /* The featured Resurgence list has no live-feed equivalent (see
