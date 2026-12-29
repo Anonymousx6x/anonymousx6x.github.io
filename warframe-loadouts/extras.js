@@ -645,19 +645,34 @@
   }
 
   function renderHelp() {
+    /* Candidate #35 (owner-approved): the Help page rewritten as
+       short, plain how-to steps a 12-year-old can follow, with the
+       longer detail behind a "More" fold on each step. Every step
+       describes the app as it works today. */
+    const step = (title, short, more) => `<h4>${title}</h4><p>${short}</p>${more ? `<details class="learn-more"><summary>More</summary><p>${more}</p></details>` : ""}`;
     return `<h3 id="help-title">How to use this app</h3>
-      <h4>Finding a build</h4>
-      <p>The search box at the top (Search in the bottom bar on phones) finds Warframes, weapons, companions, ladder steps, mods, arcanes, Helminth, activities, events, This Week, Live Timers, Farming, Mechanics, Known Issues, Best All-Round, and Build Your Own. Home opens Builds, Activities, Events, This Week, Live Timers, Farming, Relics, Mechanics, Understanding the Game, Codex, Find by Mod, Build Your Own, Known Issues, and Saved. Each Warframe, weapon, and companion ladder page has a step switcher from 0 Forma through Budget and later Forma counts up to God, and the chosen step stays in the page link. Tap a mod or arcane for rank stats and Where to Farm. Compare Steps shows what to farm next on the way to God. Find by Mod filters the library by mod, arcane, Helminth, mode, and Forma. Known Issues tracks in-game Warframe bugs, unintended interactions, and exploits. Each build is marked Not yet team-reviewed until it is Team-reviewed.</p>
-      <h4>Build Your Own arsenal</h4>
-      <p>Every build has an Open in Build Your Own button. It opens the arsenal editor loaded with that build. Use the slot buttons to edit the Warframe, primary, secondary, or melee, then tap a slot to place a mod, set a polarity, or load a recommended Quick Build. Capacity is the bar at the top. Warframes also have two arcane slots and five Archon Shard slots. Guns and melee have a weapon arcane slot (a weapon Arcane Adapter is required in game). Your setup is saved in this browser only.</p>
-      <h4>Forma warning</h4>
-      <p>If the build is over capacity, a warning tells you how many Forma you need and where they go. Each Forma resets the item to rank 0, so you re-level it. On Kuva, Tenet, Coda and Paracesis weapons, each Forma also adds 2 ranks, up to 40 at 5 Forma, and those Forma count in the total.</p>
-      <h4>Apply Forma</h4>
-      <p>Apply these Forma, or Auto Forma, places the fewest-Forma plan on the slots. Remove all Forma returns the built-in polarities. After the first Forma you can swap polarities between slots for free.</p>
-      <h4>Search and filters</h4>
-      <p>Search in the top bar is the main finder. Warframes, Weapons, Companions, and Activities also have a local filter and an A to Z jump bar. Events keeps its own search box and group filter. Page links carry the view, ladder step, and filters, so you can share or bookmark them.</p>
-      <h4>Saving</h4>
-      <p>The arsenal editor writes to local storage in this browser (key wf-modscreen-v2). Nothing is uploaded. Clearing site data, or another browser, starts a fresh setup.</p>`;
+      <p>Short steps for the things people do most here. Open "More" under a step for the longer version.</p>
+      ${step("1. Find a build",
+        "Type a name in the search box at the top of the page. Or open Builds and pick a Warframe, weapon, or companion from the list.",
+        "Most builds come as a ladder of steps. The 0 Forma step costs nothing to copy. The Budget step is the cheap strong one. The God step is the strongest version. The step you pick stays in the page link, so a link you share opens that exact step.")}
+      ${step("2. Read a build",
+        "The card lists the mods in order, top to bottom. Tap any mod or arcane to see what it does. Tap Where to Farm to see where it drops.",
+        "The number at the top of the card is the Forma total: how many Forma the build needs in the game. The Capacity line shows how much room is left when the mods are in. A build marked Not yet team-reviewed has not finished its full check yet. A Team-reviewed build has.")}
+      ${step("3. Build your own",
+        "Tap Open in Build Your Own on any build. Then tap a slot, and tap a mod to put it in. To start blank instead, tap Start with an empty loadout.",
+        "Warframes also have two arcane slots and five Archon Shard slots. Guns and melee have one weapon arcane slot, and the game asks for a weapon Arcane Adapter before you can use it. If Auto Forma, Remove all Forma, or Clear mods goes wrong, the Undo button puts things back. Your work saves in this browser only. Nothing is uploaded, and clearing the browser's site data starts you fresh.")}
+      ${step("4. Forma, in plain words",
+        "Forma lets a strong mod fit into less room. The app works out the fewest Forma a build needs and shows where each one goes.",
+        "In the game, each Forma sends the item back to rank 0, so you level it up again. On Kuva, Tenet, Coda, and Paracesis weapons, each Forma also adds 2 ranks, up to rank 40 at 5 Forma. After an item has its first Forma, you can swap its polarities between slots for free. If a build does not fit, the warning at the top says how many Forma you need.")}
+      ${step("5. Farm an item",
+        "Tap Where to Farm on any item, mod, or arcane. The card shows the best place first. Open All sources to see every other place it drops.",
+        "The Farming page and the Relics page cover whole shopping lists at once. Live Timers shows what is open right now, and This Week shows the weekly resets with countdowns.")}
+      ${step("6. Save and share",
+        "Tap the pin on a build to keep it on your Saved page. Tap the share button to copy a link that opens that exact build and step.",
+        "Page links carry the page, the ladder step, and your filters, so bookmarks and shared links land where you left them.")}
+      ${step("7. Something looks wrong",
+        "Use the feedback form at the bottom of the page and say which page and item look wrong.",
+        "Known Issues tracks bugs and odd behaviour in the game itself, separate from mistakes on this site.")}`;
   }
 
   function hasIssues() {
