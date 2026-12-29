@@ -1533,6 +1533,7 @@
           <div class="field inline"><label for="ms-rank">Item level</label>
             <input id="ms-rank" type="number" min="0" max="${isOver() ? E.rankForForma(r.used.total, maxRankOf()) : (S.item.rk || 30)}" value="${S.cfg.rank}" class="search num"></div>
           <label class="toggle"><input type="checkbox" id="ms-reactor" ${S.cfg.reactor ? "checked" : ""}> ${sup} (doubles capacity)</label>
+          <button type="button" class="act" data-act="start-empty">Start with an empty loadout</button>
         </div>
         ${lb}
         <div class="ars-main">
@@ -1867,6 +1868,10 @@
       }
       if (a === "clear") { S.cfg.slots.forEach((s) => (s.mod = "")); S.cfg.exilus.mod = ""; if (S.cfg.top) S.cfg.top.mod = ""; S.cfg.arcanes = S.cfg.arcanes.map(() => ""); S.cfg.arcaneRanks = S.cfg.arcanes.map(() => 5); if (S.cfg.shards) S.cfg.shards = S.cfg.kind === "warframe" && window.WFUI ? window.WFUI.emptyShards() : []; S.loadedBuild = null; S.notOwned = {}; S.altPick = {}; S.preVariant = null; S.arcaneNotOwned = {}; S.shardNotOwned = {}; save(); }
       if (a === "clear") S.sheet = null;
+      /* Candidate #12 (owner-approved): start over from a truly empty
+         loadout — every slot cleared, the current item reopened with
+         no mods, no Forma, and no loaded build. */
+      if (a === "start-empty") { const kind = S.cfg.kind; const name = S.cfg.item; S.loadout = EMPTY_LOADOUT(); S.sheet = null; setItem(kind, name, false); }
       if (a === "clear-shard" && S.selected[0] === "h") { S.cfg.shards[Number(S.selected.slice(1))] = { color: "", tau: false, bonus: "" }; delete S.shardNotOwned[S.selected]; save(); }
       if (a === "remove") { if (e) { e.mod = ""; delete S.notOwned[S.selected]; delete S.altPick[S.selected]; } else if (S.selected[0] === "a") { const ai = Number(S.selected.slice(1)); S.cfg.arcanes[ai] = ""; S.cfg.arcaneRanks[ai] = 5; delete S.arcaneNotOwned[S.selected]; } else if (S.selected[0] === "h") { S.cfg.shards[Number(S.selected.slice(1))] = { color: "", tau: false, bonus: "" }; delete S.shardNotOwned[S.selected]; } save(); }
       if (a === "remove") S.sheet = null;
