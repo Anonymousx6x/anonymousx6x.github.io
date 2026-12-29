@@ -1887,9 +1887,9 @@ function renderFramePage() {
       <button type="button" class="farm-pill" data-farm-item="${escapeHtml(rec.name)}" data-farm-kind="warframe">Where to Farm</button>
       ${pinButton({ id: "warframe:" + slug, title: rec.name, href: "#warframe/" + slug, kind: "warframe" })}
       ${shareButton(rec.name)}
+      <a class="act" href="#builds/loadouts/${slug}${active ? "/" + variantStepSlugs(active.fam)[active.at] : ""}">Entire loadout for ${escapeHtml(rec.name)}</a>
     </div>
     <p class="lead">Riven-free builds for ${escapeHtml(rec.name)} at every Forma step, from 0 Forma up to the God build. The Budget build anchors the low steps. Open any step in Build Your Own to edit it in the arsenal.</p>
-    <p><a href="#builds/loadouts/${slug}${active ? "/" + variantStepSlugs(active.fam)[active.at] : ""}">Entire loadout for ${escapeHtml(rec.name)}</a> — the whole kit, weapons, companion, vehicles, focus school, and operator, lives under Loadouts.</p>
     ${shadowLinkHtml(rec)}
     <section class="frame-tier">
       <h3 class="section-title">Forma ladder</h3>
