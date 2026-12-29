@@ -1772,3 +1772,18 @@ body.sheet-open { overflow: hidden; }
   .nextprev { flex-direction: column; }
   .learn-formula { white-space: normal; }
 }
+
+/* ---------- Touch targets on the small controls (coarse pointers) ----------
+   The remaining sub-32px controls were the in-table name buttons on
+   Relics and Codex rows and the section toggle bars: give them real
+   height on touch devices without touching desktop density or prose
+   line height (table cells and full-width toggle bars only). */
+@media (pointer: coarse) {
+  .relic-table .name-link, .wf-table .name-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 34px;
+    padding: 3px 6px;
+  }
+  [data-section-toggle], [data-loadout-toggle] { min-height: 40px; }
+}

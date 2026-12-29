@@ -785,7 +785,23 @@
         ["Trigger", wp.trigger], ["Riven disposition", wp.disposition], ["Range", wp.range],
         ["Combo duration", wp.comboDuration], ["Follow through", wp.followThrough]]
         .filter((r) => r[1] != null && r[1] !== "").map((r) => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join("");
-      return rows ? `<p class="muted">Base stats</p><dl class="kv">${rows}</dl>` : "";
+      /* Weapons with more than one attack record (an alt-fire, a
+         charge shot, an explosion beside the impact) show every mode:
+         the block above is the primary mode only, and pricing or
+         judging the weapon on it alone hides the mode that often
+         carries the build. */
+      let modes = "";
+      if (Array.isArray(wp.attacks) && wp.attacks.length > 1) {
+        const modeRows = wp.attacks.map((a) => {
+          const ad = a.damage ? Object.entries(a.damage).filter(([k, v]) => k !== "total" && v).map(([k, v]) => `${v} ${k}`).join(", ") : "";
+          const bits = [[ad ? "Damage " + ad : null], [a.crit != null ? `Crit ${a.crit}%` : null], [a.mult != null ? `×${a.mult}` : null],
+            [a.status != null ? `Status ${a.status}%` : null], [a.speed != null ? `${meleeSpeed ? "Attack speed" : "Fire rate"} ${a.speed}` : null]]
+            .map((b) => b[0]).filter(Boolean).join(" · ");
+          return `<li><b>${esc(a.name || "Attack")}</b> — ${esc(bits)}</li>`;
+        }).join("");
+        modes = `<p class="muted">Fire modes</p><ul class="modlist">${modeRows}</ul>`;
+      }
+      return rows ? `<p class="muted">Base stats</p><dl class="kv">${rows}</dl>${modes}` : "";
     }
     return "";
   }
