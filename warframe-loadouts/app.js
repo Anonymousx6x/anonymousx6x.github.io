@@ -2480,6 +2480,9 @@ function render() {
     if (on) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
   });
+  document.querySelectorAll(".nav-group").forEach((g) => {
+    g.classList.toggle("on", !!g.querySelector("a.on"));
+  });
   document.querySelectorAll("[data-bottom]").forEach((a) => {
     const key = a.dataset.bottom;
     const on = key === "home" ? (state.view === "home" || state.view === "search")

@@ -1787,3 +1787,32 @@ body.sheet-open { overflow: hidden; }
   }
   [data-section-toggle], [data-loadout-toggle] { min-height: 40px; }
 }
+
+/* ---------- Grouped top navigation (improvement candidate #1) ----------
+   Owner-approved 2026-12-29, passed by all three reviewers in the
+   agreement pass. The 15 section links sit in six visible groups with
+   short labels; every section stays visible in the header and one tap
+   away. Nothing hides behind a toggle: the owner personally rejected
+   the version that folded the links behind a Sections button. */
+.topnav { gap: 4px 0; }
+.nav-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px 12px;
+  padding: 0 16px;
+}
+.nav-group:first-child { padding-left: 4px; }
+.nav-group + .nav-group { border-left: 1px solid var(--line); }
+.nav-group-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--violet);
+  white-space: nowrap;
+}
+.nav-group.on .nav-group-label { color: var(--text); }
+@media (max-width: 760px) {
+  .nav-group { flex: 0 0 auto; padding: 0 12px; }
+  .nav-group:first-child { padding-left: 2px; }
+}
