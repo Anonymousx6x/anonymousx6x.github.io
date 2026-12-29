@@ -2650,6 +2650,22 @@ function render() {
       const count = (state.data.quickBuilds || []).length;
       fu.textContent = `Recently updated ${stamp} · ${count.toLocaleString("en-US")} builds`;
     }
+    /* Candidate #62 (owner-approved): the footer's second line —
+       total build and item counts from the data itself, and the
+       current hotfix the data is updated for, from the builds file's
+       own patch stamp. The item count is the item records the site
+       carries (frames, weapons, companions, and the rest), counted
+       from the same records the editor loads; it fills in when that
+       data lands and is recomputed on every render, never typed. */
+    const fc = $("footer-counts");
+    if (fc) {
+      const patch = state.data.meta.patch || "";
+      const itemCount = (window.WFMods && window.WFMods.state && window.WFMods.state.items) ? Object.keys(window.WFMods.state.items).length : 0;
+      const count = (state.data.quickBuilds || []).length;
+      fc.textContent = itemCount
+        ? `${count.toLocaleString("en-US")} builds · ${itemCount.toLocaleString("en-US")} items${patch ? ` · Updated for ${patch}` : ""}`
+        : `${count.toLocaleString("en-US")} builds${patch ? ` · Updated for ${patch}` : ""}`;
+    }
   }
   document.querySelectorAll(".panel").forEach((panel) => {
     panel.classList.toggle("active", panel.id === VIEW_PANEL[state.view]);
