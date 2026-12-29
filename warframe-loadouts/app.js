@@ -859,9 +859,30 @@ function weaponsQuery() {
 
 /* ---------- home ---------- */
 
+/* Candidate #52 (owner-approved): search must still find everything
+   even though the heavy data files now load on demand. The index is
+   built from whatever is loaded and is only cached once every wave2
+   dataset is in; the first search also starts those loads, and when
+   they land the cached index is dropped and the open results refresh,
+   so nothing stays unfindable. */
+const SEARCH_SETS = ["farming", "mechanics", "relics", "drops", "enemies", "nodes", "quests", "artifacts"];
+let searchSetsKicked = false;
+function searchSetsComplete() {
+  return !window.WFWave2 || !window.WFWave2.isLoaded || SEARCH_SETS.every((n) => window.WFWave2.isLoaded(n));
+}
+function kickSearchSets() {
+  if (searchSetsKicked || !window.WFWave2 || !window.WFWave2.ensure) return;
+  searchSetsKicked = true;
+  window.WFWave2.ensure(...SEARCH_SETS).then(() => {
+    state.searchIndex = null;
+    if (state.homeQ && (state.view === "home" || state.view === "search")) renderHomeResults();
+  });
+}
 function ensureSearchIndex() {
-  if (state.searchIndex || !window.WFSearch || !state.data) return state.searchIndex;
-  state.searchIndex = window.WFSearch.buildIndex(state.data, state.events, UI().getIssues ? UI().getIssues() : { items: [] }, {
+  if (!window.WFSearch || !state.data) return state.searchIndex;
+  kickSearchSets();
+  if (state.searchIndex) return state.searchIndex;
+  const built = window.WFSearch.buildIndex(state.data, state.events, UI().getIssues ? UI().getIssues() : { items: [] }, {
     farming: window.WFWave2 && window.WFWave2.state ? window.WFWave2.state.farming : null,
     mechanics: window.WFWave2 && window.WFWave2.state ? window.WFWave2.state.mechanics : null,
     relics: window.WFWave2 && window.WFWave2.state ? window.WFWave2.state.relics : null,
@@ -871,7 +892,8 @@ function ensureSearchIndex() {
     quests: window.WFWave2 && window.WFWave2.state ? window.WFWave2.state.quests : null,
     artifacts: window.WFWave2 && window.WFWave2.state ? window.WFWave2.state.artifacts : null
   });
-  return state.searchIndex;
+  if (searchSetsComplete()) state.searchIndex = built;
+  return built;
 }
 
 function searchHits(q) {
@@ -2641,6 +2663,43 @@ function render() {
   document.querySelectorAll(".nav-group").forEach((g) => {
     g.classList.toggle("on", !!g.querySelector("a.on"));
   });
+  /* Candidate #52 (owner-approved): each page loads only the data it
+     needs, the first time it is opened, and shows a loading line while
+     it lands. Gated views wait for their sets; the Weekly page's one
+     wave2 read (the Clem quest) is graceful without it, so it loads
+     in the background and re-renders when it arrives. */
+  const WAVE2_NEEDS = {
+    farming: ["farming", "drops", "stats"],
+    relics: ["relics", "drops"],
+    mechanics: ["mechanics"],
+    codex: ["enemies", "nodes", "quests", "artifacts", "syndicates"],
+    frame: ["drops", "stats"],
+    weapon: ["drops", "stats"],
+    companion: ["drops", "stats"],
+    loadout: ["drops", "stats"],
+    artifact: ["artifacts", "drops", "stats"]
+  };
+  const WAVE2_ROOTS = { farming: "farming-root", relics: "relics-root", mechanics: "mechanics-root", codex: "codex-root", frame: "frame-root", weapon: "weapon-root", companion: "companion-root", loadout: "loadout-root", artifact: "artifact-root" };
+  if (window.WFWave2 && window.WFWave2.ensure && state.data) {
+    if (state.view === "weekly" && !window.WFWave2.isLoaded("quests")) {
+      window.WFWave2.ensure("quests").then(() => { if (state.view === "weekly") render(); });
+    }
+    const needs = WAVE2_NEEDS[state.view];
+    if (needs && needs.some((n) => !window.WFWave2.isLoaded(n))) {
+      window.WFWave2.ensure(...needs).then(() => render());
+      const rootEl = $(WAVE2_ROOTS[state.view]);
+      if (rootEl) rootEl.innerHTML = `<p class="muted">Loading page data…</p>`;
+      return;
+    }
+    if ((state.view === "frame" || state.view === "weapon" || state.view === "companion" || state.view === "loadout") && !state.playguides && !state.playguidesLoading) {
+      state.playguidesLoading = true;
+      fetch(window.__dataUrl("playguides.json"), { cache: "force-cache" }).then((pr) => pr.ok ? pr.json() : null).then((pg) => {
+        state.playguides = pg;
+        state.playguidesLoading = false;
+        if (state.view === "frame" || state.view === "weapon" || state.view === "companion" || state.view === "loadout") render();
+      }).catch(() => { state.playguidesLoading = false; });
+    }
+  }
   document.querySelectorAll("[data-bottom]").forEach((a) => {
     const key = a.dataset.bottom;
     const on = key === "home" ? (state.view === "home" || state.view === "search")
@@ -2704,7 +2763,10 @@ async function init() {
   try {
     if (window.WFUI) await window.WFUI.load();
     if (window.WFImages) await window.WFImages.load();
-    if (window.WFWave2) await window.WFWave2.load();
+    /* Candidate #52 (owner-approved): the wave2 data files no longer
+       load at boot. Each page pulls the sets it needs on first open
+       (see the gate in render()); search and the drawers load what
+       they need the same way. */
     const res = await fetch(window.__dataUrl("builds.json"), { cache: "force-cache" });
     if (!res.ok) throw new Error("Could not load builds.json (" + res.status + ")");
     state.data = await res.json();
@@ -2720,10 +2782,9 @@ async function init() {
       if (window.WFEvents) window.WFEvents.setData(state.events);
     }
   } catch (err) { state.events = null; }
-  try {
-    const pr = await fetch(window.__dataUrl("playguides.json"), { cache: "force-cache" });
-    if (pr.ok) state.playguides = await pr.json();
-  } catch (err) { state.playguides = null; }
+  /* Play guides load on the first build page that needs them (see
+     render()); state.playguides stays null until then, which the
+     guide lookup already treats as "no guide on file". */
   UI().bindModals();
   if (window.WFWave2) window.WFWave2.bind();
   if (window.WFLive) {

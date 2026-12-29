@@ -31,44 +31,64 @@
     return res.json();
   }
 
+  /* Candidate #52 (owner-approved): the heavy data files load on
+     demand, per dataset, the first time a page or control needs them,
+     instead of all of them at boot. Each dataset fetches at most once;
+     ensure() starts whatever is missing and resolves when it lands.
+     load() remains as "load everything", for callers that truly need
+     the whole set. The fallbacks match what the old all-at-once load
+     used, so a failed fetch degrades the same way it always did. */
+  const pendingLoads = {};
+  const loadedSets = new Set();
+  let statsData = null;
+  const LOADERS = {
+    farming: async () => { state.farming = await loadJson("data/farming.json").catch(() => ({ resources: [], categories: [], lootFrames: [] })); },
+    mechanics: async () => { state.mechanics = await loadJson("data/mechanics.json").catch(() => ({ playbooks: [] })); },
+    drops: async () => {
+      const [drops, drops2] = await Promise.all([
+        loadJson("data/drops.json").catch(() => ({ items: {}, stats: { mods: {}, arcanes: {} } })),
+        // The drops items list is split across two files since 2026-12-28:
+        // the full dataset outgrew the publish size ceiling in one file, so
+        // drops.json carries the meta block and the first part of the list
+        // and drops-2.json carries the rest. Merged back into one list
+        // here, before any consumer sees it.
+        loadJson("data/drops-2.json").catch(() => ({ items: [] }))
+      ]);
+      if (drops && Array.isArray(drops.items) && drops2 && Array.isArray(drops2.items)) drops.items = drops.items.concat(drops2.items);
+      if (statsData && typeof statsData === "object" && drops && typeof drops === "object") drops.stats = statsData;
+      state.drops = drops;
+    },
+    relics: async () => { state.relics = await loadJson("data/relics.json").catch(() => ({ relics: {} })); },
+    syndicates: async () => { state.syndicates = await loadJson("data/syndicates.json").catch(() => ({ syndicates: [] })); },
+    enemies: async () => { state.enemies = await loadJson("data/enemies.json").catch(() => ({ enemies: [] })); },
+    nodes: async () => { state.nodes = await loadJson("data/nodes.json").catch(() => ({ nodes: [] })); },
+    quests: async () => { state.quests = await loadJson("data/quests.json").catch(() => ({ quests: [] })); },
+    // Stat blocks (mods, arcanes, weapons, frames, abilities) live in their
+    // own file since 2026-12-27: drops.json alone exceeded the publish
+    // size ceiling with them embedded. If this fetch fails, drops simply
+    // carries no stats and every consumer already degrades gracefully.
+    stats: async () => {
+      statsData = await loadJson("data/stats.json").catch(() => null);
+      if (statsData && typeof statsData === "object" && state.drops && typeof state.drops === "object") state.drops.stats = statsData;
+    },
+    // The five Tektolyst Artifacts (name, school, Tauron Strike and node
+    // effect text, purchase cost and sources) live in their own file:
+    // they are Operator weapons, not Forma ladders, so they do not ride
+    // in builds.json with the weapon library.
+    artifacts: async () => { state.artifacts = await loadJson("data/artifacts.json").catch(() => ({ items: [] })); }
+  };
+  function ensure(...names) {
+    return Promise.all(names.map((name) => {
+      if (!LOADERS[name]) return Promise.resolve();
+      if (!pendingLoads[name]) {
+        pendingLoads[name] = LOADERS[name]().then(() => { loadedSets.add(name); });
+      }
+      return pendingLoads[name];
+    }));
+  }
+  function isLoaded(name) { return loadedSets.has(name); }
   async function load() {
-    const [farming, mechanics, drops, drops2, relics, syndicates, enemies, nodes, quests, stats, artifacts] = await Promise.all([
-      loadJson("data/farming.json").catch(() => ({ resources: [], categories: [], lootFrames: [] })),
-      loadJson("data/mechanics.json").catch(() => ({ playbooks: [] })),
-      loadJson("data/drops.json").catch(() => ({ items: {}, stats: { mods: {}, arcanes: {} } })),
-      // The drops items list is split across two files since 2026-12-28:
-      // the full dataset outgrew the publish size ceiling in one file, so
-      // drops.json carries the meta block and the first part of the list
-      // and drops-2.json carries the rest. Merged back into one list
-      // below, before any consumer sees it.
-      loadJson("data/drops-2.json").catch(() => ({ items: [] })),
-      loadJson("data/relics.json").catch(() => ({ relics: {} })),
-      loadJson("data/syndicates.json").catch(() => ({ syndicates: [] })),
-      loadJson("data/enemies.json").catch(() => ({ enemies: [] })),
-      loadJson("data/nodes.json").catch(() => ({ nodes: [] })),
-      loadJson("data/quests.json").catch(() => ({ quests: [] })),
-      // Stat blocks (mods, arcanes, weapons, frames, abilities) live in their
-      // own file since 2026-12-27: drops.json alone exceeded the publish
-      // size ceiling with them embedded. If this fetch fails, drops simply
-      // carries no stats and every consumer already degrades gracefully.
-      loadJson("data/stats.json").catch(() => null),
-      // The five Tektolyst Artifacts (name, school, Tauron Strike and node
-      // effect text, purchase cost and sources) live in their own file:
-      // they are Operator weapons, not Forma ladders, so they do not ride
-      // in builds.json with the weapon library.
-      loadJson("data/artifacts.json").catch(() => ({ items: [] }))
-    ]);
-    if (drops && Array.isArray(drops.items) && drops2 && Array.isArray(drops2.items)) drops.items = drops.items.concat(drops2.items);
-    if (stats && typeof stats === "object" && drops && typeof drops === "object") drops.stats = stats;
-    state.farming = farming;
-    state.mechanics = mechanics;
-    state.drops = drops;
-    state.relics = relics;
-    state.syndicates = syndicates;
-    state.enemies = enemies;
-    state.nodes = nodes;
-    state.quests = quests;
-    state.artifacts = artifacts;
+    await ensure("farming", "mechanics", "drops", "relics", "syndicates", "enemies", "nodes", "quests", "stats", "artifacts");
     return state;
   }
 
@@ -1234,7 +1254,7 @@
   function bind() {
     document.body.addEventListener("click", (event) => {
       const synOrg = event.target.closest("[data-syn-org]");
-      if (synOrg) { syndDrawer(synOrg.getAttribute("data-syn-org")); return; }
+      if (synOrg) { const orgName = synOrg.getAttribute("data-syn-org"); ensure("syndicates").then(() => syndDrawer(orgName)); return; }
       if (event.target.closest("[data-close-drawer]")) {
         closeDrawer();
         return;
@@ -1252,7 +1272,8 @@
       const relicBtn = event.target.closest("[data-relic-detail]");
       if (relicBtn) {
         event.preventDefault();
-        relicDrawer(relicBtn.dataset.relicDetail);
+        const relicName = relicBtn.dataset.relicDetail;
+        ensure("relics", "drops", "stats").then(() => relicDrawer(relicName));
         return;
       }
       const relicEra = event.target.closest("[data-relic-era]");
@@ -1264,14 +1285,16 @@
       const farmItem = event.target.closest("[data-farm-item]");
       if (farmItem) {
         event.preventDefault();
-        if ((farmItem.dataset.farmKind || "") === "helminth") helminthDrawer(farmItem.dataset.farmItem);
-        else farmDrawer(farmItem.dataset.farmItem);
+        const itemName = farmItem.dataset.farmItem;
+        if ((farmItem.dataset.farmKind || "") === "helminth") ensure("drops", "stats").then(() => helminthDrawer(itemName));
+        else ensure("drops", "farming", "stats").then(() => farmDrawer(itemName));
         return;
       }
       const mod = event.target.closest("[data-mod-detail]");
       if (mod) {
         event.preventDefault();
-        modDrawer(mod.dataset.modDetail, mod.dataset.modKind || "mod");
+        const modName = mod.dataset.modDetail, modKind = mod.dataset.modKind || "mod";
+        ensure("drops", "stats", "farming").then(() => modDrawer(modName, modKind));
         return;
       }
       const az = event.target.closest("[data-az-list='farming']");
@@ -1377,7 +1400,7 @@
   }
 
   root.WFWave2 = {
-    load, state, renderFarming, renderMechanics, renderRelics, renderCodex, enemyDrawer, abilitiesHtml, enhanceBuildDom, mountUpgrade,
+    load, ensure, isLoaded, state, renderFarming, renderMechanics, renderRelics, renderCodex, enemyDrawer, abilitiesHtml, enhanceBuildDom, mountUpgrade,
     farmDrawer, modDrawer, helminthDrawer, relicDrawer, linkifyNames, closeDrawer, bind, armorDR, lookupFarm, slugify, calculatorHtml,
     itemBySlug, itemInfoHtml, lookupDrop
   };
