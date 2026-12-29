@@ -1851,6 +1851,8 @@ body.sheet-open { overflow: hidden; }
 .live-more summary { cursor: pointer; font-weight: 650; min-height: 44px; display: flex; align-items: center; }
 .all-sources { margin-top: 8px; }
 .all-sources summary { cursor: pointer; font-weight: 650; min-height: 44px; display: flex; align-items: center; }
+.ending-soon { background: #c62828; color: #fff; border-radius: 999px; padding: 2px 9px; font-size: 12px; font-weight: 700; margin-left: 8px; white-space: nowrap; vertical-align: middle; }
+.ending-soon[hidden] { display: none; }
 .live-more .live-grid { margin-top: 8px; }
 
 /* ---------- Search page totals, Show all, active hit (candidates #6, #7) ---------- */

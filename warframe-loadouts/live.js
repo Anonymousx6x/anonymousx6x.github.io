@@ -744,11 +744,24 @@
     </article>`;
   }
 
+  /* Candidate #24 (owner-approved): anything on the Live Timers page
+     ending within two hours carries a red "Ending soon" tag. The tag
+     is printed at render time when the end is already close, and the
+     per-second tick adds or removes it as ends cross the boundary. */
+  const ENDING_SOON_MS = 2 * 60 * 60 * 1000;
+  function endingSoon(expiry, now) {
+    const t = Date.parse(expiry || "");
+    return Number.isFinite(t) && t - (now || Date.now()) > 0 && t - (now || Date.now()) <= ENDING_SOON_MS;
+  }
+  function endingSoonTag(expiry, now) {
+    return endingSoon(expiry, now) ? `<span class="ending-soon" data-ending-soon>Ending soon</span>` : "";
+  }
+
   function card(title, body, href, expiry) {
     const past = !!expiry && Number.isFinite(Date.parse(expiry)) && Date.parse(expiry) <= Date.now();
     const time = expiry ? (past
       ? `<span class="live-count">Expired</span>`
-      : `<span class="live-count" data-countdown="${esc(expiry)}">${esc(countdown(expiry))}</span>`) : "";
+      : `<span class="live-count" data-countdown="${esc(expiry)}">${esc(countdown(expiry))}</span>${endingSoonTag(expiry)}`) : "";
     const inner = `<div class="live-card-head"><h3>${esc(title)}</h3>${time}</div>${body}`;
     return href
       ? `<a class="live-card" href="${esc(href)}">${inner}</a>`
@@ -920,7 +933,7 @@
         const key = g.steelPath ? "steel-path" : (matchType(m.mission) || "void-fissure");
         const e = buildEntry(key);
         const chip = e ? ` <a class="live-chip" href="${esc(e.href)}">Build: ${esc(e.frame)} · ${esc(e.name)}</a>` : "";
-        return `<li>${esc(m.node || m.mission || "")}${m.mission ? " · " + esc(m.mission) : ""} · <span data-countdown="${esc(m.expiry || "")}">${esc(countdown(m.expiry))}</span>${chip}</li>`;
+        return `<li>${esc(m.node || m.mission || "")}${m.mission ? " · " + esc(m.mission) : ""} · <span data-countdown="${esc(m.expiry || "")}">${esc(countdown(m.expiry))}</span>${endingSoonTag(m.expiry, now)}${chip}</li>`;
       }).join("") || "<li>None active right now</li>"}</ul>
     </article>`;
     }).join("");
@@ -943,8 +956,8 @@
     const resets = `<section class="live-section" id="live-resets">
       <h3 class="section-title">Daily & Weekly Resets</h3>
       <div class="live-grid">
-        <article class="live-card"><div class="live-card-head"><h3>Daily reset</h3><span class="live-count" data-reset="daily">${esc(countdownMs(daily - now))}</span></div><p>00:00 UTC · your local time ${esc(localStamp(daily))}</p></article>
-        <article class="live-card"><div class="live-card-head"><h3>Weekly reset</h3><span class="live-count" data-reset="weekly">${esc(countdownMs(weekly - now))}</span></div><p>Monday 00:00 UTC · your local time ${esc(localStamp(weekly))}</p></article>
+        <article class="live-card"><div class="live-card-head"><h3>Daily reset</h3><span class="live-count" data-reset="daily">${esc(countdownMs(daily - now))}</span><span class="ending-soon" data-reset-soon="daily"${daily - now <= ENDING_SOON_MS ? "" : " hidden"}>Ending soon</span></div><p>00:00 UTC · your local time ${esc(localStamp(daily))}</p></article>
+        <article class="live-card"><div class="live-card-head"><h3>Weekly reset</h3><span class="live-count" data-reset="weekly">${esc(countdownMs(weekly - now))}</span><span class="ending-soon" data-reset-soon="weekly"${weekly - now <= ENDING_SOON_MS ? "" : " hidden"}>Ending soon</span></div><p>Monday 00:00 UTC · your local time ${esc(localStamp(weekly))}</p></article>
       </div>
     </section>`;
     const cycleHtml = `<section class="live-section" id="live-cycles">
@@ -974,7 +987,7 @@
         <section class="live-section" id="live-storms">
           <h3 class="section-title">Railjack Void Storms</h3>
           ${buildLink("void-storm", "Build for Void Storms")}
-          <div class="live-grid">${(live.voidStorms || []).map((g) => `<article class="live-card"><div class="live-card-head"><h3>${esc(g.tier)}</h3></div><ul class="modlist">${(g.missions || []).map((m) => `<li>${esc(m.node || "")} · <span data-countdown="${esc(m.expiry || "")}">${esc(countdown(m.expiry))}</span></li>`).join("")}</ul></article>`).join("") || "<p class='muted'>No Void Storms in the current snapshot.</p>"}</div>
+          <div class="live-grid">${(live.voidStorms || []).map((g) => `<article class="live-card"><div class="live-card-head"><h3>${esc(g.tier)}</h3></div><ul class="modlist">${(g.missions || []).map((m) => `<li>${esc(m.node || "")} · <span data-countdown="${esc(m.expiry || "")}">${esc(countdown(m.expiry))}</span>${endingSoonTag(m.expiry, now)}</li>`).join("")}</ul></article>`).join("") || "<p class='muted'>No Void Storms in the current snapshot.</p>"}</div>
           <p><a class="act" href="#activities/void-storm">Open Void Storm builds</a></p>
         </section>
         ${live.nightwave ? `<section class="live-section" id="live-nightwave">
@@ -982,7 +995,7 @@
           ${buildLink("nightwave", "Build for Nightwave acts")}
           <div class="live-grid">${(live.nightwave.acts || []).map((act) => {
             const key = matchNightwaveAct(act);
-            return `<article class="live-card"><div class="live-card-head"><h3>${esc(act.title || "Act")}</h3>${act.expiry ? `<span class="live-count" data-countdown="${esc(act.expiry)}">${esc(countdown(act.expiry))}</span>` : ""}</div><p>${esc(act.desc || "")}</p><p class="muted small">${act.elite ? "Elite weekly" : act.daily ? "Daily" : "Weekly"}</p>${key ? buildLink(key, "Build for this act") : ""}</article>`;
+            return `<article class="live-card"><div class="live-card-head"><h3>${esc(act.title || "Act")}</h3>${act.expiry ? `<span class="live-count" data-countdown="${esc(act.expiry)}">${esc(countdown(act.expiry))}</span>${endingSoonTag(act.expiry, now)}` : ""}</div><p>${esc(act.desc || "")}</p><p class="muted small">${act.elite ? "Elite weekly" : act.daily ? "Daily" : "Weekly"}</p>${key ? buildLink(key, "Build for this act") : ""}</article>`;
           }).join("") || "<p class='muted'>No Nightwave acts in the current snapshot.</p>"}</div>
         </section>` : ""}
         ${(live.invasions && live.invasions.length) ? `<section class="live-section" id="live-invasions">
@@ -994,7 +1007,7 @@
           <h3 class="section-title">Alerts & Events</h3>
           <div class="live-grid">${[].concat((live.alerts || []).map((a) => ({ title: a.desc, mission: a.mission, node: a.node, faction: a.faction, expiry: a.expiry, kind: "Alert" })), (live.events || []).map((e) => ({ title: e.name, mission: e.mission, node: e.node, faction: "", expiry: e.expiry, kind: "Event" }))).map((e) => {
             const key = matchType(e.mission || e.title || "");
-            return `<article class="live-card"><div class="live-card-head"><h3>${esc(e.title || e.kind)}</h3>${e.expiry ? `<span class="live-count" data-countdown="${esc(e.expiry)}">${esc(countdown(e.expiry))}</span>` : ""}</div><p>${esc(e.mission || "")}${e.node ? " · " + esc(e.node) : ""}${e.faction ? " · " + esc(e.faction) : ""}</p>${key ? buildLink(key, "Build for this " + e.kind.toLowerCase()) : ""}</article>`;
+            return `<article class="live-card"><div class="live-card-head"><h3>${esc(e.title || e.kind)}</h3>${e.expiry ? `<span class="live-count" data-countdown="${esc(e.expiry)}">${esc(countdown(e.expiry))}</span>${endingSoonTag(e.expiry, now)}` : ""}</div><p>${esc(e.mission || "")}${e.node ? " · " + esc(e.node) : ""}${e.faction ? " · " + esc(e.faction) : ""}</p>${key ? buildLink(key, "Build for this " + e.kind.toLowerCase()) : ""}</article>`;
           }).join("")}</div>
         </section>` : ""}
       </section>`;
@@ -1015,6 +1028,20 @@
       const t = Date.parse(el.getAttribute("data-countdown") || "");
       if (Number.isFinite(t) && t <= now && el.textContent !== "Expired") crossed = true;
       el.textContent = countdown(el.getAttribute("data-countdown"));
+      /* Keep the "Ending soon" tag in step as ends cross the two-hour
+         line, without waiting for a re-render. */
+      const want = Number.isFinite(t) && t - now > 0 && t - now <= ENDING_SOON_MS;
+      const sib = el.nextElementSibling;
+      const has = !!(sib && sib.hasAttribute("data-ending-soon"));
+      if (want && !has) {
+        const tag = document.createElement("span");
+        tag.className = "ending-soon";
+        tag.setAttribute("data-ending-soon", "");
+        tag.textContent = "Ending soon";
+        el.after(tag);
+      } else if (!want && has) {
+        sib.remove();
+      }
     });
     if (crossed) {
       /* A countdown reached its end: re-render once so summary cards roll
@@ -1048,6 +1075,10 @@
     const weekly = document.querySelector("[data-reset='weekly']");
     if (daily) daily.textContent = countdownMs(nextDailyReset(now) - now);
     if (weekly) weekly.textContent = countdownMs(nextWeeklyReset(now) - now);
+    const dailySoon = document.querySelector("[data-reset-soon='daily']");
+    const weeklySoon = document.querySelector("[data-reset-soon='weekly']");
+    if (dailySoon) dailySoon.hidden = nextDailyReset(now) - now > ENDING_SOON_MS;
+    if (weeklySoon) weeklySoon.hidden = nextWeeklyReset(now) - now > ENDING_SOON_MS;
     document.querySelectorAll("[data-live-ago]").forEach((stamp) => {
       if (live) stamp.textContent = "Updated " + ago(live.fetchedAt);
     });
