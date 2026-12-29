@@ -1086,9 +1086,16 @@ a.card { text-decoration: none; }
 .frame-row:hover, .frame-row:focus-visible {
   background: linear-gradient(90deg, rgba(168, 85, 247, 0.16), transparent);
 }
-.frame-name { font-size: 1.08rem; font-weight: 620; }
-.frame-tiers { margin-left: auto; font-size: 0.9rem; }
+.frame-name { font-size: 1.08rem; font-weight: 620; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.frame-tiers { margin-left: auto; font-size: 0.9rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .frame-row .pill { flex: 0 0 auto; }
+
+/* Phone width: a card's inner rows may never push the card past its
+   column (a This Week card measured 392px on a 390px viewport). Flex
+   children inside cards may shrink, and long words wrap. */
+.week-card, .loadout-card { overflow-wrap: break-word; }
+.week-card .loadout-card-head > *, .loadout-card .loadout-card-head > * { min-width: 0; }
+.flags { min-width: 0; }
 
 .frame-head {
   display: flex;
@@ -1097,7 +1104,11 @@ a.card { text-decoration: none; }
   gap: 12px;
   margin: 6px 0 4px;
 }
-.frame-head h2 { margin: 0; font-size: 1.7rem; }
+.frame-head h2, .frame-head h1 { margin: 0; font-size: 1.7rem; text-shadow: none; }
+
+/* Promoted panel titles: an h1 with the section-title class renders
+   exactly as the h2 did (the global h1 glow does not apply). */
+h1.section-title { text-shadow: none; }
 .frame-tier { margin-top: 26px; }
 .frame-tier .section-title, .frame-extras .section-title { margin-bottom: 12px; }
 .ladder-bar { margin: 4px 0 14px; }

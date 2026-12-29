@@ -1533,9 +1533,18 @@
     const gems = filled.map((s) => `<li class="shard-chip shard-${esc((s.color || "").toLowerCase())}">${esc(UI ? UI.formatShard(s) : ((s.tau ? "Tauforged " : "") + s.color))}</li>`).join("");
     return `<p class="muted" style="margin:4px 0">Archon Shards</p><ul class="shard-chips">${gems}</ul>`;
   }
+  /* Card labels for the kinds KIND_LABEL does not carry: the vehicle
+     kinds and the "frame" kind the Atlas entries use. KIND_LABEL itself
+     also gates editor slot activation, so these live at the card layer. */
+  const CARD_KIND_LABEL = { archwing: "Archwing", archgun: "Arch-gun", archmelee: "Arch-melee", necramech: "Necramech", kdrive: "K-Drive", parazon: "Parazon", frame: "Warframe" };
   function buildCard(b) {
     const f = b.forma;
-    const sup = b.kind === "warframe" ? "Orokin Reactor" : "Orokin Catalyst";
+    const kindLabel = CARD_KIND_LABEL[b.kind] || KIND_LABEL[b.kind] || b.kind;
+    const frameKind = b.kind === "warframe" || b.kind === "frame";
+    /* Archwings and Necramechs take a Reactor and a frame-style Exilus
+       adapter, like a Warframe; everything else takes a Catalyst. */
+    const reactorKind = frameKind || b.kind === "archwing" || b.kind === "necramech";
+    const sup = reactorKind ? "Orokin Reactor" : "Orokin Catalyst";
     const steps = f.steps.length ? f.steps.map((s) => s.spare || s.slot === "spare" ? `<li>${esc(s.count || 1)} Forma on any remaining slot, to raise rank (these weapons gain 2 ranks per Forma, up to 40 at 5 Forma)</li>` : `<li>${s.slot === "top" ? (b.kind === "melee" ? "Stance slot" : "Aura slot") : s.slot === "exilus" ? "Exilus slot" : "Slot with " + esc(s.mod)}${s.slot === "top" || s.slot === "exilus" ? " (" + esc(s.mod) + ")" : ""}: <b>${esc(polName(s.pol))}</b> ${glyph(s.pol)}${s.pol === "U" ? " Umbra Forma" : ""}</li>`).join("") : "<li>No Forma needed</li>";
     const planByKey = {};
     ((f && f.plan) || []).forEach((p) => { if (p && p.key) planByKey[p.key] = p; });
@@ -1552,10 +1561,19 @@
       if (!p || p.mod !== m) p = slotPlans.find((q) => q.mod === m) || null;
       return `<li>${i + 1}. <button type="button" class="mod-chip" data-mod-detail="${esc(m)}" data-mod-kind="mod">${esc(m)}</button>${rankSuffix(p)} <button type="button" class="farm-pill" data-farm-item="${esc(m)}" data-farm-kind="mod">Where to Farm</button></li>`;
     }).join("");
-    const needs = [sup, b.kind === "warframe" ? "Exilus Warframe Adapter" : "Exilus Weapon Adapter"].concat(b.kind !== "warframe" ? [KIND_LABEL[b.kind] + " Arcane Adapter"] : []);
+    const needs = [sup, reactorKind ? "Exilus Warframe Adapter" : "Exilus Weapon Adapter"].concat(frameKind ? [] : [kindLabel + " Arcane Adapter"]);
+    /* Capacity: the claimed count's total already includes the top
+       slot's bonus (aura, stance, or posture); f.capacity is the base
+       alone. Print the total and, when a bonus applies, its split, so
+       the two numbers on the card can never disagree. */
+    const claimedTotal = (() => { const m = /^\s*\d+\s*\/\s*(\d+)/.exec(b.claimed || ""); return m ? Number(m[1]) : 0; })();
+    const capTotal = claimedTotal || f.capacity || 0;
+    const capBonus = f.capacity && claimedTotal > f.capacity ? claimedTotal - f.capacity : 0;
+    const topLabel = b.kind === "warframe" || b.kind === "frame" ? "the aura" : b.kind === "companionWeapon" ? "the posture" : "the stance";
+    const capText = f.capacity ? ` (${capTotal} capacity${capBonus ? `: ${f.capacity} plus ${capBonus} from ${topLabel}` : ""}${f.rank ? ` at rank ${f.rank}` : ""})` : "";
     return `<article class="bcard">
       <div class="bc-head">
-        <div><span class="group-tag">${esc(KIND_LABEL[b.kind] || b.kind)} \u00B7 ${esc(b.date)}</span><h3>${esc(b.title)}</h3><p class="muted">${esc(b.activity)}</p></div>
+        <div><span class="group-tag">${esc(kindLabel)} \u00B7 ${esc(b.date)}</span><h3>${esc(b.title)}</h3><p class="muted">${esc(b.activity)}</p></div>
         <div class="forma-total" aria-label="Total Forma ${f.total}"><span class="ft-num">${f.total}</span><span class="ft-lab">Forma total</span>${f.umbra ? `<span class="ft-sub">${f.regular} Forma + ${f.umbra} Umbra</span>` : ""}</div>
       </div>
       ${statusPillHtml(b)}
@@ -1565,7 +1583,7 @@
         ${b.exilus ? `<dt>Exilus</dt><dd><button type="button" class="mod-chip" data-mod-detail="${esc(b.exilus)}" data-mod-kind="mod">${esc(b.exilus)}</button>${rankSuffix(planByKey.exilus)}</dd>` : ""}
         <dt>Arcane${b.arcanes.length > 1 ? "s" : ""}</dt><dd class="arcane-line">${(b.arcanes || []).filter(Boolean).map((a) => `<button type="button" class="mod-chip" data-mod-detail="${esc(a)}" data-mod-kind="arcane">${esc(a)}</button>`).join(" ") || "none listed"}</dd>
         ${b.helminth ? `<dt>Helminth</dt><dd>${esc(b.helminth)} <button type="button" class="farm-pill" data-farm-item="${esc(String(b.helminth).split(/\s+(?:over|in place of)\s+/i)[0].replace(/\.$/, "").trim())}" data-farm-kind="helminth">Where to Farm</button></dd>` : ""}
-        <dt>Capacity</dt><dd>${f.remaining} spare after Forma${f.capacity ? ` (${f.capacity} capacity${f.rank ? ` at rank ${f.rank}` : ""})` : ""}</dd>
+        <dt>Capacity</dt><dd>${f.remaining} spare after Forma${capText}</dd>
         <dt>Needs</dt><dd>${needs.map((n) => `<button type="button" class="item-chip" data-farm-item="${esc(n)}" data-farm-kind="item">${esc(n)}</button> <button type="button" class="farm-pill" data-farm-item="${esc(n)}" data-farm-kind="item">Where to Farm</button>`).join(" ")}</dd>
       </dl>
       <div class="shard-block">${shardRowForBuild(b)}</div>

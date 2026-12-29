@@ -967,7 +967,7 @@
     } else {
       content = `<p class="muted">Live timers are unavailable right now. Cycle and reset clocks still tick from client-side math.</p>`;
     }
-    rootEl.innerHTML = `<h2 class="section-title">Live Timers</h2>
+    rootEl.innerHTML = `<h1 class="section-title">Live Timers</h1>
       <p class="lead">Cetus, Earth, Orb Vallis, Cambion Drift, Duviri, daily reset, weekly reset, and the current world-state activities. All of it is the PC world-state feed.</p>
       ${cycleHtml}${resets}${content}`;
   }
