@@ -2602,6 +2602,17 @@ function render() {
   if (state.data) {
     $("patch-pill").textContent = "Patch " + (state.data.meta.patch || "");
     $("footer-disclaimer").textContent = state.data.meta.disclaimer;
+    /* Candidate #47 (owner-approved): a Recently updated line in
+       the footer, from the data file's own updated stamp and the
+       true build count. */
+    const fu = $("footer-updated");
+    if (fu) {
+      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      const parts = String(state.data.meta.updated || "").split("-");
+      const stamp = parts.length === 3 ? `${months[Number(parts[1]) - 1] || ""} ${Number(parts[2])}, ${parts[0]}` : (state.data.meta.updated || "");
+      const count = (state.data.quickBuilds || []).length;
+      fu.textContent = `Recently updated ${stamp} · ${count.toLocaleString("en-US")} builds`;
+    }
   }
   document.querySelectorAll(".panel").forEach((panel) => {
     panel.classList.toggle("active", panel.id === VIEW_PANEL[state.view]);
