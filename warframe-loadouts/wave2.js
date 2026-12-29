@@ -769,7 +769,10 @@
       const rows = [["Health", fr.health], ["Shield", fr.shield], ["Armor", fr.armor],
         ["Energy", fr.power], ["Sprint speed", fr.sprintSpeed], ["Mastery rank", fr.masteryReq]]
         .filter((r) => r[1] != null).map((r) => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join("");
-      return `<p class="muted">Base stats</p><dl class="kv">${rows}</dl>${fr.passive ? `<p><b>Passive:</b> ${esc(fr.passive)}</p>` : ""}`;
+      /* Frame records are rank 0 values (the same figures the game's
+         own data export carries); say so on the block, since a rank 30
+         frame's health, shields and energy are higher in play. */
+      return `<p class="muted">Base stats at rank 0</p><dl class="kv">${rows}</dl>${fr.passive ? `<p><b>Passive:</b> ${esc(fr.passive)}</p>` : ""}`;
     }
     const wp = (stats.weapons || {})[name];
     if (wp) {
