@@ -1688,6 +1688,7 @@
         <dt>Capacity</dt><dd>${capEv ? capEv.remaining : f.remaining} spare after Forma${capText}${overHelp}</dd>
         ${needs.length ? `<dt>Needs</dt><dd>${needs.map((n) => `<button type="button" class="item-chip" data-farm-item="${esc(n)}" data-farm-kind="item">${esc(n)}</button> <button type="button" class="farm-pill" data-farm-item="${esc(n)}" data-farm-kind="item">Where to Farm</button>`).join(" ")}</dd>` : ""}
       </dl>
+      <p class="muted small why-numbers">Why these numbers? They are worked out from the base stats through the mods on this card. <a href="#learn/modding">How the math works</a></p>
       <div class="shard-block">${shardRowForBuild(b)}</div>
       <p class="muted" style="margin:8px 0 4px">Mods</p><ul class="modlist">${mods}</ul>
       ${b.kind !== "warframe" && b.bestRiven && window.WFUI && window.WFUI.formatBestRiven ? `<p class="muted small">${esc(window.WFUI.formatBestRiven(b.bestRiven))}</p>` : ""}
