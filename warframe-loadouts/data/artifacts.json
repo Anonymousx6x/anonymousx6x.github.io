@@ -441,7 +441,7 @@
     },
     "play": [
      "Play it as the rescue artifact: the vortex marks a zone where damage is shared across everything caught in it, and the Strike's invisibility is your revive window \u2014 and that invisibility clock starts at cast, so move fast.",
-     "Drop the vortex where a downed ally or an objective needs space: everything caught in it shares the damage dealt inside it.",
+     "Drop the vortex where a downed ally or an objective needs space: it pulls everything the splash ragdolled into its center, and everything caught in it shares the damage dealt inside it.",
      "Move like a Vazarin: the sprint speed, shield stack, and knockdown protection are all there so the Operator can cross a bad tile and live."
     ],
     "pros": [
@@ -452,7 +452,7 @@
     "cons": [
      "No Amp damage mods at all: the Operator's own damage between Strikes is the lowest of the five.",
      "Da-Ren's bonus counts Unairu mods and only one is seated (Talseek-An), so it earns +30 of a possible +120.",
-     "The vortex does not move enemies: a pack outside its radius is untouched, so placement is the whole play."
+     "The vortex only pulls enemies the splash ragdolled: a pack outside its 20 m splash is untouched, so placement is the whole play."
     ]
    }
   },
@@ -742,7 +742,8 @@
     "play": [
      "Sling through the heavy first: Zid-An Osbok strips its Overguard and pays you Amp crit damage for doing it, then the wave finishes the pack.",
      "Dip into Void Mode before an Amp shot: Hok-Kaal triples the first shot out of it, and with Hayan-Dabor seated that multiplier lands on every multishot hit, on a 5s cycle.",
-     "Every enemy the wave touches adds melee combo at full node rank: cast it as the opener, then let the Warframe's melee spend the combo."
+     "Every enemy the wave touches adds melee combo at full node rank: cast it as the opener, then let the Warframe's melee spend the combo.",
+     "Cast the wave down the longest line you have: it travels 120 m, deals 21,991 damage scaled by enemy level, and forces a Slash proc on every enemy it touches, so the whole line is bleeding before your melee arrives."
     ],
     "pros": [
      "The only build here with an Overguard answer: sling-stripping is the endgame Eximus tool, and it also feeds the Amp's crit damage.",
