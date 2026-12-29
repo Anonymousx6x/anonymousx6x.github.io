@@ -2,12 +2,57 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Feedback sent</title>
+<title>Feedback sent · Warframe Loadouts</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+  :root { color-scheme: dark; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #070b1d;
+    color: #e8ecf8;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+  .card {
+    max-width: 430px;
+    text-align: center;
+    background: #0d122b;
+    border: 1px solid rgba(168, 85, 247, 0.45);
+    border-radius: 16px;
+    padding: 34px 28px;
+    box-shadow: 0 0 44px rgba(124, 58, 237, 0.25);
+  }
+  .mark { width: 72px; height: 72px; margin: 0 auto 14px; display: block; }
+  h1 { font-size: 1.35rem; margin: 0 0 8px; letter-spacing: 0.02em; }
+  p { margin: 0 0 10px; color: #a8b2cc; line-height: 1.5; }
+  a.back {
+    display: inline-block;
+    margin-top: 12px;
+    min-height: 44px;
+    line-height: 44px;
+    padding: 0 20px;
+    border-radius: 10px;
+    border: 1px solid #a855f7;
+    color: #f5d0fe;
+    text-decoration: none;
+    font-weight: 650;
+  }
+  a.back:hover { background: rgba(168, 85, 247, 0.18); }
+</style>
 </head>
 <body>
-<p>Thank you — your feedback was sent.</p>
-<p><a href="https://anonymousx6x.github.io/warframe-loadouts/">Back to Warframe Loadouts</a></p>
+<main class="card">
+  <img class="mark" src="favicon.svg" alt="">
+  <h1>Thank you — your feedback was sent.</h1>
+  <p>It goes straight to the site's private feedback inbox, and every message gets read.</p>
+  <a class="back" href="https://anonymousx6x.github.io/warframe-loadouts/">Back to Warframe Loadouts</a>
+</main>
 <script>
   try {
     if (window.parent && window.parent !== window) {

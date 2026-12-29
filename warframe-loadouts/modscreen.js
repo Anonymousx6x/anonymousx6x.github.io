@@ -1638,6 +1638,9 @@
     const capEv = capItem && E.recordCapacity ? E.recordCapacity(b, capItem, S.mods) : null;
     const topLabel = b.kind === "warframe" || b.kind === "frame" ? "the aura" : b.kind === "companionWeapon" ? "the posture" : "the stance";
     const capText = capEv ? ` (${capEv.capacity} capacity${capEv.bonus ? `: ${capEv.base} plus ${capEv.bonus} from ${topLabel}` : ""} at rank ${capEv.rank})` : "";
+    /* Overlevel weapons (Kuva, Tenet, Coda, Paracesis) print a rank
+       above 30 on the card; link the explanation of why. */
+    const overHelp = capItem && E.isOverlevel && E.isOverlevel(capItem) ? ` <a href="#learn/modding">How overleveling works</a>` : "";
     return `<article class="bcard">
       <div class="bc-head">
         <div><span class="group-tag">${esc(kindLabel)} \u00B7 ${esc(b.date)}</span><h3>${esc(b.title)}</h3><p class="muted">${esc(b.activity)}</p></div>
@@ -1650,7 +1653,7 @@
         ${b.exilus ? `<dt>Exilus</dt><dd><button type="button" class="mod-chip" data-mod-detail="${esc(b.exilus)}" data-mod-kind="mod">${esc(b.exilus)}</button>${rankSuffix(planByKey.exilus)}</dd>` : ""}
         <dt>Arcane${b.arcanes.length > 1 ? "s" : ""}</dt><dd class="arcane-line">${(b.arcanes || []).filter(Boolean).map((a) => `<button type="button" class="mod-chip" data-mod-detail="${esc(a)}" data-mod-kind="arcane">${esc(a)}</button>`).join(" ") || "none listed"}</dd>
         ${b.helminth ? `<dt>Helminth</dt><dd>${esc(b.helminth)} <button type="button" class="farm-pill" data-farm-item="${esc(String(b.helminth).split(/\s+(?:over|in place of)\s+/i)[0].replace(/\.$/, "").trim())}" data-farm-kind="helminth">Where to Farm</button></dd>` : ""}
-        <dt>Capacity</dt><dd>${capEv ? capEv.remaining : f.remaining} spare after Forma${capText}</dd>
+        <dt>Capacity</dt><dd>${capEv ? capEv.remaining : f.remaining} spare after Forma${capText}${overHelp}</dd>
         ${needs.length ? `<dt>Needs</dt><dd>${needs.map((n) => `<button type="button" class="item-chip" data-farm-item="${esc(n)}" data-farm-kind="item">${esc(n)}</button> <button type="button" class="farm-pill" data-farm-item="${esc(n)}" data-farm-kind="item">Where to Farm</button>`).join(" ")}</dd>` : ""}
       </dl>
       <div class="shard-block">${shardRowForBuild(b)}</div>

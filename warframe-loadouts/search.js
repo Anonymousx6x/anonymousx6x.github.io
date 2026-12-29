@@ -175,7 +175,17 @@
       else if (!short && (hay.startsWith(v) || hayC.startsWith(vc))) best = Math.max(best, 100);
       else if (!short && (hay.includes(" " + v) || hay.startsWith(v + " ") || hay.includes(v) || hayC.includes(vc))) best = Math.max(best, 80);
       else if (!short) {
-        const dist = Math.min(levenshtein(vc, compact(entry.title)), tokenFuzzy(v, entry.title));
+        /* Fuzzy distance runs two ways: the whole-string edit distance
+           (compact query against compact title), and a per-token fuzzy
+           match. The per-token match is only meaningful for a spaced
+           phrase: run on the space-stripped variant it compares one
+           long token against each title word, and any title word that
+           happens to be a substring of the whole query ("forma" inside
+           "kronenprime0forma") scores a perfect 0, flooding results
+           with every ladder step on the site. Spaced variants only. */
+        const dist = v.includes(" ")
+          ? Math.min(levenshtein(vc, compact(entry.title)), tokenFuzzy(v, entry.title))
+          : levenshtein(vc, compact(entry.title));
         if (dist <= 1) best = Math.max(best, 70 - dist * 5);
         else if (dist === 2 && vc.length >= 5) best = Math.max(best, 55);
       }

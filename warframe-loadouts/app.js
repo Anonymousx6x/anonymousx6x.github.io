@@ -133,7 +133,7 @@ function loadoutStatusPill(kit, head) {
   if (!seen.length) return statusPill(head);
   const reviewed = seen.filter((p) => label(p) === "Team-reviewed").length;
   if (reviewed === seen.length) return statusPill(head);
-  if (reviewed > 0) return `<span class="pill pending">Partly reviewed</span>`;
+  if (reviewed > 0) return `<span class="pill pending">Partly reviewed · ${reviewed} of ${seen.length} parts</span>`;
   return statusPill(head);
 }
 
@@ -162,13 +162,31 @@ function renderModeNote(note) {
   return `<p class="kit-note">${escapeHtml(note.text)} Source: <a href="${escapeHtml(note.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(note.title)} on the Warframe Wiki</a>.</p>`;
 }
 
+/* Collapsed loadout cards keep their body HTML in this registry
+   instead of the DOM: a page of collapsed cards used to carry every
+   kit grid, mod list and slot of every card as hidden elements. The
+   body is built once, as a string, and only enters the DOM the first
+   time the card is opened. Cleared on every route change. */
+const deferredBodies = new Map();
+
+function hydrateDeferred(body) {
+  if (!body || !body.hasAttribute("data-deferred-body")) return;
+  body.innerHTML = deferredBodies.get(body.id) || "";
+  body.removeAttribute("data-deferred-body");
+  if (window.WFImages) window.WFImages.bind(body);
+  if (window.WFWave2) {
+    if (window.WFWave2.enhanceBuildDom) window.WFWave2.enhanceBuildDom(body);
+    if (window.WFWave2.linkifyNames) window.WFWave2.linkifyNames(body);
+  }
+}
+
 function setExpanded(btn, open) {
   if (!btn) return;
   btn.setAttribute("aria-expanded", open ? "true" : "false");
   const id = btn.getAttribute("aria-controls");
   const body = id ? document.getElementById(id) : null;
   if (body) {
-    if (open) body.removeAttribute("hidden");
+    if (open) { hydrateDeferred(body); body.removeAttribute("hidden"); }
     else body.setAttribute("hidden", "");
   }
   const label = btn.querySelector(".loadout-state");
@@ -181,7 +199,11 @@ function toggleExpanded(btn) {
 
 function setLoadoutsExpanded(root, open) {
   if (!root) return;
-  root.querySelectorAll("[data-loadout-toggle], [data-section-toggle]").forEach((btn) => setExpanded(btn, open));
+  /* Loadout toggles first: opening one hydrates its deferred body,
+     which can bring section toggles into the DOM that the second
+     pass then sets as well. */
+  root.querySelectorAll("[data-loadout-toggle]").forEach((btn) => setExpanded(btn, open));
+  root.querySelectorAll("[data-section-toggle]").forEach((btn) => setExpanded(btn, open));
 }
 
 function nextLoadoutId(prefix) {
@@ -331,15 +353,25 @@ function renderLoadoutCard(kit, { expanded, ctx } = {}) {
       ${head ? `<button type="button" class="act" data-openloadout="${escapeHtml(head.id)}" data-activity="${escapeHtml((ctx && (ctx.id || ctx.activityId)) || (state.activityId || "") )}">Open in Build Your Own</button>` : ""}
     </div>
     ${summaryParts.length ? `<p class="muted loadout-summary">${escapeHtml(summaryParts.join(" · "))}</p>` : ""}
-    <div id="${bodyId}" class="loadout-body"${open ? "" : " hidden"}>
+    ${loadoutBodyHtml(bodyId, open, kit, weapons, companions, vehicleSection, focusSection, operatorSection)}
+  </article>`;
+}
+
+/* The card body: rendered inline when the card starts open; when it
+   starts collapsed, the same HTML waits in deferredBodies and the
+   body div stays empty until the first open (see hydrateDeferred). */
+function loadoutBodyHtml(bodyId, open, kit, weapons, companions, vehicleSection, focusSection, operatorSection) {
+  const inner = `
       ${renderSection("Warframe", renderSlot("Warframe", { build: kit.frame, origin: "writeup" }, "warframe"), { expanded: true, key: "warframe" })}
       ${renderSection("Weapons", `<div class="kit-grid">${weapons}</div>`, { expanded: true, key: "weapons" })}
       ${renderSection("Companion", `<div class="kit-grid">${companions}</div>`, { expanded: true, key: "companion" })}
       ${vehicleSection}
       ${focusSection}
       ${operatorSection}
-    </div>
-  </article>`;
+    `;
+  if (open) return `<div id="${bodyId}" class="loadout-body">${inner}</div>`;
+  deferredBodies.set(bodyId, inner);
+  return `<div id="${bodyId}" class="loadout-body" data-deferred-body hidden></div>`;
 }
 
 function renderSuggestedKit(activity, weeklyItem, opts) {
@@ -746,6 +778,9 @@ const VIEW_NAV = {
 
 function readRoute() {
   const h = UI().parseHash();
+  /* Deferred loadout bodies belong to the page being left; the new
+     page's cards register their own during its render. */
+  deferredBodies.clear();
   state.view = h.tab;
   state.activityId = h.activityId;
   state.subId = h.subId;
@@ -764,6 +799,15 @@ function readRoute() {
   state.mechanicsSlug = h.mechanicsSlug;
   state.codexSlug = h.codexSlug;
   if (h.tab === "warframes") state.frameStatus = h.filters.status || "";
+  if (h.tab === "weapons") {
+    /* The weapons list filters ride the hash (?class=, ?builds=1) so a
+       filtered list can be linked and so a detail page's Back link can
+       return to the exact list the visitor came from. */
+    const cls = h.filters.class || "";
+    if (cls === "" || cls === "Exalted" || cls === "Artifacts" || WP_CLASSES.some(([k]) => k === cls)) state.wpClass = cls;
+    if (h.filters.builds != null) state.wpHasBuilds = h.filters.builds === "1";
+    state.wpReturn = "#weapons" + weaponsQuery();
+  }
   if (h.tab === "find-by-mod") {
     UI().setFilters("quick-builds", h.filters || {});
     UI().setFilters("find-by-mod", h.filters || {});
@@ -773,6 +817,15 @@ function readRoute() {
 function go(hash) {
   if (location.hash === hash) { readRoute(); render(); window.scrollTo(0, 0); }
   else location.hash = hash;
+}
+
+/* The weapons list's current filter as a hash query string, so detail
+   pages can link back to the exact filtered list. */
+function weaponsQuery() {
+  const parts = [];
+  if (state.wpClass) parts.push("class=" + encodeURIComponent(state.wpClass));
+  if (state.wpHasBuilds) parts.push("builds=1");
+  return parts.length ? "?" + parts.join("&") : "";
 }
 
 /* ---------- home ---------- */
@@ -1432,6 +1485,7 @@ const LEARN_PAGES = [
         <p>Capacity is the budget. A mod placed in a slot with a matching polarity costs half. Forma is how you add or change a slot's polarity, and every Forma count on a build in this app is the real count that build needs, no more.</p></div>
       <p>Each mod has a drain and a polarity. Put it in a slot of the same polarity and the drain halves, rounded up. Put it in a slot of a different polarity and it costs 25% more, rounded to the nearest whole number. Aura mods on Warframes and stance mods on melee work the other way: they <em>add</em> capacity, doubled when their polarity matches the slot, and cut to 80%, rounded down, when it does not.</p>
       <p><strong>Forma</strong> adds a polarity of your choice to a slot, or changes the one there, and resets the item to rank 0, so you re-level it once and the capacity comes back with the new polarity in place. <strong>Umbral Forma</strong> does the same job for the Umbral polarity that Umbral mods carry. It is scarce, so a well-built ladder spends one only when the same mods at the same ranks cannot fit any other way. Watch the Atlas Prime ladder: its God step fits at 76 of 78 on two regular Forma, so no Umbral Forma is spent at all.</p>
+      <p><strong>Overleveling.</strong> A few weapons — the Kuva, Tenet and Coda families and the Paracesis — do not stop at rank 30. Each Forma on one of them also raises its maximum rank by 2, up to rank 40 at 5 Forma, and capacity follows the rank: with a Catalyst installed, a rank 34 weapon has 68 capacity. That is why their ladder cards print a rank next to the capacity, and why a step can spend Forma "on any remaining slot, to raise rank" — the Forma is buying levels, not another polarity. Nothing else overlevels: Warframes, companions and ordinary weapons cap at rank 30 no matter how much Forma they carry.</p>
       <p>Reading a ladder: the step names are the cost. "0 Forma" fits a fresh item with a Reactor or Catalyst. "Budget" is the strongest version at low Forma. "God" is the finished build, every slot filled at full rank, whatever Forma that honestly takes.</p>`
   },
   {
@@ -1656,6 +1710,16 @@ function renderItemFallback(root, slug, kind, backHref, backLabel) {
   return true;
 }
 
+/* A frame with its own summoned Shadow (Sevagoth, Sevagoth Prime)
+   carries a full ladder of its own: link it from the frame's page,
+   both to the Shadow's ladder and to its entire loadout. */
+function shadowLinkHtml(rec) {
+  const shadow = ((state.data && state.data.frames) || []).find((f) => f && f.name === rec.name + "'s Shadow");
+  if (!shadow) return "";
+  const sSlug = slugify(shadow.name);
+  return `<p><a href="#warframe/${sSlug}">${escapeHtml(shadow.name)}</a> — the Shadow this frame summons has its own Forma ladder, and its <a href="#builds/loadouts/${sSlug}">entire loadout</a> lives under Loadouts.</p>`;
+}
+
 function renderFramePage() {
   const root = $("frame-root");
   if (!root) return;
@@ -1713,6 +1777,7 @@ function renderFramePage() {
     </div>
     <p class="lead">Riven-free builds for ${escapeHtml(rec.name)} at every Forma step, from 0 Forma up to the God build. The Budget build anchors the low steps. Open any step in Build Your Own to edit it in the arsenal.</p>
     <p><a href="#builds/loadouts/${slug}${active ? "/" + variantStepSlugs(active.fam)[active.at] : ""}">Entire loadout for ${escapeHtml(rec.name)}</a> — the whole kit, weapons, companion, vehicles, focus school, and operator, lives under Loadouts.</p>
+    ${shadowLinkHtml(rec)}
     <section class="frame-tier">
       <h3 class="section-title">Forma ladder</h3>
       <div class="chips ladder-bar" role="group" aria-label="Forma steps for ${escapeHtml(rec.name)}">${chips}</div>
@@ -1896,6 +1961,9 @@ function artifactRecordByName(name) {
 function renderWeapons() {
   const root = $("weapons-root");
   if (!root) return;
+  /* Keep the return target current: chips changed on this list (no
+     hash change) still decide where a detail page's Back link goes. */
+  state.wpReturn = "#weapons" + weaponsQuery();
   const exalted = exaltedWeaponNames();
   for (const w of (state.data && state.data.weaponCatalog) || []) {
     if (w && w.c === "Exalted Weapon" && w.n) exalted.add(w.n);
@@ -1958,7 +2026,7 @@ function renderArtifactPage() {
   if (!root) return;
   const rec = artifactRecord(state.artifactSlug);
   if (!rec) {
-    root.innerHTML = `<p><a class="back" href="#weapons">Back to Weapons</a></p><h1 class="section-title">Not found</h1><p class="error">That artifact was not found.</p>`;
+    root.innerHTML = `<p><a class="back" href="#weapons?class=Artifacts">Back to Artifacts</a></p><h1 class="section-title">Not found</h1><p class="error">That artifact was not found.</p>`;
     return;
   }
   trackRecent({ id: "artifact:" + rec.slug, title: rec.name, href: "#artifact/" + rec.slug, kind: "artifact" });
@@ -1967,7 +2035,9 @@ function renderArtifactPage() {
   const src = (rec.sources || []).length
     ? `<ul class="modlist">${rec.sources.map((s) => `<li><b>${escapeHtml(s.place)}</b> — ${escapeHtml(s.detail || s.kind || "")}</li>`).join("")}</ul>`
     : "";
-  root.innerHTML = `<p><a class="back" href="#weapons">Back to Weapons</a></p>
+  const backHref = state.wpReturn || "#weapons?class=Artifacts";
+  const backLabel = !state.wpReturn || state.wpClass === "Artifacts" ? "Back to Artifacts" : "Back to Weapons";
+  root.innerHTML = `<p><a class="back" href="${escapeHtml(backHref)}">${backLabel}</a></p>
     <div class="frame-head">
       ${window.WFImages ? window.WFImages.html(rec.name, "wf-thumb wf-thumb-lg") : ""}
       <h1>${escapeHtml(rec.name)}</h1>
@@ -2015,7 +2085,7 @@ function renderCatalogWeaponPage(root, rec) {
   const W2 = window.WFWave2;
   const info = W2 && W2.itemInfoHtml ? W2.itemInfoHtml(rec.name) : "";
   const hasStats = info.includes("Base stats");
-  root.innerHTML = `<p><a class="back" href="#weapons">Back to Weapons</a></p>
+  root.innerHTML = `<p><a class="back" href="${escapeHtml(state.wpReturn || "#weapons")}">Back to Weapons</a></p>
     <div class="frame-head">
       ${window.WFImages ? window.WFImages.html(rec.name, "wf-thumb wf-thumb-lg") : ""}
       <h1>${escapeHtml(rec.name)}</h1>
@@ -2033,12 +2103,12 @@ function renderWeaponPage() {
   const rec = weaponRecord(state.weaponSlug);
   if (!rec) {
     if (renderItemFallback(root, state.weaponSlug, "weapon", "#weapons", "Weapons")) return;
-    root.innerHTML = `<p><a class="back" href="#weapons">Back to Weapons</a></p><h1 class="section-title">Not found</h1><p class="error">That weapon was not found.</p>`;
+    root.innerHTML = `<p><a class="back" href="${escapeHtml(state.wpReturn || "#weapons")}">Back to Weapons</a></p><h1 class="section-title">Not found</h1><p class="error">That weapon was not found.</p>`;
     return;
   }
   if (!rec.ladder || !rec.ladder.length) { renderCatalogWeaponPage(root, rec); return; }
   if (!window.WFMods || !window.WFMods.buildCard || !(window.WFMods.state && window.WFMods.state.ready)) {
-    root.innerHTML = `<p><a class="back" href="#weapons">Back to Weapons</a></p><p class="muted">Loading build data…</p>`;
+    root.innerHTML = `<p><a class="back" href="${escapeHtml(state.wpReturn || "#weapons")}">Back to Weapons</a></p><p class="muted">Loading build data…</p>`;
     return;
   }
   const card = window.WFMods.buildCard;
@@ -2046,7 +2116,7 @@ function renderWeaponPage() {
   const topStep = ladder.length - 1;
   const slug = slugify(rec.name);
   if (state.weaponStepSlug && !stepSlugKnown(state.weaponStepSlug, ladder, null, null)) {
-    root.innerHTML = `<p><a class="back" href="#weapons">Back to Weapons</a></p><h1 class="section-title">Not found</h1><p class="error">That step was not found.</p><p>Open the <a href="#weapon/${slugify(rec.name)}">${escapeHtml(rec.name)} ladder</a> and pick a step from the step row.</p>`;
+    root.innerHTML = `<p><a class="back" href="${escapeHtml(state.wpReturn || "#weapons")}">Back to Weapons</a></p><h1 class="section-title">Not found</h1><p class="error">That step was not found.</p><p>Open the <a href="#weapon/${slugify(rec.name)}">${escapeHtml(rec.name)} ladder</a> and pick a step from the step row.</p>`;
     return;
   }
   let sel = resolveStepIndex(state.weaponStepSlug, ladder, null, null);
@@ -2064,7 +2134,7 @@ function renderWeaponPage() {
     return `<a class="chip" href="${ladderHref("weapon", slug, step)}" data-weapon-step="${k}" aria-pressed="${k === sel ? "true" : "false"}">${label}</a>`;
   }).join("");
   trackRecent({ id: "weapon:" + slug, title: rec.name, href: ladderHref("weapon", slug, stepSlugs[sel]), kind: "weapon" });
-  root.innerHTML = `<p><a class="back" href="#weapons">Back to Weapons</a></p>
+  root.innerHTML = `<p><a class="back" href="${escapeHtml(state.wpReturn || "#weapons")}">Back to Weapons</a></p>
     <div class="frame-head">
       ${window.WFImages ? window.WFImages.html(rec.name, "wf-thumb wf-thumb-lg") : ""}
       <h1>${escapeHtml(rec.name)}</h1>
@@ -2515,6 +2585,22 @@ async function init() {
       if (drop) drop.classList.add("hidden");
     }
   });
+  /* Phone section nav: the Sections toggle opens and closes the
+     collapsed nav panel; choosing a section closes it again. The
+     toggle is display:none outside the phone band, so this is inert
+     on desktop. */
+  const navToggle = $("nav-toggle");
+  const masthead = $("top-bar");
+  if (navToggle && masthead) {
+    navToggle.addEventListener("click", () => {
+      const open = masthead.classList.toggle("nav-open");
+      navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    masthead.querySelectorAll(".topnav a").forEach((a) => a.addEventListener("click", () => {
+      masthead.classList.remove("nav-open");
+      navToggle.setAttribute("aria-expanded", "false");
+    }));
+  }
   document.body.addEventListener("click", (event) => {
     if (event.target.closest("[data-open-help]")) {
       UI().openModal("app-modal", UI().renderHelp(), "help-title");
