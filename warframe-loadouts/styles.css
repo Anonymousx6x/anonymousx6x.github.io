@@ -642,6 +642,8 @@ h1 {
 .ft-lab { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
 .ft-sub { font-size: 0.7rem; color: var(--text); }
 .bcard .pill { align-self: flex-start; }
+.bcard .card-err { margin: 0; text-align: right; }
+.err-link { background: none; border: 0; padding: 0; font: inherit; font-size: 0.78rem; color: var(--muted); cursor: pointer; text-decoration: underline; }
 .bcard .act { margin-top: auto; }
 .extable { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 10px; }
 .extable th, .extable td { text-align: left; vertical-align: top; padding: 8px; border-top: 1px solid var(--line); }

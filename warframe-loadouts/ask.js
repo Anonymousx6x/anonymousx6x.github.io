@@ -559,7 +559,14 @@
     const askOpener = event.target.closest("[data-open-ask]");
     if (askOpener) openDrawer("ask", askOpener);
     const feedbackOpener = event.target.closest("[data-open-feedback]");
-    if (feedbackOpener) openDrawer("feedback", feedbackOpener);
+    if (feedbackOpener) {
+      openDrawer("feedback", feedbackOpener);
+      const item = feedbackOpener.getAttribute("data-feedback-item");
+      const input = $("feedback-input");
+      if (item && input && !input.value.trim()) {
+        input.value = "About this card: " + item + "\nWhat looks wrong: ";
+      }
+    }
   });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && overlay && !overlay.hidden) closeDrawer();

@@ -1698,6 +1698,7 @@
         <button type="button" class="act primary" data-openbuild="${esc(b.id)}">Open in Build Your Own</button>
         <button type="button" class="act" data-guide-build="${esc(b.id)}">How to use this build</button>
       </div>
+      <p class="card-err"><button type="button" class="err-link" data-open-feedback data-feedback-item="${esc(b.title)}">Found an error?</button></p>
     </article>`;
   }
   function uniqueSorted(arr) { return [...new Set(arr.filter(Boolean))].sort((a, b) => a.localeCompare(b)); }
