@@ -478,23 +478,3 @@
   const api = { POL, FORMA_POLS, relation, slotCost, bonusValue, drainAt, evaluate, formaUsed, optimize, validate, modPool, baseCapacity, isOverlevel, overlevelMaxRank, rankForForma, hasExilusSlot, hasStanceTop, innateOf, recordConfig, recordCapacity };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.WFEngine = api;
 })(typeof window !== "undefined" ? window : globalThis);
-
-/* Shared JSON loader: one fetch per URL per visit, whoever asks first.
-   The codex data files are large; two modules asking for the same file
-   in the same visit used to download it twice. Every data fetch that
-   more than one module can trigger goes through here. */
-(function (root) {
-  "use strict";
-  const cache = new Map();
-  function load(url) {
-    if (!cache.has(url)) {
-      const full = root.__dataUrl ? root.__dataUrl(url) : url;
-      cache.set(url, fetch(full, { cache: "force-cache" }).then((r) => {
-        if (!r.ok) throw new Error("Could not load " + url + " (" + r.status + ")");
-        return r.json();
-      }));
-    }
-    return cache.get(url);
-  }
-  root.WFJson = { load };
-})(typeof window !== "undefined" ? window : globalThis);

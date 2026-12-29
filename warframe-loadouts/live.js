@@ -301,9 +301,7 @@
 
   function localStamp(ms) {
     try {
-      /* Name the reader's timezone: a bare local time reads as if it
-         were the game's or the site's, and reset times get misread. */
-      return new Date(ms).toLocaleString(undefined, { timeZoneName: "short" });
+      return new Date(ms).toLocaleString();
     } catch (e) {
       return new Date(ms).toISOString();
     }

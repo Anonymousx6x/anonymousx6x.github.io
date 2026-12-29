@@ -37,25 +37,10 @@
     S.game = await res.json();
     S.game.mods.forEach((m) => (S.mods[m.n] = m));
     S.game.items.forEach((i) => (S.items[i.k + ":" + i.n] = i));
-  }
-
-  /* The stats file feeds only this screen's item-substitution ranking.
-     It used to be fetched twice per visit (here and in the codex
-     loader) and at boot, before anyone opened the editor. Now it is
-     fetched once per visit through the shared loader, the first time
-     this screen renders, and shared with the codex loader. */
-  let statsPromise = null;
-  function ensureStats() {
-    if (!statsPromise) {
-      const via = window.WFJson && window.WFJson.load
-        ? window.WFJson.load("data/stats.json")
-        : fetch(window.__dataUrl ? window.__dataUrl("data/stats.json") : "data/stats.json", { cache: "force-cache" }).then((r) => (r.ok ? r.json() : null));
-      statsPromise = Promise.resolve(via).then((st) => {
-        if (st) { S.wstats = st.weapons || {}; S.wabilities = st.abilities || []; S.arcaneStats = st.arcanes || {}; }
-        if (S.ready) renderModScreen();
-      }).catch(() => { /* item substitution falls back to category ranking without stats */ });
-    }
-    return statsPromise;
+    try {
+      const sr = await fetch(window.__dataUrl ? window.__dataUrl("data/stats.json") : "data/stats.json", { cache: "force-cache" });
+      if (sr.ok) { const st = await sr.json(); S.wstats = st.weapons || {}; S.wabilities = st.abilities || []; S.arcaneStats = st.arcanes || {}; }
+    } catch (e) { /* item substitution falls back to category ranking without stats */ }
   }
 
   function innateOf(item) {
@@ -1653,9 +1638,6 @@
     const capEv = capItem && E.recordCapacity ? E.recordCapacity(b, capItem, S.mods) : null;
     const topLabel = b.kind === "warframe" || b.kind === "frame" ? "the aura" : b.kind === "companionWeapon" ? "the posture" : "the stance";
     const capText = capEv ? ` (${capEv.capacity} capacity${capEv.bonus ? `: ${capEv.base} plus ${capEv.bonus} from ${topLabel}` : ""} at rank ${capEv.rank})` : "";
-    /* Overlevel weapons (Kuva, Tenet, Coda, Paracesis) print a rank
-       above 30 on the card; link the explanation of why. */
-    const overHelp = capItem && E.isOverlevel && E.isOverlevel(capItem) ? ` <a href="#learn/modding">How overleveling works</a>` : "";
     return `<article class="bcard">
       <div class="bc-head">
         <div><span class="group-tag">${esc(kindLabel)} \u00B7 ${esc(b.date)}</span><h3>${esc(b.title)}</h3><p class="muted">${esc(b.activity)}</p></div>
@@ -1668,7 +1650,7 @@
         ${b.exilus ? `<dt>Exilus</dt><dd><button type="button" class="mod-chip" data-mod-detail="${esc(b.exilus)}" data-mod-kind="mod">${esc(b.exilus)}</button>${rankSuffix(planByKey.exilus)}</dd>` : ""}
         <dt>Arcane${b.arcanes.length > 1 ? "s" : ""}</dt><dd class="arcane-line">${(b.arcanes || []).filter(Boolean).map((a) => `<button type="button" class="mod-chip" data-mod-detail="${esc(a)}" data-mod-kind="arcane">${esc(a)}</button>`).join(" ") || "none listed"}</dd>
         ${b.helminth ? `<dt>Helminth</dt><dd>${esc(b.helminth)} <button type="button" class="farm-pill" data-farm-item="${esc(String(b.helminth).split(/\s+(?:over|in place of)\s+/i)[0].replace(/\.$/, "").trim())}" data-farm-kind="helminth">Where to Farm</button></dd>` : ""}
-        <dt>Capacity</dt><dd>${capEv ? capEv.remaining : f.remaining} spare after Forma${capText}${overHelp}</dd>
+        <dt>Capacity</dt><dd>${capEv ? capEv.remaining : f.remaining} spare after Forma${capText}</dd>
         ${needs.length ? `<dt>Needs</dt><dd>${needs.map((n) => `<button type="button" class="item-chip" data-farm-item="${esc(n)}" data-farm-kind="item">${esc(n)}</button> <button type="button" class="farm-pill" data-farm-item="${esc(n)}" data-farm-kind="item">Where to Farm</button>`).join(" ")}</dd>` : ""}
       </dl>
       <div class="shard-block">${shardRowForBuild(b)}</div>
@@ -1963,9 +1945,6 @@
     render();
   }
   function render(opts) {
-    /* Stats load when this screen is actually on show (the editor or
-       Find by Mod routes), not from init's boot-time render. */
-    if (/^#(editor|find-by-mod)/.test(window.location.hash || "")) ensureStats();
     maybeDeepLinkBoot();
     renderModScreen();
     if (opts && opts.rebuild) {

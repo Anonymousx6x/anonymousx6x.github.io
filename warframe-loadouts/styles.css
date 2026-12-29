@@ -131,9 +131,6 @@ img { max-width: 100%; }
 }
 .slim-act { min-height: 42px; padding: 0 10px; }
 .bottom-nav { display: none; }
-/* The Sections toggle only exists in the narrow layout, where the
-   section nav collapses behind it (see the max-width: 760px block). */
-.nav-toggle { display: none; }
 
 .brand {
   display: flex;
@@ -1482,45 +1479,15 @@ body.sheet-open { overflow: hidden; }
   .meta-row { order: 2; margin-left: auto; flex-wrap: nowrap; }
   .global-search { order: 3; flex: 1 1 100%; }
   .global-search-input { min-height: 48px; font-size: 1rem; }
-  /* The 15-link section strip collapses behind the Sections toggle, so
-     the sticky phone header is just the brand row and the search row
-     (about 108px instead of about 168px). The nav opens as a dropdown
-     panel under the header; it never takes flow space. */
-  .nav-toggle {
-    display: inline-flex;
-    align-items: center;
-    order: 2;
-    min-height: 44px;
-    padding: 0 12px;
-    border-radius: 10px;
-    border: 1px solid var(--line-strong);
-    background: var(--bg-elev);
-    color: var(--text);
-    font-weight: 650;
-    letter-spacing: 0.03em;
-    cursor: pointer;
+  .topnav {
+    gap: 4px 16px;
+    padding: 6px 2px 2px;
+    -webkit-mask-image: linear-gradient(90deg, #000 93%, transparent);
+    mask-image: linear-gradient(90deg, #000 93%, transparent);
   }
-  .topnav { display: none; }
-  .masthead.nav-open .topnav {
-    display: flex;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    flex-wrap: wrap;
-    gap: 2px 18px;
-    padding: 10px 6px;
-    background: var(--bg-elev);
-    border-bottom: 1px solid var(--line-strong);
-    box-shadow: var(--shadow);
-    max-height: 62vh;
-    overflow-x: hidden;
-    overflow-y: auto;
-    z-index: 32;
-  }
-  .topnav a { min-height: 44px; padding: 6px 2px; }
-  html { scroll-padding-top: 118px; }
-  .farm-card { scroll-margin-top: 122px; }
+  .topnav a { min-height: 40px; padding: 6px 2px; }
+  html { scroll-padding-top: 168px; }
+  .farm-card { scroll-margin-top: 172px; }
 
   /* Search results drop: let the subtitle wrap under the title instead of
      squeezing or overflowing the row on a narrow screen. */
@@ -1620,15 +1587,6 @@ body.sheet-open { overflow: hidden; }
 }
 @media (min-width: 981px) {
   .ars-side { top: 184px; max-height: calc(100vh - 194px); }
-}
-/* Tablet band (761-980px): the sticky masthead is the topbar plus a
-   two-row wrapped section nav, about 160px; give scrolls the same
-   clearance the desktop rule gives its taller header. The phone band
-   below 761px now collapses the nav behind the Sections toggle, so
-   its own rule uses the smaller 118px figure. */
-@media (min-width: 761px) and (max-width: 980px) {
-  html { scroll-padding-top: 164px; }
-  .farm-card { scroll-margin-top: 168px; }
 }
 
 /* ---------- Bottom-bar clearance from the bar itself 2026-12-27 ----------
@@ -1800,25 +1758,3 @@ body.sheet-open { overflow: hidden; }
   .nextprev { flex-direction: column; }
   .learn-formula { white-space: normal; }
 }
-
-/* ---------- Touch targets on the small controls (coarse pointers) ----------
-   The remaining sub-32px controls were the in-table name buttons on
-   Relics and Codex rows and the section toggle bars: give them real
-   height on touch devices without touching desktop density or prose
-   line height (table cells and full-width toggle bars only). */
-@media (pointer: coarse) {
-  .relic-table .name-link, .wf-table .name-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 34px;
-    padding: 3px 6px;
-  }
-  [data-section-toggle], [data-loadout-toggle] { min-height: 40px; }
-}
-
-/* Loadout card heads: a long title (a summoned Shadow's name runs
-   long) plus the review pill must wrap inside the card, never push
-   past its edge. The pill may wrap its own text on narrow cards. */
-.loadout-card-head .pill { white-space: normal; }
-.loadout-card-head .loadout-toggle { flex: 1 1 220px; min-width: 0; }
-.loadout-card-head .loadout-title { overflow-wrap: anywhere; }

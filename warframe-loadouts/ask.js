@@ -451,13 +451,7 @@
 
   document.addEventListener("click", (event) => {
     const askOpener = event.target.closest("[data-open-ask]");
-    if (askOpener) {
-      /* The Ask helper reads the same codex data the drawers use;
-         make sure the heavy datasets are on their way so its local
-         context is complete by the time a question is sent. */
-      if (window.WFWave2 && window.WFWave2.ensureHeavy) window.WFWave2.ensureHeavy();
-      openDrawer("ask", askOpener);
-    }
+    if (askOpener) openDrawer("ask", askOpener);
     const feedbackOpener = event.target.closest("[data-open-feedback]");
     if (feedbackOpener) openDrawer("feedback", feedbackOpener);
   });
