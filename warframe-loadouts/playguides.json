@@ -372,6 +372,26 @@
    ]
   }
  },
+ "brysko": {
+  "build": {
+   "play": [
+    "Open with Blood Gambit and keep it up: it is the engine (Life Steal and the capped Multishot bonus) and its self Slash is what Equilibrium's orb traffic keeps paying off. Throw Deadman's Hand into every pack; the volley is the kill line, and Takedown first makes every hit inside the field land on the whole gathered pack at the 100% share cap.",
+    "Swap to a weapon and back right before a volley once Vigorous Swap is seated (step 4 up): its on-equip window lands on the weapon-coded cards.",
+    "Use Corecracker as the second engine, not the first: its kill shots spawn overspheres that double the cards' Status Chance, and Fan the Hammer empties into Takedown-gathered packs at point blank, where Primed Sure Footed (step 3 up) covers the self-stagger.",
+    "If Brysko goes down, you are Laika: collect Sentient cores to bring him back instead of burning a revive."
+   ],
+   "pros": [
+    "The card volley is a room-scale nuke whose tick engine scales with Strength twice; 298% mod Strength is online from the 0 Forma step.",
+    "Takedown turns single-target volleys into pack clears at the 100% sharing cap, and Laika revives Brysko through his passive.",
+    "Equilibrium funds the whole rotation off orb traffic the build itself generates, so no Flow mod is needed."
+   ],
+   "cons": [
+    "Blood Gambit is a self-harm engine: in the seam before a recast (or after a nullifier or a fall) the frame is a flat 1,550 Health pool behind 300 Shields until the rotation restarts; Rolling Guard only arrives at the God step.",
+    "The Energy pool is the base 225 with a 105 spawn, so the first rotation on a fresh spawn is Blood Gambit and one volley before the first orb lands.",
+    "Corecracker's per-shot Energy costs are contested in the records (personal flag B4/B9); the frame map spends nothing on that dispute, but heavy revolver play between volleys can starve the next cast if the disputed higher reading is the live one."
+   ]
+  }
+ },
  "caliban": {
   "build": {
    "play": [
@@ -1105,6 +1125,50 @@
     "The blade primes itself through Chromatic Blade, so the kit's main weapon does not wait on the Laetum to paint before it kills.",
     "Radial Howl gives the loadout a specific answer to Sentients that most kits simply do not carry.",
     "The Panzer primes Viral in blade range and revives itself, so the second primer survives the close fight the blade chooses."
+   ]
+  }
+ },
+ "follie": {
+  "build": {
+   "play": [
+    "Keep Roar active at all times. It replaced Shadowgraph, so Roar is the build's damage buff and there is no second one behind it.",
+    "Open fights with Self Portrait. The ink effigy takes the damage aimed at you and your squad, and the pool under it is where this build wants to fight.",
+    "Kill inside the ink pool. Kills there grow the effigy and the puddle, and Inkblot on the bodies slows the next pack walking in.",
+    "Use Plein Air on packs that bunch up: balloon them, let the ink douse land, then pop the balloons to crash them down together.",
+    "Forced Perspective is your escape and your reposition: drop through the frame and come out invulnerable where you aim it, instead of standing in the open."
+   ],
+   "pros": [
+    "Self Portrait is a real defense: the effigy absorbs damage dealt to Follie and allies while the pool spreads Inkblot under the fight.",
+    "Inkblot slows everything her abilities touch, and inked enemies have a chance to drop Health and Energy Orbs, which feeds a build with no efficiency mod.",
+    "Strength is stacked four deep: Blind Rage, Transient Fortitude, Umbral Intensify and Molt Augmented, with Corrosive Projection chipping armor off every enemy on the map.",
+    "Two survival layers behind the effigy: Adaptation and Rolling Guard, plus an invulnerable reposition on Forced Perspective."
+   ],
+   "cons": [
+    "Shadowgraph is gone, replaced by Roar. None of her sketchbook items exist in this build, so the kit is effigy, balloons and ink, nothing else.",
+    "The build is anchored to the pool. Self Portrait only pays where it is drawn, so fast objectives and moving fights leave your defense and your Inkblot behind.",
+    "Blind Rage and Transient Fortitude with no efficiency mod make every cast expensive, and Transient Fortitude shortens Roar and the effigy, so the upkeep casts come often. A dry bar with Arcane Energize not proccing stops the whole loop.",
+    "Caught outside the pool with the effigy down, she is a caster with Adaptation and a dodge: no shield layer and no armor stack behind them."
+   ]
+  },
+  "loadout": {
+   "play": [
+    "Prime with the Laetum first: Galvanized Shot cashes the statuses it lays, and Frostbite and Pistol Pestilence keep Cold and Toxin standing on the pack.",
+    "Work the Enkaus as the aimed gun: Critical Delay and Vital Sense make it a crit rifle, and Hunter Munitions turns those crits into bleeds.",
+    "Throw the Xoris into the middle of a primed pack and detonate it there: Condition Overload turns the standing statuses into the hit, and Volatile Rebound keeps it bouncing.",
+    "Keep the fight in the ink pool while the weapons work: the Xoris throw and the effigy want the same ground.",
+    "Let the Panzer Vulpaphyla work on its own: its spores spread Viral and it revives itself when it drops."
+   ],
+   "pros": [
+    "Three status layers feed the Xoris: the Laetum's Cold and Toxin, the Panzer's Viral spores and the Enkaus's Heat from Thermite Rounds.",
+    "The Xoris is a room answer the frame kit lacks: a heavy detonation in a pack, with Melee Influence spreading its statuses on electric procs.",
+    "Secondary Fortifier makes the Laetum the kit's Overguard tool.",
+    "The Panzer cannot stay dead and vacuums the drops to you with Fetch while it primes."
+   ],
+   "cons": [
+    "The Xoris throw needs a pack worth detonating in: single targets and spread spawns waste its whole design, and the combo has to be built before the heavy throw pays.",
+    "The Enkaus is a precision rifle in a kit that wants crowds: it is the flyer and distant-target tool, packs are not its job.",
+    "Everything here wants mid range and grouped enemies: the pool, the throw and the priming all switch off when the fight spreads out or moves on.",
+    "The Laetum is only at full strength in its Incarnon form, and the charge is earned per mission: a fresh pack with an empty gauge is fought at half power first."
    ]
   }
  },
@@ -2937,6 +3001,49 @@
    ]
   }
  },
+ "narin": {
+  "build": {
+   "play": [
+    "Keep Roar up. It replaced Neote, so the rapier lunge is gone and Roar is the damage buff everything else rides on.",
+    "Open with Hakchum into the pack: the landing stamps Cold vulnerability and Cold status in a large radius, and every enemy hit pays Ice.",
+    "Drain the Cold back with Naraemagi. It turns the statuses standing on nearby enemies into shields, Overguard when shields are full, and more Ice per enemy.",
+    "Spend a full Ice bar on Nurinarim and nothing else: the sword dance is the build's big mode, its slashes deplete Armor and Shields, and Frozen enemies explode inside it.",
+    "Melee between casts. Arcane Strike is on the build for the Nikana, and Marked Targets in the dance take more damage for no Ice."
+   ],
+   "pros": [
+    "The Ice loop feeds itself: Hakchum and Naraemagi both pay Ice per enemy hit, and the dance spends it on the build's heaviest damage.",
+    "Naraemagi is defense and resource in one cast: shields back, Overguard on top, Ice toward the dance.",
+    "Frozen enemies explode inside Nurinarim, so the Cold the kit lays down first comes back as radial damage.",
+    "Strength is stacked: Blind Rage, Umbral Intensify, Augur Secrets and Molt Augmented, with Stretch giving Hakchum and the dance their reach."
+   ],
+   "cons": [
+    "Neote is gone. The build has no lunge and no gap closer from the frame: getting to the next pack is Hakchum's leap and parkour only.",
+    "Nurinarim needs a full Ice bar, so every mission starts at half power while the bar fills, and a wasted dance is a long rebuild.",
+    "Naraemagi only pays when enemies near you are carrying Cold status. Nothing to absorb means no shields, no Overguard and no Ice from the cast.",
+    "Blind Rage with no efficiency mod makes Hakchum and Naraemagi expensive, and the loop casts both constantly: a dry bar stalls the shields and the Ice at the same time."
+   ]
+  },
+  "loadout": {
+   "play": [
+    "Charge the Torid's Incarnon form first, then hold the beam down lanes: it chains through packs and lays the Cold from Primed Cryo Rounds that the frame kit cashes.",
+    "Sweep the Kuva Nukor across anything the beam missed: the statuses it stands on a target are what Galvanized Shot and the Nikana Prime cash in.",
+    "Hakchum onto the primed pack, drain with Naraemagi, and let the Nikana Prime work while Ice builds: Blood Rush and Weeping Wounds ride on its combo counter.",
+    "Protect the Nikana's combo. A dropped counter is a full rebuild of its crit and status chance.",
+    "Save Nurinarim for the pack that is already primed and frozen: that is where the explosions chain."
+   ],
+   "pros": [
+    "Cold comes from three places at once, the Torid's Cryo Rounds, the Nukor's Deep Freeze and the frame kit, so Naraemagi almost always has something to absorb.",
+    "The Nikana Prime is a second full build, not a backup: Sacrificial Steel, Blood Rush and Melee Crescendo behind Arcane Strike's attack speed on the frame.",
+    "The Torid clears directionally with no aim demand, which suits a kit that wants to leap into the middle of packs.",
+    "The Panzer primes Viral on its own and revives itself, so the priming layer never stays down."
+   ],
+   "cons": [
+    "The kit is melee and beam range only. Flyers, distant targets and anything behind a Nullifier bubble are slow work for everything here.",
+    "Two charge bars gate the power: the Torid's Incarnon gauge and Narin's Ice both start empty every mission.",
+    "The Nikana's combo, the Ice bar and Roar all decay on their own clocks: stop fighting and the whole kit deflates at once."
+   ]
+  }
+ },
  "nekros": {
   "build": {
    "cons": [
@@ -3208,6 +3315,50 @@
     "Two ramps stack: while Mutation climbs, the Incarnon gauges fill, so the loadout's power curve rises on both axes at once.",
     "Status support is layered: Laetum and Panzer prime for the Xoris, and the maggots keep targets in place to receive it.",
     "The Panzer primes Viral at the held position and cannot stay dead, matching a kit that defends one piece of ground."
+   ]
+  }
+ },
+ "nokko": {
+  "build": {
+   "play": [
+    "Keep Roar up. It replaced Brightbonnet, so this build has no energy mushroom and no strength buff from the kit: Roar is both.",
+    "Put Stinkbrain down where the fight will be, not where it is: the mushroom sheds Viral spores over time and lulls enemies to sleep inside its zone.",
+    "Throw Sporespring into the pack and let it bounce: every mushroom it touches pulses twice as fast, so it is worth throwing into your own Stinkbrain.",
+    "Reroot is the panic button, not a travel tool: Sprodling form is untargetable and heals gradually, and its orbs summon extra Sprodlings through Reroot Rampage.",
+    "Five Tauforged Crimson strength shards sit behind everything: play like the strength is always on, because it is."
+   ],
+   "pros": [
+    "The passive is a second life: fatal damage drops him into Sprodling form, a glowing mushroom revives him, and a self-revive fires if he cannot reach one in time.",
+    "Stinkbrain is a standing Viral zone that also sleeps enemies: priming and crowd control from one placed mushroom.",
+    "Sporespring doubles the pulse rate of every mushroom it touches, so one cast speeds up the whole garden.",
+    "Strength is stacked to the ceiling: Blind Rage, Umbral Intensify, Augur Secrets, Molt Augmented and five Tauforged Crimson shards."
+   ],
+   "cons": [
+    "Brightbonnet is gone. Nothing in this build gives energy or a strength buff from the kit, so energy rides on Arcane Energize procs and orb drops alone.",
+    "He has 150 health: Umbral Vitality, Rolling Guard and the Reroot escape are the whole survival plan, and Toxin ignores the shields standing in front of that health.",
+    "Mushrooms do not move. Fast objectives and roaming fights leave Stinkbrain's zone behind, and the kit's control and priming stay with it.",
+    "The passive revive has a clock and a place: the glowing mushroom has to be reached in Sprodling form, in whatever is still shooting at you."
+   ]
+  },
+  "loadout": {
+   "play": [
+    "Charge the Torid first and sweep the beam across the pack: it lays Cold and Heat statuses while Stinkbrain's Viral stands underneath them.",
+    "Prime what the beam missed with the Kuva Nukor, then throw the Xoris into the middle and detonate: Condition Overload cashes every standing status at once.",
+    "Build the Xoris combo on light throws before the heavy one: Blood Rush and Weeping Wounds are its damage.",
+    "Keep Sporespring bouncing through your own mushrooms while the weapons work: the doubled pulses keep the Viral zone ahead of the fight.",
+    "Let the Panzer run free: its spores add a second Viral layer and it revives itself when it drops."
+   ],
+   "pros": [
+    "Viral is doubled up: Stinkbrain's spores and the Panzer's spores prime the same packs the Xoris detonates in.",
+    "The Xoris throw is a pack delete the frame kit does not have: one detonation, every status cashed.",
+    "The Torid covers range the mushrooms cannot: point it down a lane and the chain does the aiming.",
+    "Two self-reviving layers, the Panzer and Nokko's own passive, mean the kit rarely stays down."
+   ],
+   "cons": [
+    "The whole kit is placed or thrown: mushrooms, a glaive throw and a beam. Flyers and far-off targets are nobody's job here.",
+    "The Torid starts every mission uncharged, and the Xoris starts at zero combo: the first pack of every mission is fought at half power.",
+    "The throw needs room and line of sight: cramped tiles bounce it off walls, and the detonation is hard to place in a corridor fight.",
+    "Everything wants the fight to stay in one place: the mushroom zone and the detonation point both stop paying when the objective moves."
    ]
   }
  },
@@ -3614,6 +3765,49 @@
     "No hitscan anywhere: flyers and distant targets are beam and projectile work only.",
     "The kit wants grouped enemies at mid-to-close range. Spread spawns switch off the chaining, the combo melee and the Scuttler swarm's focus all at once.",
     "Frame and kit share one energy bar: the swarm, Adaptation's uptime and your casts all stall together when it runs dry."
+   ]
+  }
+ },
+ "orion": {
+  "build": {
+   "play": [
+    "Put Event Horizon where the pack is going: the black hole drifts and traps enemies, and every Gravitic Slash or Coronal Ejection that hits it extends its duration.",
+    "Gravitic Slash into the trapped pack: it repels, deals Slash damage and reduces shields and armor, so it is both the strip and the hole extender.",
+    "Cast Astral Shell before you dive: the first damage you take turns the shell into a decoy that draws fire in your place.",
+    "Swap forms on purpose, not by accident: swapping pays Ability Efficiency on the next casts, and the hold on his first two abilities is the swap.",
+    "Spend Constellation Stars on Celestial Clash when they are stocked: every attack in the duel eats one, so an empty stock is a weak ult."
+   ],
+   "pros": [
+    "Event Horizon is a gathering trap with a self-extending clock: his own first ability and Sirius's first ability both feed it.",
+    "Gravitic Slash strips shields and armor while it damages, pointed at exactly the pack the hole is holding.",
+    "Range is built deep, Overextended and Archon Stretch, so the hole, the slash and the shell all reach further than stock.",
+    "The swap passive pays efficiency back, and below 50 energy the two brothers steal energy from each other, so the pair rarely runs fully dry."
+   ],
+   "cons": [
+    "Half his kit is always on the other brother. Orion has no heal and no well: when the fight needs Sirius's side you swap and lose Orion's, and the swap is a hold cast in the middle of the fight.",
+    "The black hole drifts. Fights that move, and objectives that relocate, walk out of the trap and leave its extensions wasted.",
+    "Overextended taxes the strength the rest of the build buys back: Blind Rage, Umbral Intensify, Umbral Vitality and Molt Augmented are spent climbing back to where the slash and the ult hit hard.",
+    "Celestial Clash eats a star per attack: fire it with a thin stock and the duel ends before it pays."
+   ]
+  },
+  "loadout": {
+   "play": [
+    "Charge the Torid and hold its beam across the Event Horizon: the hole holds the pack in a ball and the beam chains through all of it.",
+    "Prime with the Kuva Nukor before you slash: the statuses it stands are what the Nikana Prime and Galvanized Shot cash in.",
+    "Keep the Nikana Prime's combo alive between packs: Blood Rush and Weeping Wounds are its damage, and a dropped counter is a full rebuild.",
+    "Swap to Sirius when the drops pile up: Coronal Ejection collects pickups along its path, and the swap itself pays efficiency on the next casts.",
+    "Let the Panzer prime on its own: Viral spores, Fetch to pull the drops in, and it revives itself when it falls."
+   ],
+   "pros": [
+    "The black hole and the Torid beam are made for each other: one holds the pack in a ball, the other chains through balls.",
+    "The Nikana Prime is a full second build: Sacrificial Steel, Blood Rush and Melee Crescendo.",
+    "Pickup economy is built in twice: the scythe throw vacuums its path and the Panzer runs Fetch.",
+    "The Nukor primes for everything: the beam, the blade and both brothers' abilities all hit primed targets harder."
+   ],
+   "cons": [
+    "Two charge systems gate the kit: the Torid's Incarnon gauge and the Constellation Stars both start empty every mission.",
+    "No hitscan anywhere: flyers and distant targets are beam, blade and scythe work only.",
+    "The kit wants a held position around the black hole: spread maps and moving objectives starve the hole, the beam's chains and the combo melee together."
    ]
   }
  },
@@ -4114,6 +4308,26 @@
    ]
   }
  },
+ "sevagoth-prime-s-shadow": {
+  "build": {
+   "play": [
+    "Enter on a full Death Well and work fast: the summon drains the Well at 1% per second, and Preparation means you start with a full 150 Energy, so the opening is Embrace to gather and lift the pack, Death's Harvest to mark it vulnerable, then Consume and the Claws through it.",
+    "Keep Death's Harvest up on anything tanky before you spend Claws time on it; the vulnerability is the multiplier the whole form is built around, and at 171.5% Duration it stays up.",
+    "Consume is your heal as well as your dash: it lifesteals on hit, so dash through enemies, not away from them, when the pool dips.",
+    "Reunite before the Well runs dry if Sevagoth's body is somewhere safe; if the Shadow dies, the summon ends on the spot, so do not spend its last seconds at the far end of the map from the body."
+   ],
+   "pros": [
+    "A 950-Armor, 740-Health body (floors, before the Umbral set bonus) with a 5 s invulnerable entry makes this the tankiest exalted form in the game, and it arrives with a full Energy pool.",
+    "Death's Harvest vulnerability at 223%+ Strength multiplies the Shadow Claws' damage against everything marked, and Embrace groups targets for both.",
+    "Steel Charge is matched on the innate aura from the 0 Forma step, so every step runs at the full 78 capacity."
+   ],
+   "cons": [
+    "The form lives on Sevagoth's Death Well (1% per second), not on this build: when the Well empties, the build leaves with it, and only Sevagoth's own play refills it.",
+    "Narrow Minded's Range tax is real even after Stretch (79%): Embrace gathers a smaller pack than Sevagoth's own kit does, so the form plays close and central.",
+    "The Shadow has no arcane slots of its own and no ranged option; nullifiers and distance are answered by leaving the form, not by anything in this build."
+   ]
+  }
+ },
  "sevagoth-s-shadow": {
   "build": {
    "play": [
@@ -4154,6 +4368,49 @@
     "The combo counter drains whenever the form is not swinging, and the form's appearances are interruptions by design.",
     "The Shadow cannot use the kit's guns while it is out: everything at range waits for Sevagoth, no matter how urgent it looks.",
     "Primed Reach or not, the Claws are short: spread enemies force constant repositioning while the form's clock runs."
+   ]
+  }
+ },
+ "sirius": {
+  "build": {
+   "play": [
+    "Put Light's Sanctuary down where the fight will stay: the well heals, revives allies and reduces incoming damage, and it grows in size and power the longer it stands.",
+    "Let Jade Stars regrow before you push: the motes regenerate slowly over time and attacking launches them, so an empty mote count is an empty damage layer.",
+    "Throw Coronal Ejection through packs, not at them: the scythe deals Heat and collects every pickup along its path.",
+    "Swap to Orion when the pack needs trapping or stripping: the swap pays efficiency, and Event Horizon and Gravitic Slash are his side of the kit.",
+    "Celestial Clash spends a Constellation Star on every attack: cast it stocked, or do not cast it."
+   ],
+   "pros": [
+    "Light's Sanctuary is the pair's only real sustain: healing, revives and damage reduction in one placed well that keeps growing.",
+    "Jade Stars are damage that fires itself: stocked motes launch on attack, adding Heat damage and status to whatever he is already doing.",
+    "Coronal Ejection pays for the kit's appetite: it vacuums pickups along its whole path.",
+    "Range is built deep, Overextended and Archon Stretch, so the well, the motes and the scythe all cover more ground."
+   ],
+   "cons": [
+    "The well does not move. Mobile missions walk out of the healing and the damage cut, and a fresh well starts small again.",
+    "Jade Stars regrow slowly: burst them on a weak pack and the next pack gets none.",
+    "Half his kit is always on Orion. Sirius has no trap and no strip of his own: armor work waits for a swap or a weapon.",
+    "Overextended taxes strength while Blind Rage taxes efficiency: the well and the motes are cast often, and a dry bar with Arcane Energize quiet stops both."
+   ]
+  },
+  "loadout": {
+   "play": [
+    "Charge the Torid and sweep its beam from inside the Sanctuary: the well keeps you standing while the beam chains through the pack.",
+    "Prime with the Kuva Nukor, then let Jade Stars and the Nikana Prime finish: the motes launch on attack, so every swing carries extra Heat with it.",
+    "Throw Coronal Ejection down the lane the fight leaves behind: it collects the pickups the pack dropped.",
+    "Protect the Nikana Prime's combo counter: Blood Rush and Weeping Wounds are its crit and status chance.",
+    "Let the Panzer prime and vacuum on its own: Viral spores, Fetch, and it revives itself when it falls."
+   ],
+   "pros": [
+    "The well plus the beam is a held-position engine: healing and damage reduction under a chaining room clearer.",
+    "Attacking is never just attacking: stocked Jade Stars ride every weapon swing and shot.",
+    "The Nikana Prime is a full second build: Sacrificial Steel, Blood Rush and Melee Crescendo.",
+    "Pickup income is doubled: the scythe's path collection and the Panzer's Fetch."
+   ],
+   "cons": [
+    "The kit's best ground is one well in one place: spread maps and moving objectives leave the Sanctuary behind and thin out the packs the beam wants.",
+    "Two charge systems gate the power: the Torid's Incarnon gauge and the Jade Stars both need time the first pack does not give.",
+    "No hitscan anywhere: flyers and distant targets are beam and scythe work only."
    ]
   }
  },
@@ -4474,6 +4731,49 @@
     "The kit's damage is two beams and a blade, and the frame adds none of her own. If the Torid is uncharged and the combo is down, the whole loadout is waiting on warm-ups while Trinity's timers run out.",
     "No hitscan anywhere in the kit. Flyers and distant targets are beam work at beam range, and the Nukor's reach is short.",
     "The support half and the damage half compete for the same seconds: every Blessing, Link and Energy Vampire cast is a moment the beam is not firing."
+   ]
+  }
+ },
+ "uriel": {
+  "build": {
+   "play": [
+    "Turn Infernalis on when you load in and keep it on: the flame aura is the engine, and the demons unlock one per ability, Catenach with Infernalis, Gulphagor with Remedium, Vythelas with Demonium, so the casts bring the army online.",
+    "Keep all three demons alive and casting. Brimstone charges on demon ability use, so an idle or dead demon is a slower ring.",
+    "Remedium before the demons die, not after: it heals them and Uriel, and it is also the resurrection when one does fall.",
+    "Demonium onto packed or armored targets: the souls drain the demons to fly out and explode, and what they touch is left vulnerable to damage from everything.",
+    "Cast Brimstone charged, not empty: its damage increases with each consecutive hit, so open it on a pack that will stay in the ring."
+   ],
+   "pros": [
+    "Three demons fight beside him, each with its own job: Catenach snares and chains enemies together, Gulphagor latches on for damage over time, and Vythelas leaves runes that pay Fire Rate and Heat Damage when collected.",
+    "Arcane Thermodynamic turns the kit's Health Orbs into weapon Heat Damage stacking to +240%, and Equilibrium turns those same orbs into energy.",
+    "Strength is stacked and fast: Blind Rage, Archon Intensify, Growing Power, Camisado raising the next cast after the demons attack, and two Tauforged Crimson strength shards, 259% before the aura and 284% while it is up.",
+    "Remedium is a full reset button for the army: heal or resurrect in one cast."
+   ],
+   "cons": [
+    "The kit runs on the demons. If they die together and Remedium cannot be cast, the aura engine, the Brimstone charge and the rune income all stop at once.",
+    "Demonium spends the demons' own health to attack: cast it carelessly and you are draining the army Remedium then has to heal.",
+    "Brimstone needs charging before it pays, and a pack that stays in the ring: mobile fights and spread spawns waste the charge.",
+    "Blind Rage with no efficiency mod makes the demon upkeep expensive, and Archon Vitality's health is the only defensive mod on the frame: no shield layer and no armor stack stand behind the demons' aggro."
+   ]
+  },
+  "loadout": {
+   "play": [
+    "Prime with the Kuva Nukor, then charge the Torid and sweep: the beam chains through packs the demons have chained and slowed.",
+    "Let Catenach hold targets in place for the beam: damage dealt to one snared enemy is inflicted on all of them, so the chain and the beam multiply each other.",
+    "Work the Nikana Prime while Brimstone charges: Blood Rush and Weeping Wounds ride its combo, and Vythelas runes pay Fire Rate and Heat Damage to whoever collects them.",
+    "Keep Demonium for the armored and the packed: the vulnerability it leaves is what the beam and the blade cash in.",
+    "Let the Panzer prime on its own: Viral spores under everything, and Fetch pulling in the orbs this kit runs on."
+   ],
+   "pros": [
+    "Damage sharing everywhere: Catenach's chains spread one hit to every snared enemy, and the Torid beam chains on its own.",
+    "The orb economy pays twice: health orbs feed Equilibrium's energy and Thermodynamic's Heat stacks at the same time.",
+    "The Nikana Prime is a full second build: Sacrificial Steel, Blood Rush and Melee Crescendo.",
+    "Vulnerability on demand from Demonium makes the whole kit hit harder, not just the frame."
+   ],
+   "cons": [
+    "The kit is a crowd engine: a single hard target gets no chain sharing, no beam chaining and a Brimstone ring built for packs.",
+    "Two ramp systems gate the power: the Torid's Incarnon gauge and Brimstone's charge both start empty every mission.",
+    "No hitscan anywhere: flyers and distant targets are beam and demon work only, and the demons fight what is near them."
    ]
   }
  },
@@ -5302,266 +5602,6 @@
     "The kit splits across two altitudes: the beam and Turbulence want the air, the Nukor, the Panzer and the Nikana prime and cut at ground level, and the two halves are regularly one floor apart.",
     "Everything wants grouped enemies. Sparse maps and spread-out spawns switch off the beam's chaining, the funnel bonus and the combo melee all at once.",
     "Everything stops when Turbulence does: a Nullifier pass or an empty bar leaves the kit at ground level with Umbral Vitality and nothing else between it and the pack."
-   ]
-  }
- },
- "follie": {
-  "build": {
-   "play": [
-    "Keep Roar active at all times. It replaced Shadowgraph, so Roar is the build's damage buff and there is no second one behind it.",
-    "Open fights with Self Portrait. The ink effigy takes the damage aimed at you and your squad, and the pool under it is where this build wants to fight.",
-    "Kill inside the ink pool. Kills there grow the effigy and the puddle, and Inkblot on the bodies slows the next pack walking in.",
-    "Use Plein Air on packs that bunch up: balloon them, let the ink douse land, then pop the balloons to crash them down together.",
-    "Forced Perspective is your escape and your reposition: drop through the frame and come out invulnerable where you aim it, instead of standing in the open."
-   ],
-   "pros": [
-    "Self Portrait is a real defense: the effigy absorbs damage dealt to Follie and allies while the pool spreads Inkblot under the fight.",
-    "Inkblot slows everything her abilities touch, and inked enemies have a chance to drop Health and Energy Orbs, which feeds a build with no efficiency mod.",
-    "Strength is stacked four deep: Blind Rage, Transient Fortitude, Umbral Intensify and Molt Augmented, with Corrosive Projection chipping armor off every enemy on the map.",
-    "Two survival layers behind the effigy: Adaptation and Rolling Guard, plus an invulnerable reposition on Forced Perspective."
-   ],
-   "cons": [
-    "Shadowgraph is gone, replaced by Roar. None of her sketchbook items exist in this build, so the kit is effigy, balloons and ink, nothing else.",
-    "The build is anchored to the pool. Self Portrait only pays where it is drawn, so fast objectives and moving fights leave your defense and your Inkblot behind.",
-    "Blind Rage and Transient Fortitude with no efficiency mod make every cast expensive, and Transient Fortitude shortens Roar and the effigy, so the upkeep casts come often. A dry bar with Arcane Energize not proccing stops the whole loop.",
-    "Caught outside the pool with the effigy down, she is a caster with Adaptation and a dodge: no shield layer and no armor stack behind them."
-   ]
-  },
-  "loadout": {
-   "play": [
-    "Prime with the Laetum first: Galvanized Shot cashes the statuses it lays, and Frostbite and Pistol Pestilence keep Cold and Toxin standing on the pack.",
-    "Work the Enkaus as the aimed gun: Critical Delay and Vital Sense make it a crit rifle, and Hunter Munitions turns those crits into bleeds.",
-    "Throw the Xoris into the middle of a primed pack and detonate it there: Condition Overload turns the standing statuses into the hit, and Volatile Rebound keeps it bouncing.",
-    "Keep the fight in the ink pool while the weapons work: the Xoris throw and the effigy want the same ground.",
-    "Let the Panzer Vulpaphyla work on its own: its spores spread Viral and it revives itself when it drops."
-   ],
-   "pros": [
-    "Three status layers feed the Xoris: the Laetum's Cold and Toxin, the Panzer's Viral spores and the Enkaus's Heat from Thermite Rounds.",
-    "The Xoris is a room answer the frame kit lacks: a heavy detonation in a pack, with Melee Influence spreading its statuses on electric procs.",
-    "Secondary Fortifier makes the Laetum the kit's Overguard tool.",
-    "The Panzer cannot stay dead and vacuums the drops to you with Fetch while it primes."
-   ],
-   "cons": [
-    "The Xoris throw needs a pack worth detonating in: single targets and spread spawns waste its whole design, and the combo has to be built before the heavy throw pays.",
-    "The Enkaus is a precision rifle in a kit that wants crowds: it is the flyer and distant-target tool, packs are not its job.",
-    "Everything here wants mid range and grouped enemies: the pool, the throw and the priming all switch off when the fight spreads out or moves on.",
-    "The Laetum is only at full strength in its Incarnon form, and the charge is earned per mission: a fresh pack with an empty gauge is fought at half power first."
-   ]
-  }
- },
- "narin": {
-  "build": {
-   "play": [
-    "Keep Roar up. It replaced Neote, so the rapier lunge is gone and Roar is the damage buff everything else rides on.",
-    "Open with Hakchum into the pack: the landing stamps Cold vulnerability and Cold status in a large radius, and every enemy hit pays Ice.",
-    "Drain the Cold back with Naraemagi. It turns the statuses standing on nearby enemies into shields, Overguard when shields are full, and more Ice per enemy.",
-    "Spend a full Ice bar on Nurinarim and nothing else: the sword dance is the build's big mode, its slashes deplete Armor and Shields, and Frozen enemies explode inside it.",
-    "Melee between casts. Arcane Strike is on the build for the Nikana, and Marked Targets in the dance take more damage for no Ice."
-   ],
-   "pros": [
-    "The Ice loop feeds itself: Hakchum and Naraemagi both pay Ice per enemy hit, and the dance spends it on the build's heaviest damage.",
-    "Naraemagi is defense and resource in one cast: shields back, Overguard on top, Ice toward the dance.",
-    "Frozen enemies explode inside Nurinarim, so the Cold the kit lays down first comes back as radial damage.",
-    "Strength is stacked: Blind Rage, Umbral Intensify, Augur Secrets and Molt Augmented, with Stretch giving Hakchum and the dance their reach."
-   ],
-   "cons": [
-    "Neote is gone. The build has no lunge and no gap closer from the frame: getting to the next pack is Hakchum's leap and parkour only.",
-    "Nurinarim needs a full Ice bar, so every mission starts at half power while the bar fills, and a wasted dance is a long rebuild.",
-    "Naraemagi only pays when enemies near you are carrying Cold status. Nothing to absorb means no shields, no Overguard and no Ice from the cast.",
-    "Blind Rage with no efficiency mod makes Hakchum and Naraemagi expensive, and the loop casts both constantly: a dry bar stalls the shields and the Ice at the same time."
-   ]
-  },
-  "loadout": {
-   "play": [
-    "Charge the Torid's Incarnon form first, then hold the beam down lanes: it chains through packs and lays the Cold from Primed Cryo Rounds that the frame kit cashes.",
-    "Sweep the Kuva Nukor across anything the beam missed: the statuses it stands on a target are what Galvanized Shot and the Nikana Prime cash in.",
-    "Hakchum onto the primed pack, drain with Naraemagi, and let the Nikana Prime work while Ice builds: Blood Rush and Weeping Wounds ride on its combo counter.",
-    "Protect the Nikana's combo. A dropped counter is a full rebuild of its crit and status chance.",
-    "Save Nurinarim for the pack that is already primed and frozen: that is where the explosions chain."
-   ],
-   "pros": [
-    "Cold comes from three places at once, the Torid's Cryo Rounds, the Nukor's Deep Freeze and the frame kit, so Naraemagi almost always has something to absorb.",
-    "The Nikana Prime is a second full build, not a backup: Sacrificial Steel, Blood Rush and Melee Crescendo behind Arcane Strike's attack speed on the frame.",
-    "The Torid clears directionally with no aim demand, which suits a kit that wants to leap into the middle of packs.",
-    "The Panzer primes Viral on its own and revives itself, so the priming layer never stays down."
-   ],
-   "cons": [
-    "The kit is melee and beam range only. Flyers, distant targets and anything behind a Nullifier bubble are slow work for everything here.",
-    "Two charge bars gate the power: the Torid's Incarnon gauge and Narin's Ice both start empty every mission.",
-    "The Nikana's combo, the Ice bar and Roar all decay on their own clocks: stop fighting and the whole kit deflates at once."
-   ]
-  }
- },
- "nokko": {
-  "build": {
-   "play": [
-    "Keep Roar up. It replaced Brightbonnet, so this build has no energy mushroom and no strength buff from the kit: Roar is both.",
-    "Put Stinkbrain down where the fight will be, not where it is: the mushroom sheds Viral spores over time and lulls enemies to sleep inside its zone.",
-    "Throw Sporespring into the pack and let it bounce: every mushroom it touches pulses twice as fast, so it is worth throwing into your own Stinkbrain.",
-    "Reroot is the panic button, not a travel tool: Sprodling form is untargetable and heals gradually, and its orbs summon extra Sprodlings through Reroot Rampage.",
-    "Five Tauforged Crimson strength shards sit behind everything: play like the strength is always on, because it is."
-   ],
-   "pros": [
-    "The passive is a second life: fatal damage drops him into Sprodling form, a glowing mushroom revives him, and a self-revive fires if he cannot reach one in time.",
-    "Stinkbrain is a standing Viral zone that also sleeps enemies: priming and crowd control from one placed mushroom.",
-    "Sporespring doubles the pulse rate of every mushroom it touches, so one cast speeds up the whole garden.",
-    "Strength is stacked to the ceiling: Blind Rage, Umbral Intensify, Augur Secrets, Molt Augmented and five Tauforged Crimson shards."
-   ],
-   "cons": [
-    "Brightbonnet is gone. Nothing in this build gives energy or a strength buff from the kit, so energy rides on Arcane Energize procs and orb drops alone.",
-    "He has 150 health: Umbral Vitality, Rolling Guard and the Reroot escape are the whole survival plan, and Toxin ignores the shields standing in front of that health.",
-    "Mushrooms do not move. Fast objectives and roaming fights leave Stinkbrain's zone behind, and the kit's control and priming stay with it.",
-    "The passive revive has a clock and a place: the glowing mushroom has to be reached in Sprodling form, in whatever is still shooting at you."
-   ]
-  },
-  "loadout": {
-   "play": [
-    "Charge the Torid first and sweep the beam across the pack: it lays Cold and Heat statuses while Stinkbrain's Viral stands underneath them.",
-    "Prime what the beam missed with the Kuva Nukor, then throw the Xoris into the middle and detonate: Condition Overload cashes every standing status at once.",
-    "Build the Xoris combo on light throws before the heavy one: Blood Rush and Weeping Wounds are its damage.",
-    "Keep Sporespring bouncing through your own mushrooms while the weapons work: the doubled pulses keep the Viral zone ahead of the fight.",
-    "Let the Panzer run free: its spores add a second Viral layer and it revives itself when it drops."
-   ],
-   "pros": [
-    "Viral is doubled up: Stinkbrain's spores and the Panzer's spores prime the same packs the Xoris detonates in.",
-    "The Xoris throw is a pack delete the frame kit does not have: one detonation, every status cashed.",
-    "The Torid covers range the mushrooms cannot: point it down a lane and the chain does the aiming.",
-    "Two self-reviving layers, the Panzer and Nokko's own passive, mean the kit rarely stays down."
-   ],
-   "cons": [
-    "The whole kit is placed or thrown: mushrooms, a glaive throw and a beam. Flyers and far-off targets are nobody's job here.",
-    "The Torid starts every mission uncharged, and the Xoris starts at zero combo: the first pack of every mission is fought at half power.",
-    "The throw needs room and line of sight: cramped tiles bounce it off walls, and the detonation is hard to place in a corridor fight.",
-    "Everything wants the fight to stay in one place: the mushroom zone and the detonation point both stop paying when the objective moves."
-   ]
-  }
- },
- "orion": {
-  "build": {
-   "play": [
-    "Put Event Horizon where the pack is going: the black hole drifts and traps enemies, and every Gravitic Slash or Coronal Ejection that hits it extends its duration.",
-    "Gravitic Slash into the trapped pack: it repels, deals Slash damage and reduces shields and armor, so it is both the strip and the hole extender.",
-    "Cast Astral Shell before you dive: the first damage you take turns the shell into a decoy that draws fire in your place.",
-    "Swap forms on purpose, not by accident: swapping pays Ability Efficiency on the next casts, and the hold on his first two abilities is the swap.",
-    "Spend Constellation Stars on Celestial Clash when they are stocked: every attack in the duel eats one, so an empty stock is a weak ult."
-   ],
-   "pros": [
-    "Event Horizon is a gathering trap with a self-extending clock: his own first ability and Sirius's first ability both feed it.",
-    "Gravitic Slash strips shields and armor while it damages, pointed at exactly the pack the hole is holding.",
-    "Range is built deep, Overextended and Archon Stretch, so the hole, the slash and the shell all reach further than stock.",
-    "The swap passive pays efficiency back, and below 50 energy the two brothers steal energy from each other, so the pair rarely runs fully dry."
-   ],
-   "cons": [
-    "Half his kit is always on the other brother. Orion has no heal and no well: when the fight needs Sirius's side you swap and lose Orion's, and the swap is a hold cast in the middle of the fight.",
-    "The black hole drifts. Fights that move, and objectives that relocate, walk out of the trap and leave its extensions wasted.",
-    "Overextended taxes the strength the rest of the build buys back: Blind Rage, Umbral Intensify, Umbral Vitality and Molt Augmented are spent climbing back to where the slash and the ult hit hard.",
-    "Celestial Clash eats a star per attack: fire it with a thin stock and the duel ends before it pays."
-   ]
-  },
-  "loadout": {
-   "play": [
-    "Charge the Torid and hold its beam across the Event Horizon: the hole holds the pack in a ball and the beam chains through all of it.",
-    "Prime with the Kuva Nukor before you slash: the statuses it stands are what the Nikana Prime and Galvanized Shot cash in.",
-    "Keep the Nikana Prime's combo alive between packs: Blood Rush and Weeping Wounds are its damage, and a dropped counter is a full rebuild.",
-    "Swap to Sirius when the drops pile up: Coronal Ejection collects pickups along its path, and the swap itself pays efficiency on the next casts.",
-    "Let the Panzer prime on its own: Viral spores, Fetch to pull the drops in, and it revives itself when it falls."
-   ],
-   "pros": [
-    "The black hole and the Torid beam are made for each other: one holds the pack in a ball, the other chains through balls.",
-    "The Nikana Prime is a full second build: Sacrificial Steel, Blood Rush and Melee Crescendo.",
-    "Pickup economy is built in twice: the scythe throw vacuums its path and the Panzer runs Fetch.",
-    "The Nukor primes for everything: the beam, the blade and both brothers' abilities all hit primed targets harder."
-   ],
-   "cons": [
-    "Two charge systems gate the kit: the Torid's Incarnon gauge and the Constellation Stars both start empty every mission.",
-    "No hitscan anywhere: flyers and distant targets are beam, blade and scythe work only.",
-    "The kit wants a held position around the black hole: spread maps and moving objectives starve the hole, the beam's chains and the combo melee together."
-   ]
-  }
- },
- "sirius": {
-  "build": {
-   "play": [
-    "Put Light's Sanctuary down where the fight will stay: the well heals, revives allies and reduces incoming damage, and it grows in size and power the longer it stands.",
-    "Let Jade Stars regrow before you push: the motes regenerate slowly over time and attacking launches them, so an empty mote count is an empty damage layer.",
-    "Throw Coronal Ejection through packs, not at them: the scythe deals Heat and collects every pickup along its path.",
-    "Swap to Orion when the pack needs trapping or stripping: the swap pays efficiency, and Event Horizon and Gravitic Slash are his side of the kit.",
-    "Celestial Clash spends a Constellation Star on every attack: cast it stocked, or do not cast it."
-   ],
-   "pros": [
-    "Light's Sanctuary is the pair's only real sustain: healing, revives and damage reduction in one placed well that keeps growing.",
-    "Jade Stars are damage that fires itself: stocked motes launch on attack, adding Heat damage and status to whatever he is already doing.",
-    "Coronal Ejection pays for the kit's appetite: it vacuums pickups along its whole path.",
-    "Range is built deep, Overextended and Archon Stretch, so the well, the motes and the scythe all cover more ground."
-   ],
-   "cons": [
-    "The well does not move. Mobile missions walk out of the healing and the damage cut, and a fresh well starts small again.",
-    "Jade Stars regrow slowly: burst them on a weak pack and the next pack gets none.",
-    "Half his kit is always on Orion. Sirius has no trap and no strip of his own: armor work waits for a swap or a weapon.",
-    "Overextended taxes strength while Blind Rage taxes efficiency: the well and the motes are cast often, and a dry bar with Arcane Energize quiet stops both."
-   ]
-  },
-  "loadout": {
-   "play": [
-    "Charge the Torid and sweep its beam from inside the Sanctuary: the well keeps you standing while the beam chains through the pack.",
-    "Prime with the Kuva Nukor, then let Jade Stars and the Nikana Prime finish: the motes launch on attack, so every swing carries extra Heat with it.",
-    "Throw Coronal Ejection down the lane the fight leaves behind: it collects the pickups the pack dropped.",
-    "Protect the Nikana Prime's combo counter: Blood Rush and Weeping Wounds are its crit and status chance.",
-    "Let the Panzer prime and vacuum on its own: Viral spores, Fetch, and it revives itself when it falls."
-   ],
-   "pros": [
-    "The well plus the beam is a held-position engine: healing and damage reduction under a chaining room clearer.",
-    "Attacking is never just attacking: stocked Jade Stars ride every weapon swing and shot.",
-    "The Nikana Prime is a full second build: Sacrificial Steel, Blood Rush and Melee Crescendo.",
-    "Pickup income is doubled: the scythe's path collection and the Panzer's Fetch."
-   ],
-   "cons": [
-    "The kit's best ground is one well in one place: spread maps and moving objectives leave the Sanctuary behind and thin out the packs the beam wants.",
-    "Two charge systems gate the power: the Torid's Incarnon gauge and the Jade Stars both need time the first pack does not give.",
-    "No hitscan anywhere: flyers and distant targets are beam and scythe work only."
-   ]
-  }
- },
- "uriel": {
-  "build": {
-   "play": [
-    "Turn Infernalis on when you load in and keep it on: the flame aura is the engine, and the demons unlock one per ability, Catenach with Infernalis, Gulphagor with Remedium, Vythelas with Demonium, so the casts bring the army online.",
-    "Keep all three demons alive and casting. Brimstone charges on demon ability use, so an idle or dead demon is a slower ring.",
-    "Remedium before the demons die, not after: it heals them and Uriel, and it is also the resurrection when one does fall.",
-    "Demonium onto packed or armored targets: the souls drain the demons to fly out and explode, and what they touch is left vulnerable to damage from everything.",
-    "Cast Brimstone charged, not empty: its damage increases with each consecutive hit, so open it on a pack that will stay in the ring."
-   ],
-   "pros": [
-    "Three demons fight beside him, each with its own job: Catenach snares and chains enemies together, Gulphagor latches on for damage over time, and Vythelas leaves runes that pay Fire Rate and Heat Damage when collected.",
-    "Arcane Thermodynamic turns the kit's Health Orbs into weapon Heat Damage stacking to +240%, and Equilibrium turns those same orbs into energy.",
-    "Strength is stacked and fast: Blind Rage, Archon Intensify, Growing Power, Camisado raising the next cast after the demons attack, and two Tauforged Crimson strength shards, 259% before the aura and 284% while it is up.",
-    "Remedium is a full reset button for the army: heal or resurrect in one cast."
-   ],
-   "cons": [
-    "The kit runs on the demons. If they die together and Remedium cannot be cast, the aura engine, the Brimstone charge and the rune income all stop at once.",
-    "Demonium spends the demons' own health to attack: cast it carelessly and you are draining the army Remedium then has to heal.",
-    "Brimstone needs charging before it pays, and a pack that stays in the ring: mobile fights and spread spawns waste the charge.",
-    "Blind Rage with no efficiency mod makes the demon upkeep expensive, and Archon Vitality's health is the only defensive mod on the frame: no shield layer and no armor stack stand behind the demons' aggro."
-   ]
-  },
-  "loadout": {
-   "play": [
-    "Prime with the Kuva Nukor, then charge the Torid and sweep: the beam chains through packs the demons have chained and slowed.",
-    "Let Catenach hold targets in place for the beam: damage dealt to one snared enemy is inflicted on all of them, so the chain and the beam multiply each other.",
-    "Work the Nikana Prime while Brimstone charges: Blood Rush and Weeping Wounds ride its combo, and Vythelas runes pay Fire Rate and Heat Damage to whoever collects them.",
-    "Keep Demonium for the armored and the packed: the vulnerability it leaves is what the beam and the blade cash in.",
-    "Let the Panzer prime on its own: Viral spores under everything, and Fetch pulling in the orbs this kit runs on."
-   ],
-   "pros": [
-    "Damage sharing everywhere: Catenach's chains spread one hit to every snared enemy, and the Torid beam chains on its own.",
-    "The orb economy pays twice: health orbs feed Equilibrium's energy and Thermodynamic's Heat stacks at the same time.",
-    "The Nikana Prime is a full second build: Sacrificial Steel, Blood Rush and Melee Crescendo.",
-    "Vulnerability on demand from Demonium makes the whole kit hit harder, not just the frame."
-   ],
-   "cons": [
-    "The kit is a crowd engine: a single hard target gets no chain sharing, no beam chaining and a Brimstone ring built for packs.",
-    "Two ramp systems gate the power: the Torid's Incarnon gauge and Brimstone's charge both start empty every mission.",
-    "No hitscan anywhere: flyers and distant targets are beam and demon work only, and the demons fight what is near them."
    ]
   }
  }
