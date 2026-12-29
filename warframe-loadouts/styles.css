@@ -1816,3 +1816,32 @@ body.sheet-open { overflow: hidden; }
   .nav-group { flex: 0 0 auto; padding: 0 12px; }
   .nav-group:first-child { padding-left: 2px; }
 }
+
+/* ---------- Phone header: shorter, search stays at the top (candidate #2) ----------
+   Owner-approved 2026-12-29, passed by all three reviewers. On phones
+   the search row leaves the header flow and pins to the top of the
+   screen, so search is always within reach and the header itself
+   shrinks to the brand row plus the grouped nav line. The dropdown
+   anchors to the pinned form and opens under it. The bar sits above
+   page content and the bottom bar (z 35) and below the modal and
+   drawer overlays (z 40 and up). At 761px and wider nothing changes:
+   the base sticky masthead stands on desktop, and the tablet band
+   keeps its non-sticky treatment. */
+@media (max-width: 760px) {
+  body { padding-top: calc(55px + env(safe-area-inset-top)); }
+  .global-search {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 36;
+    padding: calc(6px + env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 6px max(12px, env(safe-area-inset-left));
+    background: rgb(7, 11, 29);
+    border-bottom: 1px solid var(--line);
+  }
+  .global-search-input { min-height: 42px; }
+  .masthead { gap: 2px; padding: 4px 0 6px; }
+  .topnav a { min-height: 38px; padding: 4px 2px; }
+  html { scroll-padding-top: 66px; }
+  .farm-card { scroll-margin-top: 70px; }
+}
