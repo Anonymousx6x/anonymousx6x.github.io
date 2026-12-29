@@ -1193,30 +1193,7 @@ function renderBuildsHub() {
     <p style="margin-top:12px"><a class="chip" href="#all-round">Best All-Round loadout</a></p>
     ${listTools("hubloadouts", "Filter loadouts by frame or part")}
     ${statusChips}
-    <div class="frame-list">${allRows || noResults("No loadouts match that filter.")}</div>
-    <h3 class="section-title">Builds by kind</h3>
-    <div class="cat-grid">
-      <a class="card cat-card" href="#warframes">
-        <span class="group-tag">Builds</span>
-        <h3>Warframe Builds</h3>
-        <p>Every frame's ladder, from 0 Forma up to God, with the rank each step needs.</p>
-      </a>
-      <a class="card cat-card" href="#weapons">
-        <span class="group-tag">Builds</span>
-        <h3>Weapon Builds</h3>
-        <p>Primary, secondary, and melee builds, each with its own ladder.</p>
-      </a>
-      <a class="card cat-card" href="#companions">
-        <span class="group-tag">Builds</span>
-        <h3>Companion Builds</h3>
-        <p>Beasts, sentinels, and their weapons, built to support the loadout.</p>
-      </a>
-      <a class="card cat-card" href="#builds/vehicles">
-        <span class="group-tag">Builds</span>
-        <h3>Vehicle Builds</h3>
-        <p>Necramechs, Archwings, Archguns, and K-Drives.</p>
-      </a>
-    </div>`;
+    <div class="frame-list">${allRows || noResults("No loadouts match that filter.")}</div>`;
   if (window.WFImages) window.WFImages.bind(root);
 }
 
