@@ -727,12 +727,19 @@ function activityCard(item) {
   const meta = (item.level || item.faction)
     ? `<p class="card-meta">${item.level ? `Enemy level ${escapeHtml(item.level)}` : ""}${item.level && item.faction ? " · " : ""}${item.faction ? escapeHtml(item.faction) : ""}</p>`
     : "";
+  /* Candidate #38 (owner-approved): one "best use" line per card,
+     taken from the loadout's own role line on the record — one
+     line only, nothing added around it. */
+  const bestUse = (isFilledLoadout(item.build) && item.build && item.build.role)
+    ? `<p class="card-meta card-best">Best use: ${escapeHtml(item.build.role)}</p>`
+    : "";
   return `<article class="card">
     <a class="card-link" href="#activities/${item.id}">
       <span class="group-tag">${escapeHtml(item.group)}</span>
       <h3>${escapeHtml(item.name)}</h3>
       <p>${escapeHtml(item.summary || "")}</p>
       ${meta}
+      ${bestUse}
       ${count}
       <div class="flags">${flags}</div>
     </a>
