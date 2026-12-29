@@ -390,6 +390,29 @@
     "The Energy pool is the base 225 with a 105 spawn, so the first rotation on a fresh spawn is Blood Gambit and one volley before the first orb lands.",
     "Corecracker's per-shot Energy costs are contested in the records (personal flag B4/B9); the frame map spends nothing on that dispute, but heavy revolver play between volleys can starve the next cast if the disputed higher reading is the live one."
    ]
+  },
+  "loadout": {
+   "play": [
+    "Run the frame's rotation first and let the guns serve it: Takedown gathers the pack, and everything in this kit — the card volley, the Torid, the Nukor, the Nikana — pays most into a gathered pack.",
+    "Swap weapons right before a volley, not after: Vigorous Swap's on-equip window lands on the weapon-coded cards, so the swap is part of the cast, and the gun you land on is already in hand for the follow-up.",
+    "Prime with the Kuva Nukor between volleys: its beam chains to up to two extra targets and stacks Blast, Toxin and Radiation, and Galvanized Shot pays for every status standing on the target it is melting.",
+    "Build the Torid's Incarnon charge with its grenades, then spend the Incarnon form into the Takedown pack: it is the kit's sustained room damage while the card rotation cycles.",
+    "Let the Panzer work: Viral Quills keeps Viral standing on the pack, and Synth Deconstruct turns the enemies it has marked into Health Orbs, which Equilibrium converts both ways — the companion is part of the energy engine, not decoration."
+   ],
+   "pros": [
+    "Frame and kit aim at the same target shape: Takedown bunches the pack, and the volley, the chaining Nukor, the Incarnon Torid and the Nikana all pay most into bunched targets.",
+    "The swap is a buff, not a pause: Vigorous Swap pays the weapon-coded cards, so the kit's weapon handling is wired straight into the frame's kill line.",
+    "Two engines feed each other: Equilibrium turns orb traffic into casts, and the Panzer manufactures orb traffic with Synth Deconstruct while keeping Viral standing for free.",
+    "Secondary Fortifier on the Nukor steals Overguard as it primes, so the kit's answer to Overguarded targets is built into its primer.",
+    "The Panzer revives itself through Panzer Devolution, so the priming and the orb income do not stop the first time the companion goes down."
+   ],
+   "cons": [
+    "The guns are support for a cast engine: when Blood Gambit's seam or an empty pool stalls the rotation, the kit falls back to ordinary gunplay until the orbs restart it.",
+    "The Torid starts every mission uncharged: its grenade mode is the weakest gun in the kit until the Incarnon form is earned, and earning it is time the cards did not need.",
+    "The Nukor is short-ranged even with Ruinous Extension: priming means standing close, in the same space Fan the Hammer wants, so the kit's only distance game is the Torid's lobbed grenades.",
+    "The Nikana's combo counter is a second meter to babysit: Drifting Contact stretches it, but a volley-first rotation lets it lapse between packs and the melee restarts cold.",
+    "Everything pays into gathered packs, so spread fights and flyers tax the whole kit at once: targets that will not gather are answered one at a time."
+   ]
   }
  },
  "caliban": {
@@ -4325,6 +4348,27 @@
     "The form lives on Sevagoth's Death Well (1% per second), not on this build: when the Well empties, the build leaves with it, and only Sevagoth's own play refills it.",
     "Narrow Minded's Range tax is real even after Stretch (79%): Embrace gathers a smaller pack than Sevagoth's own kit does, so the form plays close and central.",
     "The Shadow has no arcane slots of its own and no ranged option; nullifiers and distance are answered by leaving the form, not by anything in this build."
+   ]
+  },
+  "loadout": {
+   "play": [
+    "Prime the room before you change: while Sevagoth is up, Sow and the guns paint statuses, because the Shadow Claws Prime run Condition Overload and pay for every status already standing when the form takes over.",
+    "Take the form on a full Well and open in order: Embrace gathers and lifts the pack, Death's Harvest marks it vulnerable, then the Claws go through it — Preparation fills the 150 Energy pool on entry, so the whole opening is castable the second the form lands.",
+    "Cast while you claw: Melee Exposure pays 60% Corrosive damage per ability cast onto the Claws' strikes, stacking to 240%, so Embrace and Death's Harvest refreshes are damage casts, not upkeep.",
+    "Spend the guns on their own jobs while Sevagoth holds the field: the Burston Prime is the weak-point build for range, the Laetum is the Overguard answer, and the Xoris throw clears the bunched middle that Sow gathers.",
+    "Reunite on your terms: the form's clock is the Death Well, not the fight, so leave while Sevagoth's body is safe — a Shadow that dies ends the summon on the spot."
+   ],
+   "pros": [
+    "The form starts at full power, not on a ramp: 950 Armor and 740 Health floors, a 5-second invulnerable entry, and a full Energy pool on arrival.",
+    "Death's Harvest vulnerability at 223%+ Strength multiplies everything the kit does to marked targets, and the Claws Prime are its finisher: Condition Overload, Blood Rush, Weeping Wounds and Melee Exposure all pay for the same primed pack.",
+    "The kit covers the form's blind spots before it arrives: Burston for range and weak points, Laetum for Overguard, Xoris for thrown clear, and the Panzer priming Viral and reviving itself the whole time.",
+    "Embrace gathers at the center the form wants to stand in, so the Claws rarely start on a cold, unprimed room."
+   ],
+   "cons": [
+    "Two clocks run against the form: the Death Well drains at 1% per second and the Claws' combo counter drains whenever it is not swinging, so the kit's best layer is always expiring.",
+    "The Shadow cannot touch the guns: while the form is out, range and Overguard wait for Sevagoth, no matter how urgent they look.",
+    "Embrace gathers a smaller pack than Sevagoth's own kit does — 79% Range after Narrow Minded's tax — so the form plays close and central while spread targets wait their turn.",
+    "The first room is fought at the kit's floor: the Well starts empty and the weapon counters start at zero, so the form this loadout is named for is earned, never available at the door."
    ]
   }
  },
