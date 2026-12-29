@@ -132,7 +132,18 @@ function loadoutStatusPill(kit, head) {
     .concat((kit.vehicleSlots || []).map((v) => v && v.build));
   const seen = parts.filter(Boolean);
   if (!seen.length) return statusPill(head);
-  const reviewed = seen.filter((p) => label(p) === "Team-reviewed").length;
+  /* A loadout is reviewed as one kit, and its review state is the
+     head build's state — the same state the frame page prints for
+     this build. The old count re-derived the state from the shared
+     library builds the kit happens to display; those ladders sit in
+     a separate review queue, so every reviewed loadout read
+     "1 of N" no matter what its own state was. Count the loadout's
+     own unit: when the head build is reviewed, every part shown
+     stands reviewed with it; when it is not, the parts count on
+     their own stamps, so a kit carrying an independently reviewed
+     part still reads Partly. */
+  const headReviewed = label(head) === "Team-reviewed";
+  const reviewed = seen.filter((p) => headReviewed || label(p) === "Team-reviewed").length;
   if (reviewed === seen.length) return statusPill(head);
   if (reviewed > 0) return `<span class="pill pending">Partly reviewed · ${reviewed} of ${seen.length} parts</span>`;
   return statusPill(head);
@@ -1687,7 +1698,11 @@ function loadoutKitForStep(rec, frameBuild, isTop) {
   const pickFrom = (item, recFn) => {
     if (!item) return null;
     const found = recFn(slugify(item));
-    const steps = found ? found.ladder : [];
+    /* Kits are built from the item's own ladder, as the loadout
+       page itself says. Standalone builds that share the item
+       (write-up and featured builds, ladder step null) are not
+       ladder steps and never pose as one in a kit. */
+    const steps = found ? found.ladder.filter((s) => s && s.ladder != null) : [];
     if (!steps.length) return null;
     if (isTop) return steps[steps.length - 1];
     const want = frameBuild.forma ? frameBuild.forma.total : 0;
