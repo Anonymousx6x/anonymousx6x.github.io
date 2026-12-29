@@ -5,6 +5,7 @@
   const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const LOADOUT_LABELS = {
     library: "Quick Build loadout",
+    dedicated: "Event loadout",
     forced: "Forced event weapons",
     vehicle: "Archwing only",
     none: "No combat loadout"
@@ -168,6 +169,23 @@
     </section>`;
   }
 
+  function renderDedicated(ev, h) {
+    const b = ev.build;
+    if (!b || typeof root.renderFilledLoadout !== "function") return renderLibrary(ev, h);
+    const lead = ev.id === "fomorian-sabotage" && b.vehicles && b.vehicles.archwing ? b.vehicles.archwing.name : b.warframe.name;
+    const found = {
+      title: lead + " · " + ev.name,
+      build: b,
+      flags: (ev.loadout && ev.loadout.fitModes) || [],
+      summary: b.role || "",
+      activity: { id: ev.id, name: ev.name, group: "Events" }
+    };
+    let html = root.renderFilledLoadout(ev.name + " loadout", found, { expanded: true });
+    html = html.split('data-guide-activity="' + ev.id + '"').join('data-event-guide="' + ev.id + '"');
+    const intro = ev.loadout && ev.loadout.why ? `<p class="kit-intro">${esc(ev.loadout.why)}</p>` : "";
+    return intro + html;
+  }
+
   function renderNone(ev) {
     return `<p class="kit-intro" data-no-loadout>${esc(ev.loadout.reason || "")}</p>`;
   }
@@ -176,6 +194,7 @@
     const kind = ev.loadout && ev.loadout.kind;
     if (kind === "forced") return renderForced(ev, h);
     if (kind === "vehicle") return renderVehicleOnly(ev, h);
+    if (kind === "dedicated") return renderDedicated(ev, h);
     if (kind === "library") return renderLibrary(ev, h);
     return renderNone(ev);
   }
@@ -247,6 +266,22 @@
       <p class="muted event-note">${esc(data.loadoutNote || "")}</p>
       <div class="event-list loadout-root">${bar}${cards || h.noResults("No events match that filter. Try Clear filters, or search a different name, reward, or weapon.")}</div>`;
   }
+
+  /* The guide button inside a dedicated event loadout carries the event id,
+     which is not an activity id: answer it here with the event's own build. */
+  document.addEventListener("click", function (e) {
+    const btn = e.target && e.target.closest ? e.target.closest("[data-event-guide]") : null;
+    if (!btn || !data) return;
+    const ev = (data.events || []).find((x) => x.id === btn.getAttribute("data-event-guide"));
+    if (!ev || !ev.build) return;
+    const ui = root.WFUI;
+    if (!ui || typeof ui.renderActivityGuide !== "function" || typeof ui.openModal !== "function") return;
+    const b = ev.build;
+    const lead = ev.id === "fomorian-sabotage" && b.vehicles && b.vehicles.archwing ? b.vehicles.archwing.name : b.warframe.name;
+    const act = { id: ev.id, name: ev.name, group: "Events", summary: ev.summary || "" };
+    const found = { title: lead + " · " + ev.name, build: b, flags: (ev.loadout && ev.loadout.fitModes) || [], summary: b.role || "", activity: act };
+    ui.openModal("app-modal", ui.renderActivityGuide(act, found), "guide-title");
+  });
 
   root.WFEvents = { setData, render, matches, pickKits, MAX_KITS, EMPTY_TEXT, LOADOUT_LABELS };
 })(typeof window !== "undefined" ? window : globalThis);

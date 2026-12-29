@@ -3,7 +3,7 @@
    "asOf": "Dec 28, 2026",
    "lead": "Recurring and returning events only, checked against the Warframe Wiki and the live world-state feed on Dec 28, 2026. Pick an event for how it works, what is worth farming, and a loadout. Every loadout here is marked Not yet team-reviewed.",
    "oneOffNote": "Operations that ran once and have not returned (Scarlet Spear, Orphix Venom, Gargoyle's Cry, Eight Claw, Blood of Perita, Atramentum and Taubound) are not listed.",
-   "loadoutNote": "Quick Builds are tagged by game mode, so the loadouts below are the riven-free builds whose tags match the event. Companion, companion weapon and vehicle slots draw on the app's own Quick Builds for those slots (12 companion, 4 companion weapon and 11 vehicle builds), so every slot in an event loadout can be filled.",
+   "loadoutNote": "Every combat event below carries a loadout built for that event: the frame, weapons, companion and the rest of the kit are picked for the event's own mechanics and priced riven-free at the minimum Forma that fits. Dog Days and Fomorian Sabotage carry the loadouts their rules allow — forced water weapons on the beach, and Archwing gear for the mission that is flown end to end. The social events (gifting, Market and charity events) state plainly why they have no combat loadout.",
    "groups": [
       "Mission events",
       "Seasonal and shop events",
@@ -37,13 +37,603 @@
             "The drone stage and the mixer stage are defense objectives, so build for holding a spot against waves rather than for speed."
          ],
          "loadout": {
-            "kind": "library",
+            "kind": "dedicated",
             "fitModes": [
                "Defense",
                "Exterminate"
             ],
             "vehicles": [],
             "why": "Plague Star is a 3-minute mixer defense, a drone escort, and an Infested horde to clear. Quick Builds are tagged by game mode, so the ones that list Defense and Exterminate are shown."
+         },
+         "build": {
+            "status": "Not yet team-reviewed",
+            "held": "",
+            "role": "One build for the whole Steel Path bounty: hold the mixer, speed the drone, and burn down four Hemocytes.",
+            "alsoFits": [],
+            "warframe": {
+               "name": "Wisp Prime",
+               "aura": "Growing Power",
+               "mods": [
+                  "Umbral Intensify",
+                  "Umbral Vitality",
+                  "Blind Rage",
+                  "Transient Fortitude",
+                  "Primed Continuity",
+                  "Primed Flow",
+                  "Stretch",
+                  "Adaptation"
+               ],
+               "exilus": "Power Drift",
+               "forma": "4 Forma (2 Umbra)",
+               "capacity": "66 of 67",
+               "formaPlan": {
+                  "total": 4,
+                  "regular": 2,
+                  "umbra": 2,
+                  "stance": 0,
+                  "remaining": 1,
+                  "used": 66,
+                  "capacity": 67,
+                  "rank": 30,
+                  "steps": [
+                     {
+                        "key": "s0",
+                        "mod": "Umbral Intensify",
+                        "pol": "U",
+                        "umbra": true
+                     },
+                     {
+                        "key": "s1",
+                        "mod": "Umbral Vitality",
+                        "pol": "U",
+                        "umbra": true
+                     },
+                     {
+                        "key": "s3",
+                        "mod": "Transient Fortitude",
+                        "pol": "V",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s4",
+                        "mod": "Primed Continuity",
+                        "pol": "V",
+                        "umbra": false
+                     }
+                  ],
+                  "plan": [
+                     {
+                        "key": "top",
+                        "mod": "Growing Power",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "exilus",
+                        "mod": "Power Drift",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s0",
+                        "mod": "Umbral Intensify",
+                        "pol": "U",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s1",
+                        "mod": "Umbral Vitality",
+                        "pol": "U",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s2",
+                        "mod": "Blind Rage",
+                        "pol": "V",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s3",
+                        "mod": "Transient Fortitude",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s4",
+                        "mod": "Primed Continuity",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s5",
+                        "mod": "Primed Flow",
+                        "pol": "-",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s6",
+                        "mod": "Stretch",
+                        "pol": "-",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s7",
+                        "mod": "Adaptation",
+                        "pol": "D",
+                        "forma": false,
+                        "rel": "match"
+                     }
+                  ]
+               },
+               "arcanes": [
+                  "Molt Augmented",
+                  "Arcane Energize"
+               ],
+               "helminth": {
+                  "ability": "Roar",
+                  "source": "Rhino",
+                  "replaces": "Sol Gate"
+               },
+               "shards": [
+                  {
+                     "color": "Crimson",
+                     "tau": true,
+                     "bonus": "ability_strength"
+                  },
+                  {
+                     "color": "Crimson",
+                     "tau": true,
+                     "bonus": "ability_strength"
+                  },
+                  {
+                     "color": "Crimson",
+                     "tau": true,
+                     "bonus": "ability_strength"
+                  },
+                  {
+                     "color": "Crimson",
+                     "tau": true,
+                     "bonus": "ability_strength"
+                  },
+                  {
+                     "color": "Crimson",
+                     "tau": true,
+                     "bonus": "ability_strength"
+                  }
+               ]
+            },
+            "primary": {
+               "name": "Acceltra Prime",
+               "mods": [
+                  "Serration",
+                  "Galvanized Chamber",
+                  "Critical Delay",
+                  "Vital Sense",
+                  "Primed Cryo Rounds",
+                  "Malignant Force",
+                  "Hunter Munitions",
+                  "Vile Acceleration"
+               ],
+               "exilus": "Vigilante Supplies",
+               "stance": "",
+               "forma": "4 Forma",
+               "capacity": "59 of 60",
+               "formaPlan": {
+                  "total": 4,
+                  "regular": 4,
+                  "umbra": 0,
+                  "stance": 0,
+                  "remaining": 1,
+                  "used": 59,
+                  "capacity": 60,
+                  "rank": 30,
+                  "steps": [
+                     {
+                        "key": "s2",
+                        "mod": "Critical Delay",
+                        "pol": "-",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s3",
+                        "mod": "Vital Sense",
+                        "pol": "V",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s4",
+                        "mod": "Primed Cryo Rounds",
+                        "pol": "D",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s6",
+                        "mod": "Hunter Munitions",
+                        "pol": "V",
+                        "umbra": false
+                     }
+                  ],
+                  "plan": [
+                     {
+                        "key": "exilus",
+                        "mod": "Vigilante Supplies",
+                        "pol": "-",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s0",
+                        "mod": "Serration",
+                        "pol": "V",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s1",
+                        "mod": "Galvanized Chamber",
+                        "pol": "V",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s2",
+                        "mod": "Critical Delay",
+                        "pol": "-",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s3",
+                        "mod": "Vital Sense",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s4",
+                        "mod": "Primed Cryo Rounds",
+                        "pol": "D",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s5",
+                        "mod": "Malignant Force",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s6",
+                        "mod": "Hunter Munitions",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s7",
+                        "mod": "Vile Acceleration",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     }
+                  ]
+               },
+               "arcane": "Primary Merciless",
+               "incarnon": "",
+               "notes": "Built for the Hemocyte's damage caps: many fast critical hits beat one big hit. Viral and Hunter Munitions handle the horde between heads."
+            },
+            "secondary": {
+               "name": "Kuva Nukor",
+               "mods": [
+                  "Hornet Strike",
+                  "Galvanized Diffusion",
+                  "Galvanized Shot",
+                  "Lethal Torrent",
+                  "Pistol Pestilence",
+                  "Jolt",
+                  "Frostbite",
+                  "Pistol Elementalist"
+               ],
+               "exilus": "Lethal Momentum",
+               "arcane": "Secondary Merciless",
+               "incarnon": "",
+               "stance": "",
+               "forma": "2 Forma",
+               "capacity": "68 of 68",
+               "formaPlan": {
+                  "total": 2,
+                  "regular": 2,
+                  "umbra": 0,
+                  "stance": 0,
+                  "remaining": 0,
+                  "used": 68,
+                  "capacity": 68,
+                  "rank": 34,
+                  "steps": [
+                     {
+                        "key": "s1",
+                        "mod": "Galvanized Diffusion",
+                        "pol": "V",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s2",
+                        "mod": "Galvanized Shot",
+                        "pol": "D",
+                        "umbra": false
+                     }
+                  ],
+                  "plan": [
+                     {
+                        "key": "exilus",
+                        "mod": "Lethal Momentum",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s0",
+                        "mod": "Hornet Strike",
+                        "pol": "V",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s1",
+                        "mod": "Galvanized Diffusion",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s2",
+                        "mod": "Galvanized Shot",
+                        "pol": "D",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s3",
+                        "mod": "Lethal Torrent",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s4",
+                        "mod": "Pistol Pestilence",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s5",
+                        "mod": "Jolt",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s6",
+                        "mod": "Frostbite",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s7",
+                        "mod": "Pistol Elementalist",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     }
+                  ]
+               },
+               "notes": "Primes the mixer defense and the boil horde for the Acceltra, and chains Magnetic into Grineer shields during stage 2."
+            },
+            "melee": {
+               "name": "Sarpa",
+               "mods": [
+                  "Primed Pressure Point",
+                  "Shattering Impact",
+                  "Blood Rush",
+                  "Weeping Wounds",
+                  "Organ Shatter",
+                  "Primed Fury",
+                  "Primed Reach",
+                  "Killing Blow"
+               ],
+               "exilus": "",
+               "stance": "Bullet Dance",
+               "forma": "3 Forma",
+               "capacity": "69 of 70",
+               "formaPlan": {
+                  "total": 3,
+                  "regular": 3,
+                  "umbra": 0,
+                  "stance": 0,
+                  "remaining": 1,
+                  "used": 69,
+                  "capacity": 70,
+                  "rank": 30,
+                  "steps": [
+                     {
+                        "key": "s2",
+                        "mod": "Blood Rush",
+                        "pol": "V",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s5",
+                        "mod": "Primed Fury",
+                        "pol": "V",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s6",
+                        "mod": "Primed Reach",
+                        "pol": "V",
+                        "umbra": false
+                     }
+                  ],
+                  "plan": [
+                     {
+                        "key": "top",
+                        "mod": "Bullet Dance",
+                        "pol": "V",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "exilus",
+                        "mod": "",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s0",
+                        "mod": "Primed Pressure Point",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s1",
+                        "mod": "Shattering Impact",
+                        "pol": "D",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s2",
+                        "mod": "Blood Rush",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s3",
+                        "mod": "Weeping Wounds",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s4",
+                        "mod": "Organ Shatter",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s5",
+                        "mod": "Primed Fury",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s6",
+                        "mod": "Primed Reach",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s7",
+                        "mod": "Killing Blow",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     }
+                  ]
+               },
+               "arcane": "Melee Influence",
+               "incarnon": "",
+               "notes": "Shattering Impact strips the Hemocyte's armor: its weak points ignore status procs, but armor strip from mods still works, even while a head is closed. Heavy attacks fire a spread of pellets and strip fastest."
+            },
+            "companion": {
+               "name": "Nautilus Prime",
+               "weapon": "Verglas Prime",
+               "mods": [
+                  "Cordon",
+                  "Vacuum",
+                  "Primed Regen",
+                  "Medi-Ray",
+                  "Enhanced Vitality",
+                  "Metal Fiber",
+                  "Duplex Bond",
+                  "Mystic Bond",
+                  "Manifold Bond",
+                  "Synth Deconstruct"
+               ],
+               "weaponMods": [
+                  "Serration",
+                  "Split Chamber",
+                  "Primed Cryo Rounds",
+                  "Rime Rounds",
+                  "Rifle Aptitude",
+                  "Point Strike",
+                  "Vital Sense",
+                  "Hammer Shot"
+               ],
+               "forma": "3 Forma",
+               "capacity": "59 of 60",
+               "weaponForma": "3 Forma",
+               "weaponCapacity": "57 of 60",
+               "notes": "Cordon pulls the boil horde into the Acceltra's rockets, and Verglas keeps Viral stacked on anything that closes in."
+            },
+            "vehicles": {
+               "archwing": null,
+               "archgun": null,
+               "archmelee": null,
+               "necramech": null,
+               "kdrive": null
+            },
+            "operator": {
+               "school": "Vazarin",
+               "nodes": "Protective Sling, Guardian Shell, Guardian Break",
+               "amp": "Klamora Prism, Phahd Scaffold, Certus Brace",
+               "magus": "Magus Elevate, Magus Repair",
+               "ampArcanes": "Eternal Eradicate, Eternal Onslaught",
+               "tektolyst": {
+                  "name": "Nidri",
+                  "arcane": "",
+                  "mods": []
+               }
+            },
+            "parazon": {
+               "name": "Parazon",
+               "mods": [
+                  "Blood For Energy",
+                  "Blood For Life",
+                  "Out Of Sight"
+               ],
+               "notes": "Blood for Energy and Blood for Life turn Mercy kills into energy and health; Out of Sight gives a short invisibility window after each one."
+            },
+            "extra": "",
+            "why": [
+               "Stage 1 is a grab: rush the cave, take the toxin, and move. Save your energy for the mixer.",
+               "Stage 2: drop Vitality and Haste reservoirs on the mixer and hold the point for 3 minutes. Breach Surge blinds the Grineer rush, and the Acceltra and the Nukor clear what reaches the vault.",
+               "Stage 3: keep a Haste mote on the drone. The drone counts as an ally, so the speed buff carries it, and a drone that finishes above 80% health pays bonus standing. Vazarin's Protective Sling tops the drone and the squad up between ambushes.",
+               "Stage 4: cast Roar, then shoot the Hemocyte heads as they open. Its weak points ignore status effects, so this build strips armor instead: Sarpa heavy attacks with Shattering Impact remove armor even while a head is closed.",
+               "The Hemocyte caps damage per hit and per second, so fast hits and critical hits do the work. The Acceltra's fire rate and crit build are picked for exactly that, and Roar multiplies every window.",
+               "Strengths: one build covers all four stages at Steel Path levels (100-110), speeds the slowest stage, and never needs a swap between stages.",
+               "Weaknesses: the Sarpa strip takes a few seconds per Hemocyte, and Wisp is fragile away from her motes. Keep Adaptation stacked and fight on your reservoirs."
+            ],
+            "confidence": "",
+            "test": ""
          }
       },
       {
@@ -78,7 +668,9 @@
          "tips": [
             "Jump kicks knock Executioners down, which makes them easier to hit.",
             "A Lob Blob kills any Executioner inside its blast radius at any range. Mark the vents where they respawn with waypoints (they return 20 seconds after pickup).",
-            "The night map has campfires that hurt on contact. Character Highlighting in Accessibility settings can outline the Executioners."
+            "The night map has campfires that hurt on contact. Character Highlighting in Accessibility settings can outline the Executioners.",
+            "Mission 4 is the Pearl farm: replays pay 30 Pearls plus 2 per soak and 1 per assist. First completions pay 25 / 50 / 75 / 100 Pearls across the four missions.",
+            "On the Floaty of Fury weekend alerts the Noodletron Hammer is your only weapon — primary and secondary are locked out entirely."
          ],
          "loadout": {
             "kind": "forced",
@@ -136,7 +728,7 @@
             "Arcanes from 2 to 6 Motes per rank, up to 42 copies each. Clan members can also buy Arcane Energize, Arcane Grace and Arcane Barrier and the Enlightened Hate Skin."
          ],
          "loadout": {
-            "kind": "library",
+            "kind": "dedicated",
             "fitModes": [
                "Ascension",
                "Defense",
@@ -149,6 +741,683 @@
                "Arch-melee"
             ],
             "why": "The Brutus node is an Ascension mission, and the alerts can be most mission types, including Defense, Excavation and endless Survival. Quick Builds that list those modes are shown. Archwing slots are included because alerts can pick Archwing missions."
+         },
+         "build": {
+            "status": "Not yet team-reviewed",
+            "held": "",
+            "role": "Built for Brutus and the Operation alerts: Overguard against the Jade Light, Tragedy for the Eximus flood, and a Sister answer at the top of the shaft.",
+            "alsoFits": [],
+            "warframe": {
+               "name": "Dante",
+               "aura": "Growing Power",
+               "mods": [
+                  "Umbral Intensify",
+                  "Umbral Vitality",
+                  "Blind Rage",
+                  "Transient Fortitude",
+                  "Primed Continuity",
+                  "Primed Flow",
+                  "Stretch",
+                  "Adaptation"
+               ],
+               "exilus": "Power Drift",
+               "forma": "5 Forma (2 Umbra)",
+               "capacity": "70 of 74",
+               "formaPlan": {
+                  "total": 5,
+                  "regular": 3,
+                  "umbra": 2,
+                  "stance": 0,
+                  "remaining": 4,
+                  "used": 70,
+                  "capacity": 74,
+                  "rank": 30,
+                  "steps": [
+                     {
+                        "key": "s0",
+                        "mod": "Umbral Intensify",
+                        "pol": "U",
+                        "umbra": true
+                     },
+                     {
+                        "key": "s1",
+                        "mod": "Umbral Vitality",
+                        "pol": "U",
+                        "umbra": true
+                     },
+                     {
+                        "key": "s2",
+                        "mod": "Blind Rage",
+                        "pol": "V",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s3",
+                        "mod": "Transient Fortitude",
+                        "pol": "V",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s4",
+                        "mod": "Primed Continuity",
+                        "pol": "V",
+                        "umbra": false
+                     }
+                  ],
+                  "plan": [
+                     {
+                        "key": "top",
+                        "mod": "Growing Power",
+                        "pol": "V",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "exilus",
+                        "mod": "Power Drift",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s0",
+                        "mod": "Umbral Intensify",
+                        "pol": "U",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s1",
+                        "mod": "Umbral Vitality",
+                        "pol": "U",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s2",
+                        "mod": "Blind Rage",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s3",
+                        "mod": "Transient Fortitude",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s4",
+                        "mod": "Primed Continuity",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s5",
+                        "mod": "Primed Flow",
+                        "pol": "-",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s6",
+                        "mod": "Stretch",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s7",
+                        "mod": "Adaptation",
+                        "pol": "*",
+                        "forma": false,
+                        "rel": "match"
+                     }
+                  ]
+               },
+               "arcanes": [
+                  "Molt Augmented",
+                  "Arcane Energize"
+               ],
+               "helminth": null,
+               "shards": [
+                  {
+                     "color": "Crimson",
+                     "tau": true,
+                     "bonus": "ability_strength"
+                  },
+                  {
+                     "color": "Crimson",
+                     "tau": true,
+                     "bonus": "ability_strength"
+                  },
+                  {
+                     "color": "Crimson",
+                     "tau": true,
+                     "bonus": "ability_strength"
+                  },
+                  {
+                     "color": "Amber",
+                     "tau": true,
+                     "bonus": "casting_speed"
+                  },
+                  {
+                     "color": "Amber",
+                     "tau": true,
+                     "bonus": "casting_speed"
+                  }
+               ]
+            },
+            "primary": {
+               "name": "Torid",
+               "mods": [
+                  "Galvanized Chamber",
+                  "Galvanized Aptitude",
+                  "Critical Delay",
+                  "Vital Sense",
+                  "Primed Shred",
+                  "Stormbringer",
+                  "Rime Rounds",
+                  "Malignant Force"
+               ],
+               "exilus": "Vigilante Supplies",
+               "stance": "",
+               "forma": "6 Forma",
+               "capacity": "57 of 60",
+               "formaPlan": {
+                  "total": 6,
+                  "regular": 6,
+                  "umbra": 0,
+                  "stance": 0,
+                  "remaining": 3,
+                  "used": 57,
+                  "capacity": 60,
+                  "rank": 30,
+                  "steps": [
+                     {
+                        "key": "s0",
+                        "mod": "Galvanized Chamber",
+                        "pol": "V",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s1",
+                        "mod": "Galvanized Aptitude",
+                        "pol": "D",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s2",
+                        "mod": "Critical Delay",
+                        "pol": "-",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s3",
+                        "mod": "Vital Sense",
+                        "pol": "V",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s4",
+                        "mod": "Primed Shred",
+                        "pol": "V",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s5",
+                        "mod": "Stormbringer",
+                        "pol": "-",
+                        "umbra": false
+                     }
+                  ],
+                  "plan": [
+                     {
+                        "key": "exilus",
+                        "mod": "Vigilante Supplies",
+                        "pol": "-",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s0",
+                        "mod": "Galvanized Chamber",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s1",
+                        "mod": "Galvanized Aptitude",
+                        "pol": "D",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s2",
+                        "mod": "Critical Delay",
+                        "pol": "-",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s3",
+                        "mod": "Vital Sense",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s4",
+                        "mod": "Primed Shred",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s5",
+                        "mod": "Stormbringer",
+                        "pol": "-",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s6",
+                        "mod": "Rime Rounds",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s7",
+                        "mod": "Malignant Force",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     }
+                  ]
+               },
+               "arcane": "Primary Merciless",
+               "incarnon": "Final Fusillade, Swift Deliverance, Survivor's Edge",
+               "notes": "Magnetic for Corpus shields and the Eximus Overguard everywhere in this event; the beam chains through the elevator shaft's packed spawns."
+            },
+            "secondary": {
+               "name": "Laetum",
+               "mods": [
+                  "Galvanized Diffusion",
+                  "Galvanized Shot",
+                  "Primed Pistol Gambit",
+                  "Primed Target Cracker",
+                  "Lethal Torrent",
+                  "Primed Heated Charge",
+                  "Pistol Pestilence",
+                  "Frostbite"
+               ],
+               "exilus": "Lethal Momentum",
+               "stance": "",
+               "forma": "5 Forma",
+               "capacity": "58 of 60",
+               "formaPlan": {
+                  "total": 5,
+                  "regular": 5,
+                  "umbra": 0,
+                  "stance": 0,
+                  "remaining": 2,
+                  "used": 58,
+                  "capacity": 60,
+                  "rank": 30,
+                  "steps": [
+                     {
+                        "key": "s0",
+                        "mod": "Galvanized Diffusion",
+                        "pol": "V",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s1",
+                        "mod": "Galvanized Shot",
+                        "pol": "D",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s2",
+                        "mod": "Primed Pistol Gambit",
+                        "pol": "V",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s3",
+                        "mod": "Primed Target Cracker",
+                        "pol": "V",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s4",
+                        "mod": "Lethal Torrent",
+                        "pol": "V",
+                        "umbra": false
+                     }
+                  ],
+                  "plan": [
+                     {
+                        "key": "exilus",
+                        "mod": "Lethal Momentum",
+                        "pol": "V",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s0",
+                        "mod": "Galvanized Diffusion",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s1",
+                        "mod": "Galvanized Shot",
+                        "pol": "D",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s2",
+                        "mod": "Primed Pistol Gambit",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s3",
+                        "mod": "Primed Target Cracker",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s4",
+                        "mod": "Lethal Torrent",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s5",
+                        "mod": "Primed Heated Charge",
+                        "pol": "-",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s6",
+                        "mod": "Pistol Pestilence",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s7",
+                        "mod": "Frostbite",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     }
+                  ]
+               },
+               "arcane": "Secondary Merciless",
+               "incarnon": "Rapid Wrath, Lethal Rearmament, Elemental Excess, Devouring Attrition",
+               "notes": "The Sister killer: Devouring Attrition pays out on a single health bar with no Adversary resistances to blunt it."
+            },
+            "melee": {
+               "name": "Praedos",
+               "mods": [
+                  "Primed Pressure Point",
+                  "Condition Overload",
+                  "Blood Rush",
+                  "Weeping Wounds",
+                  "Organ Shatter",
+                  "Primed Reach",
+                  "Primed Fever Strike",
+                  "North Wind"
+               ],
+               "exilus": "",
+               "stance": "Sovereign Outcast",
+               "forma": "4 Forma",
+               "capacity": "66 of 70",
+               "formaPlan": {
+                  "total": 4,
+                  "regular": 4,
+                  "umbra": 0,
+                  "stance": 1,
+                  "remaining": 4,
+                  "used": 66,
+                  "capacity": 70,
+                  "rank": 30,
+                  "steps": [
+                     {
+                        "key": "s1",
+                        "mod": "Condition Overload",
+                        "pol": "V",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s2",
+                        "mod": "Blood Rush",
+                        "pol": "V",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s5",
+                        "mod": "Primed Reach",
+                        "pol": "V",
+                        "umbra": false
+                     },
+                     {
+                        "key": "top",
+                        "mod": "Sovereign Outcast",
+                        "pol": "-",
+                        "stance": true
+                     }
+                  ],
+                  "plan": [
+                     {
+                        "key": "top",
+                        "mod": "Sovereign Outcast",
+                        "pol": "-",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "exilus",
+                        "mod": "",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s0",
+                        "mod": "Primed Pressure Point",
+                        "pol": "V",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s1",
+                        "mod": "Condition Overload",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s2",
+                        "mod": "Blood Rush",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s3",
+                        "mod": "Weeping Wounds",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s4",
+                        "mod": "Organ Shatter",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s5",
+                        "mod": "Primed Reach",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s6",
+                        "mod": "Primed Fever Strike",
+                        "pol": "-",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s7",
+                        "mod": "North Wind",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     }
+                  ]
+               },
+               "arcane": "Melee Influence",
+               "incarnon": "",
+               "notes": "Taken for its Incarnon perks — parkour velocity and attack speed — as much as its damage: the elevator phase is a charge-ferrying race."
+            },
+            "companion": {
+               "name": "Panzer Vulpaphyla",
+               "weapon": "Panzer Claws",
+               "posture": "Assassin Posture",
+               "mods": [
+                  "Viral Quills",
+                  "Panzer Devolution",
+                  "Fetch",
+                  "Link Vitality",
+                  "Link Fiber",
+                  "Synth Fiber",
+                  "Loyal Companion",
+                  "Medi-Pet Kit",
+                  "Duplex Bond",
+                  "Synth Deconstruct"
+               ],
+               "weaponMods": [
+                  "Bite",
+                  "Precision Conditioning",
+                  "Shocking Claws",
+                  "Cull The Weak",
+                  "Bloodthirst",
+                  "Flame Gland",
+                  "Shock Collar",
+                  ""
+               ],
+               "notes": "Viral Quills primes packs for Tragedy, and Panzer Devolution keeps it in the fight through the whole ascent.",
+               "weaponForma": "1 Forma",
+               "weaponCapacity": "67 of 70"
+            },
+            "vehicles": {
+               "archwing": {
+                  "name": "Itzal",
+                  "mods": [
+                     "Primed Morphic Transformer",
+                     "System Reroute",
+                     "Energy Amplifier",
+                     "Efficient Transferral",
+                     "Enhanced Durability",
+                     "Argon Plating",
+                     "Auxiliary Power",
+                     "Hyperion Thrusters"
+                  ],
+                  "forma": "6 Forma",
+                  "capacity": "59 of 60",
+                  "notes": "For the Operation's Archwing alerts: blink between objectives and let the Mausolon clear the approach."
+               },
+               "archgun": {
+                  "name": "Mausolon",
+                  "mods": [
+                     "Primed Rubedo-Lined Barrel",
+                     "Primed Dual Rounds",
+                     "Parallax Scope",
+                     "Hollowed Bullets",
+                     "Critical Focus",
+                     "Primed Polar Magazine",
+                     "Primed Venomous Clip",
+                     "Automatic Trigger"
+                  ],
+                  "arcanes": [
+                     "Primary Bulwark",
+                     "Secondary Merciless"
+                  ],
+                  "forma": "5 Forma",
+                  "capacity": "58 of 60",
+                  "notes": "Needs two Archgun Arcane Adapters, one per slot. Assumes an Orokin Catalyst, so read the Arsenal bar. In Archwing missions use Primary Merciless in place of Primary Bulwark."
+               },
+               "archmelee": {
+                  "name": "Prisma Veritux",
+                  "mods": [
+                     "Cutting Edge",
+                     "Tempered Blade",
+                     "Bleeding Edge",
+                     "Critical Meltdown",
+                     "Glacial Edge",
+                     "Poisonous Sting",
+                     "Furor",
+                     "Extend"
+                  ],
+                  "forma": "3 Forma",
+                  "capacity": "57 of 60",
+                  "notes": "Cannot take a riven."
+               },
+               "necramech": null,
+               "kdrive": null
+            },
+            "operator": {
+               "school": "Zenurik",
+               "nodes": "Wellspring, Temporal Drag, Inner Might",
+               "amp": "Klamora Prism, Phahd Scaffold, Certus Brace",
+               "magus": "Magus Elevate, Magus Repair",
+               "ampArcanes": "Eternal Eradicate, Eternal Onslaught",
+               "tektolyst": {
+                  "name": "Lorak",
+                  "arcane": "",
+                  "mods": []
+               }
+            },
+            "parazon": {
+               "name": "Parazon",
+               "mods": [
+                  "Blood For Energy",
+                  "Blood For Life",
+                  "Out Of Sight"
+               ],
+               "notes": "Blood for Energy and Blood for Life turn Mercy kills into energy and health; Out of Sight gives a short invisibility window after each one."
+            },
+            "extra": "",
+            "why": [
+               "Phase 1: cast Dark Verse into Wordwarden and keep Overguard rolling with Triumph. Defend the Mote Collector for its 1 minute — Tragedy clears the Corpus packs that rush it.",
+               "On the elevator, your job is charges, not kills: throw Ionic Charges at the capsule, and take the Boosted Charges first — each one triples elevator speed for 10 seconds and they stack to 50 seconds. Praedos's Incarnon perks and Ordis's Uplift buff make the ferrying fast.",
+               "Every Eximus here is a Jade Light Eximus. Its laser starts at 30 Heat a tick and doubles every half second — kill the Eximus, shoot the orb at the top of the beam, or keep moving. Dante's Overguard is the margin that lets you finish a cast or a hack while it ramps.",
+               "Collect the 3 Sister Beacons on the way up if you want the extra Volatile Motes. The event Sister has a single health bar and no Adversary resistances: prime her with the Laetum and finish with Noctua and Tragedy.",
+               "Final phase: walk the capsule out. It stops and turns invulnerable if its shields break, so keep Overguard on the squad and Tragedy ahead of it.",
+               "The Operation alerts run the same rules at locked level 50 (150 on Steel Path) across most mission types — this build is mode-general on purpose, and the Archwing set below covers the Archwing alerts.",
+               "Strengths: squad-wide Overguard answers the event's one real threat, and Tragedy plus Noctua clear Eximus as fast as they spawn.",
+               "Weaknesses: Dante is cast-hungry — if Overguard and Wordwarden lapse at the same time, the Jade Light ramps fast. Keep the rotation up."
+            ],
+            "confidence": "",
+            "test": ""
          }
       },
       {
@@ -177,7 +1446,7 @@
             "Wiki tips: Amesha's Benevolent Decoy keeps the Archwing safe, and Vauban's Bastille gathers enemies at the canister."
          ],
          "loadout": {
-            "kind": "library",
+            "kind": "dedicated",
             "fitModes": [
                "Mobile Defense",
                "Defense"
@@ -186,6 +1455,600 @@
                "Archwing"
             ],
             "why": "Sealing a fracture is a 3-minute Mobile Defense-style hold, so Quick Builds that list Mobile Defense or Defense are shown. An Archwing slot is included because the wiki tip uses Amesha."
+         },
+         "build": {
+            "status": "Not yet team-reviewed",
+            "held": "",
+            "role": "Hold one canister through the whole seal — up to four canisters at once — with Bastille and Vortex on the ground and an Amesha decoy doing the tanking.",
+            "alsoFits": [],
+            "warframe": {
+               "name": "Vauban Prime",
+               "aura": "Growing Power",
+               "mods": [
+                  "Primed Continuity",
+                  "Primed Flow",
+                  "Overextended",
+                  "Stretch",
+                  "Augur Reach",
+                  "Streamline",
+                  "Umbral Vitality",
+                  "Adaptation"
+               ],
+               "exilus": "Power Drift",
+               "forma": "2 Forma (1 Umbra)",
+               "capacity": "69 of 74",
+               "formaPlan": {
+                  "total": 2,
+                  "regular": 1,
+                  "umbra": 1,
+                  "stance": 0,
+                  "remaining": 5,
+                  "used": 69,
+                  "capacity": 74,
+                  "rank": 30,
+                  "steps": [
+                     {
+                        "key": "s0",
+                        "mod": "Primed Continuity",
+                        "pol": "V",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s6",
+                        "mod": "Umbral Vitality",
+                        "pol": "U",
+                        "umbra": true
+                     }
+                  ],
+                  "plan": [
+                     {
+                        "key": "top",
+                        "mod": "Growing Power",
+                        "pol": "V",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "exilus",
+                        "mod": "Power Drift",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s0",
+                        "mod": "Primed Continuity",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s1",
+                        "mod": "Primed Flow",
+                        "pol": "-",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s2",
+                        "mod": "Overextended",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s3",
+                        "mod": "Stretch",
+                        "pol": "-",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s4",
+                        "mod": "Augur Reach",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s5",
+                        "mod": "Streamline",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s6",
+                        "mod": "Umbral Vitality",
+                        "pol": "U",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s7",
+                        "mod": "Adaptation",
+                        "pol": "D",
+                        "forma": false,
+                        "rel": "match"
+                     }
+                  ]
+               },
+               "arcanes": [
+                  "Arcane Energize",
+                  "Molt Augmented"
+               ],
+               "helminth": null,
+               "shards": [
+                  {
+                     "color": "Crimson",
+                     "tau": true,
+                     "bonus": "ability_strength"
+                  },
+                  {
+                     "color": "Crimson",
+                     "tau": true,
+                     "bonus": "ability_strength"
+                  },
+                  {
+                     "color": "Azure",
+                     "tau": true,
+                     "bonus": "armor"
+                  },
+                  {
+                     "color": "Azure",
+                     "tau": true,
+                     "bonus": "armor"
+                  },
+                  {
+                     "color": "Azure",
+                     "tau": true,
+                     "bonus": "armor"
+                  }
+               ]
+            },
+            "primary": {
+               "name": "Tenet Arca Plasmor",
+               "mods": [
+                  "Galvanized Hell",
+                  "Galvanized Savvy",
+                  "Primed Point Blank",
+                  "Critical Deceleration",
+                  "Primed Ravage",
+                  "Primed Chilling Grasp",
+                  "Shell Shock",
+                  "Blaze"
+               ],
+               "exilus": "Galvanized Acceleration",
+               "stance": "",
+               "forma": "3 Forma",
+               "capacity": "67 of 72",
+               "formaPlan": {
+                  "total": 3,
+                  "regular": 3,
+                  "umbra": 0,
+                  "stance": 0,
+                  "remaining": 5,
+                  "used": 67,
+                  "capacity": 72,
+                  "rank": 36,
+                  "steps": [
+                     {
+                        "key": "s1",
+                        "mod": "Galvanized Savvy",
+                        "pol": "D",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s4",
+                        "mod": "Primed Ravage",
+                        "pol": "V",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s5",
+                        "mod": "Primed Chilling Grasp",
+                        "pol": "D",
+                        "umbra": false
+                     }
+                  ],
+                  "plan": [
+                     {
+                        "key": "exilus",
+                        "mod": "Galvanized Acceleration",
+                        "pol": "V",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s0",
+                        "mod": "Galvanized Hell",
+                        "pol": "V",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s1",
+                        "mod": "Galvanized Savvy",
+                        "pol": "D",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s2",
+                        "mod": "Primed Point Blank",
+                        "pol": "V",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s3",
+                        "mod": "Critical Deceleration",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s4",
+                        "mod": "Primed Ravage",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s5",
+                        "mod": "Primed Chilling Grasp",
+                        "pol": "D",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s6",
+                        "mod": "Shell Shock",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s7",
+                        "mod": "Blaze",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     }
+                  ]
+               },
+               "arcane": "Primary Merciless",
+               "incarnon": "",
+               "notes": "Take a Magnetic progenitor: the Tenet Arca Plasmor's wide wave is built for the Raknoid and Corpus packs that rush the canister, and Radiation comes free from the weapon itself."
+            },
+            "secondary": {
+               "name": "Kuva Nukor",
+               "mods": [
+                  "Hornet Strike",
+                  "Galvanized Diffusion",
+                  "Galvanized Shot",
+                  "Lethal Torrent",
+                  "Pistol Pestilence",
+                  "Jolt",
+                  "Frostbite",
+                  "Pistol Elementalist"
+               ],
+               "exilus": "Lethal Momentum",
+               "arcane": "Secondary Merciless",
+               "incarnon": "",
+               "stance": "",
+               "forma": "2 Forma",
+               "capacity": "68 of 68",
+               "formaPlan": {
+                  "total": 2,
+                  "regular": 2,
+                  "umbra": 0,
+                  "stance": 0,
+                  "remaining": 0,
+                  "used": 68,
+                  "capacity": 68,
+                  "rank": 34,
+                  "steps": [
+                     {
+                        "key": "s1",
+                        "mod": "Galvanized Diffusion",
+                        "pol": "V",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s2",
+                        "mod": "Galvanized Shot",
+                        "pol": "D",
+                        "umbra": false
+                     }
+                  ],
+                  "plan": [
+                     {
+                        "key": "exilus",
+                        "mod": "Lethal Momentum",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s0",
+                        "mod": "Hornet Strike",
+                        "pol": "V",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s1",
+                        "mod": "Galvanized Diffusion",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s2",
+                        "mod": "Galvanized Shot",
+                        "pol": "D",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s3",
+                        "mod": "Lethal Torrent",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s4",
+                        "mod": "Pistol Pestilence",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s5",
+                        "mod": "Jolt",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s6",
+                        "mod": "Frostbite",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s7",
+                        "mod": "Pistol Elementalist",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     }
+                  ]
+               },
+               "notes": "The close-range primer for anything that gets past Bastille, and the Raknoid answer while the canister seals."
+            },
+            "melee": {
+               "name": "Xoris",
+               "mods": [
+                  "Primed Pressure Point",
+                  "Condition Overload",
+                  "Blood Rush",
+                  "Weeping Wounds",
+                  "Organ Shatter",
+                  "Primed Reach",
+                  "Volatile Quick Return",
+                  "Killing Blow"
+               ],
+               "exilus": "Whirlwind",
+               "stance": "Astral Twilight",
+               "forma": "5 Forma",
+               "capacity": "67 of 70",
+               "formaPlan": {
+                  "total": 5,
+                  "regular": 5,
+                  "umbra": 0,
+                  "stance": 0,
+                  "remaining": 3,
+                  "used": 67,
+                  "capacity": 70,
+                  "rank": 30,
+                  "steps": [
+                     {
+                        "key": "s0",
+                        "mod": "Primed Pressure Point",
+                        "pol": "V",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s1",
+                        "mod": "Condition Overload",
+                        "pol": "V",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s2",
+                        "mod": "Blood Rush",
+                        "pol": "V",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s5",
+                        "mod": "Primed Reach",
+                        "pol": "V",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s7",
+                        "mod": "Killing Blow",
+                        "pol": "V",
+                        "umbra": false
+                     }
+                  ],
+                  "plan": [
+                     {
+                        "key": "top",
+                        "mod": "Astral Twilight",
+                        "pol": "-",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "exilus",
+                        "mod": "Whirlwind",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s0",
+                        "mod": "Primed Pressure Point",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s1",
+                        "mod": "Condition Overload",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s2",
+                        "mod": "Blood Rush",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s3",
+                        "mod": "Weeping Wounds",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s4",
+                        "mod": "Organ Shatter",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s5",
+                        "mod": "Primed Reach",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s6",
+                        "mod": "Volatile Quick Return",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s7",
+                        "mod": "Killing Blow",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     }
+                  ]
+               },
+               "arcane": "Melee Influence",
+               "incarnon": "",
+               "notes": "Infinite combo duration and a heavy throw that detonates inside the Vortex stack — the canister's close defense."
+            },
+            "companion": {
+               "name": "Diriga",
+               "weapon": "Helstrum",
+               "mods": [
+                  "Primed Regen",
+                  "Enhanced Vitality",
+                  "Metal Fiber",
+                  "Vacuum",
+                  "Electro Pulse",
+                  "Arc Coil",
+                  "Synth Deconstruct",
+                  "Manifold Bond",
+                  "Mystic Bond",
+                  "Medi-Ray"
+               ],
+               "weaponMods": [
+                  "Hornet Strike",
+                  "Barrel Diffusion",
+                  "Lethal Torrent",
+                  "Pistol Pestilence",
+                  "Frostbite",
+                  "Jolt",
+                  "Primed Heated Charge",
+                  "Anemic Agility"
+               ],
+               "forma": "7 Forma",
+               "capacity": "58 of 60",
+               "weaponForma": "4 Forma",
+               "weaponCapacity": "57 of 60",
+               "notes": "Arc Coil and Electro Pulse keep stunning Corpus at the canister's edge, and Helstrum stacks status for the Plasmor. Companion Forma follows the set's drain with no innate polarities assumed — innate matches can only lower it. Read the Arsenal bar."
+            },
+            "vehicles": {
+               "archwing": {
+                  "name": "Amesha",
+                  "mods": [
+                     "Primed Morphic Transformer",
+                     "System Reroute",
+                     "Energy Amplifier",
+                     "Efficient Transferral",
+                     "Enhanced Durability",
+                     "Argon Plating",
+                     "Auxiliary Power",
+                     "Hyperion Thrusters"
+                  ],
+                  "forma": "3 Forma",
+                  "capacity": "59 of 60",
+                  "notes": "Benevolent Decoy is the point of this slot: stack it on the canister and the Corpus shoot the decoys. Warding Grace covers the flight out to the Coolant Raknoids."
+               },
+               "archgun": null,
+               "archmelee": null,
+               "necramech": null,
+               "kdrive": null
+            },
+            "operator": {
+               "school": "Zenurik",
+               "nodes": "Wellspring, Temporal Drag, Inner Might",
+               "amp": "Klamora Prism, Phahd Scaffold, Certus Brace",
+               "magus": "Magus Elevate, Magus Repair",
+               "ampArcanes": "Eternal Eradicate, Eternal Onslaught",
+               "tektolyst": {
+                  "name": "Lorak",
+                  "arcane": "",
+                  "mods": []
+               }
+            },
+            "parazon": {
+               "name": "Parazon",
+               "mods": [
+                  "Blood For Energy",
+                  "Blood For Life",
+                  "Out Of Sight"
+               ],
+               "notes": "Blood for Energy and Blood for Life turn Mercy kills into energy and health; Out of Sight gives a short invisibility window after each one."
+            },
+            "extra": "",
+            "why": [
+               "Kill a Coolant Raknoid near the Temple of Profit, carry the canister to a fracture, and feed up to 3 extra canisters in the first 30 seconds. Four canisters seal in one defense and pay the same 7 points as four single-canister fractures — the defense just runs longer (about 5 minutes 30) and the burps get worse.",
+               "Drop Bastille on the canister and Vortex just off it. Bastille strips the armor of everything it suspends; Flechette Orbs scale with enemy level and finish what the Plasmor starts.",
+               "The event's own trick still works: deploy Amesha over the canister and stack Benevolent Decoy on it, then stay above enemy range. The Corpus shoot the decoys instead of the canister.",
+               "Watch for the burps every 5 to 15 seconds. The Nullifier burp opens a 30 m bubble on the fracture itself and dispels Bastille and Vortex — recast the moment it fades. The Radiation burp can turn the squad on the canister for 4 seconds, and the Rage burp makes nearby Corpus hit 25% harder.",
+               "Strengths: two layers of protection — crowd control on the ground, decoys in the air — so the defense never depends on one ability staying up.",
+               "Weaknesses: Vauban is fragile, and the Nullifier burp is aimed at exactly where he stands. If the defense goes bad, it goes bad at the canister — keep Adaptation up and your Archwing ready."
+            ],
+            "confidence": "",
+            "test": ""
          }
       },
       {
@@ -210,7 +2073,7 @@
             "Ghouls in the event are also a drop source for weapon blueprints and components the wiki lists on the Ghoul Purge page."
          ],
          "loadout": {
-            "kind": "library",
+            "kind": "dedicated",
             "fitModes": [
                "Exterminate",
                "Assassination (general)",
@@ -219,6 +2082,600 @@
             ],
             "vehicles": [],
             "why": "Ghoul bounties are Exterminate, Assassinate, Capture and Rescue variants, so Quick Builds that list those modes are shown."
+         },
+         "build": {
+            "status": "Not yet team-reviewed",
+            "held": "",
+            "role": "Fly the whole bounty: Razorwing between stages, Dex Pixia on the packs, and Lantern for the stages that hold a point.",
+            "alsoFits": [],
+            "warframe": {
+               "name": "Titania Prime",
+               "aura": "Growing Power",
+               "mods": [
+                  "Umbral Intensify",
+                  "Umbral Vitality",
+                  "Blind Rage",
+                  "Transient Fortitude",
+                  "Primed Continuity",
+                  "Primed Flow",
+                  "Razorwing Blitz",
+                  "Augur Secrets"
+               ],
+               "exilus": "Aviator",
+               "forma": "2 Forma (2 Umbra)",
+               "capacity": "73 of 74",
+               "formaPlan": {
+                  "total": 2,
+                  "regular": 0,
+                  "umbra": 2,
+                  "stance": 0,
+                  "remaining": 1,
+                  "used": 73,
+                  "capacity": 74,
+                  "rank": 30,
+                  "steps": [
+                     {
+                        "key": "s0",
+                        "mod": "Umbral Intensify",
+                        "pol": "U",
+                        "umbra": true
+                     },
+                     {
+                        "key": "s1",
+                        "mod": "Umbral Vitality",
+                        "pol": "U",
+                        "umbra": true
+                     }
+                  ],
+                  "plan": [
+                     {
+                        "key": "top",
+                        "mod": "Growing Power",
+                        "pol": "V",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "exilus",
+                        "mod": "Aviator",
+                        "pol": "D",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s0",
+                        "mod": "Umbral Intensify",
+                        "pol": "U",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s1",
+                        "mod": "Umbral Vitality",
+                        "pol": "U",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s2",
+                        "mod": "Blind Rage",
+                        "pol": "V",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s3",
+                        "mod": "Transient Fortitude",
+                        "pol": "V",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s4",
+                        "mod": "Primed Continuity",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s5",
+                        "mod": "Primed Flow",
+                        "pol": "-",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s6",
+                        "mod": "Razorwing Blitz",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s7",
+                        "mod": "Augur Secrets",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     }
+                  ]
+               },
+               "arcanes": [
+                  "Arcane Pistoleer",
+                  "Molt Augmented"
+               ],
+               "helminth": null,
+               "shards": [
+                  {
+                     "color": "Crimson",
+                     "tau": true,
+                     "bonus": "ability_strength"
+                  },
+                  {
+                     "color": "Crimson",
+                     "tau": true,
+                     "bonus": "ability_strength"
+                  },
+                  {
+                     "color": "Crimson",
+                     "tau": true,
+                     "bonus": "ability_strength"
+                  },
+                  {
+                     "color": "Crimson",
+                     "tau": true,
+                     "bonus": "ability_strength"
+                  },
+                  {
+                     "color": "Crimson",
+                     "tau": true,
+                     "bonus": "ability_strength"
+                  }
+               ],
+               "notes": "Dex Pixia is where the damage is: Hornet Strike, Galvanized Diffusion, Galvanized Shot, Lethal Torrent, Primed Pistol Gambit, Primed Target Cracker, Primed Heated Charge and Frostbite — Viral and Heat on a high-fire-rate crit build, scaled by this frame's Ability Strength. Diwata stays unmodded; it is not the weapon."
+            },
+            "primary": {
+               "name": "Phenmor Incarnon",
+               "mods": [
+                  "Serration",
+                  "Speed Trigger",
+                  "Galvanized Chamber",
+                  "Galvanized Aptitude",
+                  "Primed Cryo Rounds",
+                  "Malignant Force",
+                  "Hellfire",
+                  "Vile Acceleration"
+               ],
+               "exilus": "Terminal Velocity",
+               "arcane": "Primary Bulwark",
+               "incarnon": "II Rapid Wrath, III Retribution's Vessel, IV Elemental Excess, V Devouring Attrition",
+               "stance": "",
+               "forma": "4 Forma",
+               "capacity": "59 of 60",
+               "formaPlan": {
+                  "total": 4,
+                  "regular": 4,
+                  "umbra": 0,
+                  "stance": 0,
+                  "remaining": 1,
+                  "used": 59,
+                  "capacity": 60,
+                  "rank": 30,
+                  "steps": [
+                     {
+                        "key": "s2",
+                        "mod": "Galvanized Chamber",
+                        "pol": "V",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s3",
+                        "mod": "Galvanized Aptitude",
+                        "pol": "D",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s4",
+                        "mod": "Primed Cryo Rounds",
+                        "pol": "D",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s7",
+                        "mod": "Vile Acceleration",
+                        "pol": "-",
+                        "umbra": false
+                     }
+                  ],
+                  "plan": [
+                     {
+                        "key": "exilus",
+                        "mod": "Terminal Velocity",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s0",
+                        "mod": "Serration",
+                        "pol": "V",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s1",
+                        "mod": "Speed Trigger",
+                        "pol": "V",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s2",
+                        "mod": "Galvanized Chamber",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s3",
+                        "mod": "Galvanized Aptitude",
+                        "pol": "D",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s4",
+                        "mod": "Primed Cryo Rounds",
+                        "pol": "D",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s5",
+                        "mod": "Malignant Force",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s6",
+                        "mod": "Hellfire",
+                        "pol": "-",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s7",
+                        "mod": "Vile Acceleration",
+                        "pol": "-",
+                        "forma": true,
+                        "rel": "match"
+                     }
+                  ]
+               },
+               "notes": "The ground-phase gun: Alphas and camp packs when Razorwing is down or indoors. Viral and Heat under the Devouring Attrition evolution."
+            },
+            "secondary": {
+               "name": "Epitaph Prime",
+               "mods": [
+                  "Galvanized Diffusion",
+                  "Galvanized Shot",
+                  "Primed Pistol Gambit",
+                  "Primed Target Cracker",
+                  "Lethal Torrent",
+                  "Primed Heated Charge",
+                  "Pistol Pestilence",
+                  "Frostbite"
+               ],
+               "exilus": "Lethal Momentum",
+               "stance": "",
+               "forma": "4 Forma",
+               "capacity": "58 of 60",
+               "formaPlan": {
+                  "total": 4,
+                  "regular": 4,
+                  "umbra": 0,
+                  "stance": 0,
+                  "remaining": 2,
+                  "used": 58,
+                  "capacity": 60,
+                  "rank": 30,
+                  "steps": [
+                     {
+                        "key": "s1",
+                        "mod": "Galvanized Shot",
+                        "pol": "D",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s2",
+                        "mod": "Primed Pistol Gambit",
+                        "pol": "V",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s3",
+                        "mod": "Primed Target Cracker",
+                        "pol": "V",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s4",
+                        "mod": "Lethal Torrent",
+                        "pol": "V",
+                        "umbra": false
+                     }
+                  ],
+                  "plan": [
+                     {
+                        "key": "exilus",
+                        "mod": "Lethal Momentum",
+                        "pol": "V",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s0",
+                        "mod": "Galvanized Diffusion",
+                        "pol": "V",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s1",
+                        "mod": "Galvanized Shot",
+                        "pol": "D",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s2",
+                        "mod": "Primed Pistol Gambit",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s3",
+                        "mod": "Primed Target Cracker",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s4",
+                        "mod": "Lethal Torrent",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s5",
+                        "mod": "Primed Heated Charge",
+                        "pol": "-",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s6",
+                        "mod": "Pistol Pestilence",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s7",
+                        "mod": "Frostbite",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     }
+                  ]
+               },
+               "arcane": "Secondary Merciless",
+               "incarnon": "",
+               "notes": "Primes the Alpha targets for Dex Pixia, and its Cold procs slow the Ghoul packs that reach the ground stages."
+            },
+            "melee": {
+               "name": "Praedos",
+               "mods": [
+                  "Primed Pressure Point",
+                  "Condition Overload",
+                  "Blood Rush",
+                  "Weeping Wounds",
+                  "Organ Shatter",
+                  "Primed Reach",
+                  "Primed Fever Strike",
+                  "North Wind"
+               ],
+               "exilus": "",
+               "stance": "Sovereign Outcast",
+               "forma": "4 Forma",
+               "capacity": "66 of 70",
+               "formaPlan": {
+                  "total": 4,
+                  "regular": 4,
+                  "umbra": 0,
+                  "stance": 1,
+                  "remaining": 4,
+                  "used": 66,
+                  "capacity": 70,
+                  "rank": 30,
+                  "steps": [
+                     {
+                        "key": "s1",
+                        "mod": "Condition Overload",
+                        "pol": "V",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s2",
+                        "mod": "Blood Rush",
+                        "pol": "V",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s5",
+                        "mod": "Primed Reach",
+                        "pol": "V",
+                        "umbra": false
+                     },
+                     {
+                        "key": "top",
+                        "mod": "Sovereign Outcast",
+                        "pol": "-",
+                        "stance": true
+                     }
+                  ],
+                  "plan": [
+                     {
+                        "key": "top",
+                        "mod": "Sovereign Outcast",
+                        "pol": "-",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "exilus",
+                        "mod": "",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s0",
+                        "mod": "Primed Pressure Point",
+                        "pol": "V",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s1",
+                        "mod": "Condition Overload",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s2",
+                        "mod": "Blood Rush",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s3",
+                        "mod": "Weeping Wounds",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s4",
+                        "mod": "Organ Shatter",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s5",
+                        "mod": "Primed Reach",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s6",
+                        "mod": "Primed Fever Strike",
+                        "pol": "-",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s7",
+                        "mod": "North Wind",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     }
+                  ]
+               },
+               "arcane": "Melee Influence",
+               "incarnon": "",
+               "notes": "Carried for its Incarnon perks — parkour velocity and sprint speed — on the stages that are run on foot: caches, rescues and the injection defense."
+            },
+            "companion": {
+               "name": "Oxylus",
+               "weapon": "Multron",
+               "mods": [
+                  "Primed Regen",
+                  "Enhanced Vitality",
+                  "Metal Fiber",
+                  "Vacuum",
+                  "Scan Matter",
+                  "Botanist",
+                  "Synth Deconstruct",
+                  "Manifold Bond",
+                  "Mystic Bond",
+                  "Medi-Ray"
+               ],
+               "weaponMods": [
+                  "Serration",
+                  "Split Chamber",
+                  "Point Strike",
+                  "Vital Sense",
+                  "Primed Cryo Rounds",
+                  "Malignant Force",
+                  "Rime Rounds",
+                  "Hammer Shot"
+               ],
+               "forma": "6 Forma",
+               "capacity": "59 of 60",
+               "weaponForma": "4 Forma",
+               "weaponCapacity": "60 of 60",
+               "notes": "Scan Matter is the Cache Recovery answer: it marks the containers around each cache on the minimap, and the caches themselves are audible from about 30 m. Companion Forma follows the set's drain with no innate polarities assumed — innate matches can only lower it. Read the Arsenal bar."
+            },
+            "vehicles": {
+               "archwing": null,
+               "archgun": null,
+               "archmelee": null,
+               "necramech": null,
+               "kdrive": null
+            },
+            "operator": {
+               "school": "Vazarin",
+               "nodes": "Protective Sling, Guardian Shell, Guardian Break",
+               "amp": "Klamora Prism, Phahd Scaffold, Certus Brace",
+               "magus": "Magus Elevate, Magus Repair",
+               "ampArcanes": "Eternal Eradicate, Eternal Onslaught",
+               "tektolyst": {
+                  "name": "Nidri",
+                  "arcane": "",
+                  "mods": []
+               }
+            },
+            "parazon": {
+               "name": "Parazon",
+               "mods": [
+                  "Blood For Energy",
+                  "Blood For Life",
+                  "Out Of Sight"
+               ],
+               "notes": "Blood for Energy and Blood for Life turn Mercy kills into energy and health; Out of Sight gives a short invisibility window after each one."
+            },
+            "extra": "",
+            "why": [
+               "Stay in Razorwing. The bounty stages are scattered across the Plains and several run on hard timers — flight is the fastest way to string them together, and Dex Pixia out-damages anything the Tier 2 (level 40-50) Ghouls can threaten.",
+               "Ghouls burst out of the ground in packs and rush. Dex Pixia's fire rate and Razorwing Blitz stacks shred them before they close; the Phenmor covers the ground phases and the Alpha targets.",
+               "On death every Ghoul leaves a Cold and Toxin cloud. In Razorwing you are above them — one more reason this bounty belongs to Titania. Land only to interact, and not in the green.",
+               "For the Assassinate stages, kill 20 Ghouls to draw the Auger or Rictus Alpha out, then burn it down with Dex Pixia. For Grokdrul Injection and the defense-shaped stages, drop Lantern and let the Ghouls hang themselves.",
+               "Oxylus earns its slot on the Cache Recovery stages: Scan Matter shows the caches' containers on the minimap while you sweep the circle.",
+               "Vazarin covers the Rescue stage: Protective Sling heals the defector on the way out.",
+               "Strengths: the fastest stage-to-stage time of any frame, safe from the Ghouls' death clouds, and strong at every stage type the event rolls.",
+               "Weaknesses: Razorwing is an energy diet — a dry Titania is a grounded Titania. Watch for anti-air fire around the Grineer camps, and keep the energy pool full."
+            ],
+            "confidence": "",
+            "test": ""
          }
       },
       {
@@ -242,7 +2699,7 @@
             "Per run, one of: Gorgon Wraith parts (about 19% each), or the mods Auger Strike, Bore, Breach Loader and Piercing Caliber (5.5% each), Magma Chamber or Searing Steel (1% each)."
          ],
          "loadout": {
-            "kind": "library",
+            "kind": "dedicated",
             "fitModes": [
                "Exterminate",
                "Assassination (general)"
@@ -253,6 +2710,683 @@
                "Arch-melee"
             ],
             "why": "The ship run is a kill-everything route to a boss, so Quick Builds that list Exterminate or Assassination are shown. Archwing slots are included because the Cipher's Cryptographic ALU drops from Archwing enemies."
+         },
+         "build": {
+            "status": "Not yet team-reviewed",
+            "held": "",
+            "role": "Survive the ship, control the Bursas, and fill every 25% window: Roar plus the Felarx is the fastest route through the four cycles.",
+            "alsoFits": [],
+            "warframe": {
+               "name": "Rhino Prime",
+               "aura": "Growing Power",
+               "mods": [
+                  "Umbral Intensify",
+                  "Umbral Fiber",
+                  "Blind Rage",
+                  "Transient Fortitude",
+                  "Primed Continuity",
+                  "Primed Flow",
+                  "Adaptation",
+                  "Augur Secrets"
+               ],
+               "exilus": "Power Drift",
+               "forma": "5 Forma (2 Umbra)",
+               "capacity": "68 of 74",
+               "formaPlan": {
+                  "total": 5,
+                  "regular": 3,
+                  "umbra": 2,
+                  "stance": 0,
+                  "remaining": 6,
+                  "used": 68,
+                  "capacity": 74,
+                  "rank": 30,
+                  "steps": [
+                     {
+                        "key": "s0",
+                        "mod": "Umbral Intensify",
+                        "pol": "U",
+                        "umbra": true
+                     },
+                     {
+                        "key": "s1",
+                        "mod": "Umbral Fiber",
+                        "pol": "U",
+                        "umbra": true
+                     },
+                     {
+                        "key": "s2",
+                        "mod": "Blind Rage",
+                        "pol": "V",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s3",
+                        "mod": "Transient Fortitude",
+                        "pol": "V",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s4",
+                        "mod": "Primed Continuity",
+                        "pol": "V",
+                        "umbra": false
+                     }
+                  ],
+                  "plan": [
+                     {
+                        "key": "top",
+                        "mod": "Growing Power",
+                        "pol": "V",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "exilus",
+                        "mod": "Power Drift",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s0",
+                        "mod": "Umbral Intensify",
+                        "pol": "U",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s1",
+                        "mod": "Umbral Fiber",
+                        "pol": "U",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s2",
+                        "mod": "Blind Rage",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s3",
+                        "mod": "Transient Fortitude",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s4",
+                        "mod": "Primed Continuity",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s5",
+                        "mod": "Primed Flow",
+                        "pol": "-",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s6",
+                        "mod": "Adaptation",
+                        "pol": "D",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s7",
+                        "mod": "Augur Secrets",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     }
+                  ]
+               },
+               "arcanes": [
+                  "Molt Augmented",
+                  "Arcane Energize"
+               ],
+               "helminth": null,
+               "shards": [
+                  {
+                     "color": "Crimson",
+                     "tau": true,
+                     "bonus": "ability_strength"
+                  },
+                  {
+                     "color": "Crimson",
+                     "tau": true,
+                     "bonus": "ability_strength"
+                  },
+                  {
+                     "color": "Crimson",
+                     "tau": true,
+                     "bonus": "ability_strength"
+                  },
+                  {
+                     "color": "Crimson",
+                     "tau": true,
+                     "bonus": "ability_strength"
+                  },
+                  {
+                     "color": "Crimson",
+                     "tau": true,
+                     "bonus": "ability_strength"
+                  }
+               ]
+            },
+            "primary": {
+               "name": "Felarx",
+               "mods": [
+                  "Galvanized Hell",
+                  "Galvanized Savvy",
+                  "Primed Point Blank",
+                  "Critical Deceleration",
+                  "Primed Ravage",
+                  "Primed Chilling Grasp",
+                  "Shell Shock",
+                  "Blaze"
+               ],
+               "exilus": "Galvanized Acceleration",
+               "stance": "",
+               "forma": "6 Forma",
+               "capacity": "59 of 60",
+               "formaPlan": {
+                  "total": 6,
+                  "regular": 6,
+                  "umbra": 0,
+                  "stance": 0,
+                  "remaining": 1,
+                  "used": 59,
+                  "capacity": 60,
+                  "rank": 30,
+                  "steps": [
+                     {
+                        "key": "s1",
+                        "mod": "Galvanized Savvy",
+                        "pol": "D",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s2",
+                        "mod": "Primed Point Blank",
+                        "pol": "V",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s3",
+                        "mod": "Critical Deceleration",
+                        "pol": "V",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s4",
+                        "mod": "Primed Ravage",
+                        "pol": "V",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s5",
+                        "mod": "Primed Chilling Grasp",
+                        "pol": "D",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s7",
+                        "mod": "Blaze",
+                        "pol": "V",
+                        "umbra": false
+                     }
+                  ],
+                  "plan": [
+                     {
+                        "key": "exilus",
+                        "mod": "Galvanized Acceleration",
+                        "pol": "V",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s0",
+                        "mod": "Galvanized Hell",
+                        "pol": "V",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s1",
+                        "mod": "Galvanized Savvy",
+                        "pol": "D",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s2",
+                        "mod": "Primed Point Blank",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s3",
+                        "mod": "Critical Deceleration",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s4",
+                        "mod": "Primed Ravage",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s5",
+                        "mod": "Primed Chilling Grasp",
+                        "pol": "D",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s6",
+                        "mod": "Shell Shock",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s7",
+                        "mod": "Blaze",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     }
+                  ]
+               },
+               "arcane": "Primary Merciless",
+               "incarnon": "",
+               "notes": "Take the Devastating Attrition evolution. The Razorback's only protection is the 25%-per-collapse cap, so raw burst per window is the whole game."
+            },
+            "secondary": {
+               "name": "Epitaph Prime",
+               "mods": [
+                  "Galvanized Diffusion",
+                  "Galvanized Shot",
+                  "Primed Pistol Gambit",
+                  "Primed Target Cracker",
+                  "Lethal Torrent",
+                  "Primed Heated Charge",
+                  "Pistol Pestilence",
+                  "Frostbite"
+               ],
+               "exilus": "Lethal Momentum",
+               "stance": "",
+               "forma": "4 Forma",
+               "capacity": "58 of 60",
+               "formaPlan": {
+                  "total": 4,
+                  "regular": 4,
+                  "umbra": 0,
+                  "stance": 0,
+                  "remaining": 2,
+                  "used": 58,
+                  "capacity": 60,
+                  "rank": 30,
+                  "steps": [
+                     {
+                        "key": "s1",
+                        "mod": "Galvanized Shot",
+                        "pol": "D",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s2",
+                        "mod": "Primed Pistol Gambit",
+                        "pol": "V",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s3",
+                        "mod": "Primed Target Cracker",
+                        "pol": "V",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s4",
+                        "mod": "Lethal Torrent",
+                        "pol": "V",
+                        "umbra": false
+                     }
+                  ],
+                  "plan": [
+                     {
+                        "key": "exilus",
+                        "mod": "Lethal Momentum",
+                        "pol": "V",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s0",
+                        "mod": "Galvanized Diffusion",
+                        "pol": "V",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s1",
+                        "mod": "Galvanized Shot",
+                        "pol": "D",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s2",
+                        "mod": "Primed Pistol Gambit",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s3",
+                        "mod": "Primed Target Cracker",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s4",
+                        "mod": "Lethal Torrent",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s5",
+                        "mod": "Primed Heated Charge",
+                        "pol": "-",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s6",
+                        "mod": "Pistol Pestilence",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s7",
+                        "mod": "Frostbite",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     }
+                  ]
+               },
+               "arcane": "Secondary Merciless",
+               "incarnon": "",
+               "notes": "Primes the boss in each window, and its Cold procs slow the Bursas and Hyenas on the route in."
+            },
+            "melee": {
+               "name": "Stropha",
+               "mods": [
+                  "Primed Pressure Point",
+                  "Condition Overload",
+                  "Blood Rush",
+                  "Weeping Wounds",
+                  "Organ Shatter",
+                  "Primed Reach",
+                  "Primed Fever Strike",
+                  "North Wind"
+               ],
+               "exilus": "",
+               "stance": "Bullet Dance",
+               "forma": "5 Forma",
+               "capacity": "66 of 70",
+               "formaPlan": {
+                  "total": 5,
+                  "regular": 5,
+                  "umbra": 0,
+                  "stance": 0,
+                  "remaining": 4,
+                  "used": 66,
+                  "capacity": 70,
+                  "rank": 30,
+                  "steps": [
+                     {
+                        "key": "s0",
+                        "mod": "Primed Pressure Point",
+                        "pol": "V",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s1",
+                        "mod": "Condition Overload",
+                        "pol": "V",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s2",
+                        "mod": "Blood Rush",
+                        "pol": "V",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s5",
+                        "mod": "Primed Reach",
+                        "pol": "V",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s6",
+                        "mod": "Primed Fever Strike",
+                        "pol": "-",
+                        "umbra": false
+                     }
+                  ],
+                  "plan": [
+                     {
+                        "key": "top",
+                        "mod": "Bullet Dance",
+                        "pol": "V",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "exilus",
+                        "mod": "",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s0",
+                        "mod": "Primed Pressure Point",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s1",
+                        "mod": "Condition Overload",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s2",
+                        "mod": "Blood Rush",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s3",
+                        "mod": "Weeping Wounds",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s4",
+                        "mod": "Organ Shatter",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s5",
+                        "mod": "Primed Reach",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s6",
+                        "mod": "Primed Fever Strike",
+                        "pol": "-",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s7",
+                        "mod": "North Wind",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     }
+                  ]
+               },
+               "arcane": "Melee Influence",
+               "incarnon": "",
+               "notes": "For the Bursas: heavy attacks push them toward the knockdown threshold without the Felarx's overkill."
+            },
+            "companion": {
+               "name": "Shade Prime",
+               "weapon": "Burst Laser",
+               "mods": [
+                  "Primed Regen",
+                  "Enhanced Vitality",
+                  "Metal Fiber",
+                  "Vacuum",
+                  "Ghost",
+                  "Ambush",
+                  "Synth Deconstruct",
+                  "Manifold Bond",
+                  "Mystic Bond",
+                  "Medi-Ray"
+               ],
+               "weaponMods": [
+                  "Hornet Strike",
+                  "Barrel Diffusion",
+                  "Lethal Torrent",
+                  "Pistol Pestilence",
+                  "Frostbite",
+                  "Jolt",
+                  "Primed Heated Charge",
+                  "Anemic Agility"
+               ],
+               "forma": "2 Forma",
+               "capacity": "59 of 60",
+               "weaponForma": "4 Forma",
+               "weaponCapacity": "57 of 60",
+               "notes": "Ghost is the hack cover: it triggers when enemies are near and you are not attacking — exactly a terminal hack. The Burst Laser only fires when you do. Companion Forma follows the set's drain with no innate polarities assumed — innate matches can only lower it. Read the Arsenal bar."
+            },
+            "vehicles": {
+               "archwing": {
+                  "name": "Itzal",
+                  "mods": [
+                     "Primed Morphic Transformer",
+                     "System Reroute",
+                     "Energy Amplifier",
+                     "Efficient Transferral",
+                     "Enhanced Durability",
+                     "Argon Plating",
+                     "Auxiliary Power",
+                     "Hyperion Thrusters"
+                  ],
+                  "forma": "6 Forma",
+                  "capacity": "59 of 60",
+                  "notes": "The Cryptographic ALU farming kit: blink between the Archwing packs over Jupiter and Neptune, where the ALU drops while the Armada is up."
+               },
+               "archgun": {
+                  "name": "Mausolon",
+                  "mods": [
+                     "Primed Rubedo-Lined Barrel",
+                     "Primed Dual Rounds",
+                     "Parallax Scope",
+                     "Hollowed Bullets",
+                     "Critical Focus",
+                     "Primed Polar Magazine",
+                     "Primed Venomous Clip",
+                     "Automatic Trigger"
+                  ],
+                  "arcanes": [
+                     "Primary Bulwark",
+                     "Secondary Merciless"
+                  ],
+                  "forma": "5 Forma",
+                  "capacity": "58 of 60",
+                  "notes": "Needs two Archgun Arcane Adapters, one per slot. Assumes an Orokin Catalyst, so read the Arsenal bar. In Archwing missions use Primary Merciless in place of Primary Bulwark."
+               },
+               "archmelee": {
+                  "name": "Prisma Veritux",
+                  "mods": [
+                     "Cutting Edge",
+                     "Tempered Blade",
+                     "Bleeding Edge",
+                     "Critical Meltdown",
+                     "Glacial Edge",
+                     "Poisonous Sting",
+                     "Furor",
+                     "Extend"
+                  ],
+                  "forma": "3 Forma",
+                  "capacity": "57 of 60",
+                  "notes": "Cannot take a riven."
+               },
+               "necramech": null,
+               "kdrive": null
+            },
+            "operator": {
+               "school": "Zenurik",
+               "nodes": "Wellspring, Temporal Drag, Inner Might",
+               "amp": "Klamora Prism, Phahd Scaffold, Certus Brace",
+               "magus": "Magus Elevate, Magus Repair",
+               "ampArcanes": "Eternal Eradicate, Eternal Onslaught",
+               "tektolyst": {
+                  "name": "Lorak",
+                  "arcane": "",
+                  "mods": []
+               }
+            },
+            "parazon": {
+               "name": "Parazon",
+               "mods": [
+                  "Failsafe",
+                  "Intruder",
+                  "Runtime"
+               ],
+               "notes": "Built for the balcony terminals and the Bursa hacks: a second chance on a failed hack, more time on every panel, and speed after each one."
+            },
+            "extra": "",
+            "why": [
+               "Bring a Razorback Cipher — the fight will not start without one. It is crafted from Cryptographic ALU, which drops only while the Armada is up, from Corpus Archwing enemies over Jupiter and Neptune or from Empyrean Proxima missions. The Archwing set below is the farming kit.",
+               "On the ship: Iron Skin up at all times. It ignores the Razorback's shockwave knockdown and shrugs off the Homing Missiles, and Roar stays up for the Bursa fights.",
+               "The cycle, four times: hack a balcony terminal, drop to the Bursa it spawns, and damage the Bursa until it is knocked down — do not kill it. Hack it, and it turns on the Razorback. The boss takes damage only while collapsed, and each collapse is capped at 25% of its health, so four cycles is always the kill.",
+               "In each window, empty the Felarx into the boss. Roar multiplies the whole squad's windows, and Devastating Attrition pays out because the Razorback has no damage attenuation — the 25% cap is the only gate.",
+               "Shade Prime's Ghost covers the terminal hacks: stand still, do not attack, and the Corpus lose you while the hack runs. The Parazon set below shortens every hack after the first.",
+               "Strengths: the squad-wide damage buff for the capped windows, knockdown-proof tanking, and invisible hacks — every part of the cycle is covered.",
+               "Weaknesses: nothing shortens the four-cycle structure, and a dead Bursa is a wasted cycle — hold fire on it once it starts to topple."
+            ],
+            "confidence": "",
+            "test": ""
          }
       },
       {
@@ -278,13 +3412,162 @@
             "Per mission, one of: Endo x400 (40%), Imperator Vandal parts (10% each), or mods Charged Bullets, Contamination Casing, Cryo Coating, Hypothermic Shell, Infectious Injection and Ion Infusion (5% each)."
          ],
          "loadout": {
-            "kind": "vehicle",
+            "kind": "dedicated",
             "vehicles": [
                "Archwing",
                "Arch-gun",
                "Arch-melee"
             ],
             "groundNote": "Not used: the whole mission is flown in an Archwing, so the Warframe, weapons and Companion are not part of it. Only the Archwing slots below apply."
+         },
+         "build": {
+            "status": "Not yet team-reviewed",
+            "held": "",
+            "role": "The whole mission is flown. Amesha survives the approach; the Imperator Vandal takes the nodes and the core inside one damage window.",
+            "alsoFits": [],
+            "warframe": {
+               "name": "Any Warframe",
+               "aura": "",
+               "mods": [],
+               "exilus": "",
+               "arcanes": [],
+               "helminth": null,
+               "shards": [],
+               "forma": "",
+               "capacity": "",
+               "notes": "Not used: Fomorian Sabotage is an Archwing mission from launch to extraction. Bring whichever frame you like — it never leaves the Landing Craft."
+            },
+            "primary": {
+               "name": "Not carried",
+               "mods": [],
+               "exilus": "",
+               "arcane": "",
+               "incarnon": "",
+               "stance": "",
+               "forma": "",
+               "capacity": "",
+               "notes": "Archwing missions replace your primary with the Archwing, Arch-gun and Arch-melee below."
+            },
+            "secondary": {
+               "name": "Not carried",
+               "mods": [],
+               "exilus": "",
+               "arcane": "",
+               "incarnon": "",
+               "stance": "",
+               "forma": "",
+               "capacity": "",
+               "notes": "Archwing missions replace your secondary with the Archwing, Arch-gun and Arch-melee below."
+            },
+            "melee": {
+               "name": "Not carried",
+               "mods": [],
+               "exilus": "",
+               "arcane": "",
+               "incarnon": "",
+               "stance": "",
+               "forma": "",
+               "capacity": "",
+               "notes": "Archwing missions replace your melee with the Archwing, Arch-gun and Arch-melee below."
+            },
+            "companion": {
+               "name": "No Companion",
+               "weapon": "None",
+               "weaponNotes": "No companion deploys in an Archwing mission, so there is no companion weapon either.",
+               "mods": [],
+               "weaponMods": [],
+               "forma": "",
+               "capacity": "",
+               "weaponForma": "",
+               "weaponCapacity": "",
+               "notes": "Companions do not deploy in Archwing missions."
+            },
+            "vehicles": {
+               "archwing": {
+                  "name": "Amesha",
+                  "mods": [
+                     "Primed Morphic Transformer",
+                     "System Reroute",
+                     "Energy Amplifier",
+                     "Efficient Transferral",
+                     "Enhanced Durability",
+                     "Argon Plating",
+                     "Auxiliary Power",
+                     "Hyperion Thrusters"
+                  ],
+                  "forma": "3 Forma",
+                  "capacity": "59 of 60",
+                  "notes": "Warding Grace and Benevolent Decoy are the approach: slow the escorts, draw the fire, and save your hull for the core room, where your abilities stop working anyway."
+               },
+               "archgun": {
+                  "name": "Imperator Vandal",
+                  "mods": [
+                     "Primed Rubedo-Lined Barrel",
+                     "Primed Dual Rounds",
+                     "Parallax Scope",
+                     "Hollowed Bullets",
+                     "Critical Focus",
+                     "Automatic Trigger",
+                     "Primed Venomous Clip",
+                     "Electrified Barrel"
+                  ],
+                  "forma": "5 Forma",
+                  "capacity": "60 of 60",
+                  "arcanes": [
+                     "Primary Merciless"
+                  ],
+                  "notes": "Hitscan with a 300-round magazine, built Corrosive for the core and its power nodes. Nothing in the 30-to-40-second window is wasted on projectile travel or reloads."
+               },
+               "archmelee": {
+                  "name": "Centaur",
+                  "mods": [
+                     "Cutting Edge",
+                     "Tempered Blade",
+                     "Bleeding Edge",
+                     "Critical Meltdown",
+                     "Glacial Edge",
+                     "Poisonous Sting",
+                     "Furor",
+                     "Extend"
+                  ],
+                  "forma": "3 Forma",
+                  "capacity": "57 of 60",
+                  "notes": "Best of the Arch-melee pool, carried for the escorts on the way in. It has no role at the core."
+               },
+               "necramech": null,
+               "kdrive": null
+            },
+            "operator": {
+               "school": "None — Archwing missions lock the Operator out",
+               "nodes": "",
+               "amp": "",
+               "magus": "",
+               "ampArcanes": "",
+               "tektolyst": {
+                  "name": "",
+                  "arcane": "",
+                  "mods": []
+               }
+            },
+            "parazon": {
+               "name": "Parazon",
+               "mods": [],
+               "notes": "No Mercy kills or hack targets in this mission."
+            },
+            "extra": "",
+            "why": [
+               "Bring a Fomorian Disruptor — one player fires it inside to strip the core's shield. The Omega Isotopes for the next one drop from ordinary enemies on the planet the Fomorian is threatening.",
+               "Approach: Benevolent Decoy and Warding Grace carry you past the Dargyns, Dregs and Ogmas. Do not fly through a Zeplen's energy net — if it catches you, destroying the Zeplen is the only way out. Use the hull and the asteroids as cover when the siege laser charges.",
+               "Blow the two shield generators on the hull to get inside. Once in, one player fires the Disruptor and the core's damage window opens: 30 to 40 seconds depending on the planet.",
+               "Inside the window, shoot the core's 16 power nodes first: each one destroyed adds +25% damage against the core, up to +400%. Then put the Imperator Vandal on the core itself.",
+               "Your Archwing abilities are nullified within 350 m of the core, so the core fight is Arch-gun only — that is why the gun, not the Archwing, carries this build.",
+               "When the core dies you have 30 seconds to get 350 m clear. The mission completes if at least one Tenno escapes, but dying in the blast costs you the run — leave early.",
+               "Damage counts across the whole event, not per run: 1,000,000 total damage earns the Orokin Catalyst, on top of the 200,000 credits.",
+               "Strengths: the fastest node-and-core gun in the Archwing pool, on the one Archwing that can tank the approach.",
+               "Weaknesses: the Centaur is a formality — Arch-melee cannot reach the core fight — and if the Disruptor carrier goes down outside, the run stalls at the shield."
+            ],
+            "confidence": "",
+            "test": ""
          }
       },
       {
@@ -311,7 +3594,7 @@
             "Themed glyphs for 5 Debt-Bonds each."
          ],
          "loadout": {
-            "kind": "library",
+            "kind": "dedicated",
             "fitModes": [
                "Exterminate",
                "Defense",
@@ -319,6 +3602,592 @@
             ],
             "vehicles": [],
             "why": "Star Days has no mission of its own. The Debt-Bonds come from Orb Vallis bounties, which are mostly kill, defend and capture jobs, so Quick Builds that list those modes are shown. You can also buy Debt-Bonds from Ticker."
+         },
+         "build": {
+            "status": "Not yet team-reviewed",
+            "held": "",
+            "role": "Run Fortuna bounties end to end for Debt-Bonds: Cloud Walker between stages, the Twin on the defenses, and a clean answer for the Spy stages.",
+            "alsoFits": [],
+            "warframe": {
+               "name": "Wukong Prime",
+               "aura": "Growing Power",
+               "mods": [
+                  "Umbral Intensify",
+                  "Umbral Vitality",
+                  "Umbral Fiber",
+                  "Primed Continuity",
+                  "Primed Flow",
+                  "Adaptation",
+                  "Stretch",
+                  "Streamline"
+               ],
+               "exilus": "Power Drift",
+               "forma": "3 Forma (3 Umbra)",
+               "capacity": "71 of 74",
+               "formaPlan": {
+                  "total": 3,
+                  "regular": 0,
+                  "umbra": 3,
+                  "stance": 0,
+                  "remaining": 3,
+                  "used": 71,
+                  "capacity": 74,
+                  "rank": 30,
+                  "steps": [
+                     {
+                        "key": "s0",
+                        "mod": "Umbral Intensify",
+                        "pol": "U",
+                        "umbra": true
+                     },
+                     {
+                        "key": "s1",
+                        "mod": "Umbral Vitality",
+                        "pol": "U",
+                        "umbra": true
+                     },
+                     {
+                        "key": "s2",
+                        "mod": "Umbral Fiber",
+                        "pol": "U",
+                        "umbra": true
+                     }
+                  ],
+                  "plan": [
+                     {
+                        "key": "top",
+                        "mod": "Growing Power",
+                        "pol": "V",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "exilus",
+                        "mod": "Power Drift",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s0",
+                        "mod": "Umbral Intensify",
+                        "pol": "U",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s1",
+                        "mod": "Umbral Vitality",
+                        "pol": "U",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s2",
+                        "mod": "Umbral Fiber",
+                        "pol": "U",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s3",
+                        "mod": "Primed Continuity",
+                        "pol": "V",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s4",
+                        "mod": "Primed Flow",
+                        "pol": "-",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s5",
+                        "mod": "Adaptation",
+                        "pol": "D",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s6",
+                        "mod": "Stretch",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s7",
+                        "mod": "Streamline",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     }
+                  ]
+               },
+               "arcanes": [
+                  "Molt Augmented",
+                  "Arcane Energize"
+               ],
+               "helminth": null,
+               "shards": [
+                  {
+                     "color": "Crimson",
+                     "tau": true,
+                     "bonus": "ability_strength"
+                  },
+                  {
+                     "color": "Crimson",
+                     "tau": true,
+                     "bonus": "ability_strength"
+                  },
+                  {
+                     "color": "Crimson",
+                     "tau": true,
+                     "bonus": "ability_strength"
+                  },
+                  {
+                     "color": "Azure",
+                     "tau": true,
+                     "bonus": "armor"
+                  },
+                  {
+                     "color": "Azure",
+                     "tau": true,
+                     "bonus": "armor"
+                  }
+               ]
+            },
+            "primary": {
+               "name": "Acceltra Prime",
+               "mods": [
+                  "Serration",
+                  "Galvanized Chamber",
+                  "Critical Delay",
+                  "Vital Sense",
+                  "Primed Cryo Rounds",
+                  "Malignant Force",
+                  "Hunter Munitions",
+                  "Vile Acceleration"
+               ],
+               "exilus": "Vigilante Supplies",
+               "stance": "",
+               "forma": "4 Forma",
+               "capacity": "59 of 60",
+               "formaPlan": {
+                  "total": 4,
+                  "regular": 4,
+                  "umbra": 0,
+                  "stance": 0,
+                  "remaining": 1,
+                  "used": 59,
+                  "capacity": 60,
+                  "rank": 30,
+                  "steps": [
+                     {
+                        "key": "s2",
+                        "mod": "Critical Delay",
+                        "pol": "-",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s3",
+                        "mod": "Vital Sense",
+                        "pol": "V",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s4",
+                        "mod": "Primed Cryo Rounds",
+                        "pol": "D",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s6",
+                        "mod": "Hunter Munitions",
+                        "pol": "V",
+                        "umbra": false
+                     }
+                  ],
+                  "plan": [
+                     {
+                        "key": "exilus",
+                        "mod": "Vigilante Supplies",
+                        "pol": "-",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s0",
+                        "mod": "Serration",
+                        "pol": "V",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s1",
+                        "mod": "Galvanized Chamber",
+                        "pol": "V",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s2",
+                        "mod": "Critical Delay",
+                        "pol": "-",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s3",
+                        "mod": "Vital Sense",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s4",
+                        "mod": "Primed Cryo Rounds",
+                        "pol": "D",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s5",
+                        "mod": "Malignant Force",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s6",
+                        "mod": "Hunter Munitions",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s7",
+                        "mod": "Vile Acceleration",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     }
+                  ]
+               },
+               "arcane": "Primary Merciless",
+               "incarnon": "",
+               "notes": "The stage clearer: Exterminate, Case Capture and Drone Hijack all pay in dead Corpus, and rockets are the fastest way to make them."
+            },
+            "secondary": {
+               "name": "Kuva Nukor",
+               "mods": [
+                  "Hornet Strike",
+                  "Galvanized Diffusion",
+                  "Galvanized Shot",
+                  "Lethal Torrent",
+                  "Pistol Pestilence",
+                  "Jolt",
+                  "Frostbite",
+                  "Pistol Elementalist"
+               ],
+               "exilus": "Lethal Momentum",
+               "arcane": "Secondary Merciless",
+               "incarnon": "",
+               "stance": "",
+               "forma": "2 Forma",
+               "capacity": "68 of 68",
+               "formaPlan": {
+                  "total": 2,
+                  "regular": 2,
+                  "umbra": 0,
+                  "stance": 0,
+                  "remaining": 0,
+                  "used": 68,
+                  "capacity": 68,
+                  "rank": 34,
+                  "steps": [
+                     {
+                        "key": "s1",
+                        "mod": "Galvanized Diffusion",
+                        "pol": "V",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s2",
+                        "mod": "Galvanized Shot",
+                        "pol": "D",
+                        "umbra": false
+                     }
+                  ],
+                  "plan": [
+                     {
+                        "key": "exilus",
+                        "mod": "Lethal Momentum",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s0",
+                        "mod": "Hornet Strike",
+                        "pol": "V",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s1",
+                        "mod": "Galvanized Diffusion",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s2",
+                        "mod": "Galvanized Shot",
+                        "pol": "D",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s3",
+                        "mod": "Lethal Torrent",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s4",
+                        "mod": "Pistol Pestilence",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s5",
+                        "mod": "Jolt",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s6",
+                        "mod": "Frostbite",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s7",
+                        "mod": "Pistol Elementalist",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     }
+                  ]
+               },
+               "notes": "Primes whatever the Celestial Twin is fighting, and chains through the Coildrive defense packs."
+            },
+            "melee": {
+               "name": "Praedos",
+               "mods": [
+                  "Primed Pressure Point",
+                  "Condition Overload",
+                  "Blood Rush",
+                  "Weeping Wounds",
+                  "Organ Shatter",
+                  "Primed Reach",
+                  "Primed Fever Strike",
+                  "North Wind"
+               ],
+               "exilus": "",
+               "stance": "Sovereign Outcast",
+               "forma": "4 Forma",
+               "capacity": "66 of 70",
+               "formaPlan": {
+                  "total": 4,
+                  "regular": 4,
+                  "umbra": 0,
+                  "stance": 1,
+                  "remaining": 4,
+                  "used": 66,
+                  "capacity": 70,
+                  "rank": 30,
+                  "steps": [
+                     {
+                        "key": "s1",
+                        "mod": "Condition Overload",
+                        "pol": "V",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s2",
+                        "mod": "Blood Rush",
+                        "pol": "V",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s5",
+                        "mod": "Primed Reach",
+                        "pol": "V",
+                        "umbra": false
+                     },
+                     {
+                        "key": "top",
+                        "mod": "Sovereign Outcast",
+                        "pol": "-",
+                        "stance": true
+                     }
+                  ],
+                  "plan": [
+                     {
+                        "key": "top",
+                        "mod": "Sovereign Outcast",
+                        "pol": "-",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "exilus",
+                        "mod": "",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s0",
+                        "mod": "Primed Pressure Point",
+                        "pol": "V",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s1",
+                        "mod": "Condition Overload",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s2",
+                        "mod": "Blood Rush",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s3",
+                        "mod": "Weeping Wounds",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s4",
+                        "mod": "Organ Shatter",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s5",
+                        "mod": "Primed Reach",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s6",
+                        "mod": "Primed Fever Strike",
+                        "pol": "-",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s7",
+                        "mod": "North Wind",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     }
+                  ]
+               },
+               "arcane": "Melee Influence",
+               "incarnon": "",
+               "notes": "Carried for its Incarnon perks — parkour velocity and sprint speed — for the Cache Recovery circles and the Rescue run."
+            },
+            "companion": {
+               "name": "Carrier Prime",
+               "weapon": "Sweeper Prime",
+               "mods": [
+                  "Primed Regen",
+                  "Enhanced Vitality",
+                  "Metal Fiber",
+                  "Vacuum",
+                  "Ammo Case",
+                  "Looter",
+                  "Synth Deconstruct",
+                  "Manifold Bond",
+                  "Mystic Bond",
+                  "Medi-Ray"
+               ],
+               "weaponMods": [
+                  "Primed Point Blank",
+                  "Hell's Chamber",
+                  "Galvanized Savvy",
+                  "Primed Ravage",
+                  "Critical Deceleration",
+                  "Primed Chilling Grasp",
+                  "Shell Shock",
+                  "Blaze"
+               ],
+               "forma": "7 Forma",
+               "capacity": "58 of 60",
+               "weaponForma": "6 Forma",
+               "weaponCapacity": "57 of 60",
+               "notes": "Looter cracks the containers around each Cache Recovery stage, and Ammo Case keeps the Acceltra fed through the long stages. Companion Forma follows the set's drain with no innate polarities assumed — innate matches can only lower it. Read the Arsenal bar."
+            },
+            "vehicles": {
+               "archwing": null,
+               "archgun": null,
+               "archmelee": null,
+               "necramech": null,
+               "kdrive": null
+            },
+            "operator": {
+               "school": "Zenurik",
+               "nodes": "Wellspring, Temporal Drag, Inner Might",
+               "amp": "Klamora Prism, Phahd Scaffold, Certus Brace",
+               "magus": "Magus Elevate, Magus Repair",
+               "ampArcanes": "Eternal Eradicate, Eternal Onslaught",
+               "tektolyst": {
+                  "name": "Lorak",
+                  "arcane": "",
+                  "mods": []
+               }
+            },
+            "parazon": {
+               "name": "Parazon",
+               "mods": [
+                  "Blood For Energy",
+                  "Blood For Life",
+                  "Out Of Sight"
+               ],
+               "notes": "Blood for Energy and Blood for Life turn Mercy kills into energy and health; Out of Sight gives a short invisibility window after each one."
+            },
+            "extra": "",
+            "why": [
+               "Star Days pays in Debt-Bonds, and the shop takes Training, Shelter and Medical — Tiers 1 to 3. Bonds no longer drop from stage 1: they sit in stages 2 and 3 and, above all, the final stage (46% for Training, 37.5% for Shelter and Medical), with an extra final-stage roll if you complete every bonus objective. Finish bounties; do not farm first stages.",
+               "Cloud Walker is the Vallis engine: it crosses the map faster than any sprint, passes the Spy vaults' lasers without tripping them, and heals you on the way. The Celestial Twin holds the Coildrive defense and Excavation stages while you work the objectives.",
+               "The Acceltra clears the Exterminate and Case Capture stages; the Nukor primes anything the Twin is fighting. Praedos's Incarnon perks cover the on-foot stages — Cache Recovery is a 7-minute timer across a wide circle.",
+               "Carrier Prime is here for Cache Recovery and the long stages: Looter cracks the containers around each cache, and Ammo Case keeps the Acceltra fed.",
+               "Steel Path bounties pay the same Familial bond rate as Tier 5 at level 100 — for bonds, the normal tiers are the faster farm. Run Steel Path only if you want the fight.",
+               "Strengths: every stage type in the Fortuna pool has an answer in one kit, and travel time between stages is as low as the Vallis allows.",
+               "Weaknesses: the Twin wanders — on the Rescue stage it can kill things you were avoiding for a bonus objective. Dismiss it when a bonus asks for a quiet stage."
+            ],
+            "confidence": "",
+            "test": ""
          }
       },
       {
@@ -344,7 +4213,7 @@
             "Weapon mods Vile Discharge (Embolist) and Sentient Surge (Ocucor), 50 Tokens each. Also glyphs, sigils, noggles and decorations."
          ],
          "loadout": {
-            "kind": "library",
+            "kind": "dedicated",
             "fitModes": [
                "Exterminate",
                "Defense",
@@ -352,6 +4221,609 @@
             ],
             "vehicles": [],
             "why": "Naberus has no mission of its own. Mother Tokens come from Cambion Drift bounties, which are mostly kill, defend and capture jobs, so Quick Builds that list those modes are shown."
+         },
+         "build": {
+            "status": "Not yet team-reviewed",
+            "held": "",
+            "role": "Mother's Tier 5 bounties are a density game: Spores, Toxic Lash and Roar turn the Drift's hordes into the reward, stage after stage.",
+            "alsoFits": [],
+            "warframe": {
+               "name": "Saryn Prime",
+               "aura": "Growing Power",
+               "mods": [
+                  "Umbral Intensify",
+                  "Umbral Vitality",
+                  "Blind Rage",
+                  "Transient Fortitude",
+                  "Primed Continuity",
+                  "Overextended",
+                  "Stretch",
+                  "Adaptation"
+               ],
+               "exilus": "Power Drift",
+               "forma": "4 Forma (2 Umbra)",
+               "capacity": "65 of 67",
+               "formaPlan": {
+                  "total": 4,
+                  "regular": 2,
+                  "umbra": 2,
+                  "stance": 0,
+                  "remaining": 2,
+                  "used": 65,
+                  "capacity": 67,
+                  "rank": 30,
+                  "steps": [
+                     {
+                        "key": "s0",
+                        "mod": "Umbral Intensify",
+                        "pol": "U",
+                        "umbra": true
+                     },
+                     {
+                        "key": "s1",
+                        "mod": "Umbral Vitality",
+                        "pol": "U",
+                        "umbra": true
+                     },
+                     {
+                        "key": "s3",
+                        "mod": "Transient Fortitude",
+                        "pol": "V",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s4",
+                        "mod": "Primed Continuity",
+                        "pol": "V",
+                        "umbra": false
+                     }
+                  ],
+                  "plan": [
+                     {
+                        "key": "top",
+                        "mod": "Growing Power",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "exilus",
+                        "mod": "Power Drift",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s0",
+                        "mod": "Umbral Intensify",
+                        "pol": "U",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s1",
+                        "mod": "Umbral Vitality",
+                        "pol": "U",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s2",
+                        "mod": "Blind Rage",
+                        "pol": "V",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s3",
+                        "mod": "Transient Fortitude",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s4",
+                        "mod": "Primed Continuity",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s5",
+                        "mod": "Overextended",
+                        "pol": "D",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s6",
+                        "mod": "Stretch",
+                        "pol": "-",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s7",
+                        "mod": "Adaptation",
+                        "pol": "D",
+                        "forma": false,
+                        "rel": "match"
+                     }
+                  ]
+               },
+               "arcanes": [
+                  "Molt Augmented",
+                  "Arcane Energize"
+               ],
+               "helminth": {
+                  "ability": "Roar",
+                  "source": "Rhino",
+                  "replaces": "Molt"
+               },
+               "shards": [
+                  {
+                     "color": "Crimson",
+                     "tau": true,
+                     "bonus": "ability_strength"
+                  },
+                  {
+                     "color": "Crimson",
+                     "tau": true,
+                     "bonus": "ability_strength"
+                  },
+                  {
+                     "color": "Crimson",
+                     "tau": true,
+                     "bonus": "ability_strength"
+                  },
+                  {
+                     "color": "Emerald",
+                     "tau": true,
+                     "bonus": "toxin_status_damage"
+                  },
+                  {
+                     "color": "Emerald",
+                     "tau": true,
+                     "bonus": "toxin_status_damage"
+                  }
+               ]
+            },
+            "primary": {
+               "name": "Phantasma Prime",
+               "mods": [
+                  "Galvanized Hell",
+                  "Galvanized Savvy",
+                  "Primed Point Blank",
+                  "Incendiary Coat",
+                  "Toxic Barrage",
+                  "Scattering Inferno",
+                  "Primed Ravage",
+                  "Critical Deceleration"
+               ],
+               "exilus": "Galvanized Acceleration",
+               "stance": "",
+               "forma": "3 Forma",
+               "capacity": "59 of 60",
+               "formaPlan": {
+                  "total": 3,
+                  "regular": 3,
+                  "umbra": 0,
+                  "stance": 0,
+                  "remaining": 1,
+                  "used": 59,
+                  "capacity": 60,
+                  "rank": 30,
+                  "steps": [
+                     {
+                        "key": "s1",
+                        "mod": "Galvanized Savvy",
+                        "pol": "D",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s6",
+                        "mod": "Primed Ravage",
+                        "pol": "V",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s7",
+                        "mod": "Critical Deceleration",
+                        "pol": "V",
+                        "umbra": false
+                     }
+                  ],
+                  "plan": [
+                     {
+                        "key": "exilus",
+                        "mod": "Galvanized Acceleration",
+                        "pol": "V",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s0",
+                        "mod": "Galvanized Hell",
+                        "pol": "V",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s1",
+                        "mod": "Galvanized Savvy",
+                        "pol": "D",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s2",
+                        "mod": "Primed Point Blank",
+                        "pol": "V",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s3",
+                        "mod": "Incendiary Coat",
+                        "pol": "-",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s4",
+                        "mod": "Toxic Barrage",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s5",
+                        "mod": "Scattering Inferno",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s6",
+                        "mod": "Primed Ravage",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s7",
+                        "mod": "Critical Deceleration",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     }
+                  ]
+               },
+               "arcane": "Primary Merciless",
+               "incarnon": "",
+               "notes": "Gas is the Drift pick: the faction is weak to it, and the Phantasma's wide status hose lays it over whole packs for Toxic Lash and Condition Overload."
+            },
+            "secondary": {
+               "name": "Epitaph Prime",
+               "mods": [
+                  "Galvanized Diffusion",
+                  "Galvanized Shot",
+                  "Primed Pistol Gambit",
+                  "Primed Target Cracker",
+                  "Lethal Torrent",
+                  "Primed Heated Charge",
+                  "Pistol Pestilence",
+                  "Frostbite"
+               ],
+               "exilus": "Lethal Momentum",
+               "stance": "",
+               "forma": "4 Forma",
+               "capacity": "58 of 60",
+               "formaPlan": {
+                  "total": 4,
+                  "regular": 4,
+                  "umbra": 0,
+                  "stance": 0,
+                  "remaining": 2,
+                  "used": 58,
+                  "capacity": 60,
+                  "rank": 30,
+                  "steps": [
+                     {
+                        "key": "s1",
+                        "mod": "Galvanized Shot",
+                        "pol": "D",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s2",
+                        "mod": "Primed Pistol Gambit",
+                        "pol": "V",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s3",
+                        "mod": "Primed Target Cracker",
+                        "pol": "V",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s4",
+                        "mod": "Lethal Torrent",
+                        "pol": "V",
+                        "umbra": false
+                     }
+                  ],
+                  "plan": [
+                     {
+                        "key": "exilus",
+                        "mod": "Lethal Momentum",
+                        "pol": "V",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s0",
+                        "mod": "Galvanized Diffusion",
+                        "pol": "V",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s1",
+                        "mod": "Galvanized Shot",
+                        "pol": "D",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s2",
+                        "mod": "Primed Pistol Gambit",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s3",
+                        "mod": "Primed Target Cracker",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s4",
+                        "mod": "Lethal Torrent",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s5",
+                        "mod": "Primed Heated Charge",
+                        "pol": "-",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s6",
+                        "mod": "Pistol Pestilence",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s7",
+                        "mod": "Frostbite",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     }
+                  ]
+               },
+               "arcane": "Secondary Merciless",
+               "incarnon": "",
+               "notes": "Primes the Saxum Rex and the escort-stage packs; its Blast and Cold slow the Jugulus and Carnis charges."
+            },
+            "melee": {
+               "name": "Kronen Prime",
+               "mods": [
+                  "Primed Pressure Point",
+                  "Condition Overload",
+                  "Blood Rush",
+                  "Weeping Wounds",
+                  "Organ Shatter",
+                  "Primed Reach",
+                  "Primed Fever Strike",
+                  "North Wind"
+               ],
+               "exilus": "",
+               "stance": "Sovereign Outcast",
+               "forma": "4 Forma",
+               "capacity": "66 of 70",
+               "formaPlan": {
+                  "total": 4,
+                  "regular": 4,
+                  "umbra": 0,
+                  "stance": 1,
+                  "remaining": 4,
+                  "used": 66,
+                  "capacity": 70,
+                  "rank": 30,
+                  "steps": [
+                     {
+                        "key": "s1",
+                        "mod": "Condition Overload",
+                        "pol": "V",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s2",
+                        "mod": "Blood Rush",
+                        "pol": "V",
+                        "umbra": false
+                     },
+                     {
+                        "key": "s5",
+                        "mod": "Primed Reach",
+                        "pol": "V",
+                        "umbra": false
+                     },
+                     {
+                        "key": "top",
+                        "mod": "Sovereign Outcast",
+                        "pol": "-",
+                        "stance": true
+                     }
+                  ],
+                  "plan": [
+                     {
+                        "key": "top",
+                        "mod": "Sovereign Outcast",
+                        "pol": "-",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "exilus",
+                        "mod": "",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s0",
+                        "mod": "Primed Pressure Point",
+                        "pol": "V",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s1",
+                        "mod": "Condition Overload",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s2",
+                        "mod": "Blood Rush",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s3",
+                        "mod": "Weeping Wounds",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s4",
+                        "mod": "Organ Shatter",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     },
+                     {
+                        "key": "s5",
+                        "mod": "Primed Reach",
+                        "pol": "V",
+                        "forma": true,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s6",
+                        "mod": "Primed Fever Strike",
+                        "pol": "-",
+                        "forma": false,
+                        "rel": "match"
+                     },
+                     {
+                        "key": "s7",
+                        "mod": "North Wind",
+                        "pol": "",
+                        "forma": false,
+                        "rel": "none"
+                     }
+                  ]
+               },
+               "arcane": "Melee Influence",
+               "incarnon": "",
+               "notes": "The close game: Jugulus globs and Tendril Drones punish standing still at range, and the Kronen clears what reaches her."
+            },
+            "companion": {
+               "name": "Dethcube Prime",
+               "weapon": "Deth Machine Rifle Prime",
+               "mods": [
+                  "Primed Regen",
+                  "Enhanced Vitality",
+                  "Metal Fiber",
+                  "Vacuum",
+                  "Energy Generator",
+                  "Vaporize",
+                  "Synth Deconstruct",
+                  "Manifold Bond",
+                  "Mystic Bond",
+                  "Medi-Ray"
+               ],
+               "weaponMods": [
+                  "Serration",
+                  "Split Chamber",
+                  "Point Strike",
+                  "Vital Sense",
+                  "Primed Cryo Rounds",
+                  "Malignant Force",
+                  "Hellfire",
+                  "Hammer Shot"
+               ],
+               "forma": "7 Forma",
+               "capacity": "59 of 60",
+               "weaponForma": "5 Forma",
+               "weaponCapacity": "59 of 60",
+               "notes": "Energy Generator is the engine room: assists drop energy orbs, and Saryn spends energy on everything. Its rifle primes Viral for Condition Overload on the units that are not immune. Companion Forma follows the set's drain with no innate polarities assumed — innate matches can only lower it. Read the Arsenal bar."
+            },
+            "vehicles": {
+               "archwing": null,
+               "archgun": null,
+               "archmelee": null,
+               "necramech": null,
+               "kdrive": null
+            },
+            "operator": {
+               "school": "Zenurik",
+               "nodes": "Wellspring, Temporal Drag, Inner Might",
+               "amp": "Klamora Prism, Phahd Scaffold, Certus Brace",
+               "magus": "Magus Elevate, Magus Repair",
+               "ampArcanes": "Eternal Eradicate, Eternal Onslaught",
+               "tektolyst": {
+                  "name": "Lorak",
+                  "arcane": "",
+                  "mods": []
+               }
+            },
+            "parazon": {
+               "name": "Parazon",
+               "mods": [
+                  "Blood For Energy",
+                  "Blood For Life",
+                  "Out Of Sight"
+               ],
+               "notes": "Blood for Energy and Blood for Life turn Mercy kills into energy and health; Out of Sight gives a short invisibility window after each one."
+            },
+            "extra": "",
+            "why": [
+               "Run Tier 5 (level 40-60) or Steel Path from Mother's board, in the Necralisk or at her spots out in the Drift — no trip back to town between runs. Every stage pays Mother Tokens, bonus objectives pay more, and finishing every bonus adds an extra final-stage roll. Tokens are the whole event: Grandmother's Nights of Naberus shop takes nothing else.",
+               "The Drift's Infested are resistant to Viral, and the big units — Carnis, Jugulus, Saxum and their Rex forms — are immune to Viral status outright. This build does not lean on Viral: Spores spread Corrosive, Toxic Lash adds Toxin to every hit, and the Phantasma is built for Gas, which the Drift's Infested are weak to.",
+               "Keep Spores on three or more enemies at all times and let the density work: Liberation is a control gauge that falls as Infested crowd the zone, and the Hive stages only open each hive's carapace when its spawned pack is dead. Both are kill-speed checks, and Spores are the fastest kill engine in this tileset.",
+               "For the Assassinate stage, feed the Cauldron and fight the Deimos Saxum Rex inside its area — Roar and the Epitaph's priming make the Rex the shortest fight in the bounty.",
+               "Skip the Archwing between stages: the Drift's Infested shoot homing projectiles at airborne targets, and one hit usually puts you on the ground. The Drift is small — run it.",
+               "Dethcube's Energy Generator keeps Saryn casting through five stages; Vaporize covers the moments the packs reach you.",
+               "Strengths: the highest sustained clear speed available for the Drift's density, with the element plan built around the faction's actual resistances.",
+               "Weaknesses: Spores need a few seconds and a living pack to ramp — the first stage of a run is her slowest, and a squadmate who clears the pack starves the spread. She also gives up Molt's status cleanse for Roar; watch the Toxin procs from Venin Mutalists."
+            ],
+            "confidence": "",
+            "test": ""
          }
       },
       {
