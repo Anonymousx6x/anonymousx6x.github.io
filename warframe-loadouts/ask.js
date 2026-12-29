@@ -135,6 +135,10 @@
               <p><button type="submit" class="act primary" id="ask-send">Ask</button>
               <span class="muted" id="ask-status" role="status"></span></p>
             </form>
+            <div class="ask-examples">
+              <p class="muted small">Try one of these:</p>
+              <div class="chips">${["Where do I farm Argon Crystals?", "What is a good Nekros Prime build?", "How does Heat Inheritance work?", "What is live right now?"].map((q) => `<button type="button" class="chip" data-ask-example="${esc(q)}">${esc(q)}</button>`).join("")}</div>
+            </div>
             <div id="ask-thread" aria-live="polite"></div>
           </div>
           <div id="ask-pane-feedback" role="tabpanel" aria-labelledby="ask-tab-feedback" hidden>
@@ -164,6 +168,16 @@
       if (event.target === overlay || event.target.closest("[data-close-ask]")) closeDrawer();
       const tab = event.target.closest("[data-ask-tab]");
       if (tab) switchTab(tab.dataset.askTab);
+      const example = event.target.closest("[data-ask-example]");
+      if (example) {
+        const input = $("ask-input");
+        const form = $("ask-form");
+        if (input && form) {
+          input.value = example.dataset.askExample || "";
+          if (form.requestSubmit) form.requestSubmit();
+          else onAsk({ preventDefault() {} });
+        }
+      }
     });
     $("ask-form").addEventListener("submit", onAsk);
     $("feedback-form").addEventListener("submit", onFeedbackSubmit);
@@ -516,6 +530,21 @@
       if (isPersonalResponse(answer)) answer = REFUSAL;
       const md = (t) => esc(t).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>").replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\n/g, "<br>");
       answerBox.innerHTML = String(answer).split(/\n{2,}/).map((p) => `<p>${md(p)}</p>`).join("");
+      /* Candidate #42 (owner-approved): two short follow-ups under
+         each real answer, picked from the question's own topic.
+         Game questions only; the refusal and error paths get none. */
+      if (answer !== REFUSAL) {
+        const q = question.toLowerCase();
+        const followUps = /farm|where do i get|where can i get|drop/.test(q)
+          ? ["What build is best for farming that?", "Is Steel Path better for that farm?"]
+          : /build|loadout|setup/.test(q)
+            ? ["Where do I farm the mods in that build?", "Is there a cheaper version of that build?"]
+            : ["What is a good build for that?", "Where do I farm that?"];
+        const fu = document.createElement("div");
+        fu.className = "ask-followups";
+        fu.innerHTML = `<span class="muted small">Follow up:</span> ` + followUps.map((f) => `<button type="button" class="chip" data-ask-example="${esc(f)}">${esc(f)}</button>`).join(" ");
+        answerBox.appendChild(fu);
+      }
       status.textContent = "";
       input.value = "";
     } catch (err) {
