@@ -18,7 +18,7 @@
    "strike": {
     "name": "Cogron Tauron Strike",
     "ranks": [
-     "Summon forth Cogron from the Void and brandish the mighty hammer, slamming it into the ground to create a cataclysmic shockwave that ripples 1 times.",
+     "Summon forth Cogron from the Void and brandish the mighty hammer, slamming it into the ground to create a cataclysmic shockwave that ripples once.",
      "Summon forth Cogron from the Void and brandish the mighty hammer, slamming it into the ground to create a cataclysmic shockwave that ripples 2 times.",
      "Summon forth Cogron from the Void and brandish the mighty hammer, slamming it into the ground to create a cataclysmic shockwave that ripples 3 times.",
      "Summon forth Cogron from the Void and brandish the mighty hammer, slamming it into the ground to create a cataclysmic shockwave that ripples 4 times."
@@ -125,7 +125,7 @@
       "effect": "+300 Operator Health."
      },
      {
-      "name": "Talseek-An",
+      "name": "Talsek-An",
       "school": "Unairu",
       "effect": "Prevents knockdowns: the Operator automatically enters Void Mode for 3 seconds instead, on a 7.5s cooldown."
      },
@@ -151,7 +151,7 @@
     ],
     "cons": [
      "Four of the five mod seats go to survival: the Amp itself gets only Ubri-Kaneph, so Operator damage between Strikes is the weakest here.",
-     "Da-Ren's bonus wants Unairu mods, and this build seats only one (Talseek-An), so Da-Ren earns only +30 of a possible +120.",
+     "Da-Ren's bonus wants Unairu mods, and this build seats only one (Talsek-An), so Da-Ren earns only +30 of a possible +120.",
      "The Strike needs charge time in close range: against spread-out enemies it underperforms the ranged artifacts."
     ]
    }
@@ -420,7 +420,7 @@
       "effect": "+300 Operator Shields, plus +30 for each Unairu school mod equipped on the artifact."
      },
      {
-      "name": "Talseek-An",
+      "name": "Talsek-An",
       "school": "Unairu",
       "effect": "Prevents knockdowns: the Operator automatically enters Void Mode for 3 seconds instead, on a 7.5s cooldown."
      },
@@ -451,7 +451,7 @@
     ],
     "cons": [
      "No Amp damage mods at all: the Operator's own damage between Strikes is the lowest of the five.",
-     "Da-Ren's bonus counts Unairu mods and only one is seated (Talseek-An), so it earns +30 of a possible +120.",
+     "Da-Ren's bonus counts Unairu mods and only one is seated (Talsek-An), so it earns +30 of a possible +120.",
      "The vortex only pulls enemies the splash ragdolled: a pack outside its 20 m splash is untouched, so placement is the whole play."
     ]
    }
