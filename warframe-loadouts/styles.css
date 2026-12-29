@@ -1850,3 +1850,11 @@ body.sheet-open { overflow: hidden; }
 .live-more { margin-top: 12px; border: 1px solid var(--line); border-radius: var(--radius); padding: 4px 12px 12px; }
 .live-more summary { cursor: pointer; font-weight: 650; min-height: 44px; display: flex; align-items: center; }
 .live-more .live-grid { margin-top: 8px; }
+
+/* ---------- Search page totals, Show all, active hit (candidates #6, #7) ---------- */
+.search-all-row { margin: 10px 4px 2px; text-align: right; }
+.search-more-row { margin: 8px 0 2px; }
+.search-hit.active {
+  border-color: var(--magenta);
+  background: linear-gradient(180deg, rgba(168, 85, 247, 0.14), rgba(168, 85, 247, 0.04)), var(--surface);
+}

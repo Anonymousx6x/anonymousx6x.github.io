@@ -27,6 +27,7 @@ const state = {
   companionStep: {},
   companionStepSlug: null,
   homeQ: "",
+  searchExpanded: {},
   learnSlug: null,
   listQ: { warframes: "", weapons: "", companions: "", activities: "", loadouts: "", hubloadouts: "" },
   wpClass: "",
@@ -851,31 +852,91 @@ function searchHits(q) {
   return window.WFSearch.search(index, q, 36);
 }
 
-function renderSearchHtml(q) {
-  const results = searchHits(q);
+function searchHitsFull(q) {
+  const index = ensureSearchIndex();
+  if (!index || !window.WFSearch) return [];
+  return window.WFSearch.search(index, q, 2000);
+}
+
+/* Search results render two ways from the same hits (improvement
+   candidates #6 and #7): the header dropdown stays a short list, and
+   the Search page is the full view — every group with its total, the
+   first rows shown, and a Show all button per group that opens the
+   rest in place. Every hit carries role="option" with an id, so the
+   input can point at the arrow-key active hit through
+   aria-activedescendant; the id prefix differs per container so the
+   two never collide. */
+function renderSearchHtml(q, pageMode) {
+  const results = pageMode ? searchHitsFull(q) : searchHits(q);
   if (!String(q || "").trim()) return "";
   if (!results.length) return `<p class="muted home-none">Nothing matches that yet. Try a Warframe, weapon, companion, mod, activity, or This Week.</p>`;
   const groups = window.WFSearch.groupResults(results);
+  const prefix = pageMode ? "sp" : "sd";
+  let n = 0;
   const hitRow = (item) => {
+    const id = `${prefix}-hit-${n++}`;
     const thumb = window.WFImages ? window.WFImages.html(item.title.replace(/ · .*$/, ""), "wf-thumb wf-thumb-sm") : "";
     if (item.group === "Mods" || item.group === "Arcanes") {
       const kind = item.group === "Arcanes" ? "arcane" : "mod";
-      return `<li><button type="button" class="search-hit as-btn" data-mod-detail="${escapeHtml(item.title)}" data-mod-kind="${kind}">${thumb}<span>${escapeHtml(item.title)}</span><span class="muted small">${escapeHtml(item.subtitle || "")} · tap for stats and Where to Farm</span></button></li>`;
+      return `<li><button type="button" class="search-hit as-btn" id="${id}" role="option" aria-selected="false" data-mod-detail="${escapeHtml(item.title)}" data-mod-kind="${kind}">${thumb}<span>${escapeHtml(item.title)}</span><span class="muted small">${escapeHtml(item.subtitle || "")} · tap for stats and Where to Farm</span></button></li>`;
     }
-    return `<li><a class="search-hit" href="${escapeHtml(item.href)}">${thumb}<span>${escapeHtml(item.title)}</span><span class="muted small">${escapeHtml(item.subtitle || "")}</span></a></li>`;
+    return `<li><a class="search-hit" id="${id}" role="option" aria-selected="false" href="${escapeHtml(item.href)}">${thumb}<span>${escapeHtml(item.title)}</span><span class="muted small">${escapeHtml(item.subtitle || "")}</span></a></li>`;
   };
-  return `<div class="search-results">${groups.map((g) => `<h3 class="search-group">${escapeHtml(g.group)}</h3><ul class="search-list">${g.items.map(hitRow).join("")}</ul>`).join("")}</div>`;
+  if (!pageMode) {
+    return `<div class="search-results">${groups.map((g) => `<h3 class="search-group">${escapeHtml(g.group)}</h3><ul class="search-list">${g.items.map(hitRow).join("")}</ul>`).join("")}</div>`;
+  }
+  return `<div class="search-results">${groups.map((g) => {
+    const open = !!state.searchExpanded[g.group];
+    const shown = open ? g.items : g.items.slice(0, 8);
+    const more = g.items.length > shown.length
+      ? `<p class="search-more-row"><button type="button" class="act" data-search-showall="${escapeHtml(g.group)}">Show all ${g.items.length} in ${escapeHtml(g.group)}</button></p>`
+      : "";
+    return `<h3 class="search-group">${escapeHtml(g.group)} · ${g.items.length} result${g.items.length === 1 ? "" : "s"}</h3><ul class="search-list">${shown.map(hitRow).join("")}</ul>${more}`;
+  }).join("")}</div>`;
+}
+
+let searchActiveIndex = -1;
+
+function dropHits() {
+  return [...document.querySelectorAll("#global-search-drop .search-hit")];
+}
+
+function setSearchActive(i, hits) {
+  hits = hits || dropHits();
+  searchActiveIndex = i < 0 || !hits.length ? -1 : Math.min(i, hits.length - 1);
+  hits.forEach((el, j) => {
+    const on = j === searchActiveIndex;
+    el.classList.toggle("active", on);
+    el.setAttribute("aria-selected", on ? "true" : "false");
+    if (on && el.scrollIntoView) el.scrollIntoView({ block: "nearest" });
+  });
+  const input = $("global-search-input");
+  if (input) {
+    if (searchActiveIndex >= 0 && hits[searchActiveIndex]) input.setAttribute("aria-activedescendant", hits[searchActiveIndex].id);
+    else input.removeAttribute("aria-activedescendant");
+  }
+}
+
+function resetSearchActive() {
+  searchActiveIndex = -1;
+  const input = $("global-search-input");
+  if (input) input.removeAttribute("aria-activedescendant");
 }
 
 function renderHomeResults() {
   const drop = $("global-search-drop");
   const page = $("search-page-results");
-  const html = renderSearchHtml(state.homeQ || "");
+  const dropHtml = renderSearchHtml(state.homeQ || "", false);
   if (drop) {
-    drop.innerHTML = html;
-    drop.classList.toggle("hidden", !html);
+    drop.innerHTML = dropHtml ? dropHtml + `<p class="search-all-row"><a href="#search">See all results</a></p>` : "";
+    drop.classList.toggle("hidden", !dropHtml);
   }
-  if (page) page.innerHTML = html || `<p class="muted">Type a name, alias, mod, or activity.</p>`;
+  if (page) {
+    page.innerHTML = String(state.homeQ || "").trim()
+      ? renderSearchHtml(state.homeQ || "", true)
+      : `<p class="muted">Type a name, alias, mod, or activity.</p>`;
+  }
+  resetSearchActive();
   if (window.WFImages) window.WFImages.bind(document);
 }
 
@@ -2552,11 +2613,31 @@ async function init() {
       jumpTopSearch();
     });
     searchInput.addEventListener("input", () => {
+      if (state.homeQ !== searchInput.value) state.searchExpanded = {};
       state.homeQ = searchInput.value;
       renderHomeResults();
     });
     searchInput.addEventListener("focus", () => {
       if (state.homeQ) renderHomeResults();
+    });
+    searchInput.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        const hits = dropHits();
+        if (!hits.length) return;
+        event.preventDefault();
+        setSearchActive(searchActiveIndex + (event.key === "ArrowDown" ? 1 : -1), hits);
+      } else if (event.key === "Enter") {
+        const hits = dropHits();
+        if (searchActiveIndex >= 0 && hits[searchActiveIndex]) {
+          event.preventDefault();
+          const el = hits[searchActiveIndex];
+          hideSearchDrop();
+          el.click();
+        }
+      } else if (event.key === "Escape") {
+        hideSearchDrop();
+        setSearchActive(-1, dropHits());
+      }
     });
   }
   document.addEventListener("click", (event) => {
@@ -2566,6 +2647,12 @@ async function init() {
     }
   });
   document.body.addEventListener("click", (event) => {
+    const showAll = event.target.closest("[data-search-showall]");
+    if (showAll) {
+      state.searchExpanded[showAll.dataset.searchShowall] = true;
+      renderHomeResults();
+      return;
+    }
     if (event.target.closest("[data-open-help]")) {
       UI().openModal("app-modal", UI().renderHelp(), "help-title");
       return;
