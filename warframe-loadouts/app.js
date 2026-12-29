@@ -1508,23 +1508,7 @@ const LEARN_PAGES = [
     body: `
       <div class="learn-verdict"><span class="learn-vlabel">The short version</span>
         <p>Since Damage 3.0, vulnerabilities belong to factions, not to health or armor types. A damage type a faction is vulnerable to deals <strong>×1.5</strong>; one it resists deals <strong>×0.5</strong>. Picking the right element is the single cheapest damage increase in the game. It costs no capacity at all.</p></div>
-      <p>Every hit carries one or more damage types, and the target's faction decides the modifier. The notable matchups:</p>
-      <table class="extable">
-        <tr><th>Type</th><th>Vulnerable factions (×1.5)</th><th>Resistant factions (×0.5)</th></tr>
-        <tr><td>Impact</td><td>Grineer, Kuva Grineer, Scaldra</td><td>—</td></tr>
-        <tr><td>Puncture</td><td>Corpus, Orokin</td><td>—</td></tr>
-        <tr><td>Slash</td><td>Infested, Narmer</td><td>—</td></tr>
-        <tr><td>Heat</td><td>Infested</td><td>Kuva Grineer</td></tr>
-        <tr><td>Cold</td><td>Sentient</td><td>Techrot</td></tr>
-        <tr><td>Electricity</td><td>Corpus Amalgam, The Murmur</td><td>—</td></tr>
-        <tr><td>Toxin</td><td>Narmer</td><td>—</td></tr>
-        <tr><td>Corrosive</td><td>Grineer, Kuva Grineer, Scaldra</td><td>Sentient</td></tr>
-        <tr><td>Gas</td><td>Infested Deimos, Techrot</td><td>Scaldra</td></tr>
-        <tr><td>Magnetic</td><td>Corpus, Corpus Amalgam, Techrot</td><td>Narmer</td></tr>
-        <tr><td>Radiation</td><td>Sentient, The Murmur</td><td>Orokin</td></tr>
-        <tr><td>Viral</td><td>Orokin</td><td>Infested Deimos, The Murmur</td></tr>
-        <tr><td>Blast</td><td>Infested Deimos</td><td>Corpus Amalgam</td></tr>
-      </table>
+      <p>Every hit carries one or more damage types, and the target's faction decides the modifier. The full chart lives in one place now: the <a href="#learn/status">status index</a> lists every type with its proc and the factions it is strong and weak against, so the two charts can never drift apart.</p>
       <p>Damage numbers tell you what happened: white is a normal hit, yellow a base crit, orange a bigger crit, red a super crit, blue is damage landing on shields, and purple is ability damage. Physical damage (Impact, Puncture, Slash) can only be raised on a weapon that already has that type. A physical mod multiplies that type's share of base damage, while elemental mods always apply at their full stated value off total base damage.</p>`
   },
   {
@@ -1533,19 +1517,23 @@ const LEARN_PAGES = [
     body: `
       <div class="learn-verdict"><span class="learn-vlabel">The short version</span>
         <p>A weapon always deals all of its damage types on every hit. Status chance only rolls the extra effect, the proc, and which type procs is weighted by each type's share of the total damage. Above 100% status chance, a single hit can apply more than one proc.</p></div>
+      <h3>One index for every damage type</h3>
+      <p>Every damage type in one table: what its proc does, and the factions it hits hardest and softest. This is the only copy of this chart on the site — the Damage page points here too.</p>
       <table class="extable">
-        <tr><th>Type</th><th>Proc</th><th>What it does</th></tr>
-        <tr><td>Slash</td><td>Bleed</td><td>35% of base damage per second for 6s, dealt as Cinematic damage that <strong>bypasses armor</strong>. Unlimited stacks.</td></tr>
-        <tr><td>Heat</td><td>Ignite</td><td>50% of base damage per second for 6s, panics the target, and strips up to 50% of its armor over 2s. Unlimited stacks.</td></tr>
-        <tr><td>Toxin</td><td>Poison</td><td>50% of base damage per second for 6s, and it <strong>bypasses shields</strong>. Unlimited stacks.</td></tr>
-        <tr><td>Electricity</td><td>Tesla Chain</td><td>50% of base damage per second for 6s to enemies within 3m, and stuns the target for 3s.</td></tr>
-        <tr><td>Cold</td><td>Freeze</td><td>Slows movement and attack speed, and each stack raises the crit damage the target takes. The 10th stack freezes it solid for 3s.</td></tr>
-        <tr><td>Corrosive</td><td>Corrosion</td><td>−26% current armor for 8s; each extra stack adds −6%, up to −80% at 10 stacks.</td></tr>
-        <tr><td>Viral</td><td>Virus</td><td>+100% damage to health for 6s; +25% per extra stack, up to +325% at 10 stacks.</td></tr>
-        <tr><td>Magnetic</td><td>Disrupt</td><td>+100% damage to shields and Overguard, stops shield regen; up to +325% at 10 stacks. When the shield breaks, it discharges as an Electricity proc.</td></tr>
-        <tr><td>Gas</td><td>Gas Cloud</td><td>50% of base damage per second for 6s in a 3m cloud that grows with stacks and lingers after the target dies. Stacks to 10.</td></tr>
-        <tr><td>Radiation</td><td>Confusion</td><td>The target attacks its nearest ally and is attacked in return, for 12s.</td></tr>
-        <tr><td>Blast</td><td>Detonate</td><td>Detonates after 1.5s for 30% of base damage; at 10 stacks or on death, all stacks burst together for 300% of base damage per proc to enemies within 5m.</td></tr>
+        <tr><th>Type</th><th>Proc</th><th>What it does</th><th>Strong against (×1.5)</th><th>Weak against (×0.5)</th></tr>
+        <tr><td>Impact</td><td>Stagger</td><td>Staggers the target, knocking it off balance.</td><td>Grineer, Kuva Grineer, Scaldra</td><td>—</td></tr>
+        <tr><td>Puncture</td><td>Weakened</td><td>Weakens the damage the target deals.</td><td>Corpus, Orokin</td><td>—</td></tr>
+        <tr><td>Slash</td><td>Bleed</td><td>35% of base damage per second for 6s, dealt as Cinematic damage that <strong>bypasses armor</strong>. Unlimited stacks.</td><td>Infested, Narmer</td><td>—</td></tr>
+        <tr><td>Heat</td><td>Ignite</td><td>50% of base damage per second for 6s, panics the target, and strips up to 50% of its armor over 2s. Unlimited stacks.</td><td>Infested</td><td>Kuva Grineer</td></tr>
+        <tr><td>Cold</td><td>Freeze</td><td>Slows movement and attack speed, and each stack raises the crit damage the target takes. The 10th stack freezes it solid for 3s.</td><td>Sentient</td><td>Techrot</td></tr>
+        <tr><td>Electricity</td><td>Tesla Chain</td><td>50% of base damage per second for 6s to enemies within 3m, and stuns the target for 3s.</td><td>Corpus Amalgam, The Murmur</td><td>—</td></tr>
+        <tr><td>Toxin</td><td>Poison</td><td>50% of base damage per second for 6s, and it <strong>bypasses shields</strong>. Unlimited stacks.</td><td>Narmer</td><td>—</td></tr>
+        <tr><td>Blast</td><td>Detonate</td><td>Detonates after 1.5s for 30% of base damage; at 10 stacks or on death, all stacks burst together for 300% of base damage per proc to enemies within 5m.</td><td>Infested Deimos</td><td>Corpus Amalgam</td></tr>
+        <tr><td>Corrosive</td><td>Corrosion</td><td>−26% current armor for 8s; each extra stack adds −6%, up to −80% at 10 stacks.</td><td>Grineer, Kuva Grineer, Scaldra</td><td>Sentient</td></tr>
+        <tr><td>Gas</td><td>Gas Cloud</td><td>50% of base damage per second for 6s in a 3m cloud that grows with stacks and lingers after the target dies. Stacks to 10.</td><td>Infested Deimos, Techrot</td><td>Scaldra</td></tr>
+        <tr><td>Magnetic</td><td>Disrupt</td><td>+100% damage to shields and Overguard, stops shield regen; up to +325% at 10 stacks. When the shield breaks, it discharges as an Electricity proc.</td><td>Corpus, Corpus Amalgam, Techrot</td><td>Narmer</td></tr>
+        <tr><td>Radiation</td><td>Confusion</td><td>The target attacks its nearest ally and is attacked in return, for 12s.</td><td>Sentient, The Murmur</td><td>Orokin</td></tr>
+        <tr><td>Viral</td><td>Virus</td><td>+100% damage to health for 6s; +25% per extra stack, up to +325% at 10 stacks.</td><td>Orokin</td><td>Infested Deimos, The Murmur</td></tr>
       </table>
       <p>Two elements combine into a new one, and the combination follows your mod slot order, top-left to bottom-right, which is why the order mods sit in a build is part of the build. Heat + Cold makes Blast, Electricity + Toxin makes Corrosive, Cold + Toxin makes Viral, Cold + Electricity makes Magnetic, Heat + Electricity makes Radiation, Heat + Toxin makes Gas. Any amount of Overguard on a target makes it immune to status effects entirely.</p>
       <h3>Heat Inheritance — the first Heat proc sets the price</h3>
