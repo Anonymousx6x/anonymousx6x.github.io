@@ -377,14 +377,14 @@
     const jump = (opts && opts.jump) || "";
     const jumpParts = jump.split("/").filter(Boolean);
     let section = state.codexSection || "enemies";
-    const jumpSection = { enemy: "enemies", node: "nodes", quest: "quests" }[jumpParts[0]];
+    const jumpSection = { enemy: "enemies", node: "nodes", quest: "quests", artifact: "artifacts" }[jumpParts[0]];
     if (jumpSection) {
       section = jumpSection;
       state.codexSection = section;
     }
     const q = state.codexQ || "";
     const needle = q.toLowerCase().trim();
-    const tabs = [["enemies", "Enemies"], ["nodes", "Nodes"], ["quests", "Quests"]]
+    const tabs = [["enemies", "Enemies"], ["nodes", "Nodes"], ["quests", "Quests"], ["artifacts", "Artifacts"]]
       .map(([id, label]) => `<button type="button" class="chip" data-codex-section="${id}" aria-pressed="${section === id ? "true" : "false"}">${label}</button>`).join("");
     let body = "";
     if (section === "enemies") {
@@ -402,15 +402,58 @@
       const byPlanet = {};
       list.forEach((n) => { (byPlanet[n.planet || "Unknown"] = byPlanet[n.planet || "Unknown"] || []).push(n); });
       body = Object.keys(byPlanet).sort().map((p) => `<h3 class="farm-cat-title">${esc(p)}</h3><div class="week-grid">${byPlanet[p].map((n) => `<article class="week-card" id="node-${esc(slugify(n.name))}"><h3>${esc(n.name)}</h3><p>${esc(n.planet)}${n.faction ? ` · ${esc(n.faction)}` : ""}${Array.isArray(n.levels) && n.levels.length ? ` · Levels ${esc(n.levels.join("–"))}` : ""}</p></article>`).join("")}</div>`).join("") || "<p class='muted'>No nodes match that filter.</p>";
+    } else if (section === "artifacts") {
+      /* Candidate #28 (owner-approved): the five Tektolyst Artifacts
+         join the Codex. School, slots, and purchase cost come from
+         the artifact records; the strike and its four nodes print at
+         max rank. Each school's own Passive and Way-Bound ways are
+         named from the wiki Focus tree (cross-checked against the
+         app's Focus playbooks, which carry their effects). The
+         records carry no pool-cost field — Focus ways no longer
+         charge pool capacity — so no pool number is printed. */
+      const SCHOOL_WAYS = {
+        Madurai: { passive: ["Phoenix Talons", "Power Transfer"], wayBound: ["Inner Gaze", "Eternal Gaze"] },
+        Vazarin: { passive: ["Mending Unity", "Mending Soul"], wayBound: ["Enduring Tides", "Rejuvenating Tides"] },
+        Naramon: { passive: ["Power Spike", "Affinity Spike"], wayBound: ["Mind Step", "Far Sling"] },
+        Unairu: { passive: ["Poise", "Stone Skin"], wayBound: ["Last Gasp", "Vengeance"] },
+        Zenurik: { passive: ["Energy Pulse", "Inner Might"], wayBound: ["Void Siphon", "Void Flow"] }
+      };
+      const list = ((state.artifacts || {}).items || []).filter((a) => {
+        if (!needle) return true;
+        const hay = [a.name, a.school || "", a.type || "", (a.strike || {}).name || ""].join(" ").toLowerCase();
+        return hay.includes(needle);
+      }).sort((a, b) => a.name.localeCompare(b.name));
+      body = `<div class="week-grid">${list.map((a) => {
+        const ways = SCHOOL_WAYS[a.school] || { passive: [], wayBound: [] };
+        const cost = (a.cost || []).map((c) => `${c.amount} ${esc(c.item)}`).join(", ");
+        const strikeTop = a.strike && a.strike.ranks && a.strike.ranks.length ? a.strike.ranks[a.strike.ranks.length - 1] : "";
+        const nodeLines = (a.nodes || []).map((n) => `<dt>${esc(n.name)}</dt><dd>${esc(n.ranks && n.ranks.length ? n.ranks[n.ranks.length - 1] : "")}</dd>`).join("");
+        return `<article class="week-card" id="artifact-${esc(a.slug)}">
+          <span class="group-tag">Tektolyst Artifact · ${esc(a.school)}</span>
+          <h3>${esc(a.name)}</h3>
+          <p>${esc(a.intro || "")}</p>
+          <dl class="kv">
+            <dt>School</dt><dd>${esc(a.school)}</dd>
+            <dt>Type</dt><dd>${esc(a.type || "")}</dd>
+            <dt>Slots</dt><dd>${esc(a.slots || "")}</dd>
+            ${cost ? `<dt>Cost</dt><dd>${cost} — from ${esc(a.fastest || "Marie Leroux")}</dd>` : ""}
+            ${a.strike ? `<dt>Tauron Strike</dt><dd><b>${esc(a.strike.name)}</b> — ${esc(strikeTop)}</dd>` : ""}
+            ${nodeLines}
+            ${ways.passive.length ? `<dt>${esc(a.school)} Passive ways</dt><dd>${ways.passive.map(esc).join(", ")}</dd>` : ""}
+            ${ways.wayBound.length ? `<dt>${esc(a.school)} Way-Bound ways</dt><dd>${ways.wayBound.map(esc).join(", ")}</dd>` : ""}
+          </dl>
+          <p><a class="act" href="#artifact/${esc(a.slug)}">Open the artifact page</a></p>
+        </article>`;
+      }).join("") || "<p class='muted'>No artifacts match that filter.</p>"}</div>`;
     } else {
       const list = ((state.quests || {}).quests || []).filter((x) => !needle || x.name.toLowerCase().includes(needle) || (x.description || "").toLowerCase().includes(needle))
         .sort((a, b) => a.name.localeCompare(b.name));
       body = `<div class="week-grid">${list.map((x) => `<article class="week-card" id="quest-${esc(slugify(x.name))}"><span class="group-tag">${esc(x.type || "Quest")}</span><h3>${esc(x.name)}</h3><p>${esc(x.description || "")}</p></article>`).join("") || "<p class='muted'>No quests match that filter.</p>"}</div>`;
     }
     rootEl.innerHTML = `<h1 class="section-title">Codex</h1>
-      <p class="lead">Every enemy, mission node, and quest the app carries data for: enemy drop lists, node factions and levels, and quest briefings.</p>
+      <p class="lead">Every enemy, mission node, quest, and Tektolyst Artifact the app carries data for: enemy drop lists, node factions and levels, quest briefings, and the artifacts' schools, costs, strikes, and ways.</p>
       <div class="list-tools">
-        <input class="search" id="codex-search" data-codex-q type="search" placeholder="Search enemies, nodes, quests" aria-label="Search enemies, nodes, quests" value="${esc(q)}" autocomplete="off">
+        <input class="search" id="codex-search" data-codex-q type="search" placeholder="Search enemies, nodes, quests, artifacts" aria-label="Search enemies, nodes, quests, artifacts" value="${esc(q)}" autocomplete="off">
         <div class="chips">${tabs}</div>
       </div>
       ${body}`;
