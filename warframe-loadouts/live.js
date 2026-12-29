@@ -1071,10 +1071,11 @@
       const id = el.getAttribute("data-cycle-state");
       if (id && cycles[id] && !el.closest("[data-cycle]")) el.textContent = cycles[id].state;
     });
-    const daily = document.querySelector("[data-reset='daily']");
-    const weekly = document.querySelector("[data-reset='weekly']");
-    if (daily) daily.textContent = countdownMs(nextDailyReset(now) - now);
-    if (weekly) weekly.textContent = countdownMs(nextWeeklyReset(now) - now);
+    /* Every reset span on the page ticks, not just the first: the
+       This Week lead carries a weekly span of its own (candidate
+       #39), and both pages must stay correct at once. */
+    document.querySelectorAll("[data-reset='daily']").forEach((el) => { el.textContent = countdownMs(nextDailyReset(now) - now); });
+    document.querySelectorAll("[data-reset='weekly']").forEach((el) => { el.textContent = countdownMs(nextWeeklyReset(now) - now); });
     const dailySoon = document.querySelector("[data-reset-soon='daily']");
     const weeklySoon = document.querySelector("[data-reset-soon='weekly']");
     if (dailySoon) dailySoon.hidden = nextDailyReset(now) - now > ENDING_SOON_MS;

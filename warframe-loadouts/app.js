@@ -2469,9 +2469,36 @@ function renderWeekly() {
       ${weeklyBuildLine(clemParent, clemSub)}
       ${clemSub ? `<p class="kit-actions"><button type="button" class="act" data-open="star-chart-modes" data-sub="rescue">Open activity card</button></p>` : ""}
     </article>`;
+  /* Candidate #39 (owner-approved): the lead carries a live weekly
+     countdown (the span ticks from the same reset math as the Live
+     page), and the standing cards below now cover every weekly
+     reset: Incursions (daily, and the card says so), Kahl, and
+     Maroo join Nightwave and Clem. */
+  const wkNow = new Date();
+  const wkDay = wkNow.getUTCDay();
+  const wkAdd = wkDay === 1 ? 7 : ((8 - wkDay) % 7);
+  const wkReset = Date.UTC(wkNow.getUTCFullYear(), wkNow.getUTCMonth(), wkNow.getUTCDate() + wkAdd, 0, 0, 0, 0);
+  const wkMs = Math.max(0, wkReset - wkNow.getTime());
+  const wkTotal = Math.floor(wkMs / 1000);
+  const wkD = Math.floor(wkTotal / 86400), wkH = Math.floor((wkTotal % 86400) / 3600), wkM = Math.floor((wkTotal % 3600) / 60), wkS = wkTotal % 60;
+  const wkCount = wkD ? `${wkD}d ${wkH}h ${wkM}m ${wkS}s` : wkH ? `${wkH}h ${wkM}m ${wkS}s` : `${wkM}m ${wkS}s`;
+  const extraCards = `
+    <article class="week-card" data-week="Steel Path Incursions">
+      <span class="group-tag">Every day</span><h3>Steel Path Incursions</h3>
+      <p>Six Steel Path missions a day pay bonus Steel Essence on top of the normal clear. The set changes at the daily reset, 00:00 UTC, and Teshin's Steel Path Honors store is where the Essence goes.</p>
+      ${weeklyBuildLine(findActivity("steel-path"))}
+    </article>
+    <article class="week-card" data-week="Kahl">
+      <span class="group-tag">Every week</span><h3>Kahl — Break Narmer</h3>
+      <p>One mission a week playing as Kahl, from Kahl's Garrison, after the Veilbreaker quest. It pays Stock, and Chipper at the garrison trades Stock for Archon mods, Styanax's parts, and an Archon Shard when it rotates in.</p>
+    </article>
+    <article class="week-card" data-week="Maroo">
+      <span class="group-tag">Every week</span><h3>Maroo — Ayatan Treasure Hunt</h3>
+      <p>One timed hunt a week from Maroo at Maroo's Bazaar on Mars. Reach the treasure room before the timer ends and the hunt pays an Ayatan sculpture.</p>
+    </article>`;
   root.innerHTML = `
-    <p class="lead">${escapeHtml(weekly.label)}. Resets ${escapeHtml(weekly.resets)}. ${escapeHtml(weekly.note)}</p>
-    <div class="week-grid">${cards}${standingCards}</div>`;
+    <p class="lead">${escapeHtml(weekly.label)}. Resets ${escapeHtml(weekly.resets)}. ${escapeHtml(weekly.note)} Next weekly reset in <span data-reset="weekly">${wkCount}</span>.</p>
+    <div class="week-grid">${cards}${standingCards}${extraCards}</div>`;
 }
 
 function renderSaved() {
