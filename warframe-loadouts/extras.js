@@ -511,7 +511,7 @@
     const modes = (g && g.modes) || "See the activity name on the card for the modes this write-up had in mind.";
     const st = build ? statusLabel(build) : STATUS_PENDING;
     const statusCls = st === STATUS_AGREED ? "pill status-team-reviewed" : "pill pending";
-    const statusLine = `<p class="muted small"><span class="${statusCls}">${esc(st)}</span> Builds without the mark are marked Not yet team-reviewed.</p>`;
+    const statusLine = `<p class="muted small"><span class="${statusCls}">${esc(st)}</span> Why this works: the notes below cover how to play it, the key mods, and what to swap if one is missing.</p>`;
     return `<h3 id="guide-title">${esc(heading)}</h3>
       ${build ? `<p class="muted">${esc(build.title || "")}</p>` : ""}
       ${src}
