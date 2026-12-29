@@ -980,6 +980,14 @@ function pinButton(item) {
   return `<button type="button" class="act pin-btn" data-pin="${escapeHtml(item.id)}" data-pin-title="${escapeHtml(item.title)}" data-pin-href="${escapeHtml(item.href)}" data-pin-kind="${escapeHtml(item.kind)}" aria-pressed="${on ? "true" : "false"}">${on ? "Saved" : "Save"}</button>`;
 }
 
+/* Candidate #19 (owner-approved): a Share button on build pages.
+   The app is hash-routed, so the address in the browser already
+   names the exact build and step on screen; the button hands that
+   exact link to the phone's share sheet, or copies it on desktop. */
+function shareButton(title) {
+  return `<button type="button" class="act share-btn" data-share data-share-title="${escapeHtml(title || "")}">Share</button>`;
+}
+
 function listTools(kind, placeholder) {
   const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map((ch) =>
     `<button type="button" class="az-btn" data-az="${ch}" data-az-list="${kind}">${ch}</button>`).join("");
@@ -1442,6 +1450,7 @@ function renderLoadoutPage() {
       <h1>${escapeHtml(rec.name)} loadout</h1>
       ${kit ? loadoutStatusPill(kit, selBuild) : statusPill({ status: rec.status })}
       ${pinButton({ id: "loadout:" + slug, title: rec.name + " loadout", href: "#builds/loadouts/" + slug, kind: "loadout" })}
+      ${shareButton(rec.name + " loadout")}
     </div>
     <p>Just the frame? The <a href="${ladderHref("warframe", slug, stepSlug)}">${escapeHtml(rec.name)} Warframe build</a> carries the frame alone.</p>
     <section class="frame-tier">
@@ -1784,6 +1793,7 @@ function renderItemFallback(root, slug, kind, backHref, backLabel) {
       <h1>${escapeHtml(name)}</h1>
       <button type="button" class="farm-pill" data-farm-item="${escapeHtml(name)}" data-farm-kind="${escapeHtml(kind)}">Where to Farm</button>
       ${pinButton({ id: kind + ":" + slugify(name), title: name, href: "#" + kind + "/" + slugify(name), kind })}
+      ${shareButton(name)}
     </div>
     <p class="lead">No Forma ladder for ${escapeHtml(name)} yet. ${hasStats ? "Its stats and where to farm it are below." : "Base stats are not in the library for it yet; where to farm it is below."}</p>
     ${info}`;
@@ -1856,6 +1866,7 @@ function renderFramePage() {
       ${statusPill({ status: rec.status })}
       <button type="button" class="farm-pill" data-farm-item="${escapeHtml(rec.name)}" data-farm-kind="warframe">Where to Farm</button>
       ${pinButton({ id: "warframe:" + slug, title: rec.name, href: "#warframe/" + slug, kind: "warframe" })}
+      ${shareButton(rec.name)}
     </div>
     <p class="lead">Riven-free builds for ${escapeHtml(rec.name)} at every Forma step, from 0 Forma up to the God build. The Budget build anchors the low steps. Open any step in Build Your Own to edit it in the arsenal.</p>
     <p><a href="#builds/loadouts/${slug}${active ? "/" + variantStepSlugs(active.fam)[active.at] : ""}">Entire loadout for ${escapeHtml(rec.name)}</a> — the whole kit, weapons, companion, vehicles, focus school, and operator, lives under Loadouts.</p>
@@ -2125,6 +2136,7 @@ function renderArtifactPage() {
       <h1>${escapeHtml(rec.name)}</h1>
       <button type="button" class="farm-pill" data-farm-item="${escapeHtml(rec.name)}" data-farm-kind="item">Where to Farm</button>
       ${pinButton({ id: "artifact:" + rec.slug, title: rec.name, href: "#artifact/" + rec.slug, kind: "artifact" })}
+      ${shareButton(rec.name)}
     </div>
     <p class="lead">${escapeHtml(rec.intro)} A Tektolyst Artifact is a Focus School weapon summoned by the Operator and wielded by the Warframe, with ${escapeHtml(rec.slots)} for Tektolyst mods and arcanes. Buying it unlocks the ${escapeHtml(rec.school)} Tauron Strike and four more Focus nodes in that school.</p>
     <p><em>${escapeHtml(rec.flavor)}</em></p>
@@ -2173,6 +2185,7 @@ function renderCatalogWeaponPage(root, rec) {
       <h1>${escapeHtml(rec.name)}</h1>
       <button type="button" class="farm-pill" data-farm-item="${escapeHtml(rec.name)}" data-farm-kind="weapon">Where to Farm</button>
       ${pinButton({ id: "weapon:" + slug, title: rec.name, href: "#weapon/" + slug, kind: "weapon" })}
+      ${shareButton(rec.name)}
     </div>
     <p class="lead">${escapeHtml(rec.name)} does not have its own Forma ladder in the library yet, so there are no builds for it here yet. ${hasStats ? "Its base stats and where to farm it are below." : "Base stats are not in the library for it yet; where to farm it is below."}</p>
     ${info}`;
@@ -2224,6 +2237,7 @@ function renderWeaponPage() {
       ${statusPill({ status: rec.status })}
       <button type="button" class="farm-pill" data-farm-item="${escapeHtml(rec.name)}" data-farm-kind="weapon">Where to Farm</button>
       ${pinButton({ id: "weapon:" + slug, title: rec.name, href: "#weapon/" + slug, kind: "weapon" })}
+      ${shareButton(rec.name)}
     </div>
     <p class="lead">${single ? `One riven-free build for ${escapeHtml(rec.name)} is in the library — a standalone build, not a full Forma ladder yet. Open it in Build Your Own to edit it in the arsenal.` : `Riven-free builds for ${escapeHtml(rec.name)} at every Forma step, from 0 Forma up to the God build. The Budget build anchors the low steps. Open any step in Build Your Own to edit it in the arsenal.`}</p>
     <section class="frame-tier">
@@ -2311,7 +2325,8 @@ function renderCompanionPage() {
       links.push(`<a class="search-hit" href="#all-round"><span>Best All-Round</span></a>`);
     }
     root.innerHTML = `<p><a class="back" href="#companions">Back to Companions</a></p>
-      <div class="frame-head">${window.WFImages ? window.WFImages.html(rec.name, "wf-thumb wf-thumb-lg") : ""}<h1>${escapeHtml(rec.name)}</h1><button type="button" class="farm-pill" data-farm-item="${escapeHtml(rec.name)}" data-farm-kind="companion">Where to Farm</button>${pinButton({ id: "companion:" + slug, title: rec.name, href: "#companion/" + slug, kind: "companion" })}</div>
+      <div class="frame-head">${window.WFImages ? window.WFImages.html(rec.name, "wf-thumb wf-thumb-lg") : ""}<h1>${escapeHtml(rec.name)}</h1><button type="button" class="farm-pill" data-farm-item="${escapeHtml(rec.name)}" data-farm-kind="companion">Where to Farm</button>${pinButton({ id: "companion:" + slug, title: rec.name, href: "#companion/" + slug, kind: "companion" })}
+      ${shareButton(rec.name)}</div>
       <p class="lead">${escapeHtml(note)}</p>
       <div class="search-list">${links.join("") || "<p class='muted'>No activity card currently lists this companion.</p>"}</div>`;
     return;
@@ -2346,6 +2361,7 @@ function renderCompanionPage() {
       ${statusPill({ status: rec.status || PENDING })}
       <button type="button" class="farm-pill" data-farm-item="${escapeHtml(rec.name)}" data-farm-kind="companion">Where to Farm</button>
       ${pinButton({ id: "companion:" + slug, title: rec.name, href: "#companion/" + slug, kind: "companion" })}
+      ${shareButton(rec.name)}
     </div>
     <p class="lead">Riven-free builds for ${escapeHtml(rec.name)} at every Forma step, from 0 Forma up to the God build. Companion bodies and claws stay on this ladder page. Build Your Own still covers Warframes and weapons.</p>
     <section class="frame-tier">
@@ -2713,6 +2729,23 @@ async function init() {
       event.stopPropagation();
       toggleSaved({ id: pin.dataset.pin, title: pin.dataset.pinTitle, href: pin.dataset.pinHref, kind: pin.dataset.pinKind });
       render();
+      return;
+    }
+    const share = event.target.closest("[data-share]");
+    if (share) {
+      event.preventDefault();
+      const url = location.href;
+      const shareTitle = share.dataset.shareTitle || document.title;
+      if (navigator.share) {
+        navigator.share({ title: shareTitle, url }).catch(() => {});
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => {
+          share.textContent = "Link copied";
+          setTimeout(() => { share.textContent = "Share"; }, 2000);
+        }, () => { window.prompt("Copy this link:", url); });
+      } else {
+        window.prompt("Copy this link:", url);
+      }
       return;
     }
     const seeAll = event.target.closest("[data-see-all-kits]");
