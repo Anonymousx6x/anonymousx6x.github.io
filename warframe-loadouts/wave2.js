@@ -310,9 +310,32 @@
     if (window.WFImages) window.WFImages.bind(rootEl);
   }
 
-  function enemyDrawer(name) {
-    const rec = ((state.enemies || {}).enemies || []).find((e) => e.name === name);
+  /* Distinct enemy records can share one display name (three Jackal
+     records, two Vapos Moa records, and so on). They are genuinely
+     different records — different base stats, and for Attack Drone a
+     different description — so the Codex never merges them. Instead,
+     each record in a repeated-name group carries a label built only
+     from the fields that actually differ inside its group: base
+     Health, Shield, or Armor, and the description where that is the
+     differing field. A group whose records differ in nothing the
+     record carries gets no label rather than an invented one. */
+  function enemyVariantLabel(e, all) {
+    const group = (all || []).filter((x) => x.name === e.name);
+    if (group.length < 2) return "";
+    const differs = (k) => new Set(group.map((x) => JSON.stringify(x[k] == null ? null : x[k]))).size > 1;
+    const parts = [];
+    if (differs("health") && e.health != null) parts.push("Health " + Number(e.health).toLocaleString("en-US"));
+    if (differs("shield") && e.shield != null) parts.push("Shield " + Number(e.shield).toLocaleString("en-US"));
+    if (differs("armor") && e.armor != null) parts.push("Armor " + Number(e.armor).toLocaleString("en-US"));
+    if (differs("description") && e.description) parts.push(e.description);
+    return parts.join(" · ");
+  }
+
+  function enemyDrawer(name, idx) {
+    const all = ((state.enemies || {}).enemies || []);
+    const rec = (idx != null && all[idx] && all[idx].name === name) ? all[idx] : all.find((e) => e.name === name);
     if (!rec) { farmDrawer(name); return; }
+    const variant = enemyVariantLabel(rec, all);
     const kv = [];
     if (rec.faction) kv.push(`<dt>Faction</dt><dd>${esc(rec.faction)}</dd>`);
     if (rec.health != null) kv.push(`<dt>Health</dt><dd>${esc(rec.health)}</dd>`);
@@ -324,6 +347,7 @@
     }).join("");
     const drops = (rec.drops || []).map((d) => `<li>${esc(d.name)} — ${esc(d.rarity || "")} ${d.chance != null ? esc(d.chance) + "%" : ""} ${farmButton(d.name, "item")}</li>`).join("");
     openDrawer(`<h3 id="drawer-title">${esc(rec.name)}</h3>
+      ${variant ? `<p class="muted small">Variant: ${esc(variant)}</p>` : ""}
       ${img(rec.name, "wf-thumb wf-thumb-lg")}
       ${rec.description ? `<p>${esc(rec.description)}</p>` : ""}
       ${kv.length ? `<dl class="kv">${kv.join("")}</dl>` : ""}
@@ -356,9 +380,14 @@
       .map(([id, label]) => `<button type="button" class="chip" data-codex-section="${id}" aria-pressed="${section === id ? "true" : "false"}">${label}</button>`).join("");
     let body = "";
     if (section === "enemies") {
-      const list = ((state.enemies || {}).enemies || []).filter((e) => !needle || e.name.toLowerCase().includes(needle) || (e.faction || "").toLowerCase().includes(needle))
+      const allEnemies = ((state.enemies || {}).enemies || []);
+      const list = allEnemies.filter((e) => {
+        if (!needle) return true;
+        const hay = [e.name, e.faction || "", e.description || "", enemyVariantLabel(e, allEnemies)].join(" ").toLowerCase();
+        return hay.includes(needle);
+      })
         .sort((a, b) => a.name.localeCompare(b.name));
-      body = `<div class="chip-row">${list.map((e) => `<button type="button" class="chip" data-enemy="${esc(e.name)}">${esc(e.name)}${e.faction ? ` · ${esc(e.faction)}` : ""}${(e.drops || []).length ? ` · ${(e.drops || []).length} drops` : ""}</button>`).join("") || "<p class='muted'>No enemies match that filter.</p>"}</div>`;
+      body = `<div class="chip-row">${list.map((e) => { const v = enemyVariantLabel(e, allEnemies); return `<button type="button" class="chip" data-enemy="${esc(e.name)}" data-enemy-idx="${allEnemies.indexOf(e)}">${esc(e.name)}${v ? ` · ${esc(v)}` : ""}${e.faction ? ` · ${esc(e.faction)}` : ""}${(e.drops || []).length ? ` · ${(e.drops || []).length} drops` : ""}</button>`; }).join("") || "<p class='muted'>No enemies match that filter.</p>"}</div>`;
     } else if (section === "nodes") {
       const list = ((state.nodes || {}).nodes || []).filter((n) => !needle || n.name.toLowerCase().includes(needle) || (n.planet || "").toLowerCase().includes(needle))
         .sort((a, b) => (a.planet || "").localeCompare(b.planet || "") || a.name.localeCompare(b.name));
@@ -383,7 +412,7 @@
         const sec = ev.target.closest("[data-codex-section]");
         if (sec) { state.codexSection = sec.dataset.codexSection; renderCodex(); return; }
         const en = ev.target.closest("[data-enemy]");
-        if (en) { enemyDrawer(en.dataset.enemy); }
+        if (en) { enemyDrawer(en.dataset.enemy, en.dataset.enemyIdx != null ? Number(en.dataset.enemyIdx) : null); }
       });
       rootEl.addEventListener("input", (ev) => {
         if (ev.target.matches("[data-codex-q]")) { state.codexQ = ev.target.value; renderCodex(); const el = $("codex-search"); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }
@@ -401,8 +430,9 @@
       if (!found) rootEl.insertAdjacentHTML("afterbegin", `<p class="error">That Codex entry was not found. <a href="#codex">Open the Codex</a> and search from there.</p>`);
       requestAnimationFrame(() => setTimeout(() => {
         if (section === "enemies") {
-          const rec = ((state.enemies || {}).enemies || []).find((e) => slugify(e.name) === slug);
-          if (rec) enemyDrawer(rec.name);
+          const allE = ((state.enemies || {}).enemies || []);
+          const rec = allE.find((e) => slugify(e.name) === slug);
+          if (rec) enemyDrawer(rec.name, allE.indexOf(rec));
         } else {
           const target = document.getElementById((section === "nodes" ? "node-" : "quest-") + slug);
           if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });

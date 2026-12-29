@@ -197,7 +197,7 @@
       h.renderSection("Loadout", loadoutHtml(ev, h), { expanded: true, key: "loadout" });
     return `<article class="event-card" data-event="${esc(ev.id)}" data-event-kind="${esc(ev.kind)}" data-loadout-kind="${esc(ev.loadout && ev.loadout.kind)}">
       <div class="event-head">
-        <span class="group-tag">${esc(ev.group)} · ${esc(ev.kind)}</span>
+        <span class="group-tag">${esc(ev.group)} · ${esc(ev.kind)}${ev.cycle ? ` · ${esc(ev.cycle)}` : ""}</span>
         <button type="button" class="loadout-toggle event-toggle" id="${bodyId}-btn" data-loadout-toggle aria-expanded="${open ? "true" : "false"}" aria-controls="${bodyId}">
           <span class="loadout-title">${esc(ev.name)}</span>
           <span class="loadout-state">${open ? "Collapse" : "Expand"}</span>

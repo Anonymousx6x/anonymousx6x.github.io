@@ -724,12 +724,13 @@
     return live;
   }
 
-  /* Shown only while the page is actually running on the saved snapshot
-     and that snapshot is old: never during normal live operation. */
+  /* Shown whenever the page is running on the saved snapshot rather
+     than the live feed, with the snapshot's date and age, so stored
+     data never silently reads as live. Never shown during normal
+     live operation. */
   function fallbackNote() {
     if (liveSource === "live" || !live || !live.fetchedAt) return "";
-    if (Date.now() - Date.parse(live.fetchedAt) <= NOTICE_STALE_MS) return "";
-    return `<p class="muted small live-stale-note">The live feed could not be reached, so this page is showing the last saved snapshot from ${esc(localStamp(Date.parse(live.fetchedAt)))}. Countdowns still tick from that snapshot.</p>`;
+    return `<p class="muted small live-stale-note">The live feed could not be reached, so this page is showing the saved snapshot from ${esc(localStamp(Date.parse(live.fetchedAt)))} (${esc(ago(live.fetchedAt))}). Countdowns still tick from that snapshot.</p>`;
   }
 
   function cycleCard(c, now) {

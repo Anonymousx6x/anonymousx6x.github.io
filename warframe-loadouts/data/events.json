@@ -1,7 +1,7 @@
 {
   "title": "Events",
-  "asOf": "Dec 1, 2026",
-  "lead": "Recurring and returning events only, checked against the Warframe Wiki on Dec 1, 2026. Pick an event for how it works, what is worth farming, and a loadout. Every loadout here is marked Not yet team-reviewed.",
+  "asOf": "Dec 28, 2026",
+  "lead": "Recurring and returning events only, checked against the Warframe Wiki and the live world-state feed on Dec 28, 2026. Pick an event for how it works, what is worth farming, and a loadout. Every loadout here is marked Not yet team-reviewed.",
   "oneOffNote": "Operations that ran once and have not returned (Scarlet Spear, Orphix Venom, Gargoyle's Cry, Eight Claw, Blood of Perita, Atramentum and Taubound) are not listed.",
   "loadoutNote": "Quick Builds are tagged by game mode, so the loadouts below are the riven-free builds whose tags match the event. Companion, companion weapon and vehicle slots read No build for this slot yet because the app has no Quick Builds for them.",
   "groups": [
@@ -16,6 +16,7 @@
       "name": "Operation: Plague Star",
       "group": "Mission events",
       "kind": "Operation",
+      "cycle": "Recurring",
       "months": [],
       "whenText": "No set month. The wiki says it has appeared nearly every year since 2017, and the Infested boil regrows every several months, so it can run twice in one year. Latest run listed: Sep 9 to Sep 23, 2026 (all platforms). Earlier runs include Nov 7 to Nov 21, 2023 and Sep 10 to Sep 24, 2025.",
       "summary": "An Infested boil grows on the Plains of Eidolon and Konzu hands out special Plague Star bounties to poison it.",
@@ -51,6 +52,7 @@
       "name": "Dog Days",
       "group": "Mission events",
       "kind": "Tactical Alert",
+      "cycle": "Recurring",
       "months": [
         "Jun",
         "Jul",
@@ -115,6 +117,7 @@
       "name": "Operation: Belly of the Beast",
       "group": "Mission events",
       "kind": "Operation",
+      "cycle": "Recurring",
       "months": [],
       "whenText": "No set month. Runs so far: Jun 18 to Jul 18, 2024; Feb 6 to Mar 3, 2025; May 4 to Jun 1, 2026 (all platforms). The latest run ended Jun 1, 2026.",
       "summary": "The Jade event: Parvos Granum harvests the remains of Jade, and Ordis has you stop him with Ascension runs and Jade Light alerts.",
@@ -154,6 +157,7 @@
       "name": "Thermia Fractures",
       "group": "Mission events",
       "kind": "World-state event",
+      "cycle": "Recurring",
       "months": [],
       "whenText": "No set month. The wiki calls it a recurring world state event that occurs once every few weeks at Orb Vallis on Venus.",
       "summary": "Fractures erupt across Orb Vallis. Seal them with Coolant Canisters to earn event points and Diluted Thermia.",
@@ -190,6 +194,7 @@
       "name": "Ghoul Purge",
       "group": "Mission events",
       "kind": "World-state event",
+      "cycle": "Recurring",
       "months": [],
       "whenText": "No set month. The wiki calls it a recurring world state event that occurs once every few weeks on the Plains of Eidolon.",
       "summary": "Grineer Ghouls overrun the Plains of Eidolon, and Konzu adds two Ghoul bounty tiers.",
@@ -222,6 +227,7 @@
       "name": "Razorback Armada",
       "group": "Mission events",
       "kind": "Invasion event",
+      "cycle": "Recurring",
       "months": [],
       "whenText": "No set month. It appears after the Corpus side of the Invasion construction fills, as a node next to a Relay. Dates listed on the wiki since Sep 2022 include Oct 25, 2022; Jun 13, 2023; Mar 1, 2024; Sep 4, 2025 and Nov 21, 2025; May 7, 2026; Jul 30, 2026; and Sep 21, Sep 28 and Oct 5, 2026 (the latest listed).",
       "summary": "A Corpus Razorback boss attacks a Relay. You need a Razorback Cipher to enter, and Bursas are the way to hurt it.",
@@ -255,6 +261,7 @@
       "name": "Fomorian Sabotage",
       "group": "Mission events",
       "kind": "Invasion event",
+      "cycle": "Recurring",
       "months": [],
       "whenText": "No set month. It appears after the Grineer side of the Invasion construction fills. Dates listed on the wiki since Sep 2022 include Sep 1, 2022; Apr 14, 2023; Jul 19, 2024; Sep 29, 2025; Jan 14, 2026; May 21, 2026; and Oct 12, 2026 on Orcus (the latest listed).",
       "summary": "An Archwing mission into a Balor Fomorian to wreck its Power Core before it reaches a Relay.",
@@ -286,6 +293,7 @@
       "name": "Star Days",
       "group": "Seasonal and shop events",
       "kind": "Annual shop event",
+      "cycle": "Recurring",
       "months": [
         "Feb",
         "Mar"
@@ -319,6 +327,7 @@
       "name": "Nights of Naberus",
       "group": "Seasonal and shop events",
       "kind": "Annual shop event",
+      "cycle": "Recurring",
       "months": [
         "Oct",
         "Nov"
@@ -351,11 +360,12 @@
       "name": "Tennobaum",
       "group": "Charity events",
       "kind": "Charity event",
+      "cycle": "Active now",
       "months": [
         "Dec",
         "Jan"
       ],
-      "whenText": "Annual since 2016 (December). 2026 started Dec 1, 2026 and lasts through January 6, 2027.",
+      "whenText": "Annual since 2016 (December). 2026 started Dec 1, 2026 and lasts through January 7, 2027.",
       "summary": "The winter gifting event. Digital Extremes pledges a donation if players gift 100,000 items.",
       "what": "WARFRAME's annual winter event. Players send gifts through the Market to other Tenno, and each year a charity pledge ties in-game rewards to the number of gifts given. In 2026 the pledge is $60,000 CAD to Humane Society London & Middlesex if 100,000 items are gifted.",
       "how": [
@@ -376,6 +386,7 @@
       "name": "Lunar Renewal (Lunar New Year)",
       "group": "Seasonal and shop events",
       "kind": "Annual shop event",
+      "cycle": "Recurring",
       "months": [
         "Jan",
         "Feb",
@@ -403,6 +414,7 @@
       "name": "Leap of the Lotus (Easter)",
       "group": "Seasonal and shop events",
       "kind": "Annual shop event",
+      "cycle": "Recurring",
       "months": [
         "Mar",
         "Apr"
@@ -427,6 +439,7 @@
       "name": "St. Patrick's Day",
       "group": "Seasonal and shop events",
       "kind": "Annual shop event",
+      "cycle": "Recurring",
       "months": [
         "Mar"
       ],
@@ -450,6 +463,7 @@
       "name": "Anniversary",
       "group": "Seasonal and shop events",
       "kind": "Annual shop event",
+      "cycle": "Recurring",
       "months": [
         "Mar",
         "Apr"
@@ -476,6 +490,7 @@
       "name": "Conquera (Princess Margaret Cancer Foundation Quest)",
       "group": "Charity events",
       "kind": "Charity event",
+      "cycle": "Recurring",
       "months": [
         "Oct"
       ],
@@ -501,6 +516,7 @@
       "name": "Moframe (Movember)",
       "group": "Charity events",
       "kind": "Charity event",
+      "cycle": "Recurring",
       "months": [
         "Nov"
       ],

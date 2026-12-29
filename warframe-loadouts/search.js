@@ -316,13 +316,29 @@
       });
     });
     add(index, { group: "Pages", title: "Codex", subtitle: "Enemies and their drops, mission nodes, and quests", href: "#codex", aliases: ["codex", "enemies", "enemy", "nodes", "quests", "quest"] });
-    ((extra.enemies && extra.enemies.enemies) || []).forEach((e) => {
+    const enemyArr = (extra.enemies && extra.enemies.enemies) || [];
+    enemyArr.forEach((e) => {
+      /* Repeated-name records (three Jackals, two Vapos Moas) are
+         distinct enemies; index the fields that tell them apart —
+         base stats and description — so a search can find the
+         variant, matching the labels the Codex itself shows. */
+      const group = enemyArr.filter((x) => x.name === e.name);
+      let variant = "";
+      if (group.length > 1) {
+        const differs = (k) => new Set(group.map((x) => JSON.stringify(x[k] == null ? null : x[k]))).size > 1;
+        const parts = [];
+        if (differs("health") && e.health != null) parts.push("Health " + e.health);
+        if (differs("shield") && e.shield != null) parts.push("Shield " + e.shield);
+        if (differs("armor") && e.armor != null) parts.push("Armor " + e.armor);
+        if (differs("description") && e.description) parts.push(e.description);
+        variant = parts.join(" · ");
+      }
       add(index, {
         group: "Enemies",
         title: e.name,
-        subtitle: (e.faction || "Enemy") + ((e.drops || []).length ? ` · ${(e.drops || []).length} drops` : " · no itemized drops"),
+        subtitle: (e.faction || "Enemy") + (variant ? ` · ${variant}` : "") + ((e.drops || []).length ? ` · ${(e.drops || []).length} drops` : " · no itemized drops"),
         href: "#codex/enemy/" + slugify(e.name),
-        aliases: [e.name, e.faction, ...((e.drops || []).map((d) => d.name))]
+        aliases: [e.name, e.faction, e.description, variant, ...((e.drops || []).map((d) => d.name))]
       });
     });
     ((extra.nodes && extra.nodes.nodes) || []).forEach((n) => {
