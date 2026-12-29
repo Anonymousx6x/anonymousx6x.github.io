@@ -1086,9 +1086,24 @@ a.card { text-decoration: none; }
 .frame-row:hover, .frame-row:focus-visible {
   background: linear-gradient(90deg, rgba(168, 85, 247, 0.16), transparent);
 }
-.frame-name { font-size: 1.08rem; font-weight: 620; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.frame-tiers { margin-left: auto; font-size: 0.9rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* The name always reads in full: it takes its natural width and never
+   shrinks. The parts/tiers summary is the element that gives — it flexes
+   into whatever room is left and ellipsizes there. The review pill is
+   pinned at the right by its own flex rule below. */
+.frame-name { font-size: 1.08rem; font-weight: 620; flex: 0 0 auto; white-space: nowrap; }
+.frame-tiers { margin-left: auto; font-size: 0.9rem; flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: right; }
 .frame-row .pill { flex: 0 0 auto; }
+
+/* Phone width: the summary drops to its own full-width second line, so
+   the first line is only thumb, name, and badge — the name can never be
+   squeezed, and the badge stays at the right (auto margin on the pill;
+   if a first line ever did overflow, the badge wraps to the right end
+   of the next line instead of crushing the name). */
+@media (max-width: 640px) {
+  .frame-row { flex-wrap: wrap; }
+  .frame-row .pill { order: 2; margin-left: auto; }
+  .frame-tiers { order: 3; flex: 1 1 100%; margin-left: 0; text-align: left; }
+}
 
 /* Phone width: a card's inner rows may never push the card past its
    column (a This Week card measured 392px on a 390px viewport). Flex
