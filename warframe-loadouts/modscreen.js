@@ -22,8 +22,38 @@
     loadedBuild: null, ready: false, arcaneNote: "", loadout: EMPTY_LOADOUT(), quietSave: false,
     notOwned: {}, notOwnedNames: {}, altPick: {}, preVariant: null, swapOffers: {}, sheet: null, swapNote: "",
     itemNotOwned: {}, itemNotOwnedNames: {}, itemOffers: [], wstats: {}, wabilities: [], arcaneStats: {},
-    arcaneNotOwned: {}, shardNotOwned: {}, shardNotOwnedKeys: {}, arcaneOffers: {}, shardOffers: {}
+    arcaneNotOwned: {}, shardNotOwned: {}, shardNotOwnedKeys: {}, arcaneOffers: {}, shardOffers: {},
+    undo: null
   };
+
+  /* Candidate #13 (owner-approved): the three bulk editor actions —
+     Auto Forma, Remove all Forma, and Clear mods — each snapshot the
+     board first, so one Undo button brings back exactly what was
+     there. The snapshot is replaced by the next bulk action and
+     dropped when the item or the loaded build changes. */
+  function snapshotUndo(a) {
+    const label = a === "apply" ? "Auto Forma" : a === "reset" ? "Remove all Forma" : "Clear mods";
+    const copy = (o) => JSON.parse(JSON.stringify(o || {}));
+    S.undo = {
+      label,
+      cfg: JSON.parse(JSON.stringify(S.cfg)),
+      build: S.loadedBuild ? S.loadedBuild.id : null,
+      notOwned: copy(S.notOwned), altPick: copy(S.altPick),
+      preVariant: S.preVariant ? copy(S.preVariant) : null,
+      arcaneNotOwned: copy(S.arcaneNotOwned), shardNotOwned: copy(S.shardNotOwned)
+    };
+  }
+  function doUndo() {
+    const u = S.undo;
+    if (!u) return;
+    S.cfg = u.cfg;
+    S.loadedBuild = u.build ? (S.builds.quickBuilds || []).find((b) => b.id === u.build) || null : null;
+    S.notOwned = u.notOwned; S.altPick = u.altPick; S.preVariant = u.preVariant;
+    S.arcaneNotOwned = u.arcaneNotOwned; S.shardNotOwned = u.shardNotOwned;
+    S.undo = null; S.sheet = null;
+    stashCurrent();
+    save();
+  }
   const $ = (id) => document.getElementById(id);
   const esc = (t) => String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const polName = (p) => (E.POL[p] || E.POL[""]).name;
@@ -84,7 +114,7 @@
   function setItem(kind, name, keepMods) {
     const item = S.items[kind + ":" + name];
     if (!item) return false;
-    S.notOwned = {}; S.altPick = {}; S.preVariant = null; S.sheet = null;
+    S.notOwned = {}; S.altPick = {}; S.preVariant = null; S.sheet = null; S.undo = null;
     S.arcaneNotOwned = {}; S.shardNotOwned = {}; S.arcaneOffers = {}; S.shardOffers = {};
     const old = S.cfg;
     S.item = item; S.innate = innateOf(item); S.cfg = newCfg(item); S.loadedBuild = null;
@@ -152,7 +182,7 @@
   function loadBuild(id) {
     const b = (S.builds.quickBuilds || []).find((x) => x.id === id);
     if (!b) return false;
-    S.notOwned = {}; S.altPick = {}; S.preVariant = null; S.sheet = null;
+    S.notOwned = {}; S.altPick = {}; S.preVariant = null; S.sheet = null; S.undo = null;
     S.arcaneNotOwned = {}; S.shardNotOwned = {}; S.arcaneOffers = {}; S.shardOffers = {};
     // A build whose item the arsenal data does not carry cannot be
     // edited here; fail safe instead of loading it into a wrong screen.
@@ -1551,6 +1581,7 @@
               <button type="button" class="act primary" data-act="apply" ${r.opt.fits ? "" : "disabled"}>Auto Forma (fewest to fit)</button>
               <button type="button" class="act" data-act="reset">Remove all Forma</button>
               <button type="button" class="act" data-act="clear">Clear mods</button>
+              ${S.undo ? `<button type="button" class="act" data-act="undo">Undo ${esc(S.undo.label)}</button>` : ""}
             </div>
             ${altPanel(r)}
             <p class="muted small">Tap a mod on the board and one sheet opens for just that mod: change its rank, remove it, or tap "I do not have this mod" and the closest swaps appear in the same sheet. Arcanes and Archon Shards work the same way: tap one for its sheet, its rank or bonus, and its own "I do not have this" swaps. Tap an empty slot, then pick from the list on the right to fill it. The bar at the top of the board shows how much capacity your mods use. If it goes over, Forma is the fix.</p>
@@ -1821,6 +1852,8 @@
       const a = act.dataset.act; const e = entry(S.selected);
       if (a === "sheet-x") { S.sheet = null; renderModScreen(); return; }
       if (a === "sheet-close") { if (t === act) { S.sheet = null; renderModScreen(); } return; }
+      if (a === "apply" || a === "reset" || a === "clear") snapshotUndo(a);
+      if (a === "undo") doUndo();
       if (a === "apply") applyPlan();
       if (a === "reset") resetForma();
       if (a === "notown" && e && e.mod) {
