@@ -60,6 +60,11 @@
     },
     relics: async () => { state.relics = await loadJson("data/relics.json").catch(() => ({ relics: {} })); },
     syndicates: async () => { state.syndicates = await loadJson("data/syndicates.json").catch(() => ({ syndicates: [] })); },
+    // Vendor stock (candidate #71/#75, owner-approved): every vendor
+    // in the wiki vendor data module — what each sells, the cost, and
+    // the rank or quest each offer unlocks at, where the record
+    // carries one. Pulled 2026-12-29; see data/vendors.json.
+    vendors: async () => { state.vendors = await loadJson("data/vendors.json").catch(() => ({ vendors: [] })); },
     enemies: async () => { state.enemies = await loadJson("data/enemies.json").catch(() => ({ enemies: [] })); },
     nodes: async () => { state.nodes = await loadJson("data/nodes.json").catch(() => ({ nodes: [] })); },
     quests: async () => { state.quests = await loadJson("data/quests.json").catch(() => ({ quests: [] })); },
@@ -88,7 +93,7 @@
   }
   function isLoaded(name) { return loadedSets.has(name); }
   async function load() {
-    await ensure("farming", "mechanics", "drops", "relics", "syndicates", "enemies", "nodes", "quests", "stats", "artifacts");
+    await ensure("farming", "mechanics", "drops", "relics", "syndicates", "vendors", "enemies", "nodes", "quests", "stats", "artifacts");
     return state;
   }
 
@@ -412,10 +417,11 @@
       nodes: ((state.nodes || {}).nodes || []).length,
       quests: ((state.quests || {}).quests || []).length,
       artifacts: ((state.artifacts || {}).items || []).length,
-      syndicates: ((state.syndicates || {}).syndicates || []).length
+      syndicates: ((state.syndicates || {}).syndicates || []).length,
+      vendors: ((state.vendors || {}).vendors || []).length
     };
-    const codexTotal = codexCounts.enemies + codexCounts.nodes + codexCounts.quests + codexCounts.artifacts + codexCounts.syndicates;
-    const tabs = [["enemies", "Enemies"], ["nodes", "Nodes"], ["quests", "Quests"], ["artifacts", "Artifacts"], ["syndicates", "Syndicates"]]
+    const codexTotal = codexCounts.enemies + codexCounts.nodes + codexCounts.quests + codexCounts.artifacts + codexCounts.syndicates + codexCounts.vendors;
+    const tabs = [["enemies", "Enemies"], ["nodes", "Nodes"], ["quests", "Quests"], ["artifacts", "Artifacts"], ["syndicates", "Syndicates"], ["vendors", "Vendors"]]
       .map(([id, label]) => `<button type="button" class="chip" data-codex-section="${id}" aria-pressed="${section === id ? "true" : "false"}">${label} (${codexCounts[id].toLocaleString("en-US")})</button>`).join("");
     let body = "";
     if (section === "enemies") {
@@ -497,15 +503,31 @@
           <p class="muted">${(o.offerings || []).length} offerings</p>
           <p><button type="button" class="act" data-syn-org="${esc(o.name)}">See offerings and prices</button></p></article>`;
       }).join("") || "<p class='muted'>No syndicates match that filter.</p>"}</div>`;
+    } else if (section === "vendors") {
+      /* Candidates #71/#75 (owner-approved): the vendor pages join
+         the Codex — every vendor in the wiki vendor data module, what
+         each sells and what it costs, pulled 2026-12-29. Each card
+         opens the vendor's full stock table in the drawer. Only what
+         the record carries is printed: a vendor with no rank list in
+         the record shows none. */
+      const list = ((state.vendors || {}).vendors || []).filter((o) => !needle || o.name.toLowerCase().includes(needle) || (o.type || "").toLowerCase().includes(needle))
+        .sort((a, b) => a.name.localeCompare(b.name));
+      body = `<div class="week-grid">${list.map((o) => {
+        return `<article class="week-card"><span class="group-tag">${esc(o.type || "Vendor")}</span><h3>${esc(o.name)}</h3>
+          ${o.currency ? `<p>Takes: ${esc(o.currency)}</p>` : ""}
+          ${(o.ranks || []).length ? `<p>Ranks: ${o.ranks.map((r) => esc(r)).join(" · ")}</p>` : ""}
+          <p class="muted">${(o.offerings || []).length} things for sale</p>
+          <p><button type="button" class="act" data-vendor-org="${esc(o.name)}">See stock and prices</button></p></article>`;
+      }).join("") || "<p class='muted'>No vendors match that filter.</p>"}</div>`;
     } else {
       const list = ((state.quests || {}).quests || []).filter((x) => !needle || x.name.toLowerCase().includes(needle) || (x.description || "").toLowerCase().includes(needle))
         .sort((a, b) => a.name.localeCompare(b.name));
-      body = `<div class="week-grid">${list.map((x) => `<article class="week-card" id="quest-${esc(slugify(x.name))}"><span class="group-tag">${esc(x.type || "Quest")}</span><h3>${esc(x.name)}</h3><p>${esc(x.description || "")}</p></article>`).join("") || "<p class='muted'>No quests match that filter.</p>"}</div>`;
+      body = `<div class="week-grid">${list.map((x) => `<article class="week-card" id="quest-${esc(slugify(x.name))}"><span class="group-tag">${esc(x.type || "Quest")}</span><h3>${esc(x.name)}</h3><p>${esc(x.description || "")}</p>${x.requirement ? `<p><b>Do these first:</b> ${esc(x.requirement)}</p>` : ""}</article>`).join("") || "<p class='muted'>No quests match that filter.</p>"}</div>`;
     }
     rootEl.innerHTML = `<h1 class="section-title">Codex</h1>
-      <p class="lead">Every enemy, mission node, quest, Tektolyst Artifact, and syndicate the app carries data for: enemy drop lists, node factions and levels, quest briefings, the artifacts' schools, costs, strikes, and ways, and each syndicate's ranks and offerings. ${codexTotal.toLocaleString("en-US")} entries in all.</p>
+      <p class="lead">Every enemy, mission node, quest, Tektolyst Artifact, syndicate, and vendor the app carries data for: enemy drop lists, node factions and levels, quest briefings, the artifacts' schools, costs, strikes, and ways, each syndicate's ranks and offerings, and each vendor's stock and prices. ${codexTotal.toLocaleString("en-US")} entries in all.</p>
       <div class="list-tools">
-        <input class="search" id="codex-search" data-codex-q type="search" placeholder="Search enemies, nodes, quests, artifacts, syndicates" aria-label="Search enemies, nodes, quests, artifacts, syndicates" value="${esc(q)}" autocomplete="off">
+        <input class="search" id="codex-search" data-codex-q type="search" placeholder="Search enemies, nodes, quests, artifacts, syndicates, vendors" aria-label="Search enemies, nodes, quests, artifacts, syndicates, vendors" value="${esc(q)}" autocomplete="off">
         <div class="chips">${tabs}</div>
       </div>
       ${body}`;
@@ -969,13 +991,16 @@
       ${farm.tips ? `<p class="muted">Pro tips / boosters</p>
       <p>${esc(farm.tips || "")}</p>` : ""}
       <p><a class="act" href="${esc(farmHref(farm.id))}">Open farming card</a></p>` : "";
+    const vendorHtml = vendorBlockHtml(title, name);
     const src = sources.length
       ? sourcesHtml(sources)
       : farm
         ? `<p class="muted">Drop locations and methods are on the farming card above.</p>`
         : drop && drop.fastest
           ? `<p class="muted">Fastest path: ${esc(drop.fastest)}. Full source list is not stored for this name yet.</p>`
-          : `<p class="muted">No farmed or vendor source is stored for this name yet. It is earned or built by another path; the Farming tab and Find by Mod cover everything this app can source.</p><p><a class="act" href="#farming">Open Farming</a> <a class="act" href="#find-by-mod">Find builds that use it</a></p>`;
+          : vendorHtml
+            ? `<p class="muted">No drop location is stored for this name yet. It is sold by the vendors below.</p>`
+            : `<p class="muted">No farmed or vendor source is stored for this name yet. It is earned or built by another path; the Farming tab and Find by Mod cover everything this app can source.</p><p><a class="act" href="#farming">Open Farming</a> <a class="act" href="#find-by-mod">Find builds that use it</a></p>`;
     openDrawer(`<h3 id="drawer-title">Where to Farm: ${esc(title)}</h3>
       ${img(title, "wf-thumb wf-thumb-lg")}
       ${statBlockHtml(title)}
@@ -983,6 +1008,7 @@
       <p class="muted">Fastest path: ${esc((drop && drop.fastest) || (farm && ((farm.best && farm.best.method) || farm.fastest)) || "See sources")}</p>
       ${drop && drop.steelPath ? `<p class="muted"><b>Steel Path vs Normal:</b> ${esc(drop.steelPath)}</p>` : ""}
       ${src}
+      ${vendorHtml}
       ${drop && drop.href ? (String(drop.href).startsWith("http") ? `<p><a class="act" href="${esc(drop.href)}" target="_blank" rel="noopener">Open the wiki page</a></p>` : (String(drop.href).startsWith("#find-by-mod") && statKindFor(drop.name) ? `<p><button type="button" class="act" data-mod-detail="${esc(drop.name)}" data-mod-kind="${esc(statKindFor(drop.name))}">Open in this app</button></p>` : `<p><a class="act" href="${esc(drop.href)}">Open in this app</a></p>`)) : ""}`);
   }
 
@@ -1303,10 +1329,52 @@
       <tbody>${org.offerings.map((x) => `<tr><td><button type="button" class="linklike" data-farm-item="${esc(x.item)}">${esc(x.item)}</button></td><td>${esc(x.price)}</td><td>${x.rank != null ? `Rank ${x.rank}` : ""}${x.title ? ` (${esc(x.title)})` : ""}</td></tr>`).join("")}</tbody></table>`);
   }
 
+  /* Candidates #71/#75 (owner-approved): a vendor's full stock table
+     — every offer in the vendor record, with its cost in the vendor's
+     own currency, the rank or quest it unlocks at where the record
+     carries one, and the restock time where the record carries one. */
+  function vendorDrawer(orgName) {
+    const org = ((state.vendors || {}).vendors || []).find((o) => o.name === orgName);
+    if (!org) return;
+    const ranks = (org.ranks || []).length ? `<p class="muted">Ranks: ${org.ranks.map((r) => esc(r)).join(" · ")}</p>` : "";
+    const unlock = (x) => x.rank ? esc(x.rank) : (x.prereq != null ? `Rank ${x.prereq}` : (x.requires ? `Needs ${esc(x.requires)}` : ""));
+    const restock = (x) => x.timerDays ? (x.timerDays === 1 ? "Every day" : `Every ${x.timerDays} days`) : "";
+    openDrawer(`<h3 id="drawer-title">${esc(org.name)}</h3>${ranks}
+      ${org.currency ? `<p class="muted">Takes: ${esc(org.currency)}</p>` : ""}
+      <table class="wf-table"><thead><tr><th>Item</th><th>Price</th><th>Unlocks</th><th>Restock</th></tr></thead>
+      <tbody>${(org.offerings || []).map((x) => `<tr><td><button type="button" class="linklike" data-farm-item="${esc(x.item)}">${esc(x.item)}${x.qty > 1 ? ` ×${Number(x.qty).toLocaleString("en-US")}` : ""}</button></td><td>${esc(x.cost)}${org.currency ? ` ${esc(org.currency)}` : ""}</td><td>${unlock(x)}</td><td>${restock(x)}</td></tr>`).join("")}</tbody></table>
+      <p><a class="act" href="https://wiki.warframe.com/w/${encodeURIComponent(org.link || org.name)}" target="_blank" rel="noopener">Open the wiki page</a></p>`);
+  }
+
+  /* Vendor offers for one item name, from the vendor records: the
+     Where to Farm drawer's "Sold by" lines (candidates #71/#75 — a
+     farming answer can point at a vendor instead of stopping at a
+     drop). Only exact item-name matches print; nothing is guessed. */
+  function vendorOffersFor(...names) {
+    const list = ((state.vendors || {}).vendors || []);
+    if (!list.length) return [];
+    const want = new Set(names.filter(Boolean).map((n) => String(n).toLowerCase()));
+    const hits = [];
+    for (const v of list) {
+      for (const o of v.offerings || []) {
+        if (o.item && want.has(String(o.item).toLowerCase())) hits.push({ vendor: v, offer: o });
+      }
+    }
+    return hits;
+  }
+  function vendorBlockHtml(...names) {
+    const hits = vendorOffersFor(...names);
+    if (!hits.length) return "";
+    return `<p class="muted" style="margin-top:10px">Sold by vendors</p>
+      <ul class="modlist">${hits.map(({ vendor, offer }) => `<li><b>${esc(vendor.name)}</b> — ${esc(offer.cost)}${vendor.currency ? ` ${esc(vendor.currency)}` : ""}${offer.qty > 1 ? `, you get ${Number(offer.qty).toLocaleString("en-US")}` : ""}${offer.rank ? ` · unlocks at ${esc(offer.rank)}` : (offer.prereq != null ? ` · unlocks at Rank ${offer.prereq}` : "")}${offer.requires ? ` · needs ${esc(offer.requires)}` : ""}</li>`).join("")}</ul>`;
+  }
+
   function bind() {
     document.body.addEventListener("click", (event) => {
       const synOrg = event.target.closest("[data-syn-org]");
       if (synOrg) { const orgName = synOrg.getAttribute("data-syn-org"); ensure("syndicates").then(() => syndDrawer(orgName)); return; }
+      const venOrg = event.target.closest("[data-vendor-org]");
+      if (venOrg) { const orgName = venOrg.getAttribute("data-vendor-org"); ensure("vendors").then(() => vendorDrawer(orgName)); return; }
       if (event.target.closest("[data-close-drawer]")) {
         closeDrawer();
         return;
@@ -1339,7 +1407,7 @@
         event.preventDefault();
         const itemName = farmItem.dataset.farmItem;
         if ((farmItem.dataset.farmKind || "") === "helminth") ensure("drops", "stats").then(() => helminthDrawer(itemName));
-        else ensure("drops", "farming", "stats").then(() => farmDrawer(itemName));
+        else ensure("drops", "farming", "stats", "vendors").then(() => farmDrawer(itemName));
         return;
       }
       const mod = event.target.closest("[data-mod-detail]");

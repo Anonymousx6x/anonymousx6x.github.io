@@ -259,12 +259,20 @@ function renderModLines(build) {
     : (build.kind === "warframe" || build.kind === "frame"
       ? (isGodBuild(build) ? `<p class="muted">Shards: Archon Shards not set yet</p>` : `<p class="muted">Shards: not specified</p>`)
       : "");
+  /* Extra candidate C83 (owner-approved): the same one-line
+     "Why these shards" the build cards print, here on the loadout
+     surfaces too — what the set adds up to, from the shard totals,
+     with the longer read behind the learn more link. */
+  const shardTotals = shardObjs.length && UI().shardTotals ? UI().shardTotals(shardObjs) : [];
+  const shardWhy = shardTotals.length
+    ? `<p class="muted small shard-why">Why these shards: together they add ${shardTotals.map((t) => escapeHtml(t.text)).join("; ")}. <a href="#learn/deep">Learn more</a></p>`
+    : "";
   const forma = build.forma && build.forma.total != null ? `${build.forma.total} Forma` : "Forma not listed";
   const source = UI().formatSource ? UI().formatSource(build.source) : "";
   return `<p class="muted">${escapeHtml(build.title)} · ${escapeHtml(forma)}${build.activity ? " · " + escapeHtml(build.activity) : ""}</p>
     ${source ? `<p class="muted small">Source: ${escapeHtml(source)}</p>` : ""}
     <p class="muted" style="margin-top:8px">Mods</p>${list}
-    ${arc}${shards}
+    ${arc}${shards}${shardWhy}
     ${(UI().formatBestRiven && build.bestRiven) ? `<p class="muted small">${escapeHtml(UI().formatBestRiven(build.bestRiven))}</p>` : ""}
     <p class="kit-actions"><button type="button" class="act" data-openbuild="${escapeHtml(build.id)}">Open in Build Your Own</button>
        <button type="button" class="act" data-guide-build="${escapeHtml(build.id)}">How to use this build</button></p>`;
@@ -506,7 +514,15 @@ function renderShardLines(shards) {
     ...strs.map((s) => escapeHtml(s))
   ].filter(Boolean);
   if (!lines.length) return "";
-  return `<p class="muted" style="margin-top:10px">Archon Shards</p><ul class="modlist">${lines.map((l) => `<li>${l}</li>`).join("")}</ul>`;
+  /* Extra candidate C83 (owner-approved): the build cards' one-line
+     "Why these shards" belongs on the activity and event loadout
+     pieces too — the same totals line, from the object shards here. */
+  const totalsObjs = objs.filter((s) => s && s.color && s.bonus);
+  const totals = totalsObjs.length && UI().shardTotals ? UI().shardTotals(totalsObjs) : [];
+  const why = totals.length
+    ? `<p class="muted small shard-why">Why these shards: together they add ${totals.map((t) => escapeHtml(t.text)).join("; ")}. <a href="#learn/deep">Learn more</a></p>`
+    : "";
+  return `<p class="muted" style="margin-top:10px">Archon Shards</p><ul class="modlist">${lines.map((l) => `<li>${l}</li>`).join("")}</ul>${why}`;
 }
 
 function renderActivityPiece(label, piece, kind) {
@@ -1350,6 +1366,10 @@ function renderBuildsHub() {
   root.innerHTML = `${buildsSubnav("loadouts")}
     <h1 class="section-title">Builds</h1>
     <p class="lead">One home for every build. Loadouts come first, because a loadout is the entire setup, not just a frame, and each kind of build gets its own page underneath.</p>
+    <article class="week-card">
+      <h3>How to read a build</h3>
+      <p>Every build comes in steps, cheapest first. <b>0 Forma</b> fits a fresh item, with no Forma spent. <b>Budget</b> is the strong version for very little Forma. <b>God</b> is the finished build, every slot filled at full rank. Forma is what you spend to add a polarity to one slot, so a build can fit more mods. <a href="#learn/modding">More on mods, polarities, and Forma</a></p>
+    </article>
     <h3 class="section-title">Loadouts, the entire loadout</h3>
     <p style="margin-top:12px"><a class="chip" href="#all-round">Best All-Round loadout</a></p>
     ${listTools("hubloadouts", "Filter loadouts by frame or part")}
@@ -2007,7 +2027,21 @@ function weaponRecords() {
     }
   }
   for (const r of out) {
-    r.ladder.sort((a, b) => a.forma.total - b.forma.total);
+    /* The record's God step is the top of the item's own ladder: the
+       last of its ladder steps in the same Forma order search and the
+       loadout kits use. Standalone builds folded in above carry no
+       ladder step; they sort by Forma among the other steps but never
+       past the God step. Before this pin, the plain Forma sort let a
+       high-Forma standalone sit above the God step and wear its label
+       on the weapon page — the Laetum defect (a 6-Forma standalone
+       over the 4-Forma God Build), with Rubico Prime in the same
+       state. Ladder Forma ascends with the ladder number on every
+       family in the data, so the top ladder step and the highest-Forma
+       ladder step are the same build. */
+    const steps = r.ladder.filter((b) => b.ladder != null).sort((a, b) => a.forma.total - b.forma.total);
+    const godStep = steps.length ? steps[steps.length - 1] : null;
+    const rest = r.ladder.filter((b) => b !== godStep).sort((a, b) => a.forma.total - b.forma.total);
+    r.ladder = godStep ? [...rest, godStep] : rest;
     r.status = r.ladder.every((b) => b.status === "Team-reviewed") ? "Team-reviewed" : PENDING;
   }
   /* The full game catalog (builds.json weaponCatalog, from the game's
@@ -2688,7 +2722,7 @@ function render() {
     farming: ["farming", "drops", "stats"],
     relics: ["relics", "drops"],
     mechanics: ["mechanics"],
-    codex: ["enemies", "nodes", "quests", "artifacts", "syndicates"],
+    codex: ["enemies", "nodes", "quests", "artifacts", "syndicates", "vendors"],
     frame: ["drops", "stats"],
     weapon: ["drops", "stats"],
     companion: ["drops", "stats"],
@@ -2784,11 +2818,11 @@ async function init() {
        (see the gate in render()); search and the drawers load what
        they need the same way. */
     const res = await fetch(window.__dataUrl("builds.json"), { cache: "force-cache" });
-    if (!res.ok) throw new Error("Could not load builds.json (" + res.status + ")");
+    if (!res.ok) throw new Error("the server answered " + res.status);
     state.data = await res.json();
   } catch (err) {
     $("boot-error").classList.remove("hidden");
-    $("boot-error").textContent = "Could not load builds.json. Serve this folder over http (for example python3 -m http.server) instead of opening the file directly. " + err.message;
+    $("boot-error").textContent = "Could not load the build data. Check your connection and reload the page. (" + err.message + ")";
     return;
   }
   try {

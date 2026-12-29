@@ -770,7 +770,7 @@
   }
 
   function fallback(weekly) {
-    const note = weekly && weekly.note ? weekly.note : "Live world-state data is not available yet. Use the manual This Week notes below.";
+    const note = weekly && weekly.note ? weekly.note : "Live data is not available yet. Use the manual This Week notes below.";
     return `<section class="live-panel is-fallback">
       <div class="live-head"><h2>Now in game</h2><span class="muted small">Manual notes</span></div>
       <p class="muted">${esc(note)}</p>
@@ -901,7 +901,7 @@
         <h2>Now in game</h2>
         <span class="muted small" data-live-ago>Updated ${esc(ago(live.fetchedAt))}</span>
       </div>
-      <p class="muted small">Game build ${esc(live.version || live.buildLabel || "")}. World-state shown is the PC feed. Cycle timers tick on this page from client-side math, even between world-state refreshes.</p>
+      <p class="muted small">Game build ${esc(live.version || live.buildLabel || "")}. Everything here is the PC feed. Cycle timers tick on this page from the clock on your device, even between updates.</p>
       ${fallbackNote()}
       <p><a class="act primary" href="#live">Open Live Timers</a></p>
       ${summaryCycles(now)}
@@ -942,7 +942,7 @@
       <h3 class="section-title">Active Void Fissures</h3>
       ${buildLink("void-fissure", "Build for Void Fissures")}
       ${pills}
-      <div class="live-grid">${rows || "<p class='muted'>No fissures in the current world-state snapshot.</p>"}</div>
+      <div class="live-grid">${rows || "<p class='muted'>No fissures right now.</p>"}</div>
       <p><a class="act" href="#activities/void-fissure">Open Void Fissure builds</a></p>
     </section>`;
   }
@@ -1016,7 +1016,7 @@
       content = `<p class="muted">Live timers are unavailable right now. Cycle and reset clocks still tick from client-side math.</p>`;
     }
     rootEl.innerHTML = `<h1 class="section-title">Live Timers</h1>
-      <p class="lead">Cetus, Earth, Orb Vallis, Cambion Drift, Duviri, daily reset, weekly reset, and the current world-state activities. All of it is the PC world-state feed.</p>
+      <p class="lead">Cetus, Earth, Orb Vallis, Cambion Drift, Duviri, daily reset, weekly reset, and what is running in the game right now. All of it is the PC live feed.</p>
       ${cycleHtml}${resets}${content}`;
   }
 
