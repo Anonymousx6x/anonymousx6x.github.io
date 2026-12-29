@@ -1561,7 +1561,19 @@
       if (!p || p.mod !== m) p = slotPlans.find((q) => q.mod === m) || null;
       return `<li>${i + 1}. <button type="button" class="mod-chip" data-mod-detail="${esc(m)}" data-mod-kind="mod">${esc(m)}</button>${rankSuffix(p)} <button type="button" class="farm-pill" data-farm-item="${esc(m)}" data-farm-kind="mod">Where to Farm</button></li>`;
     }).join("");
-    const needs = [sup, reactorKind ? "Exilus Warframe Adapter" : "Exilus Weapon Adapter"].concat(frameKind ? [] : [kindLabel + " Arcane Adapter"]);
+    /* Needs follow the site's own slot logic: a kind is only listed an
+       adapter when it actually has that slot. Vehicles (Archwing,
+       Necramech, K-Drive) and companions have no Exilus or Arcane slot,
+       and the Parazon has no capacity system at all, so it needs nothing.
+       Arcane adapter names are the exact in-game item names. */
+    const ARCANE_ADAPTER = { primary: "Primary Arcane Adapter", secondary: "Secondary Arcane Adapter", melee: "Melee Arcane Adapter", archgun: "Archgun Arcane Adapter" };
+    const needs = [];
+    if (f.capacity) {
+      needs.push(sup);
+      if (frameKind) needs.push("Exilus Warframe Adapter");
+      else if (kindHasExilus(b.kind)) needs.push("Exilus Weapon Adapter");
+      if (ARCANE_ADAPTER[b.kind]) needs.push(ARCANE_ADAPTER[b.kind]);
+    }
     /* Capacity: the claimed count's total already includes the top
        slot's bonus (aura, stance, or posture); f.capacity is the base
        alone. Print the total and, when a bonus applies, its split, so
@@ -1584,7 +1596,7 @@
         <dt>Arcane${b.arcanes.length > 1 ? "s" : ""}</dt><dd class="arcane-line">${(b.arcanes || []).filter(Boolean).map((a) => `<button type="button" class="mod-chip" data-mod-detail="${esc(a)}" data-mod-kind="arcane">${esc(a)}</button>`).join(" ") || "none listed"}</dd>
         ${b.helminth ? `<dt>Helminth</dt><dd>${esc(b.helminth)} <button type="button" class="farm-pill" data-farm-item="${esc(String(b.helminth).split(/\s+(?:over|in place of)\s+/i)[0].replace(/\.$/, "").trim())}" data-farm-kind="helminth">Where to Farm</button></dd>` : ""}
         <dt>Capacity</dt><dd>${f.remaining} spare after Forma${capText}</dd>
-        <dt>Needs</dt><dd>${needs.map((n) => `<button type="button" class="item-chip" data-farm-item="${esc(n)}" data-farm-kind="item">${esc(n)}</button> <button type="button" class="farm-pill" data-farm-item="${esc(n)}" data-farm-kind="item">Where to Farm</button>`).join(" ")}</dd>
+        ${needs.length ? `<dt>Needs</dt><dd>${needs.map((n) => `<button type="button" class="item-chip" data-farm-item="${esc(n)}" data-farm-kind="item">${esc(n)}</button> <button type="button" class="farm-pill" data-farm-item="${esc(n)}" data-farm-kind="item">Where to Farm</button>`).join(" ")}</dd>` : ""}
       </dl>
       <div class="shard-block">${shardRowForBuild(b)}</div>
       <p class="muted" style="margin:8px 0 4px">Mods</p><ul class="modlist">${mods}</ul>

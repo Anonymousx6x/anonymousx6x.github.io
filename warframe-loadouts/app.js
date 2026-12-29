@@ -1237,7 +1237,7 @@ function renderLoadoutPage() {
   if (!root) return;
   const rec = frameRecord(state.loadoutSlug);
   if (!rec) {
-    root.innerHTML = `<p><a class="back" href="#builds/loadouts">Back to Loadouts</a></p><p class="error">That loadout was not found.</p>`;
+    root.innerHTML = `<p><a class="back" href="#builds/loadouts">Back to Loadouts</a></p><h1 class="section-title">Not found</h1><p class="error">That loadout was not found.</p>`;
     return;
   }
   if (!window.WFMods || !window.WFMods.buildCard || !(window.WFMods.state && window.WFMods.state.ready)) {
@@ -1250,7 +1250,7 @@ function renderLoadoutPage() {
   const hrefFor = (step) => "#builds/loadouts/" + slug + "/" + step;
   const active = activeVariant(rec, state.loadoutStepSlug);
   if (state.loadoutStepSlug && !active && !stepSlugKnown(state.loadoutStepSlug, ladderIds, buildById, rec.best)) {
-    root.innerHTML = `<p><a class="back" href="#builds/loadouts">Back to Loadouts</a></p><p class="error">That step was not found.</p><p>Open the <a href="#builds/loadouts/${slugify(rec.name)}">${escapeHtml(rec.name)} loadout</a> and pick a step from the step row.</p>`;
+    root.innerHTML = `<p><a class="back" href="#builds/loadouts">Back to Loadouts</a></p><h1 class="section-title">Not found</h1><p class="error">That step was not found.</p><p>Open the <a href="#builds/loadouts/${slugify(rec.name)}">${escapeHtml(rec.name)} loadout</a> and pick a step from the step row.</p>`;
     return;
   }
   let selBuild, stepSlug, stepLabel, kit, variantBar = "";
@@ -1435,7 +1435,7 @@ function renderLearn() {
   if (!root) return;
   const idx = LEARN_PAGES.findIndex((p) => p.slug === state.learnSlug);
   if (idx < 0 && state.learnSlug) {
-    root.innerHTML = `<p><a class="back" href="#learn">Back to Understanding the Game</a></p><p class="error">That page was not found.</p><p>The learning path starts at <a href="#learn/start">Start Here</a>.</p>`;
+    root.innerHTML = `<p><a class="back" href="#learn">Back to Understanding the Game</a></p><h1 class="section-title">Not found</h1><p class="error">That page was not found.</p><p>The learning path starts at <a href="#learn/start">Start Here</a>.</p>`;
     return;
   }
   if (idx < 0) {
@@ -1615,6 +1615,8 @@ function renderItemFallback(root, slug, kind, backHref, backLabel) {
   const item = W2.itemBySlug(slug);
   if (!item) return false;
   const name = item.name;
+  const info = W2.itemInfoHtml(name);
+  const hasStats = info.includes("Base stats");
   root.innerHTML = `<p><a class="back" href="${backHref}">Back to ${backLabel}</a></p>
     <div class="frame-head">
       ${window.WFImages ? window.WFImages.html(name, "wf-thumb wf-thumb-lg") : ""}
@@ -1622,8 +1624,8 @@ function renderItemFallback(root, slug, kind, backHref, backLabel) {
       <button type="button" class="farm-pill" data-farm-item="${escapeHtml(name)}" data-farm-kind="${escapeHtml(kind)}">Where to Farm</button>
       ${pinButton({ id: kind + ":" + slugify(name), title: name, href: "#" + kind + "/" + slugify(name), kind })}
     </div>
-    <p class="lead">No Forma ladder for ${escapeHtml(name)} yet. Its stats and where to farm it are below.</p>
-    ${W2.itemInfoHtml(name)}`;
+    <p class="lead">No Forma ladder for ${escapeHtml(name)} yet. ${hasStats ? "Its stats and where to farm it are below." : "Base stats are not in the library for it yet; where to farm it is below."}</p>
+    ${info}`;
   if (window.WFImages) window.WFImages.bind(root);
   return true;
 }
@@ -1634,7 +1636,7 @@ function renderFramePage() {
   const rec = frameRecord(state.frameSlug);
   if (!rec) {
     if (renderItemFallback(root, state.frameSlug, "warframe", "#warframes", "Warframes")) return;
-    root.innerHTML = `<p><a class="back" href="#warframes">Back to Warframes</a></p><p class="error">That Warframe was not found.</p>`;
+    root.innerHTML = `<p><a class="back" href="#warframes">Back to Warframes</a></p><h1 class="section-title">Not found</h1><p class="error">That Warframe was not found.</p>`;
     return;
   }
   if (!window.WFMods || !window.WFMods.buildCard || !(window.WFMods.state && window.WFMods.state.ready)) {
@@ -1650,7 +1652,7 @@ function renderFramePage() {
   const hrefFor = (step) => ladderHref("warframe", slug, step);
   const active = activeVariant(rec, state.frameStepSlug);
   if (state.frameStepSlug && !active && !stepSlugKnown(state.frameStepSlug, ladderIds, buildById, rec.best)) {
-    root.innerHTML = `<p><a class="back" href="#warframes">Back to Warframes</a></p><p class="error">That step was not found.</p><p>Open the <a href="#warframe/${slug}">${escapeHtml(rec.name)} ladder</a> and pick a step from the step row.</p>`;
+    root.innerHTML = `<p><a class="back" href="#warframes">Back to Warframes</a></p><h1 class="section-title">Not found</h1><p class="error">That step was not found.</p><p>Open the <a href="#warframe/${slug}">${escapeHtml(rec.name)} ladder</a> and pick a step from the step row.</p>`;
     return;
   }
   let sel = resolveStepIndex(state.frameStepSlug, ladderIds, buildById, rec.best);
@@ -1720,8 +1722,9 @@ function renderFramePage() {
 
 /* A weapon record is one weapon's Forma ladder: the quick builds that
    carry a ladder step number, plus any same-family step entries (older
-   ladders mark only their 0 Forma step). Single weapon builds that are
-   part of a frame loadout are not ladders and stay on their frame pages. */
+   ladders mark only their 0 Forma step). Standalone single builds with
+   no ladder step number are folded into their weapon's record below, so
+   a weapon with a build in the library never claims it has none. */
 function weaponRecords() {
   const all = state.data?.quickBuilds || [];
   const fams = new Map();
@@ -1759,6 +1762,27 @@ function weaponRecords() {
       name: item, kind: "companionWeapon", ladder,
       status: ladder.every((b) => b.status === "Team-reviewed") ? "Team-reviewed" : PENDING
     });
+  }
+  /* Standalone single builds (no ladder step number) belong on their
+     weapon's page too: fold each into its item's ladder when the item
+     has one, and give a ladder-less single a one-build record of its
+     own, so its page shows the build instead of "No ladder yet". */
+  const WEAPON_KINDS = new Set(["primary", "secondary", "melee", "archgun", "archmelee"]);
+  const byItem = new Map(out.map((r) => [r.name, r]));
+  for (const b of all) {
+    if (b.ladder != null || !WEAPON_KINDS.has(b.kind)) continue;
+    const rec = byItem.get(b.item);
+    if (rec) {
+      if (!rec.ladder.includes(b)) rec.ladder.push(b);
+    } else {
+      const nr = { name: b.item, kind: b.kind, ladder: [b], status: PENDING };
+      byItem.set(b.item, nr);
+      out.push(nr);
+    }
+  }
+  for (const r of out) {
+    r.ladder.sort((a, b) => a.forma.total - b.forma.total);
+    r.status = r.ladder.every((b) => b.status === "Team-reviewed") ? "Team-reviewed" : PENDING;
   }
   /* The full game catalog (builds.json weaponCatalog, from the game's
      own weapon data) fills the rest of the library: every weapon in the
@@ -1889,7 +1913,7 @@ function renderWeapons() {
     return `${head}<a class="frame-row" href="#weapon/${slugify(r.name)}">
       ${window.WFImages ? window.WFImages.html(r.name) : ""}
       <span class="frame-name">${escapeHtml(r.name)}</span>
-      <span class="frame-tiers muted">${r.ladder && r.ladder.length ? `${kindLabel} · God · Budget` : `${kindLabel} · No ladder yet`}</span>
+      <span class="frame-tiers muted">${r.ladder && r.ladder.length ? (r.ladder.length === 1 ? `${kindLabel} · 1 build` : `${kindLabel} · God · Budget`) : `${kindLabel} · No ladder yet`}</span>
       ${hideStatus || !r.ladder || !r.ladder.length ? "" : statusPill({ status: r.status })}
     </a>`;
   }).join("");
@@ -1907,7 +1931,7 @@ function renderArtifactPage() {
   if (!root) return;
   const rec = artifactRecord(state.artifactSlug);
   if (!rec) {
-    root.innerHTML = `<p><a class="back" href="#weapons">Back to Weapons</a></p><p class="error">That artifact was not found.</p>`;
+    root.innerHTML = `<p><a class="back" href="#weapons">Back to Weapons</a></p><h1 class="section-title">Not found</h1><p class="error">That artifact was not found.</p>`;
     return;
   }
   trackRecent({ id: "artifact:" + rec.slug, title: rec.name, href: "#artifact/" + rec.slug, kind: "artifact" });
@@ -1963,14 +1987,15 @@ function renderCatalogWeaponPage(root, rec) {
   trackRecent({ id: "weapon:" + slug, title: rec.name, href: "#weapon/" + slug, kind: "weapon" });
   const W2 = window.WFWave2;
   const info = W2 && W2.itemInfoHtml ? W2.itemInfoHtml(rec.name) : "";
+  const hasStats = info.includes("Base stats");
   root.innerHTML = `<p><a class="back" href="#weapons">Back to Weapons</a></p>
     <div class="frame-head">
       ${window.WFImages ? window.WFImages.html(rec.name, "wf-thumb wf-thumb-lg") : ""}
-      <h2>${escapeHtml(rec.name)}</h2>
+      <h1>${escapeHtml(rec.name)}</h1>
       <button type="button" class="farm-pill" data-farm-item="${escapeHtml(rec.name)}" data-farm-kind="weapon">Where to Farm</button>
       ${pinButton({ id: "weapon:" + slug, title: rec.name, href: "#weapon/" + slug, kind: "weapon" })}
     </div>
-    <p class="lead">${escapeHtml(rec.name)} does not have its own Forma ladder in the library yet, so there are no builds for it here yet. Its base stats and where to farm it are below.</p>
+    <p class="lead">${escapeHtml(rec.name)} does not have its own Forma ladder in the library yet, so there are no builds for it here yet. ${hasStats ? "Its base stats and where to farm it are below." : "Base stats are not in the library for it yet; where to farm it is below."}</p>
     ${info}`;
   if (window.WFImages) window.WFImages.bind(root);
 }
@@ -1981,7 +2006,7 @@ function renderWeaponPage() {
   const rec = weaponRecord(state.weaponSlug);
   if (!rec) {
     if (renderItemFallback(root, state.weaponSlug, "weapon", "#weapons", "Weapons")) return;
-    root.innerHTML = `<p><a class="back" href="#weapons">Back to Weapons</a></p><p class="error">That weapon was not found.</p>`;
+    root.innerHTML = `<p><a class="back" href="#weapons">Back to Weapons</a></p><h1 class="section-title">Not found</h1><p class="error">That weapon was not found.</p>`;
     return;
   }
   if (!rec.ladder || !rec.ladder.length) { renderCatalogWeaponPage(root, rec); return; }
@@ -1994,7 +2019,7 @@ function renderWeaponPage() {
   const topStep = ladder.length - 1;
   const slug = slugify(rec.name);
   if (state.weaponStepSlug && !stepSlugKnown(state.weaponStepSlug, ladder, null, null)) {
-    root.innerHTML = `<p><a class="back" href="#weapons">Back to Weapons</a></p><p class="error">That step was not found.</p><p>Open the <a href="#weapon/${slugify(rec.name)}">${escapeHtml(rec.name)} ladder</a> and pick a step from the step row.</p>`;
+    root.innerHTML = `<p><a class="back" href="#weapons">Back to Weapons</a></p><h1 class="section-title">Not found</h1><p class="error">That step was not found.</p><p>Open the <a href="#weapon/${slugify(rec.name)}">${escapeHtml(rec.name)} ladder</a> and pick a step from the step row.</p>`;
     return;
   }
   let sel = resolveStepIndex(state.weaponStepSlug, ladder, null, null);
@@ -2002,11 +2027,13 @@ function renderWeaponPage() {
   state.weaponStep[slug] = sel;
   const selBuild = ladder[sel];
   const isBudget = (b) => /Budget/.test(b.title || "");
-  const stepLabel = sel === topStep ? "God build"
+  const single = ladder.length === 1;
+  const stepLabel = single ? (selBuild.title || `${selBuild.forma.total} Forma build`)
+    : sel === topStep ? "God build"
     : (isBudget(selBuild) ? `${selBuild.forma.total} Forma · Budget build` : `${selBuild.forma.total} Forma build`);
   const chips = ladder.map((b, k) => {
     const step = stepSlugs[k];
-    const label = k === topStep ? "God" : (isBudget(b) ? "Budget" : (b.forma.total + " Forma"));
+    const label = single ? (b.forma.total + " Forma") : k === topStep ? "God" : (isBudget(b) ? "Budget" : (b.forma.total + " Forma"));
     return `<a class="chip" href="${ladderHref("weapon", slug, step)}" data-weapon-step="${k}" aria-pressed="${k === sel ? "true" : "false"}">${label}</a>`;
   }).join("");
   trackRecent({ id: "weapon:" + slug, title: rec.name, href: ladderHref("weapon", slug, stepSlugs[sel]), kind: "weapon" });
@@ -2018,9 +2045,9 @@ function renderWeaponPage() {
       <button type="button" class="farm-pill" data-farm-item="${escapeHtml(rec.name)}" data-farm-kind="weapon">Where to Farm</button>
       ${pinButton({ id: "weapon:" + slug, title: rec.name, href: "#weapon/" + slug, kind: "weapon" })}
     </div>
-    <p class="lead">Riven-free builds for ${escapeHtml(rec.name)} at every Forma step, from 0 Forma up to the God build. The Budget build anchors the low steps. Open any step in Build Your Own to edit it in the arsenal.</p>
+    <p class="lead">${single ? `One riven-free build for ${escapeHtml(rec.name)} is in the library — a standalone build, not a full Forma ladder yet. Open it in Build Your Own to edit it in the arsenal.` : `Riven-free builds for ${escapeHtml(rec.name)} at every Forma step, from 0 Forma up to the God build. The Budget build anchors the low steps. Open any step in Build Your Own to edit it in the arsenal.`}</p>
     <section class="frame-tier">
-      <h3 class="section-title">Forma ladder</h3>
+      <h3 class="section-title">${single ? "Build" : "Forma ladder"}</h3>
       <div class="chips ladder-bar" role="group" aria-label="Forma steps for ${escapeHtml(rec.name)}">${chips}</div>
       <h4 class="ladder-step-title">${escapeHtml(stepLabel)}</h4>
       ${selBuild ? card(selBuild) : ""}
@@ -2028,7 +2055,7 @@ function renderWeaponPage() {
     ${sel === topStep && selBuild && selBuild.guide ? playGuideHtml(selBuild.guide) : ""}
     <div id="weapon-upgrade"></div>`;
   if (window.WFWave2) {
-    window.WFWave2.mountUpgrade($("weapon-upgrade"), ladder, sel, (b) => /Budget/.test(b.title || "") ? "Budget" : ((b === ladder[ladder.length - 1]) ? "God" : (b.forma.total + " Forma")));
+    window.WFWave2.mountUpgrade($("weapon-upgrade"), ladder, sel, (b) => single ? (b.forma.total + " Forma") : /Budget/.test(b.title || "") ? "Budget" : ((b === ladder[ladder.length - 1]) ? "God" : (b.forma.total + " Forma")));
     window.WFWave2.enhanceBuildDom(root);
   }
   if (window.WFImages) window.WFImages.bind(root);
@@ -2085,7 +2112,7 @@ function renderCompanionPage() {
   const rec = companionCatalogRecord(state.companionSlug);
   if (!rec) {
     if (renderItemFallback(root, state.companionSlug, "companion", "#companions", "Companions")) return;
-    root.innerHTML = `<p><a class="back" href="#companions">Back to Companions</a></p><p class="error">That companion was not found.</p>`;
+    root.innerHTML = `<p><a class="back" href="#companions">Back to Companions</a></p><h1 class="section-title">Not found</h1><p class="error">That companion was not found.</p>`;
     return;
   }
   const slug = slugify(rec.name);
@@ -2117,7 +2144,7 @@ function renderCompanionPage() {
   const ladder = rec.ladder;
   const topStep = ladder.length - 1;
   if (state.companionStepSlug && !stepSlugKnown(state.companionStepSlug, ladder, null, null)) {
-    root.innerHTML = `<p><a class="back" href="#companions">Back to Companions</a></p><p class="error">That step was not found.</p><p>Open the <a href="#companion/${slugify(rec.name)}">${escapeHtml(rec.name)} ladder</a> and pick a step from the step row.</p>`;
+    root.innerHTML = `<p><a class="back" href="#companions">Back to Companions</a></p><h1 class="section-title">Not found</h1><p class="error">That step was not found.</p><p>Open the <a href="#companion/${slugify(rec.name)}">${escapeHtml(rec.name)} ladder</a> and pick a step from the step row.</p>`;
     return;
   }
   let sel = resolveStepIndex(state.companionStepSlug, ladder, null, null);
@@ -2169,7 +2196,7 @@ function renderActivities() {
     browse.classList.add("hidden");
     detail.classList.remove("hidden");
     if (!found) {
-      detail.innerHTML = `<button class="back" type="button" data-back>Back to activities</button><p class="error">That activity was not found.</p>`;
+      detail.innerHTML = `<button class="back" type="button" data-back>Back to activities</button><h1 class="section-title">Not found</h1><p class="error">That activity was not found.</p>`;
       return;
     }
     detail.innerHTML = renderDetail(activity, found);
