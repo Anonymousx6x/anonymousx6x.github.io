@@ -1922,6 +1922,14 @@ function renderArtifactPage() {
       <h3 class="section-title">Focus nodes it unlocks</h3>
       ${(rec.nodes || []).map((n) => `<h4>${escapeHtml(n.name)}</h4>${rankList(n.ranks)}`).join("")}
     </section>
+    ${rec.build ? `<section class="frame-tier">
+      <h3 class="section-title">God build</h3>
+      <p>${statusPill({ status: rec.build.status })}</p>
+      <p class="muted">Five Antique Mods at max rank and one Tektolyst Arcane. Antique Mods carry no drain and the artifact's slots have no polarities, so the build is the five mods themselves, chosen for how their school bonuses stack.</p>
+      <ul class="modlist">${(rec.build.mods || []).map((m) => `<li><b>${escapeHtml(m.name)}</b> (${escapeHtml(m.school)}) — ${escapeHtml(m.effect)}</li>`).join("")}</ul>
+      <p><b>Arcane: ${escapeHtml(rec.build.arcane.name)}</b> — ${escapeHtml(rec.build.arcane.effect)}</p>
+    </section>
+    ${playGuideHtml(rec.build)}` : ""}
     <section class="frame-tier">
       <h3 class="section-title">Where to Farm</h3>
       <p class="muted">Fastest path: ${escapeHtml(rec.fastest)}. Cost: ${cost}.</p>
@@ -2005,6 +2013,7 @@ function renderWeaponPage() {
       <h4 class="ladder-step-title">${escapeHtml(stepLabel)}</h4>
       ${selBuild ? card(selBuild) : ""}
     </section>
+    ${sel === topStep && selBuild && selBuild.guide ? playGuideHtml(selBuild.guide) : ""}
     <div id="weapon-upgrade"></div>`;
   if (window.WFWave2) {
     window.WFWave2.mountUpgrade($("weapon-upgrade"), ladder, sel, (b) => /Budget/.test(b.title || "") ? "Budget" : ((b === ladder[ladder.length - 1]) ? "God" : (b.forma.total + " Forma")));

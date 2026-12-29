@@ -76,12 +76,12 @@
      "amount": 150
     }
    ],
-   "fastest": "Marie Leroux (La Cathédrale, Sanctum Anatomica)",
+   "fastest": "Marie Leroux (La Cath\u00e9drale, Sanctum Anatomica)",
    "sources": [
     {
      "kind": "vendor",
-     "place": "Marie Leroux (La Cathédrale, Sanctum Anatomica)",
-     "detail": "Sold by Marie Leroux in La Cathédrale, reached through the portal in the Sanctum Anatomica on Deimos, after completing The Old Peace. Costs 150 Lyroic Bridge, 150 Ren Hypercore and 150 Ascaris Prime, and the Unairu Focus school must be unlocked first.",
+     "place": "Marie Leroux (La Cath\u00e9drale, Sanctum Anatomica)",
+     "detail": "Sold by Marie Leroux in La Cath\u00e9drale, reached through the portal in the Sanctum Anatomica on Deimos, after completing The Old Peace. Costs 150 Lyroic Bridge, 150 Ren Hypercore and 150 Ascaris Prime, and the Unairu Focus school must be unlocked first.",
      "vendor": "Marie Leroux"
     },
     {
@@ -105,7 +105,56 @@
      "detail": "Completing The Old Peace grants 75 of each of the three resources, half of one artifact's purchase price."
     }
    ],
-   "href": "https://wiki.warframe.com/w/Tektolyst_Artifact"
+   "href": "https://wiki.warframe.com/w/Tektolyst_Artifact",
+   "build": {
+    "status": "Not yet team-reviewed",
+    "mods": [
+     {
+      "name": "Da-Ren",
+      "school": "Vazarin",
+      "effect": "+300 Operator Shields, plus +30 for each Unairu school mod equipped on the artifact."
+     },
+     {
+      "name": "Lorun-Tash",
+      "school": "Vazarin",
+      "effect": "+400 Operator Armor."
+     },
+     {
+      "name": "Yar Dal",
+      "school": "Vazarin",
+      "effect": "+300 Operator Health."
+     },
+     {
+      "name": "Talseek-An",
+      "school": "Unairu",
+      "effect": "Prevents knockdowns: the Operator automatically enters Void Mode for 3 seconds instead, on a 7.5s cooldown."
+     },
+     {
+      "name": "Ubri-Kaneph",
+      "school": "Madurai",
+      "effect": "+60% Amp Damage, plus +10% for each mod from a unique Focus school equipped on the artifact."
+     }
+    ],
+    "arcane": {
+     "name": "Zid-An Asheir",
+     "effect": "On Operator or Tauron Strike kill, +6% Status Chance for all Warframe weapons. Also grants +18% Tauron Strike Initial Charge."
+    },
+    "play": [
+     "Play it as the front-line artifact: the Operator bulk in this build (shields, armor, health, knockdown protection) is there so you can stay in the fight to charge the Strike.",
+     "Cast the Tauron Strike into the densest pack you can reach: the shockwave ripples four times at full node rank, and every Strike or Operator kill feeds Zid-An Asheir's status bonus for your weapons.",
+     "Tempered Benison's Armor Motes come from the shockwaves: cast early in a fight, not as a rescue."
+    ],
+    "pros": [
+     "The tankiest Operator setup of the five artifacts: +300 Health, +330 Shields, and +400 Armor before motes.",
+     "Knockdown protection on a 7.5s cycle covers the most common way an Operator gets killed mid-cast, though staggers still land.",
+     "The shockwave ripples across a wide area, and it pays the whole squad in pickups and armor motes."
+    ],
+    "cons": [
+     "Four of the five mod seats go to survival: the Amp itself gets only Ubri-Kaneph, so Operator damage between Strikes is the weakest here.",
+     "Da-Ren's bonus wants Unairu mods, and this build seats only one (Talseek-An), so Da-Ren earns only +30 of a possible +120.",
+     "The Strike needs charge time in close range: against spread-out enemies it underperforms the ranged artifacts."
+    ]
+   }
   },
   {
    "name": "Lorak",
@@ -177,12 +226,12 @@
      "amount": 150
     }
    ],
-   "fastest": "Marie Leroux (La Cathédrale, Sanctum Anatomica)",
+   "fastest": "Marie Leroux (La Cath\u00e9drale, Sanctum Anatomica)",
    "sources": [
     {
      "kind": "vendor",
-     "place": "Marie Leroux (La Cathédrale, Sanctum Anatomica)",
-     "detail": "Sold by Marie Leroux in La Cathédrale, reached through the portal in the Sanctum Anatomica on Deimos, after completing The Old Peace. Costs 150 Lyroic Bridge, 150 Ren Hypercore and 150 Ascaris Prime, and the Zenurik Focus school must be unlocked first.",
+     "place": "Marie Leroux (La Cath\u00e9drale, Sanctum Anatomica)",
+     "detail": "Sold by Marie Leroux in La Cath\u00e9drale, reached through the portal in the Sanctum Anatomica on Deimos, after completing The Old Peace. Costs 150 Lyroic Bridge, 150 Ren Hypercore and 150 Ascaris Prime, and the Zenurik Focus school must be unlocked first.",
      "vendor": "Marie Leroux"
     },
     {
@@ -206,7 +255,56 @@
      "detail": "Completing The Old Peace grants 75 of each of the three resources, half of one artifact's purchase price."
     }
    ],
-   "href": "https://wiki.warframe.com/w/Tektolyst_Artifact"
+   "href": "https://wiki.warframe.com/w/Tektolyst_Artifact",
+   "build": {
+    "status": "Not yet team-reviewed",
+    "mods": [
+     {
+      "name": "Ubri-Kaneph",
+      "school": "Madurai",
+      "effect": "+60% Amp Damage, plus +10% for each mod from a unique Focus school equipped on the artifact."
+     },
+     {
+      "name": "Hayan-Dabor",
+      "school": "Madurai",
+      "effect": "+60% Amp Multishot."
+     },
+     {
+      "name": "Vik-Anam",
+      "school": "Zenurik",
+      "effect": "+30% Amp Maximum Energy, plus +5% Amp Energy Regen Rate for each Madurai school mod equipped on the artifact."
+     },
+     {
+      "name": "Empazu-Shol",
+      "school": "Zenurik",
+      "effect": "+12% Tauron Strike Initial Charge, plus +2% for each mod from a unique Focus school equipped on the artifact."
+     },
+     {
+      "name": "Vikla-Safor",
+      "school": "Madurai",
+      "effect": "+30% Amp Fire Rate and +30% Ammo Efficiency."
+     }
+    ],
+    "arcane": {
+     "name": "Zid-An Haras",
+     "effect": "On Tauron Strike, grants 48% Ammo Efficiency for Warframe weapons and 18% for Amps."
+    },
+    "play": [
+     "This is the engine build: keep the Amp firing and the Strike cycling, because everything here pays in energy, ammo, or charge.",
+     "Enemies the beam pierces drop Energy Orbs when they die within 10 seconds: fire through packs, not at the front enemy.",
+     "Vik-Anam's bigger battery and regen mean the Amp should rarely sit empty. Boundless Energy instead fattens what Spectral Pages pay your Warframe, raising their Strength, Duration, and Cast Speed grants by 40%."
+    ],
+    "pros": [
+     "The best sustain of the five: multishot, damage, a bigger Amp battery, and faster regen all stack on the same weapon.",
+     "Zid-An Haras turns every Strike into 48% Ammo Efficiency for Warframe weapons, and its 18% Amp efficiency is always on.",
+     "The beam is the only Strike that pays out Energy Orbs directly."
+    ],
+    "cons": [
+     "Nothing in the build protects the Operator: no bulk, no invisibility, no knockdown answer.",
+     "The beam is a line, not an area: it wants corridors and grouped enemies.",
+     "Vik-Anam's regen bonus counts Madurai mods: three are seated, so it earns +15% of a possible +20%."
+    ]
+   }
   },
   {
    "name": "Nidri",
@@ -278,12 +376,12 @@
      "amount": 150
     }
    ],
-   "fastest": "Marie Leroux (La Cathédrale, Sanctum Anatomica)",
+   "fastest": "Marie Leroux (La Cath\u00e9drale, Sanctum Anatomica)",
    "sources": [
     {
      "kind": "vendor",
-     "place": "Marie Leroux (La Cathédrale, Sanctum Anatomica)",
-     "detail": "Sold by Marie Leroux in La Cathédrale, reached through the portal in the Sanctum Anatomica on Deimos, after completing The Old Peace. Costs 150 Lyroic Bridge, 150 Ren Hypercore and 150 Ascaris Prime, and the Vazarin Focus school must be unlocked first.",
+     "place": "Marie Leroux (La Cath\u00e9drale, Sanctum Anatomica)",
+     "detail": "Sold by Marie Leroux in La Cath\u00e9drale, reached through the portal in the Sanctum Anatomica on Deimos, after completing The Old Peace. Costs 150 Lyroic Bridge, 150 Ren Hypercore and 150 Ascaris Prime, and the Vazarin Focus school must be unlocked first.",
      "vendor": "Marie Leroux"
     },
     {
@@ -307,7 +405,56 @@
      "detail": "Completing The Old Peace grants 75 of each of the three resources, half of one artifact's purchase price."
     }
    ],
-   "href": "https://wiki.warframe.com/w/Tektolyst_Artifact"
+   "href": "https://wiki.warframe.com/w/Tektolyst_Artifact",
+   "build": {
+    "status": "Not yet team-reviewed",
+    "mods": [
+     {
+      "name": "Metem-Hakh",
+      "school": "Vazarin",
+      "effect": "+30% Operator Health and +30% Operator Shields, plus +15% to both for each mod from a unique Focus school equipped on the artifact."
+     },
+     {
+      "name": "Da-Ren",
+      "school": "Vazarin",
+      "effect": "+300 Operator Shields, plus +30 for each Unairu school mod equipped on the artifact."
+     },
+     {
+      "name": "Talseek-An",
+      "school": "Unairu",
+      "effect": "Prevents knockdowns: the Operator automatically enters Void Mode for 3 seconds instead, on a 7.5s cooldown."
+     },
+     {
+      "name": "Empazu-Shol",
+      "school": "Zenurik",
+      "effect": "+12% Tauron Strike Initial Charge, plus +2% for each mod from a unique Focus school equipped on the artifact."
+     },
+     {
+      "name": "Metem-Erun",
+      "school": "Naramon",
+      "effect": "+30% Operator Sprint Speed, plus +5% for each mod from a unique Focus school equipped on the artifact."
+     }
+    ],
+    "arcane": {
+     "name": "Zid-An Sek-Eel",
+     "effect": "On Tauron Strike, grants Invisibility for 30s, and adds +9% Tauron Strike Charge Rate at all times."
+    },
+    "play": [
+     "Play it as the rescue artifact: the vortex marks a zone where damage is shared across everything caught in it, and the Strike's invisibility is your revive window \u2014 and that invisibility clock starts at cast, so move fast.",
+     "Drop the vortex where a downed ally or an objective needs space: everything caught in it shares the damage dealt inside it.",
+     "Move like a Vazarin: the sprint speed, shield stack, and knockdown protection are all there so the Operator can cross a bad tile and live."
+    ],
+    "pros": [
+     "The vortex shares half the damage dealt inside it across everything caught in it, for as long as it lingers.",
+     "Invisibility on every Strike makes this the safest revive and objective tool of the five.",
+     "Three unique-school bonus mods feed each other: this build seats four different schools, so each earns four steps of its per-school rate, one step short of the five-school ceiling."
+    ],
+    "cons": [
+     "No Amp damage mods at all: the Operator's own damage between Strikes is the lowest of the five.",
+     "Da-Ren's bonus counts Unairu mods and only one is seated (Talseek-An), so it earns +30 of a possible +120.",
+     "The vortex does not move enemies: a pack outside its radius is untouched, so placement is the whole play."
+    ]
+   }
   },
   {
    "name": "Thara",
@@ -379,12 +526,12 @@
      "amount": 150
     }
    ],
-   "fastest": "Marie Leroux (La Cathédrale, Sanctum Anatomica)",
+   "fastest": "Marie Leroux (La Cath\u00e9drale, Sanctum Anatomica)",
    "sources": [
     {
      "kind": "vendor",
-     "place": "Marie Leroux (La Cathédrale, Sanctum Anatomica)",
-     "detail": "Sold by Marie Leroux in La Cathédrale, reached through the portal in the Sanctum Anatomica on Deimos, after completing The Old Peace. Costs 150 Lyroic Bridge, 150 Ren Hypercore and 150 Ascaris Prime, and the Madurai Focus school must be unlocked first.",
+     "place": "Marie Leroux (La Cath\u00e9drale, Sanctum Anatomica)",
+     "detail": "Sold by Marie Leroux in La Cath\u00e9drale, reached through the portal in the Sanctum Anatomica on Deimos, after completing The Old Peace. Costs 150 Lyroic Bridge, 150 Ren Hypercore and 150 Ascaris Prime, and the Madurai Focus school must be unlocked first.",
      "vendor": "Marie Leroux"
     },
     {
@@ -408,7 +555,56 @@
      "detail": "Completing The Old Peace grants 75 of each of the three resources, half of one artifact's purchase price."
     }
    ],
-   "href": "https://wiki.warframe.com/w/Tektolyst_Artifact"
+   "href": "https://wiki.warframe.com/w/Tektolyst_Artifact",
+   "build": {
+    "status": "Not yet team-reviewed",
+    "mods": [
+     {
+      "name": "Ubri-Kaneph",
+      "school": "Madurai",
+      "effect": "+60% Amp Damage, plus +10% for each mod from a unique Focus school equipped on the artifact."
+     },
+     {
+      "name": "Hayan-Dabor",
+      "school": "Madurai",
+      "effect": "+60% Amp Multishot."
+     },
+     {
+      "name": "Sil-Tabol",
+      "school": "Madurai",
+      "effect": "+60% Amp Status Chance, plus +15% Amp Status Damage for each Vazarin school mod equipped on the artifact."
+     },
+     {
+      "name": "Omn-Evi",
+      "school": "Naramon",
+      "effect": "+60% Amp Critical Chance, plus +10% Amp Critical Damage for each Zenurik school mod equipped on the artifact."
+     },
+     {
+      "name": "Metem-Hakh",
+      "school": "Vazarin",
+      "effect": "+30% Operator Health and +30% Operator Shields, plus +15% to both for each mod from a unique Focus school equipped on the artifact."
+     }
+    ],
+    "arcane": {
+     "name": "Zid-An Uskos",
+     "effect": "On an Operator or Tauron Strike kill, grants +2.4% bonus Heat Damage for Secondary weapons, stacking up to +250%."
+    },
+    "play": [
+     "Cast the Strike from range into the biggest pack: the arrow rain is the kill feed that stacks Zid-An Uskos for your secondary.",
+     "Swap to your secondary after a good rain: that is what the Heat bonus is for, and it is one of the largest buffs any of these arcanes offers.",
+     "The Amp build is a near-full damage package (damage, multishot, status, crit), so Operator time between Strikes is damage time, not downtime."
+    ],
+    "pros": [
+     "The arrow rain covers a wide area and needs no aim once cast.",
+     "Zid-An Uskos turns the rain's kills into up to +250% Heat on a secondary: the strongest cross-weapon payoff of the five.",
+     "Four of its five mods raise Amp damage or status, and the fifth (Metem-Hakh) switches on Sil-Tabol's status damage bonus while paying Operator bulk."
+    ],
+    "cons": [
+     "Omn-Evi's crit damage bonus counts Zenurik mods and none are seated, so that half of the mod pays nothing.",
+     "Uskos needs kills to stack: against a single boss the arcane is nearly empty.",
+     "Only one Operator survival mod (Metem-Hakh): the bow still wants distance, and the build's answer when the fight closes in is thin."
+    ]
+   }
   },
   {
    "name": "Vexoric",
@@ -480,12 +676,12 @@
      "amount": 150
     }
    ],
-   "fastest": "Marie Leroux (La Cathédrale, Sanctum Anatomica)",
+   "fastest": "Marie Leroux (La Cath\u00e9drale, Sanctum Anatomica)",
    "sources": [
     {
      "kind": "vendor",
-     "place": "Marie Leroux (La Cathédrale, Sanctum Anatomica)",
-     "detail": "Sold by Marie Leroux in La Cathédrale, reached through the portal in the Sanctum Anatomica on Deimos, after completing The Old Peace. Costs 150 Lyroic Bridge, 150 Ren Hypercore and 150 Ascaris Prime, and the Naramon Focus school must be unlocked first.",
+     "place": "Marie Leroux (La Cath\u00e9drale, Sanctum Anatomica)",
+     "detail": "Sold by Marie Leroux in La Cath\u00e9drale, reached through the portal in the Sanctum Anatomica on Deimos, after completing The Old Peace. Costs 150 Lyroic Bridge, 150 Ren Hypercore and 150 Ascaris Prime, and the Naramon Focus school must be unlocked first.",
      "vendor": "Marie Leroux"
     },
     {
@@ -509,7 +705,57 @@
      "detail": "Completing The Old Peace grants 75 of each of the three resources, half of one artifact's purchase price."
     }
    ],
-   "href": "https://wiki.warframe.com/w/Tektolyst_Artifact"
+   "href": "https://wiki.warframe.com/w/Tektolyst_Artifact",
+   "build": {
+    "status": "Not yet team-reviewed",
+    "mods": [
+     {
+      "name": "Empazu-Shol",
+      "school": "Zenurik",
+      "effect": "+12% Tauron Strike Initial Charge, plus +2% for each mod from a unique Focus school equipped on the artifact."
+     },
+     {
+      "name": "Ubri-Kaneph",
+      "school": "Madurai",
+      "effect": "+60% Amp Damage, plus +10% for each mod from a unique Focus school equipped on the artifact."
+     },
+     {
+      "name": "Hok-Kaal",
+      "school": "Naramon",
+      "effect": "Increases Amp Damage after using Void Mode: damage multiplier x3.0, on a 5s cooldown."
+     },
+     {
+      "name": "Omn-Evi",
+      "school": "Naramon",
+      "effect": "+60% Amp Critical Chance, plus +10% Amp Critical Damage for each Zenurik school mod equipped on the artifact."
+     },
+     {
+      "name": "Hayan-Dabor",
+      "school": "Madurai",
+      "effect": "+60% Amp Multishot."
+     }
+    ],
+    "arcane": {
+     "name": "Zid-An Osbok",
+     "effect": "Void Sling strips 30% of an enemy's Overguard, and stripping Overguard temporarily increases Amp Critical Damage (+3.0x at max rank)."
+    },
+    "play": [
+     "Sling through the heavy first: Zid-An Osbok strips its Overguard and pays you Amp crit damage for doing it, then the wave finishes the pack.",
+     "Dip into Void Mode before an Amp shot: Hok-Kaal triples the first shot out of it, and with Hayan-Dabor seated that multiplier lands on every multishot hit, on a 5s cycle.",
+     "Every enemy the wave touches adds melee combo at full node rank: cast it as the opener, then let the Warframe's melee spend the combo."
+    ],
+    "pros": [
+     "The only build here with an Overguard answer: sling-stripping is the endgame Eximus tool, and it also feeds the Amp's crit damage.",
+     "The wave pays melee combo on every enemy it touches, so it opens fights by feeding the Warframe's melee build.",
+     "Void Mode synergy is real damage: a x3.0 Amp multiplier on the first shot out of Void Mode, on a 5s cycle, is the largest single-shot Amp buff in this set, and Hayan-Dabor's multishot lets every hit of that shot carry it."
+    ],
+    "cons": [
+     "Everything here is close-range: the sword, the sling, and Void Mode all play inside the pack.",
+     "Hok-Kaal's window is short: mistime the Void Mode dip and the Amp burst lands unbuffed.",
+     "No Operator bulk mods: if the sling misses the Overguard target, the Operator is exposed.",
+     "Zid-An Osbok strips 30% of an enemy's current Overguard per sling, so it can never finish the job alone: it softens the Eximus for the wave, it does not bare it."
+    ]
+   }
   }
  ]
 }
