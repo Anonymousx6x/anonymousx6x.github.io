@@ -1,7 +1,9 @@
 {
  "meta": {
-  "count": 43,
-  "source": "WFCD quest records, 2026-12-27"
+  "holds": "Quest records: name, type, a short description and what must be finished first.",
+  "source": "WFCD quest records, 2026-12-27",
+  "updated": "2026-12-27",
+  "count": 43
  },
  "quests": [
   {

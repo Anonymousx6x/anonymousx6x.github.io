@@ -12,6 +12,7 @@ const state = {
   events: null,
   view: "home",
   activityId: null,
+  eventId: null,
   subId: null,
   frameSlug: null,
   frameStatus: "",
@@ -128,7 +129,7 @@ function loadoutStatusPill(kit, head) {
   if (!kit || !head) return head ? statusPill(head) : `<span class="pill pending">Not yet team-reviewed</span>`;
   const label = UI().statusLabel ? UI().statusLabel : null;
   if (!label) return statusPill(head);
-  const parts = [kit.frame, kit.primary, kit.secondary, kit.melee, kit.exalted, kit.exalted2, kit.companion, kit.companionWeapon]
+  const parts = [kit.frame, kit.primary, kit.secondary, kit.melee, kit.exalted, kit.exalted2, kit.companion, kit.companionWeapon, kit.companion2, kit.companionWeapon2]
     .concat((kit.vehicleSlots || []).map((v) => v && v.build));
   const seen = parts.filter(Boolean);
   if (!seen.length) return statusPill(head);
@@ -345,13 +346,17 @@ function renderLoadoutCard(kit, { expanded, ctx } = {}) {
   if (kit.exalted2) summaryParts.push("Exalted: " + kit.exalted2.item);
   if (kit.companion) summaryParts.push("Companion: " + kit.companion.item);
   if (kit.companionWeapon) summaryParts.push("Companion weapon: " + kit.companionWeapon.item);
+  if (kit.companion2) summaryParts.push("Companion: " + kit.companion2.item);
+  if (kit.companionWeapon2) summaryParts.push("Companion weapon: " + kit.companionWeapon2.item);
   const weapons = renderSlot("Primary", kit.primarySlot || { build: kit.primary }, "primary")
     + renderSlot("Secondary", kit.secondarySlot || { build: kit.secondary }, "secondary")
     + renderSlot("Melee", kit.meleeSlot || { build: kit.melee }, "melee")
     + (kit.exaltedSlot ? renderSlot("Exalted", kit.exaltedSlot, "exalted") : "")
     + (kit.exalted2Slot ? renderSlot("Exalted", kit.exalted2Slot, "exalted") : "");
   const companions = renderSlot("Companion", kit.companionSlot || { build: null }, "companion")
-    + renderSlot("Companion weapon", kit.companionWeaponSlot || { build: null }, "companion-weapon");
+    + renderSlot("Companion weapon", kit.companionWeaponSlot || { build: null }, "companion-weapon")
+    + (kit.companion2Slot ? renderSlot("Companion", kit.companion2Slot, "companion")
+      + renderSlot("Companion weapon", kit.companionWeapon2Slot || { build: null }, "companion-weapon") : "");
   const vehicles = (kit.vehicleSlots || []).map((v) => renderSlot(v.name, v, v.name)).join("");
   const vehicleSection = vehicles
     ? renderSection("Vehicles", `<div class="kit-grid">${vehicles}</div>`, { expanded: open, key: "vehicles" })
@@ -489,6 +494,28 @@ function formaText(piece) {
     return piece.forma.total + " Forma" + umbra;
   }
   return dash(piece.forma);
+}
+
+/* Extra candidate G77 (owner-approved): a ladder step that spends an
+   Umbral Forma carries a small Umbral badge on its step chip, and the
+   open step says in plain words why the Umbral Forma is spent — one
+   short line by default, the fuller reason behind Learn more. */
+function umbraCount(build) {
+  return build && build.forma && build.forma.umbra ? build.forma.umbra : 0;
+}
+
+function umbraBadge(build) {
+  const n = umbraCount(build);
+  return n ? ` <span class="umbra-badge">${n > 1 ? n + " " : ""}Umbral</span>` : "";
+}
+
+function umbraNote(build) {
+  const n = umbraCount(build);
+  if (!n) return "";
+  const mods = [...new Set(((build.forma && build.forma.steps) || []).filter((s) => s && s.pol === "U" && s.mod).map((s) => s.mod))];
+  const list = mods.length > 1 ? mods.slice(0, -1).join(", ") + " and " + mods[mods.length - 1] : (mods[0] || "");
+  const where = list ? ` Here it goes on the ${mods.length > 1 ? "slots" : "slot"} holding ${escapeHtml(list)}.` : "";
+  return `<div class="umbra-note"><p class="muted small">This step spends ${n === 1 ? "an Umbral Forma" : n + " Umbral Forma"}.</p><details class="learn-more"><summary>Learn more</summary><p>Umbral Forma gives a slot the Umbral polarity, the one Umbral mods match. A mod in a matching slot costs half, so this is how the build fits its Umbral mods at full rank. A normal Forma cannot make an Umbral slot.${where} Umbral Forma is hard to get, so a step spends one only when the same mods at the same ranks cannot fit any other way.</p></details></div>`;
 }
 
 function renderPlainMods(mods) {
@@ -828,6 +855,7 @@ function readRoute() {
   deferredBodies.clear();
   state.view = h.tab;
   state.activityId = h.activityId;
+  state.eventId = h.eventId;
   state.subId = h.subId;
   state.frameSlug = h.frameSlug;
   state.frameStepSlug = h.frameStep;
@@ -880,19 +908,27 @@ function weaponsQuery() {
    built from whatever is loaded and is only cached once every wave2
    dataset is in; the first search also starts those loads, and when
    they land the cached index is dropped and the open results refresh,
-   so nothing stays unfindable. */
+   so nothing stays unfindable. Candidate C134 extends the same rule
+   to the events and issues lists: the first search starts those loads
+   too, and the index is not cached for good until they have landed. */
 const SEARCH_SETS = ["farming", "mechanics", "relics", "drops", "enemies", "nodes", "quests", "artifacts"];
 let searchSetsKicked = false;
 function searchSetsComplete() {
-  return !window.WFWave2 || !window.WFWave2.isLoaded || SEARCH_SETS.every((n) => window.WFWave2.isLoaded(n));
+  const wave2Ok = !window.WFWave2 || !window.WFWave2.isLoaded || SEARCH_SETS.every((n) => window.WFWave2.isLoaded(n));
+  const eventsOk = !!state.eventsLoaded;
+  const issuesOk = !window.WFUI || !window.WFUI.issuesLoaded || window.WFUI.issuesLoaded();
+  return wave2Ok && eventsOk && issuesOk;
 }
 function kickSearchSets() {
-  if (searchSetsKicked || !window.WFWave2 || !window.WFWave2.ensure) return;
+  if (searchSetsKicked) return;
   searchSetsKicked = true;
-  window.WFWave2.ensure(...SEARCH_SETS).then(() => {
+  const refresh = () => {
     state.searchIndex = null;
     if (state.homeQ && (state.view === "home" || state.view === "search")) renderHomeResults();
-  });
+  };
+  if (window.WFWave2 && window.WFWave2.ensure) window.WFWave2.ensure(...SEARCH_SETS).then(refresh);
+  ensureEvents().then(refresh);
+  if (window.WFUI && window.WFUI.ensureIssues) window.WFUI.ensureIssues().then(refresh);
 }
 function ensureSearchIndex() {
   if (!window.WFSearch || !state.data) return state.searchIndex;
@@ -1001,6 +1037,18 @@ function renderHomeResults() {
     page.innerHTML = String(state.homeQ || "").trim()
       ? renderSearchHtml(state.homeQ || "", true)
       : `<p class="muted">Type a name, alias, mod, or activity.</p>`;
+  }
+  /* Screen readers hear only this from search (C119): the result
+     count, kept in a hidden live region in the header and updated
+     here, the one place both search views re-render through. */
+  const countStatus = $("search-count-status");
+  if (countStatus) {
+    const q = String(state.homeQ || "").trim();
+    if (!q) countStatus.textContent = "";
+    else {
+      const total = searchHitsFull(state.homeQ || "").length;
+      countStatus.textContent = total === 0 ? "No results" : `${total} result${total === 1 ? "" : "s"}`;
+    }
   }
   resetSearchActive();
   if (window.WFImages) window.WFImages.bind(document);
@@ -1279,7 +1327,7 @@ function stepRowChips(rec, slug, ladderIds, sel, active, hrefFor) {
     return k === topStep ? "God" : (id === rec.best ? "Budget" : ((b && b.forma ? b.forma.total : k) + " Forma"));
   }));
   const chips = ladderIds.map((id, k) => {
-    return `<a class="chip" href="${hrefFor(stepSlugs[k])}" data-ladder-step="${k}" aria-pressed="${!active && k === sel ? "true" : "false"}">${labels[k]}</a>`;
+    return `<a class="chip" href="${hrefFor(stepSlugs[k])}" data-ladder-step="${k}" aria-pressed="${!active && k === sel ? "true" : "false"}">${labels[k]}${umbraBadge(ladderBuilds[k])}</a>`;
   });
   const famChips = frameVariantFamilies(rec).map((fam) => {
     const on = active && active.fam.name === fam.name;
@@ -1292,7 +1340,7 @@ function variantChips(fam, at, hrefFor) {
   const slugs = variantStepSlugs(fam);
   const labels = disambiguateLabels(fam.steps, fam.steps.map((s, k) => variantChipLabel(fam, k)));
   return fam.steps.map((s, k) =>
-    `<a class="chip" href="${hrefFor(slugs[k])}" data-variant-step="${k}" aria-pressed="${k === at ? "true" : "false"}">${labels[k]}</a>`
+    `<a class="chip" href="${hrefFor(slugs[k])}" data-variant-step="${k}" aria-pressed="${k === at ? "true" : "false"}">${labels[k]}${umbraBadge(s)}</a>`
   ).join("");
 }
 
@@ -1321,7 +1369,7 @@ function loadoutPartName(v) { return typeof v === "string" ? v : (v && v.item) |
 
 function loadoutPartsLine(rec) {
   const lo = rec.loadout || {};
-  return ["primary", "secondary", "melee", "exalted", "exalted2", "companion"]
+  return ["primary", "secondary", "melee", "exalted", "exalted2", "companion", "companion2"]
     .map((k) => loadoutPartName(lo[k])).filter(Boolean).join(", ");
 }
 
@@ -1474,7 +1522,7 @@ function renderLoadoutPage() {
     return;
   }
   if (!window.WFMods || !window.WFMods.buildCard || !(window.WFMods.state && window.WFMods.state.ready)) {
-    root.innerHTML = `<p><a class="back" href="#builds/loadouts">Back to Loadouts</a></p><p class="muted">Loading build data…</p>`;
+    root.innerHTML = `<p><a class="back" href="#builds/loadouts">Back to Loadouts</a></p><p class="muted" role="status">Loading build data…</p>`;
     return;
   }
   const ladderIds = (rec.ladder && rec.ladder.length) ? rec.ladder : [rec.best, rec.god].filter(Boolean);
@@ -1508,7 +1556,8 @@ function renderLoadoutPage() {
   const chips = stepRowChips(rec, slug, ladderIds, active ? -1 : ladderIds.indexOf(selBuild.id), active, hrefFor);
   const kitParts = ["primary", "secondary", "melee"];
   if (rec.loadout && rec.loadout.exalted) kitParts.push("exalted weapon");
-  if (rec.loadout && rec.loadout.companion) kitParts.push("companion and its weapon");
+  if (rec.loadout && rec.loadout.companion2) kitParts.push("both companions and their weapons");
+  else if (rec.loadout && rec.loadout.companion) kitParts.push("companion and its weapon");
   const kitHtml = kit
     ? `<p class="lead">The whole kit for this step, not the Warframe alone: its ${kitParts.join(", ")}, each shown at the matching Forma step from its own ladder. At the God step every part is at its God build. The vehicle set, focus school, and operator below are the shared set every loadout carries.</p>
       ${renderLoadoutCard(kit, { expanded: true, ctx: null })}`
@@ -1528,6 +1577,7 @@ function renderLoadoutPage() {
       <div class="chips ladder-bar" role="group" aria-label="Forma steps for ${escapeHtml(rec.name)}">${chips}</div>
       <h4 class="ladder-step-title">${escapeHtml(stepLabel)}</h4>
       ${variantBar}
+      ${selBuild ? umbraNote(selBuild) : ""}
     </section>
     ${kitHtml}
     ${active ? "" : playGuideHtml(playGuideFor(slug, "loadout"))}`;
@@ -1539,7 +1589,7 @@ function renderVehicles() {
   if (!root) return;
   const slots = [["Archwing", "archwing"], ["Archgun", "archgun"], ["Archmelee", "archmelee"], ["Necramech", "necramech"], ["K-Drive", "kdrive"], ["Parazon", "parazon"]];
   if (!window.WFMods || !window.WFMods.buildCard || !(window.WFMods.state && window.WFMods.state.ready)) {
-    root.innerHTML = `${buildsSubnav("vehicles")}<h1 class="section-title">Vehicle builds</h1><p class="muted">Loading build data…</p>`;
+    root.innerHTML = `${buildsSubnav("vehicles")}<h1 class="section-title">Vehicle builds</h1><p class="muted" role="status">Loading build data…</p>`;
     return;
   }
   const card = window.WFMods.buildCard;
@@ -1761,6 +1811,8 @@ function loadoutKitForStep(rec, frameBuild, isTop) {
   const exalted2 = pickStep(rec.loadout.exalted2);
   const companion = pickCompanion(rec.loadout.companion);
   const companionWeapon = pickCompanion(rec.loadout.companionWeapon);
+  const companion2 = rec.loadout.companion2 ? pickCompanion(rec.loadout.companion2) : null;
+  const companionWeapon2 = rec.loadout.companionWeapon2 ? pickCompanion(rec.loadout.companionWeapon2) : null;
   // The vehicle set is the shared set every roster loadout carries
   // (one build per kind in the library), shown at every step as-is:
   // vehicle builds are single shared builds, not Forma ladders.
@@ -1769,7 +1821,7 @@ function loadoutKitForStep(rec, frameBuild, isTop) {
   // A pairing always renders its loadout section: a slot whose weapon
   // has no ladder in the library shows as an empty slot, never a
   // missing section.
-  return {
+  const kit = {
     frame: frameBuild,
     head: frameBuild,
     primary,
@@ -1790,6 +1842,18 @@ function loadoutKitForStep(rec, frameBuild, isTop) {
     fixed: (typeof state !== "undefined" && state.data && state.data.fixedLoadout) || null,
     reason: ""
   };
+  /* A loadout can carry a second companion pairing beside the regular
+     slot: Brysko's Hound Laika rides with him and does not take the
+     regular companion slot, so his loadout carries her and her weapon
+     alongside the regular pair. When the pairing names a second
+     companion, the kit carries it too, rendered after the regular pair. */
+  if (rec.loadout.companion2) {
+    kit.companion2 = companion2;
+    kit.companionWeapon2 = companionWeapon2;
+    kit.companion2Slot = { build: companion2, origin: "writeup" };
+    kit.companionWeapon2Slot = { build: companionWeapon2, origin: "writeup" };
+  }
+  return kit;
 }
 
 /* The weapon steps a variant family carries for one item, in ladder
@@ -1883,7 +1947,7 @@ function renderFramePage() {
     return;
   }
   if (!window.WFMods || !window.WFMods.buildCard || !(window.WFMods.state && window.WFMods.state.ready)) {
-    root.innerHTML = `<p><a class="back" href="#warframes">Back to Warframes</a></p><p class="muted">Loading build data…</p>`;
+    root.innerHTML = `<p><a class="back" href="#warframes">Back to Warframes</a></p><p class="muted" role="status">Loading build data…</p>`;
     return;
   }
   const god = buildById(rec.god);
@@ -1938,6 +2002,7 @@ function renderFramePage() {
       <div class="chips ladder-bar" role="group" aria-label="Forma steps for ${escapeHtml(rec.name)}">${chips}</div>
       <h4 class="ladder-step-title">${escapeHtml(stepLabel)}</h4>
       ${variantBar}
+      ${selBuild ? umbraNote(selBuild) : ""}
       ${selBuild ? card(selBuild) : ""}
     </section>
     ${!active && sel === topStep ? playGuideHtml(playGuideFor(slug, "build")) : ""}
@@ -2279,10 +2344,11 @@ function renderWeaponPage() {
   }
   if (!rec.ladder || !rec.ladder.length) { renderCatalogWeaponPage(root, rec); return; }
   if (!window.WFMods || !window.WFMods.buildCard || !(window.WFMods.state && window.WFMods.state.ready)) {
-    root.innerHTML = `<p><a class="back" href="${escapeHtml(state.wpReturn || "#weapons")}">Back to Weapons</a></p><p class="muted">Loading build data…</p>`;
+    root.innerHTML = `<p><a class="back" href="${escapeHtml(state.wpReturn || "#weapons")}">Back to Weapons</a></p><p class="muted" role="status">Loading build data…</p>`;
     return;
   }
   const card = window.WFMods.buildCard;
+  const wnote = (((window.WFMods.state || {}).wstats || {})[rec.name] || {}).note || "";
   const ladder = rec.ladder;
   const topStep = ladder.length - 1;
   const slug = slugify(rec.name);
@@ -2303,7 +2369,7 @@ function renderWeaponPage() {
   const chipLabels = disambiguateLabels(ladder, ladder.map((b, k) => single ? (b.forma.total + " Forma") : k === topStep ? "God" : (isBudget(b) ? "Budget" : (b.forma.total + " Forma"))));
   const chips = ladder.map((b, k) => {
     const step = stepSlugs[k];
-    return `<a class="chip" href="${ladderHref("weapon", slug, step)}" data-weapon-step="${k}" aria-pressed="${k === sel ? "true" : "false"}">${chipLabels[k]}</a>`;
+    return `<a class="chip" href="${ladderHref("weapon", slug, step)}" data-weapon-step="${k}" aria-pressed="${k === sel ? "true" : "false"}">${chipLabels[k]}${umbraBadge(b)}</a>`;
   }).join("");
   trackRecent({ id: "weapon:" + slug, title: rec.name, href: ladderHref("weapon", slug, stepSlugs[sel]), kind: "weapon" });
   root.innerHTML = `<p><a class="back" href="${escapeHtml(state.wpReturn || "#weapons")}">Back to Weapons</a></p>
@@ -2316,10 +2382,12 @@ function renderWeaponPage() {
       ${shareButton(rec.name)}
     </div>
     <p class="lead">${single ? `One riven-free build for ${escapeHtml(rec.name)} is in the library — a standalone build, not a full Forma ladder yet. Open it in Build Your Own to edit it in the arsenal.` : `Riven-free builds for ${escapeHtml(rec.name)} at every Forma step, from 0 Forma up to the God build. The Budget build anchors the low steps. Open any step in Build Your Own to edit it in the arsenal.`}</p>
+    ${wnote ? `<p>${escapeHtml(wnote)}</p>` : ""}
     <section class="frame-tier">
       <h3 class="section-title">${single ? "Build" : "Forma ladder"}</h3>
       <div class="chips ladder-bar" role="group" aria-label="Forma steps for ${escapeHtml(rec.name)}">${chips}</div>
       <h4 class="ladder-step-title">${escapeHtml(stepLabel)}</h4>
+      ${selBuild ? umbraNote(selBuild) : ""}
       ${selBuild ? card(selBuild) : ""}
     </section>
     ${sel === topStep && selBuild && selBuild.guide ? playGuideHtml(selBuild.guide) : ""}
@@ -2408,7 +2476,7 @@ function renderCompanionPage() {
     return;
   }
   if (!window.WFMods || !window.WFMods.buildCard || !(window.WFMods.state && window.WFMods.state.ready)) {
-    root.innerHTML = `<p><a class="back" href="#companions">Back to Companions</a></p><p class="muted">Loading build data…</p>`;
+    root.innerHTML = `<p><a class="back" href="#companions">Back to Companions</a></p><p class="muted" role="status">Loading build data…</p>`;
     return;
   }
   const card = window.WFMods.buildCard;
@@ -2428,7 +2496,7 @@ function renderCompanionPage() {
   const chipLabels = disambiguateLabels(ladder, ladder.map((b, k) => k === topStep ? "God" : (isBudget(b) ? "Budget" : (b.forma.total + " Forma"))));
   const chips = ladder.map((b, k) => {
     const step = stepSlugs[k];
-    return `<a class="chip" href="${ladderHref("companion", slug, step)}" aria-pressed="${k === sel ? "true" : "false"}">${chipLabels[k]}</a>`;
+    return `<a class="chip" href="${ladderHref("companion", slug, step)}" aria-pressed="${k === sel ? "true" : "false"}">${chipLabels[k]}${umbraBadge(b)}</a>`;
   }).join("");
   root.innerHTML = `<p><a class="back" href="#companions">Back to Companions</a></p>
     <div class="frame-head">
@@ -2444,6 +2512,7 @@ function renderCompanionPage() {
       <h3 class="section-title">Forma ladder</h3>
       <div class="chips ladder-bar" role="group" aria-label="Forma steps for ${escapeHtml(rec.name)}">${chips}</div>
       <h4 class="ladder-step-title">${escapeHtml(stepLabel)}</h4>
+      ${selBuild ? umbraNote(selBuild) : ""}
       ${selBuild ? card(selBuild) : ""}
     </section>
     <div id="companion-upgrade"></div>`;
@@ -2589,6 +2658,15 @@ function renderSaved() {
 function renderIssuesPage() {
   const root = $("issues-root");
   if (!root || !UI().renderIssues) return;
+  /* Candidate C134: the issues list loads with this page, not at
+     boot; a loading line shows until it lands, then the page renders
+     again with the list in. A failed load settles on the empty list,
+     as it always has. */
+  if (UI().ensureIssues && UI().issuesLoaded && !UI().issuesLoaded()) {
+    UI().ensureIssues().then(() => { if (state.view === "issues") renderIssuesPage(); });
+    root.innerHTML = `<p class="muted" role="status">Loading page data…</p>`;
+    return;
+  }
   const weapons = weaponRecords().map((r) => r.name);
   const companions = companionCatalog().map((r) => r.name);
   root.innerHTML = UI().renderIssues({
@@ -2597,6 +2675,61 @@ function renderIssuesPage() {
     weapons,
     companions
   });
+}
+
+/* Candidate C134 (owner-approved, part of the #52 speed work): the
+   events list loads on demand, the first time the Events page opens
+   or the first search runs, following the same pattern as the wave2
+   sets. It fetches at most once; when it lands, the Events page
+   re-renders if it is open and the cached search index is dropped so
+   events become findable. A failed load settles on state.events =
+   null, the same state the old boot load produced on failure, which
+   the Events page already shows as its load-error line. */
+function ensureEvents() {
+  if (state.eventsLoaded) return Promise.resolve();
+  if (state.eventsPromise) return state.eventsPromise;
+  state.eventsPromise = fetch(window.__dataUrl("data/events.json"), { cache: "force-cache" })
+    .then((er) => (er.ok ? er.json() : null))
+    .then((next) => {
+      state.events = next;
+      if (next && window.WFEvents) window.WFEvents.setData(next);
+    })
+    .catch(() => { state.events = null; })
+    .then(() => {
+      state.eventsLoaded = true;
+      state.searchIndex = null;
+      if (state.view === "events") render();
+      else if (state.homeQ && (state.view === "home" || state.view === "search")) renderHomeResults();
+    });
+  return state.eventsPromise;
+}
+
+/* Candidate C134: the live feed load starts on the first page that
+   shows live data, not at boot. WFLive.load() refreshes the mounted
+   sections itself when the data lands, so nothing else waits on it. */
+let liveKicked = false;
+function ensureLive() {
+  if (liveKicked || !window.WFLive) return;
+  liveKicked = true;
+  window.WFLive.load();
+}
+
+/* Candidate C134: the editor's data files (the game data and the stat
+   blocks, about 2 MB together) load on the first page that needs
+   them — a build detail page or the editor itself — instead of at
+   every boot. The detail pages already show their "Loading build
+   data…" line until the data lands, and the re-render on arrival is
+   the same one the boot load used to trigger; the footer item count
+   and the mod rank notes fill in on that re-render, as they always
+   have. */
+const MODS_VIEWS = ["frame", "weapon", "companion", "loadout", "vehicles", "editor", "find-by-mod"];
+let modsPromise = null;
+function ensureMods() {
+  if (!window.WFMods || !state.data) return Promise.resolve();
+  if (!modsPromise) {
+    modsPromise = Promise.resolve(window.WFMods.init(state.data)).then(() => render());
+  }
+  return modsPromise;
 }
 
 function renderEvents(opts) {
@@ -2617,15 +2750,19 @@ function openLoadoutInBuilder(frameId, activityId) {
     const ctx = window.WFUI.contextFor(activity, null, null);
     kit = window.WFUI.assembleLoadout(frame, state.data.quickBuilds, ctx);
   }
-  if (kit && window.WFMods.loadLoadout) window.WFMods.loadLoadout(kit);
-  else if (window.WFMods.loadBuild) window.WFMods.loadBuild(frameId);
-  const head = (location.hash || "").replace(/^#/, "").split(/[/?]/)[0];
-  if (head !== "editor" && head !== "builder") {
-    location.hash = "#editor";
-  } else {
-    const ed = $("mods-root");
-    if (ed) ed.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
+  /* Candidate C134: the editor data may still be loading (it no
+     longer loads at boot); the build opens once it lands. */
+  ensureMods().then(() => {
+    if (kit && window.WFMods.loadLoadout) window.WFMods.loadLoadout(kit);
+    else if (window.WFMods.loadBuild) window.WFMods.loadBuild(frameId);
+    const head = (location.hash || "").replace(/^#/, "").split(/[/?]/)[0];
+    if (head !== "editor" && head !== "builder") {
+      location.hash = "#editor";
+    } else {
+      const ed = $("mods-root");
+      if (ed) ed.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
 }
 
 function openGuideForBuild(id) {
@@ -2665,6 +2802,7 @@ function routeTitle() {
     case "loadout": { const f = frameRecord(state.loadoutSlug); return f ? f.name + " loadout · Warframe Loadouts" : "Loadout · Warframe Loadouts"; }
     case "learn": { const p = LEARN_PAGES.find((x) => x.slug === state.learnSlug); return p ? p.title + " · Warframe Loadouts" : "Understanding the Game · Warframe Loadouts"; }
     case "activities": { const a = state.activityId ? findActivity(state.activityId) : null; return a ? withItem(a.name) : "Activities · Warframe Loadouts"; }
+    case "events": { const ev = state.eventId && state.events ? (state.events.events || []).find((x) => x.id === state.eventId) : null; return ev ? withItem(ev.name) : "Events · Warframe Loadouts"; }
     default: { const t = ROUTE_TITLES[state.view]; return !t || state.view === "home" ? "Warframe Loadouts" : t + " · Warframe Loadouts"; }
   }
 }
@@ -2738,7 +2876,7 @@ function render() {
     if (needs && needs.some((n) => !window.WFWave2.isLoaded(n))) {
       window.WFWave2.ensure(...needs).then(() => render());
       const rootEl = $(WAVE2_ROOTS[state.view]);
-      if (rootEl) rootEl.innerHTML = `<p class="muted">Loading page data…</p>`;
+      if (rootEl) rootEl.innerHTML = `<p class="muted" role="status">Loading page data…</p>`;
       return;
     }
     if ((state.view === "frame" || state.view === "weapon" || state.view === "companion" || state.view === "loadout") && !state.playguides && !state.playguidesLoading) {
@@ -2750,6 +2888,10 @@ function render() {
       }).catch(() => { state.playguidesLoading = false; });
     }
   }
+  /* Candidate C134: a build detail page or the editor starts the
+     editor data load on first open; those pages show their loading
+     line until it lands. */
+  if (state.data && MODS_VIEWS.includes(state.view)) ensureMods();
   document.querySelectorAll("[data-bottom]").forEach((a) => {
     const key = a.dataset.bottom;
     const on = key === "home" ? (state.view === "home" || state.view === "search")
@@ -2762,7 +2904,17 @@ function render() {
   document.title = routeTitle();
   if (!state.data) return;
   if (window.WFLive && window.WFLive.setActivities) window.WFLive.setActivities(state.data.activities);
+  if (window.WFLive && (state.view === "home" || state.view === "weekly" || state.view === "live")) ensureLive();
   if (window.WFLive) window.WFLive.mount(["home-live", "weekly-live"], state.data.weekly);
+  /* Candidate C134: the Events page waits for its own list the same
+     way the wave2 pages wait for theirs — a loading line, then the
+     page renders when the list lands (ensureEvents re-renders). */
+  if (state.view === "events" && !state.eventsLoaded) {
+    ensureEvents();
+    const evRoot = $("events-root");
+    if (evRoot) evRoot.innerHTML = `<p class="muted" role="status">Loading page data…</p>`;
+    return;
+  }
   if (state.view === "home" || state.view === "search") renderHomeResults();
   else if (state.view === "builds") renderBuildsHub();
   else if (state.view === "loadouts") renderLoadouts();
@@ -2825,13 +2977,11 @@ async function init() {
     $("boot-error").textContent = "Could not load the build data. Check your connection and reload the page. (" + err.message + ")";
     return;
   }
-  try {
-    const er = await fetch(window.__dataUrl("data/events.json"), { cache: "force-cache" });
-    if (er.ok) {
-      state.events = await er.json();
-      if (window.WFEvents) window.WFEvents.setData(state.events);
-    }
-  } catch (err) { state.events = null; }
+  /* Candidate C134 (owner-approved, part of the #52 speed work): the
+     events list no longer loads at boot. The Events page pulls it the
+     first time it opens and the first search starts the load too (see
+     ensureEvents()); state.events stays null until then, which the
+     page title lookup already treats as "no list yet". */
   /* Play guides load on the first build page that needs them (see
      render()); state.playguides stays null until then, which the
      guide lookup already treats as "no guide on file". */
@@ -2839,13 +2989,17 @@ async function init() {
   if (window.WFWave2) window.WFWave2.bind();
   if (window.WFLive) {
     window.WFLive.bind();
-    await window.WFLive.load();
+    /* Candidate C134 (owner-approved, part of the #52 speed work): the
+       live feed no longer loads at boot. The first page that shows
+       live data (Home, This Week, Live Timers) starts the load through
+       ensureLive() in render(); the sections show their saved-snapshot
+       fallback until it lands, then refresh themselves. */
   }
   readRoute();
   const evFilters = $("events-filters");
   if (evFilters) {
     UI().bindFilterBar(evFilters, "events", (f, src) => {
-      UI().writeHash("events");
+      UI().writeHash("events", state.eventId);
       if (state.view === "events") renderEvents({ rebuild: src !== "input" });
     });
   }
@@ -2882,6 +3036,28 @@ async function init() {
       } else if (event.key === "Escape") {
         hideSearchDrop();
         setSearchActive(-1, dropHits());
+      }
+    });
+    /* Search shortcut (G80): on a keyboard, "/" or Ctrl+K jumps
+       straight into the search box, and the box shows that hint.
+       The shortcut steps aside while the reader is typing in
+       another field or has a dialog open, so it never steals a
+       keystroke meant for something else. */
+    document.addEventListener("keydown", (event) => {
+      if (event.altKey) return;
+      const target = event.target;
+      const typing = !!(target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT" || target.isContentEditable));
+      const dialogOpen = !!document.querySelector("[role=\"dialog\"]:not([hidden])");
+      if ((event.ctrlKey || event.metaKey) && !event.shiftKey && event.key.toLowerCase() === "k") {
+        if (dialogOpen) return;
+        event.preventDefault();
+        searchInput.focus();
+        searchInput.select();
+      } else if (event.key === "/" && !typing && !event.ctrlKey && !event.metaKey) {
+        if (dialogOpen) return;
+        event.preventDefault();
+        searchInput.focus();
+        searchInput.select();
       }
     });
   }
@@ -3111,9 +3287,9 @@ async function init() {
     }
   });
   render();
-  if (window.WFMods) {
-    Promise.resolve(window.WFMods.init(state.data)).then(() => render());
-  }
+  /* Candidate C134: the editor data load that used to start here, on
+     every boot, now starts on the first page that needs it (see
+     ensureMods()). */
 }
 
 init();

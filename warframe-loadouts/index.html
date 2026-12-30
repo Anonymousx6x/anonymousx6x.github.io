@@ -5,7 +5,7 @@
   <script>/* Data version: every static data file is fetched with ?v=<version> and force-cache,
        so repeat visits read data from the browser cache and only re-fetch when a
        publish bumps this version. Live world-state data is never versioned. */
-  window.__dv = "20261229r80";
+  window.__dv = "20261229r83";
   window.__dataUrl = function (u) { return u + (u.indexOf("?") >= 0 ? "&" : "?") + "v=" + window.__dv; };</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -26,7 +26,7 @@
   <meta name="twitter:title" content="Warframe Loadouts">
   <meta name="twitter:description" content="Riven-free builds, 0 Forma to God. Every frame, weapon, companion and vehicle, with farming guides and live timers.">
   <meta name="twitter:image" content="https://anonymousx6x.github.io/warframe-loadouts/favicon.svg">
-  <link rel="stylesheet" href="styles.css?v=20261229r80">
+  <link rel="stylesheet" href="styles.css?v=20261229r83">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -37,7 +37,9 @@
         <form class="global-search" id="global-search-form" role="search">
           <label class="hidden" for="global-search-input">Search anything</label>
           <input class="search global-search-input" id="global-search-input" type="search" placeholder="Search anything..." autocomplete="off" spellcheck="false" enterkeyhint="go" role="combobox" aria-expanded="false" aria-controls="global-search-drop" aria-autocomplete="list">
+          <span class="search-key-hint" aria-hidden="true">Press <kbd>/</kbd> or <kbd>Ctrl+K</kbd></span>
           <div class="search-drop hidden" id="global-search-drop" role="listbox" aria-label="Search results"></div>
+          <span class="sr-only" id="search-count-status" role="status"></span>
         </form>
         <div class="meta-row">
           <span class="pill" id="patch-pill">Patch</span>
@@ -135,51 +137,51 @@
       </section>
 
       <section class="panel" id="panel-builds" aria-label="Builds">
-        <div id="builds-root"><p class="muted">Loading…</p></div>
+        <div id="builds-root"><p class="muted" role="status">Loading…</p></div>
       </section>
 
       <section class="panel" id="panel-loadouts" aria-label="Loadouts">
-        <div id="loadouts-root"><p class="muted">Loading…</p></div>
+        <div id="loadouts-root"><p class="muted" role="status">Loading…</p></div>
       </section>
 
       <section class="panel" id="panel-loadout" aria-label="Loadout">
-        <div id="loadout-root"><p class="muted">Loading…</p></div>
+        <div id="loadout-root"><p class="muted" role="status">Loading…</p></div>
       </section>
 
       <section class="panel" id="panel-vehicles" aria-label="Vehicle builds">
-        <div id="vehicles-root"><p class="muted">Loading…</p></div>
+        <div id="vehicles-root"><p class="muted" role="status">Loading…</p></div>
       </section>
 
       <section class="panel" id="panel-learn" aria-label="Understanding the Game">
-        <div id="learn-root"><p class="muted">Loading…</p></div>
+        <div id="learn-root"><p class="muted" role="status">Loading…</p></div>
       </section>
 
       <section class="panel" id="panel-warframes" aria-label="Warframes">
-        <div id="warframes-root"><p class="muted">Loading…</p></div>
+        <div id="warframes-root"><p class="muted" role="status">Loading…</p></div>
       </section>
 
       <section class="panel" id="panel-frame" aria-label="Warframe builds">
-        <div id="frame-root"><p class="muted">Loading…</p></div>
+        <div id="frame-root"><p class="muted" role="status">Loading…</p></div>
       </section>
 
       <section class="panel" id="panel-weapons" aria-label="Weapons">
-        <div id="weapons-root"><p class="muted">Loading…</p></div>
+        <div id="weapons-root"><p class="muted" role="status">Loading…</p></div>
       </section>
 
       <section class="panel" id="panel-weapon" aria-label="Weapon builds">
-        <div id="weapon-root"><p class="muted">Loading…</p></div>
+        <div id="weapon-root"><p class="muted" role="status">Loading…</p></div>
       </section>
 
       <section class="panel" id="panel-artifact" aria-label="Tektolyst Artifact">
-        <div id="artifact-root"><p class="muted">Loading…</p></div>
+        <div id="artifact-root"><p class="muted" role="status">Loading…</p></div>
       </section>
 
       <section class="panel" id="panel-companions" aria-label="Companions">
-        <div id="companions-root"><p class="muted">Loading…</p></div>
+        <div id="companions-root"><p class="muted" role="status">Loading…</p></div>
       </section>
 
       <section class="panel" id="panel-companion" aria-label="Companion builds">
-        <div id="companion-root"><p class="muted">Loading…</p></div>
+        <div id="companion-root"><p class="muted" role="status">Loading…</p></div>
       </section>
 
       <section class="panel" id="panel-activities" aria-label="Activities">
@@ -207,13 +209,13 @@
       <section class="panel" id="panel-events" aria-label="Events">
         <h1 class="section-title">Events</h1>
         <div id="events-filters"></div>
-        <div id="events-root"><p class="muted">Loading…</p></div>
+        <div id="events-root"><p class="muted" role="status">Loading…</p></div>
       </section>
 
       <section class="panel" id="panel-find" aria-label="Find by Mod">
         <h1 class="section-title">Find by Mod / Arcane / Helminth</h1>
         <p class="lead">Filter library builds by mod, arcane, Helminth ability, mode, and Forma count.</p>
-        <div id="quick-builds-root"><p class="muted">Loading mod data…</p></div>
+        <div id="quick-builds-root"><p class="muted" role="status">Loading mod data…</p></div>
       </section>
 
       <section class="panel" id="panel-saved" aria-label="Saved">
@@ -225,26 +227,27 @@
       </section>
 
       <section class="panel" id="panel-farming" aria-label="Farming">
-        <div id="farming-root"><p class="muted">Loading…</p></div>
+        <div id="farming-root"><p class="muted" role="status">Loading…</p></div>
       </section>
 
       <section class="panel" id="panel-relics" aria-label="Relics">
-        <div id="relics-root"><p class="muted">Loading…</p></div>
+        <div id="relics-root"><p class="muted" role="status">Loading…</p></div>
       </section>
 
       <section class="panel" id="panel-mechanics" aria-label="Mechanics">
-        <div id="mechanics-root"><p class="muted">Loading…</p></div>
+        <div id="mechanics-root"><p class="muted" role="status">Loading…</p></div>
       </section>
 
       <section class="panel" id="panel-codex" aria-label="Codex">
-        <div id="codex-root"><p class="muted">Loading…</p></div>
+        <div id="codex-root"><p class="muted" role="status">Loading…</p></div>
       </section>
 
       <section class="panel" id="panel-live" aria-label="Live Timers">
-        <div id="live-root"><p class="muted">Loading…</p></div>
+        <div id="live-root"><p class="muted" role="status">Loading…</p></div>
       </section>
 
       <section class="panel" id="panel-notfound" aria-label="Not found">
+        <p><a class="back" href="#home">Back to Home</a></p>
         <h1 class="section-title">Not found</h1>
         <p class="lead">That page was not found. The link may be mistyped or out of date.</p>
         <p>Use the search box at the top to find a build, item, or page, or go back to <a href="#home">Home</a>.</p>
@@ -253,7 +256,7 @@
       <section class="panel" id="panel-editor" aria-label="Build Your Own">
         <h1 class="section-title">Build Your Own</h1>
         <p class="lead">The in-game style arsenal. It opens here loaded with the build you picked. Switch slots to edit the Warframe and each weapon. Watch capacity, and see how many Forma you need when you run out. Missing a mod? Mark it as not owned and the app proposes alternatives and retunes the whole build around your pick.</p>
-        <div id="mods-root"><p class="muted">Loading mod data…</p></div>
+        <div id="mods-root"><p class="muted" role="status">Loading mod data…</p></div>
       </section>
     </main>
 
@@ -289,14 +292,14 @@
 
   <script src="engine.js?v=20261229r39" defer></script>
   <script src="alternates.js?v=20261229r37" defer></script>
-  <script src="extras.js?v=20261229r80" defer></script>
-  <script src="events.js?v=20261229r80" defer></script>
-  <script src="search.js?v=20261229r80" defer></script>
+  <script src="extras.js?v=20261229r83" defer></script>
+  <script src="events.js?v=20261229r83" defer></script>
+  <script src="search.js?v=20261229r83" defer></script>
   <script src="images.js?v=20261229r37" defer></script>
-  <script src="live.js?v=20261229r80" defer></script>
-  <script src="wave2.js?v=20261229r80" defer></script>
-  <script src="ask.js?v=20261229r80" defer></script>
-  <script src="modscreen.js?v=20261229r80" defer></script>
-  <script src="app.js?v=20261229r80" defer></script>
+  <script src="live.js?v=20261229r83" defer></script>
+  <script src="wave2.js?v=20261229r83" defer></script>
+  <script src="ask.js?v=20261229r83" defer></script>
+  <script src="modscreen.js?v=20261229r83" defer></script>
+  <script src="app.js?v=20261229r83" defer></script>
 </body>
 </html>

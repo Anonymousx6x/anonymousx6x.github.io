@@ -1,5 +1,8 @@
 {
  "meta": {
+  "holds": "Vendor records: who sells what, the cost, the amount, and the rank each offer unlocks at.",
+  "source": "The wiki vendor data module (Module:Vendors/data).",
+  "updated": "2026-12-29",
   "count": 71,
   "note": "Vendor stock tables: every vendor in the wiki vendor data module, with what each sells, the cost, the amount, and the rank each offer unlocks at where the record carries one."
  },

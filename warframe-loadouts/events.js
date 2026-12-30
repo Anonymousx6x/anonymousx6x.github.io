@@ -13,6 +13,7 @@
   const MAX_KITS = 3;
   const EMPTY_TEXT = "No build for this slot yet";
   let data = null;
+  let scrolledFor = null;
 
   function slug(text) { return String(text || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
 
@@ -242,6 +243,8 @@
           <span class="loadout-state">${open ? "Collapse" : "Expand"}</span>
         </button>
         ${h.statusPill({ status: ev.status })}
+        <!-- Candidate #117 (owner-approved): the event's own address, to share or bookmark. -->
+        <a class="act sm" href="#events/${esc(ev.id)}">Link to this event</a>
       </div>
       <p class="event-summary">${esc(ev.summary)}</p>
       <p class="muted small event-months">Typical months: ${esc(monthsText)} · ${esc(LOADOUT_LABELS[ev.loadout && ev.loadout.kind] || "")}</p>
@@ -259,7 +262,14 @@
     }
     const f = h.UI().getFilters("events");
     const all = data.events || [];
-    const items = all.filter((ev) => matches(ev, f));
+    /* Candidate #117 (owner-approved): every event has its own
+       address, #events/<id>, following the same pattern as the
+       activity and item pages. An address naming an event opens the
+       page straight on it: its card stays in the list even when the
+       filters would hide it, it renders expanded, and the page
+       scrolls to it (below). */
+    const target = h.state && h.state.eventId ? all.find((ev) => ev.id === h.state.eventId) || null : null;
+    const items = all.filter((ev) => matches(ev, f) || (target && ev.id === target.id));
     if (wrap && ((opts && opts.rebuild) || !wrap.dataset.ready)) {
       const chips = `<div class="chips" id="event-group-chips" aria-label="Filter by group">${["All"].concat(data.groups || []).map((g) => h.UI().chip("group", g === "All" ? "" : g, f.group || "", g)).join("")}</div>`;
       wrap.innerHTML = h.UI().filterBar({
@@ -276,7 +286,7 @@
       h.UI().syncFilterMeta(wrap, items.length, all.length, f);
     }
     const open = items.length > 0 && items.length <= 2;
-    const cards = items.map((ev) => renderCard(ev, h, open)).join("");
+    const cards = items.map((ev) => renderCard(ev, h, open || (target && ev.id === target.id))).join("");
     const bar = items.length ? `<div class="loadout-all-bar">
         <button type="button" class="act loadout-all" data-expand-all>Expand all</button>
         <button type="button" class="act loadout-all" data-collapse-all>Collapse all</button>
@@ -285,6 +295,22 @@
       <p class="muted event-note">${esc(data.oneOffNote || "")}</p>
       <p class="muted event-note">${esc(data.loadoutNote || "")}</p>
       <div class="event-list loadout-root">${bar}${cards || h.noResults("No events match that filter. Try Clear filters, or search a different name, reward, or weapon.")}</div>`;
+    /* #117, continued: scroll to the named event's card, once per
+       address, so re-renders from filter typing do not yank the page
+       around. The scroll waits a frame because the route-change
+       handler scrolls to the top right after rendering. */
+    if (target) {
+      if (scrolledFor !== target.id) {
+        scrolledFor = target.id;
+        const card = rootEl.querySelector(`[data-event="${target.id}"]`);
+        if (card && card.scrollIntoView) {
+          if (window.requestAnimationFrame) window.requestAnimationFrame(() => { if (card.isConnected) card.scrollIntoView({ block: "start" }); });
+          else card.scrollIntoView({ block: "start" });
+        }
+      }
+    } else {
+      scrolledFor = null;
+    }
   }
 
   /* The guide button inside a dedicated event loadout carries the event id,

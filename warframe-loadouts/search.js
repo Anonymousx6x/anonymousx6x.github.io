@@ -353,9 +353,9 @@
       add(index, {
         group: "Relics",
         title: r.name + " Relic",
-        subtitle: r.era + " relic · " + status,
+        subtitle: r.era + " relic · " + status + (r.primeLegends ? " · Prime Legends" : ""),
         href: "#relics/" + r.slug,
-        aliases: [r.name, r.era + " " + r.name.split(" ").slice(1).join(" "), ...(r.rewards || []).map((rw) => rw.item)]
+        aliases: [r.name, r.era + " " + r.name.split(" ").slice(1).join(" "), ...(r.primeLegends ? ["Prime Legends"] : []), ...(r.rewards || []).map((rw) => rw.item)]
       });
     });
     add(index, { group: "Pages", title: "Codex", subtitle: "Enemies and their drops, mission nodes, and quests", href: "#codex", aliases: ["codex", "enemies", "enemy", "nodes", "quests", "quest"] });
@@ -576,7 +576,7 @@
     });
 
     ((events && events.events) || []).forEach((e) => {
-      add(index, { group: "Events", title: e.name, subtitle: e.kind || "Event", href: "#events?q=" + encodeURIComponent(e.name), aliases: [e.name, e.kind, e.group] });
+      add(index, { group: "Events", title: e.name, subtitle: e.kind || "Event", href: "#events/" + e.id, aliases: [e.name, e.kind, e.group] });
     });
 
     ((issues && issues.items) || []).forEach((it) => {

@@ -1,4 +1,9 @@
 {
+  "meta": {
+    "holds": "Archon Shard bonuses by color: the regular and Tauforged value of every bonus a shard can carry.",
+    "source": "The Archon Shard page on the WARFRAME Wiki (wiki.warframe.com).",
+    "updated": "2026-12-01"
+  },
   "source": "https://wiki.warframe.com/w/Archon_Shard",
   "fetched": "2026-12-01",
   "note": "Regular values first, Tauforged in parentheses. Tauforged shards give 1.5x the regular bonus. Each Warframe has 5 shard slots. One bonus is chosen per shard. Values from the Shard Buffs table on the Archon Shard wiki page.",

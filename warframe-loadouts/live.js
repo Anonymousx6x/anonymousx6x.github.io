@@ -728,10 +728,12 @@
   /* Shown whenever the page is running on the saved snapshot rather
      than the live feed, with the snapshot's date and age, so stored
      data never silently reads as live. Never shown during normal
-     live operation. */
+     live operation. It carries role="status" so screen readers
+     announce it (C119); the ticking countdowns themselves stay out
+     of every live region. */
   function fallbackNote() {
     if (liveSource === "live" || !live || !live.fetchedAt) return "";
-    return `<p class="muted small live-stale-note">The live feed could not be reached, so this page is showing the saved snapshot from ${esc(localStamp(Date.parse(live.fetchedAt)))} (${esc(ago(live.fetchedAt))}). Countdowns still tick from that snapshot.</p>`;
+    return `<p class="muted small live-stale-note" role="status">The live feed could not be reached, so this page is showing the saved snapshot from ${esc(localStamp(Date.parse(live.fetchedAt)))} (${esc(ago(live.fetchedAt))}). Countdowns still tick from that snapshot.</p>`;
   }
 
   function cycleCard(c, now) {
@@ -1013,7 +1015,7 @@
         </section>` : ""}
       </section>`;
     } else {
-      content = `<p class="muted">Live timers are unavailable right now. Cycle and reset clocks still tick from client-side math.</p>`;
+      content = `<p class="muted" role="status">Live timers are unavailable right now. Cycle and reset clocks still tick from client-side math.</p>`;
     }
     rootEl.innerHTML = `<h1 class="section-title">Live Timers</h1>
       <p class="lead">Cetus, Earth, Orb Vallis, Cambion Drift, Duviri, daily reset, weekly reset, and what is running in the game right now. All of it is the PC live feed.</p>

@@ -586,6 +586,7 @@
         const colors = UI ? UI.shardColors() : ["Crimson", "Amber", "Azure", "Violet", "Topaz", "Emerald"];
         const bonuses = (UI && sh.color) ? UI.bonusList(sh.color) : [];
         body = `<p class="muted small">Values from the Archon Shard wiki page. Regular first, Tauforged in parentheses. Source: ${esc(UI && UI.shardSource ? UI.shardSource() : "https://wiki.warframe.com/w/Archon_Shard")}</p>
+          <p class="muted small">Taking a shard back out in game costs Helminth secretions: 15% for a regular shard, 30% for a Tauforged one.</p>
           <p class="muted">Color</p>
           <div class="chips shard-colors">${colors.map((c) => `<button type="button" class="chip shard-${c.toLowerCase()}" data-shard-color="${esc(c)}" aria-pressed="${sh.color === c}">${esc(c)}</button>`).join("")}</div>
           <label class="toggle"><input type="checkbox" data-shard-tau ${sh.tau ? "checked" : ""} ${sh.color ? "" : "disabled"}> Tauforged</label>
@@ -1566,7 +1567,7 @@
   function renderModScreen() {
     const root = $("mods-root");
     if (!root || !S.ready) return;
-    if (!S.cfg) { root.innerHTML = `<p class="muted">Loading…</p>`; return; }
+    if (!S.cfg) { root.innerHTML = `<p class="muted" role="status">Loading…</p>`; return; }
     syncRank(false);
     const r = evaluateAll();
     const k = S.cfg.kind;

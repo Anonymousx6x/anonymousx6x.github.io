@@ -1,5 +1,8 @@
 {
   "meta": {
+    "holds": "Sourced build guides: outside write-ups carried with their play style, combo, mod list and swaps, each under its own source label.",
+    "source": "The original write-ups, named on each build; game-mechanic claims cite wiki.warframe.com.",
+    "updated": "2026-12-27",
     "note": "Usage text is taken from the original write-ups, rewritten as app how-to where a game rule is not cited. Game-mechanic sentences that remain include a public wiki.warframe.com URL in citations, verified Dec 1, 2026. Forma steps are the app's computed plan, not a new claim. No numbers were invented."
   },
   "builds": {

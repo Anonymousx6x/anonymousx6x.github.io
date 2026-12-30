@@ -444,14 +444,21 @@
       const nm = item.n || "";
       const base = nm.replace(/ Prime$| Prisma$/, "");
       const sentinel = item.c === "Sentinel" || /^(Carrier|Dethcube|Djinn|Diriga|Helios|Nautilus|Oxylus|Shade|Taxon|Wyrm)\b/.test(base);
-      const moa = /Moa$/.test(nm), hound = /Hound$/.test(nm);
+      // A Hound whose own name is not a model name (Laika, Brysko's
+      // built-in Hound) declares the class on its item record instead.
+      const moa = /Moa$/.test(nm), hound = /Hound$/.test(nm) || item.c === "Hound";
       if (sentinel || moa || hound) {
-        allowed.add("ROBOTIC");
+        // The mod data spells this class "Robotic" (Vacuum, Manifold
+        // Bond, ...); the reference's compat name is "ROBOTIC". Allow
+        // both spellings or the whole class falls out of the pool.
+        allowed.add("ROBOTIC"); allowed.add("Robotic");
         if (sentinel) allowed.add("Sentinel");
         if (moa) allowed.add("Moa");
         if (hound) allowed.add("Hound");
       } else {
-        allowed.add("BEAST");
+        // Same spelling split as the robotic pool: the mod data
+        // spells this class "Beast" (Fetch, ...).
+        allowed.add("BEAST"); allowed.add("Beast");
         if (/Kubrow/.test(nm)) allowed.add("Kubrow");
         if (/Kavat/.test(nm)) allowed.add("Kavat");
         if (/Vulpaphyla/.test(nm)) allowed.add("VULPAPHYLA");

@@ -9,16 +9,37 @@
   let issues = { items: [] };
   const esc = (t) => String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
+  async function get(url) {
+    const res = await fetch(window.__dataUrl ? window.__dataUrl(url) : url, { cache: "force-cache" });
+    if (!res.ok) throw new Error("Could not load " + url);
+    return res.json();
+  }
+
   async function load() {
-    const get = async (url) => {
-      const res = await fetch(window.__dataUrl ? window.__dataUrl(url) : url, { cache: "force-cache" });
-      if (!res.ok) throw new Error("Could not load " + url);
-      return res.json();
-    };
     try { shardData = await get("data/shards.json"); } catch (e) { shardData = { colors: ["Crimson", "Amber", "Azure", "Violet", "Topaz", "Emerald"], bonuses: {} }; }
     try { guides = await get("data/guides.json"); } catch (e) { guides = { builds: {} }; }
-    try { issues = await get("data/issues.json"); } catch (e) { issues = { items: [] }; }
   }
+
+  /* Candidate C134 (owner-approved, part of the #52 speed work): the
+     issues list loads on demand — the first time the Issues page opens
+     or the first search runs — instead of at boot. Until it lands,
+     getIssues() returns the same empty list a failed load has always
+     produced, and a failed load settles on that same list. Shards and
+     guides stay in load(): shard lines are drawn while build cards
+     render and the guide dialogs read their text the moment they open,
+     so both are needed up front. */
+  let issuesPromise = null;
+  let issuesDone = false;
+  function ensureIssues() {
+    if (!issuesPromise) {
+      issuesPromise = get("data/issues.json")
+        .then((next) => { issues = next || { items: [] }; })
+        .catch(() => { issues = { items: [] }; })
+        .then(() => { issuesDone = true; });
+    }
+    return issuesPromise;
+  }
+  function issuesLoaded() { return issuesDone; }
 
   function parseHash() {
     const raw = (location.hash || "").replace(/^#/, "");
@@ -58,6 +79,7 @@
     return {
       tab,
       activityId: tab === "activities" ? (parts[1] || null) : null,
+      eventId: tab === "events" ? (parts[1] || null) : null,
       subId: tab === "activities" ? (parts[2] || null) : null,
       frameSlug: tab === "frame" ? (parts[1] || null) : null,
       frameStep: tab === "frame" ? (parts[2] || null) : null,
@@ -90,6 +112,7 @@
         path += "/" + activityId;
         if (subId) path += "/" + subId;
       }
+      if (tab === "events" && activityId) path += "/" + activityId;
     }
     const f = (tab === "find-by-mod" ? (filtersByTab["quick-builds"] || filtersByTab[tab]) : filtersByTab[tab]) || {};
     const qs = new URLSearchParams();
@@ -1121,7 +1144,7 @@
     modeTags, matchBuild, matchActivity, matchText, select, chip, filterBar, bindFilterBar, syncFilterMeta, formaValue, hasAny,
     bonusList, bonusById, bonusByIdResolved, emptyShards, formatShard, shardTotals, shardSetLines, shardIneligible, formatSource, shardColors: () => (shardData && shardData.colors) || [],
     shardSource: () => (shardData && shardData.source) || "https://wiki.warframe.com/w/Archon_Shard",
-    getGuide, renderGuideBody, renderActivityGuide, renderHelp, renderIssues, hasIssues, getIssues, isHeldLoadout, isFilledLoadout,
+    getGuide, renderGuideBody, renderActivityGuide, renderHelp, renderIssues, hasIssues, getIssues, ensureIssues, issuesLoaded, isHeldLoadout, isFilledLoadout,
     openModal, closeModal, bindModals, esc, ensureWideFiltersOpen, isWideFilters, contextFor, scoreBuild, assembleKit, assembleLoadout, emptyLoadout, vehicleSlotNames, pickBestKit, listFittingKits, listTeamReviewedFits, fitReason, exactTags, alsoTagSet, allModeTags, statusLabel, STATUS_PENDING, STATUS_AGREED, modeNote, emptyModeReason, emptyModeCite, dateValue, shareWriteup, formatSource, formatBestRiven, looksLikePath
   };
   root.WFUI = api;

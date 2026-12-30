@@ -1,4 +1,9 @@
 {
+   "meta": {
+      "holds": "Recurring and returning events: how each one works, what is worth farming, and a loadout built for it.",
+      "source": "Checked against the WARFRAME Wiki and the live world-state feed.",
+      "updated": "2026-12-28"
+   },
    "title": "Events",
    "asOf": "Dec 28, 2026",
    "lead": "Recurring and returning events only, checked against the Warframe Wiki and the live world-state feed on Dec 28, 2026. Pick an event for how it works, what is worth farming, and a loadout. Every loadout here is marked Not yet team-reviewed.",

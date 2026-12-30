@@ -169,7 +169,7 @@
     const best = farmBest(r);
     const alts = farmAlts(r);
     return [
-      r.name, r.category, r.fastest, r.steelPath, r.tips,
+      r.name, r.category, r.questGate, r.questGateNote, r.fastest, r.steelPath, r.tips,
       best.label, best.node, best.planet, best.mission, best.method, best.why, best.steelPath,
       ...alts.map((a) => [a.label, a.node, a.planet, a.mission, a.method, a.note].join(" ")),
       ...(r.aliases || [])
@@ -218,6 +218,10 @@
     ).join("");
   }
 
+  /* Quest gate chip (G79): a card whose farms all sit behind a quest
+     names that quest on a short chip, with the plain reason behind
+     Learn more. Only cards whose record carries questGate get one;
+     the field is set only where a site record settles the gate. */
   function resourceCard(r) {
     return `<article class="farm-card" id="farm-${esc(r.id)}" data-farm-card="${esc(r.id)}">
       <div class="farm-card-head">
@@ -225,8 +229,10 @@
         <div>
           <span class="group-tag">${esc(r.category)}</span>
           <h3>${esc(r.name)}</h3>
+          ${r.questGate ? `<div class="quest-gate-row"><span class="quest-gate-chip">Opens after ${esc(r.questGate)}</span></div>` : ""}
         </div>
       </div>
+      ${r.questGate && r.questGateNote ? `<details class="learn-more quest-gate-note"><summary>Learn more</summary><p>${esc(r.questGateNote)}</p></details>` : ""}
       ${bestBlock(r)}
       <p class="muted farm-alts-title">Backup choices</p>
       ${altList(r)}
@@ -1086,9 +1092,11 @@
       <dl class="kv">
         <dt>Era</dt><dd>${esc(rec.era)}</dd>
         <dt>Status</dt><dd>${esc(relicStatus(rec))}</dd>
+        ${rec.primeLegends ? `<dt>Program</dt><dd>Prime Legends</dd>` : ""}
         ${rec.introduced ? `<dt>Introduced</dt><dd>${esc(rec.introduced)}</dd>` : ""}
         ${rec.fastest ? `<dt>Fastest source</dt><dd>${esc(rec.fastest)}</dd>` : ""}
       </dl>
+      ${rec.primeLegends ? `<p class="muted">A Prime Legends relic: this classic Prime gear stays available. The relic drops on Perita and is also sold by Catulast in the World-Seeder Oasis.</p>` : ""}
       <p class="muted">Rewards by refinement. Tap a reward to see where else it comes from and what it builds.</p>
       <table class="relic-table">
         <thead><tr><th>Reward</th><th>Rarity</th><th>Intact</th><th>Exceptional</th><th>Flawless</th><th>Radiant</th></tr></thead>
@@ -1105,8 +1113,16 @@
 
   const RELIC_ERAS = ["Lith", "Meso", "Neo", "Axi", "Requiem", "Vanguard"];
 
+  /* Candidate C104 (owner-approved, narrowed form): the 22 Prime
+     Legends relics carry a primeLegends tag in the data (the relics
+     whose only mission sources are the five Perita star-chart nodes,
+     per DE's drop tables and DE's Prime Legends pages), shown as a
+     badge on the list card and a Program row in the drawer, and the
+     tag is searchable. The Catulast standing source on those relics
+     rests on DE's Prime Legends page; no per-relic price or rank is
+     printed because no record carries one. */
   function relicHay(rec) {
-    return [rec.name, rec.era, relicStatus(rec), ...(rec.rewards || []).map((r) => r.item)].join(" ").toLowerCase();
+    return [rec.name, rec.era, relicStatus(rec), rec.primeLegends ? "prime legends" : "", ...(rec.rewards || []).map((r) => r.item)].join(" ").toLowerCase();
   }
 
   function renderRelics(opts) {
@@ -1135,7 +1151,7 @@
           <h3>${esc(r.name)}</h3>
         </div>
       </div>
-      <p><span class="farm-badge">${esc(relicStatus(r))}</span>${r.fastest ? ` <span class="muted">Fastest: ${esc(r.fastest)}</span>` : ""}</p>
+      <p><span class="farm-badge">${esc(relicStatus(r))}</span>${r.primeLegends ? ` <span class="farm-badge">Prime Legends</span>` : ""}${r.fastest ? ` <span class="muted">Fastest: ${esc(r.fastest)}</span>` : ""}</p>
       <table class="relic-table">
         <thead><tr><th>Reward</th><th>Rarity</th><th>Intact</th><th>Exceptional</th><th>Flawless</th><th>Radiant</th></tr></thead>
         <tbody>${relicRewardRows(r)}</tbody>
@@ -1155,6 +1171,7 @@
     }
     rootEl.innerHTML = `<h1 class="section-title">Void Relics</h1>
       <p class="lead">Every Void Relic in the drop tables: what is inside it at each refinement, and where the relic itself drops. Tap any reward name for its own farming page.</p>
+      <p class="muted">Relics tagged Prime Legends hold classic Prime gear that stays available: they drop on Perita and are sold by Catulast in the World-Seeder Oasis. Search "Prime Legends" to see only those.</p>
       <div class="list-tools">
         <input class="search" id="relics-search" data-relic-q type="search" placeholder="Search relics or a reward, e.g. Nikana Prime" aria-label="Search relics or a reward, e.g. Nikana Prime" value="${esc(q)}" autocomplete="off">
         <div class="chips">${pills}</div>
@@ -1324,9 +1341,20 @@
     const org = ((state.syndicates || {}).syndicates || []).find((o) => o.name === orgName);
     if (!org) return;
     const ladder = org.ladder ? `<p class="muted">Ranks: ${Object.entries(org.ladder).map(([r, t]) => `${r} ${esc(t)}`).join(" · ")}</p>` : "";
+    /* Extra candidate C107 (owner-approved): a syndicate whose record
+       carries a specimen table shows it under its offerings — the
+       items its standing is traded from, what each one pays, and where
+       it comes from, all as the record carries them. Only Cleaving
+       Glaive carries one today: its standing comes from Rare Specimens
+       traded to Catulast, and the wiki record settles the six specimen
+       values; no per-specimen drop spot beyond the family sources is
+       in the record, so none is printed. */
+    const specimens = (org.specimens || []).length ? `<p class="muted" style="margin-top:10px">Standing comes from Rare Specimens, traded to Catulast at the World-Seeder Oasis.</p>
+      <table class="wf-table"><thead><tr><th>Specimen</th><th>Standing</th><th>Where it comes from</th></tr></thead>
+      <tbody>${org.specimens.map((x) => `<tr><td>${esc(x.name)}</td><td>${Number(x.standing).toLocaleString("en-US")}</td><td>${esc(x.source)}</td></tr>`).join("")}</tbody></table>` : "";
     openDrawer(`<h3 id="drawer-title">${esc(org.name)}</h3>${ladder}
       <table class="wf-table"><thead><tr><th>Item</th><th>Price</th><th>Rank</th></tr></thead>
-      <tbody>${org.offerings.map((x) => `<tr><td><button type="button" class="linklike" data-farm-item="${esc(x.item)}">${esc(x.item)}</button></td><td>${esc(x.price)}</td><td>${x.rank != null ? `Rank ${x.rank}` : ""}${x.title ? ` (${esc(x.title)})` : ""}</td></tr>`).join("")}</tbody></table>`);
+      <tbody>${org.offerings.map((x) => `<tr><td><button type="button" class="linklike" data-farm-item="${esc(x.item)}">${esc(x.item)}</button></td><td>${esc(x.price)}</td><td>${x.rank != null ? `Rank ${x.rank}` : ""}${x.title ? ` (${esc(x.title)})` : ""}</td></tr>`).join("")}</tbody></table>${specimens}`);
   }
 
   /* Candidates #71/#75 (owner-approved): a vendor's full stock table
@@ -1505,11 +1533,13 @@
       || ((stats.frames || {})[title] && (stats.frames || {})[title].type) || "";
     const desc = ((stats.frames || {})[title] && (stats.frames || {})[title].description)
       || ((stats.weapons || {})[title] && (stats.weapons || {})[title].description) || "";
+    const note = ((stats.weapons || {})[title] && (stats.weapons || {})[title].note) || "";
     const sources = (drop && drop.sources) || [];
     const srcHtml = sourcesHtml(sources);
     const farmCard = farm ? `<p><a class="act" href="${esc(farmHref(farm.id))}">Open the farming card</a></p>` : "";
     return `${typeLine ? `<p class="muted">${esc(typeLine)}</p>` : ""}
       ${desc ? `<p>${esc(desc)}</p>` : ""}
+      ${note ? `<p>${esc(note)}</p>` : ""}
       ${statBlockHtml(title)}
       ${frameAbilitiesHtml(title)}
       <h3 class="section-title">Where to Farm</h3>

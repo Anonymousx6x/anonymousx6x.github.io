@@ -1,5 +1,6 @@
 {
  "meta": {
+  "holds": "The five Tektolyst Artifacts, one per Focus school: their Tauron Strike and Focus node text, build slots, costs and where to get them.",
   "source": "Tauron Strike and Focus node effect text from the WFCD warframe-items data (served by api.warframestat.us); flavor, purchase cost and acquisition from the WARFRAME Wiki (Tektolyst Artifact and Lyroic Bridge pages).",
   "updated": "2026-12-28",
   "patch": "Update 41: The Old Peace",

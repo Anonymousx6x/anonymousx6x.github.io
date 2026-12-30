@@ -1,4 +1,9 @@
 {
+  "meta": {
+    "holds": "Known in-game bugs, unintended interactions and exploits for the current patch, and what each one does to builds.",
+    "source": "Digital Extremes' official Known Issues list for Update 45: Tau (forums.warframe.com).",
+    "updated": "2026-12-21"
+  },
   "title": "Known Issues",
   "intro": "In-game Warframe bugs, unintended interactions, and exploits for Update 45: Tau. This list tracks the game itself, not website or app glitches.",
   "patch": "Hotfix 45.0.5.1",
