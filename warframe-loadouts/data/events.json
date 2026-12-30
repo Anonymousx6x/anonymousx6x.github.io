@@ -6,7 +6,7 @@
    },
    "title": "Events",
    "asOf": "Dec 28, 2026",
-   "lead": "Recurring and returning events only, checked against the Warframe Wiki and the live world-state feed on Dec 28, 2026. Pick an event for how it works, what is worth farming, and a loadout. Every loadout here is marked Not yet team-reviewed.",
+   "lead": "Recurring and returning events only, checked against the Warframe Wiki and the live world-state feed on Dec 28, 2026. Pick an event for how it works, what is worth farming, and a loadout.",
    "oneOffNote": "Operations that ran once and have not returned (Scarlet Spear, Orphix Venom, Gargoyle's Cry, Eight Claw, Blood of Perita, Atramentum and Taubound) are not listed.",
    "loadoutNote": "Every combat event below carries a loadout built for that event: the frame, weapons, companion and the rest of the kit are picked for the event's own mechanics and priced riven-free at the minimum Forma that fits. Dog Days and Fomorian Sabotage carry the loadouts their rules allow — forced water weapons on the beach, and Archwing gear for the mission that is flown end to end. The social events (gifting, Market and charity events) state plainly why they have no combat loadout.",
    "groups": [
@@ -16,7 +16,6 @@
    ],
    "events": [
       {
-         "status": "Not yet team-reviewed",
          "id": "plague-star",
          "name": "Operation: Plague Star",
          "group": "Mission events",
@@ -51,7 +50,6 @@
             "why": "Plague Star is a 3-minute mixer defense, a drone escort, and an Infested horde to clear. Quick Builds are tagged by game mode, so the ones that list Defense and Exterminate are shown."
          },
          "build": {
-            "status": "Not yet team-reviewed",
             "held": "",
             "role": "One build for the whole Steel Path bounty: hold the mixer, speed the drone, and burn down four Hemocytes.",
             "alsoFits": [],
@@ -642,7 +640,6 @@
          }
       },
       {
-         "status": "Not yet team-reviewed",
          "id": "dog-days",
          "name": "Dog Days",
          "group": "Mission events",
@@ -709,7 +706,6 @@
          }
       },
       {
-         "status": "Not yet team-reviewed",
          "id": "belly-of-the-beast",
          "name": "Operation: Belly of the Beast",
          "group": "Mission events",
@@ -748,7 +744,6 @@
             "why": "The Brutus node is an Ascension mission, and the alerts can be most mission types, including Defense, Excavation and endless Survival. Quick Builds that list those modes are shown. Archwing slots are included because alerts can pick Archwing missions."
          },
          "build": {
-            "status": "Not yet team-reviewed",
             "held": "",
             "role": "Built for Brutus and the Operation alerts: Overguard against the Jade Light, Tragedy for the Eximus flood, and a Sister answer at the top of the shaft.",
             "alsoFits": [],
@@ -1426,7 +1421,6 @@
          }
       },
       {
-         "status": "Not yet team-reviewed",
          "id": "thermia-fractures",
          "name": "Thermia Fractures",
          "group": "Mission events",
@@ -1462,7 +1456,6 @@
             "why": "Sealing a fracture is a 3-minute Mobile Defense-style hold, so Quick Builds that list Mobile Defense or Defense are shown. An Archwing slot is included because the wiki tip uses Amesha."
          },
          "build": {
-            "status": "Not yet team-reviewed",
             "held": "",
             "role": "Hold one canister through the whole seal — up to four canisters at once — with Bastille and Vortex on the ground and an Amesha decoy doing the tanking.",
             "alsoFits": [],
@@ -2057,7 +2050,6 @@
          }
       },
       {
-         "status": "Not yet team-reviewed",
          "id": "ghoul-purge",
          "name": "Ghoul Purge",
          "group": "Mission events",
@@ -2089,7 +2081,6 @@
             "why": "Ghoul bounties are Exterminate, Assassinate, Capture and Rescue variants, so Quick Builds that list those modes are shown."
          },
          "build": {
-            "status": "Not yet team-reviewed",
             "held": "",
             "role": "Fly the whole bounty: Razorwing between stages, Dex Pixia on the packs, and Lantern for the stages that hold a point.",
             "alsoFits": [],
@@ -2684,7 +2675,6 @@
          }
       },
       {
-         "status": "Not yet team-reviewed",
          "id": "razorback-armada",
          "name": "Razorback Armada",
          "group": "Mission events",
@@ -2717,7 +2707,6 @@
             "why": "The ship run is a kill-everything route to a boss, so Quick Builds that list Exterminate or Assassination are shown. Archwing slots are included because the Cipher's Cryptographic ALU drops from Archwing enemies."
          },
          "build": {
-            "status": "Not yet team-reviewed",
             "held": "",
             "role": "Survive the ship, control the Bursas, and fill every 25% window: Roar plus the Felarx is the fastest route through the four cycles.",
             "alsoFits": [],
@@ -3395,7 +3384,6 @@
          }
       },
       {
-         "status": "Not yet team-reviewed",
          "id": "fomorian-sabotage",
          "name": "Fomorian Sabotage",
          "group": "Mission events",
@@ -3426,7 +3414,6 @@
             "groundNote": "Not used: the whole mission is flown in an Archwing, so the Warframe, weapons and Companion are not part of it. Only the Archwing slots below apply."
          },
          "build": {
-            "status": "Not yet team-reviewed",
             "held": "",
             "role": "The whole mission is flown. Amesha survives the approach; the Imperator Vandal takes the nodes and the core inside one damage window.",
             "alsoFits": [],
@@ -3576,7 +3563,6 @@
          }
       },
       {
-         "status": "Not yet team-reviewed",
          "id": "star-days",
          "name": "Star Days",
          "group": "Seasonal and shop events",
@@ -3609,7 +3595,6 @@
             "why": "Star Days has no mission of its own. The Debt-Bonds come from Orb Vallis bounties, which are mostly kill, defend and capture jobs, so Quick Builds that list those modes are shown. You can also buy Debt-Bonds from Ticker."
          },
          "build": {
-            "status": "Not yet team-reviewed",
             "held": "",
             "role": "Run Fortuna bounties end to end for Debt-Bonds: Cloud Walker between stages, the Twin on the defenses, and a clean answer for the Spy stages.",
             "alsoFits": [],
@@ -4196,7 +4181,6 @@
          }
       },
       {
-         "status": "Not yet team-reviewed",
          "id": "nights-of-naberus",
          "name": "Nights of Naberus",
          "group": "Seasonal and shop events",
@@ -4228,7 +4212,6 @@
             "why": "Naberus has no mission of its own. Mother Tokens come from Cambion Drift bounties, which are mostly kill, defend and capture jobs, so Quick Builds that list those modes are shown."
          },
          "build": {
-            "status": "Not yet team-reviewed",
             "held": "",
             "role": "Mother's Tier 5 bounties are a density game: Spores, Toxic Lash and Roar turn the Drift's hordes into the reward, stage after stage.",
             "alsoFits": [],
@@ -4832,7 +4815,6 @@
          }
       },
       {
-         "status": "Not yet team-reviewed",
          "id": "tennobaum",
          "name": "Tennobaum",
          "group": "Charity events",
@@ -4858,7 +4840,6 @@
          }
       },
       {
-         "status": "Not yet team-reviewed",
          "id": "lunar-renewal",
          "name": "Lunar Renewal (Lunar New Year)",
          "group": "Seasonal and shop events",
@@ -4886,7 +4867,6 @@
          }
       },
       {
-         "status": "Not yet team-reviewed",
          "id": "leap-of-the-lotus",
          "name": "Leap of the Lotus (Easter)",
          "group": "Seasonal and shop events",
@@ -4911,7 +4891,6 @@
          }
       },
       {
-         "status": "Not yet team-reviewed",
          "id": "st-patricks-day",
          "name": "St. Patrick's Day",
          "group": "Seasonal and shop events",
@@ -4935,7 +4914,6 @@
          }
       },
       {
-         "status": "Not yet team-reviewed",
          "id": "anniversary",
          "name": "Anniversary",
          "group": "Seasonal and shop events",
@@ -4962,7 +4940,6 @@
          }
       },
       {
-         "status": "Not yet team-reviewed",
          "id": "conquera",
          "name": "Conquera (Princess Margaret Cancer Foundation Quest)",
          "group": "Charity events",
@@ -4988,7 +4965,6 @@
          }
       },
       {
-         "status": "Not yet team-reviewed",
          "id": "moframe",
          "name": "Moframe (Movember)",
          "group": "Charity events",
