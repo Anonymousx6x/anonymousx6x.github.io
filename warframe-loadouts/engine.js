@@ -192,18 +192,20 @@
     const types = Array.from(new Set([...innateTypes, ...FORMA_POLS, "*"]));
     const idx = {}; types.forEach((t, i) => (idx[t] = i));
     let states = new Map();
-    states.set(types.map(() => 0).join(","), { v: 0, path: [] });
+    states.set(types.map(() => 0).join(","), [{ v: 0, path: [] }]);
     positions.forEach((pos) => {
       const next = new Map();
       const choices = choicesFor(pos);
-      states.forEach((st, key) => {
+      states.forEach((bucket, key) => {
         const counts = key.split(",").map(Number);
-        choices.forEach((p) => {
-          const c = counts.slice(); c[idx[p]] += 1;
-          const k = c.join(",");
-          const v = st.v + valueAt(pos, p);
-          const prev = next.get(k);
-          if (!prev || v > prev.v) next.set(k, { v, path: st.path.concat(p) });
+        bucket.forEach((st) => {
+          choices.forEach((p) => {
+            const c = counts.slice(); c[idx[p]] += 1;
+            const k = c.join(",");
+            const v = st.v + valueAt(pos, p);
+            const path = st.path.concat(p);
+            rememberPath(next, k, v, path);
+          });
         });
       });
       states = next;
@@ -212,14 +214,39 @@
     // Umbral Forma is a last resort. Prefer the fitting layout with
     // the fewest Umbral Forma, even when that layout spends more
     // regular Forma. Only after the Umbral count ties, prefer the
-    // lower total Forma, then the higher remaining capacity.
+    // lower total Forma, then a matched aura, then the higher
+    // remaining capacity.
+    function auraIsMatched(path) {
+      const i = positions.findIndex((pos) => pos.isTop);
+      if (i < 0) return true;
+      const modName = positions[i].entry && positions[i].entry.mod;
+      const mod = modName && modsByName[modName];
+      if (!mod) return true;
+      const pol = path[i] || "";
+      return pol === "*" || pol === mod.p;
+    }
     function isBetter(cand, cur) {
       if (!cur) return true;
       if (cand.umbra !== cur.umbra) return cand.umbra < cur.umbra;
       if (cand.total !== cur.total) return cand.total < cur.total;
+      const candAura = auraIsMatched(cand.path), curAura = auraIsMatched(cur.path);
+      if (candAura !== curAura) return candAura;
       return cand.remaining > cur.remaining;
     }
-    states.forEach((st, key) => {
+    // Keep the best matched-aura path and the best unmatched path for
+    // each polarity count. A matched path can cost capacity, so the
+    // unmatched path must stay available when the matched one does
+    // not fit at the lower Forma count.
+    function rememberPath(map, key, v, path) {
+      const matched = auraIsMatched(path);
+      let bucket = map.get(key);
+      if (!bucket) { bucket = []; map.set(key, bucket); }
+      const i = bucket.findIndex((st) => auraIsMatched(st.path) === matched);
+      if (i < 0) bucket.push({ v, path });
+      else if (v > bucket[i].v) bucket[i] = { v, path };
+    }
+    states.forEach((bucket, key) => {
+      bucket.forEach((st) => {
       const counts = key.split(",").map(Number);
       let regular = 0, umbra = 0, ok = true;
       types.forEach((t, i) => {
@@ -250,6 +277,7 @@
           if (isBetter(cand, best)) best = cand;
         }
       }
+      });
     });
     // Zero-Forma check. The DP above keeps one path per polarity-count state, so it can drop the 0 Forma layout when a
     // layout that needs a swap (swaps need a Forma first) scores higher. Second pass of the same DP with aura and exilus
@@ -257,31 +285,35 @@
     // the normal slots but nothing is polarized or swapped.
     {
       let z = new Map();
-      z.set(types.map(() => 0).join(","), { v: 0, path: [] });
+      z.set(types.map(() => 0).join(","), [{ v: 0, path: [] }]);
       positions.forEach((pos) => {
         const next = new Map();
         const choices = pos.isTop || pos.isEx ? [pos.innate || ""] : innateTypes;
-        z.forEach((st, key) => {
+        z.forEach((bucket, key) => {
           const counts = key.split(",").map(Number);
-          choices.forEach((p) => {
-            const c = counts.slice(); c[idx[p]] += 1;
-            const k = c.join(",");
-            const v = st.v + valueAt(pos, p);
-            const prev = next.get(k);
-            if (!prev || v > prev.v) next.set(k, { v, path: st.path.concat(p) });
+          bucket.forEach((st) => {
+            choices.forEach((p) => {
+              const c = counts.slice(); c[idx[p]] += 1;
+              const k = c.join(",");
+              const v = st.v + valueAt(pos, p);
+              rememberPath(next, k, v, st.path.concat(p));
+            });
           });
         });
         z = next;
       });
       const sv0 = stancePlan ? stancePlan.keep : 0;
       const base0 = capAt(0);
-      z.forEach((st, key) => {
+      z.forEach((bucket, key) => {
         const counts = key.split(",").map(Number);
         if (!types.every((t, i) => counts[i] === (innateCount[t === "" ? "_" : t] || 0))) return;
-        const rem0 = base0 + st.v + sv0;
-        if (rem0 >= 0 && (!best || best.total > 0 || rem0 > best.remaining)) {
-          best = { total: 0, regular: 0, umbra: 0, stanceForma: 0, spareForma: 0, remaining: rem0, path: st.path, base: base0, stanceBonus: sv0 };
-        }
+        bucket.forEach((st) => {
+          const rem0 = base0 + st.v + sv0;
+          if (rem0 >= 0) {
+            const zero = { total: 0, regular: 0, umbra: 0, stanceForma: 0, spareForma: 0, remaining: rem0, path: st.path, base: base0, stanceBonus: sv0 };
+            if (!best || best.total > 0 || isBetter(zero, best)) best = zero;
+          }
+        });
       });
     }
     if (!best) {
