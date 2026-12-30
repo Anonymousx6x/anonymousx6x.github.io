@@ -375,7 +375,7 @@
   "brysko": {
     "build": {
       "play": [
-        "Open with Blood Gambit and keep it up: it is the engine (Life Steal and the capped Multishot bonus) and its self Slash is what Equilibrium's orb traffic keeps paying off. Throw Deadman's Hand into every pack; the volley is the kill line, and Takedown first makes every hit inside the field land on the whole gathered pack at the 100% share cap.",
+        "Open with Blood Gambit and keep it up: it is the engine (Life Steal and the capped Multishot bonus) and its self Slash is what Equilibrium's orb traffic keeps paying off. Throw Deadman's Hand into every pack; the volley is the kill line, and Takedown first makes every hit inside the field land on the whole gathered pack at the 100% share cap. The share starts at 50% and reaches that 100% cap at 200% Ability Strength; Strength past 200% adds nothing to the share.",
         "Swap to a weapon and back right before a volley once Vigorous Swap is seated (step 4 up): its on-equip window lands on the weapon-coded cards.",
         "Use Corecracker as the second engine, not the first: its kill shots spawn overspheres that double the cards' Status Chance, and Fan the Hammer empties into Takedown-gathered packs at point blank, where Primed Sure Footed (step 3 up) covers the self-stagger.",
         "If Brysko goes down, you are Laika: collect Sentient cores to bring him back instead of burning a revive."
@@ -397,7 +397,7 @@
         "Swap weapons right before a volley, not after: Vigorous Swap's on-equip window lands on the weapon-coded cards, so the swap is part of the cast, and the gun you land on is already in hand for the follow-up.",
         "Prime with the Kuva Nukor between volleys: its beam chains to up to two extra targets and stacks Viral, Heat and its innate Radiation, and Galvanized Shot pays for every status standing on the target it is melting.",
         "Build the Torid's Incarnon charge with its grenades, then spend the Incarnon form into the Takedown pack: it is the kit's sustained room damage while the card rotation cycles.",
-        "Let the Panzer work: Viral Quills keeps Viral standing on the pack, and Synth Deconstruct turns the enemies it has marked into Health Orbs, which Equilibrium converts both ways — the companion is part of the energy engine, not decoration."
+        "Let both companions work: Laika is Brysko's own Hound and is always with him — her precepts disarm and bounce through the gathered pack while her claws spread status across it — and the Panzer rides the regular slot beside her, keeping Viral standing with Viral Quills and turning the enemies it has marked into Health Orbs with Synth Deconstruct, which Equilibrium converts both ways. The companions are part of the energy engine, not decoration."
       ],
       "pros": [
         "Frame and kit aim at the same target shape: Takedown bunches the pack, and the volley, the chaining Nukor, the Incarnon Torid and the Nikana all pay most into bunched targets.",
