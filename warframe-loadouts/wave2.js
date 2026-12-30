@@ -343,8 +343,8 @@
 
   /* Distinct enemy records can share one display name (three Jackal
      records, two Vapos Moa records, and so on). They are genuinely
-     different records — different base stats, and for Attack Drone a
-     different description — so the Codex never merges them. Instead,
+     different records. different base stats, and for Attack Drone a
+     different description. so the Codex never merges them. Instead,
      each record in a repeated-name group carries a label built only
      from the fields that actually differ inside its group: base
      Health, Shield, or Armor, and the description where that is the
@@ -374,9 +374,9 @@
     if (rec.armor != null) kv.push(`<dt>Armor</dt><dd>${esc(rec.armor)}</dd>`);
     const res = (rec.resistances || []).map((r) => {
       const aff = (r.affectors || []).map((a) => `${esc(a.element)} ${a.modifier > 0 ? "+" : ""}${Math.round(a.modifier * 100)}%`).join(", ");
-      return `<li>${esc(r.type)} ${esc(r.amount)}${aff ? ` — ${aff}` : ""}</li>`;
+      return `<li>${esc(r.type)} ${esc(r.amount)}${aff ? `. ${aff}` : ""}</li>`;
     }).join("");
-    const drops = (rec.drops || []).map((d) => `<li>${esc(d.name)} — ${esc(d.rarity || "")} ${d.chance != null ? esc(d.chance) + "%" : ""}${d.chance != null && Number(d.chance) > 0 ? ` · ${runsLine(d.chance)}` : ""} ${farmButton(d.name, "item")}</li>`).join("");
+    const drops = (rec.drops || []).map((d) => `<li>${esc(d.name)}, ${esc(d.rarity || "")} ${d.chance != null ? esc(d.chance) + "%" : ""}${d.chance != null && Number(d.chance) > 0 ? ` · ${runsLine(d.chance)}` : ""} ${farmButton(d.name, "item")}</li>`).join("");
     openDrawer(`<h3 id="drawer-title">${esc(rec.name)}</h3>
       ${variant ? `<p class="muted small">Variant: ${esc(variant)}</p>` : ""}
       ${img(rec.name, "wf-thumb wf-thumb-lg")}
@@ -416,7 +416,7 @@
     const q = state.codexQ || "";
     const needle = q.toLowerCase().trim();
     /* Candidate #29 (owner-approved): the hub prints the true total
-       and per-section counts, counted from the loaded data itself —
+       and per-section counts, counted from the loaded data itself
        never a number carried in from anywhere else. */
     const codexCounts = {
       enemies: ((state.enemies || {}).enemies || []).length,
@@ -444,7 +444,7 @@
         .sort((a, b) => (a.planet || "").localeCompare(b.planet || "") || a.name.localeCompare(b.name));
       const byPlanet = {};
       list.forEach((n) => { (byPlanet[n.planet || "Unknown"] = byPlanet[n.planet || "Unknown"] || []).push(n); });
-      body = Object.keys(byPlanet).sort().map((p) => `<h3 class="farm-cat-title">${esc(p)}</h3><div class="week-grid">${byPlanet[p].map((n) => `<article class="week-card" id="node-${esc(slugify(n.name))}"><h3>${esc(n.name)}</h3><p>${esc(n.planet)}${n.faction ? ` · ${esc(n.faction)}` : ""}${Array.isArray(n.levels) && n.levels.length ? ` · Levels ${esc(n.levels.join("–"))}` : ""}</p></article>`).join("")}</div>`).join("") || "<p class='muted'>No nodes match that filter.</p>";
+      body = Object.keys(byPlanet).sort().map((p) => `<h3 class="farm-cat-title">${esc(p)}</h3><div class="week-grid">${byPlanet[p].map((n) => `<article class="week-card" id="node-${esc(slugify(n.name))}"><h3>${esc(n.name)}</h3><p>${esc(n.planet)}${n.faction ? ` · ${esc(n.faction)}` : ""}${Array.isArray(n.levels) && n.levels.length ? ` · Levels ${esc(n.levels.join(" to "))}` : ""}</p></article>`).join("")}</div>`).join("") || "<p class='muted'>No nodes match that filter.</p>";
     } else if (section === "artifacts") {
       /* Candidate #28 (owner-approved): the five Tektolyst Artifacts
          join the Codex. School, slots, and purchase cost come from
@@ -452,7 +452,7 @@
          max rank. Each school's own Passive and Way-Bound ways are
          named from the wiki Focus tree (cross-checked against the
          site's Focus playbooks, which carry their effects). The
-         records carry no pool-cost field — Focus ways no longer
+         records carry no pool-cost field. Focus ways no longer
          charge pool capacity — so no pool number is printed. */
       const SCHOOL_WAYS = {
         Madurai: { passive: ["Phoenix Talons", "Power Transfer"], wayBound: ["Inner Gaze", "Eternal Gaze"] },
@@ -479,8 +479,8 @@
             <dt>School</dt><dd>${esc(a.school)}</dd>
             <dt>Type</dt><dd>${esc(a.type || "")}</dd>
             <dt>Slots</dt><dd>${esc(a.slots || "")}</dd>
-            ${cost ? `<dt>Cost</dt><dd>${cost} — from ${esc(a.fastest || "Marie Leroux")}</dd>` : ""}
-            ${a.strike ? `<dt>Tauron Strike</dt><dd><b>${esc(a.strike.name)}</b> — ${esc(strikeTop)}</dd>` : ""}
+            ${cost ? `<dt>Cost</dt><dd>${cost}, from ${esc(a.fastest || "Marie Leroux")}</dd>` : ""}
+            ${a.strike ? `<dt>Tauron Strike</dt><dd><b>${esc(a.strike.name)}</b>. ${esc(strikeTop)}</dd>` : ""}
             ${nodeLines}
             ${ways.passive.length ? `<dt>${esc(a.school)} Passive ways</dt><dd>${ways.passive.map(esc).join(", ")}</dd>` : ""}
             ${ways.wayBound.length ? `<dt>${esc(a.school)} Way-Bound ways</dt><dd>${ways.wayBound.map(esc).join(", ")}</dd>` : ""}
@@ -490,14 +490,14 @@
       }).join("") || "<p class='muted'>No artifacts match that filter.</p>"}</div>`;
     } else if (section === "syndicates") {
       /* Candidate #66 (owner-approved): syndicates join the Codex
-         with the rank names from their own records — the ladder each
-         record carries, in rank order — and each card opens the
+         with the rank names from their own records. the ladder each
+         record carries, in rank order. and each card opens the
          syndicate's full offering table (prices and unlock ranks) in
          the drawer. The records carry no standing-cost-per-rank or
          daily-cap fields, so no cost or cap numbers are printed;
          inventing them would be worse than the gap. Fornax Alliance
          prints exactly the five ranks its record carries (Curiosity,
-         Feature, Headliner, Celebrity, Blockbuster — DE's Update 45
+         Feature, Headliner, Celebrity, Blockbuster. DE's Update 45
          notes give the same five); a sixth "Exalted" rank appears in
          no record on file, so it is not printed. */
       const list = ((state.syndicates || {}).syndicates || []).filter((o) => !needle || o.name.toLowerCase().includes(needle))
@@ -511,7 +511,7 @@
       }).join("") || "<p class='muted'>No syndicates match that filter.</p>"}</div>`;
     } else if (section === "vendors") {
       /* Candidates #71/#75 (owner-approved): the vendor pages join
-         the Codex — every vendor in the wiki vendor data module, what
+         the Codex. every vendor in the wiki vendor data module, what
          each sells and what it costs, pulled 2026-12-29. Each card
          opens the vendor's full stock table in the drawer. Only what
          the record carries is printed: a vendor with no rank list in
@@ -848,7 +848,7 @@
              backup blocks, and drawer bodies are ordinary description
              text, so a frame or item named in passing (Baruuk in a
              fishing tip, Longwinder in a bait note) must not turn into a
-             farm button. Deliberate links live in the curated fields —
+             farm button. Deliberate links live in the curated fields
              chips, buttons and loot rows — which render as real controls. */
           if (el.classList && (el.classList.contains("az-bar") || el.classList.contains("chips") || el.classList.contains("farm-loot-row") || el.classList.contains("farm-card") || el.classList.contains("farm-best") || el.classList.contains("farm-alts") || el.classList.contains("drawer-body"))) return NodeFilter.FILTER_REJECT;
           el = el.parentElement;
@@ -916,7 +916,7 @@
       const rows = [["Damage", dmg || wp.totalDamage], ["Critical chance", wp.criticalChance != null ? Math.round(wp.criticalChance * 100) + "%" : null],
         ["Critical multiplier", wp.criticalMultiplier], ["Status chance", wp.procChance != null ? Math.round(wp.procChance * 100) + "%" : null],
         [meleeSpeed ? "Attack speed" : "Fire rate", wp.fireRate], ["Magazine", wp.magazineSize], ["Reload", wp.reloadTime],
-        ["Trigger", wp.trigger], ["Riven disposition", wp.disposition], ["Range", wp.range],
+        ["Trigger", wp.trigger], ["Disposition", wp.disposition], ["Range", wp.range],
         ["Combo duration", wp.comboDuration], ["Follow through", wp.followThrough]]
         .filter((r) => r[1] != null && r[1] !== "").map((r) => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join("");
       /* Weapons with more than one attack record (an alt-fire, a
@@ -931,7 +931,7 @@
           const bits = [[ad ? "Damage " + ad : null], [a.crit != null ? `Crit ${a.crit}%` : null], [a.mult != null ? `×${a.mult}` : null],
             [a.status != null ? `Status ${a.status}%` : null], [a.speed != null ? `${meleeSpeed ? "Attack speed" : "Fire rate"} ${a.speed}` : null]]
             .map((b) => b[0]).filter(Boolean).join(" · ");
-          return `<li><b>${esc(a.name || "Attack")}</b> — ${esc(bits)}</li>`;
+          return `<li><b>${esc(a.name || "Attack")}</b>. ${esc(bits)}</li>`;
         }).join("");
         modes = `<p class="muted">Fire modes</p><ul class="modlist">${modeRows}</ul>`;
       }
@@ -955,7 +955,7 @@
      and fold the full list behind one "All sources" expand instead of
      printing every line. Short lists (three or fewer) print whole. */
   /* Candidate #94 (owner-approved): turn a stored drop chance into
-     plain runs — one short line, computed from the chance on the
+     plain runs. one short line, computed from the chance on the
      entry itself, never estimated from anywhere else. */
   function runsLine(chance) {
     const c = Number(chance);
@@ -966,7 +966,7 @@
 
   function sourcesHtml(sources) {
     if (!sources || !sources.length) return "";
-    const li = (s) => `<li><b>${esc(s.place)}</b> — ${esc(s.detail || s.kind || "")}${s.rotation ? " · rotation " + esc(s.rotation) : ""}${s.chance != null && Number(s.chance) > 0 ? ` · ${esc(s.chance)}% · ${runsLine(s.chance)}` : ""}</li>`;
+    const li = (s) => `<li><b>${esc(s.place)}</b>. ${esc(s.detail || s.kind || "")}${s.rotation ? " · rotation " + esc(s.rotation) : ""}${s.chance != null && Number(s.chance) > 0 ? ` · ${esc(s.chance)}% · ${runsLine(s.chance)}` : ""}</li>`;
     if (sources.length <= 3) return `<ul class="modlist">${sources.map(li).join("")}</ul>`;
     return `<ul class="modlist">${li(sources[0])}</ul><details class="all-sources"><summary>All sources (${sources.length})</summary><ul class="modlist">${sources.map(li).join("")}</ul></details>`;
   }
@@ -982,7 +982,7 @@
     if (!drop && !farm && state.drops && state.drops.stats && Array.isArray(state.drops.stats.abilities)) {
       const ab = state.drops.stats.abilities.find((a) => cleanName(a.name) === name);
       if (ab && ab.frame === "Helminth") {
-        drop = { name, fastest: "Unlocked from the Helminth itself as it gains Metamorphosis ranks", sources: [{ kind: "note", place: "Helminth (Orbiter)", detail: "One of the Helminth's own abilities, unlocked as the Helminth gains Metamorphosis ranks from feeding and subsuming. It is not farmed from a Warframe; once unlocked, any Warframe can equip it through the Helminth." }] };
+        drop = { name, fastest: "Unlocked from the Helminth itself as it gains Metamorphosis ranks", sources: [{ kind: "note", place: "Helminth (Orbiter)", detail: "One of the Helminth's own abilities, unlocked as the Helminth gains Metamorphosis ranks from feeding and subsuming. It is not farmed from a Warframe. Once unlocked, any Warframe can equip it through the Helminth." }] };
         abilityTitle = true;
       } else if (ab && ab.frame) {
         const frameDrop = lookupDrop(dropKeyFor(ab.frame)) || lookupDrop(dropKeyFor(String(ab.frame).replace(/ Prime$/, "")));
@@ -1006,7 +1006,7 @@
           ? `<p class="muted">Fastest path: ${esc(drop.fastest)}. Full source list is not stored for this name yet.</p>`
           : vendorHtml
             ? `<p class="muted">No drop location is stored for this name yet. It is sold by the vendors below.</p>`
-            : `<p class="muted">No farmed or vendor source is stored for this name yet. It is earned or built by another path; the Farming tab and Find by Mod cover everything this site can source.</p><p><a class="act" href="#farming">Open Farming</a> <a class="act" href="#find-by-mod">Find builds that use it</a></p>`;
+            : `<p class="muted">No farmed or vendor source is stored for this name yet. It is earned or built by another path. The Farming tab and Find by Mod cover everything this site can source.</p><p><a class="act" href="#farming">Open Farming</a> <a class="act" href="#find-by-mod">Find builds that use it</a></p>`;
     openDrawer(`<h3 id="drawer-title">Where to Farm: ${esc(title)}</h3>
       ${img(title, "wf-thumb wf-thumb-lg")}
       ${statBlockHtml(title)}
@@ -1060,10 +1060,10 @@
     const srcs = rec.sources || [];
     if (!srcs.length) {
       return rec.vaulted
-        ? `<p class="muted">Vaulted${rec.vaultedIn ? " in update " + esc(rec.vaultedIn) : ""}. It does not drop from missions right now; it returns through Prime Resurgence and Baro Ki'Teer relic offerings.</p>`
+        ? `<p class="muted">Vaulted${rec.vaultedIn ? " in update " + esc(rec.vaultedIn) : ""}. It does not drop from missions right now. It returns through Prime Resurgence and Baro Ki'Teer relic offerings.</p>`
         : `<p class="muted">No current mission source is listed for this relic. Watch Prime Resurgence and Baro Ki'Teer offerings.</p>`;
     }
-    return `<ul class="modlist">${srcs.map((s) => `<li><b>${esc(s.place)}</b> — ${esc(s.detail || s.kind || "")}${s.chance != null ? " · " + esc(s.chance) + "%" : ""}</li>`).join("")}</ul>`;
+    return `<ul class="modlist">${srcs.map((s) => `<li><b>${esc(s.place)}</b>. ${esc(s.detail || s.kind || "")}${s.chance != null ? " · " + esc(s.chance) + "%" : ""}</li>`).join("")}</ul>`;
   }
 
   /* Candidate #98 (owner-approved, narrow form): in a four-person
@@ -1081,7 +1081,7 @@
     const rows = (rec.rewards || []).filter((rw) => rw.chance && rw.chance.Radiant != null).map((rw) =>
       `<tr><td>${esc(rw.item)}</td><td>${esc(rw.chance.Radiant)}%</td><td>${squadChance(rw.chance.Radiant)}</td></tr>`).join("");
     if (!rows) return "";
-    return `<p class="muted">Four-person squad, everyone running this relic Radiant — the chance at least one copy drops:</p>
+    return `<p class="muted">Four-person squad, everyone running this relic Radiant. The chance that at least one copy drops:</p>
       <table class="relic-table"><thead><tr><th>Reward</th><th>One run (Radiant)</th><th>Squad of 4</th></tr></thead><tbody>${rows}</tbody></table>`;
   }
 
@@ -1302,7 +1302,7 @@
       <p>${formaB - formaA} Forma this step. ${newPol.length ? esc(newPol.join(", ")) : "No new polarity rows."}</p>
       <p><b>Arcane & Archon Shard upgrades</b></p>
       <div class="chip-row">${newArcs.map((m) => modChip(m, "arcane") + farmButton(m, "arcane")).join("") || "<span class='muted'>No new arcanes</span>"}</div>
-      <p class="muted">${shardA !== shardB ? "Shards change on this step: " + esc((root.WFUI && root.WFUI.shardSetLines ? root.WFUI.shardSetLines(next.shards || []).map((l) => l.text) : (next.shards || []).map((s) => root.WFUI ? root.WFUI.formatShard(s) : (s.tau ? "Tauforged " : "") + s.color + " " + s.bonus)).join("; ")) : "Shards stay the same."}</p>
+      <p class="muted">${shardA !== shardB ? "Shards change on this step: " + esc((root.WFUI && root.WFUI.shardSetLines ? root.WFUI.shardSetLines(next.shards || []).map((l) => l.text) : (next.shards || []).map((s) => root.WFUI ? root.WFUI.formatShard(s) : (s.tau ? "Tauforged " : "") + s.color + " " + s.bonus)).join(", ")) : "Shards stay the same."}</p>
       <p><b>Why this upgrade matters</b></p>
       <p>${esc(why.join(" ") || "This step is a capacity or rank cleanup toward the next Forma count.")}</p>
     </section>`;
@@ -1342,7 +1342,7 @@
     if (!org) return;
     const ladder = org.ladder ? `<p class="muted">Ranks: ${Object.entries(org.ladder).map(([r, t]) => `${r} ${esc(t)}`).join(" · ")}</p>` : "";
     /* Extra candidate C107 (owner-approved): a syndicate whose record
-       carries a specimen table shows it under its offerings — the
+       carries a specimen table shows it under its offerings. the
        items its standing is traded from, what each one pays, and where
        it comes from, all as the record carries them. Only Cleaving
        Glaive carries one today: its standing comes from Rare Specimens
@@ -1358,7 +1358,7 @@
   }
 
   /* Candidates #71/#75 (owner-approved): a vendor's full stock table
-     — every offer in the vendor record, with its cost in the vendor's
+    . every offer in the vendor record, with its cost in the vendor's
      own currency, the rank or quest it unlocks at where the record
      carries one, and the restock time where the record carries one. */
   function vendorDrawer(orgName) {
@@ -1375,7 +1375,7 @@
   }
 
   /* Vendor offers for one item name, from the vendor records: the
-     Where to Farm drawer's "Sold by" lines (candidates #71/#75 — a
+     Where to Farm drawer's "Sold by" lines (candidates #71/#75. a
      farming answer can point at a vendor instead of stopping at a
      drop). Only exact item-name matches print; nothing is guessed. */
   function vendorOffersFor(...names) {
@@ -1394,7 +1394,7 @@
     const hits = vendorOffersFor(...names);
     if (!hits.length) return "";
     return `<p class="muted" style="margin-top:10px">Sold by vendors</p>
-      <ul class="modlist">${hits.map(({ vendor, offer }) => `<li><b>${esc(vendor.name)}</b> — ${esc(offer.cost)}${vendor.currency ? ` ${esc(vendor.currency)}` : ""}${offer.qty > 1 ? `, you get ${Number(offer.qty).toLocaleString("en-US")}` : ""}${offer.rank ? ` · unlocks at ${esc(offer.rank)}` : (offer.prereq != null ? ` · unlocks at Rank ${offer.prereq}` : "")}${offer.requires ? ` · needs ${esc(offer.requires)}` : ""}</li>`).join("")}</ul>`;
+      <ul class="modlist">${hits.map(({ vendor, offer }) => `<li><b>${esc(vendor.name)}</b>. ${esc(offer.cost)}${vendor.currency ? ` ${esc(vendor.currency)}` : ""}${offer.qty > 1 ? `, you get ${Number(offer.qty).toLocaleString("en-US")}` : ""}${offer.rank ? ` · unlocks at ${esc(offer.rank)}` : (offer.prereq != null ? ` · unlocks at Rank ${offer.prereq}` : "")}${offer.requires ? ` · needs ${esc(offer.requires)}` : ""}</li>`).join("")}</ul>`;
   }
 
   function bind() {
@@ -1483,7 +1483,7 @@
      record decides: its canonical href carries its route ("#weapon/…"
      vs "#warframe/…"), its kind field names its class where the data
      carries one (a few weapon entries carry the generic kind "item",
-     Prova among them — their href still names the weapon route), and
+     Prova among them. their href still names the weapon route), and
      the stats tables hold a weapon or frame entry under its name.
      Without this gate the weapon route's fallback resolved Warframes:
      #weapon/hydroid found the Hydroid drops entry and rendered the
@@ -1517,7 +1517,7 @@
       .filter((a) => a && a.frame === name);
     if (!abs.length) return "";
     return `<h3 class="section-title">Abilities</h3>
-      <ul class="modlist">${abs.map((a) => `<li><b>${esc(a.name)}</b>${a.description ? " — " + esc(a.description) : ""}</li>`).join("")}</ul>`;
+      <ul class="modlist">${abs.map((a) => `<li><b>${esc(a.name)}</b>${a.description ? ". " + esc(a.description) : ""}</li>`).join("")}</ul>`;
   }
 
   /* Body of a standalone item page for an item that has site data but no

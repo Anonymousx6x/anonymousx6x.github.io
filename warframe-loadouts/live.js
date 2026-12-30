@@ -123,7 +123,7 @@
     const pr = live && live.primeResurgence;
     if (!pr) return "";
     const stamp = asOfStamp(pr.featuredAsOf || live.fetchedAt || "");
-    return `<p class="muted small">Featured list recorded ${esc(stamp || "in the saved snapshot")} — it is maintained in the saved snapshot, not pulled from the live feed.</p>`;
+    return `<p class="muted small">Featured list recorded ${esc(stamp || "in the saved snapshot")}. It is maintained in the saved snapshot, not pulled from the live feed.</p>`;
   }
 
   function stale(data) {
@@ -835,14 +835,14 @@
     const fissureBits = (live.fissures || []).slice(0, 6).map((g) => `${g.tier}${g.steelPath ? " SP" : ""} (${g.missions.length})`).join(" · ");
     const stormBits = (live.voidStorms || []).map((g) => `${g.tier} (${g.missions.length})`).join(" · ");
     const fissExp = soonestActiveExpiry(live.fissures);
-    const fissures = card("Void Fissures", `<p>${esc(fissureBits || "None listed")}</p>${fissExp ? "" : `<p class="muted small">Expired — waiting for the next refresh.</p>`}${buildLine("void-fissure", "Build for Void Fissures")}`, "#live", fissExp);
+    const fissures = card("Void Fissures", `<p>${esc(fissureBits || "None listed")}</p>${fissExp ? "" : `<p class="muted small">Expired. Waiting for the next refresh.</p>`}${buildLine("void-fissure", "Build for Void Fissures")}`, "#live", fissExp);
     const stormExp = soonestActiveExpiry(live.voidStorms);
-    const storms = card("Railjack Void Storms", `<p>${esc(stormBits || "None listed")}</p>${stormExp ? "" : `<p class="muted small">Expired — waiting for the next refresh.</p>`}${buildLine("void-storm", "Build for Void Storms")}`, "#live", stormExp);
+    const storms = card("Railjack Void Storms", `<p>${esc(stormBits || "None listed")}</p>${stormExp ? "" : `<p class="muted small">Expired. Waiting for the next refresh.</p>`}${buildLine("void-storm", "Build for Void Storms")}`, "#live", stormExp);
     const nwActs = live.nightwave ? (live.nightwave.acts || []).map((act) => ({ act, key: matchNightwaveAct(act) })).filter((x) => x.key && buildEntry(x.key)) : [];
     const nightwave = live.nightwave ? card(
       "Nightwave" + (live.nightwave.season ? " · Season " + live.nightwave.season : ""),
       nwActs.length
-        ? nwActs.slice(0, 4).map((x) => `<p>${esc(x.act.desc || x.act.title)} — build: ${esc(buildEntry(x.key).frame)} · ${esc(buildEntry(x.key).name)}</p>`).join("")
+        ? nwActs.slice(0, 4).map((x) => `<p>${esc(x.act.desc || x.act.title)}. Build: ${esc(buildEntry(x.key).frame)} · ${esc(buildEntry(x.key).name)}</p>`).join("")
         : `<p>${esc((live.nightwave.acts || []).length + " acts live. Open the Nightwave card for the general build.")}</p>`,
       live.nightwave.href || "#activities/nightwave",
       live.nightwave.expiry
@@ -859,7 +859,7 @@
       liveEvents.slice(0, 3).map((e) => {
         const key = matchType(e.mission || e.name || "");
         const be = key ? buildEntry(key) : null;
-        return `<p>${esc(e.desc || e.name || "Event")}${e.mission ? " · " + esc(e.mission) : ""}${be ? " — build: " + esc(be.frame) + " · " + esc(be.name) : ""}</p>`;
+        return `<p>${esc(e.desc || e.name || "Event")}${e.mission ? " · " + esc(e.mission) : ""}${be ? ". Build: " + esc(be.frame) + " · " + esc(be.name) : ""}</p>`;
       }).join(""),
       "#live",
       liveEvents[0].expiry || null

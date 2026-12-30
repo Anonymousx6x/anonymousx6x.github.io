@@ -18,10 +18,21 @@
       "status": "live",
       "area": "companions",
       "patch": "Hotfix 45.0.5.1",
-      "affected": ["Brysko", "Laika", "Tenacious Bond", "Reinforced Bond", "Companions"],
+      "affected": [
+        "Brysko",
+        "Laika",
+        "Tenacious Bond",
+        "Reinforced Bond",
+        "Companions"
+      ],
       "summary": "Digital Extremes confirmed a performance hit when Reinforced Bond and Tenacious Bond are equipped on more than one companion, notably Brysko's Laika plus the player's companion. The workaround is to unequip those mods from Laika and the companion until a fix ships. DE said Khora's Venari paired with another companion looked unaffected in their tests.",
       "impact_on_builds": "Companion ladders on this site already keep Tenacious Bond only on Venari and Venari Prime, and they do not seat Reinforced Bond. If you play Brysko, leave both Bond mods off Laika and your companion until DE patches the performance issue.",
-      "symptoms": ["fps drop", "performance", "framerate", "bond mods"],
+      "symptoms": [
+        "fps drop",
+        "performance",
+        "framerate",
+        "bond mods"
+      ],
       "source": "https://forums.warframe.com/topic/1538986-psa-performance-issues-caused-by-reinforced-bond-and-tenacious-bond-investigating-workaround/"
     },
     {
@@ -31,10 +42,20 @@
       "status": "live",
       "area": "missions",
       "patch": "Hotfix 45.0.5.1",
-      "affected": ["Fornax", "Eximus", "Höllvania", "Oops! All Eximus"],
+      "affected": [
+        "Fornax",
+        "Eximus",
+        "Höllvania",
+        "Oops! All Eximus"
+      ],
       "summary": "DE lists low Eximus spawn rates on Fornax as a top priority. The same spawn problem appears to affect the Oops! All Eximus mission in Höllvania. The Kill x Eximus Fornax bounty was removed until the new year while the core spawn issue is fixed.",
-      "impact_on_builds": "Do not plan a Fornax or Höllvania farm around Eximus-kill bounties or Eximus-only drops until spawn rates recover. Survival and cascade loadouts still work; the missing piece is Eximus density, not weapon damage.",
-      "symptoms": ["eximus", "spawn", "bounty", "fornax"],
+      "impact_on_builds": "Do not plan a Fornax or Höllvania farm around Eximus-kill bounties or Eximus-only drops until spawn rates recover. Survival and cascade loadouts still work. The missing piece is Eximus density, not weapon damage.",
+      "symptoms": [
+        "eximus",
+        "spawn",
+        "bounty",
+        "fornax"
+      ],
       "source": "https://forums.warframe.com/topic/1534579-known-issues-tau/"
     },
     {
@@ -44,10 +65,18 @@
       "status": "live",
       "area": "missions",
       "patch": "Hotfix 45.0.5.1",
-      "affected": ["Fornax", "Void Cascade"],
+      "affected": [
+        "Fornax",
+        "Void Cascade"
+      ],
       "summary": "Void Cascade rotations reset to the first tile once the squad reaches the extraction tile in Fornax.",
       "impact_on_builds": "Long Cascade endurance on Fornax is unreliable. Prefer a durable Cascade kit, but do not treat Fornax Cascade as a stable rotation farm until this is patched.",
-      "symptoms": ["void cascade", "rotation", "extraction", "fornax"],
+      "symptoms": [
+        "void cascade",
+        "rotation",
+        "extraction",
+        "fornax"
+      ],
       "source": "https://forums.warframe.com/topic/1534579-known-issues-tau/"
     },
     {
@@ -57,10 +86,18 @@
       "status": "live",
       "area": "mods",
       "patch": "Hotfix 45.0.5.1",
-      "affected": ["Arcane Manager", "Arcanes"],
+      "affected": [
+        "Arcane Manager",
+        "Arcanes"
+      ],
       "summary": "Breaking down an Arcane, leaving the Arcane Manager, and opening it again can freeze the screen.",
       "impact_on_builds": "Dissolve arcanes in small batches and fully close the manager before ranking or equipping arcanes on a build. A freeze here does not change the recommended arcane lists.",
-      "symptoms": ["arcane", "freeze", "dissolve", "manager"],
+      "symptoms": [
+        "arcane",
+        "freeze",
+        "dissolve",
+        "manager"
+      ],
       "source": "https://forums.warframe.com/topic/1534579-known-issues-tau/"
     },
     {
@@ -70,10 +107,19 @@
       "status": "watch",
       "area": "mods",
       "patch": "Hotfix 45.0.5.1",
-      "affected": ["Tau status", "Clients", "Status chance"],
+      "affected": [
+        "Tau status",
+        "Clients",
+        "Status chance"
+      ],
       "summary": "DE lists this under Known Issues Requiring a Code Fix: clients only receive one Tau or Tau-combined Status Proc per shot.",
       "impact_on_builds": "Status-stacking weapon builds can underperform for squad clients on Tau content. Host-side play or non-status damage is more reliable until the code fix lands.",
-      "symptoms": ["tau", "status", "client", "proc"],
+      "symptoms": [
+        "tau",
+        "status",
+        "client",
+        "proc"
+      ],
       "source": "https://forums.warframe.com/topic/1534579-known-issues-tau/"
     },
     {
@@ -83,10 +129,19 @@
       "status": "live",
       "area": "warframes",
       "patch": "Hotfix 45.0.5.1",
-      "affected": ["Kullervo", "Wrathful Advance", "Perita"],
+      "affected": [
+        "Kullervo",
+        "Wrathful Advance",
+        "Perita"
+      ],
       "summary": "The Perita mission setup can make Wrathful Advance treat some target positions as obstructed, so the ability fails to cast.",
       "impact_on_builds": "Kullervo Perita loadouts should not rely on Wrathful Advance as the only gap-closer or melee opener. Keep a gun or melee plan that still works when the teleport fails.",
-      "symptoms": ["kullervo", "wrathful advance", "cast", "perita"],
+      "symptoms": [
+        "kullervo",
+        "wrathful advance",
+        "cast",
+        "perita"
+      ],
       "source": "https://forums.warframe.com/topic/1534579-known-issues-tau/"
     },
     {
@@ -96,10 +151,19 @@
       "status": "live",
       "area": "warframes",
       "patch": "Hotfix 45.0.5.1",
-      "affected": ["Yareli", "Merulina", "Tau"],
+      "affected": [
+        "Yareli",
+        "Merulina",
+        "Tau"
+      ],
       "summary": "Yareli can get stuck if her land animation is interrupted in Tau missions.",
       "impact_on_builds": "Yareli remains usable, but avoid animation-cancel tricks on landing in Fornax and Perita until this is fixed.",
-      "symptoms": ["yareli", "stuck", "land", "tau"],
+      "symptoms": [
+        "yareli",
+        "stuck",
+        "land",
+        "tau"
+      ],
       "source": "https://forums.warframe.com/topic/1534579-known-issues-tau/"
     },
     {
@@ -109,10 +173,17 @@
       "status": "live",
       "area": "mods",
       "patch": "Hotfix 45.0.5.1",
-      "affected": ["Caustic Induction", "Bows"],
+      "affected": [
+        "Caustic Induction",
+        "Bows"
+      ],
       "summary": "DE lists that Caustic Induction does not apply its 2x fire rate increase on bows.",
       "impact_on_builds": "Bow builds should not count on Caustic Induction for fire rate. Keep a bow setup that still works at the weapon's normal fire rate.",
-      "symptoms": ["caustic induction", "bow", "fire rate"],
+      "symptoms": [
+        "caustic induction",
+        "bow",
+        "fire rate"
+      ],
       "source": "https://forums.warframe.com/topic/1534579-known-issues-tau/"
     },
     {
@@ -122,10 +193,18 @@
       "status": "live",
       "area": "missions",
       "patch": "Hotfix 45.0.5.1",
-      "affected": ["Nightwalks", "Somachords", "Fornax"],
+      "affected": [
+        "Nightwalks",
+        "Somachords",
+        "Fornax"
+      ],
       "summary": "DE confirmed Somachords spawning during Nightwalks is unintended and will be removed in a later update.",
       "impact_on_builds": "Nightwalk Somachord pickups are not a stable farm. Do not build a loadout around that spawn.",
-      "symptoms": ["somachord", "nightwalk", "unintended"],
+      "symptoms": [
+        "somachord",
+        "nightwalk",
+        "unintended"
+      ],
       "source": "https://forums.warframe.com/topic/1534579-known-issues-tau/"
     },
     {
@@ -135,10 +214,19 @@
       "status": "watch",
       "area": "missions",
       "patch": "Hotfix 45.0.5.1",
-      "affected": ["Tau quest", "Photosensitivity", "Visual Effects Intensity"],
+      "affected": [
+        "Tau quest",
+        "Photosensitivity",
+        "Visual Effects Intensity"
+      ],
       "summary": "Hotfix 45.0.5.1 lets PC players set Visual Effects Intensity to zero, which removes in-mission black rain and lightning flashes. Skybox flashing in select Tau quest stages, including after the Twin Boss fight, is not affected by the slider. Console gets the slider change in a later mainline update. Support can skip a problematic quest stage.",
       "impact_on_builds": "This is an accessibility issue, not a loadout issue. Photosensitive players should wait or use support skip rather than changing a combat build.",
-      "symptoms": ["flashing", "photosensitivity", "tau quest", "lightning"],
+      "symptoms": [
+        "flashing",
+        "photosensitivity",
+        "tau quest",
+        "lightning"
+      ],
       "source": "https://www.warframe.com/en/patch-notes/pc/45-0-5"
     },
     {
@@ -148,10 +236,21 @@
       "status": "watch",
       "area": "missions",
       "patch": "Hotfix 45.0.5.1",
-      "affected": ["Fornax", "Black Rain", "Drown the Drowners", "Nightwalks", "The Ringway"],
+      "affected": [
+        "Fornax",
+        "Black Rain",
+        "Drown the Drowners",
+        "Nightwalks",
+        "The Ringway"
+      ],
       "summary": "Black Rain could fail to trigger after hub transitions through The Ringway or Nightwalks. DE temporarily removed the Drown the Drowners bounty modifier until the new year.",
       "impact_on_builds": "Fornax bounty loadouts should ignore Drown the Drowners until it returns. Black Rain itself was fixed in 45.0.5, but the modifier stays off.",
-      "symptoms": ["black rain", "drown the drowners", "bounty", "nightwalk"],
+      "symptoms": [
+        "black rain",
+        "drown the drowners",
+        "bounty",
+        "nightwalk"
+      ],
       "source": "https://www.warframe.com/en/patch-notes/pc/45-0-5"
     },
     {
@@ -161,10 +260,19 @@
       "status": "watch",
       "area": "weapons",
       "patch": "Hotfix 45.0.5.1",
-      "affected": ["Imperator", "Exploiter Orb", "Orphix"],
+      "affected": [
+        "Imperator",
+        "Exploiter Orb",
+        "Orphix"
+      ],
       "summary": "DE still lists this older issue: Imperator does not deal damage to Exploiter Orb and Orphix.",
       "impact_on_builds": "Do not bring Imperator as the damage weapon for Exploiter Orb or Orphix. Use the dedicated Archwing or ground plan on those activity cards.",
-      "symptoms": ["imperator", "exploiter", "orphix", "no damage"],
+      "symptoms": [
+        "imperator",
+        "exploiter",
+        "orphix",
+        "no damage"
+      ],
       "source": "https://forums.warframe.com/topic/1534579-known-issues-tau/"
     },
     {
@@ -174,10 +282,18 @@
       "status": "patched",
       "area": "missions",
       "patch": "Hotfix 45.0.5",
-      "affected": ["Fornax", "Omnia Fissures", "Void Fissures"],
+      "affected": [
+        "Fornax",
+        "Omnia Fissures",
+        "Void Fissures"
+      ],
       "summary": "Hotfix 45.0.5 fixed cases of Omnia Fissures not spawning on Fornax.",
       "impact_on_builds": "Fornax Omnia fissure runs can use the usual fissure loadouts again. If a fissure is missing, it is no longer the launch-week spawn bug.",
-      "symptoms": ["omnia", "fissure", "fornax"],
+      "symptoms": [
+        "omnia",
+        "fissure",
+        "fornax"
+      ],
       "source": "https://www.warframe.com/en/patch-notes/pc/45-0-5"
     },
     {
@@ -187,10 +303,17 @@
       "status": "patched",
       "area": "missions",
       "patch": "Hotfix 45.0.5",
-      "affected": ["Fornax", "Drowners"],
+      "affected": [
+        "Fornax",
+        "Drowners"
+      ],
       "summary": "Hotfix 45.0.5 fixed Drowner enemies becoming unkillable when ragdolled, which could block kill-to-proceed objectives.",
       "impact_on_builds": "Crowd-control and ragdoll-heavy kits are safe to use on Fornax again for kill objectives.",
-      "symptoms": ["drowner", "ragdoll", "unkillable"],
+      "symptoms": [
+        "drowner",
+        "ragdoll",
+        "unkillable"
+      ],
       "source": "https://www.warframe.com/en/patch-notes/pc/45-0-5"
     },
     {
@@ -200,10 +323,16 @@
       "status": "patched",
       "area": "mods",
       "patch": "Hotfix 45.0.5",
-      "affected": ["Evasive Recovery"],
+      "affected": [
+        "Evasive Recovery"
+      ],
       "summary": "Evasive Recovery was earning extra stacks from unique Parkour maneuvers instead of refreshing. Hotfix 45.0.5 fixed the triple-stacking.",
       "impact_on_builds": "Parkour survivability builds can treat Evasive Recovery as a refresh again, not a stacking exploit.",
-      "symptoms": ["evasive recovery", "parkour", "stacks"],
+      "symptoms": [
+        "evasive recovery",
+        "parkour",
+        "stacks"
+      ],
       "source": "https://www.warframe.com/en/patch-notes/pc/45-0-5"
     }
   ]

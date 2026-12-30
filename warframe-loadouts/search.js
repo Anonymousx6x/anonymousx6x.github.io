@@ -270,7 +270,7 @@
   /* Same rule as the site router: the first step with a given slug
      keeps it, so long-standing links are unchanged, and a later step
      tied on Forma count appends the tail of its entry id
-     (roster-octavia-forma-2b -> "2-forma-2b") so its search link
+     (roster-hildryn-prime-forma-2b -> "2-forma-2b") so its search link
      opens that step rather than the first tied one. */
   function uniqueStepSlugs(baseSlugs, ids) {
     const used = new Set();
@@ -309,12 +309,12 @@
     add(index, { group: "Pages", title: "Best All-Round", subtitle: "Uriel loadout", href: "#all-round", aliases: ["best all round", "all round", "uriel"] });
     add(index, { group: "Pages", title: "Build Your Own", subtitle: "Arsenal editor", href: "#editor", aliases: ["build your own", "editor", "arsenal"] });
     add(index, { group: "Pages", title: "Find by Mod / Arcane / Helminth", subtitle: "Filter builds by mod, arcane, Helminth, mode, and Forma", href: "#find-by-mod", aliases: ["find by mod", "quick builds", "helminth"] });
-    add(index, { group: "Pages", title: "Nightwave", subtitle: "Weekly challenge track and Cred Offerings — Vauban parts and Nitain Extract rotate here", href: "#weekly", aliases: ["nightwave", "nw", "cred offerings"] });
-    add(index, { group: "Pages", title: "Clem", subtitle: "Darvo's Grineer ally — his weekly mission is on the This Week page", href: "#weekly", aliases: ["clem", "grakata"] });
+    add(index, { group: "Pages", title: "Nightwave", subtitle: "Weekly challenge track and Cred Offerings. Vauban parts and Nitain Extract rotate here", href: "#weekly", aliases: ["nightwave", "nw", "cred offerings"] });
+    add(index, { group: "Pages", title: "Clem", subtitle: "Darvo's Grineer ally. His weekly mission is on the This Week page", href: "#weekly", aliases: ["clem", "grakata"] });
     add(index, { group: "Pages", title: "Kaithe", subtitle: "Your Duviri mount, earned and upgraded in Duviri", href: "#activities", aliases: ["kaithe", "horse", "duviri mount"] });
     add(index, { group: "Pages", title: "Platinum", subtitle: "Premium currency. Every build on this site is farmable without spending it", href: "#mechanics/platinum", aliases: ["platinum", "plat"] });
     add(index, { group: "Pages", title: "Mastery Rank", subtitle: "Mastery Rank gates gear, daily caps, and Steel Path access", href: "#mechanics/mastery-rank", aliases: ["mastery rank", "mr"] });
-    add(index, { group: "Pages", title: "Lotus", subtitle: "The Lotus — your guide through the Origin System", href: "#mechanics/lotus", aliases: ["lotus", "space mom"] });
+    add(index, { group: "Pages", title: "Lotus", subtitle: "The Lotus, your guide through the Origin System", href: "#mechanics/lotus", aliases: ["lotus", "space mom"] });
     add(index, { group: "Pages", title: "Saved", subtitle: "Pinned and recently viewed builds", href: "#saved", aliases: ["saved", "favorites", "recent"] });
     add(index, { group: "Pages", title: "Builds", subtitle: "Every build in one place: loadouts, Warframes, weapons, companions, vehicles", href: "#builds", aliases: ["builds", "build", "loadouts"] });
     add(index, { group: "Pages", title: "Loadouts", subtitle: "Full loadouts: the entire kit at every Forma step", href: "#builds/loadouts", aliases: ["loadouts", "loadout", "full loadout", "entire loadout", "kit"] });
@@ -323,13 +323,13 @@
     add(index, { group: "Pages", title: "Vehicle Builds", subtitle: "Archwing, Archgun, Archmelee, Necramech, K-Drive, and Parazon builds, under Builds", href: "#builds/vehicles", aliases: ["vehicle builds", "vehicles", "archwing", "necramech", "k-drive", "kdrive"] });
     add(index, { group: "Pages", title: "Companions", subtitle: "Companion Forma ladders, under Builds", href: "#companions", aliases: ["companions", "pets"] });
     add(index, { group: "Understanding the Game", title: "Understanding the Game", subtitle: "The learning path: how builds, damage, status, armor, and modding work", href: "#learn", aliases: ["understanding the game", "learn", "guide", "how it works", "tutorial"] });
-    add(index, { group: "Understanding the Game", title: "Start Here — How a Build Works", subtitle: "Base stats, mods, capacity, and Forma ladders", href: "#learn/start", aliases: ["start here", "how a build works", "capacity", "beginner"] });
-    add(index, { group: "Understanding the Game", title: "Damage — Match the Element to the Faction", subtitle: "Vulnerable ×1.5, resistant ×0.5, by faction", href: "#learn/damage", aliases: ["damage types", "faction damage", "vulnerable", "resistant", "damage 3.0"] });
-    add(index, { group: "Understanding the Game", title: "Status Effects — What Procs Actually Do", subtitle: "Bleed, Viral, Corrosive, and every other proc, stack by stack", href: "#learn/status", aliases: ["status effects", "procs", "status chance", "bleed", "viral stacks"] });
+    add(index, { group: "Understanding the Game", title: "Start Here: How a Build Works", subtitle: "Base stats, mods, capacity, and Forma ladders", href: "#learn/start", aliases: ["start here", "how a build works", "capacity", "beginner"] });
+    add(index, { group: "Understanding the Game", title: "Damage: Match the Element to the Faction", subtitle: "Vulnerable ×1.5, resistant ×0.5, by faction", href: "#learn/damage", aliases: ["damage types", "faction damage", "vulnerable", "resistant", "damage 3.0"] });
+    add(index, { group: "Understanding the Game", title: "Status Effects: What Procs Actually Do", subtitle: "Bleed, Viral, Corrosive, and every other proc, stack by stack", href: "#learn/status", aliases: ["status effects", "procs", "status chance", "bleed", "viral stacks"] });
     add(index, { group: "Understanding the Game", title: "Heat Inheritance", subtitle: "Heat procs merge into one burn, and the first proc's Heat and faction bonuses feed every tick after it", href: "#learn/status", aliases: ["heat inheritance", "heat inherit", "heat stacking", "ignite"] });
-    add(index, { group: "Understanding the Game", title: "Armor — And the Three Ways Around It", subtitle: "Strip it, bypass it, or outscale it", href: "#learn/armor", aliases: ["armor", "armor strip", "damage reduction"] });
+    add(index, { group: "Understanding the Game", title: "Armor and the Three Ways Around It", subtitle: "Strip it, bypass it, or outscale it", href: "#learn/armor", aliases: ["armor", "armor strip", "damage reduction"] });
     add(index, { group: "Understanding the Game", title: "Modding, Polarities, and Forma", subtitle: "Capacity, matching polarities, Forma, and Umbral Forma", href: "#learn/modding", aliases: ["modding", "polarities", "polarity", "forma", "umbral forma", "capacity"] });
-    add(index, { group: "Understanding the Game", title: "Deep Mechanics — The Math Under the Numbers", subtitle: "Quantization, crit tiers, and enemy scaling", href: "#learn/deep", aliases: ["deep mechanics", "quantization", "crit tiers", "enemy scaling", "math"] });
+    add(index, { group: "Understanding the Game", title: "Deep Mechanics: The Math Under the Numbers", subtitle: "Quantization, crit tiers, and enemy scaling", href: "#learn/deep", aliases: ["deep mechanics", "quantization", "crit tiers", "enemy scaling", "math"] });
     add(index, { group: "Live Timers", title: "Live Timers", subtitle: "Cycles, resets, Baro, fissures, Sortie, Archon Hunt", href: "#live", aliases: ["live", "timers", "cycles", "cetus", "eidolon", "night", "vallis", "deimos", "duviri", "fissures", "baro", "sortie", "archon", "reset", "live timers"] });
     add(index, { group: "Pages", title: "Farming", subtitle: "Resource farming cards", href: "#farming", aliases: ["farming", "farm", "resources"] });
     add(index, { group: "Pages", title: "Relics", subtitle: "Every Void Relic, its rewards by refinement, and where it drops", href: "#relics", aliases: ["relics", "relic", "void relics", "void relic", "prime parts"] });
@@ -388,7 +388,7 @@
       add(index, {
         group: "Nodes",
         title: n.name,
-        subtitle: [n.planet, n.faction, Array.isArray(n.levels) && n.levels.length ? "Levels " + n.levels.join("–") : ""].filter(Boolean).join(" · "),
+        subtitle: [n.planet, n.faction, Array.isArray(n.levels) && n.levels.length ? "Levels " + n.levels.join(" to ") : ""].filter(Boolean).join(" · "),
         href: "#codex/node/" + slugify(n.name),
         aliases: [n.name, n.planet, (n.planet || "") + " " + n.name]
       });

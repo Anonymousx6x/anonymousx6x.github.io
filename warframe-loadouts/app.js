@@ -116,9 +116,9 @@ function kitGroupIntro(ctx, groups) {
   const n = groups.exact.length + groups.also.length + groups.related.length;
   const plural = n === 1 ? "" : "s";
   if (groups.exact.length && (groups.also.length || groups.related.length)) {
-    return `${n} riven-free Quick Build${plural} fit ${place}. Exact tags come first, then builds marked Also fits.`;
+    return `${n} Quick Build${plural} fit ${place}. Exact tags come first, then builds marked Also fits.`;
   }
-  if (groups.exact.length) return `${n} riven-free Quick Build${plural} tagged for ${place}.`;
+  if (groups.exact.length) return `${n} Quick Build${plural} tagged for ${place}.`;
   if (groups.also.length) {
     const fromSteel = groups.also.every((k) => /Steel Path/i.test(((k.frame || k.head || {}).activity || "")));
     const someSteel = groups.also.some((k) => /Steel Path/i.test(((k.frame || k.head || {}).activity || "")));
@@ -217,17 +217,17 @@ function renderModLines(build) {
     : `<p class="muted">Arcanes: no build for this slot lists any.</p>`;
   const shardObjs = (build.shards || []).filter((s) => s && typeof s === "object" && s.color && s.bonus);
   const shards = shardObjs.length
-    ? `<p class="kit-shards">Shards: ${escapeHtml((UI().shardSetLines ? UI().shardSetLines(shardObjs).map((l) => l.text) : shardObjs.map((s) => UI().formatShard(s))).filter(Boolean).join("; "))}</p>`
+    ? `<p class="kit-shards">Shards: ${escapeHtml((UI().shardSetLines ? UI().shardSetLines(shardObjs).map((l) => l.text) : shardObjs.map((s) => UI().formatShard(s))).filter(Boolean).join(", "))}</p>`
     : (build.kind === "warframe" || build.kind === "frame"
       ? (isGodBuild(build) ? `<p class="muted">Shards: Archon Shards not set yet</p>` : `<p class="muted">Shards: not specified</p>`)
       : "");
   /* Extra candidate C83 (owner-approved): the same one-line
      "Why these shards" the build cards print, here on the loadout
-     surfaces too — what the set adds up to, from the shard totals,
+     surfaces too. what the set adds up to, from the shard totals,
      with the longer read behind the learn more link. */
   const shardTotals = shardObjs.length && UI().shardTotals ? UI().shardTotals(shardObjs) : [];
   const shardWhy = shardTotals.length
-    ? `<p class="muted small shard-why">Why these shards: together they add ${shardTotals.map((t) => escapeHtml(t.text)).join("; ")}. <a href="#learn/deep">Learn more</a></p>`
+    ? `<p class="muted small shard-why">Why these shards: together they add ${shardTotals.map((t) => escapeHtml(t.text)).join(", ")}. <a href="#learn/deep">Learn more</a></p>`
     : "";
   const forma = build.forma && build.forma.total != null ? `${build.forma.total} Forma` : "Forma not listed";
   const source = UI().formatSource ? UI().formatSource(build.source) : "";
@@ -235,7 +235,6 @@ function renderModLines(build) {
     ${source ? `<p class="muted small">Source: ${escapeHtml(source)}</p>` : ""}
     <p class="muted" style="margin-top:8px">Mods</p>${list}
     ${arc}${shards}${shardWhy}
-    ${(UI().formatBestRiven && build.bestRiven) ? `<p class="muted small">${escapeHtml(UI().formatBestRiven(build.bestRiven))}</p>` : ""}
     <p class="kit-actions"><button type="button" class="act" data-openbuild="${escapeHtml(build.id)}">Open in Build Your Own</button>
        <button type="button" class="act" data-guide-build="${escapeHtml(build.id)}">How to use this build</button></p>`;
 }
@@ -372,7 +371,7 @@ function renderSuggestedKit(activity, weeklyItem, opts) {
       list = builds.filter((b) => frameHits.some((f) => f === b || UI().shareWriteup(b, f)));
       if (!list.length) list = frameHits;
     } else {
-      const missing = `<p class="kit-intro" data-kit-missing-frame>There is no riven-free Quick Build in the library for ${escapeHtml(opts.frameName)} yet. Nothing is hidden — the site only shows loadouts that are already on file.</p>`;
+      const missing = `<p class="kit-intro" data-kit-missing-frame>There is no Quick Build in the library for ${escapeHtml(opts.frameName)} yet. Nothing is hidden. The site only shows loadouts that are already on file.</p>`;
       if (!activity) return `<section class="suggested-kit" data-kit="none">${missing}</section>`;
       return missing + renderSuggestedKit(activity, weeklyItem, { sub: opts.sub });
     }
@@ -458,7 +457,7 @@ function formaText(piece) {
 
 /* Extra candidate G77 (owner-approved): a ladder step that spends an
    Umbral Forma carries a small Umbral badge on its step chip, and the
-   open step says in plain words why the Umbral Forma is spent — one
+   open step says in plain words why the Umbral Forma is spent. one
    short line by default, the fuller reason behind Learn more. */
 function umbraCount(build) {
   return build && build.forma && build.forma.umbra ? build.forma.umbra : 0;
@@ -507,7 +506,7 @@ function renderShardLines(shards) {
   const totalsObjs = objs.filter((s) => s && s.color && s.bonus);
   const totals = totalsObjs.length && UI().shardTotals ? UI().shardTotals(totalsObjs) : [];
   const why = totals.length
-    ? `<p class="muted small shard-why">Why these shards: together they add ${totals.map((t) => escapeHtml(t.text)).join("; ")}. <a href="#learn/deep">Learn more</a></p>`
+    ? `<p class="muted small shard-why">Why these shards: together they add ${totals.map((t) => escapeHtml(t.text)).join(", ")}. <a href="#learn/deep">Learn more</a></p>`
     : "";
   return `<p class="muted" style="margin-top:10px">Archon Shards</p><ul class="modlist">${lines.map((l) => `<li>${l}</li>`).join("")}</ul>${why}`;
 }
@@ -541,7 +540,6 @@ function renderActivityPiece(label, piece, kind) {
   if (dash(piece.capacity)) add("Capacity", piece.capacity);
   const dl = kv.length ? `<dl class="kv">${kv.join("")}</dl>` : "";
   const note = dash(piece.rivenNote || piece.notes) ? `<p class="muted small">${escapeHtml(piece.rivenNote || piece.notes)}</p>` : "";
-  const best = (UI().formatBestRiven && piece.bestRiven) ? `<p class="muted small">${escapeHtml(UI().formatBestRiven(piece.bestRiven))}</p>` : "";
   return `<article class="loadout-slot" data-slot="${escapeHtml(kind || label)}">
     <h4>${escapeHtml(label)}: ${escapeHtml(name)}</h4>
     ${dl}
@@ -549,7 +547,6 @@ function renderActivityPiece(label, piece, kind) {
     ${renderPlainMods(piece.mods)}
     ${renderShardLines(piece.shards)}
     ${note}
-    ${best}
   </article>`;
 }
 
@@ -615,7 +612,6 @@ function renderFilledLoadout(title, found, opts) {
     posture: (b.companion && b.companion.posture) || "",
     forma: (b.companion && b.companion.weaponForma) || "",
     capacity: (b.companion && b.companion.weaponCapacity) || "",
-    bestRiven: (b.companion && b.companion.weaponBestRiven) || null,
     notes: (b.companion && b.companion.weaponNotes) || "",
     arcanes: (b.companion && b.companion.weaponArcanes) || [],
     arcane: (b.companion && b.companion.weaponArcane) || ""
@@ -691,7 +687,7 @@ function renderBuildCard(title, found) {
   const filled = isFilledLoadout(b);
   const suggested = !filled ? renderSuggestedKit(found.sub || found.activity, found.weeklyItem, { sub: found.sub || found.activity }) : "";
   if (filled) return renderFilledLoadout(title, found, { expanded: true });
-  const pendingNote = "This card does not have a loadout yet. The riven-free Quick Builds that fit this mode are shown below.";
+  const pendingNote = "This card does not have a loadout yet. The Quick Builds that fit this mode are shown below.";
   const flags = (found.flags || []).map((flag) => `<span class="flag">${escapeHtml(flag)}</span>`).join("");
   const crumbs = found.parent ? `<p class="muted">${escapeHtml(found.parent)} / ${escapeHtml(found.title)}</p>` : "";
   const guideBtn = `<button type="button" class="act" data-guide-activity="${escapeHtml(found.activity?.id || found.sub?.id || title)}">How to use this build</button>`;
@@ -738,13 +734,13 @@ function activityCard(item) {
      its enemy level and faction, but the card never printed them.
      The group tag above already names the mission type. Enemy
      health and armor are not printed: no record carries them per
-     activity — they scale with the exact node and level — so no
+     activity. they scale with the exact node and level. so no
      number is guessed. */
   const meta = (item.level || item.faction)
     ? `<p class="card-meta">${item.level ? `Enemy level ${escapeHtml(item.level)}` : ""}${item.level && item.faction ? " · " : ""}${item.faction ? escapeHtml(item.faction) : ""}</p>`
     : "";
   /* Candidate #38 (owner-approved): one "best use" line per card,
-     taken from the loadout's own role line on the record — one
+     taken from the loadout's own role line on the record. one
      line only, nothing added around it. */
   const bestUse = (isFilledLoadout(item.build) && item.build && item.build.role)
     ? `<p class="card-meta card-best">Best use: ${escapeHtml(item.build.role)}</p>`
@@ -922,7 +918,7 @@ function searchHitsFull(q) {
 
 /* Search results render two ways from the same hits (improvement
    candidates #6 and #7): the header dropdown stays a short list, and
-   the Search page is the full view — every group with its total, the
+   the Search page is the full view. every group with its total, the
    first rows shown, and a Show all button per group that opens the
    rest in place. Every hit carries role="option" with an id, so the
    input can point at the arrow-key active hit through
@@ -1092,7 +1088,7 @@ function stepSlugFromBuild(build, index, top, bestId) {
    are therefore made unique per ladder: the first step with a given
    slug keeps it, so every long-standing link still opens the step it
    always opened, and each later tied step appends the tail of its own
-   entry id (roster-octavia-forma-2b -> "2-forma-2b"), falling back to
+   entry id (roster-hildryn-prime-forma-2b -> "2-forma-2b"), falling back to
    its ladder position when the tail does not separate it. A step can
    also be addressed by its full entry id. */
 function ladderStepSlugs(ladder, resolve, bestId) {
@@ -1213,7 +1209,7 @@ function variantChipLabel(fam, at) {
 
 /* Candidate #8 (owner-approved): when two steps on one ladder share a
    Forma count, their chips and titles read the same ("3 Forma"
-   twice), so a tied step carries one short difference — the variant
+   twice), so a tied step carries one short difference. the variant
    name or the title's own note when the title carries one, else the
    subsumed ability, else the first mod or arcane the tied steps do
    not all share. Returns "" when nothing separates the tied steps. */
@@ -1413,7 +1409,7 @@ function renderLoadouts() {
 }
 
 /* One frame's entire loadout, under Loadouts: the whole kit at the
-   selected Forma step — the frame build, its primary, secondary, and
+   selected Forma step. the frame build, its primary, secondary, and
    melee, the exalted weapon where the frame has one, the companion
    and its weapon, plus the shared vehicle set, focus school, and
    operator. This is the loadout block that used to head the Warframe
@@ -1422,7 +1418,7 @@ function renderLoadouts() {
    ladder, so every part is shown at the matching step from its own
    ladder; at the God step every part is at its God build. */
 /* How to play guides (playguides.json, keyed by frame slug): every
-   guide is a must-know list for playing that build or loadout — the
+   guide is a must-know list for playing that build or loadout. the
    play order and upkeep first, then its strengths and its weaknesses.
    A frame with no guide on file renders no section at all. */
 function playGuideFor(slug, which) {
@@ -1550,63 +1546,63 @@ function renderVehicles() {
    entries stay under Mechanics and are linked where a page ends. */
 const LEARN_PAGES = [
   {
-    slug: "start", phase: "Start here", title: "Start Here — How a Build Works",
+    slug: "start", phase: "Start here", title: "Start Here: How a Build Works",
     sub: "Base stats, mods, capacity, and why every build on this site is a ladder",
     body: `
       <div class="learn-verdict"><span class="learn-vlabel">The short version</span>
-        <p>A build is mods fitted into a capacity budget. The base item sets the starting numbers; mods multiply them; Forma is how you fit stronger mods into the same budget. That is the whole game. Everything else on this path is detail.</p></div>
+        <p>A build is mods fitted into a capacity budget. The base item sets the starting numbers. Mods multiply them. Forma is how you fit stronger mods into the same budget. That is the whole game. Everything else on this path is detail.</p></div>
       <p>Every Warframe, weapon, companion, and vehicle starts with base stats: damage, health, armor, ability numbers. Mods change those numbers, and each mod costs capacity. An item's capacity equals its rank, and an Orokin Reactor or Catalyst doubles it. A rank 30 frame with a Reactor has 60 capacity to spend, before its aura adds more.</p>
       <p>Because capacity is limited, builds are tradeoffs. That is why every build on this site is a <strong>ladder</strong>: a 0 Forma step that works with nothing spent, middle steps as you add Forma, a Budget step, and a God step that spends what it takes to be the strongest version of the idea. You never have to guess which mods matter most. The ladder order is the priority order.</p>
       <p>From here the path goes in the order the game teaches you the hard way: what your damage types do, what status effects add on top, how armor fights back, how modding and Forma really work, and finally the math underneath all of it.</p>`
   },
   {
-    slug: "damage", phase: "The systems", title: "Damage — Match the Element to the Faction",
-    sub: "Vulnerable means ×1.5 damage taken, resistant means ×0.5 — the chart that decides your elements",
+    slug: "damage", phase: "The systems", title: "Damage: Match the Element to the Faction",
+    sub: "Vulnerable means ×1.5 damage taken, resistant means ×0.5. That chart decides your elements",
     body: `
       <div class="learn-verdict"><span class="learn-vlabel">The short version</span>
-        <p>Since Damage 3.0, vulnerabilities belong to factions, not to health or armor types. A damage type a faction is vulnerable to deals <strong>×1.5</strong>; one it resists deals <strong>×0.5</strong>. Picking the right element is the single cheapest damage increase in the game. It costs no capacity at all.</p></div>
+        <p>Since Damage 3.0, vulnerabilities belong to factions, not to health or armor types. A damage type a faction is vulnerable to deals <strong>×1.5</strong>. One it resists deals <strong>×0.5</strong>. Picking the right element is the single cheapest damage increase in the game. It costs no capacity at all.</p></div>
       <p>Every hit carries one or more damage types, and the target's faction decides the modifier. The full chart lives in one place now: the <a href="#learn/status">status index</a> lists every type with its proc and the factions it is strong and weak against, so the two charts can never drift apart.</p>
       <p>Damage numbers tell you what happened: white is a normal hit, yellow a base crit, orange a bigger crit, red a super crit, blue is damage landing on shields, and purple is ability damage. Physical damage (Impact, Puncture, Slash) can only be raised on a weapon that already has that type. A physical mod multiplies that type's share of base damage, while elemental mods always apply at their full stated value off total base damage.</p>`
   },
   {
-    slug: "status", phase: "The systems", title: "Status Effects — What Procs Actually Do",
+    slug: "status", phase: "The systems", title: "Status Effects: What Procs Actually Do",
     sub: "Bleeds that ignore armor, Viral's damage multiplier, Corrosive's armor strip, stack by stack",
     body: `
       <div class="learn-verdict"><span class="learn-vlabel">The short version</span>
         <p>A weapon always deals all of its damage types on every hit. Status chance only rolls the extra effect, the proc, and which type procs is weighted by each type's share of the total damage. Above 100% status chance, a single hit can apply more than one proc.</p></div>
       <h3>One index for every damage type</h3>
-      <p>Every damage type in one table: what its proc does, and the factions it hits hardest and softest. This is the only copy of this chart on the site — the Damage page points here too.</p>
+      <p>Every damage type in one table: what its proc does, and the factions it hits hardest and softest. This is the only copy of this chart on the site. The Damage page points here too.</p>
       <table class="extable">
         <tr><th>Type</th><th>Proc</th><th>What it does</th><th>Strong against (×1.5)</th><th>Weak against (×0.5)</th></tr>
-        <tr><td>Impact</td><td>Stagger</td><td>Staggers the target, knocking it off balance.</td><td>Grineer, Kuva Grineer, Scaldra</td><td>—</td></tr>
-        <tr><td>Puncture</td><td>Weakened</td><td>Weakens the damage the target deals.</td><td>Corpus, Orokin</td><td>—</td></tr>
-        <tr><td>Slash</td><td>Bleed</td><td>35% of base damage per second for 6s, dealt as Cinematic damage that <strong>bypasses armor</strong>. Unlimited stacks.</td><td>Infested, Narmer</td><td>—</td></tr>
+        <tr><td>Impact</td><td>Stagger</td><td>Staggers the target, knocking it off balance.</td><td>Grineer, Kuva Grineer, Scaldra</td><td>none</td></tr>
+        <tr><td>Puncture</td><td>Weakened</td><td>Weakens the damage the target deals.</td><td>Corpus, Orokin</td><td>none</td></tr>
+        <tr><td>Slash</td><td>Bleed</td><td>35% of base damage per second for 6s, dealt as Cinematic damage that <strong>bypasses armor</strong>. Unlimited stacks.</td><td>Infested, Narmer</td><td>none</td></tr>
         <tr><td>Heat</td><td>Ignite</td><td>50% of base damage per second for 6s, panics the target, and strips up to 50% of its armor over 2s. Unlimited stacks.</td><td>Infested</td><td>Kuva Grineer</td></tr>
         <tr><td>Cold</td><td>Freeze</td><td>Slows movement and attack speed, and each stack raises the crit damage the target takes. The 10th stack freezes it solid for 3s.</td><td>Sentient</td><td>Techrot</td></tr>
-        <tr><td>Electricity</td><td>Tesla Chain</td><td>50% of base damage per second for 6s to enemies within 3m, and stuns the target for 3s.</td><td>Corpus Amalgam, The Murmur</td><td>—</td></tr>
-        <tr><td>Toxin</td><td>Poison</td><td>50% of base damage per second for 6s, and it <strong>bypasses shields</strong>. Unlimited stacks.</td><td>Narmer</td><td>—</td></tr>
-        <tr><td>Blast</td><td>Detonate</td><td>Detonates after 1.5s for 30% of base damage; at 10 stacks or on death, all stacks burst together for 300% of base damage per proc to enemies within 5m.</td><td>Infested Deimos</td><td>Corpus Amalgam</td></tr>
-        <tr><td>Corrosive</td><td>Corrosion</td><td>−26% current armor for 8s; each extra stack adds −6%, up to −80% at 10 stacks.</td><td>Grineer, Kuva Grineer, Scaldra</td><td>Sentient</td></tr>
+        <tr><td>Electricity</td><td>Tesla Chain</td><td>50% of base damage per second for 6s to enemies within 3m, and stuns the target for 3s.</td><td>Corpus Amalgam, The Murmur</td><td>none</td></tr>
+        <tr><td>Toxin</td><td>Poison</td><td>50% of base damage per second for 6s, and it <strong>bypasses shields</strong>. Unlimited stacks.</td><td>Narmer</td><td>none</td></tr>
+        <tr><td>Blast</td><td>Detonate</td><td>Detonates after 1.5s for 30% of base damage. At 10 stacks or on death, all stacks burst together for 300% of base damage per proc to enemies within 5m.</td><td>Infested Deimos</td><td>Corpus Amalgam</td></tr>
+        <tr><td>Corrosive</td><td>Corrosion</td><td>−26% current armor for 8s. Each extra stack adds −6%, up to −80% at 10 stacks.</td><td>Grineer, Kuva Grineer, Scaldra</td><td>Sentient</td></tr>
         <tr><td>Gas</td><td>Gas Cloud</td><td>50% of base damage per second for 6s in a 3m cloud that grows with stacks and lingers after the target dies. Stacks to 10.</td><td>Infested Deimos, Techrot</td><td>Scaldra</td></tr>
-        <tr><td>Magnetic</td><td>Disrupt</td><td>+100% damage to shields and Overguard, stops shield regen; up to +325% at 10 stacks. When the shield breaks, it discharges as an Electricity proc.</td><td>Corpus, Corpus Amalgam, Techrot</td><td>Narmer</td></tr>
+        <tr><td>Magnetic</td><td>Disrupt</td><td>+100% damage to shields and Overguard, stops shield regen. The bonus reaches +325% at 10 stacks. When the shield breaks, it discharges as an Electricity proc.</td><td>Corpus, Corpus Amalgam, Techrot</td><td>Narmer</td></tr>
         <tr><td>Radiation</td><td>Confusion</td><td>The target attacks its nearest ally and is attacked in return, for 12s.</td><td>Sentient, The Murmur</td><td>Orokin</td></tr>
-        <tr><td>Viral</td><td>Virus</td><td>+100% damage to health for 6s; +25% per extra stack, up to +325% at 10 stacks.</td><td>Orokin</td><td>Infested Deimos, The Murmur</td></tr>
+        <tr><td>Viral</td><td>Virus</td><td>+100% damage to health for 6s. Each extra stack adds +25%, up to +325% at 10 stacks.</td><td>Orokin</td><td>Infested Deimos, The Murmur</td></tr>
       </table>
       <p>Two elements combine into a new one, and the combination follows your mod slot order, top-left to bottom-right, which is why the order mods sit in a build is part of the build. Heat + Cold makes Blast, Electricity + Toxin makes Corrosive, Cold + Toxin makes Viral, Cold + Electricity makes Magnetic, Heat + Electricity makes Radiation, Heat + Toxin makes Gas. Any amount of Overguard on a target makes it immune to status effects entirely.</p>
-      <h3>Heat Inheritance — the first Heat proc sets the price</h3>
+      <h3>Heat Inheritance: the first Heat proc sets the price</h3>
       <p>Heat breaks the rule the rest of the table follows. A Bleed or a Poison ticks on its own, separate from every other stack of its kind. Heat procs do not stay separate: every Heat proc on an enemy, from any weapon or ability, merges into <strong>one</strong> combined burn that ticks once per second. Each new Heat proc adds its own damage per second to that burn and refreshes the timer on all of it, back to a full 6 seconds, so a burn you keep feeding never has to end.</p>
-      <p>The merged burn also keeps two bonuses from the <strong>first</strong> Heat proc that started it: that source's Heat damage bonus (a mod like Hellfire or Heated Charge) and its faction damage bonus (a Bane mod). Every Heat proc added afterward is worked out with the first source's two bonuses in place of its own, and that holds for every tick until the burn runs out or is cleansed. Players call this <strong>Heat Inheritance</strong>. It applies only to the burn's damage over time; the hit that lands each proc is unchanged.</p>
+      <p>The merged burn also keeps two bonuses from the <strong>first</strong> Heat proc that started it: that source's Heat damage bonus (a mod like Hellfire or Heated Charge) and its faction damage bonus (a Bane mod). Every Heat proc added afterward is worked out with the first source's two bonuses in place of its own, and that holds for every tick until the burn runs out or is cleansed. Players call this <strong>Heat Inheritance</strong>. It applies only to the burn's damage over time. The hit that lands each proc is unchanged.</p>
       <p>The wiki's worked example shows how much the order matters. A Panthera carrying +90% Heat and a +55% faction mod opens the burn at 228 damage per second. An unmodded Silva &amp; Aegis Prime then adds a proc worth 159 per second on its own numbers. Instead it inherits the Panthera's bonuses and adds 468, for a combined 696 per second. Run the same two weapons the other way around and the total is 237 per second. Same gear, same enemy: the first hit decided it.</p>
-      <p>Two limits keep it honest. Base damage bonuses and status damage bonuses are <strong>not</strong> inherited; each new proc still uses its own source's base damage and status damage. And inherited faction damage counts once on each later proc, not twice the way a weapon's own faction mod normally counts double on Heat ticks. The trap runs the other way, too: if the first Heat on an enemy comes from a source with no Heat or faction bonus, an ability like Fire Blast spreading Heat across a room, every weapon proc after it is stuck with that empty pair until the burn ends. So open with the strongest Heat setup you have. A sentinel weapon built for Heat and faction damage, Tazicor or Helstrum, is a common way to start the burn before your main weapon feeds it.</p>`
+      <p>Two limits keep it honest. Base damage bonuses and status damage bonuses are <strong>not</strong> inherited. Each new proc still uses its own source's base damage and status damage. And inherited faction damage counts once on each later proc, not twice the way a weapon's own faction mod normally counts double on Heat ticks. The trap runs the other way, too: if the first Heat on an enemy comes from a source with no Heat or faction bonus, an ability like Fire Blast spreading Heat across a room, every weapon proc after it is stuck with that empty pair until the burn ends. So open with the strongest Heat setup you have. A sentinel weapon built for Heat and faction damage, Tazicor or Helstrum, is a common way to start the burn before your main weapon feeds it.</p>`
   },
   {
-    slug: "armor", phase: "The systems", title: "Armor — And the Three Ways Around It",
-    sub: "Armor only guards health, never shields — strip it, bypass it, or ignore it",
+    slug: "armor", phase: "The systems", title: "Armor and the Three Ways Around It",
+    sub: "Armor only guards health, never shields. Strip it, bypass it, or ignore it",
     body: `
       <div class="learn-verdict"><span class="learn-vlabel">The short version</span>
         <p>Armor reduces damage dealt to health. It does nothing for shields. Its reduction climbs with the armor value and tops out at 90% once armor reaches 2,700. Against armored enemies you have three answers: <strong>strip</strong> the armor away, <strong>bypass</strong> it with damage types that ignore it, or bring so much damage that what gets through is enough.</p></div>
       <h3>Strip it</h3>
-      <p>Corrosive procs remove 26% of current armor on the first stack and up to 80% at ten stacks. Heat procs strip up to 50% over two seconds. Auras like Corrosive Projection reduce enemy armor before any of that, and abilities like Terrify strip further. Reductions apply to the armor value first; damage is calculated against whatever armor remains. The <a href="#mechanics/armor">Armor Scaling &amp; Stripping playbook</a> under Mechanics works the numbers end to end.</p>
+      <p>Corrosive procs remove 26% of current armor on the first stack and up to 80% at ten stacks. Heat procs strip up to 50% over two seconds. Auras like Corrosive Projection reduce enemy armor before any of that, and abilities like Terrify strip further. Reductions apply to the armor value first. Damage is calculated against whatever armor remains. The <a href="#mechanics/armor">Armor Scaling &amp; Stripping playbook</a> under Mechanics works the numbers end to end.</p>
       <h3>Bypass it</h3>
       <p>Slash procs deal their bleed as Cinematic damage, which ignores armor completely. This is why Slash stays strong at levels where direct damage falls off. True damage ignores armor and shields both. Finisher damage ignores armor reduction. Toxin takes the other door: it bypasses shields and lands on health directly.</p>
       <h3>Outscale it</h3>
@@ -1620,17 +1616,17 @@ const LEARN_PAGES = [
         <p>Capacity is the budget. A mod placed in a slot with a matching polarity costs half. Forma is how you add or change a slot's polarity, and every Forma count on a build here is the real count that build needs, no more.</p></div>
       <p>Each mod has a drain and a polarity. Put it in a slot of the same polarity and the drain halves, rounded up. Put it in a slot of a different polarity and it costs 25% more, rounded to the nearest whole number. Aura mods on Warframes and stance mods on melee work the other way: they <em>add</em> capacity, doubled when their polarity matches the slot, and cut to 80%, rounded down, when it does not.</p>
       <p><strong>Forma</strong> adds a polarity of your choice to a slot, or changes the one there, and resets the item to rank 0, so you re-level it once and the capacity comes back with the new polarity in place. <strong>Umbral Forma</strong> does the same job for the Umbral polarity that Umbral mods carry. It is scarce, so a well-built ladder spends one only when the same mods at the same ranks cannot fit any other way. Watch the Atlas Prime ladder: its God step fits at 76 of 78 on two regular Forma, so no Umbral Forma is spent at all.</p>
-      <p><strong>Overleveling.</strong> A few weapons — the Kuva, Tenet and Coda families and the Paracesis — do not stop at rank 30. Each Forma on one of them also raises its maximum rank by 2, up to rank 40 at 5 Forma, and capacity follows the rank: with a Catalyst installed, a rank 34 weapon has 68 capacity. That is why their ladder cards print a rank next to the capacity, and why a step can spend Forma "on any remaining slot, to raise rank" — the Forma is buying levels, not another polarity. Nothing else overlevels: Warframes, companions and ordinary weapons cap at rank 30 no matter how much Forma they carry.</p>
+      <p><strong>Overleveling.</strong> A few weapons (the Kuva, Tenet and Coda families and the Paracesis) do not stop at rank 30. Each Forma on one of them also raises its maximum rank by 2, up to rank 40 at 5 Forma, and capacity follows the rank: with a Catalyst installed, a rank 34 weapon has 68 capacity. That is why their ladder cards print a rank next to the capacity, and why a step can spend Forma "on any remaining slot, to raise rank". The Forma is buying levels, not another polarity. Nothing else overlevels: Warframes, companions and ordinary weapons cap at rank 30 no matter how much Forma they carry.</p>
       <p>Reading a ladder: the step names are the cost. "0 Forma" fits a fresh item with a Reactor or Catalyst. "Budget" is the strongest version at low Forma. "God" is the finished build, every slot filled at full rank, whatever Forma that honestly takes.</p>`
   },
   {
-    slug: "deep", phase: "Deep mechanics", title: "Deep Mechanics — The Math Under the Numbers",
+    slug: "deep", phase: "Deep mechanics", title: "Deep Mechanics: The Math Under the Numbers",
     sub: "Quantization, crit tiers, average-shot math, and how enemy damage scales with level",
     body: `
       <div class="learn-verdict"><span class="learn-vlabel">The short version</span>
         <p>Damage is rounded to the nearest 1/32 of the attack's base damage before anything else touches it, crit chance above 100% guarantees stronger crit tiers, and enemy damage grows with a power curve. Three facts that quietly decide which builds actually work at high level.</p></div>
       <h3>Quantization</h3>
-      <p>Each damage type's value is expressed as a proportion of modded base damage and rounded to the nearest multiple of 1/32 before faction and damage mods multiply the result. Worked example: a weapon dealing 30 Impact / 30 Puncture / 40 Slash (100 total, scale 3.125) quantizes to 31.25 / 31.25 / 40.625; against an Infested target vulnerable to Slash, the total comes to 123.4375 and displays as 123.</p>
+      <p>Each damage type's value is expressed as a proportion of modded base damage and rounded to the nearest multiple of 1/32 before faction and damage mods multiply the result. Worked example: a weapon dealing 30 Impact / 30 Puncture / 40 Slash (100 total, scale 3.125) quantizes to 31.25 / 31.25 / 40.625. Against an Infested target vulnerable to Slash, the total comes to 123.4375 and displays as 123.</p>
       <h3>Crit tiers</h3>
       <p>Average shot damage is <span class="learn-formula">Total Damage × (1 + Crit Chance × (Crit Multiplier − 1))</span>. At 250% crit chance, every hit crits at least twice over: the orange crit is the normal shot and the red crit is the shot above it. This is why crit chance past 100% is never wasted.</p>
       <h3>Enemy scaling</h3>
@@ -1661,7 +1657,7 @@ function renderLearn() {
       </a>`;
     }).join("");
     root.innerHTML = `<h1 class="section-title">Understanding the Game</h1>
-      <p class="lead">Everything deep about how Warframe works, in one place, in the order it makes sense to learn it. Start at the top; each page ends where the next one begins.</p>
+      <p class="lead">Everything deep about how Warframe works, in one place, in the order it makes sense to learn it. Start at the top. Each page ends where the next one begins.</p>
       <div class="frame-list">${rows}</div>`;
     return;
   }
@@ -1674,8 +1670,8 @@ function renderLearn() {
       ${page.body}
     </article>
     <div class="nextprev">
-      ${prev ? `<a href="#learn/${prev.slug}"><small>Back</small><span>‹ ${escapeHtml(prev.title.split(" — ")[0])}</span></a>` : `<span></span>`}
-      ${next ? `<a href="#learn/${next.slug}"><small>Next on the path</small><span>${escapeHtml(next.title.split(" — ")[0])} ›</span></a>` : `<a href="#builds"><small>Put it to work</small><span>Open the Builds hub ›</span></a>`}
+      ${prev ? `<a href="#learn/${prev.slug}"><small>Back</small><span>‹ ${escapeHtml(prev.title.split(". ")[0])}</span></a>` : `<span></span>`}
+      ${next ? `<a href="#learn/${next.slug}"><small>Next on the path</small><span>${escapeHtml(next.title.split(". ")[0])} ›</span></a>` : `<a href="#builds"><small>Put it to work</small><span>Open the Builds hub ›</span></a>`}
     </div>`;
 }
 
@@ -1852,7 +1848,7 @@ function renderItemFallback(root, slug, kind, backHref, backLabel) {
       ${pinButton({ id: kind + ":" + slugify(name), title: name, href: "#" + kind + "/" + slugify(name), kind })}
       ${shareButton(name)}
     </div>
-    <p class="lead">${name === "Parazon" ? `The Parazon build lives on the <a href="#builds/vehicles">Vehicles</a> page. It has no mod capacity and no Forma ladder.` : `No Forma ladder for ${escapeHtml(name)} yet.`} ${name === "Parazon" ? "" : (hasStats ? "Its stats and where to farm it are below." : "Base stats are not in the library for it yet; where to farm it is below.")}</p>
+    <p class="lead">${name === "Parazon" ? `The Parazon build lives on the <a href="#builds/vehicles">Vehicles</a> page. It has no mod capacity and no Forma ladder.` : `No Forma ladder for ${escapeHtml(name)} yet.`} ${name === "Parazon" ? "" : (hasStats ? "Its stats and where to farm it are below." : "Base stats are not in the library for it yet. Where to farm it is below.")}</p>
     ${info}`;
   if (window.WFImages) window.WFImages.bind(root);
   return true;
@@ -1865,7 +1861,7 @@ function shadowLinkHtml(rec) {
   const shadow = ((state.data && state.data.frames) || []).find((f) => f && f.name === rec.name + "'s Shadow");
   if (!shadow) return "";
   const sSlug = slugify(shadow.name);
-  return `<p><a href="#warframe/${sSlug}">${escapeHtml(shadow.name)}</a> — the Shadow this frame summons has its own Forma ladder, and its <a href="#builds/loadouts/${sSlug}">entire loadout</a> lives under Loadouts.</p>`;
+  return `<p><a href="#warframe/${sSlug}">${escapeHtml(shadow.name)}</a>. The Shadow this frame summons has its own Forma ladder, and its <a href="#builds/loadouts/${sSlug}">entire loadout</a> lives under Loadouts.</p>`;
 }
 
 function renderFramePage() {
@@ -1911,7 +1907,7 @@ function renderFramePage() {
   }
   const chips = stepRowChips(rec, slug, ladderIds, sel, active, hrefFor);
   /* The selected build is the whole page (owner's rule, 2026-12-28):
-     no other build renders here as a card — no "More in the library"
+     no other build renders here as a card. no "More in the library"
      grid of sibling steps, variant steps, or same-writeup weapon
      ladders. Steps are reached through the step chips above, variant
      families through their chip in the step row, and everything else
@@ -1925,7 +1921,7 @@ function renderFramePage() {
       ${shareButton(rec.name)}
       <a class="act" href="#builds/loadouts/${slug}${active ? "/" + variantStepSlugs(active.fam)[active.at] : ""}">Entire loadout for ${escapeHtml(rec.name)}</a>
     </div>
-    <p class="lead">Riven-free builds for ${escapeHtml(rec.name)} at every Forma step, from 0 Forma up to the God build. The Budget build anchors the low steps. Open any step in Build Your Own to edit it in the arsenal.</p>
+    <p class="lead">Builds for ${escapeHtml(rec.name)} at every Forma step, from 0 Forma up to the God build. The Budget build anchors the low steps. Open any step in Build Your Own to edit it in the arsenal.</p>
     ${shadowLinkHtml(rec)}
     <section class="frame-tier">
       <h3 class="section-title">Forma ladder</h3>
@@ -2022,7 +2018,7 @@ function weaponRecords() {
        ladder step; they sort by Forma among the other steps but never
        past the God step. Before this pin, the plain Forma sort let a
        high-Forma standalone sit above the God step and wear its label
-       on the weapon page — the Laetum defect (a 6-Forma standalone
+       on the weapon page. the Laetum defect (a 6-Forma standalone
        over the 4-Forma God Build), with Rubico Prime in the same
        state. Ladder Forma ascends with the ladder number on every
        family in the data, so the top ladder step and the highest-Forma
@@ -2188,7 +2184,7 @@ function renderArtifactPage() {
   const rankList = (ranks) => `<ul class="modlist">${(ranks || []).map((t, i) => `<li>Rank ${i}: ${escapeHtml(t)}</li>`).join("")}</ul>`;
   const cost = (rec.cost || []).map((c) => `${c.amount} ${escapeHtml(c.item)}`).join(", ");
   const src = (rec.sources || []).length
-    ? `<ul class="modlist">${rec.sources.map((s) => `<li><b>${escapeHtml(s.place)}</b> — ${escapeHtml(s.detail || s.kind || "")}</li>`).join("")}</ul>`
+    ? `<ul class="modlist">${rec.sources.map((s) => `<li><b>${escapeHtml(s.place)}</b>. ${escapeHtml(s.detail || s.kind || "")}</li>`).join("")}</ul>`
     : "";
   const backHref = state.wpReturn || "#weapons?class=Artifacts";
   const backLabel = !state.wpReturn || state.wpClass === "Artifacts" ? "Back to Artifacts" : "Back to Weapons";
@@ -2214,8 +2210,8 @@ function renderArtifactPage() {
     ${rec.build ? `<section class="frame-tier">
       <h3 class="section-title">God build</h3>
       <p class="muted">Five Antique Mods at max rank and one Tektolyst Arcane. Antique Mods carry no drain and the artifact's slots have no polarities, so the build is the five mods themselves, chosen for how their school bonuses stack.</p>
-      <ul class="modlist">${(rec.build.mods || []).map((m) => `<li><b>${escapeHtml(m.name)}</b> (${escapeHtml(m.school)}) — ${escapeHtml(m.effect)}</li>`).join("")}</ul>
-      <p><b>Arcane: ${escapeHtml(rec.build.arcane.name)}</b> — ${escapeHtml(rec.build.arcane.effect)}</p>
+      <ul class="modlist">${(rec.build.mods || []).map((m) => `<li><b>${escapeHtml(m.name)}</b> (${escapeHtml(m.school)}). ${escapeHtml(m.effect)}</li>`).join("")}</ul>
+      <p><b>Arcane: ${escapeHtml(rec.build.arcane.name)}</b>. ${escapeHtml(rec.build.arcane.effect)}</p>
     </section>
     ${playGuideHtml(rec.build)}` : ""}
     <section class="frame-tier">
@@ -2248,7 +2244,7 @@ function renderCatalogWeaponPage(root, rec) {
       ${pinButton({ id: "weapon:" + slug, title: rec.name, href: "#weapon/" + slug, kind: "weapon" })}
       ${shareButton(rec.name)}
     </div>
-    <p class="lead">${escapeHtml(rec.name)} does not have its own Forma ladder in the library yet, so there are no builds for it here yet. ${hasStats ? "Its base stats and where to farm it are below." : "Base stats are not in the library for it yet; where to farm it is below."}</p>
+    <p class="lead">${escapeHtml(rec.name)} does not have its own Forma ladder in the library yet, so there are no builds for it here yet. ${hasStats ? "Its base stats and where to farm it are below." : "Base stats are not in the library for it yet. Where to farm it is below."}</p>
     ${info}`;
   if (window.WFImages) window.WFImages.bind(root);
 }
@@ -2300,7 +2296,7 @@ function renderWeaponPage() {
       ${pinButton({ id: "weapon:" + slug, title: rec.name, href: "#weapon/" + slug, kind: "weapon" })}
       ${shareButton(rec.name)}
     </div>
-    <p class="lead">${single ? `One riven-free build for ${escapeHtml(rec.name)} is in the library — a standalone build, not a full Forma ladder yet. Open it in Build Your Own to edit it in the arsenal.` : `Riven-free builds for ${escapeHtml(rec.name)} at every Forma step, from 0 Forma up to the God build. The Budget build anchors the low steps. Open any step in Build Your Own to edit it in the arsenal.`}</p>
+    <p class="lead">${single ? `One build for ${escapeHtml(rec.name)} is in the library. It is a standalone build, not a full Forma ladder yet. Open it in Build Your Own to edit it in the arsenal.` : `Builds for ${escapeHtml(rec.name)} at every Forma step, from 0 Forma up to the God build. The Budget build anchors the low steps. Open any step in Build Your Own to edit it in the arsenal.`}</p>
     ${wnote ? `<p>${escapeHtml(wnote)}</p>` : ""}
     <section class="frame-tier">
       <h3 class="section-title">${single ? "Build" : "Forma ladder"}</h3>
@@ -2424,7 +2420,7 @@ function renderCompanionPage() {
       ${pinButton({ id: "companion:" + slug, title: rec.name, href: "#companion/" + slug, kind: "companion" })}
       ${shareButton(rec.name)}
     </div>
-    <p class="lead">Riven-free builds for ${escapeHtml(rec.name)} at every Forma step, from 0 Forma up to the God build. Companion bodies and claws stay on this ladder page. Build Your Own still covers Warframes and weapons.</p>
+    <p class="lead">Builds for ${escapeHtml(rec.name)} at every Forma step, from 0 Forma up to the God build. Companion bodies and claws stay on this ladder page. Build Your Own still covers Warframes and weapons.</p>
     <section class="frame-tier">
       <h3 class="section-title">Forma ladder</h3>
       <div class="chips ladder-bar" role="group" aria-label="Forma steps for ${escapeHtml(rec.name)}">${chips}</div>
@@ -2515,7 +2511,7 @@ function renderWeekly() {
     <article class="week-card" data-week="Nightwave">
       <span class="group-tag">Every week</span><h3>Nightwave</h3>
       <p>Nightwave is the weekly challenge track run by Nora Night. Daily and weekly Acts (plus elite weekly Acts) earn Nightwave Standing for the current season's reward track, and each rank also pays season Creds.</p>
-      <p>Spend Creds in the Cred Offerings store: Nitain Extract, Vauban's component blueprints, aura mods, weapon skins, and Catalysts and Reactors rotate through it. The season and its offerings change over time; check the Nightwave screen in your Orbiter (or the radio by Navigation) for this week's Acts and store.</p>
+      <p>Spend Creds in the Cred Offerings store: Nitain Extract, Vauban's component blueprints, aura mods, weapon skins, and Catalysts and Reactors rotate through it. The season and its offerings change over time. Check the Nightwave screen in your Orbiter (or the radio by Navigation) for this week's Acts and store.</p>
       ${weeklyBuildLine(nwAct)}
       ${nwAct ? `<p class="kit-actions"><button type="button" class="act" data-open="nightwave">Open activity card</button></p>` : ""}
     </article>
@@ -2546,11 +2542,11 @@ function renderWeekly() {
       ${weeklyBuildLine(findActivity("steel-path"))}
     </article>
     <article class="week-card" data-week="Kahl">
-      <span class="group-tag">Every week</span><h3>Kahl — Break Narmer</h3>
+      <span class="group-tag">Every week</span><h3>Kahl. Break Narmer</h3>
       <p>One mission a week playing as Kahl, from Kahl's Garrison, after the Veilbreaker quest. It pays Stock, and Chipper at the garrison trades Stock for Archon mods, Styanax's parts, and an Archon Shard when it rotates in.</p>
     </article>
     <article class="week-card" data-week="Maroo">
-      <span class="group-tag">Every week</span><h3>Maroo — Ayatan Treasure Hunt</h3>
+      <span class="group-tag">Every week</span><h3>Maroo. Ayatan Treasure Hunt</h3>
       <p>One timed hunt a week from Maroo at Maroo's Bazaar on Mars. Reach the treasure room before the timer ends and the hunt pays an Ayatan sculpture.</p>
     </article>`;
   root.innerHTML = `
@@ -2633,7 +2629,7 @@ function ensureLive() {
 
 /* Candidate C134: the editor's data files (the game data and the stat
    blocks, about 2 MB together) load on the first page that needs
-   them — a build detail page or the editor itself — instead of at
+   them. a build detail page or the editor itself. instead of at
    every boot. The detail pages already show their "Loading build
    data…" line until the data lands, and the re-render on arrival is
    the same one the boot load used to trigger; the footer item count
@@ -2824,7 +2820,7 @@ function render() {
   if (window.WFLive && (state.view === "home" || state.view === "weekly" || state.view === "live")) ensureLive();
   if (window.WFLive) window.WFLive.mount(["home-live", "weekly-live"], state.data.weekly);
   /* Candidate C134: the Events page waits for its own list the same
-     way the wave2 pages wait for theirs — a loading line, then the
+     way the wave2 pages wait for theirs. a loading line, then the
      page renders when the list lands (ensureEvents re-renders). */
   if (state.view === "events" && !state.eventsLoaded) {
     ensureEvents();

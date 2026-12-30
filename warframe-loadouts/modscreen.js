@@ -17,7 +17,7 @@
   };
 
   /* Candidate #13 (owner-approved): the three bulk editor actions —
-     Auto Forma, Remove all Forma, and Clear mods — each snapshot the
+     Auto Forma, Remove all Forma, and Clear mods. each snapshot the
      board first, so one Undo button brings back exactly what was
      there. The snapshot is replaced by the next bulk action and
      dropped when the item or the loaded build changes. */
@@ -64,10 +64,11 @@
   }
 
   function innateOf(item) {
-    // Companions carry 10 mod slots; everything else the editor
-    // supports carries 8. Companion claws carry a posture (stance)
-    // polarity like melee does; robotic companion weapons do not.
-    const n = item.k === "companion" ? 10 : 8;
+    // Companions carry 10 mod slots, Necramechs carry 12, and
+    // everything else the editor supports carries 8. Companion claws
+    // carry a posture (stance) polarity like melee does; robotic
+    // companion weapons do not. Necramechs have no aura and no exilus.
+    const n = item.k === "companion" ? 10 : item.k === "necramech" ? 12 : 8;
     const sl = (item.pl || []).slice(0, n); while (sl.length < n) sl.push("");
     return { top: item.k === "warframe" ? item.a || "" : (item.k === "melee" || item.k === "companionWeapon") ? item.st || "" : "", exilus: item.ex || "", slots: sl };
   }
@@ -187,8 +188,8 @@
        names (keeping any slot the plan leaves empty), and applies the
        plan's polarities and per-mod ranks as stored. The editor used
        to seat mods compactly in list order and then re-run the Forma
-       optimizer, which invented a different plan — a stance Forma on
-       Kronen Prime, an Umbra seat on Atlas Prime — and so printed a
+       optimizer, which invented a different plan. a stance Forma on
+       Kronen Prime, an Umbra seat on Atlas Prime. and so printed a
        different capacity than the build card for the same step. With
        the stored plan applied, the editor's evaluate() and the card's
        recordCapacity() are the same computation on the same config.
@@ -235,7 +236,7 @@
     S.loadedBuild = b;
     if (rc) {
       /* A stored total can exceed the Forma its plan's polarities
-         imply — the extra Forma are the rank-raising spares the
+         imply. the extra Forma are the rank-raising spares the
          optimizer itself records on overlevel weapons. Carry the
          difference as extraForma (the same spare-Forma count
          applyPlan sets) so formaUsed, the rank sync, and the
@@ -1412,7 +1413,7 @@
        1. Stat stick: when the loadout's frame has an ability whose
           record says "Install mods on ..." (a pseudo-exalted such as
           Landslide), the melee slot's job is feeding that ability, so
-          substitutes are melee in the top riven disposition bands,
+          substitutes are melee in the top disposition bands,
           ranked by the critical and status stats the ability inherits.
        2. Damage profile: otherwise the item's dominant damage type and
           its share of total damage (from stats.json) define the job;
@@ -1459,7 +1460,7 @@
         if (dispo < 4) return; // every proven stat stick sits in the top disposition bands
         const score = (st.criticalChance || 0) * (st.criticalMultiplier || 1) + (st.procChance || 0) + dispo * 0.05;
         scored.push({ name: it.n, score,
-          why: `${it.n} is a proven stat stick for ${role.ability}: riven disposition ${dispo} of 5, with ${pctOf(st.criticalChance)} critical chance and ${pctOf(st.procChance)} status chance for ${role.ability} to inherit. Your current mods move over unchanged.`,
+          why: `${it.n} is a proven stat stick for ${role.ability}: disposition ${dispo} of 5, with ${pctOf(st.criticalChance)} critical chance and ${pctOf(st.procChance)} status chance for ${role.ability} to inherit. Your current mods move over unchanged.`,
           short: `Disposition ${dispo}/5 \u00B7 ${pctOf(st.criticalChance)} crit \u00B7 ${pctOf(st.procChance)} status` });
       } else if (role.type === "profile") {
         const dom = dominantDamage(st);
@@ -1519,7 +1520,7 @@
      several named setups in the reader's own browser. A setup is the
      whole current loadout (every slot kind's config) under a name the
      reader types, stored in localStorage on this device only.
-     Named setups ONLY — there is no export or import: the owner
+     Named setups ONLY. there is no export or import: the owner
      killed export on privacy grounds and that kill stands. */
   const SETUPS_KEY = "wf-named-setups";
   function namedSetups() {
@@ -1542,7 +1543,7 @@
     const rows = list.map((s, i) => `<li><button type="button" class="pick" data-act="setup-load" data-setup="${i}">${esc(s.name)}</button> <button type="button" class="act sm danger" data-act="setup-del" data-setup="${i}">Delete</button></li>`).join("");
     return `<div class="named-setups"><span class="kicker">Your named setups (saved in this browser only)</span>
       <div class="setup-save"><input id="ms-setup-name" class="search" type="text" placeholder="Name this setup" aria-label="Name this setup" maxlength="60"> <button type="button" class="act" data-act="setup-save">Save setup</button></div>
-      ${list.length ? `<ul class="setup-list">${rows}</ul>` : `<p class="muted small">No named setups yet. Build something, name it, and save it here — it stays on this device.</p>`}
+      ${list.length ? `<ul class="setup-list">${rows}</ul>` : `<p class="muted small">No named setups yet. Build something, name it, and save it here. It stays on this device.</p>`}
     </div>`;
   }
 
@@ -1639,12 +1640,12 @@
     const lines = UI && UI.shardSetLines ? UI.shardSetLines(filled) : filled.map((s) => UI ? UI.formatShard(s) : ((s.tau ? "Tauforged " : "") + s.color));
     const gems = lines.map((l) => `<li class="shard-chip shard-${esc((l.color || "").toLowerCase())}">${esc(l.text)}</li>`).join("");
     /* Extra candidate C83 (owner-approved, short form): one plain
-       line saying why these shards — what the set adds up to, from
-       the same totals the chips print — with the longer read behind
+       line saying why these shards. what the set adds up to, from
+       the same totals the chips print. with the longer read behind
        a learn more link. One line only; the card does not grow a
        text block. */
     const totals = UI && UI.shardTotals ? UI.shardTotals(filled) : [];
-    const why = totals.length ? `<p class="muted small shard-why">Why these shards: together they add ${totals.map((t) => esc(t.text)).join("; ")}. <a href="#learn/deep">Learn more</a></p>` : "";
+    const why = totals.length ? `<p class="muted small shard-why">Why these shards: together they add ${totals.map((t) => esc(t.text)).join(", ")}. <a href="#learn/deep">Learn more</a></p>` : "";
     return `<p class="muted" style="margin:4px 0">Archon Shards</p><ul class="shard-chips">${gems}</ul>${why}`;
   }
   /* Card labels for the kinds KIND_LABEL does not carry: the vehicle
@@ -1655,8 +1656,8 @@
     const f = b.forma;
     const kindLabel = CARD_KIND_LABEL[b.kind] || KIND_LABEL[b.kind] || b.kind;
     const frameKind = b.kind === "warframe" || b.kind === "frame";
-    /* Archwings and Necramechs take a Reactor and a frame-style Exilus
-       adapter, like a Warframe; everything else takes a Catalyst. */
+    /* Archwings and Necramechs take a Reactor. Necramechs have no exilus slot.
+       Everything else takes a Catalyst. */
     const reactorKind = frameKind || b.kind === "archwing" || b.kind === "necramech";
     const sup = reactorKind ? "Orokin Reactor" : "Orokin Catalyst";
     const steps = f.steps.length ? f.steps.map((s) => s.spare || s.slot === "spare" ? `<li>${esc(s.count || 1)} Forma on any remaining slot, to raise rank (these weapons gain 2 ranks per Forma, up to 40 at 5 Forma)</li>` : `<li>${s.slot === "top" ? (b.kind === "melee" ? "Stance slot" : "Aura slot") : s.slot === "exilus" ? "Exilus slot" : "Slot with " + esc(s.mod)}${s.slot === "top" || s.slot === "exilus" ? " (" + esc(s.mod) + ")" : ""}: <b>${esc(polName(s.pol))}</b> ${glyph(s.pol)}${s.pol === "U" ? " Umbra Forma" : ""}</li>`).join("") : "<li>No Forma needed</li>";
@@ -1689,8 +1690,8 @@
       if (ARCANE_ADAPTER[b.kind]) needs.push(ARCANE_ADAPTER[b.kind]);
     }
     /* Capacity: computed from the record itself through the engine's
-       recordCapacity — the same config and the same evaluate() the
-       editor loads — never from the stored claimed count or the
+       recordCapacity. the same config and the same evaluate() the
+       editor loads. never from the stored claimed count or the
        stored forma.capacity. Those stored fields disagree with each
        other across records (some store the base alone, some store
        the aura-inclusive total), which is how the card and the editor
@@ -1720,7 +1721,6 @@
       <p class="muted small why-numbers">Why these numbers? They are worked out from the base stats through the mods on this card. <a href="#learn/modding">How the math works</a></p>
       <div class="shard-block">${shardRowForBuild(b)}</div>
       <p class="muted" style="margin:8px 0 4px">Mods</p><ul class="modlist">${mods}</ul>
-      ${b.kind !== "warframe" && b.bestRiven && window.WFUI && window.WFUI.formatBestRiven ? `<p class="muted small">${esc(window.WFUI.formatBestRiven(b.bestRiven))}</p>` : ""}
       <p class="muted" style="margin:10px 0 4px">Where the Forma go</p><ol class="forma-steps">${steps}</ol>
       <p class="muted small">Claimed count: ${esc(b.claimed || "not stated")}. Source: ${esc(window.WFUI && window.WFUI.formatSource ? window.WFUI.formatSource(b.source) : "")}</p>
       <div class="card-acts">
@@ -1965,7 +1965,7 @@
       if (a === "clear") { S.cfg.slots.forEach((s) => (s.mod = "")); S.cfg.exilus.mod = ""; if (S.cfg.top) S.cfg.top.mod = ""; S.cfg.arcanes = S.cfg.arcanes.map(() => ""); S.cfg.arcaneRanks = S.cfg.arcanes.map(() => 5); if (S.cfg.shards) S.cfg.shards = S.cfg.kind === "warframe" && window.WFUI ? window.WFUI.emptyShards() : []; S.loadedBuild = null; S.notOwned = {}; S.altPick = {}; S.preVariant = null; S.arcaneNotOwned = {}; S.shardNotOwned = {}; save(); }
       if (a === "clear") S.sheet = null;
       /* Candidate #12 (owner-approved): start over from a truly empty
-         loadout — every slot cleared, the current item reopened with
+         loadout. every slot cleared, the current item reopened with
          no mods, no Forma, and no loaded build. */
       if (a === "start-empty") { const kind = S.cfg.kind; const name = S.cfg.item; S.loadout = EMPTY_LOADOUT(); S.sheet = null; setItem(kind, name, false); }
       if (a === "clear-shard" && S.selected[0] === "h") { S.cfg.shards[Number(S.selected.slice(1))] = { color: "", tau: false, bonus: "" }; delete S.shardNotOwned[S.selected]; save(); }

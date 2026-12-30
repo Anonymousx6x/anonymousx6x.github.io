@@ -21,8 +21,8 @@
   }
 
   /* Candidate C134 (owner-approved, part of the #52 speed work): the
-     issues list loads on demand — the first time the Issues page opens
-     or the first search runs — instead of at boot. Until it lands,
+     issues list loads on demand. the first time the Issues page opens
+     or the first search runs. instead of at boot. Until it lands,
      getIssues() returns the same empty list a failed load has always
      produced, and a failed load settles on that same list. Shards and
      guides stay in load(): shard lines are drawn while build cards
@@ -365,7 +365,7 @@
   function bonusById(color, id) { return bonusList(color).find((b) => b.id === id); }
   function shardBaseLabel(label) { return String(label || "").split(" (")[0].trim(); }
   /* Resolved lookup: a build can store a bonus under the color it was
-     derived from rather than the shard's own color — a Violet shard
+     derived from rather than the shard's own color. a Violet shard
      (Crimson + Azure) stored with the Crimson id "melee_crit_damage",
      while the Violet table carries the same stat as
      "melee_crit_damage_violet". When the exact color+id pair is not
@@ -443,7 +443,7 @@
       let extra = "";
       if (rec.bonus.id === "primary_electricity") {
         const extraShards = (colorCount.Crimson || 0) + (colorCount.Azure || 0) + (colorCount.Violet || 0);
-        extra = ` (plus +10% per regular and +15% per Tauforged Crimson, Azure, or Violet shard equipped; you have ${extraShards})`;
+        extra = ` (plus +10% per regular and +15% per Tauforged Crimson, Azure, or Violet shard equipped. You have ${extraShards})`;
       }
       const unit = rec.bonus.stack === "percent" ? "%" : "";
       const pretty = Number.isInteger(sum) ? String(sum) : String(Math.round(sum * 10) / 10);
@@ -465,19 +465,6 @@
     if (/wfbotd|\.md\b|digest-|\/workspace\/|(?:^|[\s(])(?:[\w.-]+\/)+[\w.-]+|[\\]/.test(s)) return true;
     return false;
   }
-  function formatBestRiven(info) {
-    if (!info) return "";
-    if (typeof info === "string") return info;
-    const pos = (info.positives || []).map((x) => String(x || "").trim()).filter(Boolean);
-    if (!pos.length) return "";
-    const posText = pos.length === 1 ? pos[0]
-      : pos.length === 2 ? pos[0] + " and " + pos[1]
-      : pos.slice(0, -1).join(", ") + ", and " + pos[pos.length - 1];
-    const neg = info.negative ? ", with a harmless negative such as " + info.negative : "";
-    const opt = info.community ? "optional, community-recommended" : "optional";
-    return "Best riven roll to look for (" + opt + "): " + posText + neg + ". All rivens use the same value range since Hotfix 44.1.3.";
-  }
-
   function formatSource(raw, label) {
     const text = String(raw || "").trim();
     const named = String(label || "").trim();
@@ -602,7 +589,6 @@
       if (piece.forma) bits.push(typeof piece.forma === "string" ? piece.forma : (piece.forma.total + " Forma"));
       if (piece.capacity) bits.push(piece.capacity);
       if (piece.rivenNote) bits.push(piece.rivenNote);
-      if (piece.bestRiven) bits.push(formatBestRiven(piece.bestRiven));
       return bits.length ? `<p><strong>${esc(label)}.</strong> ${esc(bits.join(". "))}.</p>` : "";
     };
     const formaBlock = [];
@@ -1083,7 +1069,7 @@
     return { ctx: listed.ctx, kit: listed.kits[0], reason: listed.kits[0].reason, kits: listed.kits, groups: listed.groups };
   }
   function emptyModeReason(ctx) {
-    if (!ctx) return "There are no riven-free Quick Builds on this site yet for this selection. Nothing is hidden — the library just does not have a matching loadout yet.";
+    if (!ctx) return "There are no Quick Builds on this site yet for this selection. Nothing is hidden. The library just does not have a matching loadout yet.";
     if (ctx.kind === "noncombat") {
       const title = ctx.name || "This item";
       return title + " is a vendor or event listing, not a combat mission, so the site does not offer a loadout for it.";
@@ -1092,7 +1078,7 @@
     if (ctx.emptyKind === "eidolon") return "Eidolon shields fall to Operator and Amp Void damage, then the limbs are broken with weapons. There is no Amp or Operator Quick Build in the library yet, so the site does not offer a full Eidolon loadout.";
     if (ctx.emptyKind === "cascade") return "Void Cascade Exolizers and Thrax spectral forms need Operator or Amp Void damage. There is no Amp or Operator Quick Build in the library yet, so the site does not offer a full Cascade loadout.";
     if (ctx.emptyKind === "boss" || ctx.emptyKind === "bosses-parent") return "Named bosses usually need their own loadout. There is no dedicated Quick Build for this fight in the library yet. Archon Nira and Archon Boreal have their own sub-cards when those builds exist.";
-    return "There are no riven-free Quick Builds on this site yet for this selection. Nothing is hidden — the library just does not have a matching loadout yet.";
+    return "There are no Quick Builds on this site yet for this selection. Nothing is hidden. The library just does not have a matching loadout yet.";
   }
   function emptyModeCite(ctx) {
     if (!ctx) return null;
@@ -1114,7 +1100,7 @@
       title: "Archimedea"
     },
     Sortie: {
-      text: "Sorties can add daily conditions, including limits such as assault rifle, shotgun, bow, sniper, secondary, or melee only. Those change every day, so no single weapon loadout always fits. The Warframes below can be used in a Sortie; adjust weapons to today's modifiers.",
+      text: "Sorties can add daily conditions, including limits such as assault rifle, shotgun, bow, sniper, secondary, or melee only. Those change every day, so no single weapon loadout always fits. The Warframes below can be used in a Sortie. Adjust weapons to today's modifiers.",
       url: "https://wiki.warframe.com/w/Sortie",
       title: "Sortie"
     }
@@ -1133,7 +1119,7 @@
     bonusList, bonusById, bonusByIdResolved, emptyShards, formatShard, shardTotals, shardSetLines, shardIneligible, formatSource, shardColors: () => (shardData && shardData.colors) || [],
     shardSource: () => (shardData && shardData.source) || "https://wiki.warframe.com/w/Archon_Shard",
     getGuide, renderGuideBody, renderActivityGuide, renderHelp, renderIssues, hasIssues, getIssues, ensureIssues, issuesLoaded, isHeldLoadout, isFilledLoadout,
-    openModal, closeModal, bindModals, esc, ensureWideFiltersOpen, isWideFilters, contextFor, scoreBuild, assembleKit, assembleLoadout, emptyLoadout, vehicleSlotNames, pickBestKit, listFittingKits, listAlsoFits, fitReason, exactTags, alsoTagSet, allModeTags, modeNote, emptyModeReason, emptyModeCite, dateValue, shareWriteup, formatSource, formatBestRiven, looksLikePath
+    openModal, closeModal, bindModals, esc, ensureWideFiltersOpen, isWideFilters, contextFor, scoreBuild, assembleKit, assembleLoadout, emptyLoadout, vehicleSlotNames, pickBestKit, listFittingKits, listAlsoFits, fitReason, exactTags, alsoTagSet, allModeTags, modeNote, emptyModeReason, emptyModeCite, dateValue, shareWriteup, formatSource, looksLikePath
   };
   root.WFUI = api;
 })(typeof window !== "undefined" ? window : globalThis);

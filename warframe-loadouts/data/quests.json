@@ -22,7 +22,7 @@
    "name": "Apostasy Prologue",
    "type": "Key",
    "description": "Inspect your personal quarters upon finishing the Chains of Harrow quest.",
-   "requirement": "Completed Chains of Harrow; Personal Quarters Segment"
+   "requirement": "Completed Chains of Harrow. Personal Quarters Segment."
   },
   {
    "name": "Awakening",
@@ -34,13 +34,13 @@
    "name": "Call of the Tempestarii",
    "type": "Key",
    "description": "Void Storms gather in Corpus lanes... could a mysterious vessel somehow be the cause?",
-   "requirement": "The Deadlock Protocol completed; Own a Railjack and retrieved Reliquary Key; Mastery Rank 4"
+   "requirement": "The Deadlock Protocol completed. Own a Railjack and retrieved Reliquary Key. Mastery Rank 4."
   },
   {
    "name": "Chains of Harrow",
    "type": "Key",
    "description": "A strange transmission leads deep into the dark world of Red Veil mysticism. What evils will be found there and what do they want?",
-   "requirement": "Completed The War Within; Visit Onkko in Cetus"
+   "requirement": "Completed The War Within. Visit Onkko in Cetus."
   },
   {
    "name": "Chimera Prologue",
@@ -123,7 +123,7 @@
    "name": "Patient Zero",
    "type": "Key",
    "description": "Find Alad V’s laboratory and put a stop to his madness.",
-   "requirement": "Completed Once Awake; Unlocked Eris"
+   "requirement": "Completed Once Awake. Unlocked Eris."
   },
   {
    "name": "Prelude to War",
@@ -153,7 +153,7 @@
    "name": "Saya's Vigil",
    "type": "Key",
    "description": "On the Plains of Eidolon a mystery has lain buried for years: one that will mend or destroy a heart, and open the door to a hidden past.",
-   "requirement": "Completed Vor's Prize; At least 1 bounty completed"
+   "requirement": "Completed Vor's Prize. At least 1 bounty completed."
   },
   {
    "name": "Stolen Dreams",
@@ -177,7 +177,7 @@
    "name": "The Deadlock Protocol",
    "type": "Key",
    "description": "A power struggle within the Corpus elite has erupted. Seeking control, Nef Anyo looks to the past... to the very origins of the Corpus itself.",
-   "requirement": "Mastery Rank 4; Saturn Junction"
+   "requirement": "Mastery Rank 4. Saturn Junction."
   },
   {
    "name": "The Duviri Paradox",
@@ -195,7 +195,7 @@
    "name": "The Hex",
    "type": "Key",
    "description": "The desperate hunt for Albrecht Entrati has led the Drifter to the city of Höllvania on December 31st, 1999. Despite the Scaldra lockdown in the face of the Techrot menace, the citizens do their best to celebrate. But this has all happened before... and ended in disaster.",
-   "requirement": "The Duviri Paradox; The Lotus Eaters"
+   "requirement": "The Duviri Paradox. The Lotus Eaters."
   },
   {
    "name": "The Jordas Precept",
@@ -207,7 +207,7 @@
    "name": "The Limbo Theorem",
    "type": "Key",
    "description": "The Limbo Theorem quest cannot be completed without an Archwing\n\nPiece together the Limbo Theorem to uncover its source",
-   "requirement": "Obtain an Archwing; Jupiter - Europa Junction"
+   "requirement": "Obtain an Archwing. Jupiter - Europa Junction."
   },
   {
    "name": "The Lotus Eaters",
@@ -225,13 +225,13 @@
    "name": "The New Strange",
    "type": "Key",
    "description": "Work with Cephalon Simaris to find the source of a mysterious voice.",
-   "requirement": "Stolen Dreams; Europa Junction"
+   "requirement": "Stolen Dreams. Europa Junction."
   },
   {
    "name": "The New War",
    "type": "Key",
    "description": "The Sentient armada has emerged from the Veil Proxima in shocking numbers.\n\nAt their head, Natah, once the trusted guide 'Lotus', now seemingly in thrall to Ballas and her brother Erra.\n\nAcross worlds and space, the Tenno and their unlikely alliance launch a final assault to take the Sentient mothership... where Natah awaits.",
-   "requirement": "Own a Railjack; Own an Amp; Completed Prelude to War"
+   "requirement": "Own a Railjack. Own an Amp. Completed Prelude to War."
   },
   {
    "name": "The Old Peace",
@@ -249,13 +249,13 @@
    "name": "The Second Dream",
    "type": "Key",
    "description": "The Sentient Hunhow seeks to destroy the Tenno by exploiting long forgotten secrets.",
-   "requirement": "Completed Natah; Neptune Junction"
+   "requirement": "Completed Natah. Neptune Junction."
   },
   {
    "name": "The Silver Grove",
    "type": "Key",
    "description": "New Loka seeks help protecting a sacred forest from Grineer incursions, but are they ready to face the forest’s true nature?",
-   "requirement": "The Second Dream Complete; Mastery Rank 7"
+   "requirement": "The Second Dream Complete. Mastery Rank 7."
   },
   {
    "name": "The Teacher",
@@ -267,13 +267,13 @@
    "name": "The War Within",
    "type": "Key",
    "description": "A disturbance in the Somatic Link prompts the Lotus to send operatives back to the Tenno Reservoir.",
-   "requirement": "Completed The Second Dream; Pluto Junction"
+   "requirement": "Completed The Second Dream. Pluto Junction."
   },
   {
    "name": "The Waverider",
    "type": "Key",
    "description": "When tragedy strikes, the Ventkids search for hope in a long-lost story.",
-   "requirement": "Completed Vox Solaris; Mastery Rank 3"
+   "requirement": "Completed Vox Solaris. Mastery Rank 3."
   },
   {
    "name": "Veilbreaker",
@@ -303,7 +303,7 @@
    "name": "Whispers in the Walls",
    "type": "Key",
    "description": "Loid has had strange dreams and desperately needs to show you something.",
-   "requirement": "Completed Heart of Deimos; Completed The New War"
+   "requirement": "Completed Heart of Deimos. Completed The New War."
   }
  ]
 }

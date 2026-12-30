@@ -8,12 +8,12 @@
         "Energy is the whole build's fuel and Blind Rage makes every cast cost more. Blade Storm charges per marked target, so a dry bar means no invisibility, no Roar and no clones at the same moment.",
         "Caught visible, you are soft: Umbral Vitality and a dodge are the entire backup plan. There is no armor stacking or shield layer behind the stealth.",
         "Blade Storm only marks what you can see. Enemies behind cover, spread across a big tile, or arriving one at a time make the clear slow and expensive.",
-        "Teleport is gone, replaced by Roar. No teleport finishers and no teleport escapes; your movement is parkour only.",
+        "Teleport is gone, replaced by Roar. No teleport finishers and no teleport escapes. Your movement is parkour only.",
         "Damage-attenuated bosses shrug off the clone bleeds. Against them this build is a gun platform with a damage buff, and the guns have to do the work."
       ],
       "play": [
         "Keep Roar active at all times. It multiplies your weapon damage and Blade Storm's bleeds, and the build has no second damage buff to fall back on.",
-        "Stay invisible. Smoke Screen before you mark targets or cross open ground; invisibility, not armor, is this build's survival layer.",
+        "Stay invisible. Smoke Screen before you mark targets or cross open ground. Invisibility, not armor, is this build's survival layer.",
         "Throw Shuriken at armored heavies first. Seeking Shuriken strips their armor, so the clones and your guns hit them at full value.",
         "Mark with Blade Storm in sweeps over packed groups, then activate it and let the Shadow Clones work. Marking charges energy per target, so mark packs, not whole rooms.",
         "Take finisher kills when they are offered: they can trigger Arcane Trickery and refresh your invisibility for free."
@@ -35,9 +35,9 @@
       ],
       "play": [
         "Prime before you cut: sweep the Kuva Nukor across a pack first. Its Viral, Heat and Radiation statuses are what Galvanized Shot and both melee weapons cash in.",
-        "Use the Torid as the room clearer. Charge its Incarnon form with a few hits, then hold the beam across doorways and chokepoints; it chains through the pack on its own.",
+        "Use the Torid as the room clearer. Charge its Incarnon form with a few hits, then hold the beam across doorways and chokepoints. It chains through the pack on its own.",
         "Mark Blade Storm targets while the Nukor's statuses are standing, and let the clones and the Nikana Prime finish what the beams started.",
-        "Protect the Nikana Prime's combo counter. Blood Rush and Weeping Wounds are its damage, so keep hitting something; a dropped counter is a full rebuild.",
+        "Protect the Nikana Prime's combo counter. Blood Rush and Weeping Wounds are its damage, so keep hitting something. A dropped counter is a full rebuild.",
         "Let the Panzer Vulpaphyla work on its own. Its spores spread Viral around it and it devolves and revives itself when it drops, so never stop a fight to rescue it."
       ],
       "pros": [
@@ -52,7 +52,7 @@
     "build": {
       "play": [
         "Keep Roar active at all times. It multiplies your weapon damage and Blade Storm's bleeds, and the build has no second damage buff to fall back on.",
-        "Stay invisible. Smoke Screen before you mark targets or cross open ground; invisibility, not armor, is this build's survival layer.",
+        "Stay invisible. Smoke Screen before you mark targets or cross open ground. Invisibility, not armor, is this build's survival layer.",
         "Throw Shuriken at armored heavies first. Seeking Shuriken strips their armor, so the clones and your guns hit them at full value.",
         "Mark with Blade Storm in sweeps over packed groups, then activate it and let the Shadow Clones Prime work. Marking charges energy per target, so mark packs, not whole rooms.",
         "Take finisher kills when they are offered: they can trigger Arcane Trickery and refresh your invisibility for free."
@@ -68,16 +68,16 @@
         "Energy is the whole build's fuel and Blind Rage makes every cast cost more. Blade Storm charges per marked target, so a dry bar means no invisibility, no Roar and no clones at the same moment.",
         "Caught visible, you are soft: Umbral Vitality and a dodge are the entire backup plan. There is no armor stacking or shield layer behind the stealth.",
         "Blade Storm only marks what you can see. Enemies behind cover, spread across a big tile, or arriving one at a time make the clear slow and expensive.",
-        "Teleport is gone, replaced by Roar. No teleport finishers and no teleport escapes; your movement is parkour only.",
+        "Teleport is gone, replaced by Roar. No teleport finishers and no teleport escapes. Your movement is parkour only.",
         "Damage-attenuated bosses shrug off the clone bleeds. Against them this build is a gun platform with a damage buff, and the guns have to do the work."
       ]
     },
     "loadout": {
       "play": [
         "Prime before you cut: sweep the Kuva Nukor across a pack first. Its Viral, Heat and Radiation statuses are what the Shadow Clones Prime's Condition Overload and the Nikana Prime cash in.",
-        "Use the Torid as the room clearer. Charge its Incarnon form with a few hits, then hold the beam across doorways and chokepoints; it chains through the pack on its own.",
+        "Use the Torid as the room clearer. Charge its Incarnon form with a few hits, then hold the beam across doorways and chokepoints. It chains through the pack on its own.",
         "Mark Blade Storm targets while the Nukor's statuses are standing, and let the clones and the Nikana Prime finish what the beams started.",
-        "Protect the Nikana Prime's combo counter. Blood Rush and Weeping Wounds are its damage, so keep hitting something; a dropped counter is a full rebuild.",
+        "Protect the Nikana Prime's combo counter. Blood Rush and Weeping Wounds are its damage, so keep hitting something. A dropped counter is a full rebuild.",
         "Let the Panzer Vulpaphyla work on its own. Its spores spread Viral around it and it devolves and revives itself when it drops, so never stop a fight to rescue it."
       ],
       "pros": [
@@ -98,7 +98,7 @@
     "build": {
       "play": [
         "Punch first and keep punching. Landslide is the build, and its three-punch combo is the damage: each hit in the chain widens the radius and costs less energy than the one before, so a broken chain is paid for twice.",
-        "Petrify before you punch a pack. Petrified enemies take increased damage, and when they shatter they drop Rubble that heals you; no statues means no healing.",
+        "Petrify before you punch a pack. Petrified enemies take increased damage, and when they shatter they drop Rubble that heals you. No statues means no healing.",
         "Keep Roar active. It replaced Tectonics, so it is the build's damage multiplier for every punch, and there is no wall to fall back on.",
         "Keep the Rumblers up. Summoning them petrifies enemies close to you, and when they finish they collapse into more healing Rubble.",
         "Let Adaptation stack before you trust it: it only resists a damage type after that type has hit you, so the first seconds against something new land at full value."
@@ -112,9 +112,9 @@
       ],
       "cons": [
         "Needs enemies close enough to punch. Landslide dashes a short way to its target, so distant enemies, flyers and anything behind a Nullifier bubble wait for your guns, not your fists.",
-        "It is a ground game. Petrify, Landslide and Rubble pickup all happen at floor level; enemies on high ledges, in the air, or across gaps break the loop until they come down.",
+        "It is a ground game. Petrify, Landslide and Rubble pickup all happen at floor level. Enemies on high ledges, in the air, or across gaps break the loop until they come down.",
         "There is no Rubble Heap in this build, so Landslide never turns free: every punch costs energy all mission, and Blind Rage makes the ability casts around it expensive.",
-        "Tectonics is gone, replaced by Roar. No wall to block a lane, hold a doorway or buy a revive; the build's only crowd answer is petrifying what is in front of it.",
+        "Tectonics is gone, replaced by Roar. No wall to block a lane, hold a doorway or buy a revive. The build's only crowd answer is petrifying what is in front of it.",
         "Petrify works in the cone in front of you. Enemies behind you or behind cover stay unpetrified, drop no Rubble, and keep shooting."
       ]
     },
@@ -144,15 +144,15 @@
     "build": {
       "cons": [
         "Needs enemies close enough to punch. Landslide dashes a short way to its target, so distant enemies, flyers and anything behind a Nullifier bubble wait for your guns, not your fists.",
-        "It is a ground game. Petrify, Landslide and Rubble pickup all happen at floor level; enemies on high ledges, in the air, or across gaps break the loop until they come down.",
+        "It is a ground game. Petrify, Landslide and Rubble pickup all happen at floor level. Enemies on high ledges, in the air, or across gaps break the loop until they come down.",
         "Rubble is a clock, not a battery. Stop breaking statues and the armor, the healing and the free double-damage punches all run out together.",
         "Petrify only works in the cone in front of you and needs line of sight. Enemies behind you or behind cover stay soft, drop no Rubble, and keep shooting.",
         "The opener is energy hungry: Blind Rage and Transient Fortitude make the first casts expensive before Rubble Heap takes over the punch costs, and a Nullifier reset means paying for Roar and Rumblers again in the open."
       ],
       "play": [
         "Punch first and keep punching. Landslide is the build: dash from enemy to enemy and do not let the Landslide combo counter drop between packs, because the later punches in the chain are the heavy ones.",
-        "Petrify before you punch a pack. Enemies turned to stone drop Rubble when they break, and Rubble is your healing and your armor; no statues means no sustain.",
-        "Guard the 1400 Rubble line. Above it, Rubble Heap makes Landslide cost no energy and deal double damage; if the bar is sliding, petrify and break statues before anything else.",
+        "Petrify before you punch a pack. Enemies turned to stone drop Rubble when they break, and Rubble is your healing and your armor. No statues means no sustain.",
+        "Guard the 1400 Rubble line. Above it, Rubble Heap makes Landslide cost no energy and deal double damage. If the bar is sliding, petrify and break statues before anything else.",
         "Keep Roar active for the punch multiplier, and keep the Rumblers up: they hold enemy attention while you work the pack.",
         "Play it on the floor, in the middle of the pack. Path of Statues petrifies along your Landslide trail, so a moving punch chain keeps laying new statues for the next chain."
       ],
@@ -190,7 +190,7 @@
     "build": {
       "play": [
         "Keep Sonar up and recast it as it fades. The weak spots it paints are the build's entire damage plan, and Resonance spreads them to nearby enemies every time a marked enemy dies.",
-        "Keep Roar active. It replaced Sound Quake, and it multiplies every shot you put into a Sonar spot; there is no second damage buff behind it.",
+        "Keep Roar active. It replaced Sound Quake, and it multiplies every shot you put into a Sonar spot. There is no second damage buff behind it.",
         "Cast Silence as you move into a fresh pack. Enemies are stunned as they enter its aura, which buys you the seconds to paint Sonar and start shooting.",
         "Shoot the glowing spots, not the enemy. Body shots get none of Sonar's multiplier, and this build has no area damage to fall back on.",
         "Use Sonic Boom as the panic button when a pack closes on you, and roll through heavy fire: Rolling Guard is the only real defense layer you own."
@@ -205,7 +205,7 @@
       "cons": [
         "One of the softest frames in the game: 105 armor, 270 health and 270 shields, with Rolling Guard as the only defensive mod. Caught in the open between rolls, you die.",
         "Sonar only pays if you hit the spots. Spray weapons, body shots and panic fire waste the entire build.",
-        "Sound Quake is gone, replaced by Roar. There is no room-clearing channel and no ability damage; every kill is gun work.",
+        "Sound Quake is gone, replaced by Roar. There is no room-clearing channel and no ability damage. Every kill is gun work.",
         "Silence stuns enemies as they enter the aura, not enemies already inside it or shooting from beyond its range.",
         "The loop is recast-heavy: Sonar fades, Roar fades, and in fast missions the setup lags behind a squad that is already two rooms ahead."
       ]
@@ -236,7 +236,7 @@
     "build": {
       "play": [
         "Keep Sonar up and recast it as it fades. The weak spots it paints are the build's entire damage plan, and Resonance spreads them to nearby enemies every time a marked enemy dies.",
-        "Keep Roar active. It replaced Sound Quake, and it multiplies every shot you put into a Sonar spot; there is no second damage buff behind it.",
+        "Keep Roar active. It replaced Sound Quake, and it multiplies every shot you put into a Sonar spot. There is no second damage buff behind it.",
         "Cast Silence as you move into a fresh pack. Enemies are stunned as they enter its aura, which buys you the seconds to paint Sonar and start shooting.",
         "Shoot the glowing spots, not the enemy. Body shots get none of Sonar's multiplier, and this build has no area damage to fall back on.",
         "Use Sonic Boom as the panic button when a pack closes on you, and roll through heavy fire: Rolling Guard is the only real defense layer you own."
@@ -251,7 +251,7 @@
       "cons": [
         "Still a soft frame: 135 armor and 270 health, with Rolling Guard as the only defensive mod. The Prime polish does not make her a tank, and open ground between rolls kills her.",
         "Sonar only pays if you hit the spots. Spray weapons, body shots and panic fire waste the entire build.",
-        "Sound Quake is gone, replaced by Roar. There is no room-clearing channel and no ability damage; every kill is gun work.",
+        "Sound Quake is gone, replaced by Roar. There is no room-clearing channel and no ability damage. Every kill is gun work.",
         "Silence stuns enemies as they enter the aura, not enemies already inside it or shooting from beyond its range.",
         "The loop is recast-heavy: Sonar fades, Roar fades, and in fast missions the setup lags behind a squad that is already two rooms ahead."
       ]
@@ -283,7 +283,7 @@
       "play": [
         "Erode Restraint first. Lull and Desolate Hands drain the meter as they sleep and disarm enemies, and Serene Storm does not exist until the meter is spent down.",
         "Keep Desolate Hands daggers orbiting at all times. They disarm attackers before those attackers can shoot you, and every disarm feeds the Restraint meter.",
-        "Lull packs before they start shooting, not during. Sleeping enemies are restraint income and a stopped fight; waking them early throws both away.",
+        "Lull packs before they start shooting, not during. Sleeping enemies are restraint income and a stopped fight. Waking them early throws both away.",
         "When Serene Storm goes up, keep Roar active with it: Roar multiplies the Desert Wind waves, and the storm is where this build's damage lives.",
         "Watch the Restraint meter while you storm. Commanding the storm restores Restraint, so spend the storm on the heavy pack and get out before the meter refills and ends it on its own."
       ],
@@ -319,7 +319,7 @@
       "cons": [
         "The kit's best damage is locked behind Restraint. Until the meter erodes, you are a gun frame, and the Acceltra has to carry fights it was only meant to bridge.",
         "The Acceltra's rockets stagger you at close range, and this frame build has Power Drift in the exilus, not Primed Sure Footed. Distance is not a preference, it is the safety rule.",
-        "The rockets burn ammunition fast and Vigilante Supplies is the only thing feeding them; long fights can starve the kit's only ranged answer.",
+        "The rockets burn ammunition fast and Vigilante Supplies is the only thing feeding them. Long fights can starve the kit's only ranged answer.",
         "The Nikana and Desert Wind compete for the same job and the same attention: let the Nikana's combo counter drop while you storm and it restarts from zero.",
         "Everything but the Acceltra wants melee range. Flyers and distant targets are one rocket launcher's problem, alone."
       ]
@@ -330,7 +330,7 @@
       "play": [
         "Erode Restraint first. Lull and Desolate Hands drain the meter as they sleep and disarm enemies, and Serene Storm does not exist until the meter is spent down.",
         "Keep Desolate Hands daggers orbiting at all times. They disarm attackers before those attackers can shoot you, and every disarm feeds the Restraint meter.",
-        "Lull packs before they start shooting, not during. Sleeping enemies are restraint income and a stopped fight; waking them early throws both away.",
+        "Lull packs before they start shooting, not during. Sleeping enemies are restraint income and a stopped fight. Waking them early throws both away.",
         "When Serene Storm goes up, keep Roar active with it: Roar multiplies the Desert Wind waves, and the storm is where this build's damage lives.",
         "Watch the Restraint meter while you storm. Commanding the storm restores Restraint, so spend the storm on the heavy pack and get out before the meter refills and ends it on its own."
       ],
@@ -366,7 +366,7 @@
       "cons": [
         "The kit's best damage is locked behind Restraint. Until the meter erodes, you are a gun frame, and the Acceltra has to carry fights it was only meant to bridge.",
         "Desert Wind Prime gave up Primed Reach for impact weight: its waves are shorter than the base frame's storm, so enemies at the edge of the pack survive waves that would have caught them.",
-        "The rockets burn ammunition fast and Vigilante Supplies is the only thing feeding them; long fights can starve the kit's only ranged answer.",
+        "The rockets burn ammunition fast and Vigilante Supplies is the only thing feeding them. Long fights can starve the kit's only ranged answer.",
         "The Nikana and Desert Wind compete for the same job and the same attention: let the Nikana's combo counter drop while you storm and it restarts from zero.",
         "Everything but the Acceltra wants melee range. Flyers and distant targets are one rocket launcher's problem, alone."
       ]
@@ -375,29 +375,29 @@
   "brysko": {
     "build": {
       "play": [
-        "Open with Blood Gambit and keep it up: it is the engine (Life Steal and the capped Multishot bonus) and its self Slash is what Equilibrium's orb traffic keeps paying off. Throw Deadman's Hand into every pack; the volley is the kill line, and Takedown first makes every hit inside the field land on the whole gathered pack at the 100% share cap. The share starts at 50% and reaches that 100% cap at 200% Ability Strength; Strength past 200% adds nothing to the share.",
+        "Open with Blood Gambit and keep it up: it is the engine (Life Steal and the capped Multishot bonus) and its self Slash is what Equilibrium's orb traffic keeps paying off. Throw Deadman's Hand into every pack. The volley is the kill line, and Takedown first makes every hit inside the field land on the whole gathered pack at the 100% share cap. The share starts at 50% and reaches that 100% cap at 200% Ability Strength. Strength past 200% adds nothing to the share.",
         "Swap to a weapon and back right before a volley once Vigorous Swap is seated (step 4 up): its on-equip window lands on the weapon-coded cards.",
         "Use Corecracker as the second engine, not the first: its kill shots spawn overspheres that double the cards' Status Chance, and Fan the Hammer empties into Takedown-gathered packs at point blank, where Primed Sure Footed (step 3 up) covers the self-stagger.",
         "If Brysko goes down, you are Laika: collect Sentient cores to bring him back instead of burning a revive."
       ],
       "pros": [
-        "The card volley is a room-scale nuke whose tick engine scales with Strength twice; 298% mod Strength is online from the 0 Forma step.",
+        "The card volley is a room-scale nuke whose tick engine scales with Strength twice. 298% mod Strength is online from the 0 Forma step.",
         "Takedown turns single-target volleys into pack clears at the 100% sharing cap, and Laika revives Brysko through his passive.",
         "Equilibrium funds the whole rotation off orb traffic the build itself generates, so no Flow mod is needed."
       ],
       "cons": [
-        "Blood Gambit is a self-harm engine: in the seam before a recast (or after a nullifier or a fall) the frame is a flat 1,550 Health pool behind 300 Shields until the rotation restarts; Rolling Guard only arrives at the God step.",
+        "Blood Gambit is a self-harm engine: in the seam before a recast (or after a nullifier or a fall) the frame is a flat 1,550 Health pool behind 300 Shields until the rotation restarts. Rolling Guard only arrives at the God step.",
         "The Energy pool is 225 at rank 30 with a 105 spawn, so the first rotation on a fresh spawn is Blood Gambit and one volley before the first orb lands.",
-        "Corecracker's per-shot Energy costs are contested in the records (personal flag B4/B9); the frame map spends nothing on that dispute, but heavy revolver play between volleys can starve the next cast if the disputed higher reading is the live one."
+        "Corecracker's per-shot Energy costs are contested in the records (personal flag B4/B9). The frame map spends nothing on that dispute, but heavy revolver play between volleys can starve the next cast if the disputed higher reading is the live one."
       ]
     },
     "loadout": {
       "play": [
-        "Run the frame's rotation first and let the guns serve it: Takedown gathers the pack, and everything in this kit — the card volley, the Torid, the Nukor, the Nikana — pays most into a gathered pack.",
+        "Run the frame's rotation first and let the guns serve it. Takedown gathers the pack, and everything in this kit pays most into a gathered pack: the card volley, the Torid, the Nukor, and the Nikana.",
         "Swap weapons right before a volley, not after: Vigorous Swap's on-equip window lands on the weapon-coded cards, so the swap is part of the cast, and the gun you land on is already in hand for the follow-up.",
         "Prime with the Kuva Nukor between volleys: its beam chains to up to two extra targets and stacks Viral, Heat and its innate Radiation, and Galvanized Shot pays for every status standing on the target it is melting.",
         "Build the Torid's Incarnon charge with its grenades, then spend the Incarnon form into the Takedown pack: it is the kit's sustained room damage while the card rotation cycles.",
-        "Let both companions work: Laika is Brysko's own Hound and is always with him — her precepts disarm and bounce through the gathered pack while her claws spread status across it — and the Panzer rides the regular slot beside her, keeping Viral standing with Viral Quills and turning the enemies it has marked into Health Orbs with Synth Deconstruct, which Equilibrium converts both ways. The companions are part of the energy engine, not decoration."
+        "Let both companions work. Laika is Brysko's own Hound and is always with him. Her precepts disarm and bounce through the gathered pack while her claws spread status across it. The Panzer rides the regular slot beside her, keeping Viral standing with Viral Quills and turning the enemies it has marked into Health Orbs with Synth Deconstruct, which Equilibrium converts both ways. The companions are part of the energy engine, not decoration."
       ],
       "pros": [
         "Frame and kit aim at the same target shape: Takedown bunches the pack, and the volley, the chaining Nukor, the Incarnon Torid and the Nikana all pay most into bunched targets.",
@@ -418,7 +418,7 @@
   "caliban": {
     "build": {
       "play": [
-        "Summon Lethal Progeny first and keep the summons alive. Summulysts shield the squad, Conculysts brawl in melee and throw their own mini Fusion Strikes, and Ortholysts apply Tau from range; the army is the build's body.",
+        "Summon Lethal Progeny first and keep the summons alive. Summulysts shield the squad, Conculysts brawl in melee and throw their own mini Fusion Strikes, and Ortholysts apply Tau from range. The army is the build's body.",
         "Open packs with Sentient Wrath: enemies it lifts take amplified damage from everything, so lift first and shoot second, never the other way round.",
         "Save Fusion Strike for armored and shielded heavies. It strips armor and shields outright where the streams converge, so aim it at the target that needs stripping, not into a crowd that would die anyway.",
         "Keep Roar active. It replaced Razor Gyre, and it multiplies your guns and your summons' damage at the same time.",
@@ -442,7 +442,7 @@
     "loadout": {
       "play": [
         "Paint with the Kuva Nukor first: its status stack feeds the Torid's damage and the Venato's Condition Overload, and Melee Influence on the Venato broadcasts the painting across the pack.",
-        "Charge the Torid's Incarnon form on early trash so the beam is ready when the heavies arrive; an uncharged Torid at the wrong moment is half a weapon.",
+        "Charge the Torid's Incarnon form on early trash so the beam is ready when the heavies arrive. An uncharged Torid at the wrong moment is half a weapon.",
         "Fight behind your own army. Lift packs with Sentient Wrath, strip the heavies with Fusion Strike, and let the beam and the summons work targets that are already helpless.",
         "Take the Venato out for anything in arm's reach and for Sentient targets: Sentient Incision pays bonus damage against them, and the scythe's combo counter is its scaling, so keep it swinging.",
         "Keep Roar and the summons cycling as one upkeep: the army holds the line, Roar multiplies everything behind it."
@@ -456,7 +456,7 @@
       "cons": [
         "Two setups before full power: the Torid needs its Incarnon charge and the frame needs its summon rotation, so the first fight of every mission is fought at partial strength.",
         "Nullifier bubbles are the kit's hard counter: they block the Nukor's beam, and your summons cannot fight inside them.",
-        "The frame's 140 energy pool funds summons, strip and Roar while all three weapons want you shooting instead of hunting orbs; the economy breaks exactly when the fight gets big.",
+        "The frame's 140 energy pool funds summons, strip and Roar while all three weapons want you shooting instead of hunting orbs. The economy breaks exactly when the fight gets big.",
         "No long-range precision answer: beam, chaining pistol and scythe all work close to mid range, so distant targets and high flyers are slow, awkward work."
       ]
     }
@@ -464,11 +464,11 @@
   "caliban-prime": {
     "build": {
       "play": [
-        "Summon Lethal Progeny first and keep the summons alive. Summulysts shield the squad, Conculysts brawl in melee and throw their own mini Fusion Strikes, and Ortholysts apply Tau from range; the army is the build's body.",
+        "Summon Lethal Progeny first and keep the summons alive. Summulysts shield the squad, Conculysts brawl in melee and throw their own mini Fusion Strikes, and Ortholysts apply Tau from range. The army is the build's body.",
         "Open packs with Sentient Wrath: enemies it lifts take amplified damage from everything, so lift first and shoot second, never the other way round.",
         "Save Fusion Strike for armored and shielded heavies. It strips armor and shields outright where the streams converge, so aim it at the target that needs stripping, not into a crowd that would die anyway.",
         "Keep Roar active. It replaced Razor Gyre, and it multiplies your guns and your summons' damage at the same time.",
-        "Guard the energy bar. The build runs Blind Rage with no efficiency mod anywhere in it, so every summon, lift and strip is at full markup; Primed Flow and Arcane Energize carry the whole economy."
+        "Guard the energy bar. The build runs Blind Rage with no efficiency mod anywhere in it, so every summon, lift and strip is at full markup. Primed Flow and Arcane Energize carry the whole economy."
       ],
       "pros": [
         "A full strip in one cast: Fusion Strike removes armor and shields together, with no stacking or scaling required before it works.",
@@ -488,7 +488,7 @@
     "loadout": {
       "play": [
         "Paint with the Kuva Nukor first: its status stack feeds the Torid's damage and the Venato's Condition Overload, and Melee Influence on the Venato broadcasts the painting across the pack.",
-        "Charge the Torid's Incarnon form on early trash so the beam is ready when the heavies arrive; an uncharged Torid at the wrong moment is half a weapon.",
+        "Charge the Torid's Incarnon form on early trash so the beam is ready when the heavies arrive. An uncharged Torid at the wrong moment is half a weapon.",
         "Fight behind your own army. Lift packs with Sentient Wrath, strip the heavies with Fusion Strike, and let the beam and the summons work targets that are already helpless.",
         "Take the Venato out for anything in arm's reach and for Sentient targets: Sentient Incision pays bonus damage against them, and the scythe's combo counter is its scaling, so keep it swinging.",
         "Keep Roar and the summons cycling as one upkeep: the army holds the line, Roar multiplies everything behind it."
@@ -502,7 +502,7 @@
       "cons": [
         "Two setups before full power: the Torid needs its Incarnon charge and the frame needs its summon rotation, so the first fight of every mission is fought at partial strength.",
         "Nullifier bubbles are the kit's hard counter: they block the Nukor's beam, and your summons cannot fight inside them.",
-        "The frame's energy economy funds summons, strip and Roar while all three weapons want you shooting instead of hunting orbs; it breaks exactly when the fight gets big.",
+        "The frame's energy economy funds summons, strip and Roar while all three weapons want you shooting instead of hunting orbs. It breaks exactly when the fight gets big.",
         "No long-range precision answer: beam, chaining pistol and scythe all work close to mid range, so distant targets and high flyers are slow, awkward work."
       ]
     }
@@ -512,7 +512,7 @@
       "play": [
         "Pick your element before you load in. Spectral Scream is gone, replaced by Nourish, so the energy color you wear decides what Elemental Ward gives you for the whole mission.",
         "Feed Vex Armor at the start of the fight: take shield damage to raise the armor buff, then lose health or score ranged kills to build the damage buff. Weak point kills count double toward it.",
-        "Keep Vex Armor and Elemental Ward up at all times. The build is those two buffs; if one lapses, recast it before you do anything else, because rebuilding the stacks mid-fight is your vulnerable window.",
+        "Keep Vex Armor and Elemental Ward up at all times. The build is those two buffs. If one lapses, recast it before you do anything else, because rebuilding the stacks mid-fight is your vulnerable window.",
         "Keep Nourish active for the squad's Viral damage and energy return: it is the only part of the kit that gives anything back between buffs.",
         "Park Effigy where a fight has to be held, a defense point or a doorway, and fight near it. Under Narrow Minded its buffs and fire only reach a short way."
       ],
@@ -558,7 +558,7 @@
       "play": [
         "Pick your element before you load in. Spectral Scream is gone, replaced by Nourish, so the energy color you wear decides what Elemental Ward gives you for the whole mission.",
         "Feed Vex Armor at the start of the fight: take shield damage to raise the armor buff, then lose health or score ranged kills to build the damage buff. Weak point kills count double toward it.",
-        "Keep Vex Armor and Elemental Ward up at all times. The build is those two buffs; if one lapses, recast it before you do anything else, because rebuilding the stacks mid-fight is your vulnerable window.",
+        "Keep Vex Armor and Elemental Ward up at all times. The build is those two buffs. If one lapses, recast it before you do anything else, because rebuilding the stacks mid-fight is your vulnerable window.",
         "Keep Nourish active for the squad's Viral damage and energy return: it is the only part of the kit that gives anything back between buffs.",
         "Park Effigy where a fight has to be held, a defense point or a doorway, and fight near it. Under Narrow Minded its buffs and fire only reach a short way."
       ],
@@ -695,7 +695,7 @@
     "build": {
       "play": [
         "Plant Seek at every new position. Scanned enemies take increased weak point damage, show through walls, and your weapons gain punch through: the whole build is aimed at heads it can see coming.",
-        "Stay in Evade. Weak point kills extend its invisibility and heal you; body shot kills do neither, so your aim is your lifeline twice over.",
+        "Stay in Evade. Weak point kills extend its invisibility and heal you. Body shot kills do neither, so your aim is your lifeline twice over.",
         "Feed the passive early in the mission: every weak point kill adds weak point critical chance, up to 300% for the rest of the mission, so the first packs are an investment the late game cashes.",
         "Do the heavy work with the Neutralizer: its shots ricochet from weak point to weak point, and its alt fire lobs a Cold grenade that freezes a pack outright when you need a breath.",
         "Keep Roar up. It replaced Resupply, so the damage buff is the trade and there are no ammo packs or instant reloads coming: magazine discipline is yours."
@@ -718,7 +718,7 @@
     "loadout": {
       "play": [
         "Play the loadout through the Neutralizer: the carried guns are the support act. Seek first, stay in Evade, and let the exalted sniper do the precision killing the whole kit is built around.",
-        "Charge the Torid's Incarnon form on the packs the sniper would waste time on, and sweep its beam down lanes; then go back to heads before the passive stacks cool off.",
+        "Charge the Torid's Incarnon form on the packs the sniper would waste time on, and sweep its beam down lanes. Then go back to heads before the passive stacks cool off.",
         "Use the Laetum for close targets that get inside the sniper's comfort: Galvanized Shot scales off its own statuses, and Secondary Fortifier steals Overguard for when a fight gets personal.",
         "Throw the Xoris into groups you cannot line up: it does not need weak points to clear trash, and its combo counter is its scaling, so keep it fed between throws.",
         "Reposition like a sniper, not a brawler: Seek, Evade, shoot, move. Standing in one open spot visible is how this frame dies."
@@ -833,7 +833,7 @@
     "build": {
       "cons": [
         "At full meter, Immolation eats energy to stay alive, and Blind Rage already made every cast expensive. Hit zero energy and the armor and the damage go together.",
-        "Ember is light underneath: 270 health, 270 shields, 135 armor on the site's stats. The reduction is the plan; when Immolation is down or vented, she is a soft frame in the open.",
+        "Ember is light underneath: 270 health, 270 shields, 135 armor on the site's stats. The reduction is the plan. When Immolation is down or vented, she is a soft frame in the open.",
         "Inferno's meteors crash down in front of her. Enemies behind cover, behind her, or on high ground are outside the cast, and she has to reposition to reach them.",
         "Fireball is the weakest slot and this build keeps it: one projectile, one target, on a frame whose other casts all work in areas.",
         "The passive and Growing Power both need Heat already standing on enemies. The first seconds of a fight, before anything is burning, are her weakest seconds."
@@ -882,10 +882,10 @@
         "Fireball is gone. The cheap single-target Heat applicator that fed her passive is replaced, so Heat has to come from Inferno and Fire Blast, at their prices.",
         "She is still light underneath: the Prime's defense is Immolation's reduction and Adaptation, and a vented meter or a Nullifier reset leaves her soft in the open.",
         "Inferno falls in front of her. Targets behind cover, behind her, or overhead are outside the cast until she moves.",
-        "The build's strength is back-loaded. Shards and Molt Augmented pay in full late; the opening of a mission, before anything burns, is her weakest window."
+        "The build's strength is back-loaded. Shards and Molt Augmented pay in full late. The opening of a mission, before anything burns, is her weakest window."
       ],
       "play": [
-        "Keep Roar active at all times. It replaced Fireball, and it multiplies her weapons and every burn her abilities lay down; the build has no second damage buff.",
+        "Keep Roar active at all times. It replaced Fireball, and it multiplies her weapons and every burn her abilities lay down. The build has no second damage buff.",
         "Raise Immolation and manage its meter like a fuel gauge. At full strength it drains energy continuously, so vent it by recasting before it takes the energy Roar needs.",
         "Fire Blast armored packs before Inferno. The strip is what lets the doubled Heat procs from Archon Vitality finish heavies instead of tickling them.",
         "Inferno is the damage cast, and its Heat lands twice through Archon Vitality. Cast it into packs that are already burning to keep the passive and Growing Power fed.",
@@ -902,7 +902,7 @@
     "loadout": {
       "cons": [
         "No hitscan, and both guns are Incarnon weapons that start each mission uncharged. The first pack of every mission is fought at half power.",
-        "The Xoris throw needs room and line of sight; tight tiles bounce it, and those are the same tiles where Inferno is at its best.",
+        "The Xoris throw needs room and line of sight. Tight tiles bounce it, and those are the same tiles where Inferno is at its best.",
         "Roar, Immolation's drain and the casts all draw on one energy bar. When it empties, the buff, the armor and the damage stop together.",
         "The kit wants grouped, burning packs. Sparse spawns and spread maps idle the chaining, the throw and her passive at the same time."
       ],
@@ -932,7 +932,7 @@
       ],
       "play": [
         "Play Day form as the damage form. Mend & Maim's Slash aura builds charge from every enemy killed inside it, and the release wave is what the charge was for: do not release early on small packs.",
-        "Keep Roar up while Maim charges. Roar replaced Pacify, and it multiplies the release wave and your weapons; the aura's kills are worth more with it running.",
+        "Keep Roar up while Maim charges. Roar replaced Pacify, and it multiplies the release wave and your weapons. The aura's kills are worth more with it running.",
         "Switch to Night form to spend the other half: releasing Mend restores health and shields for you and allies in range, so the switch is a heal with a condition, not a free button.",
         "Use Rest & Rage by form: sleep targets in Night form to stop a pack cold, and mark targets in Day form when a heavy needs to die faster.",
         "Remember the switch costs the charge. This build has no Energy Transfer, so changing forms throws away whatever Mend & Maim had banked: pick the form for the fight you are in."
@@ -1023,7 +1023,7 @@
         "Everything is melee-shaped. Flyers, high ledges and distant shooters are reached by waves or not at all, and a pack that will not come down is a pack the blade watches."
       ],
       "play": [
-        "Draw Exalted Blade and keep it drawn. The blade is the build; its waves are your damage, and sheathing it to save energy costs more kills than the energy is worth.",
+        "Draw Exalted Blade and keep it drawn. The blade is the build. Its waves are your damage, and sheathing it to save energy costs more kills than the energy is worth.",
         "Blind packs before you close. Radial Blind stops a room shooting, and blinded enemies are the safe window to build the blade's combo and cut through them.",
         "Build and guard the blade's combo counter. Blood Rush and Weeping Wounds ride on it, so keep hitting something: a dropped counter halves the blade until it is rebuilt.",
         "Slash Dash to close gaps and reposition, not as the damage plan: it moves you between packs while the blade does the work.",
@@ -1045,7 +1045,7 @@
         "Nullifier bubbles shut the blade off and scatter the plan: the kit's fallback is two uncharged guns and a cold melee counter."
       ],
       "play": [
-        "Lead with the blade. Exalted Blade is the loadout's main weapon; the guns are for what the blade cannot legally reach.",
+        "Lead with the blade. Exalted Blade is the loadout's main weapon. The guns are for what the blade cannot legally reach.",
         "Prime with the Laetum before a hard pack when you can: its statuses are what the blade's Condition Overload turns into damage, and its Incarnon form is the kit's heavy single-target answer.",
         "Keep the Nikana Prime as the energy-outage plan, not a second main: its own combo build, Blood Rush and Weeping Wounds with Melee Crescendo, means it needs its own hits to come online, so swap to it early in a dry stretch, not at the last second.",
         "Charge the Torid's Incarnon for lanes and doorways where blade waves would be wasted on single file targets, and let the beam chain instead.",
@@ -1073,7 +1073,7 @@
         "Draw the blade and keep it out: Chromatic Blade raises its status chance by 300%, so the blade primes itself while it kills, and Condition Overload in its build cashes its own statuses.",
         "Blind packs before closing, and let Arcane Fury pay you for the crits the blade lands: melee damage on critical hits is the blade's natural state.",
         "Build the combo counter and protect it. Blood Rush and Weeping Wounds are the blade's crit and status engine, and a dropped counter is a full rebuild.",
-        "Slash Dash between packs to keep the counter fed and the blade swinging; standing still is how the combo and the build both die."
+        "Slash Dash between packs to keep the counter fed and the blade swinging. Standing still is how the combo and the build both die."
       ],
       "pros": [
         "Chromatic Blade is the whole argument: plus 300% status chance and an element you choose, so the blade arrives pre-primed for its own Condition Overload.",
@@ -1115,7 +1115,7 @@
         "Nullifier bubbles switch the blade off and strip Roar's value with it: against bubbles this is a swordsman with good guns, waiting for the crewman to die."
       ],
       "play": [
-        "Keep Roar active at all times. It replaced Radial Javelin, and it multiplies the blade, the guns and everything else you do; the build has no second damage buff.",
+        "Keep Roar active at all times. It replaced Radial Javelin, and it multiplies the blade, the guns and everything else you do. The build has no second damage buff.",
         "Draw Exalted Umbra Blade and build its combo: Blood Rush, Weeping Wounds and Galvanized Steel are its engine, and Organ Shatter replaces Primed Reach in this build, so the blade hits harder in a shorter arc: stay closer than you would on the other Excaliburs.",
         "Use Radial Howl on Sentients before anything else. It strips the resistances they have built up, and a Sentient fought without the howl is a fight at their price, not yours.",
         "Pick the emissive color before the mission: Chromatic Blade sets the blade's element and raises its status chance by 300%, and the choice is locked for the run.",
@@ -1251,7 +1251,7 @@
         "Power Drift in the exilus, not Primed Sure Footed: knockdowns interrupt the Avalanche the whole sequence depends on."
       ],
       "play": [
-        "Keep Roar active. It replaced Ice Wave, and it multiplies Biting Frost's crits and every weapon Frost carries; the build's damage plan assumes it is running.",
+        "Keep Roar active. It replaced Ice Wave, and it multiplies Biting Frost's crits and every weapon Frost carries. The build's damage plan assumes it is running.",
         "Avalanche first, everything else second: the freeze opens Biting Frost's crit window and Icy Avalanche's Overguard in the same cast, so no shot is worth taking at an unfrozen pack you could have frozen.",
         "Let Adaptation build before you trust it. This build dropped Umbral Fiber for Adaptation, so its defense is earned by taking hits over a fight, not printed at the door.",
         "Spend Freeze on the single hard target Avalanche should not be wasted on: a frozen heavy inside Biting Frost's window dies to crits, not to another radius cast.",
@@ -1308,7 +1308,7 @@
         "The damage has no printed ceiling in the kit: every shattered Mass Vitrify wall adds more, so long missions keep scaling.",
         "Adaptation and Rolling Guard sit behind the storm, covering the moments a heavy hit gets through.",
         "Corrosive Projection in the aura plus very high Strength from Blind Rage, Transient Fortitude and Umbral Intensify keeps armored targets manageable.",
-        "Primed Flow and Arcane Energize keep a Blind Rage build castable; Archon Stretch adds energy return on top."
+        "Primed Flow and Arcane Energize keep a Blind Rage build castable. Archon Stretch adds energy return on top."
       ]
     },
     "loadout": {
@@ -1354,7 +1354,7 @@
         "The damage has no printed ceiling in the kit: every shattered Mass Vitrify wall adds more, so long missions keep scaling.",
         "The Prime's higher printed health and armor (345 and 200) give Adaptation more time to work than the base frame gets.",
         "The full God build costs 5 Forma against the base frame's 6, so the finished idea is cheaper to complete.",
-        "Primed Flow and Arcane Energize keep a Blind Rage build castable; Archon Stretch adds energy return on top."
+        "Primed Flow and Arcane Energize keep a Blind Rage build castable. Archon Stretch adds energy return on top."
       ]
     },
     "loadout": {
@@ -1498,7 +1498,7 @@
     "loadout": {
       "cons": [
         "The Acceltra Prime burns its 48-round magazine fast under Redline and Vile Acceleration. Reload windows land mid-pack if you hold the trigger.",
-        "Rocket arcs and travel time make the primary poor at long range and against flyers; the kit's only precise answer is the Laetum.",
+        "Rocket arcs and travel time make the primary poor at long range and against flyers. The kit's only precise answer is the Laetum.",
         "The Laetum starts each mission as an uncharged Incarnon, so the primer slot is at its weakest exactly when the first pack arrives.",
         "Everything scales with Redline uptime. A Nullifier bubble or an energy dry spell turns three speed-hungry weapons back into ordinary ones."
       ],
@@ -1856,7 +1856,7 @@
         "Use Aegis Storm when a room needs holding from above: it rains Balefire, suspends nearby enemies, and makes them drop Energy Orbs, but it drains the same shields everything else needs."
       ],
       "pros": [
-        "Printed shields are 1,280 before mods, and Primed Redirection plus Primed Fast Deflection push the pool and its recharge far past any energy build's budget.",
+        "Printed shields are 1,280 before mods, and Primed Redirection plus Fast Deflection push the pool and its recharge far past any energy build's budget.",
         "Pillage is a strip, a refill and a cleanse in one cast: enemy armor and shields become your Overshields while your status effects clear.",
         "Arcane Aegis and Arcane Barrier both trigger off shield damage, so taking fire keeps forcing the shield back up.",
         "The full Umbral set plus Blind Rage gives very high Strength for Pillage's percentage strip and Roar's multiplier at the same time.",
@@ -1902,7 +1902,7 @@
         "Use Aegis Storm when a room needs holding from above: it rains Balefire, suspends nearby enemies, and makes them drop Energy Orbs, but it drains the same shields everything else needs."
       ],
       "pros": [
-        "Printed shields are 1,380 before mods, the deepest pool in her line, and Primed Redirection plus Primed Fast Deflection push the pool and its recharge further.",
+        "Printed shields are 1,380 before mods, the deepest pool in her line, and Primed Redirection plus Fast Deflection push the pool and its recharge further.",
         "Pillage is a strip, a refill and a cleanse in one cast: enemy armor and shields become your Overshields while your status effects clear.",
         "Arcane Aegis and Arcane Barrier both trigger off shield damage, so taking fire keeps forcing the shield back up.",
         "Primed Sure Footed in the exilus means knockdowns never interrupt the Pillage and Balefire cycle.",
@@ -2028,8 +2028,8 @@
       "cons": [
         "There are no shields at all, so there is no shield gate: a burst bigger than the health pool's recovery simply ends the run, and nothing recharges while you hide.",
         "Scarab Shell is paid for in health and has to be rebuilt. A Nullifier or a heavy burst that strips it leaves you recharging your armor out of the same bar you are defending.",
-        "Printed energy is only 100 under Blind Rage. The ability rotation is short-funded, so casts have to count; there is no Energize in the build to bail it out.",
-        "The frame brings no weapon damage buff. Guns and melee carry their own numbers; the frame's job is to not die while they work.",
+        "Printed energy is only 100 under Blind Rage. The ability rotation is short-funded, so casts have to count. There is no Energize in the build to bail it out.",
+        "The frame brings no weapon damage buff. Guns and melee carry their own numbers. The frame's job is to not die while they work.",
         "Sandstorm roots your offense while it heals: you are a whirlwind in one place, and anything outside it keeps shooting in."
       ],
       "play": [
@@ -2075,7 +2075,7 @@
         "There are no shields at all, so there is no shield gate: a burst bigger than the health pool's recovery simply ends the run, and nothing recharges while you hide.",
         "Scarab Shell is paid for in health and has to be rebuilt. A Nullifier or a heavy burst that strips it leaves you recharging your armor out of the same bar you are defending.",
         "Even at 140 printed energy, a Blind Rage build has a short-funded rotation, and there is no Energize in the build to bail it out.",
-        "The frame brings no weapon damage buff. Guns and melee carry their own numbers; the frame's job is to not die while they work.",
+        "The frame brings no weapon damage buff. Guns and melee carry their own numbers. The frame's job is to not die while they work.",
         "Sandstorm roots your offense while it heals: you are a whirlwind in one place, and anything outside it keeps shooting in."
       ],
       "play": [
@@ -2293,7 +2293,7 @@
       ],
       "pros": [
         "Two Condition Overload engines, the Whipclaw stat stick and the Dual Ichor, both fed by the same Nukor paint pass.",
-        "Venari Prime's counterpart slot is fully modded here too: her claws carry Sharpened Claws for armor stripping plus their own damage build, a second pet's worth of output.",
+        "Venari Prime's counterpart slot is fully modded here too: her claws carry Sepsis Claws for Toxin damage plus their own damage build, a second pet's worth of output.",
         "The Acceltra covers the kit's only gap, fast area damage at mid-range while the whip counter rebuilds.",
         "Damage types spread across rockets, beam, whip and claws, so no single resistance profile walls the kit."
       ]
@@ -2339,7 +2339,7 @@
       ],
       "pros": [
         "Two Condition Overload engines, the Whipclaw Prime stat stick and the Dual Ichor, both fed by the same Nukor paint pass.",
-        "Venari Prime's claws carry Sharpened Claws for armor stripping plus their own damage build: a second pet's worth of output in the companion slot.",
+        "Venari Prime's claws carry Sepsis Claws for Toxin damage plus their own damage build: a second pet's worth of output in the companion slot.",
         "The Acceltra covers the kit's only gap, fast area damage at mid-range while the whip counter rebuilds.",
         "Damage types spread across rockets, beam, whip and claws, so no single resistance profile walls the kit."
       ]
@@ -2404,7 +2404,7 @@
         "Keep Roar active at all times. Storm of Ukko is gone, traded for Roar, so the buff is what every heavy attack scales from, with Arcane Strike adding attack speed on top.",
         "Open on the biggest target with Wrathful Advance: tap to charge a heavy attack, teleport in, and take the temporary melee critical chance buff with you into the pack.",
         "Cast Collective Curse on grouped enemies before you strike, not after: damage dealt to one cursed enemy is shared to every other cursed enemy, so the order is curse first, hit second.",
-        "Keep Recompense's daggers circulating. Daggers that hit restore health, and at full health they pay Overguard instead; Volatile Recompense keeps the cycle aggressive.",
+        "Keep Recompense's daggers circulating. Daggers that hit restore health, and at full health they pay Overguard instead. Volatile Recompense keeps the cycle aggressive.",
         "Watch your own health when Recompense is up: every dagger that misses an enemy strikes you instead, so firing it into empty space is self-harm."
       ],
       "pros": [
@@ -2450,7 +2450,7 @@
         "Keep Roar active at all times. Storm of Ukko is gone, traded for Roar, so the buff is the multiplier behind every heavy attack.",
         "Open on the biggest target with Wrathful Advance: tap to charge a heavy attack, teleport in, and take the temporary melee critical chance buff with you into the pack.",
         "Cast Collective Curse on grouped enemies before you strike, not after: damage dealt to one cursed enemy is shared to every other cursed enemy, so the order is curse first, hit second.",
-        "Keep Recompense's daggers circulating. Daggers that hit restore health, and at full health they pay Overguard instead; Volatile Recompense keeps the cycle aggressive.",
+        "Keep Recompense's daggers circulating. Daggers that hit restore health, and at full health they pay Overguard instead. Volatile Recompense keeps the cycle aggressive.",
         "Watch your own health when Recompense is up: every dagger that misses an enemy strikes you instead, so firing it into empty space is self-harm."
       ],
       "pros": [
@@ -2518,7 +2518,7 @@
         "Use the Phenmor as the main gun and aim at heads: Primary Deadhead and its Viral plus Magnetic mix reward weak-point hits on armored and shielded targets alike.",
         "Swap to the Laetum for heavies and close work. Galvanized Shot pays for every status Lavos, the Panzer and the Ichor have already stood on the target.",
         "Send the Dual Ichor into primed packs: Condition Overload cashes the status pile, and Melee Influence broadcasts its statuses across the group for the next cash-in.",
-        "Let the Panzer Vulpaphyla prime Viral in melee range and revive itself when it drops; do not stop a fight to rescue it."
+        "Let the Panzer Vulpaphyla prime Viral in melee range and revive itself when it drops. Do not stop a fight to rescue it."
       ],
       "pros": [
         "Every weapon scales off the same status pile Lavos himself creates, so the frame and the kit multiply each other instead of taking turns.",
@@ -2554,7 +2554,7 @@
     "loadout": {
       "cons": [
         "The Cedo Prime and the Xoris both want packed, primed groups: sparse spawns and single heavies leave the glaive, the shotgun spread and Condition Overload all underfed.",
-        "The Kuva Nukor has to be the primer before the Xoris lands; throwing into an unprimed pack spends the combo on a fraction of the payoff.",
+        "The Kuva Nukor has to be the primer before the Xoris lands. Throwing into an unprimed pack spends the combo on a fraction of the payoff.",
         "Lavos has no dash in this build, so the kit's short effective range is also its travel speed: distant packs are walked to, not jumped to.",
         "The Xoris throw needs room and line of sight, and its combo is a resource: a throw spent on stragglers is a rebuild before the next real pack."
       ],
@@ -3102,7 +3102,7 @@
         "Set up on a chokepoint and let the enemies come to the corpses: this kit is played from one spot, not chased across the map.",
         "Paint the pack with the Kuva Nukor, then throw the Xoris into the middle and detonate it in the air: the statuses the beam painted are what the Xoris's Condition Overload turns into the big hit.",
         "Build the Xoris combo before the heavy throw: Blood Rush and Weeping Wounds ride on it, so light throws into the pack first, then spend it on the detonation.",
-        "When a pack is too wide or too far for the throw, charge the Torid's Incarnon and sweep the beam instead; keep Desecrate and Roar running either way.",
+        "When a pack is too wide or too far for the throw, charge the Torid's Incarnon and sweep the beam instead. Keep Desecrate and Roar running either way.",
         "Keep seven shadows up while you work: they hold enemy attention at the chokepoint and take damage in your place."
       ],
       "pros": [
@@ -3116,7 +3116,7 @@
   "nekros-prime": {
     "build": {
       "cons": [
-        "When the shadows die, the build's defense dies with them. Nekros under the transfer is durable; Nekros alone in the open is not, so a shadow wipe in heavy fire is the emergency, not an inconvenience.",
+        "When the shadows die, the build's defense dies with them. Nekros under the transfer is durable. Nekros alone in the open is not, so a shadow wipe in heavy fire is the emergency, not an inconvenience.",
         "Despoil bleeds health constantly. In missions where kills dry up there are no corpses and no orbs, and Desecrate is just a health drain you are carrying.",
         "Terrify scatters what it strips: feared enemies flee out of Desecrate range and out of the kill zone, which costs you both loot and time.",
         "Blind Rage makes the big casts expensive, and Shadows of the Dead plus Roar is a big opener. A Nullifier bubble or a fall that strips your buffs and shadows means paying the full restart cost under fire.",
@@ -3148,7 +3148,7 @@
         "Set up on a chokepoint and let the enemies come to the corpses. This kit is played from one spot, not chased across the map.",
         "Paint the pack with the Kuva Nukor, then throw the Xoris into the middle of it and detonate it in the air: the statuses the beam painted are what the Xoris's Condition Overload turns into the big hit.",
         "Build the Xoris combo before the heavy throw. Blood Rush and Weeping Wounds ride on it, so light throws into the pack first, then spend it on the detonation.",
-        "When a pack is too wide or too far for the throw, charge the Torid's Incarnon and sweep the beam instead; keep Desecrate and Roar running either way.",
+        "When a pack is too wide or too far for the throw, charge the Torid's Incarnon and sweep the beam instead. Keep Desecrate and Roar running either way.",
         "Keep seven shadows up while you work: they hold enemy attention at the chokepoint and take damage in your place."
       ],
       "pros": [
@@ -3530,7 +3530,7 @@
         "Confusion is not control: confused enemies still shoot, sometimes at Nyx, and Chaos does not stop a pack from advancing on an objective.",
         "Mind Control's pet has to be charged by shooting it: an uncharged controlled enemy is a bystander taking up the slot, and the charging shots are not hitting real targets.",
         "Blind Rage prices every cast up, and the whole plan, Chaos, Bolts and an infinite Absorb, runs on one energy bar: energy drought ends the panic room and the crowd control together.",
-        "Outside Absorb she is a light frame with no shield gate and no Helminth safety net; Rolling Guard is a window, not a layer."
+        "Outside Absorb she is a light frame with no shield gate and no Helminth safety net. Rolling Guard is a window, not a layer."
       ],
       "play": [
         "Chaos first in any real crowd: confused enemies shoot each other instead of Nyx, and every confused enemy in range feeds her passive, 40% critical chance on her guns up to 200%.",
@@ -3688,7 +3688,7 @@
         "Let the Mallet and Amp hold the room while you shoot: the Nataruk is the distance tool, charged shots into the packs the Mallet has bunched up.",
         "Prime with the Kuva Nukor before anything else needs killing up close: its statuses are what Galvanized Shot and the Xoris's Condition Overload cash in.",
         "Build the Xoris combo on the pack, then spend it on the heavy throw into the middle: Melee Influence spreads its Electricity statuses across everything standing nearby.",
-        "Stay near your own music. The kit's guns are for targets the Mallet cannot reach; the room itself belongs to the abilities."
+        "Stay near your own music. The kit's guns are for targets the Mallet cannot reach. The room itself belongs to the abilities."
       ],
       "pros": [
         "Three kill systems that do not compete: the Mallet works while you aim the Nataruk, and the Xoris throw clears what both leave standing.",
@@ -3733,7 +3733,7 @@
         "Let the Mallet and Amp hold the room while you shoot: the Nataruk is the distance tool, charged shots into the packs the Mallet has bunched up.",
         "Prime with the Kuva Nukor before anything else needs killing up close: its statuses are what Galvanized Shot and the Xoris's Condition Overload cash in.",
         "Build the Xoris combo on the pack, then spend it on the heavy throw into the middle: Melee Influence spreads its Electricity statuses across everything standing nearby.",
-        "Stay near your own music. The kit's guns are for targets the Mallet cannot reach; the room itself belongs to the abilities."
+        "Stay near your own music. The kit's guns are for targets the Mallet cannot reach. The room itself belongs to the abilities."
       ],
       "pros": [
         "Three kill systems that do not compete: the Mallet works while you aim the Nataruk, and the Xoris throw clears what both leave standing.",
@@ -3765,7 +3765,7 @@
       ],
       "cons": [
         "Adaptation starts at zero every fight. The first seconds in a new pack, before resistances stack, are when this build is softest.",
-        "Blind Rage with no efficiency mod makes the opener expensive; a Nullifier reset means re-buying the whole setup at Blind Rage prices.",
+        "Blind Rage with no efficiency mod makes the opener expensive. A Nullifier reset means re-buying the whole setup at Blind Rage prices.",
         "The Scuttlers are the engine, and the engine is ability-based: anything that shuts abilities down leaves you with the guns and no swarm.",
         "The directed swarm hit is a hold-cast aimed at one target. Miss the window or the aim and the build's biggest single hit is spent on empty ground."
       ]
@@ -3852,7 +3852,7 @@
       ],
       "cons": [
         "The death save only exists while Temporal Anchor is active. Die with it down or after it expires and there is no rewind, just a death.",
-        "The rewind takes you back to the anchor's position whether that ground is still safe or not; a camped anchor point is a trap you teleport into.",
+        "The rewind takes you back to the anchor's position whether that ground is still safe or not. A camped anchor point is a trap you teleport into.",
         "Blaze Artillery only fires where it faces. Packs that flank or arrive behind it get nothing from the build's turret.",
         "The Dispensary is stationary and pays out on a delay. Fast missions outrun it, and a pack that arrives before the first pickups print catches the build unfunded.",
         "Blind Rage taxes every cast, and this build casts constantly: Anchor, grenades, artillery and Dispensary all draw on one bar."
@@ -3872,7 +3872,7 @@
         "The Panzer primes Viral on its own and revives itself, adding a status layer that never needs your attention."
       ],
       "cons": [
-        "The Torid needs its Incarnon charged before it is the room clearer; an uncharged Torid and a cold artillery is a slow first ten seconds.",
+        "The Torid needs its Incarnon charged before it is the room clearer. An uncharged Torid and a cold artillery is a slow first ten seconds.",
         "The Nikana's combo is a meter: stop swinging to manage devices and Blood Rush drains back to nothing.",
         "Everything in this kit is placed or charged: artillery, Dispensary, Anchor, Incarnon. Missions that reward constant motion tax all four at once.",
         "No hitscan: flyers and distant targets are the Laetum's projectile work or nothing."
@@ -3897,7 +3897,7 @@
       ],
       "cons": [
         "The death save only exists while Temporal Anchor is active. Die with it down or after it expires and there is no rewind, just a death.",
-        "The rewind takes you back to the anchor's position whether that ground is still safe or not; a camped anchor point is a trap you teleport into.",
+        "The rewind takes you back to the anchor's position whether that ground is still safe or not. A camped anchor point is a trap you teleport into.",
         "Blaze Artillery only fires where it faces. Packs that flank or arrive behind it get nothing from the build's turret.",
         "The Dispensary is stationary and pays out on a delay. Fast missions outrun it, and a pack that arrives before the first pickups print catches the build unfunded.",
         "Blind Rage taxes every cast, and this build casts constantly: Anchor, grenades, artillery and Dispensary all draw on one bar."
@@ -3917,7 +3917,7 @@
         "The Panzer primes Viral on its own and revives itself, adding a status layer that never needs your attention."
       ],
       "cons": [
-        "The Torid needs its Incarnon charged before it is the room clearer; an uncharged Torid and a cold artillery is a slow first ten seconds.",
+        "The Torid needs its Incarnon charged before it is the room clearer. An uncharged Torid and a cold artillery is a slow first ten seconds.",
         "The Nikana's combo is a meter: stop swinging to manage devices and Blood Rush drains back to nothing.",
         "Everything in this kit is placed or charged: artillery, Dispensary, Anchor, Incarnon. Missions that reward constant motion tax all four at once.",
         "No hitscan: flyers and distant targets are the Laetum's projectile work or nothing."
@@ -3989,7 +3989,7 @@
         "Mesmer Skin is a charge count, not a duration. Focus fire strips charges fast, and the moment they hit zero you are a frame with no survival ability until the recast lands.",
         "A Nullifier bubble takes the skin, the Roar and the thralls' allegiance in one touch: the full restart is expensive at Blind Rage and Transient Fortitude prices.",
         "The horde starts empty every mission. Early rooms, before thralls spread, are this build's weakest minutes.",
-        "Danse Macabre is gone, replaced by Roar. There is no room-clearing beam dance to fall back on; the killing is your weapons' job.",
+        "Danse Macabre is gone, replaced by Roar. There is no room-clearing beam dance to fall back on. The killing is your weapons' job.",
         "Reave's real leech needs thralls to pass through. With no horde standing, it is a dash, not a heal."
       ]
     },
@@ -4008,7 +4008,7 @@
       ],
       "cons": [
         "The Torid is half a weapon before its Incarnon charge, and thralls holding a pack does not charge it for you.",
-        "The Xoris throw needs room and a built combo; cramped tiles and cast-heavy minutes both starve it.",
+        "The Xoris throw needs room and a built combo. Cramped tiles and cast-heavy minutes both starve it.",
         "No hitscan: flyers and distant targets are projectile work, and Mesmer Skin charges are spent standing still to aim.",
         "If the horde dies faster than it recruits, the kit loses its shield wall and its Reave fuel at the same time."
       ]
@@ -4034,7 +4034,7 @@
         "Mesmer Skin is a charge count, not a duration. Focus fire strips charges fast, and the moment they hit zero you are a frame with no survival ability until the recast lands.",
         "A Nullifier bubble takes the skin, the Roar and the thralls' allegiance in one touch: the full restart is expensive at Blind Rage and Transient Fortitude prices.",
         "The horde starts empty every mission. Early rooms, before thralls spread, are this build's weakest minutes.",
-        "Danse Macabre is gone, replaced by Roar. There is no room-clearing beam dance to fall back on; the killing is your weapons' job.",
+        "Danse Macabre is gone, replaced by Roar. There is no room-clearing beam dance to fall back on. The killing is your weapons' job.",
         "Reave's real leech needs thralls to pass through. With no horde standing, it is a dash, not a heal."
       ]
     },
@@ -4053,7 +4053,7 @@
       ],
       "cons": [
         "The Torid is half a weapon before its Incarnon charge, and thralls holding a pack does not charge it for you.",
-        "The Xoris throw needs room and a built combo; cramped tiles and cast-heavy minutes both starve it.",
+        "The Xoris throw needs room and a built combo. Cramped tiles and cast-heavy minutes both starve it.",
         "No hitscan: flyers and distant targets are projectile work, and Mesmer Skin charges are spent standing still to aim.",
         "If the horde dies faster than it recruits, the kit loses its shield wall and its Reave fuel at the same time."
       ]
@@ -4063,7 +4063,7 @@
     "build": {
       "play": [
         "Charge through the biggest pack you can find before you cast Iron Skin: Ironclad Charge raises your Armor by 50% for every enemy hit for 10s, and Iron Skin is priced off the armor you have when you cast it.",
-        "Cast Iron Skin immediately after the Charge, while the armor buff is up. That order is the build; skin first and charge second wastes it.",
+        "Cast Iron Skin immediately after the Charge, while the armor buff is up. That order is the build. Skin first and charge second wastes it.",
         "Keep Roar active for you and the squad: it is a flat damage increase for every nearby Warframe's weapons.",
         "Stomp when a pack is stripping your skin faster than you like: it holds enemies in stasis and buys the recast window.",
         "Recast Iron Skin with Iron Shrapnel when the old skin is nearly spent: the recast detonates what is left of it as Puncture damage and knocks enemies down."
@@ -4078,7 +4078,7 @@
       "cons": [
         "Iron Skin is a pool, not a state. High-level focus fire eats it, and when it breaks mid-pack you are recasting under fire with nothing between you and the next hit.",
         "The Ironclad Charge buff lasts 10s. Charge too early, get knocked off line, or cast skin after it lapses and the skin is built on base armor instead.",
-        "Recasting early throws the remaining skin away unless the Shrapnel detonation lands on something; skin management is a timing game, not a spam button.",
+        "Recasting early throws the remaining skin away unless the Shrapnel detonation lands on something. Skin management is a timing game, not a spam button.",
         "Blind Rage makes the opener cost real energy: Charge, Skin and Roar back to back is the whole bar if you arrive dry.",
         "Stomp holds enemies but does not kill them. When the stasis ends, everything you froze resumes at once."
       ]
@@ -4108,7 +4108,7 @@
     "build": {
       "play": [
         "Charge through the biggest pack you can find before you cast Iron Skin: Ironclad Charge raises your Armor by 50% for every enemy hit for 10s, and Iron Skin is priced off the armor you have when you cast it.",
-        "Cast Iron Skin immediately after the Charge, while the armor buff is up. That order is the build; skin first and charge second wastes it.",
+        "Cast Iron Skin immediately after the Charge, while the armor buff is up. That order is the build. Skin first and charge second wastes it.",
         "Keep Roar active: it is a flat damage increase for every nearby Warframe's weapons, yours included.",
         "Keep Nourish running alongside it: while it digests, your attacks carry Viral and energy sources give more energy, and both buffs extend to the squad.",
         "Watch the skin, not the clock. When it is nearly spent, Charge a fresh pack to rebuild the armor buff and recast at the higher price."
@@ -4123,7 +4123,7 @@
       "cons": [
         "Iron Skin is a pool, not a state. High-level focus fire eats it, and when it breaks mid-pack you are recasting under fire with nothing between you and the next hit.",
         "The Ironclad Charge buff lasts 10s. Charge too early, get knocked off line, or cast skin after it lapses and the skin is built on base armor instead.",
-        "Rhino Stomp is gone, replaced by Nourish. There is no room-freeze panic button in this build; when a pack turns on you, the answer is the skin and your guns.",
+        "Rhino Stomp is gone, replaced by Nourish. There is no room-freeze panic button in this build. When a pack turns on you, the answer is the skin and your guns.",
         "Two buffs to babysit: Roar and Nourish expire on their own timers, and a Nullifier takes both plus the skin in one touch.",
         "The opener is three casts deep at Blind Rage prices. Arrive at a pack with a dry bar and the sequence starts with whatever you can afford, not with the skin."
       ]
@@ -4258,7 +4258,7 @@
       "cons": [
         "The combo is two casts deep. Enemies your squad kills between Sow and Reap die un-detonated, and the seed was spent for nothing.",
         "The Death Well starts empty every mission: Exalted Shadow is earned, never available at the door, and early rooms are this build's weakest.",
-        "Gloom is gone, replaced by Roar. There is no slow field and no lifesteal safety net; if a pack turns on Sevagoth himself, the answer is the decoy work of Reap and your guns, not a zone.",
+        "Gloom is gone, replaced by Roar. There is no slow field and no lifesteal safety net. If a pack turns on Sevagoth himself, the answer is the decoy work of Reap and your guns, not a zone.",
         "The detonations need the pack bunched: spread enemies waste the radial percentage damage and break Dark Propagation's 15m chain.",
         "Blind Rage and Transient Fortitude make the Sow-Reap-Roar rotation expensive, and the Well does not pay energy back."
       ]
@@ -4279,7 +4279,7 @@
       ],
       "cons": [
         "The kit has two meters that both start empty, the Death Well and every weapon's combo or charge, so the first room is fought at the kit's floor.",
-        "The Xoris throw needs room to fly; tight tiles bounce it, and the combo drains while you cast the Sow-Reap rotation.",
+        "The Xoris throw needs room to fly. Tight tiles bounce it, and the combo drains while you cast the Sow-Reap rotation.",
         "The Burston is a headshot build or it is nothing: body shots waste Acuity, Scope and Deadhead together.",
         "When the Well is empty and the Shadow is down, the kit is three good weapons with no exalted layer, and Overguard targets are the Laetum's job alone."
       ]
@@ -4325,7 +4325,7 @@
       ],
       "cons": [
         "The kit has two meters that both start empty, the Death Well and every weapon's combo or charge, so the first room is fought at the kit's floor.",
-        "The Xoris throw needs room to fly; tight tiles bounce it, and the combo drains while you cast the Sow-Reap rotation.",
+        "The Xoris throw needs room to fly. Tight tiles bounce it, and the combo drains while you cast the Sow-Reap rotation.",
         "The Burston is a headshot build or it is nothing: body shots waste Acuity, Scope and Deadhead together.",
         "When the Well is empty and the Shadow is down, the kit is three good weapons with no exalted layer, and Overguard targets are the Laetum's job alone."
       ]
@@ -4335,9 +4335,9 @@
     "build": {
       "play": [
         "Enter on a full Death Well and work fast: the summon drains the Well at 1% per second, and Preparation means you start with a full 150 Energy, so the opening is Embrace to gather and lift the pack, Death's Harvest to mark it vulnerable, then Consume and the Claws through it.",
-        "Keep Death's Harvest up on anything tanky before you spend Claws time on it; the vulnerability is the multiplier the whole form is built around, and at 171.5% Duration it stays up.",
+        "Keep Death's Harvest up on anything tanky before you spend Claws time on it. The vulnerability is the multiplier the whole form is built around, and at 171.5% Duration it stays up.",
         "Consume is your heal as well as your dash: it lifesteals on hit, so dash through enemies, not away from them, when the pool dips.",
-        "Reunite before the Well runs dry if Sevagoth's body is somewhere safe; if the Shadow dies, the summon ends on the spot, so do not spend its last seconds at the far end of the map from the body."
+        "Reunite before the Well runs dry if Sevagoth's body is somewhere safe. If the Shadow dies, the summon ends on the spot, so do not spend its last seconds at the far end of the map from the body."
       ],
       "pros": [
         "A 950-Armor, 740-Health body (floors, before the Umbral set bonus) with a 5 s invulnerable entry makes this the tankiest exalted form in the game, and it arrives with a full Energy pool.",
@@ -4347,16 +4347,16 @@
       "cons": [
         "The form lives on Sevagoth's Death Well (1% per second), not on this build: when the Well empties, the build leaves with it, and only Sevagoth's own play refills it.",
         "Narrow Minded's Range tax is real even after Stretch (79%): Embrace gathers a smaller pack than Sevagoth's own kit does, so the form plays close and central.",
-        "The Shadow has no arcane slots of its own and no ranged option; nullifiers and distance are answered by leaving the form, not by anything in this build."
+        "The Shadow has no arcane slots of its own and no ranged option. Nullifiers and distance are answered by leaving the form, not by anything in this build."
       ]
     },
     "loadout": {
       "play": [
         "Prime the room before you change: while Sevagoth is up, Sow and the guns paint statuses, because the Shadow Claws Prime run Condition Overload and pay for every status already standing when the form takes over.",
-        "Take the form on a full Well and open in order: Embrace gathers and lifts the pack, Death's Harvest marks it vulnerable, then the Claws go through it — Preparation fills the 150 Energy pool on entry, so the whole opening is castable the second the form lands.",
+        "Take the form on a full Well and open in order. Embrace gathers and lifts the pack, Death's Harvest marks it vulnerable, then the Claws go through it. Preparation fills the 150 Energy pool on entry, so the whole opening is castable the second the form lands.",
         "Cast while you claw: Melee Exposure pays 60% Corrosive damage per ability cast onto the Claws' strikes, stacking to 240%, so Embrace and Death's Harvest refreshes are damage casts, not upkeep.",
         "Spend the guns on their own jobs while Sevagoth holds the field: the Burston Prime is the weak-point build for range, the Laetum is the Overguard answer, and the Xoris throw clears the bunched middle that Sow gathers.",
-        "Reunite on your terms: the form's clock is the Death Well, not the fight, so leave while Sevagoth's body is safe — a Shadow that dies ends the summon on the spot."
+        "Reunite on your terms. The form's clock is the Death Well, not the fight, so leave while Sevagoth's body is safe. A Shadow that dies ends the summon on the spot."
       ],
       "pros": [
         "The form starts at full power, not on a ramp: 950 Armor and 740 Health floors, a 5-second invulnerable entry, and a full Energy pool on arrival.",
@@ -4367,7 +4367,7 @@
       "cons": [
         "Two clocks run against the form: the Death Well drains at 1% per second and the Claws' combo counter drains whenever it is not swinging, so the kit's best layer is always expiring.",
         "The Shadow cannot touch the guns: while the form is out, range and Overguard wait for Sevagoth, no matter how urgent they look.",
-        "Embrace gathers a smaller pack than Sevagoth's own kit does — 79% Range after Narrow Minded's tax — so the form plays close and central while spread targets wait their turn.",
+        "Embrace gathers a smaller pack than Sevagoth's own kit does, at 79% Range after Narrow Minded's tax, so the form plays close and central while spread targets wait their turn.",
         "The first room is fought at the kit's floor: the Well starts empty and the weapon counters start at zero, so the form this loadout is named for is earned, never available at the door."
       ]
     }
@@ -4376,7 +4376,7 @@
     "build": {
       "play": [
         "You play this form on Sevagoth's terms: it opens when his Death Well is full, and on his death it is the form that fights to collect the souls that resurrect him, so every second in it has a job.",
-        "Go straight to melee range and stay there. Steel Charge, the Umbral set and the Claws are all priced for claw distance; there is no ranged plan in this form.",
+        "Go straight to melee range and stay there. Steel Charge, the Umbral set and the Claws are all priced for claw distance. There is no ranged plan in this form.",
         "Lean on the health and armor while you work: Umbral Vitality and Umbral Fiber behind high strength are the form's whole defense, so keep killing rather than retreating.",
         "Preparation means the Shadow spawns with its maximum energy filled: spend the opening casts freely instead of rationing a cold bar.",
         "Narrow Minded is in the build on purpose: duration is long and range is small, so fight the pack in front of you and let Sevagoth's own kit handle the room."
@@ -4497,7 +4497,7 @@
       ],
       "cons": [
         "The Torid is half a weapon before its Incarnon charge, and Rally Point starts gathering the pack immediately: the first seconds are the kit's most exposed.",
-        "The Xoris throw needs room; the same chokepoints that gather packs for the beam cramp the throw's flight and detonation.",
+        "The Xoris throw needs room. The same chokepoints that gather packs for the beam cramp the throw's flight and detonation.",
         "No hitscan: flyers and far targets are projectile work while the pack you taunted is already arriving.",
         "The whole kit assumes enemies come to the taunt. Snipers and spread spawns that stay at range starve the beam, the throw and the strike together."
       ]
@@ -4542,7 +4542,7 @@
       ],
       "cons": [
         "The Torid is half a weapon before its Incarnon charge, and Rally Point starts gathering the pack immediately: the first seconds are the kit's most exposed.",
-        "The Xoris throw needs room; the same chokepoints that gather packs for the beam cramp the throw's flight and detonation.",
+        "The Xoris throw needs room. The same chokepoints that gather packs for the beam cramp the throw's flight and detonation.",
         "No hitscan: flyers and far targets are projectile work while the pack you taunted is already arriving.",
         "The whole kit assumes enemies come to the taunt. Snipers and spread spawns that stay at range starve the beam, the throw and the strike together."
       ]
@@ -4577,7 +4577,7 @@
         "Prime before you burn: sweep the Kuva Nukor across the pack first. Its Viral, Heat and Radiation statuses are what Lizzie's Galvanized Aptitude and the Nikana Prime cash in.",
         "Use the Torid as the standing room clearer. Charge its Incarnon form with a few hits, then hold the chaining beam down the lane the pack is coming through.",
         "Swap to Lizzie when Exalted Solo is charged and the pack is already painted: Galvanized Aptitude pays her per status standing on the target, so she shoots second, not first.",
-        "Protect the Nikana Prime's combo counter. Blood Rush and Weeping Wounds are its damage, so keep hitting something; a dropped counter is a full rebuild.",
+        "Protect the Nikana Prime's combo counter. Blood Rush and Weeping Wounds are its damage, so keep hitting something. A dropped counter is a full rebuild.",
         "Let the Panzer Vulpaphyla work on its own. Its spores spread Viral around it and it devolves and revives itself when it drops, so never stop a fight to rescue it."
       ],
       "pros": [
@@ -4707,7 +4707,7 @@
         "Fleeting Expertise guts her durations. Link and Blessing's damage reduction both run short, and the build lives or dies on recasts landing on time, every time.",
         "Everything she gives is Affinity Range or line-of-play limited. A squad that splits across the map gets nothing: no energy, no restore, no reduction.",
         "Blind Rage makes Blessing and Link expensive, and the opener after a Nullifier strips your buffs is a full-price restart under fire.",
-        "Caught with Link down, she is a healer with Umbral Vitality and a shield gate. The redirect is the defense; without it there is very little behind it."
+        "Caught with Link down, she is a healer with Umbral Vitality and a shield gate. The redirect is the defense. Without it there is very little behind it."
       ]
     },
     "loadout": {
@@ -5047,7 +5047,7 @@
         "The Xoris throw needs room and line of sight. Cramped tiles bounce it off walls and doorframes, and the detonation is hard to place in a tight corridor fight.",
         "No hitscan anywhere in the kit: flyers and distant targets are Torid beam work and a thrown glaive, both projectile answers to a hitscan problem.",
         "The Torid and the Xoris both want setup seconds, a charge on one and a priming pass for the other, so packs that die to a teammate first pay neither back.",
-        "Capacitance overshields and Brief Respite gating are the defense; when the casts stop, because the bar is empty or a Nullifier passed, the kit is a thrower standing in the open."
+        "Capacitance overshields and Brief Respite gating are the defense. When the casts stop, because the bar is empty or a Nullifier passed, the kit is a thrower standing in the open."
       ]
     }
   },
@@ -5078,9 +5078,9 @@
     "loadout": {
       "play": [
         "Prime before you cut: sweep the Kuva Nukor across the pack first. Its Viral, Heat and Radiation are what Galvanized Shot and the Nikana Prime's combo build cash in.",
-        "Use the Torid as the room clearer under Roar. Charge its Incarnon form with a few hits, then hold the beam across doorways and chokepoints; it chains through the pack on its own.",
+        "Use the Torid as the room clearer under Roar. Charge its Incarnon form with a few hits, then hold the beam across doorways and chokepoints. It chains through the pack on its own.",
         "Cast Discharge when the pack is densest and already primed: the paralyzed pack stands still for the beam, and Capacitance turns the cast into overshields while it works.",
-        "Protect the Nikana Prime's combo counter. Blood Rush and Weeping Wounds are its damage, so keep hitting something; a dropped counter is a full rebuild.",
+        "Protect the Nikana Prime's combo counter. Blood Rush and Weeping Wounds are its damage, so keep hitting something. A dropped counter is a full rebuild.",
         "Let the Panzer Vulpaphyla work on its own. Its spores spread Viral around it and it devolves and revives itself when it drops, so never stop a fight to rescue it."
       ],
       "pros": [
@@ -5309,8 +5309,8 @@
       "play": [
         "Prime before you cut: sweep the Kuva Nukor across the pack first. Its Viral, Heat and Radiation are what Galvanized Shot and the Nikana Prime's combo build cash in, for you and for the twin covering you.",
         "Split the work with the twin on purpose: shoot and it melees, or cut and it lays covering fire, so call the stance by choosing your own weapon first.",
-        "Use the Torid as the room clearer. Charge its Incarnon form with a few hits, then hold the beam across doorways and chokepoints; it chains through the pack on its own.",
-        "Protect the Nikana Prime's combo counter. Blood Rush and Weeping Wounds are its damage, so keep hitting something; a dropped counter is a full rebuild.",
+        "Use the Torid as the room clearer. Charge its Incarnon form with a few hits, then hold the beam across doorways and chokepoints. It chains through the pack on its own.",
+        "Protect the Nikana Prime's combo counter. Blood Rush and Weeping Wounds are its damage, so keep hitting something. A dropped counter is a full rebuild.",
         "Let the Panzer Vulpaphyla work on its own. Its spores spread Viral around it and it devolves and revives itself when it drops, so never stop a fight to rescue it."
       ],
       "pros": [
@@ -5355,8 +5355,8 @@
       "play": [
         "Prime before you cut: sweep the Kuva Nukor across the pack first. Its Viral, Heat and Radiation are what Galvanized Shot and the Nikana Prime's combo build cash in, for you and for the twin covering you.",
         "Split the work with the twin on purpose: shoot and it melees, or cut and it lays covering fire, so call the stance by choosing your own weapon first.",
-        "Use the Torid as the room clearer. Charge its Incarnon form with a few hits, then hold the beam across doorways and chokepoints; it chains through the pack on its own.",
-        "Protect the Nikana Prime's combo counter. Blood Rush and Weeping Wounds are its damage, so keep hitting something; a dropped counter is a full rebuild.",
+        "Use the Torid as the room clearer. Charge its Incarnon form with a few hits, then hold the beam across doorways and chokepoints. It chains through the pack on its own.",
+        "Protect the Nikana Prime's combo counter. Blood Rush and Weeping Wounds are its damage, so keep hitting something. A dropped counter is a full rebuild.",
         "Let the Panzer Vulpaphyla work on its own. Its spores spread Viral around it and it devolves and revives itself when it drops, so never stop a fight to rescue it."
       ],
       "pros": [
@@ -5630,9 +5630,9 @@
     "loadout": {
       "play": [
         "Prime before you cut: sweep the Kuva Nukor across the pack first. Its Viral, Heat and Radiation are what Galvanized Shot and the Nikana Prime's combo build cash in.",
-        "Use the Torid as the room clearer from the air. Charge its Incarnon form with a few hits, then hold the beam down into the pack and the Tornado funnels; it chains through both on its own.",
+        "Use the Torid as the room clearer from the air. Charge its Incarnon form with a few hits, then hold the beam down into the pack and the Tornado funnels. It chains through both on its own.",
         "Shoot Tornado funnels before open ground: engulfed enemies take extra damage from every hit, so the beam and the blade both pay more inside the funnel than outside it.",
-        "Protect the Nikana Prime's combo counter when you land and cut. Blood Rush and Weeping Wounds are its damage, so keep hitting something; a dropped counter is a full rebuild.",
+        "Protect the Nikana Prime's combo counter when you land and cut. Blood Rush and Weeping Wounds are its damage, so keep hitting something. A dropped counter is a full rebuild.",
         "Let the Panzer Vulpaphyla work below you. Its spores spread Viral around it and it devolves and revives itself when it drops, so never land just to rescue it."
       ],
       "pros": [
