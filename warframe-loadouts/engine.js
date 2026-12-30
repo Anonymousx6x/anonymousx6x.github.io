@@ -38,7 +38,7 @@
   }
 
   function relation(modPol, slotPol) {
-    if (!slotPol || !modPol) return "none";
+    if (!slotPol || slotPol === "?" || !modPol) return "none";
     if (slotPol === "*") return modPol === "U" ? "none" : "match";
     return slotPol === modPol ? "match" : "mismatch";
   }
@@ -322,11 +322,12 @@
   // Innate polarities of an item, in the shape the editor uses: frames
   // carry an aura polarity, melee and companion claws a stance/posture
   // polarity, companions carry 10 slots and everything else 8.
+  function knownPol(p) { return !p || p === "?" ? "" : p; }
   function innateOf(item) {
     if (!item) return { top: "", exilus: "", slots: [] };
     const n = item.k === "companion" ? 10 : 8;
     const sl = (item.pl || []).slice(0, n); while (sl.length < n) sl.push("");
-    return { top: item.k === "warframe" ? item.a || "" : (item.k === "melee" || item.k === "companionWeapon") ? item.st || "" : "", exilus: item.ex || "", slots: sl };
+    return { top: knownPol(item.k === "warframe" ? item.a || "" : (item.k === "melee" || item.k === "companionWeapon") ? item.st || "" : ""), exilus: knownPol(item.ex || ""), slots: sl.map(knownPol) };
   }
 
   // The config a published Quick Build record describes, built the one
