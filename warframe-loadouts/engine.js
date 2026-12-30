@@ -209,17 +209,14 @@
       states = next;
     });
     let best = null;
-    // Umbral Forma is a last resort: a candidate that spends one is
-    // only eligible when no candidate without one fits the identical
-    // mod set at identical ranks. A fitting no-Umbra candidate beats
-    // every Umbra candidate outright, whatever the totals; Umbra
-    // candidates compete only among themselves.
+    // Umbral Forma is a last resort. Prefer the fitting layout with
+    // the fewest Umbral Forma, even when that layout spends more
+    // regular Forma. Only after the Umbral count ties, prefer the
+    // lower total Forma, then the higher remaining capacity.
     function isBetter(cand, cur) {
       if (!cur) return true;
-      const candU = cand.umbra > 0, curU = cur.umbra > 0;
-      if (candU !== curU) return !candU;
-      if (cand.total !== cur.total) return cand.total < cur.total;
       if (cand.umbra !== cur.umbra) return cand.umbra < cur.umbra;
+      if (cand.total !== cur.total) return cand.total < cur.total;
       return cand.remaining > cur.remaining;
     }
     states.forEach((st, key) => {
