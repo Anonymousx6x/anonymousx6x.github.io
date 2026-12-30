@@ -1,6 +1,6 @@
 {
   "meta": {
-    "note": "How to play guides, keyed by frame slug. Each frame carries a 'build' guide for its God build and a 'loadout' guide for its entire loadout. Every line is a must-know: it changes how the build is played, or it does not belong. Written from the published app builds only."
+    "note": "How to play guides, keyed by frame slug. Each frame carries a 'build' guide for its God build and a 'loadout' guide for its entire loadout. Every line is a must-know: it changes how the build is played, or it does not belong. Written from the builds published on this site only."
   },
   "ash": {
     "build": {
@@ -741,7 +741,7 @@
     "build": {
       "cons": [
         "Nothing in the kit pays on unmarked enemies. New spawns arriving between Doom casts take no revisited damage, no doubled crits and no Cavalry strip until you mark them.",
-        "Dagath is light: 566 health and 125 armor on the app's own stats. Adaptation only protects after you have taken hits, so the first burst of a fight lands at full value.",
+        "Dagath is light: 566 health and 125 armor on the site's own stats. Adaptation only protects after you have taken hits, so the first burst of a fight lands at full value.",
         "Grave Spirit's escape is a brief spectral window, not a defense layer. Once it has saved you, you are a soft frame with a dodge until it is back.",
         "Blind Rage taxes a four-cast rotation. Doom, scythes, Grave Spirit upkeep and Cavalry together can empty the bar, and an unmarked pack fought on an empty bar is just a gun fight.",
         "The loop needs enemies in ability range around you. Spread-out maps and distant shooters give Doom nothing to spread through, and the build's whole doubling engine idles."
@@ -833,7 +833,7 @@
     "build": {
       "cons": [
         "At full meter, Immolation eats energy to stay alive, and Blind Rage already made every cast expensive. Hit zero energy and the armor and the damage go together.",
-        "Ember is light underneath: 270 health, 270 shields, 135 armor on the app's stats. The reduction is the plan; when Immolation is down or vented, she is a soft frame in the open.",
+        "Ember is light underneath: 270 health, 270 shields, 135 armor on the site's stats. The reduction is the plan; when Immolation is down or vented, she is a soft frame in the open.",
         "Inferno's meteors crash down in front of her. Enemies behind cover, behind her, or on high ground are outside the cast, and she has to reposition to reach them.",
         "Fireball is the weakest slot and this build keeps it: one projectile, one target, on a frame whose other casts all work in areas.",
         "The passive and Growing Power both need Heat already standing on enemies. The first seconds of a fight, before anything is burning, are her weakest seconds."
@@ -1202,7 +1202,7 @@
         "Avalanche is a snapshot. Enemies who spawn or arrive after the cast are unfrozen, unprimed and paying no Overguard until the next cast, so the build's power pulses instead of flowing.",
         "Snow Globe does not move. Mobile missions, Capture and Rescue especially, leave the build's best defense standing in an empty room behind you.",
         "The exilus is Power Drift, not Primed Sure Footed: knockdowns land, and a knocked-down Frost mid-Avalanche is a cast that does not happen.",
-        "Frost is slow: 0.95 sprint speed on the app's stats, the slowest kind of frame, on a build that has to be near the pack to freeze it. Getting there is part of every fight."
+        "Frost is slow: 0.95 sprint speed on the site's stats, the slowest kind of frame, on a build that has to be near the pack to freeze it. Getting there is part of every fight."
       ],
       "play": [
         "Avalanche is the opener and the engine. Cast it on the pack first: it freezes everything in its radius, and frozen is the state the whole build is priced around.",
@@ -1546,7 +1546,7 @@
         "No precision weapon anywhere. Flyers, distant shooters and small weak points are slow work for rockets, a beam and two short swords.",
         "The Acceltra Prime burns its 48-round magazine fast under Redline. Reload windows land mid-pack if you hold the trigger.",
         "The Dual Ichor's combo is a third upkeep beside Roar and the battery. Drop any one of the three and that layer of the kit goes quiet.",
-        "The Nukor's value depends on its progenitor element, which the app build assumes as printed. A differently rolled Nukor leaves the status list shorter than the build prices."
+        "The Nukor's value depends on its progenitor element, which the build on this site assumes as printed. A differently rolled Nukor leaves the status list shorter than the build prices."
       ],
       "play": [
         "Paint packs with the Kuva Nukor first. Its chained beam lays down the status list that Galvanized Shot and the Dual Ichor's Condition Overload both cash in.",

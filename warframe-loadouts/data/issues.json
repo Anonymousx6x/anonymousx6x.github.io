@@ -5,7 +5,7 @@
     "updated": "2026-12-21"
   },
   "title": "Known Issues",
-  "intro": "In-game Warframe bugs, unintended interactions, and exploits for Update 45: Tau. This list tracks the game itself, not website or app glitches.",
+  "intro": "In-game Warframe bugs, unintended interactions, and exploits for Update 45: Tau. This list tracks the game itself, not glitches on this website.",
   "patch": "Hotfix 45.0.5.1",
   "updated": "2026-12-21",
   "source": "https://forums.warframe.com/topic/1534579-known-issues-tau/",
@@ -20,7 +20,7 @@
       "patch": "Hotfix 45.0.5.1",
       "affected": ["Brysko", "Laika", "Tenacious Bond", "Reinforced Bond", "Companions"],
       "summary": "Digital Extremes confirmed a performance hit when Reinforced Bond and Tenacious Bond are equipped on more than one companion, notably Brysko's Laika plus the player's companion. The workaround is to unequip those mods from Laika and the companion until a fix ships. DE said Khora's Venari paired with another companion looked unaffected in their tests.",
-      "impact_on_builds": "Companion ladders in this app already keep Tenacious Bond only on Venari and Venari Prime, and they do not seat Reinforced Bond. If you play Brysko, leave both Bond mods off Laika and your companion until DE patches the performance issue.",
+      "impact_on_builds": "Companion ladders on this site already keep Tenacious Bond only on Venari and Venari Prime, and they do not seat Reinforced Bond. If you play Brysko, leave both Bond mods off Laika and your companion until DE patches the performance issue.",
       "symptoms": ["fps drop", "performance", "framerate", "bond mods"],
       "source": "https://forums.warframe.com/topic/1538986-psa-performance-issues-caused-by-reinforced-bond-and-tenacious-bond-investigating-workaround/"
     },

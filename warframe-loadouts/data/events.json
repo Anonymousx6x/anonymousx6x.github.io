@@ -4836,7 +4836,7 @@
          ],
          "loadout": {
             "kind": "none",
-            "reason": "Tennobaum is a gifting event, so the app does not offer a combat loadout for it."
+            "reason": "Tennobaum is a gifting event, so the site does not offer a combat loadout for it."
          }
       },
       {
@@ -4863,7 +4863,7 @@
          ],
          "loadout": {
             "kind": "none",
-            "reason": "Recent Lunar Renewal runs are Market bundles, so the app does not offer a combat loadout for it."
+            "reason": "Recent Lunar Renewal runs are Market bundles, so the site does not offer a combat loadout for it."
          }
       },
       {
@@ -4887,7 +4887,7 @@
          ],
          "loadout": {
             "kind": "none",
-            "reason": "Leap of the Lotus is a Market event, so the app does not offer a combat loadout for it."
+            "reason": "Leap of the Lotus is a Market event, so the site does not offer a combat loadout for it."
          }
       },
       {
@@ -4910,7 +4910,7 @@
          ],
          "loadout": {
             "kind": "none",
-            "reason": "St. Patrick's Day is a Market item, so the app does not offer a combat loadout for it."
+            "reason": "St. Patrick's Day is a Market item, so the site does not offer a combat loadout for it."
          }
       },
       {
@@ -4936,7 +4936,7 @@
          ],
          "loadout": {
             "kind": "none",
-            "reason": "Recent Anniversary rewards are cosmetic Dex items, and the wiki lists no fixed mission for them, so the app does not offer a combat loadout for it."
+            "reason": "Recent Anniversary rewards are cosmetic Dex items, and the wiki lists no fixed mission for them, so the site does not offer a combat loadout for it."
          }
       },
       {
@@ -4961,7 +4961,7 @@
          ],
          "loadout": {
             "kind": "none",
-            "reason": "Conquera is a charity event with Twitch drops and donation goals, so the app does not offer a combat loadout for it."
+            "reason": "Conquera is a charity event with Twitch drops and donation goals, so the site does not offer a combat loadout for it."
          }
       },
       {
@@ -4985,7 +4985,7 @@
          ],
          "loadout": {
             "kind": "none",
-            "reason": "Moframe is a cosmetic event, so the app does not offer a combat loadout for it."
+            "reason": "Moframe is a cosmetic event, so the site does not offer a combat loadout for it."
          }
       }
    ]
