@@ -982,7 +982,7 @@
     if (!drop && !farm && state.drops && state.drops.stats && Array.isArray(state.drops.stats.abilities)) {
       const ab = state.drops.stats.abilities.find((a) => cleanName(a.name) === name);
       if (ab && ab.frame === "Helminth") {
-        drop = { name, fastest: "Unlocked from the Helminth itself as it gains Metamorphosis ranks", sources: [{ kind: "note", place: "Helminth (Orbiter)", detail: "One of the Helminth's own abilities, unlocked as the Helminth gains Metamorphosis ranks from feeding and subsuming. It is not farmed from a Warframe; once unlocked, any Warframe can equip it through the Helminth." }] };
+        drop = { name, fastest: "Unlocked from the Helminth itself as it gains Metamorphosis ranks", sources: [{ kind: "note", place: "Helminth (Orbiter)", detail: "One of the Helminth's own abilities, unlocked as the Helminth gains Metamorphosis ranks from feeding and subsuming. It is not farmed from a Warframe. Once unlocked, any Warframe can equip it through the Helminth." }] };
         abilityTitle = true;
       } else if (ab && ab.frame) {
         const frameDrop = lookupDrop(dropKeyFor(ab.frame)) || lookupDrop(dropKeyFor(String(ab.frame).replace(/ Prime$/, "")));

@@ -1721,7 +1721,6 @@
       <p class="muted small why-numbers">Why these numbers? They are worked out from the base stats through the mods on this card. <a href="#learn/modding">How the math works</a></p>
       <div class="shard-block">${shardRowForBuild(b)}</div>
       <p class="muted" style="margin:8px 0 4px">Mods</p><ul class="modlist">${mods}</ul>
-      ${b.kind !== "warframe" && b.bestRiven && window.WFUI && window.WFUI.formatBestRiven ? `<p class="muted small">${esc(window.WFUI.formatBestRiven(b.bestRiven))}</p>` : ""}
       <p class="muted" style="margin:10px 0 4px">Where the Forma go</p><ol class="forma-steps">${steps}</ol>
       <p class="muted small">Claimed count: ${esc(b.claimed || "not stated")}. Source: ${esc(window.WFUI && window.WFUI.formatSource ? window.WFUI.formatSource(b.source) : "")}</p>
       <div class="card-acts">

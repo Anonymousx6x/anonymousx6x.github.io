@@ -465,19 +465,6 @@
     if (/wfbotd|\.md\b|digest-|\/workspace\/|(?:^|[\s(])(?:[\w.-]+\/)+[\w.-]+|[\\]/.test(s)) return true;
     return false;
   }
-  function formatBestRiven(info) {
-    if (!info) return "";
-    if (typeof info === "string") return info;
-    const pos = (info.positives || []).map((x) => String(x || "").trim()).filter(Boolean);
-    if (!pos.length) return "";
-    const posText = pos.length === 1 ? pos[0]
-      : pos.length === 2 ? pos[0] + " and " + pos[1]
-      : pos.slice(0, -1).join(", ") + ", and " + pos[pos.length - 1];
-    const neg = info.negative ? ", with a harmless negative such as " + info.negative : "";
-    const opt = info.community ? "optional, community-recommended" : "optional";
-    return "Best riven roll to look for (" + opt + "): " + posText + neg + ". All rivens use the same value range since Hotfix 44.1.3.";
-  }
-
   function formatSource(raw, label) {
     const text = String(raw || "").trim();
     const named = String(label || "").trim();
@@ -602,7 +589,6 @@
       if (piece.forma) bits.push(typeof piece.forma === "string" ? piece.forma : (piece.forma.total + " Forma"));
       if (piece.capacity) bits.push(piece.capacity);
       if (piece.rivenNote) bits.push(piece.rivenNote);
-      if (piece.bestRiven) bits.push(formatBestRiven(piece.bestRiven));
       return bits.length ? `<p><strong>${esc(label)}.</strong> ${esc(bits.join(". "))}.</p>` : "";
     };
     const formaBlock = [];
@@ -1114,7 +1100,7 @@
       title: "Archimedea"
     },
     Sortie: {
-      text: "Sorties can add daily conditions, including limits such as assault rifle, shotgun, bow, sniper, secondary, or melee only. Those change every day, so no single weapon loadout always fits. The Warframes below can be used in a Sortie; adjust weapons to today's modifiers.",
+      text: "Sorties can add daily conditions, including limits such as assault rifle, shotgun, bow, sniper, secondary, or melee only. Those change every day, so no single weapon loadout always fits. The Warframes below can be used in a Sortie. Adjust weapons to today's modifiers.",
       url: "https://wiki.warframe.com/w/Sortie",
       title: "Sortie"
     }
@@ -1133,7 +1119,7 @@
     bonusList, bonusById, bonusByIdResolved, emptyShards, formatShard, shardTotals, shardSetLines, shardIneligible, formatSource, shardColors: () => (shardData && shardData.colors) || [],
     shardSource: () => (shardData && shardData.source) || "https://wiki.warframe.com/w/Archon_Shard",
     getGuide, renderGuideBody, renderActivityGuide, renderHelp, renderIssues, hasIssues, getIssues, ensureIssues, issuesLoaded, isHeldLoadout, isFilledLoadout,
-    openModal, closeModal, bindModals, esc, ensureWideFiltersOpen, isWideFilters, contextFor, scoreBuild, assembleKit, assembleLoadout, emptyLoadout, vehicleSlotNames, pickBestKit, listFittingKits, listAlsoFits, fitReason, exactTags, alsoTagSet, allModeTags, modeNote, emptyModeReason, emptyModeCite, dateValue, shareWriteup, formatSource, formatBestRiven, looksLikePath
+    openModal, closeModal, bindModals, esc, ensureWideFiltersOpen, isWideFilters, contextFor, scoreBuild, assembleKit, assembleLoadout, emptyLoadout, vehicleSlotNames, pickBestKit, listFittingKits, listAlsoFits, fitReason, exactTags, alsoTagSet, allModeTags, modeNote, emptyModeReason, emptyModeCite, dateValue, shareWriteup, formatSource, looksLikePath
   };
   root.WFUI = api;
 })(typeof window !== "undefined" ? window : globalThis);

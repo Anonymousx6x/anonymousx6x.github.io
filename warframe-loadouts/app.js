@@ -235,7 +235,6 @@ function renderModLines(build) {
     ${source ? `<p class="muted small">Source: ${escapeHtml(source)}</p>` : ""}
     <p class="muted" style="margin-top:8px">Mods</p>${list}
     ${arc}${shards}${shardWhy}
-    ${(UI().formatBestRiven && build.bestRiven) ? `<p class="muted small">${escapeHtml(UI().formatBestRiven(build.bestRiven))}</p>` : ""}
     <p class="kit-actions"><button type="button" class="act" data-openbuild="${escapeHtml(build.id)}">Open in Build Your Own</button>
        <button type="button" class="act" data-guide-build="${escapeHtml(build.id)}">How to use this build</button></p>`;
 }
@@ -541,7 +540,6 @@ function renderActivityPiece(label, piece, kind) {
   if (dash(piece.capacity)) add("Capacity", piece.capacity);
   const dl = kv.length ? `<dl class="kv">${kv.join("")}</dl>` : "";
   const note = dash(piece.rivenNote || piece.notes) ? `<p class="muted small">${escapeHtml(piece.rivenNote || piece.notes)}</p>` : "";
-  const best = (UI().formatBestRiven && piece.bestRiven) ? `<p class="muted small">${escapeHtml(UI().formatBestRiven(piece.bestRiven))}</p>` : "";
   return `<article class="loadout-slot" data-slot="${escapeHtml(kind || label)}">
     <h4>${escapeHtml(label)}: ${escapeHtml(name)}</h4>
     ${dl}
@@ -549,7 +547,6 @@ function renderActivityPiece(label, piece, kind) {
     ${renderPlainMods(piece.mods)}
     ${renderShardLines(piece.shards)}
     ${note}
-    ${best}
   </article>`;
 }
 
@@ -615,7 +612,6 @@ function renderFilledLoadout(title, found, opts) {
     posture: (b.companion && b.companion.posture) || "",
     forma: (b.companion && b.companion.weaponForma) || "",
     capacity: (b.companion && b.companion.weaponCapacity) || "",
-    bestRiven: (b.companion && b.companion.weaponBestRiven) || null,
     notes: (b.companion && b.companion.weaponNotes) || "",
     arcanes: (b.companion && b.companion.weaponArcanes) || [],
     arcane: (b.companion && b.companion.weaponArcane) || ""
