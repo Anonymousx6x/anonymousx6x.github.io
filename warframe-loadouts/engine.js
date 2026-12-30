@@ -38,7 +38,7 @@
   }
 
   function relation(modPol, slotPol) {
-    if (!slotPol || !modPol) return "none";
+    if (!slotPol || slotPol === "?" || !modPol) return "none";
     if (slotPol === "*") return modPol === "U" ? "none" : "match";
     return slotPol === modPol ? "match" : "mismatch";
   }
@@ -322,11 +322,12 @@
   // Innate polarities of an item, in the shape the editor uses: frames
   // carry an aura polarity, melee and companion claws a stance/posture
   // polarity, companions carry 10 slots and everything else 8.
+  function knownPol(p) { return !p || p === "?" ? "" : p; }
   function innateOf(item) {
     if (!item) return { top: "", exilus: "", slots: [] };
     const n = item.k === "companion" ? 10 : 8;
     const sl = (item.pl || []).slice(0, n); while (sl.length < n) sl.push("");
-    return { top: item.k === "warframe" ? item.a || "" : (item.k === "melee" || item.k === "companionWeapon") ? item.st || "" : "", exilus: item.ex || "", slots: sl };
+    return { top: knownPol(item.k === "warframe" ? item.a || "" : (item.k === "melee" || item.k === "companionWeapon") ? item.st || "" : ""), exilus: knownPol(item.ex || ""), slots: sl.map(knownPol) };
   }
 
   // The config a published Quick Build record describes, built the one
@@ -401,9 +402,10 @@
       names.push(m.n);
       if (where === "exilus" && !m.x) problems.push(`${m.n} is not an Exilus mod, so it cannot go in the Exilus slot`);
       if (where === "top" && cfg.kind === "warframe" && m.t !== "Aura") problems.push(`${m.n} is not an Aura mod`);
-      if (where === "top" && cfg.kind === "melee" && !(m.ct || []).some((t) => /_STANCE$/.test(t))) problems.push(`${m.n} is not a stance`);
+      if (where === "top" && cfg.kind === "melee" && !(m.ct || []).some((t) => /_STANCE$/.test(t) || t === "BAYONET")) problems.push(`${m.n} is not a stance`);
       if (where === "top" && cfg.kind === "companionWeapon" && !(isBonusMod(m) && / Posture$/.test(m.n))) problems.push(`${m.n} is not a posture, so it cannot go in the Posture slot`);
-      if (where === "top" && cfg.kind === "melee" && item && item.ct && m.ct && !m.ct.some((t) => item.ct.includes(t))) problems.push(`${m.n} does not fit ${item.n}'s weapon class`);
+      if (where === "top" && cfg.kind === "melee" && item && m.ct && m.ct.includes("BAYONET") && !m.ct.some((t) => /_STANCE$/.test(t)) && !(item.ct || []).includes("BAYONET_STANCE")) problems.push(`${m.n} does not fit ${item.n}'s weapon class`);
+      else if (where === "top" && cfg.kind === "melee" && item && item.ct && m.ct && !m.ct.some((t) => item.ct.includes(t) || item.ct.includes(t + "_STANCE"))) problems.push(`${m.n} does not fit ${item.n}'s weapon class`);
       if (where === "slot" && (m.t === "Aura" || isBonusMod(m))) problems.push(`${m.n} cannot go in a normal slot`);
       if (item && m.it && item.ct && m.it.some((t) => item.ct.includes(t))) problems.push(`${m.n} cannot be equipped on ${item.n}`);
     };
