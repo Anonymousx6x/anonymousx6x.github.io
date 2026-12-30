@@ -214,7 +214,7 @@
     });
   }
 
-  /* Same variant-name rule as the app pages: the name a build title
+  /* Same variant-name rule as the site's pages: the name a build title
      carries between the item name and the step words, with
      parenthetical descriptors (an activity, a Helminth note) not
      counting as variant names. */
@@ -267,7 +267,7 @@
     return n + "-forma";
   }
 
-  /* Same rule as the app router: the first step with a given slug
+  /* Same rule as the site router: the first step with a given slug
      keeps it, so long-standing links are unchanged, and a later step
      tied on Forma count appends the tail of its entry id
      (roster-octavia-forma-2b -> "2-forma-2b") so its search link
@@ -633,7 +633,7 @@
 
   /* Combobox state for the global search input: the markup gives the
      input role="combobox" with aria-controls pointing at the results
-     dropdown, and aria-expanded mirrors the dropdown here. The app
+     dropdown, and aria-expanded mirrors the dropdown here. The site
      opens and closes the dropdown by toggling its hidden class and
      filling its contents, so watch both. */
   function syncCombobox() {

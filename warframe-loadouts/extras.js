@@ -657,9 +657,9 @@
     /* Candidate #35 (owner-approved): the Help page rewritten as
        short, plain how-to steps a 12-year-old can follow, with the
        longer detail behind a "More" fold on each step. Every step
-       describes the app as it works today. */
+       describes the site as it works today. */
     const step = (title, short, more) => `<h4>${title}</h4><p>${short}</p>${more ? `<details class="learn-more"><summary>More</summary><p>${more}</p></details>` : ""}`;
-    return `<h3 id="help-title">How to use this app</h3>
+    return `<h3 id="help-title">How to use this site</h3>
       <p>Short steps for the things people do most here. Open "More" under a step for the longer version.</p>
       ${step("1. Find a build",
         "Type a name in the search box at the top of the page. Or open Builds and pick a Warframe, weapon, or companion from the list.",
@@ -671,7 +671,7 @@
         "Tap Open in Build Your Own on any build. Then tap a slot, and tap a mod to put it in. To start blank instead, tap Start with an empty loadout.",
         "Warframes also have two arcane slots and five Archon Shard slots. Guns and melee have one weapon arcane slot, and the game asks for a weapon Arcane Adapter before you can use it. If Auto Forma, Remove all Forma, or Clear mods goes wrong, the Undo button puts things back. Your work saves in this browser only. Nothing is uploaded, and clearing the browser's site data starts you fresh.")}
       ${step("4. Forma, in plain words",
-        "Forma lets a strong mod fit into less room. The app works out the fewest Forma a build needs and shows where each one goes.",
+        "Forma lets a strong mod fit into less room. The site works out the fewest Forma a build needs and shows where each one goes.",
         "In the game, each Forma sends the item back to rank 0, so you level it up again. On Kuva, Tenet, Coda, and Paracesis weapons, each Forma also adds 2 ranks, up to rank 40 at 5 Forma. After an item has its first Forma, you can swap its polarities between slots for free. If a build does not fit, the warning at the top says how many Forma you need.")}
       ${step("5. Farm an item",
         "Tap Where to Farm on any item, mod, or arcane. The card shows the best place first. Open All sources to see every other place it drops.",
@@ -1081,16 +1081,16 @@
     return { ctx: listed.ctx, kit: listed.kits[0], reason: listed.kits[0].reason, kits: listed.kits, groups: listed.groups };
   }
   function emptyModeReason(ctx) {
-    if (!ctx) return "There are no riven-free Quick Builds in the app yet for this selection. Nothing is hidden — the library just does not have a matching loadout yet.";
+    if (!ctx) return "There are no riven-free Quick Builds on this site yet for this selection. Nothing is hidden — the library just does not have a matching loadout yet.";
     if (ctx.kind === "noncombat") {
       const title = ctx.name || "This item";
-      return title + " is a vendor or event listing, not a combat mission, so the app does not offer a loadout for it.";
+      return title + " is a vendor or event listing, not a combat mission, so the site does not offer a loadout for it.";
     }
     if (ctx.emptyKind === "railjack") return "There is no Railjack or Archwing Quick Build in the library yet. Ground loadouts do not cover the Plexus, Archwing, Arch-gun, or Arch-melee this mode uses.";
-    if (ctx.emptyKind === "eidolon") return "Eidolon shields fall to Operator and Amp Void damage, then the limbs are broken with weapons. There is no Amp or Operator Quick Build in the library yet, so the app does not offer a full Eidolon loadout.";
-    if (ctx.emptyKind === "cascade") return "Void Cascade Exolizers and Thrax spectral forms need Operator or Amp Void damage. There is no Amp or Operator Quick Build in the library yet, so the app does not offer a full Cascade loadout.";
+    if (ctx.emptyKind === "eidolon") return "Eidolon shields fall to Operator and Amp Void damage, then the limbs are broken with weapons. There is no Amp or Operator Quick Build in the library yet, so the site does not offer a full Eidolon loadout.";
+    if (ctx.emptyKind === "cascade") return "Void Cascade Exolizers and Thrax spectral forms need Operator or Amp Void damage. There is no Amp or Operator Quick Build in the library yet, so the site does not offer a full Cascade loadout.";
     if (ctx.emptyKind === "boss" || ctx.emptyKind === "bosses-parent") return "Named bosses usually need their own loadout. There is no dedicated Quick Build for this fight in the library yet. Archon Nira and Archon Boreal have their own sub-cards when those builds exist.";
-    return "There are no riven-free Quick Builds in the app yet for this selection. Nothing is hidden — the library just does not have a matching loadout yet.";
+    return "There are no riven-free Quick Builds on this site yet for this selection. Nothing is hidden — the library just does not have a matching loadout yet.";
   }
   function emptyModeCite(ctx) {
     if (!ctx) return null;
@@ -1102,12 +1102,12 @@
   }
   const MODE_NOTES = {
     Circuit: {
-      text: "In The Circuit the game gives you a random set of Warframes and weapons in Teshin's Cave, and that list changes with each Duviri spiral. Companions and gear items stay behind. No single loadout fits everyone. The builds below are Circuit options the app has found. Use one if it appears in your offers, or adapt it to whatever you're given.",
+      text: "In The Circuit the game gives you a random set of Warframes and weapons in Teshin's Cave, and that list changes with each Duviri spiral. Companions and gear items stay behind. No single loadout fits everyone. The builds below are Circuit options the site has found. Use one if it appears in your offers, or adapt it to whatever you're given.",
       url: "https://wiki.warframe.com/w/The_Circuit",
       title: "The Circuit"
     },
     Archimedea: {
-      text: "Deep and Temporal Archimedea lock one loadout for all three missions: you can't switch mid-run. Each week the game also lists a personal set of Warframes and weapons to study for extra research points. That list is different for each player, and it can include items you don't own. The builds below are options the app has found. Take one if it fits what you can bring, or adjust to the gear you're working with.",
+      text: "Deep and Temporal Archimedea lock one loadout for all three missions: you can't switch mid-run. Each week the game also lists a personal set of Warframes and weapons to study for extra research points. That list is different for each player, and it can include items you don't own. The builds below are options the site has found. Take one if it fits what you can bring, or adjust to the gear you're working with.",
       url: "https://wiki.warframe.com/w/Archimedea_(Mission)",
       title: "Archimedea"
     },

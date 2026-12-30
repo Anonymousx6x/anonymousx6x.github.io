@@ -342,7 +342,7 @@
 
   /* ---------- activity build attachment ----------
      app.js hands the activity list over through setActivities; every live
-     card below then names the app's filled build for the content that is
+     card below then names the site's filled build for the content that is
      live right now, so a rotation change swaps the build on its own. */
   let buildIndex = null;
 

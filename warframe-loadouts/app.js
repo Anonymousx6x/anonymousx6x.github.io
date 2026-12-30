@@ -372,7 +372,7 @@ function renderSuggestedKit(activity, weeklyItem, opts) {
       list = builds.filter((b) => frameHits.some((f) => f === b || UI().shareWriteup(b, f)));
       if (!list.length) list = frameHits;
     } else {
-      const missing = `<p class="kit-intro" data-kit-missing-frame>There is no riven-free Quick Build in the library for ${escapeHtml(opts.frameName)} yet. Nothing is hidden — the app only shows loadouts that are already on file.</p>`;
+      const missing = `<p class="kit-intro" data-kit-missing-frame>There is no riven-free Quick Build in the library for ${escapeHtml(opts.frameName)} yet. Nothing is hidden — the site only shows loadouts that are already on file.</p>`;
       if (!activity) return `<section class="suggested-kit" data-kit="none">${missing}</section>`;
       return missing + renderSuggestedKit(activity, weeklyItem, { sub: opts.sub });
     }
@@ -432,7 +432,7 @@ function renderSuggestedKit(activity, weeklyItem, opts) {
     ? `<p class="kit-actions"><button type="button" class="act" data-see-all-kits="${escapeHtml(kitKey)}">See all (${listed.kits.length})</button></p>`
     : "";
   return `${alsoFits}<section class="suggested-kit" data-kit="${escapeHtml(listed.reason)}" data-count="${listed.kits.length}" data-kit-key="${escapeHtml(kitKey)}">
-    <div class="kit-head"><h3>Best builds the app has</h3></div>
+    <div class="kit-head"><h3>Best builds this site has</h3></div>
     ${allControls}
     <p class="kit-intro">${escapeHtml(kitGroupIntro(ctx, groups))}</p>
     ${renderModeNote(note)}
@@ -1049,7 +1049,7 @@ function pinButton(item) {
 }
 
 /* Candidate #19 (owner-approved): a Share button on build pages.
-   The app is hash-routed, so the address in the browser already
+   The site is hash-routed, so the address in the browser already
    names the exact build and step on screen; the button hands that
    exact link to the phone's share sheet, or copies it on desktop. */
 function shareButton(title) {
@@ -1530,7 +1530,7 @@ function renderVehicles() {
   }).join("");
   root.innerHTML = `${buildsSubnav("vehicles")}
     <h1 class="section-title">Vehicle builds</h1>
-    <p class="lead">The shared vehicle set every loadout in this app carries: one build each for the Archwing, its Archgun and Archmelee, the Necramech, the K-Drive, and the Parazon. Vehicle builds are single shared builds, not Forma ladders. The full Archgun and Archmelee ladders, Mausolon and Centaur included, live under <a href="#weapons">Weapon builds</a>.</p>
+    <p class="lead">The shared vehicle set every loadout on this site carries: one build each for the Archwing, its Archgun and Archmelee, the Necramech, the K-Drive, and the Parazon. Vehicle builds are single shared builds, not Forma ladders. The full Archgun and Archmelee ladders, Mausolon and Centaur included, live under <a href="#weapons">Weapon builds</a>.</p>
     ${sections}`;
   if (window.WFWave2) window.WFWave2.enhanceBuildDom(root);
   if (window.WFImages) window.WFImages.bind(root);
@@ -1545,12 +1545,12 @@ function renderVehicles() {
 const LEARN_PAGES = [
   {
     slug: "start", phase: "Start here", title: "Start Here — How a Build Works",
-    sub: "Base stats, mods, capacity, and why every build in this app is a ladder",
+    sub: "Base stats, mods, capacity, and why every build on this site is a ladder",
     body: `
       <div class="learn-verdict"><span class="learn-vlabel">The short version</span>
         <p>A build is mods fitted into a capacity budget. The base item sets the starting numbers; mods multiply them; Forma is how you fit stronger mods into the same budget. That is the whole game. Everything else on this path is detail.</p></div>
       <p>Every Warframe, weapon, companion, and vehicle starts with base stats: damage, health, armor, ability numbers. Mods change those numbers, and each mod costs capacity. An item's capacity equals its rank, and an Orokin Reactor or Catalyst doubles it. A rank 30 frame with a Reactor has 60 capacity to spend, before its aura adds more.</p>
-      <p>Because capacity is limited, builds are tradeoffs. That is why every build in this app is a <strong>ladder</strong>: a 0 Forma step that works with nothing spent, middle steps as you add Forma, a Budget step, and a God step that spends what it takes to be the strongest version of the idea. You never have to guess which mods matter most. The ladder order is the priority order.</p>
+      <p>Because capacity is limited, builds are tradeoffs. That is why every build on this site is a <strong>ladder</strong>: a 0 Forma step that works with nothing spent, middle steps as you add Forma, a Budget step, and a God step that spends what it takes to be the strongest version of the idea. You never have to guess which mods matter most. The ladder order is the priority order.</p>
       <p>From here the path goes in the order the game teaches you the hard way: what your damage types do, what status effects add on top, how armor fights back, how modding and Forma really work, and finally the math underneath all of it.</p>`
   },
   {
@@ -1611,7 +1611,7 @@ const LEARN_PAGES = [
     sub: "Capacity is a budget, a matching polarity halves a mod's cost, and Forma is how you earn more room",
     body: `
       <div class="learn-verdict"><span class="learn-vlabel">The short version</span>
-        <p>Capacity is the budget. A mod placed in a slot with a matching polarity costs half. Forma is how you add or change a slot's polarity, and every Forma count on a build in this app is the real count that build needs, no more.</p></div>
+        <p>Capacity is the budget. A mod placed in a slot with a matching polarity costs half. Forma is how you add or change a slot's polarity, and every Forma count on a build here is the real count that build needs, no more.</p></div>
       <p>Each mod has a drain and a polarity. Put it in a slot of the same polarity and the drain halves, rounded up. Put it in a slot of a different polarity and it costs 25% more, rounded to the nearest whole number. Aura mods on Warframes and stance mods on melee work the other way: they <em>add</em> capacity, doubled when their polarity matches the slot, and cut to 80%, rounded down, when it does not.</p>
       <p><strong>Forma</strong> adds a polarity of your choice to a slot, or changes the one there, and resets the item to rank 0, so you re-level it once and the capacity comes back with the new polarity in place. <strong>Umbral Forma</strong> does the same job for the Umbral polarity that Umbral mods carry. It is scarce, so a well-built ladder spends one only when the same mods at the same ranks cannot fit any other way. Watch the Atlas Prime ladder: its God step fits at 76 of 78 on two regular Forma, so no Umbral Forma is spent at all.</p>
       <p><strong>Overleveling.</strong> A few weapons — the Kuva, Tenet and Coda families and the Paracesis — do not stop at rank 30. Each Forma on one of them also raises its maximum rank by 2, up to rank 40 at 5 Forma, and capacity follows the rank: with a Catalyst installed, a rank 34 weapon has 68 capacity. That is why their ladder cards print a rank next to the capacity, and why a step can spend Forma "on any remaining slot, to raise rank" — the Forma is buying levels, not another polarity. Nothing else overlevels: Warframes, companions and ordinary weapons cap at rank 30 no matter how much Forma they carry.</p>
@@ -1823,9 +1823,9 @@ function variantKitForStep(rec, fam, frameBuild, isTop) {
   return kit;
 }
 
-/* Items the app carries data for but has no Forma ladder for yet still
+/* Items the site carries data for but has no Forma ladder for yet still
    get a real page: stats, abilities, and the full where-to-farm record.
-   Returns false only when the app has no data for the slug at all. */
+   Returns false only when the site has no data for the slug at all. */
 function renderItemFallback(root, slug, kind, backHref, backLabel) {
   const W2 = window.WFWave2;
   if (!W2 || !W2.state || !W2.state.drops || !W2.itemBySlug || !W2.itemInfoHtml) return false;

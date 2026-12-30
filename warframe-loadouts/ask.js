@@ -1,6 +1,6 @@
 /* Ask Anonymousx6x drawer and Report Issue / Feedback.
    Ask talks to the Warframe Loadouts helper service and always sends matching
-   snippets from the app's own data files as context. Feedback submits in-app
+   snippets from the site's own data files as context. Feedback submits from the page
    through a hosted form endpoint (FormSubmit, addressed by a random alias
    string, never an email address) and is delivered privately to the site
    owner. The submission posts into a hidden iframe; the endpoint redirects
@@ -123,7 +123,7 @@
         <button type="button" class="modal-close act" data-close-ask aria-label="Close">Close</button>
         <div class="drawer-body">
           <h3 id="ask-title">Ask Anonymousx6x</h3>
-          <p class="muted">Ask about builds, farming, mechanics, known issues, or what is live right now. Answers use this app's own data first.</p>
+          <p class="muted">Ask about builds, farming, mechanics, known issues, or what is live right now. Answers use this site's own data first.</p>
           <div class="ask-tabs" role="tablist" aria-label="Ask or report">
             <button type="button" class="act slim-act" id="ask-tab-ask" data-ask-tab="ask" role="tab" aria-controls="ask-pane-ask" aria-selected="true">Ask a question</button>
             <button type="button" class="act slim-act" id="ask-tab-feedback" data-ask-tab="feedback" role="tab" aria-controls="ask-pane-feedback" aria-selected="false" tabindex="-1">Report Issue / Feedback</button>
@@ -494,7 +494,7 @@
     const send = $("ask-send");
     const status = $("ask-status");
     send.disabled = true;
-    status.textContent = "Checking the app's data and asking… this can take a little while.";
+    status.textContent = "Checking the site's data and asking… this can take a little while.";
     const answerBox = addExchange(question, "<p class=\"muted\">Working on it…</p>");
     try {
       const context = await buildContext(question);

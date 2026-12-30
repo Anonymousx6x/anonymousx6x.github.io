@@ -140,9 +140,9 @@
      Atlas Prime's recommended build, which now simply lands in the
      standard editor. */
   const DEEP_LINK_BUILD = "roster-atlas-prime-god";
-  // The app router canonicalizes #editor/atlas-prime down to #editor as
+  // The site router canonicalizes #editor/atlas-prime down to #editor as
   // it opens the tab, so the deep-link segment is read from the raw hash
-  // index.html captured before any app script ran (window.__bootHash).
+  // index.html captured before any site script ran (window.__bootHash).
   const bootParts = (window.__bootHash || location.hash || "").replace(/^#/, "").split("?")[0].split("/").filter(Boolean);
   let deepLinkBooted = false;
   function maybeDeepLinkBoot() {
@@ -153,7 +153,7 @@
     let done = false;
     try {
       const frame = (S.builds.quickBuilds || []).find((b) => b.id === DEEP_LINK_BUILD);
-      // The app's runtime build list carries this build's kind as "frame"
+      // The site's runtime build list carries this build's kind as "frame"
       // while the editor's item index keys it "warframe"; align the
       // build object so the editor can load it at all.
       if (frame && frame.kind === "frame") frame.kind = "warframe";
@@ -1408,7 +1408,7 @@
      The not-owned idea applied to whole items: if the player does not
      have the weapon a build uses, offer the best substitutes for that
      slot, one tap to swap, mods carried over. Ranking is role first,
-     from the app's own data:
+     from the site's own data:
        1. Stat stick: when the loadout's frame has an ability whose
           record says "Install mods on ..." (a pseudo-exalted such as
           Landslide), the melee slot's job is feeding that ability, so

@@ -451,7 +451,7 @@
          the artifact records; the strike and its four nodes print at
          max rank. Each school's own Passive and Way-Bound ways are
          named from the wiki Focus tree (cross-checked against the
-         app's Focus playbooks, which carry their effects). The
+         site's Focus playbooks, which carry their effects). The
          records carry no pool-cost field — Focus ways no longer
          charge pool capacity — so no pool number is printed. */
       const SCHOOL_WAYS = {
@@ -531,7 +531,7 @@
       body = `<div class="week-grid">${list.map((x) => `<article class="week-card" id="quest-${esc(slugify(x.name))}"><span class="group-tag">${esc(x.type || "Quest")}</span><h3>${esc(x.name)}</h3><p>${esc(x.description || "")}</p>${x.requirement ? `<p><b>Do these first:</b> ${esc(x.requirement)}</p>` : ""}</article>`).join("") || "<p class='muted'>No quests match that filter.</p>"}</div>`;
     }
     rootEl.innerHTML = `<h1 class="section-title">Codex</h1>
-      <p class="lead">Every enemy, mission node, quest, Tektolyst Artifact, syndicate, and vendor the app carries data for: enemy drop lists, node factions and levels, quest briefings, the artifacts' schools, costs, strikes, and ways, each syndicate's ranks and offerings, and each vendor's stock and prices. ${codexTotal.toLocaleString("en-US")} entries in all.</p>
+      <p class="lead">Every enemy, mission node, quest, Tektolyst Artifact, syndicate, and vendor the site carries data for: enemy drop lists, node factions and levels, quest briefings, the artifacts' schools, costs, strikes, and ways, each syndicate's ranks and offerings, and each vendor's stock and prices. ${codexTotal.toLocaleString("en-US")} entries in all.</p>
       <div class="list-tools">
         <input class="search" id="codex-search" data-codex-q type="search" placeholder="Search enemies, nodes, quests, artifacts, syndicates, vendors" aria-label="Search enemies, nodes, quests, artifacts, syndicates, vendors" value="${esc(q)}" autocomplete="off">
         <div class="chips">${tabs}</div>
@@ -788,7 +788,7 @@
           <p><a class="act" href="#find-by-mod">Find builds by mod, arcane, or Helminth</a></p>`);
       } else {
         openDrawer(`<h3 id="drawer-title">${esc(ability)}</h3>
-          <p><b>${esc(ability)}</b> is not a Helminth donor ability, and the app carries no mod or arcane record under this name, so there is no donor Warframe or farm source to show for it.</p>
+          <p><b>${esc(ability)}</b> is not a Helminth donor ability, and the site carries no mod or arcane record under this name, so there is no donor Warframe or farm source to show for it.</p>
           <p><a class="act" href="#find-by-mod">Find builds by mod, arcane, or Helminth</a></p>`);
       }
       return;
@@ -1006,7 +1006,7 @@
           ? `<p class="muted">Fastest path: ${esc(drop.fastest)}. Full source list is not stored for this name yet.</p>`
           : vendorHtml
             ? `<p class="muted">No drop location is stored for this name yet. It is sold by the vendors below.</p>`
-            : `<p class="muted">No farmed or vendor source is stored for this name yet. It is earned or built by another path; the Farming tab and Find by Mod cover everything this app can source.</p><p><a class="act" href="#farming">Open Farming</a> <a class="act" href="#find-by-mod">Find builds that use it</a></p>`;
+            : `<p class="muted">No farmed or vendor source is stored for this name yet. It is earned or built by another path; the Farming tab and Find by Mod cover everything this site can source.</p><p><a class="act" href="#farming">Open Farming</a> <a class="act" href="#find-by-mod">Find builds that use it</a></p>`;
     openDrawer(`<h3 id="drawer-title">Where to Farm: ${esc(title)}</h3>
       ${img(title, "wf-thumb wf-thumb-lg")}
       ${statBlockHtml(title)}
@@ -1015,7 +1015,7 @@
       ${drop && drop.steelPath ? `<p class="muted"><b>Steel Path vs Normal:</b> ${esc(drop.steelPath)}</p>` : ""}
       ${src}
       ${vendorHtml}
-      ${drop && drop.href ? (String(drop.href).startsWith("http") ? `<p><a class="act" href="${esc(drop.href)}" target="_blank" rel="noopener">Open the wiki page</a></p>` : (String(drop.href).startsWith("#find-by-mod") && statKindFor(drop.name) ? `<p><button type="button" class="act" data-mod-detail="${esc(drop.name)}" data-mod-kind="${esc(statKindFor(drop.name))}">Open in this app</button></p>` : `<p><a class="act" href="${esc(drop.href)}">Open in this app</a></p>`)) : ""}`);
+      ${drop && drop.href ? (String(drop.href).startsWith("http") ? `<p><a class="act" href="${esc(drop.href)}" target="_blank" rel="noopener">Open the wiki page</a></p>` : (String(drop.href).startsWith("#find-by-mod") && statKindFor(drop.name) ? `<p><button type="button" class="act" data-mod-detail="${esc(drop.name)}" data-mod-kind="${esc(statKindFor(drop.name))}">Open on this site</button></p>` : `<p><a class="act" href="${esc(drop.href)}">Open on this site</a></p>`)) : ""}`);
   }
 
   function relicRec(name) {
@@ -1520,7 +1520,7 @@
       <ul class="modlist">${abs.map((a) => `<li><b>${esc(a.name)}</b>${a.description ? " — " + esc(a.description) : ""}</li>`).join("")}</ul>`;
   }
 
-  /* Body of a standalone item page for an item that has app data but no
+  /* Body of a standalone item page for an item that has site data but no
      Forma ladder yet: type line, stat block, abilities (frames), and the
      full where-to-farm record. Used by the weapon/warframe/companion
      routes so a drops href never lands on a "not found" page. */
