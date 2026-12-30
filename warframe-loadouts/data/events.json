@@ -181,11 +181,7 @@
                   "Molt Augmented",
                   "Arcane Energize"
                ],
-               "helminth": {
-                  "ability": "Roar",
-                  "source": "Rhino",
-                  "replaces": "Sol Gate"
-               },
+               "helminth": "Roar over Sol Gate",
                "shards": [
                   {
                      "color": "Crimson",
@@ -1318,7 +1314,7 @@
                   "Bite",
                   "Precision Conditioning",
                   "Shocking Claws",
-                  "Cull The Weak",
+                  "Cull the Weak",
                   "Bloodthirst",
                   "Flame Gland",
                   "Shock Collar",
@@ -4343,11 +4339,7 @@
                   "Molt Augmented",
                   "Arcane Energize"
                ],
-               "helminth": {
-                  "ability": "Roar",
-                  "source": "Rhino",
-                  "replaces": "Molt"
-               },
+               "helminth": "Roar over Molt",
                "shards": [
                   {
                      "color": "Crimson",

@@ -66,9 +66,8 @@
     "href": "#weekly",
     "featured": [
       "Sevagoth Prime",
-      "Sevagoth Hydroid Prime",
       "Hydroid Prime",
-      "Prime Epitaph",
+      "Epitaph Prime",
       "Nautilus Prime",
       "Prime Sevagoth Halo Crown",
       "Navic Prime Sent Accessories",
@@ -76,8 +75,9 @@
       "Sevagoth Prime Bobble Head",
       "Spritsail Prime Armor Set",
       "Prime Dangle E Melee Dangle",
-      "Prime Nami Skyla"
-    ]
+      "Nami Skyla Prime"
+    ],
+    "featuredAsOf": "2026-12-30T04:54:33.049Z"
   },
   "circuit": {
     "activation": "2026-12-28T00:00:00.000Z",

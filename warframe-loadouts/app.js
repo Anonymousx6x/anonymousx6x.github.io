@@ -529,7 +529,13 @@ function renderActivityPiece(label, piece, kind) {
   if (piece.exilus) add("Exilus", piece.exilus);
   const arcanes = Array.isArray(piece.arcanes) ? piece.arcanes.filter(Boolean) : (piece.arcane ? [piece.arcane] : []);
   if (arcanes.length) add("Arcanes", arcanes.join(", "));
-  if (piece.helminth) add("Helminth", piece.helminth);
+  if (piece.helminth) {
+    const helm = piece.helminth;
+    const helmText = (helm && typeof helm === "object")
+      ? [helm.ability, helm.replaces ? "over " + helm.replaces : ""].filter(Boolean).join(" ")
+      : helm;
+    add("Helminth", helmText);
+  }
   if (piece.incarnon) add("Incarnon", piece.incarnon);
   if (formaText(piece)) add("Forma", formaText(piece));
   if (dash(piece.capacity)) add("Capacity", piece.capacity);
@@ -1846,7 +1852,7 @@ function renderItemFallback(root, slug, kind, backHref, backLabel) {
       ${pinButton({ id: kind + ":" + slugify(name), title: name, href: "#" + kind + "/" + slugify(name), kind })}
       ${shareButton(name)}
     </div>
-    <p class="lead">No Forma ladder for ${escapeHtml(name)} yet. ${hasStats ? "Its stats and where to farm it are below." : "Base stats are not in the library for it yet; where to farm it is below."}</p>
+    <p class="lead">${name === "Parazon" ? `The Parazon build lives on the <a href="#builds/vehicles">Vehicles</a> page. It has no mod capacity and no Forma ladder.` : `No Forma ladder for ${escapeHtml(name)} yet.`} ${name === "Parazon" ? "" : (hasStats ? "Its stats and where to farm it are below." : "Base stats are not in the library for it yet; where to farm it is below.")}</p>
     ${info}`;
   if (window.WFImages) window.WFImages.bind(root);
   return true;
@@ -3174,6 +3180,11 @@ async function init() {
   });
   window.addEventListener("hashchange", () => {
     hideSearchDrop();
+    if ((location.hash || "") === "#main") {
+      const main = $("main");
+      if (main) main.focus({ preventScroll: false });
+      return;
+    }
     readRoute();
     render();
     $("main").focus({ preventScroll: true });

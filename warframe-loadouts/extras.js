@@ -49,6 +49,8 @@
     const parts = path.split("/").filter(Boolean);
     let tab = parts[0] || "home";
     let learnSlug = null;
+    /* #main is the skip link target, not a page route. */
+    if (tab === "main") tab = "home";
     if (tab === "warframe") tab = "frame";
     if (LEGACY_TABS[tab]) tab = LEGACY_TABS[tab];
     /* Builds consolidation: everything build-shaped lives under the

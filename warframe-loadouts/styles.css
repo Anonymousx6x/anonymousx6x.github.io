@@ -1328,6 +1328,17 @@ h1.section-title { text-shadow: none; }
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
+  max-width: 100%;
+  min-width: 0;
+}
+.relic-card, .week-card, .loadout-slot { max-width: 100%; min-width: 0; }
+.relic-table { max-width: 100%; }
+@media (max-width: 640px) {
+  .relic-table { display: block; overflow-x: auto; }
+  #panel-activities .forma-badge, #panel-activities .forma-line, #panel-activities .chip {
+    max-width: 100%;
+    white-space: normal;
+  }
 }
 .farm-card { scroll-margin-top: 120px; }
 .farm-card-head { display: flex; gap: 12px; align-items: center; margin-bottom: 8px; }
@@ -1950,6 +1961,9 @@ body.sheet-open { overflow: hidden; }
     top: 0;
     left: 0;
     right: 0;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
     z-index: 36;
     padding: calc(6px + env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 6px max(12px, env(safe-area-inset-left));
     background: rgb(7, 11, 29);

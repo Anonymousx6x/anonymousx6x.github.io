@@ -2,18 +2,18 @@
  "meta": {
   "holds": "Quest records: name, type, a short description and what must be finished first.",
   "source": "WFCD quest records, 2026-12-27",
-  "updated": "2026-12-27",
-  "count": 43
+  "updated": "2026-12-30",
+  "count": 50
  },
  "quests": [
   {
-   "name": "A Man Of Few Words",
+   "name": "A Man of Few Words",
    "type": "Key",
    "description": "Darvo needs your help again. Save one of his best contractors from Grineer execution.",
    "requirement": "Talk with Darvo in any Relay"
   },
   {
-   "name": "Angels Of The Zariman",
+   "name": "Angels of the Zariman",
    "type": "Key",
    "description": "From depths beyond reason a Voice had spoken, and its echoes would not be denied. No longer fully concealed by the ever-shifting Void, the Zariman now rests between worlds. A haunting song resounds across the System. It is time for an overdue confrontation with the past...",
    "requirement": "Completed The New War"
@@ -31,13 +31,13 @@
    "requirement": "First Login"
   },
   {
-   "name": "Call Of The Tempestarii",
+   "name": "Call of the Tempestarii",
    "type": "Key",
    "description": "Void Storms gather in Corpus lanes... could a mysterious vessel somehow be the cause?",
    "requirement": "The Deadlock Protocol completed; Own a Railjack and retrieved Reliquary Key; Mastery Rank 4"
   },
   {
-   "name": "Chains Of Harrow",
+   "name": "Chains of Harrow",
    "type": "Key",
    "description": "A strange transmission leads deep into the dark world of Red Veil mysticism. What evils will be found there and what do they want?",
    "requirement": "Completed The War Within; Visit Onkko in Cetus"
@@ -49,9 +49,10 @@
    "requirement": "Completed The Sacrifice"
   },
   {
-   "name": "Clan Key",
-   "type": "Key",
-   "description": "Unlocks access to your Clan's Dojo"
+   "name": "Eris Mortem",
+   "type": "Main",
+   "description": "Praghasa consumes Eris so the Lotus can open the way to Tau.",
+   "requirement": "Completed Vessel"
   },
   {
    "name": "Erra",
@@ -59,7 +60,7 @@
    "requirement": "Completed Chimera Prologue"
   },
   {
-   "name": "Heart Of Deimos",
+   "name": "Heart of Deimos",
    "type": "Key",
    "description": "Deimos emerges in Martian orbit, completely overrun by the Infestation... yet among the writhing mass, a distress call comes over a most ancient carrier wave...",
    "requirement": "Earth to Mars Junction"
@@ -71,7 +72,7 @@
    "requirement": "Sedna Junction"
   },
   {
-   "name": "Howl Of The Kubrow",
+   "name": "Howl of the Kubrow",
    "type": "Key",
    "description": "You are Tenno, you deserve a Kubrow by your side.",
    "requirement": "Venus to Mercury Junction"
@@ -83,15 +84,22 @@
    "requirement": "Completed The New War"
   },
   {
-   "name": "Mask Of The Revenant",
+   "name": "Jade Shadows: Constellations",
+   "type": "Main",
+   "description": "When Hunhow summons the Stalker to a strange fight in the Orb Vallis, he must face the result of his own actions.",
+   "requirement": "Completed Jade Shadows"
+  },
+  {
+   "name": "Lua",
+   "type": "Main",
+   "description": "The Drifter and the Lotus enter the Dark Refractory so the Lotus can face the memory of sealing Lua in the Void.",
+   "requirement": "Completed The Hex and The Old Peace"
+  },
+  {
+   "name": "Mask of the Revenant",
    "type": "Key",
    "description": "The Unum chooses Nakak to receive a strange mask. A mask that leads to even stranger visions. What lost story does the Unum want to tell?",
    "requirement": "Observer rank with The Quills"
-  },
-  {
-   "name": "Mutalist Alad V Assassinate",
-   "type": "Key",
-   "description": "Put an end to Alad V and his Mutalist experiments"
   },
   {
    "name": "Natah",
@@ -118,13 +126,25 @@
    "requirement": "Completed Once Awake; Unlocked Eris"
   },
   {
+   "name": "Prelude to War",
+   "type": "Main",
+   "description": "A short quest arc before The New War: Chimera Prologue, Erra, and The Maker.",
+   "requirement": "Completed The Sacrifice"
+  },
+  {
+   "name": "Prologue to Tau",
+   "type": "Main",
+   "description": "A short quest arc before Tau: Lua, Vessel, and Eris Mortem.",
+   "requirement": "Completed The Hex and The Old Peace"
+  },
+  {
    "name": "Rising Tide",
    "type": "Key",
    "description": "To face a growing threat, a long dormant Cephalon calls on you to reconstruct an Orokin-era interceptor craft: the Railjack.",
    "requirement": "Completed The War Within"
   },
   {
-   "name": "Sands Of Inaros",
+   "name": "Sands of Inaros",
    "type": "Key",
    "description": "Help Baro Ki'Teer raid an ancient Martian tomb for a mysterious treasure.",
    "requirement": "Mastery Rank 5"
@@ -140,6 +160,12 @@
    "type": "Key",
    "description": "Find the thief Maroo and uncover the secrets of the Arcane Codices.",
    "requirement": "Phobos Junction"
+  },
+  {
+   "name": "Tau",
+   "type": "Main",
+   "description": "The search for Albrecht has led to the shores of Tau. At dreadful cost, Praghasa has opened the path.",
+   "requirement": "Completed Prologue to Tau"
   },
   {
    "name": "The Archwing",
@@ -172,12 +198,6 @@
    "requirement": "The Duviri Paradox; The Lotus Eaters"
   },
   {
-   "name": "The Hex Finale",
-   "type": "Key",
-   "description": "A chance to rewrite history and avert disaster.",
-   "requirement": "The Duviri Paradox; The Lotus Eaters"
-  },
-  {
    "name": "The Jordas Precept",
    "type": "Key",
    "description": "Ordis is determined to help a fellow Cephalon overcome a ship wide infestation.",
@@ -196,6 +216,12 @@
    "requirement": "Completed Whispers in the Walls"
   },
   {
+   "name": "The Maker",
+   "type": "Main",
+   "description": "Inside the Sentient mothership, Erra tells Natah that their mother is dead and urges her to finish the war.",
+   "requirement": "Completed Erra"
+  },
+  {
    "name": "The New Strange",
    "type": "Key",
    "description": "Work with Cephalon Simaris to find the source of a mysterious voice.",
@@ -206,6 +232,12 @@
    "type": "Key",
    "description": "The Sentient armada has emerged from the Veil Proxima in shocking numbers.\n\nAt their head, Natah, once the trusted guide 'Lotus', now seemingly in thrall to Ballas and her brother Erra.\n\nAcross worlds and space, the Tenno and their unlikely alliance launch a final assault to take the Sentient mothership... where Natah awaits.",
    "requirement": "Own a Railjack; Own an Amp; Completed Prelude to War"
+  },
+  {
+   "name": "The Old Peace",
+   "type": "Main",
+   "description": "A main quest that follows The Lotus Eaters and leads toward the Tau story.",
+   "requirement": "Completed The Lotus Eaters"
   },
   {
    "name": "The Sacrifice",
@@ -226,6 +258,12 @@
    "requirement": "The Second Dream Complete; Mastery Rank 7"
   },
   {
+   "name": "The Teacher",
+   "type": "Main",
+   "description": "Corpus incursions into Grineer territory lead to a showdown with a forgotten rival. Teshin teaches the basics of Mods.",
+   "requirement": "Completed Vor's Prize"
+  },
+  {
    "name": "The War Within",
    "type": "Key",
    "description": "A disturbance in the Somatic Link prompts the Lotus to send operatives back to the Tenno Reservoir.",
@@ -244,6 +282,12 @@
    "requirement": "Completed The New War"
   },
   {
+   "name": "Vessel",
+   "type": "Main",
+   "description": "The Tenno take a Vessel across Eris so Praghasa can be fed and the path toward Tau can open.",
+   "requirement": "Completed Lua"
+  },
+  {
    "name": "Vor's Prize",
    "type": "Key",
    "description": "MY QUEENS -\n\nYou were right, the Tenno threat is real. We found one drifting near Earth but the Lotus knew we were coming. She purged the Cryo moments before we had them and sent a squad of Tenno to break our assault.\n\nThey escaped. We are working on tracing them. Separate this Tenno from the flock and it should be easy to kill. We shattered its Warframe and expect such an abrupt Cryo purge will have damaged its memories.\n\nWe anxiously await punishment for failing this task.\n\n- VOR",
@@ -256,7 +300,7 @@
    "requirement": "Talk with Eudico in Fortuna"
   },
   {
-   "name": "Whispers In The Walls",
+   "name": "Whispers in the Walls",
    "type": "Key",
    "description": "Loid has had strange dreams and desperately needs to show you something.",
    "requirement": "Completed Heart of Deimos; Completed The New War"
