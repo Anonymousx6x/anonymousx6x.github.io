@@ -64,10 +64,11 @@
   }
 
   function innateOf(item) {
-    // Companions carry 10 mod slots; everything else the editor
-    // supports carries 8. Companion claws carry a posture (stance)
-    // polarity like melee does; robotic companion weapons do not.
-    const n = item.k === "companion" ? 10 : 8;
+    // Companions carry 10 mod slots, Necramechs carry 12, and
+    // everything else the editor supports carries 8. Companion claws
+    // carry a posture (stance) polarity like melee does; robotic
+    // companion weapons do not. Necramechs have no aura and no exilus.
+    const n = item.k === "companion" ? 10 : item.k === "necramech" ? 12 : 8;
     const sl = (item.pl || []).slice(0, n); while (sl.length < n) sl.push("");
     return { top: item.k === "warframe" ? item.a || "" : (item.k === "melee" || item.k === "companionWeapon") ? item.st || "" : "", exilus: item.ex || "", slots: sl };
   }

@@ -321,11 +321,12 @@
 
   // Innate polarities of an item, in the shape the editor uses: frames
   // carry an aura polarity, melee and companion claws a stance/posture
-  // polarity, companions carry 10 slots and everything else 8.
+  // polarity, companions carry 10 slots, Necramechs carry 12, and
+  // everything else carries 8. Necramechs have no aura and no exilus.
   function knownPol(p) { return !p || p === "?" ? "" : p; }
   function innateOf(item) {
     if (!item) return { top: "", exilus: "", slots: [] };
-    const n = item.k === "companion" ? 10 : 8;
+    const n = item.k === "companion" ? 10 : item.k === "necramech" ? 12 : 8;
     const sl = (item.pl || []).slice(0, n); while (sl.length < n) sl.push("");
     return { top: knownPol(item.k === "warframe" ? item.a || "" : (item.k === "melee" || item.k === "companionWeapon") ? item.st || "" : ""), exilus: knownPol(item.ex || ""), slots: sl.map(knownPol) };
   }
@@ -427,6 +428,7 @@
     const famNames = new Set([item.n, item.f, item.n.replace(/ Prime$| Umbra$| Vandal$| Wraith$/, "")].filter(Boolean));
     const allowed = new Set();
     if (k === "warframe") { allowed.add("Warframe"); allowed.add("Aura"); }
+    if (k === "necramech") allowed.add("Necramech");
     if (k === "primary") {
       allowed.add("Primary");
       if (item.c === "Shotgun") allowed.add("Shotgun");
