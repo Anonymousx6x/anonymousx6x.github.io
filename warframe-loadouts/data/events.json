@@ -8,7 +8,7 @@
    "asOf": "Dec 28, 2026",
    "lead": "Recurring and returning events only, checked against the Warframe Wiki and the live world-state feed on Dec 28, 2026. Pick an event for how it works, what is worth farming, and a loadout.",
    "oneOffNote": "Operations that ran once and have not returned (Scarlet Spear, Orphix Venom, Gargoyle's Cry, Eight Claw, Blood of Perita, Atramentum and Taubound) are not listed.",
-   "loadoutNote": "Every combat event below carries a loadout built for that event: the frame, weapons, companion and the rest of the kit are picked for the event's own mechanics and priced riven-free at the minimum Forma that fits. Dog Days and Fomorian Sabotage carry the loadouts their rules allow — forced water weapons on the beach, and Archwing gear for the mission that is flown end to end. The social events (gifting, Market and charity events) state plainly why they have no combat loadout.",
+   "loadoutNote": "Every combat event below carries a loadout built for that event: the frame, weapons, companion and the rest of the kit are picked for the event's own mechanics and priced at the minimum Forma that fits. Dog Days and Fomorian Sabotage carry the loadouts their rules allow. Forced water weapons on the beach, and Archwing gear for the mission that is flown end to end. The social events (gifting, Market and charity events) state plainly why they have no combat loadout.",
    "groups": [
       "Mission events",
       "Seasonal and shop events",
@@ -619,7 +619,7 @@
                   "Blood For Life",
                   "Out Of Sight"
                ],
-               "notes": "Blood for Energy and Blood for Life turn Mercy kills into energy and health; Out of Sight gives a short invisibility window after each one."
+               "notes": "Blood for Energy and Blood for Life turn Mercy kills into energy and health. Out of Sight gives a short invisibility window after each one."
             },
             "extra": "",
             "why": [
@@ -647,13 +647,13 @@
             "Aug",
             "Sep"
          ],
-         "whenText": "Annual, in summer in the northern hemisphere. Past runs include Aug 2 to Aug 12, 2019; Jul 15 to Jul 27, 2020; Jun 7 to Jun 25, 2021; Jun 9 to Jun 29, 2022; Aug 26, 2023, ending in September; Jul 22 to Sep 3, 2024; Aug 6 to Sep 3, 2025; Aug 4 to Sep 8, 2026.",
+         "whenText": "Annual, in summer in the northern hemisphere. Past runs include Aug 2 to Aug 12, 2019. Jul 15 to Jul 27, 2020. Jun 7 to Jun 25, 2021. Jun 9 to Jun 29, 2022. Aug 26, 2023, ending in September. Jul 22 to Sep 3, 2024. Aug 6 to Sep 3, 2025. Aug 4 to Sep 8, 2026.",
          "summary": "The summer water gun event: Kela De Thaym turns Rathuum into a beach fight with Soaktron water guns.",
          "what": "An annual Tactical Alert. Kela De Thaym is hit by a gas leak and swaps the acid throwers for water guns. It is a Rathuum arena match on a single beach map that follows the Plains of Eidolon day and night cycle.",
          "how": [
             "Everyone is locked to the same gear: the Soaktron water gun and the Noodletron Hammer. Lob Blobs (water balloons) can be picked up from some water vents.",
             "Warframe abilities and passives, equipped mods, arcanes, Archon Shards and Helminth Invigorations are disabled. Health is set to 100 with no shields and slow regeneration. Companions are disabled.",
-            "Official 2026 wording and the current wiki paragraph say mods are disabled. An older wiki paragraph still says auras (Rifle Amp) and set-mod bonuses may stay active; that has not been checked in-game this year.",
+            "Official 2026 wording and the current wiki paragraph say mods are disabled. An older wiki paragraph still says auras (Rifle Amp) and set-mod bonuses may stay active. That has not been checked in-game this year.",
             "Matches are 5 minutes, and the team with the most kills when time runs out wins. There are 3 Executioners as the enemy team, plus 2 more per extra squad member.",
             "There are 4 arena missions, and each pays 50,000 Credits plus Nakak Pearls.",
             "In 2026 there were also five weekend 'Floaty of Fury' alerts (one per weekend) that lock you to melee only, with the Noodletron at increased attack speed. Each paid 50,000 Credits and 175 Nakak Pearls."
@@ -668,7 +668,7 @@
             "A Lob Blob kills any Executioner inside its blast radius at any range. Mark the vents where they respawn with waypoints (they return 20 seconds after pickup).",
             "The night map has campfires that hurt on contact. Character Highlighting in Accessibility settings can outline the Executioners.",
             "Mission 4 is the Pearl farm: replays pay 30 Pearls plus 2 per soak and 1 per assist. First completions pay 25 / 50 / 75 / 100 Pearls across the four missions.",
-            "On the Floaty of Fury weekend alerts the Noodletron Hammer is your only weapon — primary and secondary are locked out entirely."
+            "On the Floaty of Fury weekend alerts the Noodletron Hammer is your only weapon. Primary and secondary are locked out entirely."
          ],
          "loadout": {
             "kind": "forced",
@@ -708,7 +708,7 @@
          "kind": "Operation",
          "cycle": "Recurring",
          "months": [],
-         "whenText": "No set month. Runs so far: Jun 18 to Jul 18, 2024; Feb 6 to Mar 3, 2025; May 4 to Jun 1, 2026 (all platforms). The latest run ended Jun 1, 2026.",
+         "whenText": "No set month. Runs so far: Jun 18 to Jul 18, 2024. Feb 6 to Mar 3, 2025. May 4 to Jun 1, 2026 (all platforms). The latest run ended Jun 1, 2026.",
          "summary": "The Jade event: Parvos Granum harvests the remains of Jade, and Ordis has you stop him with Ascension runs and Jade Light alerts.",
          "what": "A recurring operation that follows Jade Shadows, so you need to have finished that quest first. Parvos Granum is harvesting Volatile Motes from Jade's remains for his Jade Light Eximus project. Ordis trades event rewards for Volatile Motes and drops them into the sun.",
          "how": [
@@ -1037,7 +1037,7 @@
                },
                "arcane": "Primary Merciless",
                "incarnon": "Final Fusillade, Swift Deliverance, Survivor's Edge",
-               "notes": "Magnetic for Corpus shields and the Eximus Overguard everywhere in this event; the beam chains through the elevator shaft's packed spawns."
+               "notes": "Magnetic for Corpus shields and the Eximus Overguard everywhere in this event. The beam chains through the elevator shaft's packed spawns."
             },
             "secondary": {
                "name": "Laetum",
@@ -1292,7 +1292,7 @@
                },
                "arcane": "Melee Influence",
                "incarnon": "",
-               "notes": "Taken for its Incarnon perks — parkour velocity and attack speed — as much as its damage: the elevator phase is a charge-ferrying race."
+               "notes": "Taken for its Incarnon perks, parkour velocity and attack speed, as much as its damage: the elevator phase is a charge-ferrying race."
             },
             "companion": {
                "name": "Panzer Vulpaphyla",
@@ -1375,7 +1375,7 @@
                   ],
                   "forma": "3 Forma",
                   "capacity": "57 of 60",
-                  "notes": "Cannot take a riven."
+                  "notes": "This weapon cannot use a rolled mod."
                },
                "necramech": null,
                "kdrive": null
@@ -1399,18 +1399,18 @@
                   "Blood For Life",
                   "Out Of Sight"
                ],
-               "notes": "Blood for Energy and Blood for Life turn Mercy kills into energy and health; Out of Sight gives a short invisibility window after each one."
+               "notes": "Blood for Energy and Blood for Life turn Mercy kills into energy and health. Out of Sight gives a short invisibility window after each one."
             },
             "extra": "",
             "why": [
-               "Phase 1: cast Dark Verse into Wordwarden and keep Overguard rolling with Triumph. Defend the Mote Collector for its 1 minute — Tragedy clears the Corpus packs that rush it.",
-               "On the elevator, your job is charges, not kills: throw Ionic Charges at the capsule, and take the Boosted Charges first — each one triples elevator speed for 10 seconds and they stack to 50 seconds. Praedos's Incarnon perks and Ordis's Uplift buff make the ferrying fast.",
-               "Every Eximus here is a Jade Light Eximus. Its laser starts at 30 Heat a tick and doubles every half second — kill the Eximus, shoot the orb at the top of the beam, or keep moving. Dante's Overguard is the margin that lets you finish a cast or a hack while it ramps.",
+               "Phase 1: cast Dark Verse into Wordwarden and keep Overguard rolling with Triumph. Defend the Mote Collector for its 1 minute. Tragedy clears the Corpus packs that rush it.",
+               "On the elevator, your job is charges, not kills: throw Ionic Charges at the capsule, and take the Boosted Charges first. Each one triples elevator speed for 10 seconds and they stack to 50 seconds. Praedos's Incarnon perks and Ordis's Uplift buff make the ferrying fast.",
+               "Every Eximus here is a Jade Light Eximus. Its laser starts at 30 Heat a tick and doubles every half second. Kill the Eximus, shoot the orb at the top of the beam, or keep moving. Dante's Overguard is the margin that lets you finish a cast or a hack while it ramps.",
                "Collect the 3 Sister Beacons on the way up if you want the extra Volatile Motes. The event Sister has a single health bar and no Adversary resistances: prime her with the Laetum and finish with Noctua and Tragedy.",
                "Final phase: walk the capsule out. It stops and turns invulnerable if its shields break, so keep Overguard on the squad and Tragedy ahead of it.",
-               "The Operation alerts run the same rules at locked level 50 (150 on Steel Path) across most mission types — this build is mode-general on purpose, and the Archwing set below covers the Archwing alerts.",
+               "The Operation alerts run the same rules at locked level 50 (150 on Steel Path) across most mission types. This build is mode-general on purpose, and the Archwing set below covers the Archwing alerts.",
                "Strengths: squad-wide Overguard answers the event's one real threat, and Tragedy plus Noctua clear Eximus as fast as they spawn.",
-               "Weaknesses: Dante is cast-hungry — if Overguard and Wordwarden lapse at the same time, the Jade Light ramps fast. Keep the rotation up."
+               "Weaknesses: Dante is cast-hungry. If Overguard and Wordwarden lapse at the same time, the Jade Light ramps fast. Keep the rotation up."
             ],
             "confidence": "",
             "test": ""
@@ -1434,7 +1434,7 @@
          ],
          "rewards": [
             "Event points: 1 per canister fed, plus 3 when a full canister is made (7 points for a full canister fed four times). Points carry across runs.",
-            "Point rewards (once each): 25 points Amalgam Shotgun Barrage and Amalgam Serration; 50 points Amalgam Barrel Diffusion and Amalgam Organ Shatter; 100 points Opticor Vandal with a slot and Orokin Catalyst.",
+            "Point rewards (once each): 25 points Amalgam Shotgun Barrage and Amalgam Serration. 50 points Amalgam Barrel Diffusion and Amalgam Organ Shatter. 100 points Opticor Vandal with a slot and Orokin Catalyst.",
             "When the fracture status is at 35% or higher, credits from Orb Vallis missions are doubled. The wiki notes Profit-Taker Orb runs benefit."
          ],
          "tips": [
@@ -1453,7 +1453,7 @@
          },
          "build": {
             "held": "",
-            "role": "Hold one canister through the whole seal — up to four canisters at once — with Bastille and Vortex on the ground and an Amesha decoy doing the tanking.",
+            "role": "Hold one canister through the whole seal, up to four canisters at once, with Bastille and Vortex on the ground and an Amesha decoy doing the tanking.",
             "alsoFits": [],
             "warframe": {
                "name": "Vauban Prime",
@@ -1956,7 +1956,7 @@
                },
                "arcane": "Melee Influence",
                "incarnon": "",
-               "notes": "Infinite combo duration and a heavy throw that detonates inside the Vortex stack — the canister's close defense."
+               "notes": "Infinite combo duration and a heavy throw that detonates inside the Vortex stack. The canister's close defense."
             },
             "companion": {
                "name": "Diriga",
@@ -1987,7 +1987,7 @@
                "capacity": "58 of 60",
                "weaponForma": "4 Forma",
                "weaponCapacity": "57 of 60",
-               "notes": "Arc Coil and Electro Pulse keep stunning Corpus at the canister's edge, and Helstrum stacks status for the Plasmor. Companion Forma follows the set's drain with no innate polarities assumed — innate matches can only lower it. Read the Arsenal bar."
+               "notes": "Arc Coil and Electro Pulse keep stunning Corpus at the canister's edge, and Helstrum stacks status for the Plasmor. Companion Forma follows the set's drain with no innate polarities assumed. Innate matches can only lower it. Read the Arsenal bar."
             },
             "vehicles": {
                "archwing": {
@@ -2030,16 +2030,16 @@
                   "Blood For Life",
                   "Out Of Sight"
                ],
-               "notes": "Blood for Energy and Blood for Life turn Mercy kills into energy and health; Out of Sight gives a short invisibility window after each one."
+               "notes": "Blood for Energy and Blood for Life turn Mercy kills into energy and health. Out of Sight gives a short invisibility window after each one."
             },
             "extra": "",
             "why": [
-               "Kill a Coolant Raknoid near the Temple of Profit, carry the canister to a fracture, and feed up to 3 extra canisters in the first 30 seconds. Four canisters seal in one defense and pay the same 7 points as four single-canister fractures — the defense just runs longer (about 5 minutes 30) and the burps get worse.",
-               "Drop Bastille on the canister and Vortex just off it. Bastille strips the armor of everything it suspends; Flechette Orbs scale with enemy level and finish what the Plasmor starts.",
+               "Kill a Coolant Raknoid near the Temple of Profit, carry the canister to a fracture, and feed up to 3 extra canisters in the first 30 seconds. Four canisters seal in one defense and pay the same 7 points as four single-canister fractures. The defense just runs longer (about 5 minutes 30) and the burps get worse.",
+               "Drop Bastille on the canister and Vortex just off it. Bastille strips the armor of everything it suspends. Flechette Orbs scale with enemy level and finish what the Plasmor starts.",
                "The event's own trick still works: deploy Amesha over the canister and stack Benevolent Decoy on it, then stay above enemy range. The Corpus shoot the decoys instead of the canister.",
-               "Watch for the burps every 5 to 15 seconds. The Nullifier burp opens a 30 m bubble on the fracture itself and dispels Bastille and Vortex — recast the moment it fades. The Radiation burp can turn the squad on the canister for 4 seconds, and the Rage burp makes nearby Corpus hit 25% harder.",
-               "Strengths: two layers of protection — crowd control on the ground, decoys in the air — so the defense never depends on one ability staying up.",
-               "Weaknesses: Vauban is fragile, and the Nullifier burp is aimed at exactly where he stands. If the defense goes bad, it goes bad at the canister — keep Adaptation up and your Archwing ready."
+               "Watch for the burps every 5 to 15 seconds. The Nullifier burp opens a 30 m bubble on the fracture itself and dispels Bastille and Vortex. Recast the moment it fades. The Radiation burp can turn the squad on the canister for 4 seconds, and the Rage burp makes nearby Corpus hit 25% harder.",
+               "Strengths: two layers of protection, crowd control on the ground, decoys in the air, so the defense never depends on one ability staying up.",
+               "Weaknesses: Vauban is fragile, and the Nullifier burp is aimed at exactly where he stands. If the defense goes bad, it goes bad at the canister. Keep Adaptation up and your Archwing ready."
             ],
             "confidence": "",
             "test": ""
@@ -2224,7 +2224,7 @@
                      "bonus": "ability_strength"
                   }
                ],
-               "notes": "Dex Pixia is where the damage is: Hornet Strike, Galvanized Diffusion, Galvanized Shot, Lethal Torrent, Primed Pistol Gambit, Primed Target Cracker, Primed Heated Charge and Frostbite — Viral and Heat on a high-fire-rate crit build, scaled by this frame's Ability Strength. Diwata stays unmodded; it is not the weapon."
+               "notes": "Dex Pixia is where the damage is: Hornet Strike, Galvanized Diffusion, Galvanized Shot, Lethal Torrent, Primed Pistol Gambit, Primed Target Cracker, Primed Heated Charge and Frostbite. Viral and Heat on a high-fire-rate crit build, scaled by this frame's Ability Strength. Diwata stays unmodded. It is not the weapon."
             },
             "primary": {
                "name": "Phenmor Incarnon",
@@ -2594,7 +2594,7 @@
                },
                "arcane": "Melee Influence",
                "incarnon": "",
-               "notes": "Carried for its Incarnon perks — parkour velocity and sprint speed — on the stages that are run on foot: caches, rescues and the injection defense."
+               "notes": "Carried for its Incarnon perks, parkour velocity and sprint speed, on the stages that are run on foot: caches, rescues and the injection defense."
             },
             "companion": {
                "name": "Oxylus",
@@ -2625,7 +2625,7 @@
                "capacity": "59 of 60",
                "weaponForma": "4 Forma",
                "weaponCapacity": "60 of 60",
-               "notes": "Scan Matter is the Cache Recovery answer: it marks the containers around each cache on the minimap, and the caches themselves are audible from about 30 m. Companion Forma follows the set's drain with no innate polarities assumed — innate matches can only lower it. Read the Arsenal bar."
+               "notes": "Scan Matter is the Cache Recovery answer: it marks the containers around each cache on the minimap, and the caches themselves are audible from about 30 m. Companion Forma follows the set's drain with no innate polarities assumed. Innate matches can only lower it. Read the Arsenal bar."
             },
             "vehicles": {
                "archwing": null,
@@ -2653,18 +2653,18 @@
                   "Blood For Life",
                   "Out Of Sight"
                ],
-               "notes": "Blood for Energy and Blood for Life turn Mercy kills into energy and health; Out of Sight gives a short invisibility window after each one."
+               "notes": "Blood for Energy and Blood for Life turn Mercy kills into energy and health. Out of Sight gives a short invisibility window after each one."
             },
             "extra": "",
             "why": [
-               "Stay in Razorwing. The bounty stages are scattered across the Plains and several run on hard timers — flight is the fastest way to string them together, and Dex Pixia out-damages anything the Tier 2 (level 40-50) Ghouls can threaten.",
-               "Ghouls burst out of the ground in packs and rush. Dex Pixia's fire rate and Razorwing Blitz stacks shred them before they close; the Phenmor covers the ground phases and the Alpha targets.",
-               "On death every Ghoul leaves a Cold and Toxin cloud. In Razorwing you are above them — one more reason this bounty belongs to Titania. Land only to interact, and not in the green.",
+               "Stay in Razorwing. The bounty stages are scattered across the Plains and several run on hard timers. Flight is the fastest way to string them together, and Dex Pixia out-damages anything the Tier 2 (level 40-50) Ghouls can threaten.",
+               "Ghouls burst out of the ground in packs and rush. Dex Pixia's fire rate and Razorwing Blitz stacks shred them before they close. The Phenmor covers the ground phases and the Alpha targets.",
+               "On death every Ghoul leaves a Cold and Toxin cloud. In Razorwing you are above them. One more reason this bounty belongs to Titania. Land only to interact, and not in the green.",
                "For the Assassinate stages, kill 20 Ghouls to draw the Auger or Rictus Alpha out, then burn it down with Dex Pixia. For Grokdrul Injection and the defense-shaped stages, drop Lantern and let the Ghouls hang themselves.",
                "Oxylus earns its slot on the Cache Recovery stages: Scan Matter shows the caches' containers on the minimap while you sweep the circle.",
                "Vazarin covers the Rescue stage: Protective Sling heals the defector on the way out.",
                "Strengths: the fastest stage-to-stage time of any frame, safe from the Ghouls' death clouds, and strong at every stage type the event rolls.",
-               "Weaknesses: Razorwing is an energy diet — a dry Titania is a grounded Titania. Watch for anti-air fire around the Grineer camps, and keep the energy pool full."
+               "Weaknesses: Razorwing is an energy diet. A dry Titania is a grounded Titania. Watch for anti-air fire around the Grineer camps, and keep the energy pool full."
             ],
             "confidence": "",
             "test": ""
@@ -2677,7 +2677,7 @@
          "kind": "Invasion event",
          "cycle": "Recurring",
          "months": [],
-         "whenText": "No set month. It appears after the Corpus side of the Invasion construction fills, as a node next to a Relay. Dates listed on the wiki since Sep 2022 include Oct 25, 2022; Jun 13, 2023; Mar 1, 2024; Sep 4, 2025 and Nov 21, 2025; May 7, 2026; Jul 30, 2026; and Sep 21, Sep 28 and Oct 5, 2026 (the latest listed).",
+         "whenText": "No set month. It appears after the Corpus side of the Invasion construction fills, as a node next to a Relay. Dates listed on the wiki since Sep 2022 include Oct 25, 2022. Jun 13, 2023. Mar 1, 2024. Sep 4, 2025 and Nov 21, 2025. May 7, 2026. Jul 30, 2026. And Sep 21, Sep 28 and Oct 5, 2026 (the latest listed).",
          "summary": "A Corpus Razorback boss attacks a Relay. You need a Razorback Cipher to enter, and Bursas are the way to hurt it.",
          "what": "A recurring limited-time event that appears when Invasion construction is completed by supporting the Corpus. A node appears beside an active Relay (the wiki lists Strata, Kronia and Orcus). The Razorback is a bigger Jackal that is immune to your damage until Bursas are turned against it.",
          "how": [
@@ -3286,7 +3286,7 @@
                "capacity": "59 of 60",
                "weaponForma": "4 Forma",
                "weaponCapacity": "57 of 60",
-               "notes": "Ghost is the hack cover: it triggers when enemies are near and you are not attacking — exactly a terminal hack. The Burst Laser only fires when you do. Companion Forma follows the set's drain with no innate polarities assumed — innate matches can only lower it. Read the Arsenal bar."
+               "notes": "Ghost is the hack cover: it triggers when enemies are near and you are not attacking, exactly a terminal hack. The Burst Laser only fires when you do. Companion Forma follows the set's drain with no innate polarities assumed, innate matches can only lower it. Read the Arsenal bar."
             },
             "vehicles": {
                "archwing": {
@@ -3339,7 +3339,7 @@
                   ],
                   "forma": "3 Forma",
                   "capacity": "57 of 60",
-                  "notes": "Cannot take a riven."
+                  "notes": "This weapon cannot use a rolled mod."
                },
                "necramech": null,
                "kdrive": null
@@ -3367,13 +3367,13 @@
             },
             "extra": "",
             "why": [
-               "Bring a Razorback Cipher — the fight will not start without one. It is crafted from Cryptographic ALU, which drops only while the Armada is up, from Corpus Archwing enemies over Jupiter and Neptune or from Empyrean Proxima missions. The Archwing set below is the farming kit.",
+               "Bring a Razorback Cipher. The fight will not start without one. It is crafted from Cryptographic ALU, which drops only while the Armada is up, from Corpus Archwing enemies over Jupiter and Neptune or from Empyrean Proxima missions. The Archwing set below is the farming kit.",
                "On the ship: Iron Skin up at all times. It ignores the Razorback's shockwave knockdown and shrugs off the Homing Missiles, and Roar stays up for the Bursa fights.",
-               "The cycle, four times: hack a balcony terminal, drop to the Bursa it spawns, and damage the Bursa until it is knocked down — do not kill it. Hack it, and it turns on the Razorback. The boss takes damage only while collapsed, and each collapse is capped at 25% of its health, so four cycles is always the kill.",
-               "In each window, empty the Felarx into the boss. Roar multiplies the whole squad's windows, and Devastating Attrition pays out because the Razorback has no damage attenuation — the 25% cap is the only gate.",
+               "The cycle, four times: hack a balcony terminal, drop to the Bursa it spawns, and damage the Bursa until it is knocked down. Do not kill it. Hack it, and it turns on the Razorback. The boss takes damage only while collapsed, and each collapse is capped at 25% of its health, so four cycles is always the kill.",
+               "In each window, empty the Felarx into the boss. Roar multiplies the whole squad's windows, and Devastating Attrition pays out because the Razorback has no damage attenuation. The 25% cap is the only gate.",
                "Shade Prime's Ghost covers the terminal hacks: stand still, do not attack, and the Corpus lose you while the hack runs. The Parazon set below shortens every hack after the first.",
-               "Strengths: the squad-wide damage buff for the capped windows, knockdown-proof tanking, and invisible hacks — every part of the cycle is covered.",
-               "Weaknesses: nothing shortens the four-cycle structure, and a dead Bursa is a wasted cycle — hold fire on it once it starts to topple."
+               "Strengths: the squad-wide damage buff for the capped windows, knockdown-proof tanking, and invisible hacks. Every part of the cycle is covered.",
+               "Weaknesses: nothing shortens the four-cycle structure, and a dead Bursa is a wasted cycle. Hold fire on it once it starts to topple."
             ],
             "confidence": "",
             "test": ""
@@ -3386,7 +3386,7 @@
          "kind": "Invasion event",
          "cycle": "Recurring",
          "months": [],
-         "whenText": "No set month. It appears after the Grineer side of the Invasion construction fills. Dates listed on the wiki since Sep 2022 include Sep 1, 2022; Apr 14, 2023; Jul 19, 2024; Sep 29, 2025; Jan 14, 2026; May 21, 2026; and Oct 12, 2026 on Orcus (the latest listed).",
+         "whenText": "No set month. It appears after the Grineer side of the Invasion construction fills. Dates listed on the wiki since Sep 2022 include Sep 1, 2022. Apr 14, 2023. Jul 19, 2024. Sep 29, 2025. Jan 14, 2026. May 21, 2026. And Oct 12, 2026 on Orcus (the latest listed).",
          "summary": "An Archwing mission into a Balor Fomorian to wreck its Power Core before it reaches a Relay.",
          "what": "A recurring Sabotage alert variant that began in Operation: Eyes of Blight and is now a regular result of Grineer wins in Invasions. A mission node appears next to the Relay, with a timer and a health counter for the Fomorian.",
          "how": [
@@ -3411,7 +3411,7 @@
          },
          "build": {
             "held": "",
-            "role": "The whole mission is flown. Amesha survives the approach; the Imperator Vandal takes the nodes and the core inside one damage window.",
+            "role": "The whole mission is flown. Amesha survives the approach. The Imperator Vandal takes the nodes and the core inside one damage window.",
             "alsoFits": [],
             "warframe": {
                "name": "Any Warframe",
@@ -3423,7 +3423,7 @@
                "shards": [],
                "forma": "",
                "capacity": "",
-               "notes": "Not used: Fomorian Sabotage is an Archwing mission from launch to extraction. Bring whichever frame you like — it never leaves the Landing Craft."
+               "notes": "Not used: Fomorian Sabotage is an Archwing mission from launch to extraction. Bring whichever frame you like. It never leaves the Landing Craft."
             },
             "primary": {
                "name": "Not carried",
@@ -3526,7 +3526,7 @@
                "kdrive": null
             },
             "operator": {
-               "school": "None — Archwing missions lock the Operator out",
+               "school": "None. Archwing missions lock the Operator out",
                "nodes": "",
                "amp": "",
                "magus": "",
@@ -3544,15 +3544,15 @@
             },
             "extra": "",
             "why": [
-               "Bring a Fomorian Disruptor — one player fires it inside to strip the core's shield. The Omega Isotopes for the next one drop from ordinary enemies on the planet the Fomorian is threatening.",
-               "Approach: Benevolent Decoy and Warding Grace carry you past the Dargyns, Dregs and Ogmas. Do not fly through a Zeplen's energy net — if it catches you, destroying the Zeplen is the only way out. Use the hull and the asteroids as cover when the siege laser charges.",
+               "Bring a Fomorian Disruptor. One player fires it inside to strip the core's shield. The Omega Isotopes for the next one drop from ordinary enemies on the planet the Fomorian is threatening.",
+               "Approach: Benevolent Decoy and Warding Grace carry you past the Dargyns, Dregs and Ogmas. Do not fly through a Zeplen's energy net. If it catches you, destroying the Zeplen is the only way out. Use the hull and the asteroids as cover when the siege laser charges.",
                "Blow the two shield generators on the hull to get inside. Once in, one player fires the Disruptor and the core's damage window opens: 30 to 40 seconds depending on the planet.",
                "Inside the window, shoot the core's 16 power nodes first: each one destroyed adds +25% damage against the core, up to +400%. Then put the Imperator Vandal on the core itself.",
-               "Your Archwing abilities are nullified within 350 m of the core, so the core fight is Arch-gun only — that is why the gun, not the Archwing, carries this build.",
-               "When the core dies you have 30 seconds to get 350 m clear. The mission completes if at least one Tenno escapes, but dying in the blast costs you the run — leave early.",
+               "Your Archwing abilities are nullified within 350 m of the core, so the core fight is Arch-gun only. That is why the gun, not the Archwing, carries this build.",
+               "When the core dies you have 30 seconds to get 350 m clear. The mission completes if at least one Tenno escapes, but dying in the blast costs you the run. Leave early.",
                "Damage counts across the whole event, not per run: 1,000,000 total damage earns the Orokin Catalyst, on top of the 200,000 credits.",
                "Strengths: the fastest node-and-core gun in the Archwing pool, on the one Archwing that can tank the approach.",
-               "Weaknesses: the Centaur is a formality — Arch-melee cannot reach the core fight — and if the Disruptor carrier goes down outside, the run stalls at the shield."
+               "Weaknesses: the Centaur is a formality, Arch-melee cannot reach the core fight, and if the Disruptor carrier goes down outside, the run stalls at the shield."
             ],
             "confidence": "",
             "test": ""
@@ -3568,7 +3568,7 @@
             "Feb",
             "Mar"
          ],
-         "whenText": "Annual, Valentine's Day themed. 2026: Feb 4 to Mar 2. Earlier runs: Feb 6 to Mar 5, 2025; Feb 1 to Feb 29, 2024; Feb 1 to Feb 15, 2023; Feb 9 to Feb 23, 2022; Feb 11 to Feb 24, 2021.",
+         "whenText": "Annual, Valentine's Day themed. 2026: Feb 4 to Mar 2. Earlier runs: Feb 6 to Mar 5, 2025. Feb 1 to Feb 29, 2024. Feb 1 to Feb 15, 2023. Feb 9 to Feb 23, 2022. Feb 11 to Feb 24, 2021.",
          "summary": "Ticker dresses up in Fortuna and sells Star Days items for Debt-Bonds.",
          "what": "A yearly event in Fortuna on Venus. Ticker sells themed glyphs, ephemeras, skins and decorations in exchange for Debt-Bonds. All previous Star Days rewards stay available in each new run.",
          "how": [
@@ -4101,7 +4101,7 @@
                },
                "arcane": "Melee Influence",
                "incarnon": "",
-               "notes": "Carried for its Incarnon perks — parkour velocity and sprint speed — for the Cache Recovery circles and the Rescue run."
+               "notes": "Carried for its Incarnon perks, parkour velocity and sprint speed, for the Cache Recovery circles and the Rescue run."
             },
             "companion": {
                "name": "Carrier Prime",
@@ -4132,7 +4132,7 @@
                "capacity": "58 of 60",
                "weaponForma": "6 Forma",
                "weaponCapacity": "57 of 60",
-               "notes": "Looter cracks the containers around each Cache Recovery stage, and Ammo Case keeps the Acceltra fed through the long stages. Companion Forma follows the set's drain with no innate polarities assumed — innate matches can only lower it. Read the Arsenal bar."
+               "notes": "Looter cracks the containers around each Cache Recovery stage, and Ammo Case keeps the Acceltra fed through the long stages. Companion Forma follows the set's drain with no innate polarities assumed. Innate matches can only lower it. Read the Arsenal bar."
             },
             "vehicles": {
                "archwing": null,
@@ -4160,17 +4160,17 @@
                   "Blood For Life",
                   "Out Of Sight"
                ],
-               "notes": "Blood for Energy and Blood for Life turn Mercy kills into energy and health; Out of Sight gives a short invisibility window after each one."
+               "notes": "Blood for Energy and Blood for Life turn Mercy kills into energy and health. Out of Sight gives a short invisibility window after each one."
             },
             "extra": "",
             "why": [
-               "Star Days pays in Debt-Bonds, and the shop takes Training, Shelter and Medical — Tiers 1 to 3. Bonds no longer drop from stage 1: they sit in stages 2 and 3 and, above all, the final stage (46% for Training, 37.5% for Shelter and Medical), with an extra final-stage roll if you complete every bonus objective. Finish bounties; do not farm first stages.",
+               "Star Days pays in Debt-Bonds, and the shop takes Training, Shelter and Medical. Tiers 1 to 3. Bonds no longer drop from stage 1: they sit in stages 2 and 3 and, above all, the final stage (46% for Training, 37.5% for Shelter and Medical), with an extra final-stage roll if you complete every bonus objective. Finish bounties. Do not farm first stages.",
                "Cloud Walker is the Vallis engine: it crosses the map faster than any sprint, passes the Spy vaults' lasers without tripping them, and heals you on the way. The Celestial Twin holds the Coildrive defense and Excavation stages while you work the objectives.",
-               "The Acceltra clears the Exterminate and Case Capture stages; the Nukor primes anything the Twin is fighting. Praedos's Incarnon perks cover the on-foot stages — Cache Recovery is a 7-minute timer across a wide circle.",
+               "The Acceltra clears the Exterminate and Case Capture stages. The Nukor primes anything the Twin is fighting. Praedos's Incarnon perks cover the on-foot stages. Cache Recovery is a 7-minute timer across a wide circle.",
                "Carrier Prime is here for Cache Recovery and the long stages: Looter cracks the containers around each cache, and Ammo Case keeps the Acceltra fed.",
-               "Steel Path bounties pay the same Familial bond rate as Tier 5 at level 100 — for bonds, the normal tiers are the faster farm. Run Steel Path only if you want the fight.",
+               "Steel Path bounties pay the same Familial bond rate as Tier 5 at level 100. For bonds, the normal tiers are the faster farm. Run Steel Path only if you want the fight.",
                "Strengths: every stage type in the Fortuna pool has an answer in one kit, and travel time between stages is as low as the Vallis allows.",
-               "Weaknesses: the Twin wanders — on the Rescue stage it can kill things you were avoiding for a bonus objective. Dismiss it when a bonus asks for a quiet stage."
+               "Weaknesses: the Twin wanders. On the Rescue stage it can kill things you were avoiding for a bonus objective. Dismiss it when a bonus asks for a quiet stage."
             ],
             "confidence": "",
             "test": ""
@@ -4186,7 +4186,7 @@
             "Oct",
             "Nov"
          ],
-         "whenText": "Annual, Halloween themed. 2026: Oct 1 to Nov 2. Earlier runs: Oct 1 to Nov 3, 2025; Oct 2 to Nov 1, 2024; Oct 4 to Nov 1, 2023; Oct 5 to Nov 2, 2022; Oct 6 to Nov 3, 2021; Oct 15 to Nov 10, 2020.",
+         "whenText": "Annual, Halloween themed. 2026: Oct 1 to Nov 2. Earlier runs: Oct 1 to Nov 3, 2025. Oct 2 to Nov 1, 2024. Oct 4 to Nov 1, 2023. Oct 5 to Nov 2, 2022. Oct 6 to Nov 3, 2021. Oct 15 to Nov 10, 2020.",
          "summary": "Daughter celebrates the Orokin festival of death and sells themed goods for Mother Tokens.",
          "what": "A yearly event hosted by Daughter in the Necralisk on Deimos. She sells Naberus Treats in exchange for Mother Tokens.",
          "how": [
@@ -4602,7 +4602,7 @@
                },
                "arcane": "Secondary Merciless",
                "incarnon": "",
-               "notes": "Primes the Saxum Rex and the escort-stage packs; its Blast and Cold slow the Jugulus and Carnis charges."
+               "notes": "Primes the Saxum Rex and the escort-stage packs. Its Blast and Cold slow the Jugulus and Carnis charges."
             },
             "melee": {
                "name": "Kronen Prime",
@@ -4761,7 +4761,7 @@
                "capacity": "59 of 60",
                "weaponForma": "5 Forma",
                "weaponCapacity": "59 of 60",
-               "notes": "Energy Generator is the engine room: assists drop energy orbs, and Saryn spends energy on everything. Its rifle primes Viral for Condition Overload on the units that are not immune. Companion Forma follows the set's drain with no innate polarities assumed — innate matches can only lower it. Read the Arsenal bar."
+               "notes": "Energy Generator is the engine room: assists drop energy orbs, and Saryn spends energy on everything. Its rifle primes Viral for Condition Overload on the units that are not immune. Companion Forma follows the set's drain with no innate polarities assumed. Innate matches can only lower it. Read the Arsenal bar."
             },
             "vehicles": {
                "archwing": null,
@@ -4789,18 +4789,18 @@
                   "Blood For Life",
                   "Out Of Sight"
                ],
-               "notes": "Blood for Energy and Blood for Life turn Mercy kills into energy and health; Out of Sight gives a short invisibility window after each one."
+               "notes": "Blood for Energy and Blood for Life turn Mercy kills into energy and health. Out of Sight gives a short invisibility window after each one."
             },
             "extra": "",
             "why": [
-               "Run Tier 5 (level 40-60) or Steel Path from Mother's board, in the Necralisk or at her spots out in the Drift — no trip back to town between runs. Every stage pays Mother Tokens, bonus objectives pay more, and finishing every bonus adds an extra final-stage roll. Tokens are the whole event: Grandmother's Nights of Naberus shop takes nothing else.",
-               "The Drift's Infested are resistant to Viral, and the big units — Carnis, Jugulus, Saxum and their Rex forms — are immune to Viral status outright. This build does not lean on Viral: Spores spread Corrosive, Toxic Lash adds Toxin to every hit, and the Phantasma is built for Gas, which the Drift's Infested are weak to.",
+               "Run Tier 5 (level 40-60) or Steel Path from Mother's board, in the Necralisk or at her spots out in the Drift. No trip back to town between runs. Every stage pays Mother Tokens, bonus objectives pay more, and finishing every bonus adds an extra final-stage roll. Tokens are the whole event: Grandmother's Nights of Naberus shop takes nothing else.",
+               "The Drift's Infested are resistant to Viral, and the big units, Carnis, Jugulus, Saxum and their Rex forms, are immune to Viral status outright. This build does not lean on Viral: Spores spread Corrosive, Toxic Lash adds Toxin to every hit, and the Phantasma is built for Gas, which the Drift's Infested are weak to.",
                "Keep Spores on three or more enemies at all times and let the density work: Liberation is a control gauge that falls as Infested crowd the zone, and the Hive stages only open each hive's carapace when its spawned pack is dead. Both are kill-speed checks, and Spores are the fastest kill engine in this tileset.",
-               "For the Assassinate stage, feed the Cauldron and fight the Deimos Saxum Rex inside its area — Roar and the Epitaph's priming make the Rex the shortest fight in the bounty.",
-               "Skip the Archwing between stages: the Drift's Infested shoot homing projectiles at airborne targets, and one hit usually puts you on the ground. The Drift is small — run it.",
-               "Dethcube's Energy Generator keeps Saryn casting through five stages; Vaporize covers the moments the packs reach you.",
+               "For the Assassinate stage, feed the Cauldron and fight the Deimos Saxum Rex inside its area. Roar and the Epitaph's priming make the Rex the shortest fight in the bounty.",
+               "Skip the Archwing between stages: the Drift's Infested shoot homing projectiles at airborne targets, and one hit usually puts you on the ground. The Drift is small. Run it.",
+               "Dethcube's Energy Generator keeps Saryn casting through five stages. Vaporize covers the moments the packs reach you.",
                "Strengths: the highest sustained clear speed available for the Drift's density, with the element plan built around the faction's actual resistances.",
-               "Weaknesses: Spores need a few seconds and a living pack to ramp — the first stage of a run is her slowest, and a squadmate who clears the pack starves the spread. She also gives up Molt's status cleanse for Roar; watch the Toxin procs from Venin Mutalists."
+               "Weaknesses: Spores need a few seconds and a living pack to ramp. The first stage of a run is her slowest, and a squadmate who clears the pack starves the spread. She also gives up Molt's status cleanse for Roar. Watch the Toxin procs from Venin Mutalists."
             ],
             "confidence": "",
             "test": ""
@@ -4842,7 +4842,7 @@
             "Feb",
             "Mar"
          ],
-         "whenText": "Annual, around the Lunar New Year. Runs listed on the wiki: Jan 24 to Feb 25, 2024; Feb 2 to Mar 3, 2025; Feb 11 to Mar 11, 2026.",
+         "whenText": "Annual, around the Lunar New Year. Runs listed on the wiki: Jan 24 to Feb 25, 2024. Feb 2 to Mar 3, 2025. Feb 11 to Mar 11, 2026.",
          "summary": "Themed skins and bundles in the Market for the Lunar New Year.",
          "what": "A yearly celebration around the Lunar New Year. Recent years are sold through the in-game Market. In 2021 there were also three 24-hour alerts that rewarded themed items.",
          "how": [
@@ -4940,7 +4940,7 @@
          "months": [
             "Oct"
          ],
-         "whenText": "Annual since 2020, held in October for Breast Cancer Awareness. 2026 was the first year with the new name; before that it was called Quest to Conquer Cancer.",
+         "whenText": "Annual since 2020, held in October for Breast Cancer Awareness. 2026 was the first year with the new name. Before that it was called Quest to Conquer Cancer.",
          "summary": "A month-long charity drive with Twitch drops and donation-goal rewards.",
          "what": "WARFRAME's annual fundraiser with The Princess Margaret Cancer Foundation. Partnered Twitch streams award Conquera-themed Twitch drops, and each donation goal unlocks in-game rewards and concept art reveals.",
          "how": [

@@ -208,7 +208,7 @@
     const send = $("feedback-send");
     const status = $("feedback-status");
     if (send) send.disabled = false;
-    if (status) status.textContent = "Sent. Thank you — feedback goes straight to the team.";
+    if (status) status.textContent = "Sent. Thank you. Feedback goes straight to the team.";
     const form = $("feedback-form");
     if (form) form.reset();
   }
@@ -380,7 +380,7 @@
       hits.sort((a, b) => String(b.name).length - String(a.name).length);
       for (const item of hits.slice(0, 2)) {
         const srcs = (item.sources || []).slice(0, 10).map((s) =>
-          (s.place || s.kind || "") + (s.detail ? " — " + s.detail : "") +
+          (s.place || s.kind || "") + (s.detail ? ". " + s.detail : "") +
           // Many detail strings already end with the vaulted marker;
           // appending it again printed "(Vaulted) (Vaulted)".
           (s.vaulted && !/\(Vaulted\)\s*$/.test(String(s.detail || "")) ? " (Vaulted)" : "")).join("; ");

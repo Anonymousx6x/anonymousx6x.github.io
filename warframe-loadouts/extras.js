@@ -21,8 +21,8 @@
   }
 
   /* Candidate C134 (owner-approved, part of the #52 speed work): the
-     issues list loads on demand — the first time the Issues page opens
-     or the first search runs — instead of at boot. Until it lands,
+     issues list loads on demand. the first time the Issues page opens
+     or the first search runs. instead of at boot. Until it lands,
      getIssues() returns the same empty list a failed load has always
      produced, and a failed load settles on that same list. Shards and
      guides stay in load(): shard lines are drawn while build cards
@@ -365,7 +365,7 @@
   function bonusById(color, id) { return bonusList(color).find((b) => b.id === id); }
   function shardBaseLabel(label) { return String(label || "").split(" (")[0].trim(); }
   /* Resolved lookup: a build can store a bonus under the color it was
-     derived from rather than the shard's own color — a Violet shard
+     derived from rather than the shard's own color. a Violet shard
      (Crimson + Azure) stored with the Crimson id "melee_crit_damage",
      while the Violet table carries the same stat as
      "melee_crit_damage_violet". When the exact color+id pair is not
@@ -475,7 +475,7 @@
       : pos.slice(0, -1).join(", ") + ", and " + pos[pos.length - 1];
     const neg = info.negative ? ", with a harmless negative such as " + info.negative : "";
     const opt = info.community ? "optional, community-recommended" : "optional";
-    return "Best riven roll to look for (" + opt + "): " + posText + neg + ". All rivens use the same value range since Hotfix 44.1.3.";
+    return "Best mod roll to look for (" + opt + "): " + posText + neg + ". All rolled mods use the same value range since Hotfix 44.1.3.";
   }
 
   function formatSource(raw, label) {
@@ -1083,7 +1083,7 @@
     return { ctx: listed.ctx, kit: listed.kits[0], reason: listed.kits[0].reason, kits: listed.kits, groups: listed.groups };
   }
   function emptyModeReason(ctx) {
-    if (!ctx) return "There are no riven-free Quick Builds on this site yet for this selection. Nothing is hidden — the library just does not have a matching loadout yet.";
+    if (!ctx) return "There are no Quick Builds on this site yet for this selection. Nothing is hidden. The library just does not have a matching loadout yet.";
     if (ctx.kind === "noncombat") {
       const title = ctx.name || "This item";
       return title + " is a vendor or event listing, not a combat mission, so the site does not offer a loadout for it.";
@@ -1092,7 +1092,7 @@
     if (ctx.emptyKind === "eidolon") return "Eidolon shields fall to Operator and Amp Void damage, then the limbs are broken with weapons. There is no Amp or Operator Quick Build in the library yet, so the site does not offer a full Eidolon loadout.";
     if (ctx.emptyKind === "cascade") return "Void Cascade Exolizers and Thrax spectral forms need Operator or Amp Void damage. There is no Amp or Operator Quick Build in the library yet, so the site does not offer a full Cascade loadout.";
     if (ctx.emptyKind === "boss" || ctx.emptyKind === "bosses-parent") return "Named bosses usually need their own loadout. There is no dedicated Quick Build for this fight in the library yet. Archon Nira and Archon Boreal have their own sub-cards when those builds exist.";
-    return "There are no riven-free Quick Builds on this site yet for this selection. Nothing is hidden — the library just does not have a matching loadout yet.";
+    return "There are no Quick Builds on this site yet for this selection. Nothing is hidden. The library just does not have a matching loadout yet.";
   }
   function emptyModeCite(ctx) {
     if (!ctx) return null;

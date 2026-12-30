@@ -1,4 +1,4 @@
-/* Events tab for Warframe Loadouts v2. Data: data/events.json. Loadouts reuse the riven-free Quick Builds. */
+/* Events tab for Warframe Loadouts v2. Data: data/events.json. Loadouts reuse the Quick Builds. */
 (function (root) {
   "use strict";
   const esc = (t) => String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -153,11 +153,11 @@
     if (!picked.kits.length) {
       const empty = h.UI().emptyLoadout({ id: slug(ev.id), name: ev.name, kind: "combat" });
       empty.vehicleSlots = (lo.vehicles || []).map((name) => ({ name, build: null, origin: null }));
-      return `<p class="kit-intro">${esc(lo.why || "")}</p><p class="muted">No riven-free Quick Build lists ${esc(modesText)} yet.</p>` + h.renderLoadoutCard(empty, { expanded: true, ctx: { id: ev.id, name: ev.name } });
+      return `<p class="kit-intro">${esc(lo.why || "")}</p><p class="muted">No Quick Build lists ${esc(modesText)} yet.</p>` + h.renderLoadoutCard(empty, { expanded: true, ctx: { id: ev.id, name: ev.name } });
     }
     const shownText = picked.total > picked.kits.length
-      ? `${picked.total} riven-free Quick Builds fit. Showing the ${picked.kits.length} that match the most modes (${modesText}), newest first when tied.`
-      : `${picked.total} riven-free Quick Build${picked.total === 1 ? "" : "s"} fit (${modesText}).`;
+      ? `${picked.total} Quick Builds fit. Showing the ${picked.kits.length} that match the most modes (${modesText}), newest first when tied.`
+      : `${picked.total} Quick Build${picked.total === 1 ? "" : "s"} fit (${modesText}).`;
     const cards = picked.kits.map((kit, i) => {
       const card = h.renderLoadoutCard(kit, { expanded: i === 0, ctx: { id: ev.id, name: ev.name } });
       const fit = kit.eventModes && kit.eventModes.length ? `<p class="muted small event-fit">Matches: ${esc(kit.eventModes.join(", "))}</p>` : "";
@@ -205,7 +205,7 @@
   }
 
   /* Candidate #90 (owner-approved, narrow form): tick boxes on an
-     event's reward list, saved in the reader's own browser only —
+     event's reward list, saved in the reader's own browser only
      nothing leaves the device, no account, no export. The reward
      lines are prose, so each line gets one box; the saved state is
      keyed by the event and the line itself. */

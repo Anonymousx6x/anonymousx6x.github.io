@@ -9,7 +9,7 @@
   "patch": "Hotfix 45.0.5.1",
   "updated": "2026-12-21",
   "source": "https://forums.warframe.com/topic/1534579-known-issues-tau/",
-  "sourceTitle": "Digital Extremes Known Issues - Tau",
+  "sourceTitle": "Digital Extremes Known Issues, Tau",
   "items": [
     {
       "id": "bond-performance",
@@ -33,7 +33,7 @@
       "patch": "Hotfix 45.0.5.1",
       "affected": ["Fornax", "Eximus", "Höllvania", "Oops! All Eximus"],
       "summary": "DE lists low Eximus spawn rates on Fornax as a top priority. The same spawn problem appears to affect the Oops! All Eximus mission in Höllvania. The Kill x Eximus Fornax bounty was removed until the new year while the core spawn issue is fixed.",
-      "impact_on_builds": "Do not plan a Fornax or Höllvania farm around Eximus-kill bounties or Eximus-only drops until spawn rates recover. Survival and cascade loadouts still work; the missing piece is Eximus density, not weapon damage.",
+      "impact_on_builds": "Do not plan a Fornax or Höllvania farm around Eximus-kill bounties or Eximus-only drops until spawn rates recover. Survival and cascade loadouts still work. the missing piece is Eximus density, not weapon damage.",
       "symptoms": ["eximus", "spawn", "bounty", "fornax"],
       "source": "https://forums.warframe.com/topic/1534579-known-issues-tau/"
     },

@@ -1,7 +1,7 @@
 {
  "meta": {
   "holds": "The five Tektolyst Artifacts, one per Focus school: their Tauron Strike and Focus node text, build slots, costs and where to get them.",
-  "source": "Tauron Strike and Focus node effect text from the WFCD warframe-items data (served by api.warframestat.us); flavor, purchase cost and acquisition from the WARFRAME Wiki (Tektolyst Artifact and Lyroic Bridge pages).",
+  "source": "Tauron Strike and Focus node effect text from the WFCD warframe-items data (served by api.warframestat.us). Flavor, purchase cost and acquisition from the WARFRAME Wiki (Tektolyst Artifact and Lyroic Bridge pages).",
   "updated": "2026-12-28",
   "patch": "Update 41: The Old Peace",
   "note": "The five Tektolyst Artifacts: one Focus School weapon per school, bought from Marie Leroux after The Old Peace. Each unlocks its school's Tauron Strike and four further Focus nodes, whose rank-by-rank effect text is carried here in full."
@@ -14,7 +14,7 @@
    "school": "Unairu",
    "type": "Hammer",
    "flavor": "The mighty Hammer of the school of Unairu. Now lost to the Void, but if found, its Tauron strike would be granted strength enough to topple armies.",
-   "intro": "The weapon of Unairu, School of the Indomitable - a Hammer.",
+   "intro": "The weapon of Unairu, School of the Indomitable. A Hammer.",
    "slots": "5 mod slots and 1 arcane slot",
    "strike": {
     "name": "Cogron Tauron Strike",
@@ -163,7 +163,7 @@
    "school": "Zenurik",
    "type": "Grimoire",
    "flavor": "The overpowering Grimoire of the school of Zenurik was perhaps ever destined for the Void. Though powerful, the ruinous secrets it whispers through its Tauron strike can drive even the clearheaded to madness.",
-   "intro": "The weapon of Zenurik, School of the Arcane - a Grimoire.",
+   "intro": "The weapon of Zenurik, School of the Arcane. A Grimoire.",
    "slots": "5 mod slots and 1 arcane slot",
    "strike": {
     "name": "Lorak Tauron Strike",
@@ -312,7 +312,7 @@
    "school": "Vazarin",
    "type": "Staff",
    "flavor": "The righteous Staff of the school of Vazarin. Before being lost to the void, It was a weapon whose very presence cause signal the end of a conflict, such as the destructive power of its Tauron strike.",
-   "intro": "The weapon of Vazarin, School of the Protectors - a Staff.",
+   "intro": "The weapon of Vazarin, School of the Protectors. A Staff.",
    "slots": "5 mod slots and 1 arcane slot",
    "strike": {
     "name": "Nidri Tauron Strike",
@@ -438,7 +438,7 @@
      "effect": "On Tauron Strike, grants Invisibility for 30s, and adds +9% Tauron Strike Charge Rate at all times."
     },
     "play": [
-     "Play it as the rescue artifact: the vortex marks a zone where damage is shared across everything caught in it, and the Strike's invisibility is your revive window — and that invisibility clock starts at cast, so move fast.",
+     "Play it as the rescue artifact: the vortex marks a zone where damage is shared across everything caught in it, and the Strike's invisibility is your revive window. And that invisibility clock starts at cast, so move fast.",
      "Drop the vortex where a downed ally or an objective needs space: it pulls everything the splash ragdolled into its center, and everything caught in it shares the damage dealt inside it.",
      "Move like a Vazarin: the sprint speed, shield stack, and knockdown protection are all there so the Operator can cross a bad tile and live."
     ],
@@ -460,8 +460,8 @@
    "kind": "artifact",
    "school": "Madurai",
    "type": "Bow",
-   "flavor": "The unwavering Bow of the school of Madurai. To face its wielder is to fight against its Tauron strike, the tempestuous power of the Void itself; and there has been lost since time immemorial.",
-   "intro": "The weapon of Madurai, School of the Fighters - a Bow.",
+   "flavor": "The unwavering Bow of the school of Madurai. To face its wielder is to fight against its Tauron strike, the tempestuous power of the Void itself. And there has been lost since time immemorial.",
+   "intro": "The weapon of Madurai, School of the Fighters. A Bow.",
    "slots": "5 mod slots and 1 arcane slot",
    "strike": {
     "name": "Thara Tauron Strike",
@@ -610,7 +610,7 @@
    "school": "Naramon",
    "type": "Sword",
    "flavor": "The incisive Blade of the school of Naramon, a sword that cleaves fate as cleanly as its Tauron strike with any mountain, should it ever be discovered in the vastness of the Void.",
-   "intro": "The weapon of Naramon, School of the Tacticians - a Sword.",
+   "intro": "The weapon of Naramon, School of the Tacticians. A Sword.",
    "slots": "5 mod slots and 1 arcane slot",
    "strike": {
     "name": "Vexoric Tauron Strike",

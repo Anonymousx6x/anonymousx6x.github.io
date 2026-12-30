@@ -1,7 +1,7 @@
 {
   "meta": {
     "holds": "Sourced build guides: outside write-ups carried with their play style, combo, mod list and swaps, each under its own source label.",
-    "source": "The original write-ups, named on each build; game-mechanic claims cite wiki.warframe.com.",
+    "source": "The original write-ups, named on each build. Game-mechanic claims cite wiki.warframe.com.",
     "updated": "2026-12-27",
     "note": "Usage text is taken from the original write-ups, rewritten as site how-to where a game rule is not cited. Game-mechanic sentences that remain include a public wiki.warframe.com URL in citations, verified Dec 1, 2026. Forma steps are the site's computed plan, not a new claim. No numbers were invented."
   },
@@ -163,10 +163,10 @@
       "source": "Build of the Day, Nov 6 2026",
       "sourceLabel": "Build of the Day, Nov 6 2026",
       "playstyle": "The write-up uses Ivara Prime with Roar listed as the Helminth (over Navigator), plus Prowl and Artemis Bow. It treats energy under Prowl as a real limit and lists passive regen, Energy Siphon, Wellspring, and squad restores as not working during Prowl.",
-      "combo": "The write-up does not give a one-line loop. It stays in Prowl, keeps Roar up, and fires Artemis Bow. It notes Update 42 fixed a Prowl-then-Artemis cast order bug, and it selects Spectral Serration on Artemis and Braton in the comparison table. Sleep and Cloak arrows are for control; the write-up says those do nothing to Archon Boreal.",
+      "combo": "The write-up does not give a one-line loop. It stays in Prowl, keeps Roar up, and fires Artemis Bow. It notes Update 42 fixed a Prowl-then-Artemis cast order bug, and it selects Spectral Serration on Artemis and Braton in the comparison table. Sleep and Cloak arrows are for control. The write-up says those do nothing to Archon Boreal.",
       "mods": "The card lists Molt Augmented and Arcane Energize. The write-up calls Seismic Bond a conditional Efficiency tool that does not apply in the Circuit (no companions). Follow the imported frame list on the card.",
       "swaps": "Empowered Quiver is a static variant only, not the default, because the loop moves. Longbow Sharpshot is selected on Artemis if the Arsenal allows it. Deathtrap Trigger is not the default.",
-      "modes": "The write-up's own grades, not endorsements: Steel Path normal missions A minus on paper; Archon Boreal B, attenuation aware; Steel Path Circuit C, cave dependent, no companions; Netracells B, unproven."
+      "modes": "The write-up's own grades, not endorsements: Steel Path normal missions A minus on paper. Archon Boreal B, attenuation aware. Steel Path Circuit C, cave dependent, no companions. Netracells B, unproven."
     },
     "botd-1109-harrow": {
       "kind": "sourced",
@@ -176,7 +176,7 @@
       "combo": "The write-up's cast order is Thurible (channel 25, or 50 when safe), then Roar, then Condemn into the group, then Covenant while they shoot you, then weak point kills on chained enemies, then Condemn again whenever your shields break or a new group arrives.",
       "mods": "Follow the imported mod list on the card. The write-up uses Corrosive Projection as the aura for Steel Path and Netracells, and says it does nothing against Archon Amar (his armor cannot be removed). On Amar runs the write-up keeps it only for the capacity bonus.",
       "swaps": "The write-up compares Helminth options and arcanes (Avenger versus Molt Augmented) in the comparison section. Regular Boar works if Boar Prime is missing, and regular Gammacor works if Synoid Gammacor is missing, on the weapon cards.",
-      "modes": "The write-up's own ratings: Steel Path recommended on paper; Archon Hunt (Amar) usable, not optimal; Netracells usable, below its Steel Path rating; Steel Path Circuit not rated on purpose."
+      "modes": "The write-up's own ratings: Steel Path recommended on paper. Archon Hunt (Amar) usable, not optimal. Netracells usable, below its Steel Path rating. Steel Path Circuit not rated on purpose."
     },
     "botd-1125-baruuk": {
       "kind": "sourced",
@@ -186,7 +186,7 @@
       "combo": "The write-up models a sustain loop: Serene Storm, Lull, and Desolate Hands as listed, then Desert Wind as the exalted. Keep the listed sustain conditions (Seismic Bond stacks, Lull connecting) in mind.",
       "mods": "The card lists Arcane Energize and Arcane Fury. The write-up compares Molt Augmented instead of Fury, and says Growing Power would be slightly higher but is conditional, so Steel Charge stays. Follow the imported frame list on the card.",
       "swaps": "Molt Augmented is the listed alternative to Arcane Fury. Desert Wind Exilus alternatives are discussed in the write-up.",
-      "modes": "The write-up's own ratings: Steel Path recommended, conditional on the sustain table; Archon Boreal usable; Netracells has element notes for Murmur; Steel Path Circuit not rated."
+      "modes": "The write-up's own ratings: Steel Path recommended, conditional on the sustain table. Archon Boreal usable. Netracells has element notes for Murmur. Steel Path Circuit not rated."
     },
     "botd-1020-rubico-prime": {
       "kind": "sourced",
