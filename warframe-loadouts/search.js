@@ -270,7 +270,7 @@
   /* Same rule as the site router: the first step with a given slug
      keeps it, so long-standing links are unchanged, and a later step
      tied on Forma count appends the tail of its entry id
-     (roster-octavia-forma-2b -> "2-forma-2b") so its search link
+     (roster-hildryn-prime-forma-2b -> "2-forma-2b") so its search link
      opens that step rather than the first tied one. */
   function uniqueStepSlugs(baseSlugs, ids) {
     const used = new Set();

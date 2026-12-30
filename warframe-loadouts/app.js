@@ -1088,7 +1088,7 @@ function stepSlugFromBuild(build, index, top, bestId) {
    are therefore made unique per ladder: the first step with a given
    slug keeps it, so every long-standing link still opens the step it
    always opened, and each later tied step appends the tail of its own
-   entry id (roster-octavia-forma-2b -> "2-forma-2b"), falling back to
+   entry id (roster-hildryn-prime-forma-2b -> "2-forma-2b"), falling back to
    its ladder position when the tail does not separate it. A step can
    also be addressed by its full entry id. */
 function ladderStepSlugs(ladder, resolve, bestId) {
