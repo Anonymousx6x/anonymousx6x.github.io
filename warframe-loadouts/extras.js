@@ -443,7 +443,7 @@
       let extra = "";
       if (rec.bonus.id === "primary_electricity") {
         const extraShards = (colorCount.Crimson || 0) + (colorCount.Azure || 0) + (colorCount.Violet || 0);
-        extra = ` (plus +10% per regular and +15% per Tauforged Crimson, Azure, or Violet shard equipped; you have ${extraShards})`;
+        extra = ` (plus +10% per regular and +15% per Tauforged Crimson, Azure, or Violet shard equipped. You have ${extraShards})`;
       }
       const unit = rec.bonus.stack === "percent" ? "%" : "";
       const pretty = Number.isInteger(sum) ? String(sum) : String(Math.round(sum * 10) / 10);
@@ -475,7 +475,7 @@
       : pos.slice(0, -1).join(", ") + ", and " + pos[pos.length - 1];
     const neg = info.negative ? ", with a harmless negative such as " + info.negative : "";
     const opt = info.community ? "optional, community-recommended" : "optional";
-    return "Best mod roll to look for (" + opt + "): " + posText + neg + ". All rolled mods use the same value range since Hotfix 44.1.3.";
+    return "Best riven roll to look for (" + opt + "): " + posText + neg + ". All rivens use the same value range since Hotfix 44.1.3.";
   }
 
   function formatSource(raw, label) {

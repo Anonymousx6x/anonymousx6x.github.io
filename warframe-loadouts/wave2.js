@@ -479,7 +479,7 @@
             <dt>School</dt><dd>${esc(a.school)}</dd>
             <dt>Type</dt><dd>${esc(a.type || "")}</dd>
             <dt>Slots</dt><dd>${esc(a.slots || "")}</dd>
-            ${cost ? `<dt>Cost</dt><dd>${cost}. from ${esc(a.fastest || "Marie Leroux")}</dd>` : ""}
+            ${cost ? `<dt>Cost</dt><dd>${cost}, from ${esc(a.fastest || "Marie Leroux")}</dd>` : ""}
             ${a.strike ? `<dt>Tauron Strike</dt><dd><b>${esc(a.strike.name)}</b>. ${esc(strikeTop)}</dd>` : ""}
             ${nodeLines}
             ${ways.passive.length ? `<dt>${esc(a.school)} Passive ways</dt><dd>${ways.passive.map(esc).join(", ")}</dd>` : ""}
@@ -1006,7 +1006,7 @@
           ? `<p class="muted">Fastest path: ${esc(drop.fastest)}. Full source list is not stored for this name yet.</p>`
           : vendorHtml
             ? `<p class="muted">No drop location is stored for this name yet. It is sold by the vendors below.</p>`
-            : `<p class="muted">No farmed or vendor source is stored for this name yet. It is earned or built by another path; the Farming tab and Find by Mod cover everything this site can source.</p><p><a class="act" href="#farming">Open Farming</a> <a class="act" href="#find-by-mod">Find builds that use it</a></p>`;
+            : `<p class="muted">No farmed or vendor source is stored for this name yet. It is earned or built by another path. The Farming tab and Find by Mod cover everything this site can source.</p><p><a class="act" href="#farming">Open Farming</a> <a class="act" href="#find-by-mod">Find builds that use it</a></p>`;
     openDrawer(`<h3 id="drawer-title">Where to Farm: ${esc(title)}</h3>
       ${img(title, "wf-thumb wf-thumb-lg")}
       ${statBlockHtml(title)}
@@ -1060,7 +1060,7 @@
     const srcs = rec.sources || [];
     if (!srcs.length) {
       return rec.vaulted
-        ? `<p class="muted">Vaulted${rec.vaultedIn ? " in update " + esc(rec.vaultedIn) : ""}. It does not drop from missions right now; it returns through Prime Resurgence and Baro Ki'Teer relic offerings.</p>`
+        ? `<p class="muted">Vaulted${rec.vaultedIn ? " in update " + esc(rec.vaultedIn) : ""}. It does not drop from missions right now. It returns through Prime Resurgence and Baro Ki'Teer relic offerings.</p>`
         : `<p class="muted">No current mission source is listed for this relic. Watch Prime Resurgence and Baro Ki'Teer offerings.</p>`;
     }
     return `<ul class="modlist">${srcs.map((s) => `<li><b>${esc(s.place)}</b>. ${esc(s.detail || s.kind || "")}${s.chance != null ? " · " + esc(s.chance) + "%" : ""}</li>`).join("")}</ul>`;
@@ -1081,7 +1081,7 @@
     const rows = (rec.rewards || []).filter((rw) => rw.chance && rw.chance.Radiant != null).map((rw) =>
       `<tr><td>${esc(rw.item)}</td><td>${esc(rw.chance.Radiant)}%</td><td>${squadChance(rw.chance.Radiant)}</td></tr>`).join("");
     if (!rows) return "";
-    return `<p class="muted">Four-person squad, everyone running this relic Radiant. the chance at least one copy drops:</p>
+    return `<p class="muted">Four-person squad, everyone running this relic Radiant. The chance that at least one copy drops:</p>
       <table class="relic-table"><thead><tr><th>Reward</th><th>One run (Radiant)</th><th>Squad of 4</th></tr></thead><tbody>${rows}</tbody></table>`;
   }
 
@@ -1302,7 +1302,7 @@
       <p>${formaB - formaA} Forma this step. ${newPol.length ? esc(newPol.join(", ")) : "No new polarity rows."}</p>
       <p><b>Arcane & Archon Shard upgrades</b></p>
       <div class="chip-row">${newArcs.map((m) => modChip(m, "arcane") + farmButton(m, "arcane")).join("") || "<span class='muted'>No new arcanes</span>"}</div>
-      <p class="muted">${shardA !== shardB ? "Shards change on this step: " + esc((root.WFUI && root.WFUI.shardSetLines ? root.WFUI.shardSetLines(next.shards || []).map((l) => l.text) : (next.shards || []).map((s) => root.WFUI ? root.WFUI.formatShard(s) : (s.tau ? "Tauforged " : "") + s.color + " " + s.bonus)).join("; ")) : "Shards stay the same."}</p>
+      <p class="muted">${shardA !== shardB ? "Shards change on this step: " + esc((root.WFUI && root.WFUI.shardSetLines ? root.WFUI.shardSetLines(next.shards || []).map((l) => l.text) : (next.shards || []).map((s) => root.WFUI ? root.WFUI.formatShard(s) : (s.tau ? "Tauforged " : "") + s.color + " " + s.bonus)).join(", ")) : "Shards stay the same."}</p>
       <p><b>Why this upgrade matters</b></p>
       <p>${esc(why.join(" ") || "This step is a capacity or rank cleanup toward the next Forma count.")}</p>
     </section>`;

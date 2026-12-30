@@ -15,7 +15,7 @@
   {
    "name": "Angels of the Zariman",
    "type": "Key",
-   "description": "From depths beyond reason a Voice had spoken, and its echoes would not be denied. No longer fully concealed by the ever-shifting Void, the Zariman now rests between worlds. A haunting song resounds across the System. It is time for an overdue confrontation with the past..",
+   "description": "From depths beyond reason a Voice had spoken, and its echoes would not be denied. No longer fully concealed by the ever-shifting Void, the Zariman now rests between worlds. A haunting song resounds across the System. It is time for an overdue confrontation with the past...",
    "requirement": "Completed The New War"
   },
   {
@@ -27,13 +27,13 @@
   {
    "name": "Awakening",
    "type": "Key",
-   "description": "The Tenno: monuments of an ancient warrior caste. For generations you've slept, with no call to wake you. Until now.",
+   "description": "The Tenno: monuments of an ancient warrior caste.\n\nFor generations you've slept, with no call to wake you.\n\nUntil now.",
    "requirement": "First Login"
   },
   {
    "name": "Call of the Tempestarii",
    "type": "Key",
-   "description": "Void Storms gather in Corpus lanes.. Could a mysterious vessel somehow be the cause?",
+   "description": "Void Storms gather in Corpus lanes... could a mysterious vessel somehow be the cause?",
    "requirement": "The Deadlock Protocol completed. Own a Railjack and retrieved Reliquary Key. Mastery Rank 4."
   },
   {
@@ -62,7 +62,7 @@
   {
    "name": "Heart of Deimos",
    "type": "Key",
-   "description": "Deimos emerges in Martian orbit, completely overrun by the Infestation.. Yet among the writhing mass, a distress call comes over a most ancient carrier wave..",
+   "description": "Deimos emerges in Martian orbit, completely overrun by the Infestation... yet among the writhing mass, a distress call comes over a most ancient carrier wave...",
    "requirement": "Earth to Mars Junction"
   },
   {
@@ -176,7 +176,7 @@
   {
    "name": "The Deadlock Protocol",
    "type": "Key",
-   "description": "A power struggle within the Corpus elite has erupted. Seeking control, Nef Anyo looks to the past.. To the very origins of the Corpus itself.",
+   "description": "A power struggle within the Corpus elite has erupted. Seeking control, Nef Anyo looks to the past... to the very origins of the Corpus itself.",
    "requirement": "Mastery Rank 4. Saturn Junction."
   },
   {
@@ -194,7 +194,7 @@
   {
    "name": "The Hex",
    "type": "Key",
-   "description": "The desperate hunt for Albrecht Entrati has led the Drifter to the city of Höllvania on December 31st, 1999. Despite the Scaldra lockdown in the face of the Techrot menace, the citizens do their best to celebrate. But this has all happened before.. And ended in disaster.",
+   "description": "The desperate hunt for Albrecht Entrati has led the Drifter to the city of Höllvania on December 31st, 1999. Despite the Scaldra lockdown in the face of the Techrot menace, the citizens do their best to celebrate. But this has all happened before... and ended in disaster.",
    "requirement": "The Duviri Paradox. The Lotus Eaters."
   },
   {
@@ -206,7 +206,7 @@
   {
    "name": "The Limbo Theorem",
    "type": "Key",
-   "description": "The Limbo Theorem quest cannot be completed without an Archwing Piece together the Limbo Theorem to uncover its source",
+   "description": "The Limbo Theorem quest cannot be completed without an Archwing\n\nPiece together the Limbo Theorem to uncover its source",
    "requirement": "Obtain an Archwing. Jupiter - Europa Junction."
   },
   {
@@ -230,7 +230,7 @@
   {
    "name": "The New War",
    "type": "Key",
-   "description": "The Sentient armada has emerged from the Veil Proxima in shocking numbers. At their head, Natah, once the trusted guide 'Lotus', now seemingly in thrall to Ballas and her brother Erra. Across worlds and space, the Tenno and their unlikely alliance launch a final assault to take the Sentient mothership.. Where Natah awaits.",
+   "description": "The Sentient armada has emerged from the Veil Proxima in shocking numbers.\n\nAt their head, Natah, once the trusted guide 'Lotus', now seemingly in thrall to Ballas and her brother Erra.\n\nAcross worlds and space, the Tenno and their unlikely alliance launch a final assault to take the Sentient mothership... where Natah awaits.",
    "requirement": "Own a Railjack. Own an Amp. Completed Prelude to War."
   },
   {
@@ -290,7 +290,7 @@
   {
    "name": "Vor's Prize",
    "type": "Key",
-   "description": "MY QUEENS - You were right, the Tenno threat is real. We found one drifting near Earth but the Lotus knew we were coming. She purged the Cryo moments before we had them and sent a squad of Tenno to break our assault. They escaped. We are working on tracing them. Separate this Tenno from the flock and it should be easy to kill. We shattered its Warframe and expect such an abrupt Cryo purge will have damaged its memories. We anxiously await punishment for failing this task. - VOR",
+   "description": "MY QUEENS -\n\nYou were right, the Tenno threat is real. We found one drifting near Earth but the Lotus knew we were coming. She purged the Cryo moments before we had them and sent a squad of Tenno to break our assault.\n\nThey escaped. We are working on tracing them. Separate this Tenno from the flock and it should be easy to kill. We shattered its Warframe and expect such an abrupt Cryo purge will have damaged its memories.\n\nWe anxiously await punishment for failing this task.\n\n- VOR",
    "requirement": "Awakening"
   },
   {

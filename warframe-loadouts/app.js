@@ -1554,7 +1554,7 @@ const LEARN_PAGES = [
     sub: "Base stats, mods, capacity, and why every build on this site is a ladder",
     body: `
       <div class="learn-verdict"><span class="learn-vlabel">The short version</span>
-        <p>A build is mods fitted into a capacity budget. The base item sets the starting numbers; mods multiply them; Forma is how you fit stronger mods into the same budget. That is the whole game. Everything else on this path is detail.</p></div>
+        <p>A build is mods fitted into a capacity budget. The base item sets the starting numbers. Mods multiply them. Forma is how you fit stronger mods into the same budget. That is the whole game. Everything else on this path is detail.</p></div>
       <p>Every Warframe, weapon, companion, and vehicle starts with base stats: damage, health, armor, ability numbers. Mods change those numbers, and each mod costs capacity. An item's capacity equals its rank, and an Orokin Reactor or Catalyst doubles it. A rank 30 frame with a Reactor has 60 capacity to spend, before its aura adds more.</p>
       <p>Because capacity is limited, builds are tradeoffs. That is why every build on this site is a <strong>ladder</strong>: a 0 Forma step that works with nothing spent, middle steps as you add Forma, a Budget step, and a God step that spends what it takes to be the strongest version of the idea. You never have to guess which mods matter most. The ladder order is the priority order.</p>
       <p>From here the path goes in the order the game teaches you the hard way: what your damage types do, what status effects add on top, how armor fights back, how modding and Forma really work, and finally the math underneath all of it.</p>`
@@ -1564,7 +1564,7 @@ const LEARN_PAGES = [
     sub: "Vulnerable means ×1.5 damage taken, resistant means ×0.5. That chart decides your elements",
     body: `
       <div class="learn-verdict"><span class="learn-vlabel">The short version</span>
-        <p>Since Damage 3.0, vulnerabilities belong to factions, not to health or armor types. A damage type a faction is vulnerable to deals <strong>×1.5</strong>; one it resists deals <strong>×0.5</strong>. Picking the right element is the single cheapest damage increase in the game. It costs no capacity at all.</p></div>
+        <p>Since Damage 3.0, vulnerabilities belong to factions, not to health or armor types. A damage type a faction is vulnerable to deals <strong>×1.5</strong>. One it resists deals <strong>×0.5</strong>. Picking the right element is the single cheapest damage increase in the game. It costs no capacity at all.</p></div>
       <p>Every hit carries one or more damage types, and the target's faction decides the modifier. The full chart lives in one place now: the <a href="#learn/status">status index</a> lists every type with its proc and the factions it is strong and weak against, so the two charts can never drift apart.</p>
       <p>Damage numbers tell you what happened: white is a normal hit, yellow a base crit, orange a bigger crit, red a super crit, blue is damage landing on shields, and purple is ability damage. Physical damage (Impact, Puncture, Slash) can only be raised on a weapon that already has that type. A physical mod multiplies that type's share of base damage, while elemental mods always apply at their full stated value off total base damage.</p>`
   },
@@ -1585,28 +1585,28 @@ const LEARN_PAGES = [
         <tr><td>Cold</td><td>Freeze</td><td>Slows movement and attack speed, and each stack raises the crit damage the target takes. The 10th stack freezes it solid for 3s.</td><td>Sentient</td><td>Techrot</td></tr>
         <tr><td>Electricity</td><td>Tesla Chain</td><td>50% of base damage per second for 6s to enemies within 3m, and stuns the target for 3s.</td><td>Corpus Amalgam, The Murmur</td><td>none</td></tr>
         <tr><td>Toxin</td><td>Poison</td><td>50% of base damage per second for 6s, and it <strong>bypasses shields</strong>. Unlimited stacks.</td><td>Narmer</td><td>none</td></tr>
-        <tr><td>Blast</td><td>Detonate</td><td>Detonates after 1.5s for 30% of base damage; at 10 stacks or on death, all stacks burst together for 300% of base damage per proc to enemies within 5m.</td><td>Infested Deimos</td><td>Corpus Amalgam</td></tr>
-        <tr><td>Corrosive</td><td>Corrosion</td><td>−26% current armor for 8s; each extra stack adds −6%, up to −80% at 10 stacks.</td><td>Grineer, Kuva Grineer, Scaldra</td><td>Sentient</td></tr>
+        <tr><td>Blast</td><td>Detonate</td><td>Detonates after 1.5s for 30% of base damage. At 10 stacks or on death, all stacks burst together for 300% of base damage per proc to enemies within 5m.</td><td>Infested Deimos</td><td>Corpus Amalgam</td></tr>
+        <tr><td>Corrosive</td><td>Corrosion</td><td>−26% current armor for 8s. Each extra stack adds −6%, up to −80% at 10 stacks.</td><td>Grineer, Kuva Grineer, Scaldra</td><td>Sentient</td></tr>
         <tr><td>Gas</td><td>Gas Cloud</td><td>50% of base damage per second for 6s in a 3m cloud that grows with stacks and lingers after the target dies. Stacks to 10.</td><td>Infested Deimos, Techrot</td><td>Scaldra</td></tr>
-        <tr><td>Magnetic</td><td>Disrupt</td><td>+100% damage to shields and Overguard, stops shield regen; up to +325% at 10 stacks. When the shield breaks, it discharges as an Electricity proc.</td><td>Corpus, Corpus Amalgam, Techrot</td><td>Narmer</td></tr>
+        <tr><td>Magnetic</td><td>Disrupt</td><td>+100% damage to shields and Overguard, stops shield regen. The bonus reaches +325% at 10 stacks. When the shield breaks, it discharges as an Electricity proc.</td><td>Corpus, Corpus Amalgam, Techrot</td><td>Narmer</td></tr>
         <tr><td>Radiation</td><td>Confusion</td><td>The target attacks its nearest ally and is attacked in return, for 12s.</td><td>Sentient, The Murmur</td><td>Orokin</td></tr>
-        <tr><td>Viral</td><td>Virus</td><td>+100% damage to health for 6s; +25% per extra stack, up to +325% at 10 stacks.</td><td>Orokin</td><td>Infested Deimos, The Murmur</td></tr>
+        <tr><td>Viral</td><td>Virus</td><td>+100% damage to health for 6s. Each extra stack adds +25%, up to +325% at 10 stacks.</td><td>Orokin</td><td>Infested Deimos, The Murmur</td></tr>
       </table>
       <p>Two elements combine into a new one, and the combination follows your mod slot order, top-left to bottom-right, which is why the order mods sit in a build is part of the build. Heat + Cold makes Blast, Electricity + Toxin makes Corrosive, Cold + Toxin makes Viral, Cold + Electricity makes Magnetic, Heat + Electricity makes Radiation, Heat + Toxin makes Gas. Any amount of Overguard on a target makes it immune to status effects entirely.</p>
-      <h3>Heat Inheritance. the first Heat proc sets the price</h3>
+      <h3>Heat Inheritance: the first Heat proc sets the price</h3>
       <p>Heat breaks the rule the rest of the table follows. A Bleed or a Poison ticks on its own, separate from every other stack of its kind. Heat procs do not stay separate: every Heat proc on an enemy, from any weapon or ability, merges into <strong>one</strong> combined burn that ticks once per second. Each new Heat proc adds its own damage per second to that burn and refreshes the timer on all of it, back to a full 6 seconds, so a burn you keep feeding never has to end.</p>
-      <p>The merged burn also keeps two bonuses from the <strong>first</strong> Heat proc that started it: that source's Heat damage bonus (a mod like Hellfire or Heated Charge) and its faction damage bonus (a Bane mod). Every Heat proc added afterward is worked out with the first source's two bonuses in place of its own, and that holds for every tick until the burn runs out or is cleansed. Players call this <strong>Heat Inheritance</strong>. It applies only to the burn's damage over time; the hit that lands each proc is unchanged.</p>
+      <p>The merged burn also keeps two bonuses from the <strong>first</strong> Heat proc that started it: that source's Heat damage bonus (a mod like Hellfire or Heated Charge) and its faction damage bonus (a Bane mod). Every Heat proc added afterward is worked out with the first source's two bonuses in place of its own, and that holds for every tick until the burn runs out or is cleansed. Players call this <strong>Heat Inheritance</strong>. It applies only to the burn's damage over time. The hit that lands each proc is unchanged.</p>
       <p>The wiki's worked example shows how much the order matters. A Panthera carrying +90% Heat and a +55% faction mod opens the burn at 228 damage per second. An unmodded Silva &amp; Aegis Prime then adds a proc worth 159 per second on its own numbers. Instead it inherits the Panthera's bonuses and adds 468, for a combined 696 per second. Run the same two weapons the other way around and the total is 237 per second. Same gear, same enemy: the first hit decided it.</p>
-      <p>Two limits keep it honest. Base damage bonuses and status damage bonuses are <strong>not</strong> inherited; each new proc still uses its own source's base damage and status damage. And inherited faction damage counts once on each later proc, not twice the way a weapon's own faction mod normally counts double on Heat ticks. The trap runs the other way, too: if the first Heat on an enemy comes from a source with no Heat or faction bonus, an ability like Fire Blast spreading Heat across a room, every weapon proc after it is stuck with that empty pair until the burn ends. So open with the strongest Heat setup you have. A sentinel weapon built for Heat and faction damage, Tazicor or Helstrum, is a common way to start the burn before your main weapon feeds it.</p>`
+      <p>Two limits keep it honest. Base damage bonuses and status damage bonuses are <strong>not</strong> inherited. Each new proc still uses its own source's base damage and status damage. And inherited faction damage counts once on each later proc, not twice the way a weapon's own faction mod normally counts double on Heat ticks. The trap runs the other way, too: if the first Heat on an enemy comes from a source with no Heat or faction bonus, an ability like Fire Blast spreading Heat across a room, every weapon proc after it is stuck with that empty pair until the burn ends. So open with the strongest Heat setup you have. A sentinel weapon built for Heat and faction damage, Tazicor or Helstrum, is a common way to start the burn before your main weapon feeds it.</p>`
   },
   {
     slug: "armor", phase: "The systems", title: "Armor and the Three Ways Around It",
-    sub: "Armor only guards health, never shields. strip it, bypass it, or ignore it",
+    sub: "Armor only guards health, never shields. Strip it, bypass it, or ignore it",
     body: `
       <div class="learn-verdict"><span class="learn-vlabel">The short version</span>
         <p>Armor reduces damage dealt to health. It does nothing for shields. Its reduction climbs with the armor value and tops out at 90% once armor reaches 2,700. Against armored enemies you have three answers: <strong>strip</strong> the armor away, <strong>bypass</strong> it with damage types that ignore it, or bring so much damage that what gets through is enough.</p></div>
       <h3>Strip it</h3>
-      <p>Corrosive procs remove 26% of current armor on the first stack and up to 80% at ten stacks. Heat procs strip up to 50% over two seconds. Auras like Corrosive Projection reduce enemy armor before any of that, and abilities like Terrify strip further. Reductions apply to the armor value first; damage is calculated against whatever armor remains. The <a href="#mechanics/armor">Armor Scaling &amp; Stripping playbook</a> under Mechanics works the numbers end to end.</p>
+      <p>Corrosive procs remove 26% of current armor on the first stack and up to 80% at ten stacks. Heat procs strip up to 50% over two seconds. Auras like Corrosive Projection reduce enemy armor before any of that, and abilities like Terrify strip further. Reductions apply to the armor value first. Damage is calculated against whatever armor remains. The <a href="#mechanics/armor">Armor Scaling &amp; Stripping playbook</a> under Mechanics works the numbers end to end.</p>
       <h3>Bypass it</h3>
       <p>Slash procs deal their bleed as Cinematic damage, which ignores armor completely. This is why Slash stays strong at levels where direct damage falls off. True damage ignores armor and shields both. Finisher damage ignores armor reduction. Toxin takes the other door: it bypasses shields and lands on health directly.</p>
       <h3>Outscale it</h3>
@@ -1620,7 +1620,7 @@ const LEARN_PAGES = [
         <p>Capacity is the budget. A mod placed in a slot with a matching polarity costs half. Forma is how you add or change a slot's polarity, and every Forma count on a build here is the real count that build needs, no more.</p></div>
       <p>Each mod has a drain and a polarity. Put it in a slot of the same polarity and the drain halves, rounded up. Put it in a slot of a different polarity and it costs 25% more, rounded to the nearest whole number. Aura mods on Warframes and stance mods on melee work the other way: they <em>add</em> capacity, doubled when their polarity matches the slot, and cut to 80%, rounded down, when it does not.</p>
       <p><strong>Forma</strong> adds a polarity of your choice to a slot, or changes the one there, and resets the item to rank 0, so you re-level it once and the capacity comes back with the new polarity in place. <strong>Umbral Forma</strong> does the same job for the Umbral polarity that Umbral mods carry. It is scarce, so a well-built ladder spends one only when the same mods at the same ranks cannot fit any other way. Watch the Atlas Prime ladder: its God step fits at 76 of 78 on two regular Forma, so no Umbral Forma is spent at all.</p>
-      <p><strong>Overleveling.</strong> A few weapons. the Kuva, Tenet and Coda families and the Paracesis. do not stop at rank 30. Each Forma on one of them also raises its maximum rank by 2, up to rank 40 at 5 Forma, and capacity follows the rank: with a Catalyst installed, a rank 34 weapon has 68 capacity. That is why their ladder cards print a rank next to the capacity, and why a step can spend Forma "on any remaining slot, to raise rank". the Forma is buying levels, not another polarity. Nothing else overlevels: Warframes, companions and ordinary weapons cap at rank 30 no matter how much Forma they carry.</p>
+      <p><strong>Overleveling.</strong> A few weapons (the Kuva, Tenet and Coda families and the Paracesis) do not stop at rank 30. Each Forma on one of them also raises its maximum rank by 2, up to rank 40 at 5 Forma, and capacity follows the rank: with a Catalyst installed, a rank 34 weapon has 68 capacity. That is why their ladder cards print a rank next to the capacity, and why a step can spend Forma "on any remaining slot, to raise rank". the Forma is buying levels, not another polarity. Nothing else overlevels: Warframes, companions and ordinary weapons cap at rank 30 no matter how much Forma they carry.</p>
       <p>Reading a ladder: the step names are the cost. "0 Forma" fits a fresh item with a Reactor or Catalyst. "Budget" is the strongest version at low Forma. "God" is the finished build, every slot filled at full rank, whatever Forma that honestly takes.</p>`
   },
   {
@@ -1630,7 +1630,7 @@ const LEARN_PAGES = [
       <div class="learn-verdict"><span class="learn-vlabel">The short version</span>
         <p>Damage is rounded to the nearest 1/32 of the attack's base damage before anything else touches it, crit chance above 100% guarantees stronger crit tiers, and enemy damage grows with a power curve. Three facts that quietly decide which builds actually work at high level.</p></div>
       <h3>Quantization</h3>
-      <p>Each damage type's value is expressed as a proportion of modded base damage and rounded to the nearest multiple of 1/32 before faction and damage mods multiply the result. Worked example: a weapon dealing 30 Impact / 30 Puncture / 40 Slash (100 total, scale 3.125) quantizes to 31.25 / 31.25 / 40.625; against an Infested target vulnerable to Slash, the total comes to 123.4375 and displays as 123.</p>
+      <p>Each damage type's value is expressed as a proportion of modded base damage and rounded to the nearest multiple of 1/32 before faction and damage mods multiply the result. Worked example: a weapon dealing 30 Impact / 30 Puncture / 40 Slash (100 total, scale 3.125) quantizes to 31.25 / 31.25 / 40.625. Against an Infested target vulnerable to Slash, the total comes to 123.4375 and displays as 123.</p>
       <h3>Crit tiers</h3>
       <p>Average shot damage is <span class="learn-formula">Total Damage × (1 + Crit Chance × (Crit Multiplier − 1))</span>. At 250% crit chance, every hit crits at least twice over: the orange crit is the normal shot and the red crit is the shot above it. This is why crit chance past 100% is never wasted.</p>
       <h3>Enemy scaling</h3>
@@ -1661,7 +1661,7 @@ function renderLearn() {
       </a>`;
     }).join("");
     root.innerHTML = `<h1 class="section-title">Understanding the Game</h1>
-      <p class="lead">Everything deep about how Warframe works, in one place, in the order it makes sense to learn it. Start at the top; each page ends where the next one begins.</p>
+      <p class="lead">Everything deep about how Warframe works, in one place, in the order it makes sense to learn it. Start at the top. Each page ends where the next one begins.</p>
       <div class="frame-list">${rows}</div>`;
     return;
   }
@@ -1852,7 +1852,7 @@ function renderItemFallback(root, slug, kind, backHref, backLabel) {
       ${pinButton({ id: kind + ":" + slugify(name), title: name, href: "#" + kind + "/" + slugify(name), kind })}
       ${shareButton(name)}
     </div>
-    <p class="lead">${name === "Parazon" ? `The Parazon build lives on the <a href="#builds/vehicles">Vehicles</a> page. It has no mod capacity and no Forma ladder.` : `No Forma ladder for ${escapeHtml(name)} yet.`} ${name === "Parazon" ? "" : (hasStats ? "Its stats and where to farm it are below." : "Base stats are not in the library for it yet; where to farm it is below.")}</p>
+    <p class="lead">${name === "Parazon" ? `The Parazon build lives on the <a href="#builds/vehicles">Vehicles</a> page. It has no mod capacity and no Forma ladder.` : `No Forma ladder for ${escapeHtml(name)} yet.`} ${name === "Parazon" ? "" : (hasStats ? "Its stats and where to farm it are below." : "Base stats are not in the library for it yet. Where to farm it is below.")}</p>
     ${info}`;
   if (window.WFImages) window.WFImages.bind(root);
   return true;
@@ -1865,7 +1865,7 @@ function shadowLinkHtml(rec) {
   const shadow = ((state.data && state.data.frames) || []).find((f) => f && f.name === rec.name + "'s Shadow");
   if (!shadow) return "";
   const sSlug = slugify(shadow.name);
-  return `<p><a href="#warframe/${sSlug}">${escapeHtml(shadow.name)}</a>. the Shadow this frame summons has its own Forma ladder, and its <a href="#builds/loadouts/${sSlug}">entire loadout</a> lives under Loadouts.</p>`;
+  return `<p><a href="#warframe/${sSlug}">${escapeHtml(shadow.name)}</a>. The Shadow this frame summons has its own Forma ladder, and its <a href="#builds/loadouts/${sSlug}">entire loadout</a> lives under Loadouts.</p>`;
 }
 
 function renderFramePage() {
@@ -2248,7 +2248,7 @@ function renderCatalogWeaponPage(root, rec) {
       ${pinButton({ id: "weapon:" + slug, title: rec.name, href: "#weapon/" + slug, kind: "weapon" })}
       ${shareButton(rec.name)}
     </div>
-    <p class="lead">${escapeHtml(rec.name)} does not have its own Forma ladder in the library yet, so there are no builds for it here yet. ${hasStats ? "Its base stats and where to farm it are below." : "Base stats are not in the library for it yet; where to farm it is below."}</p>
+    <p class="lead">${escapeHtml(rec.name)} does not have its own Forma ladder in the library yet, so there are no builds for it here yet. ${hasStats ? "Its base stats and where to farm it are below." : "Base stats are not in the library for it yet. Where to farm it is below."}</p>
     ${info}`;
   if (window.WFImages) window.WFImages.bind(root);
 }
@@ -2515,7 +2515,7 @@ function renderWeekly() {
     <article class="week-card" data-week="Nightwave">
       <span class="group-tag">Every week</span><h3>Nightwave</h3>
       <p>Nightwave is the weekly challenge track run by Nora Night. Daily and weekly Acts (plus elite weekly Acts) earn Nightwave Standing for the current season's reward track, and each rank also pays season Creds.</p>
-      <p>Spend Creds in the Cred Offerings store: Nitain Extract, Vauban's component blueprints, aura mods, weapon skins, and Catalysts and Reactors rotate through it. The season and its offerings change over time; check the Nightwave screen in your Orbiter (or the radio by Navigation) for this week's Acts and store.</p>
+      <p>Spend Creds in the Cred Offerings store: Nitain Extract, Vauban's component blueprints, aura mods, weapon skins, and Catalysts and Reactors rotate through it. The season and its offerings change over time. Check the Nightwave screen in your Orbiter (or the radio by Navigation) for this week's Acts and store.</p>
       ${weeklyBuildLine(nwAct)}
       ${nwAct ? `<p class="kit-actions"><button type="button" class="act" data-open="nightwave">Open activity card</button></p>` : ""}
     </article>
