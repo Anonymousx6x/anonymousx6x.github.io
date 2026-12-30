@@ -209,13 +209,6 @@ h1 {
   letter-spacing: 0.02em;
 }
 
-.pill.pending {
-  color: #1a1408;
-  background: var(--pending);
-  border-color: transparent;
-  font-weight: 700;
-}
-
 .tabs {
   display: flex;
   gap: 8px;
@@ -863,13 +856,6 @@ body.modal-open { overflow: hidden; }
   border-radius: 999px;
   padding: 2px 8px;
 }
-.pill.status-team-reviewed {
-  color: #1a1408;
-  background: var(--ok);
-  border-color: transparent;
-  font-weight: 700;
-}
-
 .kit-compact { padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-elev); }
 .kit-compact h4 { margin: 6px 0; }
 
@@ -1149,7 +1135,7 @@ a.card { text-decoration: none; }
 }
 /* The name always reads in full: it takes its natural width and never
    shrinks. The parts/tiers summary is the element that gives — it flexes
-   into whatever room is left and ellipsizes there. The review pill is
+   into whatever room is left and ellipsizes there. The badge is
    pinned at the right by its own flex rule below. */
 .frame-name { font-size: 1.08rem; font-weight: 620; flex: 0 0 auto; white-space: nowrap; }
 /* The full-name rule above is for loadout and frame rows, whose names
@@ -1181,7 +1167,7 @@ a.card { text-decoration: none; }
 .week-card .loadout-card-head > *, .loadout-card .loadout-card-head > * { min-width: 0; }
 .flags { min-width: 0; }
 
-/* Phone width: a This Week card's tag, review pill, and source badge
+/* Phone width: a This Week card's tag, pill, and source badge
    sit in one wrapping row inside the card head; the pill and badge
    are inline-flex with long single-line labels, and together they
    measured 391.7px on a 390px viewport. Inside the weekly panel they

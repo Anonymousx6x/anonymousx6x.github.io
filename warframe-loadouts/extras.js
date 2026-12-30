@@ -134,13 +134,6 @@
   function clearFilters(tab) { filtersByTab[tab] = {}; return {}; }
   function hasFilters(tab) { return Object.keys(getFilters(tab)).length > 0; }
 
-  const STATUS_PENDING = "Not yet team-reviewed";
-  const STATUS_AGREED = "Team-reviewed";
-  function statusLabel(b) {
-    const s = String((b && b.status) || "").trim();
-    if (/^team-reviewed$/i.test(s)) return STATUS_AGREED;
-    return STATUS_PENDING;
-  }
   function modeTags(activity) {
     const tags = new Set();
     String(activity || "").split(/\s*\/\s*/).forEach((p) => { if (p) tags.add(p.trim()); });
@@ -198,7 +191,6 @@
       if (!it || it.c !== f.type) return false;
     }
     if (f.mode && !allModeTags(b).has(f.mode) && !(b.alsoFits || []).includes(f.mode)) return false;
-    if (f.status && statusLabel(b) !== f.status) return false;
     if (f.formaMax && !(b.forma && b.forma.total <= Number(f.formaMax))) return false;
     if (f.formaMin && !(b.forma && b.forma.total >= Number(f.formaMin))) return false;
     if (f.helminth) {
@@ -532,9 +524,7 @@
     const mods = (g && g.mods) || "Follow the imported mod list on the card. Do not invent substitutes.";
     const swaps = (g && g.swaps) || "The source file does not list a substitute if a named mod is missing.";
     const modes = (g && g.modes) || "See the activity name on the card for the modes this write-up had in mind.";
-    const st = build ? statusLabel(build) : STATUS_PENDING;
-    const statusCls = st === STATUS_AGREED ? "pill status-team-reviewed" : "pill pending";
-    const statusLine = `<p class="muted small"><span class="${statusCls}">${esc(st)}</span> Why this works: the notes below cover how to play it, the key mods, and what to swap if one is missing.</p>`;
+    const statusLine = `<p class="muted small">Why this works: the notes below cover how to play it, the key mods, and what to swap if one is missing.</p>`;
     return `<h3 id="guide-title">${esc(heading)}</h3>
       ${build ? `<p class="muted">${esc(build.title || "")}</p>` : ""}
       ${src}
@@ -552,7 +542,7 @@
   function isFilledLoadout(b) {
     return !!(b && !isHeldLoadout(b) && b.warframe && String(b.warframe.name || "").trim());
   }
-  function listTeamReviewedFits(activities, ctx) {
+  function listAlsoFits(activities, ctx) {
     const out = [];
     if (!ctx || ctx.kind === "noncombat") return out;
     const needles = [ctx.name, ctx.id, ctx.mode, ctx.subName].filter(Boolean).map((n) => String(n).toLowerCase());
@@ -561,12 +551,12 @@
       (a.subActivities || []).forEach((s) => entries.push({ activity: a, sub: s, build: s.build, name: s.name, id: s.id }));
       entries.forEach((entry) => {
         const b = entry.build;
-        if (!b || isHeldLoadout(b) || statusLabel(b) !== STATUS_AGREED) return;
+        if (!b || isHeldLoadout(b)) return;
         if (!isFilledLoadout(b)) return;
         const self = (ctx.id && (ctx.id === entry.id || ctx.id === a.id) && !ctx.subName) ||
           (ctx.subName && ctx.subName === entry.name) ||
           (ctx.id && ctx.id === entry.id);
-        // The source card already shows this loadout as its own team-reviewed kit.
+        // The source card already shows this loadout as its own kit.
         if (ctx.id === entry.id || (ctx.name && ctx.name === entry.name)) return;
         const tags = [entry.name, a.name].concat(b.alsoFits || []).map((t) => String(t || "").toLowerCase()).filter(Boolean);
         const hit = needles.some((n) => tags.includes(n));
@@ -585,11 +575,11 @@
     if (!filled) {
       return `<h3 id="guide-title">General guide</h3>
       <p class="muted">${esc(name)}</p>
-      <p class="muted small">This activity card does not have a team-reviewed loadout yet. The notes below come from the activity card and are not a finished build guide.</p>
+      <p class="muted small">This activity card does not have a loadout yet. The notes below come from the activity card and are not a finished build guide.</p>
       <h4>Playstyle</h4><p>${esc(summary || "Open the activity card for the mode summary.")}</p>
-      <h4>Ability and combo use</h4><p>No official loadout is filled in on this card yet, so there is no cast order to show. Use a Quick Build that fits this mode, or wait until a loadout is team-reviewed.</p>
-      <h4>Key mods</h4><p>This card has no official mod list yet. Use a fitting Quick Build, or wait until a loadout is team-reviewed.</p>
-      <h4>Forma steps, in order</h4><p>Official Forma totals appear once a loadout is team-reviewed.</p>
+      <h4>Ability and combo use</h4><p>No official loadout is filled in on this card yet, so there is no cast order to show. Use a Quick Build that fits this mode.</p>
+      <h4>Key mods</h4><p>This card has no official mod list yet. Use a fitting Quick Build.</p>
+      <h4>Forma steps, in order</h4><p>Official Forma totals appear once a loadout is filled in on this card.</p>
       <h4>If you are missing a mod</h4><p>There is no imported mod list on this card yet.</p>
       <h4>Mode tips</h4><p>${esc(flags ? "Flags: " + flags + ". " : "")}${esc(summary)}</p>`;
     }
@@ -642,12 +632,8 @@
     const opLine = [op.school, op.amp, op.magus, op.ampArcanes, tek.artifact && ("Tektolyst " + tek.artifact), (tek.mods || []).length && ("mods: " + tek.mods.join(", ")), tek.arcane && ("arcane " + tek.arcane)].filter(Boolean).join(". ");
     const ve = b.vehicles || {};
     const veh = [ve.archwing && ve.archwing.name, ve.archgun && ve.archgun.name, ve.archmelee && ve.archmelee.name].filter(Boolean).join(", ");
-    const reviewLine = statusLabel(b) === STATUS_AGREED
-      ? "This is a Team-reviewed loadout."
-      : "This loadout is Not yet team-reviewed.";
     return `<h3 id="guide-title">How to use this build</h3>
       <p class="muted">${esc(name)}</p>
-      <p class="muted small">${esc(reviewLine)}</p>
       <h4>Playstyle</h4>${why}
       ${b.test ? `<p>${esc(b.test)}</p>` : ""}
       <h4>Ability and combo use</h4><p>${esc(b.role || summary)}</p>
@@ -680,7 +666,7 @@
         "Most builds come as a ladder of steps. The 0 Forma step costs nothing to copy. The Budget step is the cheap strong one. The God step is the strongest version. The step you pick stays in the page link, so a link you share opens that exact step.")}
       ${step("2. Read a build",
         "The card lists the mods in order, top to bottom. Tap any mod or arcane to see what it does. Tap Where to Farm to see where it drops.",
-        "The number at the top of the card is the Forma total: how many Forma the build needs in the game. The Capacity line shows how much room is left when the mods are in. A build marked Not yet team-reviewed has not finished its full check yet. A Team-reviewed build has.")}
+        "The number at the top of the card is the Forma total: how many Forma the build needs in the game. The Capacity line shows how much room is left when the mods are in.")}
       ${step("3. Build your own",
         "Tap Open in Build Your Own on any build. Then tap a slot, and tap a mod to put it in. To start blank instead, tap Start with an empty loadout.",
         "Warframes also have two arcane slots and five Archon Shard slots. Guns and melee have one weapon arcane slot, and the game asks for a weapon Arcane Adapter before you can use it. If Auto Forma, Remove all Forma, or Clear mods goes wrong, the Undo button puts things back. Your work saves in this browser only. Nothing is uploaded, and clearing the browser's site data starts you fresh.")}
@@ -1145,7 +1131,7 @@
     bonusList, bonusById, bonusByIdResolved, emptyShards, formatShard, shardTotals, shardSetLines, shardIneligible, formatSource, shardColors: () => (shardData && shardData.colors) || [],
     shardSource: () => (shardData && shardData.source) || "https://wiki.warframe.com/w/Archon_Shard",
     getGuide, renderGuideBody, renderActivityGuide, renderHelp, renderIssues, hasIssues, getIssues, ensureIssues, issuesLoaded, isHeldLoadout, isFilledLoadout,
-    openModal, closeModal, bindModals, esc, ensureWideFiltersOpen, isWideFilters, contextFor, scoreBuild, assembleKit, assembleLoadout, emptyLoadout, vehicleSlotNames, pickBestKit, listFittingKits, listTeamReviewedFits, fitReason, exactTags, alsoTagSet, allModeTags, statusLabel, STATUS_PENDING, STATUS_AGREED, modeNote, emptyModeReason, emptyModeCite, dateValue, shareWriteup, formatSource, formatBestRiven, looksLikePath
+    openModal, closeModal, bindModals, esc, ensureWideFiltersOpen, isWideFilters, contextFor, scoreBuild, assembleKit, assembleLoadout, emptyLoadout, vehicleSlotNames, pickBestKit, listFittingKits, listAlsoFits, fitReason, exactTags, alsoTagSet, allModeTags, modeNote, emptyModeReason, emptyModeCite, dateValue, shareWriteup, formatSource, formatBestRiven, looksLikePath
   };
   root.WFUI = api;
 })(typeof window !== "undefined" ? window : globalThis);

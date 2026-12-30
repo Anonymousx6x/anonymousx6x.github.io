@@ -406,7 +406,7 @@
       const builds = await loadRoot("builds.json");
       const frameRows = ranked((builds.frames || []).map((frame) => ({
         score: matchScore(frame.name, terms, frame.name),
-        text: () => pushTo("builds", "Build " + frame.name, "Status " + (frame.status || "") + ", " + ((frame.ladder || []).length) + " ladder steps from 0 Forma to God.")
+        text: () => pushTo("builds", "Build " + frame.name, ((frame.ladder || []).length) + " ladder steps from 0 Forma to God.")
       })));
       frameRows.slice(0, 3).forEach((r) => r.text());
       const qbRows = ranked((builds.quickBuilds || []).map((qb) => ({

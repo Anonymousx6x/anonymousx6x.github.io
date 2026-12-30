@@ -2,16 +2,6 @@
 (function () {
   "use strict";
   const E = window.WFEngine;
-  const STATUS = "Not yet team-reviewed";
-  const STATUS_AGREED = "Team-reviewed";
-  function statusText(b) {
-    return window.WFUI && window.WFUI.statusLabel ? window.WFUI.statusLabel(b) : ((b && b.status) || STATUS);
-  }
-  function statusPillHtml(b) {
-    const st = statusText(b);
-    const cls = st === STATUS_AGREED ? "pill status-team-reviewed" : "pill pending";
-    return `<span class="${cls}">${esc(st)}</span>`;
-  }
   const KIND_LABEL = { warframe: "Warframe", primary: "Primary", secondary: "Secondary", melee: "Melee", companion: "Companion", companionWeapon: "Companion weapon" };
   const SLOT_KINDS = ["warframe", "primary", "secondary", "melee", "companion", "companionWeapon"];
   const EMPTY_LOADOUT = () => ({ warframe: null, primary: null, secondary: null, melee: null, companion: null, companionWeapon: null });
@@ -1581,7 +1571,7 @@
       <div class="mod-grid">${S.cfg.slots.map((s, i) => modCard("s" + i, s, r.ev.slots[i])).join("")}</div>`;
     const problems = r.problems.length ? `<ul class="warn-list probs">${r.problems.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : "";
     const srcLabel = (S.loadedBuild && window.WFUI && window.WFUI.formatSource) ? window.WFUI.formatSource(S.loadedBuild.source) : "";
-    const lb = S.loadedBuild ? `<div class="loaded">Loaded: <b>${esc(S.loadedBuild.title)}</b> ${statusPillHtml(S.loadedBuild)} <span class="muted">${esc(S.loadedBuild.date)}${srcLabel ? " \u00B7 " + esc(srcLabel) : ""}</span> <button type="button" class="act" data-guide-build="${esc(S.loadedBuild.id)}">How to use this build</button></div>` : "";
+    const lb = S.loadedBuild ? `<div class="loaded">Loaded: <b>${esc(S.loadedBuild.title)}</b> <span class="muted">${esc(S.loadedBuild.date)}${srcLabel ? " \u00B7 " + esc(srcLabel) : ""}</span> <button type="button" class="act" data-guide-build="${esc(S.loadedBuild.id)}">How to use this build</button></div>` : "";
     root.innerHTML = `
       <div class="arsenal">
         ${stepsStripHtml()}
@@ -1718,7 +1708,6 @@
         <div><span class="group-tag">${esc(kindLabel)} \u00B7 ${esc(b.date)}</span><h3>${esc(b.title)}</h3><p class="muted">${esc(b.activity)}</p></div>
         <div class="forma-total" aria-label="Total Forma ${f.total}"><span class="ft-num">${f.total}</span><span class="ft-lab">Forma total</span>${f.umbra ? `<span class="ft-sub">${f.regular} Forma + ${f.umbra} Umbra</span>` : ""}</div>
       </div>
-      ${statusPillHtml(b)}
       <dl class="kv">
         <dt>${esc(b.kind === "warframe" ? "Frame" : "Weapon")}</dt><dd><button type="button" class="item-chip" data-farm-item="${esc(b.item)}" data-farm-kind="${esc(b.kind)}">${esc(b.item)}</button> <button type="button" class="farm-pill" data-farm-item="${esc(b.item)}" data-farm-kind="${esc(b.kind)}">Where to Farm</button></dd>
         ${b.top ? `<dt>${b.kind === "warframe" ? "Aura" : "Stance"}</dt><dd><button type="button" class="mod-chip" data-mod-detail="${esc(b.top)}" data-mod-kind="mod">${esc(b.top)}</button>${rankSuffix(planByKey.top)}</dd>` : ""}
@@ -1768,8 +1757,7 @@
       UI.select("incarnon", f.incarnon || "", [{ value: "1", label: "Incarnon only" }, { value: "0", label: "No Incarnon" }], "Any", "Incarnon"),
       UI.select("mod", f.mod || "", mods, "Any mod", "Mod"),
       UI.select("arcane", f.arcane || "", arcanes, "Any arcane", "Arcane"),
-      UI.select("shard", f.shard || "", shardColors, "Any shard color", "Shard color"),
-      UI.select("status", f.status || "", [{ value: "Not yet team-reviewed", label: "Not yet team-reviewed" }, { value: "Team-reviewed", label: "Team-reviewed" }], "Any review status", "Review status")
+      UI.select("shard", f.shard || "", shardColors, "Any shard color", "Shard color")
     ].join("");
     const bar = UI.filterBar({
       label: "Search builds by mod, arcane, or Helminth",
@@ -1780,7 +1768,7 @@
       total: list.length,
       controls
     });
-    const hasFilter = !!(f.q || f.frame || f.cat || f.kind || f.weapon || f.type || f.mode || f.forma || f.formaMax || f.formaMin || f.helminth || f.incarnon || f.mod || f.arcane || f.shard || f.status);
+    const hasFilter = !!(f.q || f.frame || f.cat || f.kind || f.weapon || f.type || f.mode || f.forma || f.formaMax || f.formaMin || f.helminth || f.incarnon || f.mod || f.arcane || f.shard);
     const shownList = hasFilter ? matched : [];
     const groups = Object.keys(KIND_LABEL).map((k) => {
       const items = shownList.filter((b) => b.kind === k);
@@ -1789,7 +1777,7 @@
     const empty = !hasFilter
       ? `<p class="muted">Pick a mod, arcane, Helminth ability, mode, or Forma count to list matching builds.</p>`
       : (shownList.length ? "" : `<p class="muted" data-no-results>No Quick Builds match that filter.</p>`);
-    const body = `<p class="lead">${list.length} Quick Builds that fit the rules. Filter by mod, arcane, Helminth, mode, and Forma. Each card is marked Not yet team-reviewed or Team-reviewed.</p>
+    const body = `<p class="lead">${list.length} Quick Builds that fit the rules. Filter by mod, arcane, Helminth, mode, and Forma.</p>
       ${bar}
       ${empty}${groups}
 `;

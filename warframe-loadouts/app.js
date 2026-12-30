@@ -4,8 +4,6 @@
    build, with the Budget build anchoring the low steps. The arsenal editor
    opens from a build, preloaded with it. */
 
-const PENDING = "Not yet team-reviewed";
-
 const state = {
   data: null,
   playguides: null,
@@ -15,7 +13,6 @@ const state = {
   eventId: null,
   subId: null,
   frameSlug: null,
-  frameStatus: "",
   frameStep: {},
   frameStepSlug: null,
   loadoutSlug: null,
@@ -33,7 +30,6 @@ const state = {
   listQ: { warframes: "", weapons: "", companions: "", activities: "", loadouts: "", hubloadouts: "" },
   wpClass: "",
   wpHasBuilds: false,
-  buildStatus: "",
   issueFilters: { q: "", type: "", status: "" },
   searchIndex: null,
   farmingSlug: null,
@@ -113,41 +109,6 @@ function tagSourceLabel(reason) {
   if (reason === "also") return "Also fits";
   if (reason === "related") return "Related mode";
   return "";
-}
-
-function statusPill(build) {
-  const st = UI().statusLabel ? UI().statusLabel(build) : "Not yet team-reviewed";
-  const cls = st === "Team-reviewed" ? "pill status-team-reviewed" : "pill pending";
-  return `<span class="${cls}">${escapeHtml(st)}</span>`;
-}
-
-/* A loadout's badge is the review state of the whole kit, not of the
-   frame build alone: "Team-reviewed" only when every part shown at
-   this step is Team-reviewed, "Partly reviewed" when some parts are
-   and some are not, and the head build's own pill when none are. */
-function loadoutStatusPill(kit, head) {
-  if (!kit || !head) return head ? statusPill(head) : `<span class="pill pending">Not yet team-reviewed</span>`;
-  const label = UI().statusLabel ? UI().statusLabel : null;
-  if (!label) return statusPill(head);
-  const parts = [kit.frame, kit.primary, kit.secondary, kit.melee, kit.exalted, kit.exalted2, kit.companion, kit.companionWeapon, kit.companion2, kit.companionWeapon2]
-    .concat((kit.vehicleSlots || []).map((v) => v && v.build));
-  const seen = parts.filter(Boolean);
-  if (!seen.length) return statusPill(head);
-  /* A loadout is reviewed as one kit, and its review state is the
-     head build's state — the same state the frame page prints for
-     this build. The old count re-derived the state from the shared
-     library builds the kit happens to display; those ladders sit in
-     a separate review queue, so every reviewed loadout read
-     "1 of N" no matter what its own state was. Count the loadout's
-     own unit: when the head build is reviewed, every part shown
-     stands reviewed with it; when it is not, the parts count on
-     their own stamps, so a kit carrying an independently reviewed
-     part still reads Partly. */
-  const headReviewed = label(head) === "Team-reviewed";
-  const reviewed = seen.filter((p) => headReviewed || label(p) === "Team-reviewed").length;
-  if (reviewed === seen.length) return statusPill(head);
-  if (reviewed > 0) return `<span class="pill pending">Partly reviewed · ${reviewed} of ${seen.length} parts</span>`;
-  return statusPill(head);
 }
 
 function kitGroupIntro(ctx, groups) {
@@ -374,7 +335,6 @@ function renderLoadoutCard(kit, { expanded, ctx } = {}) {
         <span class="loadout-state">${open ? "Collapse" : "Expand"}</span>
       </button>
       ${src ? `<span class="tag-source">${escapeHtml(src)}</span>` : ""}
-      ${head ? loadoutStatusPill(kit, head) : `<span class="pill pending">Not yet team-reviewed</span>`}
       ${head ? `<button type="button" class="act" data-openloadout="${escapeHtml(head.id)}" data-activity="${escapeHtml((ctx && (ctx.id || ctx.activityId)) || (state.activityId || "") )}">Open in Build Your Own</button>` : ""}
     </div>
     ${summaryParts.length ? `<p class="muted loadout-summary">${escapeHtml(summaryParts.join(" · "))}</p>` : ""}
@@ -419,20 +379,20 @@ function renderSuggestedKit(activity, weeklyItem, opts) {
   }
   const listed = UI().listFittingKits(list, activity, weeklyItem, opts.sub);
   const ctx = listed.ctx;
-  const alsoReviewed = opts.skipAlsoReviewed ? "" : renderAlsoFitLoadouts(activity, weeklyItem, opts.sub);
+  const alsoFits = opts.skipAlsoFits ? "" : renderAlsoFitLoadouts(activity, weeklyItem, opts.sub);
   const allControls = `<div class="loadout-all-bar">
     <button type="button" class="act loadout-all" data-expand-all>Expand all</button>
     <button type="button" class="act loadout-all" data-collapse-all>Collapse all</button>
   </div>`;
   if (listed.reason === "noncombat" || (ctx && ctx.kind === "noncombat")) {
-    return alsoReviewed || `<section class="suggested-kit" data-kit="noncombat"><p class="kit-intro">${escapeHtml(UI().emptyModeReason(ctx))}</p></section>`;
+    return alsoFits || `<section class="suggested-kit" data-kit="noncombat"><p class="kit-intro">${escapeHtml(UI().emptyModeReason(ctx))}</p></section>`;
   }
   if ((ctx && ctx.emptyKind) || !listed.kits.length) {
-    if (alsoReviewed) {
+    if (alsoFits) {
       const cite = UI().emptyModeCite && UI().emptyModeCite(ctx);
       const citeHtml = cite ? ` Source: <a href="${escapeHtml(cite.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(cite.title)} on the Warframe Wiki</a>.` : "";
       const intro = UI().emptyModeReason(ctx);
-      return `${alsoReviewed}<section class="suggested-kit" data-kit="${escapeHtml(listed.reason || "none")}">
+      return `${alsoFits}<section class="suggested-kit" data-kit="${escapeHtml(listed.reason || "none")}">
         <p class="kit-intro">${escapeHtml(intro)}${citeHtml}</p>
       </section>`;
     }
@@ -471,7 +431,7 @@ function renderSuggestedKit(activity, weeklyItem, opts) {
   const more = hidden
     ? `<p class="kit-actions"><button type="button" class="act" data-see-all-kits="${escapeHtml(kitKey)}">See all (${listed.kits.length})</button></p>`
     : "";
-  return `${alsoReviewed}<section class="suggested-kit" data-kit="${escapeHtml(listed.reason)}" data-count="${listed.kits.length}" data-kit-key="${escapeHtml(kitKey)}">
+  return `${alsoFits}<section class="suggested-kit" data-kit="${escapeHtml(listed.reason)}" data-count="${listed.kits.length}" data-kit-key="${escapeHtml(kitKey)}">
     <div class="kit-head"><h3>Best builds the app has</h3></div>
     ${allControls}
     <p class="kit-intro">${escapeHtml(kitGroupIntro(ctx, groups))}</p>
@@ -623,7 +583,7 @@ function renderFilledLoadout(title, found, opts) {
   const alsoFitsFrom = opts.alsoFitsFrom || "";
   const sourceTag = alsoFitsFrom ? `<span class="tag-source">Also fits</span>` : "";
   const alsoNote = alsoFitsFrom
-    ? `<p class="muted">This is the Team-reviewed loadout for ${escapeHtml(alsoFitsFrom)}. It also fits this mode.</p>`
+    ? `<p class="muted">This is the loadout for ${escapeHtml(alsoFitsFrom)}. It also fits this mode.</p>`
     : "";
   const why = (b.why && b.why.length)
     ? `<ul class="reco-list">${b.why.map((line) => `<li>${escapeHtml(line)}</li>`).join("")}</ul>`
@@ -672,7 +632,6 @@ function renderFilledLoadout(title, found, opts) {
       <p>${escapeHtml((alsoFitsFrom ? "" : (found.summary || "")) || b.role || "")}</p>
       <div class="flags">${alsoFitsFrom ? "" : flags}</div>
       ${sourceTag}
-      ${statusPill(b)}
       ${formaBadge}
       ${alsoNote}
       ${guideBtn}
@@ -696,9 +655,9 @@ function renderFilledLoadout(title, found, opts) {
 }
 
 function renderAlsoFitLoadouts(activity, weeklyItem, sub) {
-  if (!UI().listTeamReviewedFits) return "";
+  if (!UI().listAlsoFits) return "";
   const ctx = UI().contextFor ? UI().contextFor(activity, weeklyItem, sub) : null;
-  const fits = UI().listTeamReviewedFits(state.data.activities || [], ctx);
+  const fits = UI().listAlsoFits(state.data.activities || [], ctx);
   if (!fits.length) return "";
   const cards = fits.map((entry, index) => {
     const found = {
@@ -714,9 +673,9 @@ function renderAlsoFitLoadouts(activity, weeklyItem, sub) {
     };
     return renderFilledLoadout(found.title, found, { alsoFitsFrom: entry.name, expanded: index === 0 });
   }).join("");
-  return `<section class="suggested-kit loadout-root" data-kit="also-reviewed" data-count="${fits.length}">
-    <div class="kit-head"><h3>Team-reviewed loadouts that also fit</h3></div>
-    <p class="kit-intro">${fits.length === 1 ? "A Team-reviewed loadout from another mode also fits here." : "These Team-reviewed loadouts from other modes also fit here."}</p>
+  return `<section class="suggested-kit loadout-root" data-kit="also-fits" data-count="${fits.length}">
+    <div class="kit-head"><h3>Loadouts that also fit</h3></div>
+    <p class="kit-intro">${fits.length === 1 ? "A loadout from another mode also fits here." : "These loadouts from other modes also fit here."}</p>
     ${cards}
   </section>`;
 }
@@ -726,7 +685,7 @@ function renderBuildCard(title, found) {
   const filled = isFilledLoadout(b);
   const suggested = !filled ? renderSuggestedKit(found.sub || found.activity, found.weeklyItem, { sub: found.sub || found.activity }) : "";
   if (filled) return renderFilledLoadout(title, found, { expanded: true });
-  const pendingNote = "This card does not have a team-reviewed loadout yet. The riven-free Quick Builds that fit this mode are shown below.";
+  const pendingNote = "This card does not have a loadout yet. The riven-free Quick Builds that fit this mode are shown below.";
   const flags = (found.flags || []).map((flag) => `<span class="flag">${escapeHtml(flag)}</span>`).join("");
   const crumbs = found.parent ? `<p class="muted">${escapeHtml(found.parent)} / ${escapeHtml(found.title)}</p>` : "";
   const guideBtn = `<button type="button" class="act" data-guide-activity="${escapeHtml(found.activity?.id || found.sub?.id || title)}">How to use this build</button>`;
@@ -751,10 +710,8 @@ function renderDetail(activity, found) {
          <button class="card" type="button" data-open="${activity.id}" data-sub="${sub.id}">
            <span class="group-tag">${escapeHtml(activity.name)}</span>
            <h3>${escapeHtml(sub.name)}</h3>
-           <p>${escapeHtml(sub.build?.role || (isFilledLoadout(sub.build) ? PENDING : "Open this card for the Quick Builds that fit."))}</p>
-           ${isFilledLoadout(sub.build) && (UI().statusLabel ? UI().statusLabel(sub.build) : sub.build?.status) === "Team-reviewed"
-             ? `<div>${statusPill(sub.build)}</div>`
-             : `<div class="pending-banner">${escapeHtml(isFilledLoadout(sub.build) ? (sub.build?.pendingMessage || PENDING) : "No team-reviewed loadout on this sub-card yet.")}</div>`}
+           <p>${escapeHtml(sub.build?.role || "Open this card for the Quick Builds that fit.")}</p>
+           ${isFilledLoadout(sub.build) ? "" : `<div class="pending-banner">No loadout on this sub-card yet.</div>`}
          </button>`).join("")}</div>`
     : "";
 
@@ -771,7 +728,6 @@ function allRoundFound() {
 function activityCard(item) {
   const flags = (item.flags || []).map((flag) => `<span class="flag">${escapeHtml(flag)}</span>`).join("");
   const count = item.subActivities ? `<span class="muted">${item.subActivities.length} sub-cards</span>` : "";
-  const pill = isFilledLoadout(item.build) ? statusPill(item.build) : "";
   /* Candidate #37 (owner-approved): every activity record carries
      its enemy level and faction, but the card never printed them.
      The group tag above already names the mission type. Enemy
@@ -800,7 +756,6 @@ function activityCard(item) {
     ${pinButton({ id: "activity:" + item.id, title: item.name, href: "#activities/" + item.id, kind: "activity" })}
     <div class="rec-row">
       <a class="act rec-loadout" href="#activities/${item.id}">Recommended loadout</a>
-      ${pill}
     </div>
   </article>`;
 }
@@ -871,7 +826,6 @@ function readRoute() {
   state.relicSlug = h.relicSlug;
   state.mechanicsSlug = h.mechanicsSlug;
   state.codexSlug = h.codexSlug;
-  if (h.tab === "warframes") state.frameStatus = h.filters.status || "";
   if (h.tab === "weapons") {
     /* The weapons list filters ride the hash (?class=, ?builds=1) so a
        filtered list can be linked and so a detail page's Back link can
@@ -1116,11 +1070,6 @@ function matchesList(name, q) {
   const n = window.WFSearch ? window.WFSearch.norm(name) : String(name).toLowerCase();
   const needle = window.WFSearch ? window.WFSearch.norm(q) : String(q).toLowerCase();
   return n.includes(needle) || n.replace(/\s+/g, "").includes(needle.replace(/\s+/g, ""));
-}
-
-function sharedStatus(items) {
-  const set = new Set((items || []).map((x) => x.status || PENDING));
-  return set.size <= 1;
 }
 
 function stepSlugFromBuild(build, index, top, bestId) {
@@ -1387,12 +1336,7 @@ function renderBuildsHub() {
      separate filter text. Matching mirrors the Loadouts page: frame
      name plus its loadout parts line. */
   const q = state.listQ.hubloadouts || "";
-  /* Review-status filter, on the status field the frame records
-     already carry — the same chips the Warframes page uses. */
-  const statusChips = `<div class="chips refine-row" aria-label="Refine by review status">${["", "Team-reviewed", "Not yet team-reviewed"].map((s) =>
-    `<button type="button" class="chip" data-build-status="${escapeHtml(s)}" aria-pressed="${state.buildStatus === s ? "true" : "false"}">${s || "All"}</button>`).join("")}</div>`;
   const shown = sorted.filter((f) => {
-    if (state.buildStatus && f.status !== state.buildStatus) return false;
     if (!q) return true;
     const text = f.name + " " + loadoutPartsLine(f);
     const n = window.WFSearch ? window.WFSearch.norm(text) : text.toLowerCase();
@@ -1408,7 +1352,6 @@ function renderBuildsHub() {
       ${window.WFImages ? window.WFImages.html(f.name) : ""}
       <span class="frame-name">${escapeHtml(f.name)}</span>
       <span class="frame-tiers muted">${escapeHtml(loadoutPartsLine(f))}</span>
-      ${statusPill({ status: f.status })}
     </a>`;
   }).join("");
   root.innerHTML = `${buildsSubnav("loadouts")}
@@ -1421,7 +1364,6 @@ function renderBuildsHub() {
     <h3 class="section-title">Loadouts, the entire loadout</h3>
     <p style="margin-top:12px"><a class="chip" href="#all-round">Best All-Round loadout</a></p>
     ${listTools("hubloadouts", "Filter loadouts by frame or part")}
-    ${statusChips}
     <div class="frame-list">${allRows || noResults("No loadouts match that filter.")}</div>`;
   if (window.WFImages) window.WFImages.bind(root);
 }
@@ -1443,20 +1385,10 @@ function renderLoadouts() {
     const letter = f.name.charAt(0).toUpperCase();
     const head = letter !== lastLetter ? `<h3 class="frame-letter" id="lo-letter-${escapeHtml(letter)}">${escapeHtml(letter)}</h3>` : "";
     lastLetter = letter;
-    /* The list badge is the loadout's own review state, computed the
-       same way the loadout page computes it: the kit at the page's
-       default (top) step through loadoutStatusPill, not the frame
-       build's status alone. A frame with no kit on file falls back
-       to the frame record's status, as the page does. */
-    const ladderIds = (f.ladder && f.ladder.length) ? f.ladder : [f.best, f.god].filter(Boolean);
-    const headBuild = ladderIds.length ? buildById(ladderIds[ladderIds.length - 1]) : null;
-    const kit = headBuild ? loadoutKitForStep(f, headBuild, true) : null;
-    const pill = kit && headBuild ? loadoutStatusPill(kit, headBuild) : statusPill({ status: f.status });
     return `${head}<a class="frame-row" href="#builds/loadouts/${slugify(f.name)}">
       ${window.WFImages ? window.WFImages.html(f.name) : ""}
       <span class="frame-name">${escapeHtml(f.name)}</span>
       <span class="frame-tiers muted">${escapeHtml(loadoutPartsLine(f))}</span>
-      ${pill}
     </a>`;
   }).join("");
   root.innerHTML = `${buildsSubnav("loadouts")}
@@ -1567,7 +1499,6 @@ function renderLoadoutPage() {
     <div class="frame-head">
       ${window.WFImages ? window.WFImages.html(rec.name, "wf-thumb wf-thumb-lg") : ""}
       <h1>${escapeHtml(rec.name)} loadout</h1>
-      ${kit ? loadoutStatusPill(kit, selBuild) : statusPill({ status: rec.status })}
       ${pinButton({ id: "loadout:" + slug, title: rec.name + " loadout", href: "#builds/loadouts/" + slug, kind: "loadout" })}
       ${shareButton(rec.name + " loadout")}
     </div>
@@ -1748,11 +1679,7 @@ function renderWarframes() {
   const root = $("warframes-root");
   if (!root) return;
   const frames = [...(state.data.frames || [])].sort((a, b) => a.name.localeCompare(b.name));
-  const statuses = ["", "Team-reviewed", "Not yet team-reviewed"];
-  const chips = `<div class="chips refine-row" aria-label="Refine by review status">${statuses.map((s) =>
-    `<button type="button" class="chip" data-frame-status="${escapeHtml(s)}" aria-pressed="${state.frameStatus === s ? "true" : "false"}">${s || "All"}</button>`).join("")}</div>`;
-  const shown = frames.filter((f) => (!state.frameStatus || f.status === state.frameStatus) && matchesList(f.name, state.listQ.warframes));
-  const hideStatus = sharedStatus(frames);
+  const shown = frames.filter((f) => matchesList(f.name, state.listQ.warframes));
   let lastLetter = "";
   const rows = shown.map((f) => {
     const letter = f.name.charAt(0).toUpperCase();
@@ -1762,12 +1689,10 @@ function renderWarframes() {
       ${window.WFImages ? window.WFImages.html(f.name) : ""}
       <span class="frame-name">${escapeHtml(f.name)}</span>
       <span class="frame-tiers muted">God · Budget</span>
-      ${statusPill({ status: f.status })}
     </a>`;
   }).join("");
   root.innerHTML = `${buildsSubnav("warframes")}<h1 class="section-title">Warframes</h1><p class="lead">Every Warframe, A to Z. Open one for its Forma ladder, from 0 Forma up to its God build.</p>
     ${listTools("warframes", "Filter Warframes")}
-    ${hideStatus ? "" : chips}
     <div class="frame-list">${rows || noResults("No Warframes match that filter.")}</div>
     `;
 }
@@ -1989,7 +1914,6 @@ function renderFramePage() {
     <div class="frame-head">
       ${window.WFImages ? window.WFImages.html(rec.name, "wf-thumb wf-thumb-lg") : ""}
       <h1>${escapeHtml(rec.name)}</h1>
-      ${statusPill({ status: rec.status })}
       <button type="button" class="farm-pill" data-farm-item="${escapeHtml(rec.name)}" data-farm-kind="warframe">Where to Farm</button>
       ${pinButton({ id: "warframe:" + slug, title: rec.name, href: "#warframe/" + slug, kind: "warframe" })}
       ${shareButton(rec.name)}
@@ -2053,10 +1977,7 @@ function weaponRecords() {
     const ladder = [...steps, ...sibs].sort((a, b) => a.forma.total - b.forma.total);
     if (!recs.has(item)) recs.set(item, { name: item, kind: ladder[0].kind, ladder });
   }
-  const out = [...recs.values()].map((r) => ({
-    ...r,
-    status: r.ladder.every((b) => b.status === "Team-reviewed") ? "Team-reviewed" : PENDING
-  }));
+  const out = [...recs.values()];
   /* Companion weapons carry their ladders on the companion records, so
      the family pass above skips them; fold those ladders in here so a
      companion weapon with builds shows them on its weapon page too. */
@@ -2069,10 +1990,7 @@ function weaponRecords() {
   for (const [item, steps] of compFams) {
     if (recs.has(item)) continue;
     const ladder = steps.slice().sort((a, b) => a.forma.total - b.forma.total);
-    out.push({
-      name: item, kind: "companionWeapon", ladder,
-      status: ladder.every((b) => b.status === "Team-reviewed") ? "Team-reviewed" : PENDING
-    });
+    out.push({ name: item, kind: "companionWeapon", ladder });
   }
   /* Standalone single builds (no ladder step number) belong on their
      weapon's page too: fold each into its item's ladder when the item
@@ -2086,7 +2004,7 @@ function weaponRecords() {
     if (rec) {
       if (!rec.ladder.includes(b)) rec.ladder.push(b);
     } else {
-      const nr = { name: b.item, kind: b.kind, ladder: [b], status: PENDING };
+      const nr = { name: b.item, kind: b.kind, ladder: [b] };
       byItem.set(b.item, nr);
       out.push(nr);
     }
@@ -2107,7 +2025,6 @@ function weaponRecords() {
     const godStep = steps.length ? steps[steps.length - 1] : null;
     const rest = r.ladder.filter((b) => b !== godStep).sort((a, b) => a.forma.total - b.forma.total);
     r.ladder = godStep ? [...rest, godStep] : rest;
-    r.status = r.ladder.every((b) => b.status === "Team-reviewed") ? "Team-reviewed" : PENDING;
   }
   /* The full game catalog (builds.json weaponCatalog, from the game's
      own weapon data) fills the rest of the library: every weapon in the
@@ -2117,7 +2034,7 @@ function weaponRecords() {
   for (const w of (state.data && state.data.weaponCatalog) || []) {
     if (!w || !w.n || have.has(w.n)) continue;
     have.add(w.n);
-    out.push({ name: w.n, kind: w.k, wclass: w.c, ladder: [], catalog: true, status: null });
+    out.push({ name: w.n, kind: w.k, wclass: w.c, ladder: [], catalog: true });
   }
   return out.sort((a, b) => a.name.localeCompare(b.name));
 }
@@ -2232,7 +2149,6 @@ function renderWeapons() {
   }
   const recs = all.filter((r) => (!state.wpClass || (state.wpClass === "Exalted" ? exalted.has(r.name) : r.kind === state.wpClass)) && (!state.wpHasBuilds || (r.ladder && r.ladder.length)) && matchesList(r.name, state.listQ.weapons));
   const wpFiltering = !!(state.wpClass || state.wpHasBuilds || String(state.listQ.weapons || "").trim());
-  const hideStatus = sharedStatus(weaponRecords());
   let lastLetter = "";
   rows = recs.map((r) => {
     const letter = r.name.charAt(0).toUpperCase();
@@ -2243,7 +2159,6 @@ function renderWeapons() {
       ${window.WFImages ? window.WFImages.html(r.name) : ""}
       <span class="frame-name">${escapeHtml(r.name)}</span>
       <span class="frame-tiers muted">${r.ladder && r.ladder.length ? (r.ladder.length === 1 ? `${kindLabel} · 1 build` : `${kindLabel} · God · Budget`) : `${kindLabel} · No ladder yet`}</span>
-      ${hideStatus || !r.ladder || !r.ladder.length ? "" : statusPill({ status: r.status })}
     </a>`;
   }).join("");
   root.innerHTML = `${buildsSubnav("weapons")}<h1 class="section-title">Weapons</h1><p class="lead">${lead}</p>
@@ -2292,7 +2207,6 @@ function renderArtifactPage() {
     </section>
     ${rec.build ? `<section class="frame-tier">
       <h3 class="section-title">God build</h3>
-      <p>${statusPill({ status: rec.build.status })}</p>
       <p class="muted">Five Antique Mods at max rank and one Tektolyst Arcane. Antique Mods carry no drain and the artifact's slots have no polarities, so the build is the five mods themselves, chosen for how their school bonuses stack.</p>
       <ul class="modlist">${(rec.build.mods || []).map((m) => `<li><b>${escapeHtml(m.name)}</b> (${escapeHtml(m.school)}) — ${escapeHtml(m.effect)}</li>`).join("")}</ul>
       <p><b>Arcane: ${escapeHtml(rec.build.arcane.name)}</b> — ${escapeHtml(rec.build.arcane.effect)}</p>
@@ -2376,7 +2290,6 @@ function renderWeaponPage() {
     <div class="frame-head">
       ${window.WFImages ? window.WFImages.html(rec.name, "wf-thumb wf-thumb-lg") : ""}
       <h1>${escapeHtml(rec.name)}</h1>
-      ${statusPill({ status: rec.status })}
       <button type="button" class="farm-pill" data-farm-item="${escapeHtml(rec.name)}" data-farm-kind="weapon">Where to Farm</button>
       ${pinButton({ id: "weapon:" + slug, title: rec.name, href: "#weapon/" + slug, kind: "weapon" })}
       ${shareButton(rec.name)}
@@ -2410,11 +2323,10 @@ function companionCatalog() {
     name: r.name,
     kind: r.kind,
     ladder: r.ladder,
-    status: r.ladder.every((b) => b.status === "Team-reviewed") ? "Team-reviewed" : PENDING,
     reference: false
   }));
   const extra = ACTIVITY_COMPANIONS.filter((c) => !ladders.some((r) => r.name === c.name)).map((c) => ({
-    name: c.name, kind: "companion", ladder: [], status: PENDING, reference: true, note: c.note
+    name: c.name, kind: "companion", ladder: [], reference: true, note: c.note
   }));
   return [...ladders, ...extra].sort((a, b) => a.name.localeCompare(b.name));
 }
@@ -2502,7 +2414,6 @@ function renderCompanionPage() {
     <div class="frame-head">
       ${window.WFImages ? window.WFImages.html(rec.name, "wf-thumb wf-thumb-lg") : ""}
       <h1>${escapeHtml(rec.name)}</h1>
-      ${statusPill({ status: rec.status || PENDING })}
       <button type="button" class="farm-pill" data-farm-item="${escapeHtml(rec.name)}" data-farm-kind="companion">Where to Farm</button>
       ${pinButton({ id: "companion:" + slug, title: rec.name, href: "#companion/" + slug, kind: "companion" })}
       ${shareButton(rec.name)}
@@ -2735,7 +2646,7 @@ function ensureMods() {
 function renderEvents(opts) {
   if (!window.WFEvents) return;
   window.WFEvents.render(opts, {
-    $, UI, state, noResults, statusPill, renderSection, renderSlot, renderLoadoutCard, nextLoadoutId
+    $, UI, state, noResults, renderSection, renderSlot, renderLoadoutCard, nextLoadoutId
   });
 }
 
@@ -3169,20 +3080,6 @@ async function init() {
     const openLoadout = event.target.closest("[data-openloadout]");
     if (openLoadout) {
       openLoadoutInBuilder(openLoadout.dataset.openloadout, openLoadout.dataset.activity);
-      return;
-    }
-    const bs = event.target.closest("[data-build-status]");
-    if (bs) {
-      state.buildStatus = bs.dataset.buildStatus || "";
-      renderBuildsHub();
-      return;
-    }
-    const fs = event.target.closest("[data-frame-status]");
-    if (fs) {
-      state.frameStatus = fs.dataset.frameStatus || "";
-      const next = "#warframes" + (state.frameStatus ? "?status=" + encodeURIComponent(state.frameStatus) : "");
-      history.replaceState(null, "", next);
-      renderWarframes();
       return;
     }
     const wx = event.target.closest("[data-wp-class]");

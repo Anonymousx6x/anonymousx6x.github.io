@@ -131,7 +131,7 @@
       h.renderSection("Companion", `<div class="kit-grid">${companions}</div>`, { expanded: true, key: "companion" }) +
       vehicleHtml(h, lo.vehicles, true);
     const summary = "Primary: " + s.primary.item + " · Secondary: " + s.secondary.item + " · Melee: " + s.melee.item;
-    return `<p class="kit-intro">${esc(lo.intro || "")}</p>` + shell(h, ev.name + " forced loadout", "Forced by the event", h.statusPill({ status: ev.status }), summary, sections, true);
+    return `<p class="kit-intro">${esc(lo.intro || "")}</p>` + shell(h, ev.name + " forced loadout", "Forced by the event", "", summary, sections, true);
   }
 
   function renderVehicleOnly(ev, h) {
@@ -143,7 +143,7 @@
       h.renderSection("Weapons", `<div class="kit-grid">${one("Primary", "primary")}${one("Secondary", "secondary")}${one("Melee", "melee")}</div>`, { expanded: true, key: "weapons" }) +
       h.renderSection("Companion", `<div class="kit-grid">${one("Companion", "companion")}${one("Companion weapon", "companion-weapon")}</div>`, { expanded: true, key: "companion" }) +
       vehicleHtml(h, lo.vehicles, true);
-    return shell(h, ev.name + " loadout", "Archwing mission", h.statusPill({ status: ev.status }), "Vehicles: " + (lo.vehicles || []).join(", "), sections, true);
+    return shell(h, ev.name + " loadout", "Archwing mission", "", "Vehicles: " + (lo.vehicles || []).join(", "), sections, true);
   }
 
   function renderLibrary(ev, h) {
@@ -242,7 +242,6 @@
           <span class="loadout-title">${esc(ev.name)}</span>
           <span class="loadout-state">${open ? "Collapse" : "Expand"}</span>
         </button>
-        ${h.statusPill({ status: ev.status })}
         <!-- Candidate #117 (owner-approved): the event's own address, to share or bookmark. -->
         <a class="act sm" href="#events/${esc(ev.id)}">Link to this event</a>
       </div>
