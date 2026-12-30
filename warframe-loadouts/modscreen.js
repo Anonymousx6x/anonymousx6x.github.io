@@ -1656,8 +1656,8 @@
     const f = b.forma;
     const kindLabel = CARD_KIND_LABEL[b.kind] || KIND_LABEL[b.kind] || b.kind;
     const frameKind = b.kind === "warframe" || b.kind === "frame";
-    /* Archwings and Necramechs take a Reactor and a frame-style Exilus
-       adapter, like a Warframe; everything else takes a Catalyst. */
+    /* Archwings and Necramechs take a Reactor. Necramechs have no exilus slot.
+       Everything else takes a Catalyst. */
     const reactorKind = frameKind || b.kind === "archwing" || b.kind === "necramech";
     const sup = reactorKind ? "Orokin Reactor" : "Orokin Catalyst";
     const steps = f.steps.length ? f.steps.map((s) => s.spare || s.slot === "spare" ? `<li>${esc(s.count || 1)} Forma on any remaining slot, to raise rank (these weapons gain 2 ranks per Forma, up to 40 at 5 Forma)</li>` : `<li>${s.slot === "top" ? (b.kind === "melee" ? "Stance slot" : "Aura slot") : s.slot === "exilus" ? "Exilus slot" : "Slot with " + esc(s.mod)}${s.slot === "top" || s.slot === "exilus" ? " (" + esc(s.mod) + ")" : ""}: <b>${esc(polName(s.pol))}</b> ${glyph(s.pol)}${s.pol === "U" ? " Umbra Forma" : ""}</li>`).join("") : "<li>No Forma needed</li>";
