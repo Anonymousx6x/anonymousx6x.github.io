@@ -1856,7 +1856,7 @@
         "Use Aegis Storm when a room needs holding from above: it rains Balefire, suspends nearby enemies, and makes them drop Energy Orbs, but it drains the same shields everything else needs."
       ],
       "pros": [
-        "Printed shields are 1,280 before mods, and Primed Redirection plus Primed Fast Deflection push the pool and its recharge far past any energy build's budget.",
+        "Printed shields are 1,280 before mods, and Primed Redirection plus Fast Deflection push the pool and its recharge far past any energy build's budget.",
         "Pillage is a strip, a refill and a cleanse in one cast: enemy armor and shields become your Overshields while your status effects clear.",
         "Arcane Aegis and Arcane Barrier both trigger off shield damage, so taking fire keeps forcing the shield back up.",
         "The full Umbral set plus Blind Rage gives very high Strength for Pillage's percentage strip and Roar's multiplier at the same time.",
@@ -1902,7 +1902,7 @@
         "Use Aegis Storm when a room needs holding from above: it rains Balefire, suspends nearby enemies, and makes them drop Energy Orbs, but it drains the same shields everything else needs."
       ],
       "pros": [
-        "Printed shields are 1,380 before mods, the deepest pool in her line, and Primed Redirection plus Primed Fast Deflection push the pool and its recharge further.",
+        "Printed shields are 1,380 before mods, the deepest pool in her line, and Primed Redirection plus Fast Deflection push the pool and its recharge further.",
         "Pillage is a strip, a refill and a cleanse in one cast: enemy armor and shields become your Overshields while your status effects clear.",
         "Arcane Aegis and Arcane Barrier both trigger off shield damage, so taking fire keeps forcing the shield back up.",
         "Primed Sure Footed in the exilus means knockdowns never interrupt the Pillage and Balefire cycle.",
@@ -2293,7 +2293,7 @@
       ],
       "pros": [
         "Two Condition Overload engines, the Whipclaw stat stick and the Dual Ichor, both fed by the same Nukor paint pass.",
-        "Venari Prime's counterpart slot is fully modded here too: her claws carry Sharpened Claws for armor stripping plus their own damage build, a second pet's worth of output.",
+        "Venari Prime's counterpart slot is fully modded here too: her claws carry Sepsis Claws for Toxin damage plus their own damage build, a second pet's worth of output.",
         "The Acceltra covers the kit's only gap, fast area damage at mid-range while the whip counter rebuilds.",
         "Damage types spread across rockets, beam, whip and claws, so no single resistance profile walls the kit."
       ]
@@ -2339,7 +2339,7 @@
       ],
       "pros": [
         "Two Condition Overload engines, the Whipclaw Prime stat stick and the Dual Ichor, both fed by the same Nukor paint pass.",
-        "Venari Prime's claws carry Sharpened Claws for armor stripping plus their own damage build: a second pet's worth of output in the companion slot.",
+        "Venari Prime's claws carry Sepsis Claws for Toxin damage plus their own damage build: a second pet's worth of output in the companion slot.",
         "The Acceltra covers the kit's only gap, fast area damage at mid-range while the whip counter rebuilds.",
         "Damage types spread across rockets, beam, whip and claws, so no single resistance profile walls the kit."
       ]
