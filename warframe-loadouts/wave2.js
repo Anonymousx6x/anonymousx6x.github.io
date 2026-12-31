@@ -964,11 +964,38 @@
     return `about ${runs.toLocaleString("en-US")} run${runs === 1 ? "" : "s"} on average`;
   }
 
-  function sourcesHtml(sources) {
+  function detailHasChance(detail, chance) {
+    if (chance == null || detail == null) return false;
+    const n = String(chance).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return new RegExp("(^|[^0-9.])" + n + "\\s*%").test(String(detail));
+  }
+
+  function sourceLine(s) {
+    const detail = s.detail || s.kind || "";
+    const chance = s.chance;
+    const showChance = chance != null && Number(chance) > 0;
+    const chanceBit = showChance
+      ? `${detailHasChance(detail, chance) ? "" : ` · ${esc(chance)}%`} · ${runsLine(chance)}`
+      : "";
+    return `<li><b>${esc(s.place)}</b>. ${esc(detail)}${s.rotation ? " · rotation " + esc(s.rotation) : ""}${chanceBit}</li>`;
+  }
+
+  function fastestPlaceSources(sources, fastest) {
+    const want = String(fastest || "").trim();
+    if (want) {
+      const exact = sources.filter((s) => String(s.place || "").trim() === want);
+      if (exact.length) return exact;
+    }
+    const first = sources[0] && String(sources[0].place || "").trim();
+    if (!first) return sources.slice(0, 1);
+    return sources.filter((s) => String(s.place || "").trim() === first);
+  }
+
+  function sourcesHtml(sources, fastest) {
     if (!sources || !sources.length) return "";
-    const li = (s) => `<li><b>${esc(s.place)}</b>. ${esc(s.detail || s.kind || "")}${s.rotation ? " · rotation " + esc(s.rotation) : ""}${s.chance != null && Number(s.chance) > 0 ? ` · ${esc(s.chance)}% · ${runsLine(s.chance)}` : ""}</li>`;
-    if (sources.length <= 3) return `<ul class="modlist">${sources.map(li).join("")}</ul>`;
-    return `<ul class="modlist">${li(sources[0])}</ul><details class="all-sources"><summary>All sources (${sources.length})</summary><ul class="modlist">${sources.map(li).join("")}</ul></details>`;
+    if (sources.length <= 3) return `<ul class="modlist">${sources.map(sourceLine).join("")}</ul>`;
+    const preview = fastestPlaceSources(sources, fastest);
+    return `<ul class="modlist">${preview.map(sourceLine).join("")}</ul><details class="all-sources"><summary>All sources (${sources.length})</summary><ul class="modlist">${sources.map(sourceLine).join("")}</ul></details>`;
   }
 
   function farmDrawer(name) {
@@ -999,7 +1026,7 @@
       <p><a class="act" href="${esc(farmHref(farm.id))}">Open farming card</a></p>` : "";
     const vendorHtml = vendorBlockHtml(title, name);
     const src = sources.length
-      ? sourcesHtml(sources)
+      ? sourcesHtml(sources, drop && drop.fastest)
       : farm
         ? `<p class="muted">Drop locations and methods are on the farming card above.</p>`
         : drop && drop.fastest
@@ -1243,7 +1270,7 @@
       ${ranks ? `<p class="muted">Rank-by-rank stats</p><ul class="modlist">${ranks}</ul>` : ""}
       <p class="muted">Where to farm</p>
       <p>${esc((drop && drop.fastest) || "See sources")}</p>
-      ${sourcesHtml((drop && drop.sources) || [])}
+      ${sourcesHtml((drop && drop.sources) || [], drop && drop.fastest)}
       ${drop && drop.steelPath ? `<p class="muted"><b>Steel Path vs Normal:</b> ${esc(drop.steelPath)}</p>` : ""}
       <p class="kit-actions">
         <button type="button" class="act" data-farm-item="${esc(name)}" data-farm-kind="${esc(kind)}">Where to Farm</button>
@@ -1535,7 +1562,7 @@
       || ((stats.weapons || {})[title] && (stats.weapons || {})[title].description) || "";
     const note = ((stats.weapons || {})[title] && (stats.weapons || {})[title].note) || "";
     const sources = (drop && drop.sources) || [];
-    const srcHtml = sourcesHtml(sources);
+    const srcHtml = sourcesHtml(sources, drop && drop.fastest);
     const farmCard = farm ? `<p><a class="act" href="${esc(farmHref(farm.id))}">Open the farming card</a></p>` : "";
     return `${typeLine ? `<p class="muted">${esc(typeLine)}</p>` : ""}
       ${desc ? `<p>${esc(desc)}</p>` : ""}
