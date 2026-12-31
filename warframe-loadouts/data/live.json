@@ -1,30 +1,30 @@
 {
   "source": "https://api.warframestat.us/pc/",
-  "fetchedAt": "2026-12-31T12:06:20.130Z",
-  "worldTime": "2026-12-31T12:05:38.000Z",
+  "fetchedAt": "2026-12-31T20:07:59.096Z",
+  "worldTime": "2026-12-31T20:05:48.000Z",
   "buildLabel": "2026.12.18.12.51/X8qwAlWpFbbd0cEx6CFZFw",
   "version": "2026.12.18.12.51",
   "sortie": {
-    "boss": "Captain Vor",
+    "boss": "Nef Anyo",
     "bossId": "",
-    "activation": "2026-12-30T17:00:00.000Z",
-    "expiry": "2026-12-31T17:00:00.000Z",
+    "activation": "2026-12-31T17:00:00.000Z",
+    "expiry": "2027-01-01T17:00:00.000Z",
     "href": "#activities/sortie",
     "missions": [
       {
-        "mission": "Extermination",
-        "modifier": "Enemy Elemental Enhancement: Cold",
-        "node": "Odin (Mercury)"
-      },
-      {
         "mission": "Mobile Defense",
-        "modifier": "Augmented Enemy Armor",
-        "node": "Anthe (Saturn)"
+        "modifier": "Enhanced Enemy Shields",
+        "node": "Linea (Venus)"
       },
       {
-        "mission": "Extermination",
-        "modifier": "Weapon Restriction: Assault Rifle Only",
-        "node": "Grimaldi (Lua)"
+        "mission": "Survival",
+        "modifier": "Enemy Physical Enhancement: Slash",
+        "node": "Proteus (Neptune)"
+      },
+      {
+        "mission": "Assassination",
+        "modifier": "Enemy Elemental Enhancement: Blast",
+        "node": "Iliad (Phobos)"
       }
     ]
   },
@@ -102,11 +102,18 @@
       "steelPath": false,
       "missions": [
         {
-          "node": "Augustus (Mars)",
+          "node": "Cytherean (Venus)",
           "nodeId": "",
-          "mission": "Excavation",
-          "expiry": "2026-12-31T13:10:25.023Z",
-          "activation": "2026-12-31T11:41:02.418Z"
+          "mission": "Interception",
+          "expiry": "2026-12-31T21:27:04.792Z",
+          "activation": "2026-12-31T19:53:02.501Z"
+        },
+        {
+          "node": "Hellas (Mars)",
+          "nodeId": "",
+          "mission": "Extermination",
+          "expiry": "2026-12-31T21:44:39.692Z",
+          "activation": "2026-12-31T19:53:02.501Z"
         }
       ]
     },
@@ -115,164 +122,164 @@
       "steelPath": true,
       "missions": [
         {
-          "node": "V Prime (Venus)",
-          "nodeId": "",
-          "mission": "Survival",
-          "expiry": "2026-12-31T12:21:40.487Z",
-          "activation": "2026-12-31T10:50:03.008Z"
-        }
-      ]
-    },
-    {
-      "tier": "Meso",
-      "steelPath": false,
-      "missions": [
-        {
-          "node": "Cinxia (Ceres)",
-          "nodeId": "",
-          "mission": "Interception",
-          "expiry": "2026-12-31T12:10:57.930Z",
-          "activation": "2026-12-31T10:11:02.951Z"
-        }
-      ]
-    },
-    {
-      "tier": "Meso",
-      "steelPath": true,
-      "missions": [
-        {
-          "node": "Sharpless (Phobos)",
-          "nodeId": "",
-          "mission": "Mobile Defense",
-          "expiry": "2026-12-31T12:32:56.913Z",
-          "activation": "2026-12-31T10:45:02.415Z"
-        }
-      ]
-    },
-    {
-      "tier": "Neo",
-      "steelPath": false,
-      "missions": [
-        {
-          "node": "Umbriel (Uranus)",
-          "nodeId": "",
-          "mission": "Interception",
-          "expiry": "2026-12-31T12:37:56.850Z",
-          "activation": "2026-12-31T11:36:03.059Z"
-        },
-        {
-          "node": "Laomedeia (Neptune)",
-          "nodeId": "",
-          "mission": "Disruption",
-          "expiry": "2026-12-31T12:46:36.709Z",
-          "activation": "2026-12-31T11:36:03.059Z"
-        },
-        {
-          "node": "Orias (Europa)",
-          "nodeId": "",
-          "mission": "Rescue",
-          "expiry": "2026-12-31T13:23:10.826Z",
-          "activation": "2026-12-31T11:36:03.059Z"
-        }
-      ]
-    },
-    {
-      "tier": "Neo",
-      "steelPath": true,
-      "missions": [
-        {
-          "node": "Sao (Neptune)",
-          "nodeId": "",
-          "mission": "Sabotage",
-          "expiry": "2026-12-31T12:33:54.311Z",
-          "activation": "2026-12-31T10:36:02.672Z"
-        }
-      ]
-    },
-    {
-      "tier": "Axi",
-      "steelPath": false,
-      "missions": [
-        {
-          "node": "Marduk (Void)",
-          "nodeId": "",
-          "mission": "Sabotage",
-          "expiry": "2026-12-31T13:02:06.606Z",
-          "activation": "2026-12-31T11:15:02.354Z"
-        },
-        {
-          "node": "Brugia (Eris)",
-          "nodeId": "",
-          "mission": "Rescue",
-          "expiry": "2026-12-31T12:19:54.154Z",
-          "activation": "2026-12-31T11:15:02.354Z"
-        }
-      ]
-    },
-    {
-      "tier": "Axi",
-      "steelPath": true,
-      "missions": [
-        {
-          "node": "Mot (Void)",
-          "nodeId": "",
-          "mission": "Survival",
-          "expiry": "2026-12-31T12:07:47.823Z",
-          "activation": "2026-12-31T10:30:02.624Z"
-        },
-        {
-          "node": "Taranis (Void)",
-          "nodeId": "",
-          "mission": "Defense",
-          "expiry": "2026-12-31T13:51:07.722Z",
-          "activation": "2026-12-31T12:03:02.192Z"
-        },
-        {
-          "node": "Solium (Eris)",
-          "nodeId": "",
-          "mission": "Mobile Defense",
-          "expiry": "2026-12-31T13:14:32.449Z",
-          "activation": "2026-12-31T12:03:02.192Z"
-        }
-      ]
-    },
-    {
-      "tier": "Requiem",
-      "steelPath": false,
-      "missions": [
-        {
-          "node": "Pago (Kuva Fortress)",
-          "nodeId": "",
-          "mission": "Spy",
-          "expiry": "2026-12-31T12:41:44.188Z",
-          "activation": "2026-12-31T11:29:03.111Z"
-        },
-        {
-          "node": "Dakata (Kuva Fortress)",
+          "node": "Mariana (Earth)",
           "nodeId": "",
           "mission": "Extermination",
-          "expiry": "2026-12-31T12:40:15.614Z",
-          "activation": "2026-12-31T11:29:03.111Z"
+          "expiry": "2026-12-31T21:31:51.983Z",
+          "activation": "2026-12-31T19:48:03.110Z"
+        },
+        {
+          "node": "Augustus (Mars)",
+          "nodeId": "",
+          "mission": "Excavation",
+          "expiry": "2026-12-31T21:13:04.128Z",
+          "activation": "2026-12-31T19:48:03.110Z"
+        }
+      ]
+    },
+    {
+      "tier": "Meso",
+      "steelPath": false,
+      "missions": [
+        {
+          "node": "Gulliver (Phobos)",
+          "nodeId": "",
+          "mission": "Defense",
+          "expiry": "2026-12-31T21:02:43.176Z",
+          "activation": "2026-12-31T19:55:02.967Z"
+        }
+      ]
+    },
+    {
+      "tier": "Meso",
+      "steelPath": true,
+      "missions": [
+        {
+          "node": "Stickney (Phobos)",
+          "nodeId": "",
+          "mission": "Survival",
+          "expiry": "2026-12-31T20:54:04.491Z",
+          "activation": "2026-12-31T19:00:02.229Z"
+        }
+      ]
+    },
+    {
+      "tier": "Neo",
+      "steelPath": false,
+      "missions": [
+        {
+          "node": "Ukko (Void)",
+          "nodeId": "",
+          "mission": "Capture",
+          "expiry": "2026-12-31T21:05:35.340Z",
+          "activation": "2026-12-31T19:58:02.885Z"
+        },
+        {
+          "node": "Ose (Europa)",
+          "nodeId": "",
+          "mission": "Interception",
+          "expiry": "2026-12-31T21:15:50.115Z",
+          "activation": "2026-12-31T19:58:02.885Z"
+        },
+        {
+          "node": "Larissa (Neptune)",
+          "nodeId": "",
+          "mission": "Mobile Defense",
+          "expiry": "2026-12-31T21:17:36.489Z",
+          "activation": "2026-12-31T19:58:02.885Z"
+        }
+      ]
+    },
+    {
+      "tier": "Neo",
+      "steelPath": true,
+      "missions": [
+        {
+          "node": "Paimon (Europa)",
+          "nodeId": "",
+          "mission": "Defense",
+          "expiry": "2026-12-31T20:21:09.451Z",
+          "activation": "2026-12-31T18:29:02.567Z"
+        }
+      ]
+    },
+    {
+      "tier": "Axi",
+      "steelPath": false,
+      "missions": [
+        {
+          "node": "Acheron (Pluto)",
+          "nodeId": "",
+          "mission": "Extermination",
+          "expiry": "2026-12-31T20:39:49.018Z",
+          "activation": "2026-12-31T18:40:02.343Z"
+        }
+      ]
+    },
+    {
+      "tier": "Axi",
+      "steelPath": true,
+      "missions": [
+        {
+          "node": "Aten (Void)",
+          "nodeId": "",
+          "mission": "Mobile Defense",
+          "expiry": "2026-12-31T20:41:59.054Z",
+          "activation": "2026-12-31T18:45:02.938Z"
         }
       ]
     },
     {
       "tier": "Requiem",
-      "steelPath": true,
+      "steelPath": false,
       "missions": [
         {
-          "node": "Garus (Kuva Fortress)",
+          "node": "Koro (Kuva Fortress)",
           "nodeId": "",
-          "mission": "Rescue",
-          "expiry": "2026-12-31T12:52:05.970Z",
-          "activation": "2026-12-31T11:31:02.545Z"
+          "mission": "Assault",
+          "expiry": "2026-12-31T21:41:36.257Z",
+          "activation": "2026-12-31T20:02:02.832Z"
+        },
+        {
+          "node": "Nabuk (Kuva Fortress)",
+          "nodeId": "",
+          "mission": "Defense",
+          "expiry": "2026-12-31T21:36:13.594Z",
+          "activation": "2026-12-31T20:02:02.832Z"
         },
         {
           "node": "Rotuma (Kuva Fortress)",
           "nodeId": "",
           "mission": "Mobile Defense",
-          "expiry": "2026-12-31T12:40:08.351Z",
-          "activation": "2026-12-31T11:31:02.545Z"
+          "expiry": "2026-12-31T21:22:59.089Z",
+          "activation": "2026-12-31T20:02:02.832Z"
+        }
+      ]
+    },
+    {
+      "tier": "Requiem",
+      "steelPath": true,
+      "missions": [
+        {
+          "node": "Pago (Kuva Fortress)",
+          "nodeId": "",
+          "mission": "Spy",
+          "expiry": "2026-12-31T20:48:29.983Z",
+          "activation": "2026-12-31T19:41:02.405Z"
+        },
+        {
+          "node": "Dakata (Kuva Fortress)",
+          "nodeId": "",
+          "mission": "Extermination",
+          "expiry": "2026-12-31T20:59:02.285Z",
+          "activation": "2026-12-31T19:41:02.405Z"
+        },
+        {
+          "node": "Taveuni (Kuva Fortress)",
+          "nodeId": "",
+          "mission": "Survival",
+          "expiry": "2026-12-31T21:21:29.924Z",
+          "activation": "2026-12-31T19:41:02.405Z"
         }
       ]
     },
@@ -284,22 +291,22 @@
           "node": "TauNode124",
           "nodeId": "",
           "mission": "Survival",
-          "expiry": "2026-12-31T12:22:33.138Z",
-          "activation": "2026-12-31T10:31:03.048Z"
+          "expiry": "2026-12-31T20:44:20.950Z",
+          "activation": "2026-12-31T19:17:02.874Z"
+        },
+        {
+          "node": "Persto (Deimos)",
+          "nodeId": "",
+          "mission": "Survival",
+          "expiry": "2026-12-31T20:34:11.885Z",
+          "activation": "2026-12-31T19:25:02.638Z"
         },
         {
           "node": "TauNode155",
           "nodeId": "",
           "mission": "Defense",
-          "expiry": "2026-12-31T12:35:41.889Z",
-          "activation": "2026-12-31T10:37:02.910Z"
-        },
-        {
-          "node": "Circulus (Lua)",
-          "nodeId": "",
-          "mission": "Survival",
-          "expiry": "2026-12-31T12:40:29.962Z",
-          "activation": "2026-12-31T10:52:02.600Z"
+          "expiry": "2026-12-31T20:49:03.394Z",
+          "activation": "2026-12-31T19:26:02.901Z"
         }
       ]
     },
@@ -308,39 +315,25 @@
       "steelPath": true,
       "missions": [
         {
-          "node": "TauNode155",
-          "nodeId": "",
-          "mission": "Defense",
-          "expiry": "2026-12-31T12:13:42.337Z",
-          "activation": "2026-12-31T10:38:02.186Z"
-        },
-        {
-          "node": "TauNode104",
-          "nodeId": "",
-          "mission": "Void Cascade",
-          "expiry": "2026-12-31T12:18:17.343Z",
-          "activation": "2026-12-31T11:10:03.074Z"
-        },
-        {
-          "node": "Yuvarium (Lua)",
+          "node": "Circulus (Lua)",
           "nodeId": "",
           "mission": "Survival",
-          "expiry": "2026-12-31T13:34:19.286Z",
-          "activation": "2026-12-31T11:38:02.616Z"
+          "expiry": "2026-12-31T20:22:48.217Z",
+          "activation": "2026-12-31T18:45:02.938Z"
         },
         {
-          "node": "Cambire (Deimos)",
+          "node": "TauNode156",
           "nodeId": "",
-          "mission": "Alchemy",
-          "expiry": "2026-12-31T13:34:35.854Z",
-          "activation": "2026-12-31T11:38:02.616Z"
+          "mission": "Convoy_defense",
+          "expiry": "2026-12-31T21:34:22.517Z",
+          "activation": "2026-12-31T19:59:02.112Z"
         },
         {
-          "node": "Tuvul Commons (Zariman)",
+          "node": "TauNode124",
           "nodeId": "",
-          "mission": "Void Cascade",
-          "expiry": "2026-12-31T13:15:27.220Z",
-          "activation": "2026-12-31T11:38:02.616Z"
+          "mission": "Survival",
+          "expiry": "2026-12-31T21:51:37.185Z",
+          "activation": "2026-12-31T20:03:03.082Z"
         }
       ]
     }
@@ -354,15 +347,15 @@
           "node": "Bendar Cluster (Earth)",
           "nodeId": "",
           "mission": "Skirmish",
-          "expiry": "2026-12-31T12:50:03.351Z",
-          "activation": "2026-12-31T11:20:03.351Z"
+          "expiry": "2026-12-31T20:50:03.351Z",
+          "activation": "2026-12-31T19:20:03.351Z"
         },
         {
-          "node": "Orvin-Haarc (Venus)",
+          "node": "Luckless Expanse (Venus)",
           "nodeId": "",
-          "mission": "Spy",
-          "expiry": "2026-12-31T12:50:03.353Z",
-          "activation": "2026-12-31T11:20:03.353Z"
+          "mission": "Survival",
+          "expiry": "2026-12-31T20:50:03.353Z",
+          "activation": "2026-12-31T19:20:03.353Z"
         }
       ]
     },
@@ -374,8 +367,8 @@
           "node": "Lupal Pass (Saturn)",
           "nodeId": "",
           "mission": "Skirmish",
-          "expiry": "2026-12-31T12:50:03.355Z",
-          "activation": "2026-12-31T11:20:03.355Z"
+          "expiry": "2026-12-31T20:50:03.355Z",
+          "activation": "2026-12-31T19:20:03.355Z"
         }
       ]
     },
@@ -384,11 +377,11 @@
       "steelPath": false,
       "missions": [
         {
-          "node": "Brom Cluster (Neptune)",
+          "node": "Nu-gua Mines (Neptune)",
           "nodeId": "",
-          "mission": "Spy",
-          "expiry": "2026-12-31T12:50:03.356Z",
-          "activation": "2026-12-31T11:20:03.356Z"
+          "mission": "Extermination",
+          "expiry": "2026-12-31T20:50:03.356Z",
+          "activation": "2026-12-31T19:20:03.356Z"
         }
       ]
     },
@@ -397,18 +390,18 @@
       "steelPath": false,
       "missions": [
         {
-          "node": "Profit Margin (Pluto)",
+          "node": "Flexa (Veil)",
           "nodeId": "",
-          "mission": "Volatile",
-          "expiry": "2026-12-31T12:50:03.358Z",
-          "activation": "2026-12-31T11:20:03.358Z"
+          "mission": "Skirmish",
+          "expiry": "2026-12-31T20:50:03.360Z",
+          "activation": "2026-12-31T19:20:03.360Z"
         },
         {
-          "node": "Numina (Veil)",
+          "node": "Seven Sirens (Pluto)",
           "nodeId": "",
-          "mission": "Volatile",
-          "expiry": "2026-12-31T12:50:03.360Z",
-          "activation": "2026-12-31T11:20:03.360Z"
+          "mission": "Extermination",
+          "expiry": "2026-12-31T20:50:03.358Z",
+          "activation": "2026-12-31T19:20:03.358Z"
         }
       ]
     }
@@ -628,29 +621,29 @@
       "place": "Plains of Eidolon / Cetus",
       "state": "Day",
       "next": "Night",
-      "expiry": "2026-12-31T12:39:00.000Z",
-      "bountyExpiry": "2026-12-31T13:29:00.000Z",
+      "expiry": "2026-12-31T20:09:00.000Z",
+      "bountyExpiry": "2026-12-31T20:59:00.000Z",
       "href": "#activities"
     },
     "vallis": {
       "place": "Orb Vallis",
       "state": "Cold",
       "next": "Warm",
-      "expiry": "2026-12-31T12:13:28.000Z",
+      "expiry": "2026-12-31T20:13:28.000Z",
       "href": "#activities"
     },
     "cambion": {
       "place": "Cambion Drift",
       "state": "Fass",
       "next": "Vome",
-      "expiry": "2026-12-31T12:39:00.000Z",
+      "expiry": "2026-12-31T20:09:00.000Z",
       "href": "#activities"
     },
     "duviri": {
       "place": "Duviri",
-      "state": "Joy",
-      "next": "Anger",
-      "expiry": "2026-12-31T14:00:00.000Z",
+      "state": "Fear",
+      "next": "Joy",
+      "expiry": "2026-12-31T22:00:00.000Z",
       "href": "#activities/duviri-circuit"
     }
   }
